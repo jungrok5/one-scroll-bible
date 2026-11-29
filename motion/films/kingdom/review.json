@@ -4123,6 +4123,55 @@
      "what": "물 위 흰 반짝이 노이즈"
     }
    ]
+  },
+  "t6-jerusalem": {
+   "video": "motion/out/review/sample-r10-jerusalem-720.mp4",
+   "at": "2026-11-29",
+   "note": "v7 무너짐 수정 — 고치면 통과",
+   "issues": [
+    {
+     "t": "22.9–23.3",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "성전이 반투명해지며 사라짐, 육각 돌이 하늘로 솟아 뜸"
+    },
+    {
+     "t": "24.3–25.2",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "해가 1초 안에 사라짐, 가린 원인 없음"
+    },
+    {
+     "t": "27.4–28.2",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "돌아올 때 크로스페이드 — 반투명 성전 너머 폐허 비침, 하늘 사각 판"
+    },
+    {
+     "t": "23.3–25.4",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "검은 잔해 공중에 머물다 사라짐"
+    },
+    {
+     "t": "22.8–26.0",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "성전 위 원인 없는 분홍 덩어리"
+    },
+    {
+     "t": "23.0–24.5",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "성벽 곧은 세로 틈, 조각 아래 반투명"
+    },
+    {
+     "t": "22.6–23.0",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "불이 평평한 판"
+    }
+   ]
   }
  },
  "parts_r9": [

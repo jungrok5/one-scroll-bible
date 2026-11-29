@@ -4019,6 +4019,110 @@
      "what": "일어섬 0.7초"
     }
    ]
+  },
+  "t5-jerusalem": {
+   "video": "motion/out/review/sample-r10-jerusalem-720.mp4",
+   "at": "2026-11-29",
+   "note": "v6 같은 3D에서 불타고 무너지는 전환(관리자 #104) — 불합격, 전환 결함",
+   "issues": [
+    {
+     "t": "23.1–24.0",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "성전이 상자째 가라앉음·잘린 줄 어긋남·잔해 튀어나옴"
+    },
+    {
+     "t": "24.6–25.6",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "돌 조각 1초 넘게 떠 있다 사라짐"
+    },
+    {
+     "t": "24.7–27.0",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "연기가 능선 너머 하늘 얼룩에서 생김"
+    },
+    {
+     "t": "29.6–38.5",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "인물이 왼쪽 가장자리에 9초 반쯤 잘림(N136 — 결정 대기)"
+    },
+    {
+     "t": "38.5–39.0",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "점프 컷 순간이동(N136 — 결정 대기)"
+    },
+    {
+     "t": "24.0–24.3",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "맑은 하늘에서 해 사라짐"
+    },
+    {
+     "t": "26.1–26.2",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "잔해 한 프레임에 검은 더미"
+    },
+    {
+     "t": "27.1–27.5",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "돌아올 때 하얗게 날아감"
+    },
+    {
+     "t": "9.5–10.0",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "무리가 다음 컷에 사라짐"
+    },
+    {
+     "t": "13–31",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "장 표기 안 읽힘"
+    }
+   ]
+  },
+  "t5-pentecost": {
+   "video": "motion/out/review/sample-r10-pentecost-720.mp4",
+   "at": "2026-11-29",
+   "note": "착지 군중 못 모양 벗어남(관리자 #104)·천 머리 수건 — 고쳐야 함(가까운 몸·말뚝)",
+   "issues": [
+    {
+     "t": "9.0–12.75",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "가까운 남자 마네킹·모자처럼, 상자 어깨"
+    },
+    {
+     "t": "9.0–12.5",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "똑같은 사람이 같은 간격으로 행진(복제 인형)"
+    },
+    {
+     "t": "13.5–15.75",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "항공 사람 말뚝·체스말"
+    },
+    {
+     "t": "14.5–15.75",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "앞줄이 못 아래 가장자리 따라 일직선"
+    },
+    {
+     "t": "14.0–15.75",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "물 위 흰 반짝이 노이즈"
+    }
+   ]
   }
  },
  "parts_r9": [

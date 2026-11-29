@@ -137,8 +137,8 @@ export async function build(W, H) {
             c *= mix(.8, 1.1, n) * mix(.9, 1.06, f) * mix(.94, 1.04, g);
             float steep = 1. - smoothstep(.7, .95, normalize(vWN).y); c = mix(c, vec3(.5, .44, .36), steep * .5);
             float st = smoothstep(.74, .8, fb(q * 1.9 + 5.)); c = mix(c, vec3(.4, .35, .29), st * .45);
-            float rd = roadD(q), road = 1. - smoothstep(2.4, 3.6, rd), rut = road * exp(-pow((rd - .9) / .25, 2.)) * .25;
-            c = mix(c, vec3(.74, .63, .47) * mix(.9, 1.05, f), road * .85); c *= 1. - rut;
+            float rd = roadD(q), road = 1. - smoothstep(2.4, 3.6, rd), rut = road * exp(-pow((rd - .9) / .25, 2.)) * .07;
+            c = mix(c, vec3(.74, .63, .47) * mix(.9, 1.05, f), road * .4 * smoothstep(110., 160., distance(vWP, cameraPosition)) + road * .12); c *= 1. - rut;
             float city = smoothstep(${CITYZ + 4}., ${CITYZ - 4}., vWP.z); c = mix(c, vec3(.66, .58, .46) * mix(.9, 1.05, f), city * .9);   // inside the walls: beaten earth and stone
             { float dd = dot(vWP.xz - uShO, uShDir); float sh = uShK * smoothstep(uShD - 2.5, uShD + 2.5, dd + (fb(vWP.xz * .07) - .5) * 6.); c *= mix(1., .45, sh); c = mix(c, c * vec3(.86, .8, 1.12), sh * .6); }
             diffuseColor.rgb = c; }`); };
@@ -633,7 +633,31 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     for (const o of [...WALLPARTS, ...TOWERS]) { const z = o.userData.rz; if (!z) continue; if (z.hide) { o.visible = !on; continue; }
       o.scale.y = on ? z.sy : 1; o.position.y = on ? z.base + z.h * z.sy / 2 : z.y0; } }
   // three smoke columns over the ruin (dark, rising, leaning with the wind), each lit low from behind by its embers
-  const RSRC = [V(TX - 6, TMB.top + 8, -596), V(TX - 62, hT(TX - 62, -690) + 2, -690), V(TX + 58, hT(TX + 58, -780) + 2, -780)];
+  const RSRC = [V(TX - 6, TMB.top + 9, -596), V(TX - 46, TMB.top + 3.5, -632), V(TX + 38, TMB.top + 3.5, -652)];   // v5: every column rises from a fire on the rubble
+  { const r = rng(5151), sg = new THREE.IcosahedronGeometry(1, 0), mm = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
+    for (const b of RSRC.slice(1)) { const n = 70, hp = new THREE.InstancedMesh(sg, M.stone2, n);
+      for (let i = 0; i < n; i++) { const a = r() * 6.283, rr = Math.sqrt(r()), sz = 1.2 + r() * 2.8; q.setFromEuler(new THREE.Euler(r() * 3, r() * 3, r() * 3));
+        hp.setMatrixAt(i, mm.compose(V(b.x + Math.cos(a) * rr * 16, TMB.top + 5 * Math.pow(1 - rr * rr, .8) * (.5 + .5 * r()), b.z + Math.sin(a) * rr * 14), q, V(sz, sz * .6, sz))); c.setHSL(.08, .04, .13 + r() * .12); hp.setColorAt(i, c); }
+      hp.castShadow = hp.receiveShadow = true; hp.visible = false; S.add(hp); RUINSET.push(hp); } }
+  // the ruin's own light (the sun is off): a soft overcast key from high in the west that gives the stones their form, no shadows
+  const ashL = new THREE.DirectionalLight(col('#c4c8cc'), 0); ashL.position.set(-120, 330, -1250); ashL.target.position.set(TX, TMB.top, -600); S.add(ashL, ashL.target);
+  // a pale shaft of light through a break in the low cloud, between the smoke columns, falling on the heap
+  const shaft = (() => { const g = new THREE.CylinderGeometry(7, 30, 190, 32, 1, true); g.translate(0, 95, 0);
+    const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uA: { value: 0 } },
+      vertexShader: 'varying float vY; varying vec3 vN, vV; void main(){ vY = position.y / 190.; vec4 mv = modelViewMatrix * vec4(position, 1.); vV = normalize(-mv.xyz); vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * mv; }',
+      fragmentShader: 'uniform float uA; varying float vY; varying vec3 vN, vV; void main(){ float e = pow(abs(dot(vN, vV)), 2.); float f = smoothstep(0., .25, vY) * (1. - smoothstep(.55, 1., vY)) + .35 * (1. - smoothstep(0., .2, vY)); gl_FragColor = vec4(vec3(.86, .88, .9), uA * e * f); }' });
+    const o = new THREE.Mesh(g, m); o.position.set(TX + 12, TMB.top + 2, -606); o.rotation.set(.18, 0, -.22); o.visible = false; S.add(o); return o; })();
+  // ash falling slowly past the lens (in the ruin only)
+  const ashU = { uT: { value: 0 }, uC: { value: V() }, uPx: { value: H / 1920 } };
+  const ashPts = (() => { const n = 260, Rr = rng(77), pp = new Float32Array(n * 3), sd = new Float32Array(n);
+    for (let i = 0; i < n; i++) { pp[i * 3] = (Rr() - .5) * 26; pp[i * 3 + 1] = Rr() * 18; pp[i * 3 + 2] = -4 - Rr() * 34; sd[i] = Rr(); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pp, 3)); g.setAttribute('aS', new THREE.BufferAttribute(sd, 1));
+    const m = new THREE.ShaderMaterial({ uniforms: ashU, transparent: true, depthWrite: false,
+      vertexShader: `attribute float aS; uniform float uT, uPx; uniform vec3 uC; varying float vA;
+        void main(){ vec3 q = position; q.y = mod(q.y - uT * (.45 + .5 * aS), 18.) - 6.; q.x += sin(uT * (.5 + aS) + aS * 40.) * .8 + mod(uT * .25, 10.); q.z += cos(uT * .4 + aS * 17.) * .5;
+          vec4 mv = viewMatrix * vec4(q + uC, 1.); gl_Position = projectionMatrix * mv; float d = -mv.z; gl_PointSize = clamp(uPx * (3. + 5. * aS) * 14. / d, 1.5, 9.); vA = clamp(1.3 - d / 40., 0., 1.) * (.45 + .5 * aS); }`,
+      fragmentShader: `varying float vA; void main(){ vec2 c = gl_PointCoord - .5; float a = exp(-dot(c, c) * 10.); gl_FragColor = vec4(vec3(.82, .8, .78), a * vA * .8); }` });
+    const o = new THREE.Points(g, m); o.frustumCulled = false; o.visible = false; S.add(o); return o; })();
   const NRS = 3 * 64, rsPos = new Float32Array(NRS * 3), rsSz = new Float32Array(NRS), rsA = new Float32Array(NRS);
   const rsU = { uPx: { value: 1000 }, uC: { value: col('#262220', 1) }, uE: { value: col('#a0502a', 1) } };
   const ruinSmoke = (() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(rsPos, 3)); g.setAttribute('aSz', new THREE.BufferAttribute(rsSz, 1)); g.setAttribute('aA', new THREE.BufferAttribute(rsA, 1));
@@ -643,9 +667,9 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     const p = new THREE.Points(g, m); p.frustumCulled = false; p.visible = false; S.add(p); return p; })();
   function ruinSmokeAt(t) {
     RSRC.forEach((b, k) => { for (let i = 0; i < 64; i++) { const j = k * 64 + i, L = 14, age = ((t / L + i / 64 + k * .31) % 1) * L, kk = age / L, ember = i % 13 === 0;
-      const lean = age * age * .14 * (1 + .3 * k);
-      rsPos[j * 3] = b.x + RIGHT.x * lean + Math.sin(i * 2.1 + age * .5) * 3 * kk; rsPos[j * 3 + 1] = b.y + 10 * age * (1 - .25 * kk); rsPos[j * 3 + 2] = b.z + RIGHT.z * lean;
-      rsSz[j] = (ember ? 13 : 9 + 30 * kk) * (k ? .8 : 1); rsA[j] = ember ? -(.6 * (1 - ss(0, .1, kk))) : .55 * ss(0, .04, kk) * (1 - ss(.15, .95, kk)); } });
+      const lean = age * age * (.2 + .06 * Math.sin(t * .45 + k * 2)) * (1 + .3 * k);
+      rsPos[j * 3] = b.x + RIGHT.x * lean + Math.sin(i * 2.1 + age * .7 + t * .3) * 6 * kk; rsPos[j * 3 + 1] = b.y + 10 * age * (1 - .25 * kk); rsPos[j * 3 + 2] = b.z + RIGHT.z * lean;
+      rsSz[j] = (ember ? 13 : 9 + 30 * kk) * (k ? .8 : 1); rsA[j] = ember ? -(.6 * (1 - ss(0, .1, kk)) * (.6 + .4 * Math.sin(t * 13 + i * 2.7) * Math.sin(t * 7.3 + i))) : .55 * ss(0, .04, kk) * (1 - ss(.15, .95, kk)); } });
     const g = ruinSmoke.geometry; g.attributes.position.needsUpdate = true; g.attributes.aSz.needsUpdate = true; g.attributes.aA.needsUpdate = true; }
   function ashSky() { SKY.top.value.copy(col('#b4b6b8', 2.1)); SKY.mid.value.copy(col('#cfd0d0', 2.5)); SKY.horizon.value.copy(col('#dcdcda', 2.7)); SKY.sunColor.value.setRGB(0, 0, 0); SKY.sunGlow.value.setRGB(0, 0, 0);
     SKY.clouds.value = .5; SKY.cloudColor.value.copy(col('#d0d0ce', 1.6)); SKY.cloudShade.value.copy(col('#8a8c8e', 1.1)); }
@@ -697,7 +721,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   const jbK = t => { const a = T.cuts[1], h = T.hold, r1 = T.ruin[1], e1 = T.cuts[3];
     const v = .8 / (h - a - .25);   // k per second at full speed (a .6 s soft start: ∫ of a 1.2 s smoothstep ramp)
     if (t < h) { const x = t - a; return x < .5 ? v * .5 * rampI(x / .5) : v * (x - .25); }
-    if (t < r1) return .8; return .8 + v * (t - r1); };
+    if (t < r1) return .8 + .35 * v * (t - h); return .8 + .35 * v * (r1 - h) + v * (t - r1); };   // v5: the ruin keeps a slow push (about 2 %)
   const TTOP = V(TX, TMB.top + 53, -575);
   STAGE.JB = t => {
     const ru = inRuin(t); setRuin(ru);
@@ -708,15 +732,18 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     const pitch = Math.atan2(TTOP.y - pos.y, dist) / D2R - (H / 2 - JBYT) / (H / 2) * fov / 2, dir = rotY(dT, (JBXT - W / 2) / (W / 2) * hf / 2);
     setCam(pos, lookFrom(pos, dir, pitch, 600));
     setSun(sunAt(rotY(dT, -3.4), 1.8), 4.5, V(JSTOP.x, JSTOP.y, JSTOP.z).addScaledVector(DIRC, -12), 40, 3.4);
-    SKY.sunColor.value.copy(col('#fff4d8', 28)); SKY.sunGlow.value.copy(col('#ffb878', 3.4)); SKY.horizon.value.copy(col('#ffcc8c', 2.3)); SKY.mid.value.copy(col('#e8aa78', 1.25)); hemi.intensity = .03; goldM.emissiveIntensity = .5; sunLamp.power = 5200; film.bloomCfg.strength = .36;
+    SKY.sunColor.value.copy(col('#fff4d8', 28)); SKY.sunGlow.value.copy(col('#ff9858', 1.5)); SKY.top.value.copy(col('#8a4a2e', .45)); SKY.horizon.value.copy(col('#ff9450', .85)); SKY.mid.value.copy(col('#c8643a', .5)); hemi.intensity = .03; goldM.emissiveIntensity = .5; sunLamp.power = 2200; film.bloomCfg.strength = .13;   // v5: a softer bloom (it bleached the top to yellow-white; under the label it read grey-green)
     film.dofCfg.focus = pos.distanceTo(J.position); film.dofCfg.aperture = .5;
     film.atmos.density = .00065; film.look.exposure = 1.0; film.look.contrast = 1.38; lamp.shimmer = .15; lamp.god = .32;
-    moteU.uA.value = .7; moteU.uC.value.set(pos.x, pos.y - 1, pos.z).addScaledVector(DIRC, 8); RIMU.uRimC.value.copy(col('#ffc070', 1.5)); JRIM.uY0.value = J.position.y + 1.36; pastelP.u.violet.value = .3; pastelP.u.gild.value = 0;
+    moteU.uA.value = .7; moteU.uC.value.set(pos.x, pos.y - 1, pos.z).addScaledVector(DIRC, 8); RIMU.uRimC.value.copy(col('#ffc070', 1.5)); JRIM.uY0.value = J.position.y + 1.36; pastelP.u.violet.value = .3; pastelP.u.gild.value = .35; film.atmos.colorUp.copy(col("#d8885a", .62)); sunLamp.color?.copy?.(col("#ffb070"));   // v5: warm the top under the label band (it read grey-green)
     if (ru) {   // the same frame, years later: no sun, an ash sky, flat grey light, smoke; nothing else moves
       ashSky(); sunL.intensity = 0; sunLamp.power = 0; hemi.intensity = .55; hemi.color.copy(col('#a4aab0')); hemi.groundColor.copy(col('#2a2a2c'));
       goldM.emissiveIntensity = 0; CRIM.value.setRGB(0, 0, 0); film.atmos.color.copy(col('#b8babc', 1.05)); film.atmos.colorUp.copy(col('#cdd0d2', 1.15)); film.atmos.density = .0009;
-      film.look.exposure = 1.08; film.look.contrast = 1.55; film.look.saturation = .12; film.bloomCfg.strength = .07; lamp.god = 0; lamp.shimmer = 0; pastelP.u.violet.value = 0; moteU.uA.value = .45;   // ash and sparks drifting past the lens (the frame is fixed; the air is not)
-      ruinSmoke.visible = true; ruinSmokeAt(t); rsU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2); }
+      film.look.exposure = 1.08; film.look.contrast = 1.55; film.look.saturation = .12; film.bloomCfg.strength = .07; lamp.god = 0; lamp.shimmer = 0; pastelP.u.violet.value = 0; pastelP.u.gild.value = 0; moteU.uA.value = .45;   // ash and sparks drifting past the lens (the frame is fixed; the air is not)
+      ruinSmoke.visible = true; ruinSmokeAt(t); rsU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2);
+      ashL.intensity = 1.4; hemi.intensity = .12; film.atmos.density = .00045; shaft.visible = true; shaft.material.uniforms.uA.value = .4 + .08 * Math.sin(t * .7);
+      SKY.clouds.value = .85; SKY.cloudShade.value.copy(col('#6a6c6e', .95)); SKY.cloudColor.value.copy(col('#bcbcba', 1.4));
+      ashPts.visible = true; ashU.uT.value = t; ashU.uC.value.copy(pos).addScaledVector(dir, 6); ashU.uPx.value = (H / 1920) * 1.0; }
   };
   STAGE.JN = t => STAGE.JB(t);   // placeholder for N135b (full scene later): the JB push simply goes on
   // J6 · 「산 그림자가 성을 덮다」 (N136): from high on the Mount (26 m over the slope) a locked long lens on the city across the Kidron. The sun is
@@ -759,7 +786,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     const nm = shotOf(t);
     skyGold(); WINK.value = 0; film.bloomCfg.strength = .08; for (const q of RIMSEG) q.m.visible = true; sunL.color.copy(col('#ffc890')); hemi.intensity = .55; hemi.color.copy(col('#b4a8b8')); hemi.groundColor.copy(col('#6e5236')); goldM.emissiveIntensity = .12; CRIM.value.copy(col('#ffd58a', .9));
     film.look.saturation = 1; film.look.contrast = 1; film.atmos.color.copy(ATM0); film.atmos.colorUp.copy(ATMU0); sunLamp.power = 2000; sunL.shadow.normalBias = .012; sunL.shadow.bias = -.0002;   // shadow-has-caster: shadows sit on the feet (a larger bias lifted them off)
-    TFAR.castShadow = TNEAR.castShadow = false; ridge.visible = false; ruinSmoke.visible = false; lamps.visible = false; lampA.fill(0); lamps.geometry.attributes.aA.needsUpdate = true;
+    TFAR.castShadow = TNEAR.castShadow = false; ridge.visible = false; ashL.intensity = 0; shaft.visible = false; ashPts.visible = false; ruinSmoke.visible = false; lamps.visible = false; lampA.fill(0); lamps.geometry.attributes.aA.needsUpdate = true;
     gateLamps.forEach(g => { g.power = 0; }); smkU.uC.value.copy(col('#d8c4b0', 1)); JRIM.uRimJ.value = 1;
     resetLayers(); setFarCity(false); setRuin(false); farAt(t, false);
     for (const c of CLOAKS) c.visible = nm === 'JA';

@@ -60,8 +60,10 @@ const SUN1 = V(Math.sin(-22 * D2R) * Math.cos(16 * D2R), Math.sin(16 * D2R), -Ma
 // ---------------------------------------------------------------- the pool (shot 3), far from the street (fog hides one from the other)
 const PO = V(0, 0, 640), PSI = 14 * D2R, NR = 6, A0 = 7.4, B0 = 4.1, DR = .85, STEP = .3, YW = -(NR * STEP) - .36, YF = YW - .95;
 // LOCKED (council plan.md: sun 15–19°, shadows 4–6× height, dark-brown hard shadows; later briefs may not change it): the first draft's
-// azimuth (38392d88: −12°, beyond the pool, shadows toward the lens), elevation 15° — the low end of the lock (13° in the first draft)
-const SUN_EL = 15, SUN3 = V(Math.sin(-12 * D2R) * Math.cos(SUN_EL * D2R), Math.sin(SUN_EL * D2R), -Math.cos(12 * D2R) * Math.cos(SUN_EL * D2R));
+// elevation 15° — the low end of the lock (13° in the first draft). Azimuth −32° (first draft −12°): t2 found the sun flipping across the
+// P3 → drone cut (P3's sun is up-left of Peter); now it stands ≈ 30° left of the drone's heading, off the frame's left edge, so every shadow
+// leans down-right toward the lens in both shots, as in P3 (still from each man's feet, still beyond the pool)
+const SUN_EL = 15, SUN_AZ = -32, SUN3 = V(Math.sin(SUN_AZ * D2R) * Math.cos(SUN_EL * D2R), Math.sin(SUN_EL * D2R), -Math.cos(SUN_AZ * D2R) * Math.cos(SUN_EL * D2R));
 
 export function beats(B) {
   const T = { ...B }, c1 = B.N170b, c2 = B.N172, end = B.N173;
@@ -441,7 +443,7 @@ export async function build(W, H) {
     mixC(SK.top.value, '#4a628c', .6, '#56739f', .62, warm); mixC(SK.mid.value, '#98a0b0', .8, '#d2ae8a', .95, warm); mixC(SK.horizon.value, '#c0b0a0', 1.1, '#ffd39a', 1.6, warm);
     SK.sunColor.value.set('#fff1d4').multiplyScalar(18 * sunK); SK.sunGlow.value.set('#ffc583').multiplyScalar(lerp(.35, 1.6, sunK)); SK.clouds.value = .3;
     mixC(SK.cloudColor.value, '#c8c4c4', .9, '#ffe2c0', 1.1, warm); mixC(SK.cloudShade.value, '#6c6c7c', .7, '#a48a84', .7, warm);
-    sunLamp.power = 900 * sunK; const L = film.look; L.exposure = lerp(.9, 1.0, warm); L.saturation = lerp(.86, 1.05, warm); doorLamps.forEach(d => d.power = .9); mixC(L.shadowTint, '#c4cce8', 1, '#d6d2e6', 1, warm); mixC(L.highTint, '#e8ecf4', 1, '#fff0d8', 1, warm); L.contrast = 1.05; L.vignette = .3; }
+    sunLamp.power = 900 * sunK; const L = film.look; L.exposure = lerp(.9, 1.0, warm); L.saturation = lerp(.86, 1.05, warm); doorLamps.forEach(d => d.power = 0);   /* t2: their warm pools on the walls had no source in frame */ mixC(L.shadowTint, '#c4cce8', 1, '#d6d2e6', 1, warm); mixC(L.highTint, '#e8ecf4', 1, '#fff0d8', 1, warm); L.contrast = 1.05; L.vignette = .3; }
   // P1 (= s1 of fix 1/2, kept): the wind of light down the street
   function s1(t, T) { houseShadows(true); for (const p of crowdNear) p.visible = false; FAR.visible = true; G.street.visible = true; G.pool.visible = false; sky.mesh.visible = true; crowdLayer(0); LU.uGold.value = 0; for (const p of lower) p.visible = true; SK.sunDir.value.copy(SUN1); shadowAt(V(0, 3, -24), 62, SUN1);
     const u = (t - T.t0) / (T.c1 - T.t0), sunK = 1, zF = -72 + 30 * (t - T.fr0);   // fix 1: slower, wider (no wall lighting in two frames)
@@ -499,7 +501,7 @@ export async function build(W, H) {
     hemi.color.set('#a8b0c4'); hemi.groundColor.set('#6a5038'); hemi.intensity = lerp(.62, .42, k); sunL.color.set('#ffd29a'); sunL.intensity = lerp(4.2, 4.6, warm);   // skim: more sky fill on the backlit sides (mean 52 → ~75)
     SK.sunColor.value.set('#fff1d4').multiplyScalar(18); SK.sunGlow.value.set('#ffc583').multiplyScalar(1.4); sunLamp.power = 0; frontLamp.power = 0; doorLamps.forEach(d => d.power = 0);
     LU.uRimC.value.set('#ffc078').multiplyScalar(lerp(2.4, 1.4, k)); LU.uFront.value = 1e4; LU.uShade.value = 1; LU.uEdgeK.value = 0; waterU.uWarm.value = .25 + .55 * warm;   // the thin gold rim, stronger while the figures are near
-    const L = film.look; L.exposure = lerp(1.1, 1.22, warm) * lerp(1.38, 1, k); L.saturation = 1.06; L.contrast = 1.1; L.shadowTint.set('#d4d0e4'); L.highTint.set('#fff2dc'); L.vignette = .3;   // skim: +38 % exposure, eased out over the rise
+    const L = film.look; L.exposure = lerp(1.1, 1.22, warm) * lerp(1.68, 1, k); L.saturation = 1.06; L.contrast = 1.1; L.shadowTint.set('#d4d0e4'); L.highTint.set('#fff2dc'); L.vignette = .3;   // skim: +68 % exposure (t2: +38 → +68 with the sun moved to the side), eased out over the rise
     setCam(q.c, q.l, q.fov); film.dofCfg.focus = lerp(14, q.c.distanceTo(PO), k); film.dofCfg.aperture = lerp(.35, .12, k); film.dofCfg.maxCoc = 8;
     setCrowd3(t, T); poseDroneMen(t, T); motes.visible = false; }
   function poseDroneMen(t, T) { const side = V(SDW.z, 0, -SDW.x), yaw = yawTo(SDW.clone().negate());
@@ -526,7 +528,11 @@ export async function build(W, H) {
   function blit(ctx) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(film.canvas, 0, 0, W, H); ctx.restore(); }
   const shotAt = (t, T) => T.shots.find(s => t >= s[1] && t < s[2]) || (t < T.shots[0][1] ? T.shots[0] : T.shots[T.shots.length - 1]);
   // motion blur while the drone is fast: sub-frames over a 180° shutter, averaged (every sub-frame is a pure function of its own time)
-  const blurN = (nm, t, T) => nm !== 'p4' ? 1 : t < T.rise[1] - .25 ? 6 : t < T.rise[1] + .2 ? 3 : 1;
+  // t2: the sample count follows the image's own motion over the shutter (camera travel against the nearest ground, plus turning and zoom),
+  // ≤ 2.5 px between sub-frames — the rise no longer shows stepped copies (it had 6 sub-frames for up to ~80 px of motion)
+  const blurN = (nm, t, T) => { if (nm !== 'p4') return 1; const a = P4C(t - 1 / 120, T), b = P4C(t + 1 / 120, T), f = H / 2 / Math.tan(b.fov * D2R / 2);
+    const da = a.l.clone().sub(a.c).normalize(), db = b.l.clone().sub(b.c).normalize(), px = f * (a.c.distanceTo(b.c) / Math.max(2, b.c.y * 1.1) + Math.acos(Math.min(1, da.dot(db)))) + H / 2 * Math.abs(a.fov - b.fov) / b.fov;
+    return Math.max(1, Math.min(32, Math.ceil(px / 2.5))); };
   function draw(ctx, t, T) {
     const nm = shotAt(t, T)[0], n = blurN(nm, t, T);
     if (n === 1) { render(nm, t, T); blit(ctx); }

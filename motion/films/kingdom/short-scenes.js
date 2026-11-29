@@ -383,10 +383,12 @@ export async function build(W, H, opt = {}) {
   //   floor as a parallelogram wedge running diagonally to the right, ending above the caption band. The shaft in the air is faint. Dolly in.
   // Shot 2 (p2 → end): the courtyard wall in the sun, shadows only (see the header).
   const RM = { XL: -2.7, XR: 2.9, ZB: 3.6, YC: 2.7, door: [-1.62, -.82, 1.9], b0: [60, 0, 60], b1: [61, .45, 61], zc: 60, slit: [60, 61, 60, 61], niche: [60, 61, 60, 61] };
-  { const a = 50 * Math.PI / 180, e = 45 * Math.PI / 180; RM.sun = [Math.sin(a) * Math.cos(e), -Math.sin(e), -Math.cos(a) * Math.cos(e)]; }   // the light's travel: in through the door, down, to the right and toward us
+  const CASTER = (typeof location !== 'undefined' && (location.search.match(/[?&]caster=([abc])/) || [])[1]) || 'a';   // a / b: the wall cut (below); c: the door shot all through, she herself in it
+  { const a = (CASTER === 'c' ? 68 : 50) * Math.PI / 180, e = (CASTER === 'c' ? 28 : 45) * Math.PI / 180; RM.sun = [Math.sin(a) * Math.cos(e), -Math.sin(e), -Math.cos(a) * Math.cos(e)]; }   // the light's travel: in through the door, down, to the right and toward us
   const R1 = { O: [.7, .5, .85], target: [-.45, .5, RM.ZB], pitch: -4 * Math.PI / 180, F: 1150 };   // floor-height lens, 35° off the door's axis (probe: wedge 1046–1272 px, door x 166–415)
   R1.yaw = Math.atan2(R1.target[0] - R1.O[0], R1.target[2] - R1.O[2]);
-  function camRoomAt(t, T) { const u = clamp((t - T.room[0]) / (T.p2 - T.room[0])), d = .2 * (.3 * u + .7 * sine(u));   // dolly in (already moving at the cut in)
+  function camRoomAt(t, T) { if (CASTER === 'c') { const u = clamp((t - T.room[0]) / (T.room[1] - T.room[0])); return { ...camC(C1.dolly * (.3 * u + .7 * sine(u))), shot: 1 }; }
+    const u = clamp((t - T.room[0]) / (T.p2 - T.room[0])), d = .2 * (.3 * u + .7 * sine(u));   // dolly in (already moving at the cut in)
     return { O: [R1.O[0] + Math.sin(R1.yaw) * d, R1.O[1], R1.O[2] + Math.cos(R1.yaw) * d], yaw: R1.yaw, pitch: R1.pitch, F: R1.F, shot: t < T.p2 ? 1 : 2 }; }
   const projC = (c, P) => { const vx = P[0] - c.O[0], vy = P[1] - c.O[1], vz = P[2] - c.O[2], cy = Math.cos(c.yaw), sy = Math.sin(c.yaw), x1 = vx * cy - vz * sy, z1 = vx * sy + vz * cy, cp = Math.cos(c.pitch), sp = Math.sin(c.pitch), y2 = vy * cp - z1 * sp, z2 = vy * sp + z1 * cp;
     return [VW / 2 + c.F * x1 / z2, VH / 2 - c.F * y2 / z2, c.F / z2]; };
@@ -396,7 +398,7 @@ export async function build(W, H, opt = {}) {
   const reachAt = () => 9;   // test R-A: no light running across the floor — the wedge opens with the door, as parallel light does
   const MOTES_R = Array.from({ length: 70 }, (_, i) => { const r = rngOf(331 + i * 17); r(); return [r(), r(), r(), r() * TAU, .4 + .6 * r()]; });
   function roomFrame(t, T) {
-    if (t >= T.p2) return wallFrame(t, T);
+    if (t >= T.p2 && CASTER !== 'c') return wallFrame(t, T);
     const c = camRoomAt(t, T), open = openAt(t, T), reach = reachAt(t, T);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, VW, VH); gl.disable(gl.BLEND); gl.useProgram(PR.p);
     const u1 = (n, v) => gl.uniform1f(PR.u(n), v), u3 = (n, v) => gl.uniform3f(PR.u(n), v[0], v[1], v[2]);
@@ -414,18 +416,49 @@ export async function build(W, H, opt = {}) {
       const k = doorLightJS(P, open, reach); if (k <= .01) continue; const q = projC(c, P); if (q[2] <= 0) continue; const df = 1.3 + Math.abs(q[2] - 300) * .004, al = .22 * br * k;
       const gr = o.createRadialGradient(q[0], q[1], 0, q[0], q[1], df * 2.2); gr.addColorStop(0, `rgba(255,232,186,${al})`); gr.addColorStop(1, 'rgba(255,232,186,0)'); o.fillStyle = gr; o.fillRect(q[0] - df * 2.2, q[1] - df * 2.2, df * 4.4, df * 4.4); }
     o.restore();
+    if (CASTER === 'c') herC(t, T, c, open);
     bloom(o, .3, 'brightness(.5) contrast(2.8)'); grain(o, .1);
     return { c, open, reach };
   }
-  const RA = { sunI: 2.0, haze: .05, gain: 1.75 };   // shot 1 exposure (lighting: wedge 180–200, walls 12–25, the shaft only +15–25 over the room)
+  const RA = { sunI: 2.0, haze: .05, gain: 1.75 };
+  // ---- caster c (관리자 2026-11-29 "계속", (나-1) 문빛 속 먼 실루엣): no wall cut. The door shot runs the whole window; she is there herself, a small
+  //   backlit figure far in at the wedge's end (≈20 % of the frame), seated; she rises on 「일어나」 (1.4 s) and carries the jar out through the light to
+  //   the door on 「손님들을 섬겼습니다」. Her shadow lies on the lit floor from her feet, away from the door (sun az 68°, el 28°: the wedge runs out along the
+  //   back wall, so her walk to the door crosses the frame; lens 1.0 m, pitch −7°, so the wedge and her shadow show on the floor). She is a billboard (the 2D figure of the wall cut) set on the floor path; the path is
+  //   paced so her planted feet stay put on screen. Silhouette and rim light only. No hand (it would not sit naturally here).
+  const C1 = { O: [2.3, 1.0, -1.6], target: [-.3, 1.0, RM.ZB], pitch: -7 * Math.PI / 180, F: 1150, dolly: .7 };
+  C1.yaw = Math.atan2(C1.target[0] - C1.O[0], C1.target[2] - C1.O[2]);
+  const camC = d => ({ O: [C1.O[0] + Math.sin(C1.yaw) * d, C1.O[1], C1.O[2] + Math.cos(C1.yaw) * d], yaw: C1.yaw, pitch: C1.pitch, F: C1.F });
+  const SUNH = (() => { const h = Math.hypot(RM.sun[0], RM.sun[2]); return [RM.sun[0] / h, RM.sun[2] / h]; })();
+  const SEATC = [-1.22 + SUNH[0] * 1.4, 0, RM.ZB + SUNH[1] * 1.4];
+  const PATHC = (() => { const v = [-1.22 - SEATC[0], RM.ZB - SEATC[2]], l = Math.hypot(v[0], v[1]); return [v[0] / l, 0, v[1] / l]; })();
+  const atU = u => [SEATC[0] + PATHC[0] * u, 0, SEATC[2] + PATHC[2] * u];
+  const US = (() => { const c = camC(C1.dolly * .5), tab = [0]; let u = 0; for (let i = 1; i <= 400; i++) { const p = projC(c, atU(u)), q = projC(c, atU(u + .01)); u += .01 * p[2] / Math.max(1, Math.abs(q[0] - p[0]) / .01); tab.push(u); } return tab; })();   // u(s), s = i / 100
+  const ULIM = Math.hypot(-1.22 - SEATC[0], RM.ZB - SEATC[2]) - .12, uOfS = s => { const x = clamp(s * 100, 0, 399.99), i = Math.floor(x); return Math.min(ULIM, lerp(US[i], US[i + 1], x - i)); };   // she ends on the threshold, against the doorway's light (crossing it would pop the jar out behind the jamb)
+  const TC = T => ({ ...T, lift: [T.p3 - 2.3, T.p3 - 1.9], rise: [T.p3 - 1.7, T.p3 - .3], walk0: T.p3 - .3, let: [1e9, 1e9], clasp: 1e9 });
+  function herC(t, T, c, open) { const Tc = TC(T), J = poseRA(t, Tc), s = J.s || 0, W = atU(uOfS(s)), add3 = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+    const Rw = [Math.cos(c.yaw), 0, -Math.sin(c.yaw)], aff = (P0, Px, Py) => [Px[0] - P0[0], Px[1] - P0[1], Py[0] - P0[0], Py[1] - P0[1], P0[0], P0[1]], p0 = projC(c, W), px = projC(c, add3(W, Rw));
+    const body = aff(p0, px, projC(c, add3(W, [0, 1, 0]))), shad = aff(p0, px, projC(c, add3(W, RM.sun, 1 / -RM.sun[1]))), lit = ss(.0, .35, open);
+    const fig = (g, M) => { g.setTransform(...M); g.translate(s - WK.x0, 0); womanRA(g, J, 'body'); womanRA(g, J, 'veil'); };
+    // her shadow on the lit floor (only inside the door's wedge, which opens with the door)
+    if (lit > 0) { const d = RM.door, k = 1 / -RM.sun[1], xf = lerp(d[1], d[0], open), fl = (x, h) => projC(c, [x + RM.sun[0] * h * k, 0, RM.ZB + RM.sun[2] * h * k]);
+      const poly = [fl(xf, 0), fl(d[1], 0), fl(d[1], d[2]), fl(xf, d[2])];
+      tcx.setTransform(1, 0, 0, 1, 0, 0); tcx.globalCompositeOperation = 'source-over'; tcx.clearRect(0, 0, VW, VH); tcx.fillStyle = '#000'; fig(tcx, shad);
+      tcx.setTransform(1, 0, 0, 1, 0, 0); tcx.globalCompositeOperation = 'source-in'; tcx.fillStyle = 'rgb(58,44,34)'; tcx.fillRect(0, 0, VW, VH); tcx.globalCompositeOperation = 'source-over';
+      o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.beginPath(); poly.forEach((q, i) => i ? o.lineTo(q[0], q[1]) : o.moveTo(q[0], q[1])); o.closePath(); o.clip();
+      o.globalCompositeOperation = 'multiply'; o.filter = 'blur(1.4px)'; o.globalAlpha = .85 * lit; o.drawImage(tC, 0, 0); o.restore(); }
+    // her body: a dark silhouette with a warm rim from the door's side; seen only through the doorway once she is past it
+    const kl = doorLightJS([W[0], 1.1, W[2]], open, 9), rimA = (.25 + .65 * kl) * lit;
+    o.save(); if (W[2] > RM.ZB - .05) { const d = RM.door, q = [[d[0], 0], [d[1], 0], [d[1], d[2]], [d[0], d[2]]].map(([x, y]) => projC(c, [x, y, RM.ZB])); o.setTransform(1, 0, 0, 1, 0, 0); o.beginPath(); q.forEach((p, i) => i ? o.lineTo(p[0], p[1]) : o.moveTo(p[0], p[1])); o.closePath(); o.clip(); }
+    mass(o, [540, 960, 1], g => fig(g, body), { fill: '#0b0907', blur: .6, rim: { c: 'rgb(255,214,160)', dx: 2, dy: 1, a: rimA, blur: 1 } }); o.restore();
+    return { J, W }; }   // shot 1 exposure (lighting: wedge 180–200, walls 12–25, the shaft only +15–25 over the room)
 
   // ---- shot 2: the courtyard wall (bw-rooster-b.js's method). The wall is baked once; the shadows are drawn each frame into a mask in wall
   // space (metres, y up: the canvas is set to that) and read back through a penumbra in the shader.
-  const NOHAND = typeof location !== 'undefined' && /[?&]nohand=1/.test(location.search);
+  const NOHAND = CASTER === 'c' || (typeof location !== 'undefined' && /[?&]nohand=1/.test(location.search));
   // shadow-has-caster (rules.json, 관리자 2026-11-28 "그림자가 있는데 사람은 없다"): ?caster=a — the frame tight on the wall, no ground: her shadow's feet on the
   // frame's bottom edge (she stands in front of the wall, out of frame toward us), a lower grazing sun; ?caster=b — the R-A frame, and her own body near us
   // at the right (sun-side) edge as a dark, cut, out-of-focus silhouette moving with her shadow.
-  const CASTER = (typeof location !== 'undefined' && (location.search.match(/[?&]caster=([ab])/) || [])[1]) || 'a';
   const CW = { x0: -1.95, x1: 1.2, y0: -1.3, y1: 2.8, ppm: CASTER === 'a' ? 560 : 400 }; CW.w = Math.round((CW.x1 - CW.x0) * CW.ppm); CW.h = Math.round((CW.y1 - CW.y0) * CW.ppm);
   const K2 = 560, CY0 = (1290 - VH / 2) / K2;   // px per metre at zoom 1; the wall's foot at y 1290 (the caption band lies over the yard's ground)
   const PCB = prog(COURT_BAKE), PCW = prog(COURT);
@@ -475,7 +508,7 @@ export async function build(W, H, opt = {}) {
     g.save(); g.translate(W[0], W[1]); g.rotate(ang); shape(g); g.restore(); }
 
   // ---- the action (all from beats: T.hand, T.lift, T.clasp, T.rise, T.let, T.walk0; the jar's grab is where her walk reaches it)
-  const WK = { Ls: .28, v: .48, x0: .22 }, JAR0 = [-.12, .205], FEET0 = [.17, .25], FEETS = [-.02, .07];
+  const WK = { Ls: .28, v: CASTER === 'c' ? .4 : .48, x0: .22 }, JAR0 = [-.12, .205], FEET0 = [.17, .25], FEETS = [-.02, .07];
   const lerp2 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
   const hermite2 = (keys, x) => [hermite(keys.map(q => [q[0], q[1][0]]), x), hermite(keys.map(q => [q[0], q[1][1]]), x)];
   const CLASP = [[0, [.7, .84]], [.5, [.6, 1.06]], [1, [.62, 1.3]]];   // fix: the hands meet above the caption band   // her hand in His through the rise (kept within ~.45 m of the right edge)

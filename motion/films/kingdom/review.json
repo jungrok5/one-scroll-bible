@@ -2104,6 +2104,13 @@
    "said": "아니 나머지 영상말고 지금 우리 만들고 있는 영상(예루살렘 오순절 장모 맞지?)들만 신경쓰면됨 빌라도앞은 딱 봐도 이해되지 버그같아 보이지 않아",
    "status": "open",
    "round": 7
+  },
+  {
+   "at": "2026-11-29 09:10 KST",
+   "who": "관리자",
+   "said": "장모방 영상을 줬나? 계속",
+   "status": "open",
+   "round": 7
   }
  ],
  "process_changes": [
@@ -3886,6 +3893,123 @@
      "severity": "MINOR",
      "status": "open",
      "what": "방→종이 벽 다른 세계, 위쪽 검은 띠"
+    }
+   ]
+  },
+  "t4-jerusalem": {
+   "video": "motion/out/review/sample-r10-jerusalem-720.mp4",
+   "at": "2026-11-29",
+   "note": "v5 폐허 움직임 — 고치면 통과",
+   "issues": [
+    {
+     "t": "22.25–27",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "폐허가 회색 상자·뜬 판, 미완성 모형 같음"
+    },
+    {
+     "t": "22.25–27",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "연기 밑동에 불 없음(위에서 늘어진 줄)"
+    },
+    {
+     "t": "9.75",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "무리가 한 컷에 사라짐"
+    },
+    {
+     "t": "0–9.5",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "무리 체스말 모양"
+    },
+    {
+     "t": "36.75–37.5",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "성 그림자 안인데 자기 그림자 남음"
+    },
+    {
+     "t": "32.5–40.5",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "인물 8초 정지(해·그림자는 움직임)"
+    },
+    {
+     "t": "전체",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "성전 무늬 없는 상자"
+    }
+   ]
+  },
+  "t4-pentecost": {
+   "video": "motion/out/review/sample-r10-pentecost-720.mp4",
+   "at": "2026-11-29",
+   "note": "솟구침 흐림 고침 — 불합격 판정(드론 근접 마네킹·항공 말뚝; 시험 A부터 있던 것)",
+   "issues": [
+    {
+     "t": "9.0–12.5",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "가까운 군중 머리 수건 없는 매끈한 마네킹, 막대 팔"
+    },
+    {
+     "t": "13.0–15.75",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "항공 사람들 말뚝·체스말"
+    },
+    {
+     "t": "13.5–15.75",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "초록 각진 덤불"
+    },
+    {
+     "t": "0–3",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "위쪽 흰 세로줄"
+    }
+   ]
+  },
+  "t4-room-c": {
+   "video": "motion/out/review/sample-r10-shorts-room-c-720.mp4",
+   "at": "2026-11-29",
+   "note": "(나-1) 문빛 속 실루엣 — 고치면 통과",
+   "issues": [
+    {
+     "t": "0.5–1.0",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "아무도 없이 문이 저절로 열림"
+    },
+    {
+     "t": "1.0–7.9",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "빛줄기 안인데 여인 그림자 없음"
+    },
+    {
+     "t": "전체",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "평면 검정+흰 테두리 스티커 같음"
+    },
+    {
+     "t": "6.0–6.2",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "물동이 0.2초에 어깨로 튐, 몸과 뭉침"
+    },
+    {
+     "t": "4.1–4.8",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "일어섬 0.7초"
     }
    ]
   }

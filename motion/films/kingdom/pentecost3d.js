@@ -65,11 +65,13 @@ const PO = V(0, 0, 640), PSI = 14 * D2R, NR = 6, A0 = 7.4, B0 = 4.1, DR = .85, S
 // leans down-right toward the lens in both shots, as in P3 (still from each man's feet, still beyond the pool)
 const SUN_EL = 15, SUN_AZ = -32, SUN3 = V(Math.sin(SUN_AZ * D2R) * Math.cos(SUN_EL * D2R), Math.sin(SUN_EL * D2R), -Math.cos(SUN_AZ * D2R) * Math.cos(SUN_EL * D2R));
 
+const P3_PUSH = 1.8, P3_D = 15.6, P3_FGPOS = () => V(1.3, 0, 34 - P3_D - .96);   // t6: the man whose back hides the cut — 0.96 m ahead of the lens at the cut
 export function beats(B) {
   const T = { ...B }, c1 = B.N170b, c2 = B.N172, end = B.N173;
-  T.shots = [['s1', B.N170, c1], ['p3', c1, c2], ['p4', c2, end]];   // 10-3 test: P2 removed, P3 lengthened
+  T.cut = c2 + .3;                              // t5: the hidden cut, inside the dark of one man's back (the drone's opening .3 s shorter; the rise untouched)
+  T.shots = [['s1', B.N170, c1], ['p3', c1, T.cut], ['p4', T.cut, end]];   // 10-3 test: P2 removed, P3 lengthened
   T.t0 = B.N170; T.c1 = c1; T.p3 = c1; T.c2 = c2; T.c2b = B.N172b ?? c2 + 3.6; T.end = end;
-  T.push = [c2 - .6, c2];                       // P3's last 0.6 s: the push into the drone
+  T.push = [T.cut - P3_PUSH, T.cut];            // t6: P3's last 1.8 s — the glide over the crowd into one man's back
   T.rise = [T.c2b + .1, T.c2b + 2.1];           // 「사람을 취하리라던」: the drone rises (2 s, ease in-out) …
   T.land = T.rise[1];                           // … and lands on the first-draft framing at 「말씀대로」
   T.sun = [B.N170 + .05, B.N170 + 1.0];        // the sun comes out of the cloud
@@ -266,7 +268,7 @@ export async function build(W, H) {
   const crowdLayer = n => { if (n === crowdL) return; crowdL = n; for (const p of crowd) { p.userData.lay = undefined; p.traverse(o => o.layers.set(n)); } };
   // t3 (rule 'men read as men'): the drone passes these men at 3–25 m — a tied head cloth with a LEVEL TOP falling to the shoulders, a cord
   // round it, BROAD LEVEL SHOULDERS (a yoke of the cloth), full sleeves; backlit: the gold rim on the head cloth and shoulders only
-  const dRobes = robeCols.map((c, i) => patch(K.std(new THREE.Color(c).multiplyScalar(.42), { roughness: .95, side: THREE.DoubleSide }), 'dr' + i, { rim: .15 })), dCloths = mantleCols.map((c, i) => patch(K.std(new THREE.Color(c).multiplyScalar(.3), { roughness: .95, side: THREE.DoubleSide }), 'dc' + i, { rim: 1.8 }));
+  const dRobes = robeCols.map((c, i) => patch(K.std(new THREE.Color(c).multiplyScalar(.42), { roughness: .95, side: THREE.DoubleSide }), 'dr' + i, { rim: .08 })).concat(robeCols.map((c, i) => patch(K.std(new THREE.Color(c).multiplyScalar(.28), { roughness: .95, side: THREE.DoubleSide }), 'dr2' + i, { rim: .08 }))), dCloths = mantleCols.map((c, i) => patch(K.std(new THREE.Color(c).multiplyScalar(.2), { roughness: .95, side: THREE.DoubleSide }), 'dc' + i, { rim: .3 }));   // t5: dark silhouettes, no bright crown
   function flatHead(g, m) { const U = g.userData, s = U.s, n = U.neck; n.children.slice(1).forEach(o => n.remove(o));
     const mk = (geo, mt) => { const o = new THREE.Mesh(geo, mt); o.castShadow = o.receiveShadow = true; n.add(o); return o; };
     mk(new THREE.CylinderGeometry(.056 * s, .07 * s, .17 * s, 12), legM).position.set(0, -.005 * s, .012 * s);
@@ -274,7 +276,7 @@ export async function build(W, H) {
     const cd = mk(new THREE.TorusGeometry(.154 * s, .016 * s, 6, 28), ropeM); cd.rotation.x = Math.PI / 2; cd.position.set(0, .195 * s, .03 * s); cd.scale.set(.95, 1.03, 1);
     const fall = mk(new THREE.LatheGeometry([[.152, .2], [.154, .15], [.155, .08], [.162, .02], [.196, -.045], [.242, -.088]].map(([r, y]) => new THREE.Vector2(r * s, y * s)), 26, Math.PI + .78, Math.PI * 2 - 1.56), m); fall.position.z = .03 * s; fall.scale.z = .92;   // open only at the face
     const bd = mk(new THREE.SphereGeometry(.066 * s, 12, 9), hairM); bd.position.set(0, .052 * s, -.07 * s); bd.scale.set(.92, 1.18, .78); }
-  function droneMan(r) { const cl = dCloths[(r() * dCloths.length) | 0], p = P.robeMan({ mat: dRobes[(r() * dRobes.length) | 0], cloth: cl, face: faceM, h: 1.66 + r() * .16, head: 'cloth', broad: 1.12 + r() * .1 }), U = p.userData;
+  function droneMan(r) { const cl = dCloths[(r() * dCloths.length) | 0], p = P.robeMan({ mat: dRobes[(r() * dRobes.length) | 0], cloth: cl, face: faceM, h: 1.75 * (.92 + r() * .16), head: 'cloth', broad: 1.04 + r() * .2 }), U = p.userData; U.lean = (r() - .5) * .12; U.dev = (r() - .5) * .52;   // t5: height ±8 %, build, lean, heading ±15°
     flatHead(p, cl); dressMan(p, { hem: .88 + r() * .08, flare: .92 }); U.legs.forEach(L => { L.shin.material = legM; L.foot.material = legM; });
     const yk = new THREE.Mesh(new THREE.SphereGeometry(.17 * U.s, 18, 10), cl); yk.scale.set(1.85 * 1.12, .42, .95); yk.position.y = U.torsoH - .035 * U.s; yk.castShadow = yk.receiveShadow = true; U.upper.add(yk);   // the yoke: level shoulders 0.64 m
     U.arms.forEach(A => { A.up.scale.set(1.45, 1, 1.45); A.fo.scale.set(1.1, 1, 1.1); }); U.ph = r(); return p; }
@@ -289,6 +291,9 @@ export async function build(W, H) {
   const crowdNear = []; { const r = rng(1703); for (let i = 0; i < 900 && crowdNear.length < 70; i++) { const z = -29 + r() * 31, x = (r() * 2 - 1) * (halfW(z) - .5);
       if (crowdNear.some(q => Math.hypot(q.position.x - x, q.position.z - z) < 1.05)) continue;
       const p = man(r); p.position.set(x, gY(z), z); p.rotation.y = yawTo(PETER.clone().sub(p.position)) + (r() - .5) * .35; p.visible = false; G.street.add(p); crowdNear.push(p); } }
+  const fgMan = droneMan(rng(6061)); fgMan.position.copy(P3_FGPOS()); fgMan.rotation.y = Math.PI * .03; fgMan.visible = false; G.street.add(fgMan);   // whose back hides the cut
+  // t6: a few more men at the crowd's back fringe round him, off the lens's path
+  const fringe = [[-2.7, 15.2], [-1.3, 19.6], [3.4, 16.2], [4.4, 20.4], [-3.8, 21.4], [2.6, 13.4]].map(([x, z], i) => { const p = droneMan(rng(6100 + i)); p.position.set(x, 0, z); p.rotation.y = (hsh(i, 5) - .5) * .4; p.visible = false; G.street.add(p); return p; });
   // the lower street (s1): three walkers going up toward the square, two men at their doors, one more far up
   const lower = []; { const r = rng(331);
     for (const [x, z, kind, ry] of [[-1.3, 3.4, 'walk', 0], [1.5, 1.2, 'walk', 0], [.3, -4.5, 'walk', 0], [-3.1, 6.8, 'stand', -1.2], [3.2, -1.5, 'stand', 1.6], [-2.6, -12, 'stand', -.6], [2.2, -18, 'walk', 0]]) {
@@ -344,7 +349,7 @@ export async function build(W, H) {
         { vec2 q = vWL.xy; float n = fbm(q * .9 + vec2(uT * .12, -uT * .08)), g = vnoise(q * 3.3 + vec2(-uT * .5, uT * .35));
           float rr = 0.; for (int i = 0; i < ${NRIP}; i++){ vec4 R = uRip[i]; float a = uT - R.z; if (a < 0. || a > 3.2) continue; float d = length(q - R.xy), w = a * 1.05 + .15; rr += R.w * exp(-pow((d - w) / (.12 + a * .1), 2.)) * pow(1. - a / 3.2, 2.) * .32 * smoothstep(0., .45, a); }
           vec3 sky = mix(vec3(.42, .5, .55), vec3(1., .84, .58), uWarm);
-          float g2 = vnoise(q * 8.3 + vec2(uT * .9, -uT * .6)), far = smoothstep(-4., 4., q.y), gl = smoothstep(.6, .78, g * g2) * (.15 + 1.2 * far);   // sparse glints, more toward the sun
+          float g2 = vnoise(q * 8.3 + vec2(uT * .9, -uT * .6)), far = smoothstep(-1., 5., dot(q, vec2(-.31, .95))), gl = smoothstep(.72, .86, g * g2) * far * far * .8;   // t5: few glints, only on the sun's side (the sun at −32°, seen in the pool's frame)
           wGlow = sky * (.012 + .016 * n) + vec3(1., .82, .52) * (gl * .9 + rr * .4 + far * .035 * (.6 + .4 * n)) * (.7 + uWarm * .6);
           wDir = reflectedLight.directDiffuse; }`)
       .replace('#include <opaque_fragment>', `outgoingLight = vec3(.006, .024, .024) + wDir * .25 + wGlow;
@@ -397,13 +402,16 @@ export async function build(W, H) {
     for (let i = 0; i < 4; i++) { const th = r() * 6.283, k = NR + 2 + r() * 8, [x, z] = seP(A0 + k * DR, B0 + k * DR, th); blobs.push({ x, z, rad: 1.4 + r(), w: .35 }); }
     const QTH = [STR[1] - .55, STR[1] + .05, STR[1] + .6], QP = [];
     for (const q0 of QTH) for (let sA = NR + 1.6, k = 0; sA > -.9; sA -= .74, k++) { const th = q0 + .05 * Math.sin(k * 1.3 + q0 * 5), [x, z] = seP(A0 + sA * DR, B0 + sA * DR, th); QP.push({ x: x + (r() - .5) * .1, z: z + (r() - .5) * .1, ring: sA < 0 ? -1 : Math.floor(sA), q: true }); }
-    for (let gx = -46; gx <= 46; gx += .58) for (let gz = -42; gz <= 42; gz += .58) {
-      const x = gx + (r() - .5) * .5, z = gz + (r() - .5) * .5, sr = ringS(x, z); if (sr < 1.4) continue;   // only the queues reach the water
-      if (Math.pow(Math.abs(x) / (PLA + 1.2), 4) + Math.pow(Math.abs(z) / (PLB + 1.2), 4) > 1 && distStreet(x, z) > 3.5) continue;   // not inside the houses
-      let d = .03 + .22 * side(x, z) * (sr < NR + 1 ? 1 : .4); for (const c of blobs) d += c.w * Math.exp(-((x - c.x) * (x - c.x) + (z - c.z) * (z - c.z)) / (c.rad * c.rad));
-      if (hn(x, z, .25, 4.1) < .3) d *= .1;   // gaps between the groups
-      if (r() > Math.min(.88, d) || near(x, z, QP, 1.3) || near(x, z, slots, .54)) continue;
-      slots.push({ x, z, ring: Math.floor(sr), q: false }); }
+    // t5: people come in groups — knots of 2–14 packed shoulder to shoulder (0.4–0.55 m), different sizes, gaps between the knots; few lone men
+    // on the steps and the upper square; the front edge toward the water ragged (only the queues reach it)
+    const outsideHouses = (x, z) => Math.pow(Math.abs(x) / (PLA + 1.2), 4) + Math.pow(Math.abs(z) / (PLB + 1.2), 4) > 1 && distStreet(x, z) > 3.5;
+    const okAt = (x, z) => { const sr = ringS(x, z); return sr < 1.0 + 2.2 * hn(x, z, .8, 2.7) || outsideHouses(x, z) ? null : sr; };
+    const dens = (x, z, sr) => { let d = .01 + .08 * side(x, z) * (sr < NR + 1 ? 1 : .4); for (const c of blobs) d += c.w * Math.exp(-((x - c.x) * (x - c.x) + (z - c.z) * (z - c.z)) / (c.rad * c.rad)); return hn(x, z, .25, 4.1) < .3 ? d * .1 : d; };
+    for (let gx = -46; gx <= 46; gx += 1.9) for (let gz = -42; gz <= 42; gz += 1.9) {
+      const cx = gx + (r() - .5) * 1.7, cz = gz + (r() - .5) * 1.7, sr = okAt(cx, cz); if (sr == null) continue; const d = dens(cx, cz, sr); if (r() > Math.min(.95, d * 1.05)) continue;
+      const n = 1 + Math.floor(r() * Math.min(14, 2 + d * 13));
+      for (let k = 0, tr = 0; k < n && tr < n * 10; tr++) { const an = r() * 6.283, rr = Math.sqrt(r()) * (.2 + .3 * Math.sqrt(n)), x = cx + Math.cos(an) * rr, z = cz + Math.sin(an) * rr, s2 = okAt(x, z);
+        if (s2 == null || near(x, z, QP, 1.1) || near(x, z, slots, .4 + r() * .15)) continue; slots.push({ x, z, ring: Math.floor(s2), q: false, sc: .9 + r() * .2, sw: .85 + r() * .3 }); k++; } }
     slots.push(...QP);
     // who arrives when: the queues and the water's edge first, then from the bottom up, loosely; about a third are there when the shot begins
     slots.forEach(s => s.o = (s.q ? 0 : Math.max(0, ringS(s.x, s.z)) * .55 + 1.2) + r() * 2.6);
@@ -442,16 +450,18 @@ export async function build(W, H) {
       if (p.ring < 0 && dRem > 0) y = Math.max(YF, groundAt(x, z));
       if (p.late && p.st === STR[1]) y = -60;   // 10-3 test: STR[1] is walked by droneMen (below)
       const sw = sway * Math.sin(t * 5.6 * (p.v / 1.3) + p.ph * 6.283) * .035 * ss(0, .6, dRem);
-      m4.compose(V(x, y, z), q4.setFromEuler(e4.set(0, yaw, sw, 'YXZ')), one); bodyI.setMatrixAt(i, m4); headI.setMatrixAt(i, m4); });
+      const sv = p.sw ? V(p.sw, p.sc, p.sw) : V(.88 + .24 * hsh(i, 91), .92 + .16 * hsh(i, 92), .88 + .24 * hsh(i, 91));   // t5: sizes differ
+      m4.compose(V(x, y, z), q4.setFromEuler(e4.set(0, yaw, sw, 'YXZ')), sv); bodyI.setMatrixAt(i, m4); headI.setMatrixAt(i, m4); });
     bodyI.instanceMatrix.needsUpdate = headI.instanceMatrix.needsUpdate = true; ARR = arrived; }
 
 
   // 10-3 test: the drone's street (STR[1], toward the lens) walked by men — the same rig as the square's men in P1/P3 (tied head cloth, broad
   // level shoulders, dark backlit robes with a gold rim), not the first draft's pegs: the drone passes them at 3–25 m. A lane is kept clear
   // under the lens (|lane| ≥ 0.8 m), so they slide past on both sides and nobody passes directly beneath it.
-  const droneMen = []; { const r = rng(5152); for (let i = 0; i < 3000 && droneMen.length < 150; i++) { const e0 = 2 + r() * 70, lane = (r() < .5 ? -1 : 1) * (.8 + r() * 3.8);
-      if (droneMen.some(q => Math.hypot(q.userData.e0 - e0, q.userData.lane - lane) < 1.25)) continue;
-      const p = droneMan(r); p.userData.e0 = e0; p.userData.lane = lane; p.userData.t0 = -r() * 1.1; p.userData.T = 1.05 + r() * .2; G.pool.add(p); droneMen.push(p); } }
+  const droneMen = []; { const r = rng(5153); for (let g = 0; g < 4000 && droneMen.length < 150; g++) { const e0 = 2 + r() * 70, lane = (r() < .5 ? -1 : 1) * (.9 + r() * 3.6), n = 1 + Math.floor(r() * 3);   // t5: twos and threes, uneven gaps
+      for (let k = 0; k < n && droneMen.length < 150; k++) { const e = e0 + (k ? (r() - .5) * 1.5 : 0), l = lane + (k ? (r() - .5) * 1.2 : 0);
+        if (Math.abs(l) < .8 || droneMen.some(q => Math.hypot(q.userData.e0 - e, q.userData.lane - l) < .78)) continue;
+        const p = droneMan(r); p.userData.e0 = e; p.userData.lane = l; p.userData.t0 = -r() * 1.3; p.userData.T = 1.0 + r() * .32; G.pool.add(p); droneMen.push(p); } } }
 
   // ================================================================ poses (s1, p3)
   function posePeter(t, T) { const U = PT.userData, s = U.s, id = P.idle(t, .17, { s }), bowK = 1 - ss(T.bow[0], T.bow[1], t), armK = ss(T.arm[0], T.arm[1], t), fwd = ss(T.fwd[0], T.fwd[1], t);
@@ -477,7 +487,7 @@ export async function build(W, H) {
     mixC(SK.cloudColor.value, '#c8c4c4', .9, '#ffe2c0', 1.1, warm); mixC(SK.cloudShade.value, '#6c6c7c', .7, '#a48a84', .7, warm);
     sunLamp.power = 900 * sunK; const L = film.look; L.exposure = lerp(.9, 1.0, warm); L.saturation = lerp(.86, 1.05, warm); doorLamps.forEach(d => d.power = 0);   /* t2: their warm pools on the walls had no source in frame */ mixC(L.shadowTint, '#c4cce8', 1, '#d6d2e6', 1, warm); mixC(L.highTint, '#e8ecf4', 1, '#fff0d8', 1, warm); L.contrast = 1.05; L.vignette = .3; }
   // P1 (= s1 of fix 1/2, kept): the wind of light down the street
-  function s1(t, T) { houseShadows(true); for (const p of crowdNear) p.visible = false; FAR.visible = true; G.street.visible = true; G.pool.visible = false; sky.mesh.visible = true; crowdLayer(0); LU.uGold.value = 0; for (const p of lower) p.visible = true; SK.sunDir.value.copy(SUN1); shadowAt(V(0, 3, -24), 62, SUN1);
+  function s1(t, T) { houseShadows(true); for (const p of crowdNear) p.visible = false; fgMan.visible = false; for (const p of fringe) p.visible = false; FAR.visible = true; G.street.visible = true; G.pool.visible = false; sky.mesh.visible = true; crowdLayer(0); LU.uGold.value = 0; for (const p of lower) p.visible = true; SK.sunDir.value.copy(SUN1); shadowAt(V(0, 3, -24), 62, SUN1);
     const u = (t - T.t0) / (T.c1 - T.t0), sunK = 1, zF = -72 + 30 * (t - T.fr0);   // fix 1: slower, wider (no wall lighting in two frames)
     const warm = lerp(.3, .85, u); streetLight(warm, sunK); LU.uRimC.value.set('#ffc078').multiplyScalar(1.6);
     LU.uFront.value = zF; LU.uShade.value = .38; LU.uEdgeK.value = 0; LU.uEdgeW.value = 6;   // fix 2: no +60 flash on the near wall LU.uEdgeC.value.set('#ffd8a0');
@@ -489,9 +499,10 @@ export async function build(W, H) {
   // the bright sky; below him the square's men, seen from behind as backlit silhouettes with a rim, their long shadows coming toward the lens
   // from their own feet (shadow-has-caster, 2026-11-28: the invisible casters of test A removed). Telephoto from the foot of the steps, crane up with inertia; in the last
   // 0.6 s the camera pushes forward over the crowd's shadows toward the sun, accelerating to the drone's 7 m/s (same heading, same backlight).
-  const P3C = (t, T) => { const u = clamp((t - T.p3) / (T.c2 - T.p3)), e = u * u * .55 + u * .45, pk = clamp((t - T.push[0]) / (T.push[1] - T.push[0])), pd = .5 * (7 / .6) * Math.pow(pk * .6, 2);
-    const c = V(.9, lerp(1.0, 4.4, e), 34 - pd), fov = (vert ? 19 : 12) * (1 + .12 * pk * pk);
-    return { c, l: V(PETER.x + 1.25, PLAT - 2.3 + lerp(0, 2.3, e) - 1.6 * pk * pk, PETER.z), fov }; };
+  const P3C = (t, T) => { const u = clamp((t - T.p3) / (T.c2 - T.p3)), e = u * u * .55 + u * .45, pk = clamp((t - T.push[0]) / (T.push[1] - T.push[0])), tau = pk * P3_PUSH, a3 = (7 - 2 * P3_D / P3_PUSH) / (P3_PUSH * P3_PUSH), b3 = (P3_D - a3 * P3_PUSH * P3_PUSH * P3_PUSH) / (P3_PUSH * P3_PUSH), pd = a3 * tau * tau * tau + b3 * tau * tau;   // 0 → ≈ 11.6 → 7 m/s (the drone's speed at the cut)
+    const g = ss(0, 1, pk), c = V(lerp(.9, 1.3, g), lerp(lerp(1.8, 4.4, e), 1.62, g), 34 - pd), fov = vert ? 19 : 12;
+    const dC = V(PETER.x + 1.25, PLAT - 2.3 + lerp(0, 2.3, e), PETER.z).sub(c).normalize(), dir = dC.lerp(V(0, -.01, -1).normalize(), ss(.1, .85, pk)).normalize();
+    return { c, l: c.clone().add(dir), fov }; };
   let SUNP3 = null;
   function p3(t, T) { FAR.visible = false; G.street.visible = true; G.pool.visible = false; sky.mesh.visible = true; LU.uGold.value = 0; for (const p of lower) p.visible = false;
     if (!SUNP3) { const q = P3C((T.p3 + T.c2) / 2, T); setCam(q.c, q.l, q.fov); cam.updateMatrixWorld(); const d = V(230 / W * 2 - 1, 1 - 520 / H * 2, .5).unproject(cam).sub(cam.position).normalize(); SUNP3 = d; }   // the sun placed where the plan wants it (x 230, y 520), up-left of him
@@ -503,14 +514,14 @@ export async function build(W, H) {
     const zE = lerp(-50, 30, clamp((t - T.sweep[0]) / (T.sweep[1] - T.sweep[0]))), ek = ss(T.sweep[0], T.sweep[0] + .5, t) * (1 - ss(T.sweep[1] - .5, T.sweep[1], t));
     LU.uFront.value = zE; LU.uShade.value = 1; LU.uEdgeK.value = .22 * ek; LU.uEdgeW.value = 4; LU.uEdgeC.value.set('#ffdcaa');
     frontLamp.pos.set(PETER.x + .4, PLAT + 2.6, PETER.z - 2.5); frontLamp.power = 8; frontLamp.size = 5;
-    const q = P3C(t, T); setCam(q.c, q.l, q.fov); film.dofCfg.focus = q.c.distanceTo(PETER); film.dofCfg.aperture = .9; film.dofCfg.maxCoc = 18;
-    for (const p of crowdNear) p.visible = true;
+    const q = P3C(t, T), pkD = ss(T.push[0] + .2, T.push[1] - .3, t); setCam(q.c, q.l, q.fov); film.dofCfg.focus = lerp(q.c.distanceTo(PETER), Math.max(.8, q.c.distanceTo(fgMan.position) - .1), pkD); film.dofCfg.aperture = .9; film.dofCfg.maxCoc = 18;   // t6: focus pulls onto him
+    for (const p of crowdNear) p.visible = true; fgMan.visible = true; for (const p of fringe) p.visible = true; for (const [i, p] of [fgMan, ...fringe].entries()) { const id = P.idle(t, .3 + i * .17, { s: p.userData.s }); P.pose(p, { ...id, head: [.1, 0] }); }
     posePeter(t, T); poseCrowd(t); poseCrowd(t, true); setMotes(t, 'p3', zE, .5 * ek, 4); motes.visible = true; }
   // P4: the drone. skim (≈ 5 m, 35° down, 7 m/s along STR[1] toward the pool and the sun) → rise on 「사람을 취하리라던」 (2 s, smoothstep: peak
   // ≈ 39 m/s up, curving from the street's axis onto the first draft's) → land on the first-draft framing (38392d88 s3: pitch 52°, D ≈ 70, fov 36)
   // at 「말씀대로」, then a pure crane up (the horizontal distance held, the pitch 52° → 54.5°) with a 4° orbit to the end — no stop, no roll.
   const toW = v => v.clone().applyAxisAngle(V(0, 1, 0), PSI);
-  const SMW = toW(mouth(STR[1])).add(PO), SDW = toW(dirOut(STR[1])), TG4 = PO.clone().add(V(0, -1.2, 7)), LR4 = 70 * Math.cos(52 * D2R), V4 = 7, H4 = 5, PIT4 = 35, FOV4 = vert ? 62 : 44;
+  const SMW = toW(mouth(STR[1])).add(PO), SDW = toW(dirOut(STR[1])), TG4 = PO.clone().add(V(0, -1.2, 7)), LR4 = 70 * Math.cos(52 * D2R), V4 = 7, H4 = 7, PIT4 = 35, FOV4 = vert ? 62 : 44;
   const E_END = (() => { let lo = 0, hi = 150; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2, p = SMW.clone().addScaledVector(SDW, m); if (Math.hypot(p.x - TG4.x, p.z - TG4.z) < LR4) lo = m; else hi = m; } return lo; })();
   const angDir = (yaw, pit) => V(Math.sin(yaw) * Math.cos(pit), -Math.sin(pit), Math.cos(yaw) * Math.cos(pit));
   function P4C(t, T) { const [r0, r1] = T.rise, R = r1 - r0, eR0 = E_END + V4 * R / 2;
@@ -532,13 +543,14 @@ export async function build(W, H) {
     const a = film.atmos; a.color.set('#d8a878').multiplyScalar(.64); a.colorUp.set('#c8b4a0').multiplyScalar(.58); a.density = .0026; a.falloff = .012; a.base = 0; a.start = 30; a.scatter = .8; a.anisotropy = .7; a.phaseMix = .8; a.max = 2000;
     hemi.color.set('#a8b0c4'); hemi.groundColor.set('#6a5038'); hemi.intensity = lerp(.62, .42, k); sunL.color.set('#ffd29a'); sunL.intensity = lerp(4.2, 4.6, warm);   // skim: more sky fill on the backlit sides (mean 52 → ~75)
     SK.sunColor.value.set('#fff1d4').multiplyScalar(18); SK.sunGlow.value.set('#ffc583').multiplyScalar(1.4); sunLamp.power = 0; frontLamp.power = 0; doorLamps.forEach(d => d.power = 0);
-    LU.uRimC.value.set('#ffc078').multiplyScalar(lerp(2.4, 1.4, k)); LU.uFront.value = 1e4; LU.uShade.value = 1; LU.uEdgeK.value = 0; waterU.uWarm.value = .25 + .55 * warm;   // the thin gold rim, stronger while the figures are near
+    LU.uRimC.value.set('#ffc078').multiplyScalar(lerp(1.0, 1.4, k)); LU.uFront.value = 1e4; LU.uShade.value = 1; LU.uEdgeK.value = 0; waterU.uWarm.value = .25 + .55 * warm;   // the thin gold rim, stronger while the figures are near
     const L = film.look; L.exposure = lerp(1.1, 1.22, warm) * lerp(1.9, 1.14, k); L.saturation = 1.06; L.contrast = 1.1; L.shadowTint.set('#d4d0e4'); L.highTint.set('#fff2dc'); L.vignette = .3;   // skim: +90 % exposure, the aerial +14 % (t4: the crowd massed on the near side darkened the frame) (t2: +38 → +90 with the sun moved to the side), eased out over the rise
     setCam(q.c, q.l, q.fov); film.dofCfg.focus = lerp(14, q.c.distanceTo(PO), k); film.dofCfg.aperture = lerp(.35, .12, k); film.dofCfg.maxCoc = 8;
     setCrowd3(t, T); poseDroneMen(t, T); motes.visible = false; }
   function poseDroneMen(t, T) { const side = V(SDW.z, 0, -SDW.x), yaw = yawTo(SDW.clone().negate());
     for (const p of droneMen) { const U = p.userData, o = { T: U.T, L: .55 }, w = P.walk(p, t, T.c2 + U.t0 - 2, o), d0 = P.walk(p, T.c2, T.c2 + U.t0 - 2, o).dist, e = U.e0 - (w.dist - d0);
-      p.position.copy(SMW).addScaledVector(SDW, e).addScaledVector(side, U.lane); p.position.y = 0; p.rotation.y = yaw; P.pose(p, { ...w, head: [.06, 0] }); } }
+      const D = w.dist - d0, dir = SDW.clone().multiplyScalar(-Math.cos(U.dev)).addScaledVector(side, Math.sin(U.dev));
+      p.position.copy(SMW).addScaledVector(SDW, U.e0 - D * Math.cos(U.dev)).addScaledVector(side, U.lane + D * Math.sin(U.dev)); p.position.y = 0; p.rotation.y = yawTo(dir); P.pose(p, { ...w, lean: (w.lean || 0) + U.lean, head: [.06, 0] }); } }
   const STAGE = { s1, p3, p4 };
   const tmpV = V();
   function render(name, t, T) { LU.uT.value = t; waterU.uT.value = t; STAGE[name](t, T); cam.updateMatrixWorld();
@@ -568,11 +580,15 @@ export async function build(W, H) {
   function draw(ctx, t, T) {
     const nm = shotAt(t, T)[0], n = blurN(nm, t, T);
     if (n === 1) { render(nm, t, T); blit(ctx); }
-    else for (let i = 0; i < n; i++) { const ti = Math.max(T.c2, t + (i / (n - 1) - .5) / 60); render(nm, ti, T); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1 / (i + 1); ctx.drawImage(film.canvas, 0, 0, W, H); ctx.restore(); }
+    else for (let i = 0; i < n; i++) { const ti = Math.max(T.cut, t + (i / (n - 1) - .5) / 60); render(nm, ti, T); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1 / (i + 1); ctx.drawImage(film.canvas, 0, 0, W, H); ctx.restore(); }
     if (nm === 's1' || nm === 'p3') { const sd = nm === 's1' ? SUN1 : SUNP3, q = project(cam.position.clone().addScaledVector(sd, 1500));
       if (q && q[0] > -W * .4 && q[0] < W * 1.4) { const sunK = sunVis(sd), grow = nm === 'p3' ? ss(T.p3, T.c2, t) : 0;
         corona(ctx, q[0], q[1], sunK * (nm === 's1' ? .62 : .72 + .2 * grow), nm === 's1' ? .85 : 1.05, SUN_RINGS);
         godRays(ctx, q[0], q[1], sunK * (nm === 's1' ? .28 : .34 + .12 * grow)); } }
+    if (nm === 'p4' && t < T.cut + .45) { const k = ss(T.cut, T.cut + .4, t), kk = k * k, hr = W * lerp(.95, .42, kk), y0 = lerp(.07 * H + hr * .41, 1.2 * H + hr * .5, kk);   // t6: the back from P3's last frame (head-cloth edge at the top), sliding down
+      const top = g => { g.moveTo(-60, y0 + hr * .55); g.quadraticCurveTo(W * .2, y0 + hr * .35, W / 2 - hr * 1.05, y0 + hr * .2); g.bezierCurveTo(W / 2 - hr, y0 - hr * .55, W / 2 + hr, y0 - hr * .55, W / 2 + hr * 1.05, y0 + hr * .2); g.quadraticCurveTo(W * .8, y0 + hr * .35, W + 60, y0 + hr * .55); };
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = 'blur(10px)'; ctx.fillStyle = '#0b0806'; ctx.beginPath(); top(ctx); ctx.lineTo(W + 60, H + 80); ctx.lineTo(-60, H + 80); ctx.closePath(); ctx.fill();
+      ctx.filter = 'blur(6px)'; ctx.strokeStyle = 'rgba(255,200,140,.42)'; ctx.lineWidth = 7; ctx.beginPath(); top(ctx); ctx.stroke(); ctx.restore(); }
     if (nm === 'p4') { // the first draft's warm light from the upper right (38392d88 s3), growing after the landing
       const k = ss(T.land - 1, T.end, t), lg = ctx.createRadialGradient(W * 1.05, -H * .05, 0, W * 1.05, -H * .05, W * 1.1); lg.addColorStop(0, `rgba(255,214,150,${.26 * k + .04})`); lg.addColorStop(.5, `rgba(255,190,120,${.07 * k})`); lg.addColorStop(1, 'rgba(255,170,100,0)');
       ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H); ctx.restore(); }

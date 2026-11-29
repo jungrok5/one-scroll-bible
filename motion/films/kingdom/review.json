@@ -4194,6 +4194,55 @@
      "what": "불이 평평한 판"
     }
    ]
+  },
+  "t6-pentecost": {
+   "video": "motion/out/review/sample-r10-pentecost-720.mp4",
+   "at": "2026-11-29",
+   "note": "숨은 컷(관리자 #106)·어두운 역광 근접·무리 짓기 — 전환 통과, 군중 모델 게임 같음",
+   "issues": [
+    {
+     "t": "9.5–13.0",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "드론 거리 군중 같은 인형 복제·장기말/NPC"
+    },
+    {
+     "t": "13.0–15.75",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "못 부감이 도시 건설 게임 화면(상자 건물·둥근 덤불·핀 사람)"
+    },
+    {
+     "t": "8.9–9.15",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "렌즈 앞 남자 머리가 항아리 뚜껑처럼"
+    },
+    {
+     "t": "9.3–9.5",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "드론 숏 아래 검은 돔"
+    },
+    {
+     "t": "9.25",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "검은 화면 위 가는 가로줄"
+    },
+    {
+     "t": "3.25–9",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "성벽 아래 군중 격자 인형"
+    },
+    {
+     "t": "4–9",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "베드로가 이마에 손 — 전하는 모습 약함"
+    }
+   ]
   }
  },
  "parts_r9": [

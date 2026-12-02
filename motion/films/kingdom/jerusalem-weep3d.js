@@ -38,8 +38,10 @@ export function beats(B) {
   const T = { t0: B.N133, end: B.C13 };
   T.n134b = P('N134', 1, B.N134 + 1.6);      // 「그 성을 보며」
   T.q44b = P('Q108b', 1, B.Q108b + 4.2);      // 「이는 네가 …」
-  T.cuts = [B.N133, T.n134b, B.N135b, B.N136, B.N137, B.N137 + 3.3, B.N137 + 6.9];   // v10: N137 = behind him · down in the valley · at the gate
-  T.names = ['JA', 'JB', 'JN', 'J6', 'J7', 'J8', 'J9'];   // JN, J7: placeholders (full scene later)
+  // v11 (simplify, checker t11): four shots. JN = the JB camera's own telephoto push into the city (no new set); JE = one shot from N136 to
+  // the end: a closer, higher angle behind him — the sunset, the lamps, then he walks down the lit road (the camera stays)
+  T.cuts = [B.N133, T.n134b, B.N135b, B.N136];
+  T.names = ['JA', 'JB', 'JN', 'JE'];
   T.crane = [B.N133, B.N134 + .1];          // JA: the crane lands as his shadow stops
   T.jStop = B.N134 + .1;                     // on 「그런데」 his last step lands — one shadow stops, the others flow on
   T.jDec = 1.6;                              // he slows over two steps
@@ -50,8 +52,8 @@ export function beats(B) {
   T.ret = [B.N135b - 2.25, B.N135b - .2];     // the bank rolls in from the left … and has gone on to the right
   T.swap = B.N135b - 1.0;                    // the city is whole again here, hidden behind the bank at its thickest
   T.ruin = [B.Q108b, T.swap];
-  T.walk6 = B.N137 + .5;
-  T.roof = B.N135b + 1.3;   // v9: N135b — a high shot over the roofs: the city busy below, nobody looks up (cut, a clearly different size)                     // N137: he sets off down the road toward the gate
+  T.walk6 = B.N136 + 3.6;                    // v11: he sets off as the gate lights (so the walk is long enough to read), on through N137
+  T.zoom = [B.N135b + .1, B.N136];           // v11: N135b — the telephoto push over his shoulder into the city (one camera, no cut)
   T.sunset = [B.N136 + .2, B.N137 - .4];     // J6: the Mount's shadow edge from the near slope to the Temple's gold
   T.dark = [B.C13 - 2.0, B.C13];
   return T;
@@ -127,15 +129,15 @@ export async function build(W, H) {
 
   // ---------------------------------------------------------------- the ground (crowd-evening3d.js groundM, copied; the road painted from the polyline)
   const CRIM = { value: col('#ffd58a', .9) }, WINK = { value: 1 };   // the gold edge on the city's sunward rims
-  const GU = { uShK: { value: 0 }, uShD: { value: 0 }, uShO: { value: new THREE.Vector2() }, uShDir: { value: new THREE.Vector2(0, -1) }, uSunG: { value: V(0, .05, -1) }, uSheen: { value: .2 }, uRd: { value: RD.map(([x, z]) => new THREE.Vector2(x, z)) }, uRoadGlow: { value: 0 } };
+  const GU = { uShK: { value: 0 }, uShD: { value: 0 }, uShO: { value: new THREE.Vector2() }, uShDir: { value: new THREE.Vector2(0, -1) }, uSunG: { value: V(0, .05, -1) }, uSheen: { value: .2 }, uRd: { value: RD.map(([x, z]) => new THREE.Vector2(x, z)) }, uRoadGlow: { value: 0 }, uJp: { value: new THREE.Vector2(0, 1e4) }, uJd: { value: new THREE.Vector2(0, -1) } };
   const groundM = key => { const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(.44, .36, .25), roughness: 1 });
     m.onBeforeCompile = sh => { Object.assign(sh.uniforms, GU);
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;').replace('#include <project_vertex>', '#include <project_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.)).xyz; vWN = normalize(mat3(modelMatrix) * objectNormal);');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vWP; varying vec3 vWN; uniform vec3 uSunG; uniform float uSheen, uShK, uShD, uRoadGlow; uniform vec2 uShO, uShDir; uniform vec2 uRd[${RD.length}];\n` + hashGLSL + `
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vWP; varying vec3 vWN; uniform vec3 uSunG; uniform float uSheen, uShK, uShD, uRoadGlow; uniform vec2 uShO, uShDir, uJp, uJd; uniform vec2 uRd[${RD.length}];\n` + hashGLSL + `
         float roadD(vec2 p){ float d = 1e9; for (int i = 1; i < ${RD.length}; i++){ vec2 a = uRd[i - 1], b = uRd[i], ab = b - a; float k = clamp(dot(p - a, ab) / dot(ab, ab), 0., 1.); d = min(d, length(p - a - ab * k)); } return d; }`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
           { vec3 vd = normalize(vWP - cameraPosition); float b = pow(max(dot(vd, uSunG), 0.), 5.); totalEmissiveRadiance += diffuseColor.rgb * vec3(1., .72, .45) * b * uSheen;
-            if (uRoadGlow > 0.) { float rr = 1. - smoothstep(1.4, 3.4, roadD(vWP.xz)); totalEmissiveRadiance += vec3(1., .7, .42) * rr * uRoadGlow; } }`)
+            if (uRoadGlow > 0.) { float rr = 1. - smoothstep(1.6, 3.8, roadD(vWP.xz)), ah = dot(vWP.xz - uJp, uJd); rr *= smoothstep(-1.2, 1.5, ah) * (.75 + .25 * smoothstep(40., 380., ah)); totalEmissiveRadiance += vec3(1., .7, .42) * rr * uRoadGlow; } }`)
         .replace('#include <map_fragment>', `#include <map_fragment>
           { vec2 q = vWP.xz; float n = fb(q * .045), f = fb(q * .6), g = fb(q * 2.7 + 3.);
             vec3 c = mix(diffuseColor.rgb, vec3(.53, .45, .31), smoothstep(.35, .75, fb(q * .12 + 7.)));
@@ -440,15 +442,13 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     const nh = Math.ceil((tD - (T.t0 - 6) + dec / 2) / half), total = nh * half, tRef = tD - (total - dec / 2);
     let tau; if (t < tD) tau = t - tRef; else if (t < tStop) { const u = (t - tD) / dec; tau = (total - dec / 2) + dec * (u - rampI(u)); } else tau = total;
     return { tau, total, nh, stopped: t >= tStop }; }
-  // his walked distance at t (N137), and where the two later shots find him on the road
-  const JW6 = t => { const a = T.walk6, e = 1.2, u = (t - a) / e, tau = t <= a ? 0 : u < 1 ? e * rampI(u) : e * .5 + (t - a - e); return tau / (JTg / 2) * (1.3 * JTg / 2); };
-  const J8S = roadNear(3, -340).s, J9S = ROADLEN - 6.5 - 1.3 * 4.2;
+  const JTW = .92, JVW = 2.1;   // v11: N137 — a brisk, purposeful walk down the road (2.1 m/s, 0.97 m steps) so he visibly goes away from the lens
   function jPose(t, shot) {
     const s = J.userData.s;
-    if (shot === 'J7') {   // he sets off down the road toward the gate: the gait eases in over 1.2 s (a time-warp), then walks on at 0.9 m/s
-      const a = T.walk6, e = 1.2, u = (t - a) / e, tau = t <= a ? 0 : u < 1 ? e * rampI(u) : e * .5 + (t - a - e), L = 1.3 * JTg / 2;   // v9: a fuller stride (1.3 m/s) so he visibly goes on down the road
-      const dist = tau / (JTg / 2) * L, sOff = t >= T.cuts[6] ? J9S - (S_STOP + JW6(T.cuts[6])) : t >= T.cuts[5] ? J8S - (S_STOP + JW6(T.cuts[5])) : 0, p = posOn(S_STOP + dist + sOff, J_U); J.position.set(p.x, p.y, p.z); J.rotation.y = face(p.tx, p.tz);
-      const w = P.walk(J, tau, 0, { T: JTg, L }), k = ss(a, a + 1.4, t);
+    if (shot === 'J7') {   // he sets off down the road toward the gate: the gait eases in over 1.2 s (a time-warp), then walks on (feet planted: L = v·T/2)
+      const a = T.walk6, e = 1.2, u = (t - a) / e, tau = t <= a ? 0 : u < 1 ? e * rampI(u) : e * .5 + (t - a - e), L = JVW * JTW / 2;
+      const dist = tau / (JTW / 2) * L, p = posOn(S_STOP + dist, J_U); J.position.set(p.x, p.y, p.z); J.rotation.y = face(p.tx, p.tz);
+      const w = P.walk(J, tau, 0, { T: JTW, L }), k = ss(a, a + 1.4, t);
       const id = P.idle(t, .3, { s });
       const k0 = 1 - ss(a, a + 1.6, t);   // v8: blend out of his standing pose (head bowed −.75, lean −.39, shoulders dropped)
       P.pose(J, { ...(tau > 0 ? w : { ...id, feet: [{ u: L / 2, lift: 0 }, { u: -L / 2, lift: 0 }] }), head: [lerp(-.75, -.1, ss(a, a + 2.5, t)), 0], lean: (tau > 0 ? w.lean : 0) * (1 - k0) - .39 * k0, bob: (tau > 0 && w.bob !== undefined ? w.bob * (1 - k0) : 0) - .1 * s * k0, swing: tau > 0 ? w.swing.map(v => v * .8 * (1 - k0) + .04 * k0) : [.04, .04], breath: P.breath(t, .3) });
@@ -468,7 +468,10 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   // smoke: soft sprites whose whole life is a function of t (seeded) — a steady emission, nothing per frame random
   const SMK = []; { const r = rng(909);
     const add = (x, y, z, n, rise, spread, k) => { for (let i = 0; i < n; i++) SMK.push({ x, y, z, ph: i / n + r() * .02, life: 9 + r() * 5, rise: rise * (.8 + r() * .4), spread, k, sd: r() * 6.283, a: .07 + r() * .07 }); };
-    for (const h of HOUSES.filter((h, i) => i % 97 === 13).slice(0, 14)) add(h.x, h.top + .5, h.z, 26, 2.2, 6, .7); }
+    // v11: cooking smoke from roofs across the near half of the city (the telephoto of N135b sees them), spread apart
+    const pick = []; for (const h of HOUSES) { if (h.z > -472 || h.z < -800 || h.x < -330 || h.x > 200 || r() > .1) continue; if (pick.every(q => Math.hypot(q.x - h.x, q.z - h.z) > 38)) pick.push(h); if (pick.length >= 22) break; }
+    for (const h of pick) add(h.x, h.top + .5, h.z, 30, 2.3, 3.2, 1.5); }
+  let SMKK = 1;
   const NS = SMK.length, smkPos = new Float32Array(NS * 3), smkSz = new Float32Array(NS), smkA = new Float32Array(NS);
   const smkU = { uPx: { value: 1000 }, uC: { value: col('#d8c4b0', 1) } };
   const smoke = (() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(smkPos, 3)); g.setAttribute('aSz', new THREE.BufferAttribute(smkSz, 1)); g.setAttribute('aA', new THREE.BufferAttribute(smkA, 1));
@@ -477,10 +480,10 @@ tidyCloth(J);   // the tied head cloth (fix 2)
       fragmentShader: `uniform vec3 uC; varying float vA; void main(){ vec2 c = gl_PointCoord - .5; float a = exp(-dot(c, c) * 8.) - .03; if (a <= 0.) discard; gl_FragColor = vec4(uC, a * vA); }` });
     const p = new THREE.Points(g, m); p.frustumCulled = false; S.add(p); return p; })();
   let smkAlive = 0;
-  function smokeAt(t) { smkAlive = 0;
+  function smokeAt(t) { smkAlive = 0;   // v11: thin columns that lean downwind (right) and thin out high up
     SMK.forEach((q, i) => { const L = q.life, age = ((t / L + q.ph) % 1) * L, k = age / L, wind = V(-.35, 0, -.6);
-      const y = q.y + q.rise * age * (1 - .25 * k), dx = wind.x * age * age * .05 * q.k + Math.sin(q.sd + age * .4) * .5 * k * q.k, dz = wind.z * age * age * .05 * q.k + Math.cos(q.sd + age * .3) * .5 * k * q.k;
-      smkPos[i * 3] = q.x + dx; smkPos[i * 3 + 1] = y; smkPos[i * 3 + 2] = q.z + dz; smkSz[i] = (1.2 + q.spread * k) * q.k; smkA[i] = q.a * ss(0, .12, k) * (1 - ss(.5, 1, k)); if (smkA[i] > .01) smkAlive++; });
+      const lean = age * age * .07 * q.k, y = q.y + q.rise * age * (1 - .25 * k), dx = RIGHT.x * lean + wind.x * age * age * .02 * q.k + Math.sin(q.sd + age * .4) * .5 * k * q.k, dz = RIGHT.z * lean + wind.z * age * age * .02 * q.k + Math.cos(q.sd + age * .3) * .5 * k * q.k;
+      smkPos[i * 3] = q.x + dx; smkPos[i * 3 + 1] = y; smkPos[i * 3 + 2] = q.z + dz; smkSz[i] = (1.2 + q.spread * k) * q.k; smkA[i] = SMKK * q.a * 1.5 * ss(0, .08, k) * (1 - ss(.55, 1, k)); if (smkA[i] > .01) smkAlive++; });
     const g = smoke.geometry; g.attributes.position.needsUpdate = true; g.attributes.aSz.needsUpdate = true; g.attributes.aA.needsUpdate = true; }
   // dust kicked up by the procession's feet: born along the crowd (each particle's whole life from t), lit warm in the low sun
   const ND = 220, dPos = new Float32Array(ND * 3), dSz = new Float32Array(ND), dA = new Float32Array(ND), DSEED = [];
@@ -878,13 +881,14 @@ tidyCloth(J);   // the tied head cloth (fix 2)
       pSz[i] = q.s * (.5 + 1.7 * Math.sqrt(k)); pA[i] = dt < 0 ? 0 : q.a * ss(0, .25, dt) * (1 - ss(.3, 1, k)); });
     pU.uPx.value = px; const pg = puffs.geometry; pg.attributes.position.needsUpdate = pg.attributes.aSz.needsUpdate = pg.attributes.aA.needsUpdate = true;
   }
+  const fract1 = x => x - Math.floor(x);
   function bankAt(t) { const a = T.ret[0], b = T.ret[1], on = t > a - .1 && t < b + 1.0; bank.visible = on; if (!on) return 0;
     if (!bankBase.set) { const p = camFlow(a); bankBase.pos.copy(p.pos); bankBase.dir.copy(p.dirH); bankBase.set = true; }
     let cover = 0; const px = (H / 2) / Math.tan(cam.fov * D2R / 2);
     BANK.forEach((q, i) => { const lx = (q.L + 52) / 122;   // 0 at the left of the bank, 1 at the right: it arrives from the left and leaves to the right
-      const tin = a + lx * .95 + q.ph * .12, k = ss(tin, tin + .35, t), dt = t - a;   // it thins like smoke (optical depth decaying), so the light comes back over a second
-      const p = bankBase.pos.clone().addScaledVector(bankBase.dir, q.D).addScaledVector(RIGHT, q.L + 9 * dt + (18 + 30 * Math.max(0, t - T.swap)) * Math.max(0, t - T.swap) + 1.2 * Math.sin(q.sd + t * .5)); p.y = q.y + 1.5 * dt;
-      bkPos[i * 3] = p.x; bkPos[i * 3 + 1] = p.y; bkPos[i * 3 + 2] = p.z; bkSz[i] = q.s * (1 + .12 * dt); bkA[i] = .78 * k; cover += k; });
+      const hy = clamp((q.y + 25) / 95), ds = Math.max(0, t - T.swap), tout = T.swap + .1 + .7 * fract1(q.sd * 7.31) + .15 * hy, tin = a + lx * .95 + q.ph * .12, k = ss(tin, tin + .35, t) * (1 - ss(tout, tout + .7, t)), dt = t - a;   // v11: it leaves as a rolling bank — each billow thins in its own time, the top runs ahead (wind shear) and the billows climb as they go (no straight trailing edge)   // it thins like smoke (optical depth decaying), so the light comes back over a second
+      const p = bankBase.pos.clone().addScaledVector(bankBase.dir, q.D).addScaledVector(RIGHT, q.L + 9 * dt + (16 + 22 * ds) * ds * (.25 + .7 * hy + 1.5 * fract1(q.sd * 3.77)) + 1.2 * Math.sin(q.sd + t * .5)); p.y = q.y + 1.5 * dt + 6 * ds * ds * (.4 + q.ph);
+      bkPos[i * 3] = p.x; bkPos[i * 3 + 1] = p.y; bkPos[i * 3 + 2] = p.z; bkSz[i] = q.s * (1 + .12 * dt + .35 * ds); bkA[i] = .78 * k; cover += k; });
     bkU.uPx.value = px; bkU.uK.value = 0; const g = bank.geometry; g.attributes.position.needsUpdate = g.attributes.aSz.needsUpdate = g.attributes.aA.needsUpdate = true;
     return clamp(cover / NB * 1.25); }
 
@@ -893,9 +897,9 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   JBDX = 0, JBYT = 400, JBXT = 620;
   const inRuin = t => t >= T.ruin[0] && t < T.ruin[1];
   const jbK = t => { const a = T.cuts[1], h = T.hold; const v = .8 / (h - a - .25), x = t - a; return x < .5 ? v * .5 * rampI(x / .5) : v * (x - .25); };
-  const craneK = t => 1 - sine(clamp((t - T.cuts[1] - .3) / 6.5));   // 1 low at the cut → 0 risen (16.5 s)
-  const camV7 = t => { const kd = Math.min(jbK(t), 1.35); return { d: lerp(JBD[0], JBD[1], kd), X: lerp(JBX[0], JBX[1], kd), h: lerp(JBH[0], JBH[1], kd) - 5.9 * craneK(t) }; };
-  const jbYT = t => JBYT + 330 * craneK(t);
+  const craneK = t => { const u = clamp((t - T.cuts[1]) / (T.hold - T.cuts[1])); return 1 - (.55 * sine(u) + .45 * (u < .15 ? u * u / .3 : u - .075) / .925); };   // v11: 1 low at the cut → 0 risen at Q108b (12.5 s), never a hold before it
+  const camV7 = t => { const kd = Math.min(jbK(t), 1.35); return { d: lerp(JBD[0], JBD[1], kd), X: lerp(JBX[0], JBX[1], kd), h: lerp(JBH[0], JBH[1], kd) - 4.6 * craneK(t) }; };
+  const jbYT = t => JBYT - 36 * craneK(t);   // v11: the city high in the frame at the cut, as in JA (the sun where JA left it)
   const aimFrom = (pos, fov, xT, yT) => { const hf = 2 * Math.atan(Math.tan(fov / 2 * D2R) * W / H) / D2R, dT = V(TTOP.x - pos.x, 0, TTOP.z - pos.z), dist = dT.length(); dT.normalize();
     const pitch = Math.atan2(TTOP.y - pos.y, dist) / D2R - (H / 2 - yT) / (H / 2) * fov / 2, dir = rotY(dT, (xT - W / 2) / (W / 2) * hf / 2); return { look: lookFrom(pos, dir, pitch, 600), dirH: dir }; };
   const posOf = c => { const p = V(JSTOP.x, 0, JSTOP.z).addScaledVector(DIRC, -c.d).addScaledVector(RIGHT, c.X); p.y = hT(p.x, p.z) + c.h; return p; };
@@ -904,16 +908,20 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   // crane up and back so the road down into the valley and the gate come into view; from N137 the camera stays where it is
   const E1 = 1.5, VS = .35;
   // from N137 the camera stays where it is (it does not follow him): only a slow rise in place, so the road he walks opens a little
-  let CAM7 = null;
+  // v11 N135b: a cut to a long lens on the same slope (no new set) — his figure is not in it; the lens pushes (fov ZF[0] → ZF[1]) and drifts
+  // sideways into the city: roofs and the Temple stacked in warm haze, cooking smoke rising from the roofs, swifts over it
+  const ZF = [21, 13], ZX = [1080, 1000], ZY = [600, 660];   // the Temple at the right edge, the roofs of the lower city stacking across the frame
+  const trap = (u, a, b) => { u = clamp(u); const vm = 1 / (1 - a / 2 - (1 - b) / 2); return vm * (u < a ? u * u / (2 * a) : u <= b ? a / 2 + (u - a) : a / 2 + (b - a) + (u - b) - (u - b) * (u - b) / (2 * (1 - b))); };   // ease in, steady, ease out
+  const zoomK = t => trap((t - T.zoom[0]) / (T.zoom[1] - T.zoom[0]), .1, .95);
   function camFlow(t) {
-    if (t > T.cuts[4]) { if (!CAM7) { const c = camFlowAt(T.cuts[4]); CAM7 = { pos: c.pos.clone(), look: c.look.clone(), dirH: c.dirH.clone(), fov: c.fov }; }
-      const k = sine(clamp((t - T.cuts[4]) / 11)), pos = CAM7.pos.clone(); pos.y += 2.6 * k; return { pos, look: CAM7.look.clone().add(V(0, .6 * k, 0)), dirH: CAM7.dirH, fov: CAM7.fov }; }
-    return camFlowAt(t);
+    if (t < T.zoom[0]) return camFlowAt(t);
+    const c = camFlowAt(T.zoom[0]), z = zoomK(t), fov = ZF[0] * Math.pow(ZF[1] / ZF[0], z), pos = c.pos.clone().addScaledVector(c.dirH, 8 * z).addScaledVector(RIGHT, -5 + 10 * z); pos.y += 1.5 * z;
+    const a = aimFrom(pos, fov, lerp(ZX[0], ZX[1], z), lerp(ZY[0], ZY[1], z)); return { pos, look: a.look, dirH: a.dirH, fov, z };
   }
   function camFlowAt(t) {
     const h0 = T.hold; if (t < h0) { const c = camV7(t), pos = posOf(c), a = aimFrom(pos, 26, JBXT, jbYT(t)); return { pos, look: a.look, dirH: a.dirH, fov: 26 }; }
     const c0 = camV7(h0), c1 = camV7(h0 - .05), vd = (c0.d - c1.d) / .05, vh = (c0.h - c1.h) / .05;
-    const tc = Math.min(t, T.cuts[4]), tau = tc - h0, ex = 1 - Math.exp(-tau / E1);
+    const tc = Math.min(t, T.cuts[3]), tau = tc - h0, ex = 1 - Math.exp(-tau / E1);
     let d = c0.d - VS * tau + (vd + VS) * E1 * ex, hh = c0.h + vh * E1 * ex;
     const n6 = T.cuts[3], u6 = sine(clamp((tc - n6) / 6.0));
     d += 13 * u6; hh += .4 * u6;
@@ -933,11 +941,12 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   const sun6 = x => { let i = 1; while (i < SUNPATH.length - 1 && SUNPATH[i][0] < x) i++; const [a, za, ea] = SUNPATH[i - 1], [b, zb, eb] = SUNPATH[i], u = sine(clamp((x - a) / (b - a))); return [lerp(za, zb, u), lerp(ea, eb, u)]; };
   // the lamps of N136 (chosen once from where the camera is when they light): in frame, apart from each other (never a pair like two eyes)
   let LAMP6 = null;
-  function pickLamps() { const c = camFlow(T.cuts[3] + 5), cam2 = cam.clone(); cam2.position.copy(c.pos); cam2.lookAt(c.look); cam2.updateMatrixWorld(); cam2.updateProjectionMatrix();
+  function pickLamps() { const c = camE(T.cuts[3] + 5), cam2 = cam.clone(); cam2.fov = c.fov; cam2.position.copy(c.pos); cam2.lookAt(c.look); cam2.updateMatrixWorld(); cam2.updateProjectionMatrix();
+    const yT = TTOP.clone().project(cam2), yG = V(GATE.x, hT(GATE.x, GATE.z), GATE.z).project(cam2), y0 = (1 - yT.y) / 2 * H - 30, y1 = (1 - yG.y) / 2 * H + 10;   // v11: the city band of the JE frame
     // lamps on roofs and at doors of houses the camera can actually see (a ray from the lens reaches them), in the city band of the frame
     const rc = new THREE.Raycaster(), occ = [...CITYHIDE, PLATREF.v].filter(o => o.isMesh), cand = [];
     for (const h of HOUSES) { const p = V(h.x, h.top + .7, h.z + h.d / 2 - .3), q = p.clone().project(cam2), x = (q.x + 1) / 2 * W, y = (1 - q.y) / 2 * H;
-      if (!(q.z < 1 && x > 50 && x < W - 50 && y > 380 && y < 820)) continue; const dv = p.clone().sub(c.pos), dist = dv.length(); rc.set(c.pos, dv.normalize()); rc.far = dist - 1.5;
+      if (!(q.z < 1 && x > 50 && x < W - 50 && y > y0 && y < y1)) continue; const dv = p.clone().sub(c.pos), dist = dv.length(); rc.set(c.pos, dv.normalize()); rc.far = dist - 1.5;
       if (rc.intersectObjects(occ, false).length) continue; cand.push({ p, x, y }); }
     const r = rng(2468), out = []; cand.sort(() => r() - .5); for (const q of cand) { if (out.length >= 56) break; if (out.every(o => Math.hypot(o.x - q.x, (o.y - q.y) * 1.6) > 34)) out.push(q); }
     const free = LAMPS.map((L, i) => i).filter(i => !LAMPS[i].gate);
@@ -947,12 +956,14 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   STAGE.JB = t => {
     if (!LAMP6 && t >= T.cuts[3] - .001) pickLamps();   // before the camera is set (it moves the camera to choose)
     setVis(SIDE, false); setVis(CROWD, false); J.visible = true; jPose(t, T.walk6 && t >= T.walk6 ? 'J7' : 'JB');
-    const C = camFlow(t), pos = C.pos; setFov(26); setCam(pos, C.look); const dir = C.dirH;
+    const C = camFlow(t), pos = C.pos; setFov(C.fov); setCam(pos, C.look); const dir = C.dirH;
     const dT = V(TTOP.x - pos.x, 0, TTOP.z - pos.z).normalize();
-    setSun(sunAt(rotY(dT, -3.4), 1.8), 4.5, V(JSTOP.x, JSTOP.y, JSTOP.z).addScaledVector(DIRC, -12), 40, 3.4);
+    const elB = t < T.hold ? lerp(1.8, 5.2, craneK(t)) : 1.8;   // v11: at the cut the sun stands where JA left it (≈5° up) and sinks toward the Temple through the crane
+    setSun(sunAt(rotY(dT, -3.4), elB), Math.max(4.5, elB), V(JSTOP.x, JSTOP.y, JSTOP.z).addScaledVector(DIRC, -12), 40, 3.4);
     SKY.sunColor.value.copy(col('#fff4d8', 28)); SKY.sunGlow.value.copy(col('#ff9858', 1.5)); SKY.top.value.copy(col('#8a4a2e', .45)); SKY.horizon.value.copy(col('#ff9450', .85)); SKY.mid.value.copy(col('#c8643a', .5)); hemi.intensity = .03; goldM.emissiveIntensity = .5; sunLamp.power = 2200; film.bloomCfg.strength = .13;
-    film.dofCfg.focus = pos.distanceTo(J.position); film.dofCfg.aperture = .5;
-    film.atmos.density = .00065; film.look.exposure = 1.0; film.look.contrast = 1.38; lamp.shimmer = .15; lamp.god = .32;
+    film.dofCfg.focus = C.z !== undefined ? pos.distanceTo(TTOP) : pos.distanceTo(J.position); if (C.z !== undefined) J.visible = false; film.dofCfg.aperture = .5;
+    smoke.visible = t > T.swap; SMKK = 1;   // v11: the living city — cooking smoke from its roofs (hidden in the ruin; it starts behind the smoke bank)
+    film.atmos.density = C.z !== undefined ? .0022 : .00065; film.look.exposure = 1.0; film.look.contrast = 1.38; lamp.shimmer = .15; lamp.god = .32;
     moteU.uA.value = .7; moteU.uC.value.set(pos.x, pos.y - 1, pos.z).addScaledVector(DIRC, 8); RIMU.uRimC.value.copy(col('#ffc070', 1.5)); JRIM.uY0.value = J.position.y + 1.36; pastelP.u.violet.value = .3; pastelP.u.gild.value = .35; film.atmos.colorUp.copy(col('#d8885a', .62)); sunLamp.color?.copy?.(col('#ffb070'));
     // ---- Q108b → the return: the ruin (x: seconds since Q108b while the ruin stands)
     const r0 = T.ruin[0], x = inRuin(t) ? t - r0 : null, f = x === null ? 0 : ss(.1, 1.6, x);
@@ -997,7 +1008,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
       SKY.top.value.lerp(col('#8a6474', .6), dusk); SKY.mid.value.lerp(col('#e8a476', 1.0), dusk); SKY.horizon.value.lerp(col('#ffc27c', 1.55), dusk);
       SKY.sunGlow.value.multiplyScalar(1 - .45 * dusk); SKY.sunColor.value.multiplyScalar(1 - dusk);
       film.atmos.colorUp.lerp(col('#c88c74', .6), dusk); film.atmos.color.lerp(col('#d09868', .6), dusk); hemi.intensity = lerp(hemi.intensity, .1, dusk); hemi.color.copy(col('#c09080'));
-      film.look.exposure = lerp(1, .95, dusk) * lerp(1, .4, dk); SKY.clouds.value = lerp(SKY.clouds.value, .5, dusk); pastelP.u.violet.value = lerp(.3, 0, u); pastelP.u.gild.value = lerp(.35, .5, u) + .12 * dk;
+      film.look.exposure = lerp(1, .95, dusk) * lerp(1, .24, dk);   // v11: the end a dark gold (mean luma ≈ 55–60) SKY.clouds.value = lerp(SKY.clouds.value, .5, dusk); pastelP.u.violet.value = lerp(.3, 0, u); pastelP.u.gild.value = lerp(.35, .5, u) + .12 * dk;
       film.look.contrast = lerp(1.38, 1.22, u); lamp.shimmer = .15 * (1 - u);
     }
     // the sun is dimmed only by what is actually in front of it
@@ -1006,62 +1017,18 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     for (const gr of BGRP) if (gr.src.isMeshBasicMaterial) gr.m.color.copy(gr.src.color).multiplyScalar(sv);
     STAGE.sunVis = sv;
   };
-  // ---- JR · N135b's second half (v10, checker): from the slope behind him, low and long, toward the gate. The backlit rooflines stack in the
-  //      haze, and below the wall the day goes on: people on the road up to the gate and along the wall's foot, men with loads, a donkey; nobody
-  //      looks this way. The camera drifts sideways (the near and far layers part). Figures about 50 px tall at 1080.
-  const JRAIM = V(GATE.x + 4, hT(GATE.x, GATE.z) + 31, GATE.z + 6);   // the road and the gate at the bottom, the wall, the Temple and the roofs stacked above
-  const DONKEY = (() => { const g = new THREE.Group(), m = K.std('#3a3028', { roughness: 1 });
-    const part = (geo, x, y, z, rx = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.x = rx; o.castShadow = true; g.add(o); return o; };
-    part(new THREE.CapsuleGeometry(.28, .75, 4, 8), 0, .95, 0, Math.PI / 2); part(new THREE.CapsuleGeometry(.12, .45, 4, 8), 0, 1.25, -.55, -.7);
-    part(new THREE.BoxGeometry(.18, .2, .45), 0, 1.45, -.85, .35); part(new THREE.BoxGeometry(.05, .28, .06), -.07, 1.68, -.72); part(new THREE.BoxGeometry(.05, .28, .06), .07, 1.68, -.72);
-    const legs = []; for (const [x, z] of [[-.15, -.42], [.15, -.42], [-.15, .42], [.15, .42]]) { const L = new THREE.Group(); L.position.set(x, .8, z); const o = new THREE.Mesh(new THREE.CylinderGeometry(.05, .04, .8, 6), m); o.position.y = -.4; o.castShadow = true; L.add(o); g.add(L); legs.push(L); }
-    const pack = new THREE.Mesh(new THREE.BoxGeometry(.75, .38, .62), K.std('#6a5638', { roughness: 1 })); pack.position.set(0, 1.32, .05); pack.castShadow = true; g.add(pack);
-    g.userData.legs = legs; g.visible = false; S.add(g); return g; })();
-  const packM = K.std('#6a5638', { roughness: 1 });
-  let GATEP = null;
-  function gatePeople() { const r = rng(9393), out = [], s1 = ROADLEN - 6, n = 30;
-    for (let k = 0; k < n; k++) { const g = CROWD[k], U = g.userData, kind = r();
-      if (!U.pack) { U.pack = new THREE.Mesh(new THREE.BoxGeometry(.5, .55, .32), packM); U.pack.position.set(0, 1.22 * U.s, .22 * U.s); U.pack.castShadow = true; g.add(U.pack); }
-      U.pack.visible = false;
-      if (kind < .55) out.push({ g, mode: 'road', s: s1 - 6 - r() * 100, u: (r() - .5) * 3, v: .85 + r() * .4, ph: r() * 3, pack: r() < .35 });
-      else if (kind < .8) { const dir = r() < .5 ? -1 : 1; out.push({ g, mode: 'wall', x: GATE.x + (r() - .5) * 60, z: GATE.z + 7 + r() * 4, dir, v: .8 + r() * .45, ph: r() * 3, pack: r() < .3 }); }
-      else out.push({ g, mode: 'stand', x: GATE.x + (r() < .5 ? -1 : 1) * (8 + r() * 14), z: GATE.z + 6 + r() * 5, ry: (r() < .5 ? 1 : -1) * (1.2 + r() * .6), ph: r() * 6 }); }
-    return out; }
-  // road walkers go up toward the gate (their backs to us); the others walk along the wall or stand by the gate turned to each other
-  function gateCrowdAt(t, t0) { if (!GATEP) GATEP = gatePeople(); const tt = t - t0;
-    for (const q of GATEP) { const g = q.g, U = g.userData; g.visible = true; if (U.palm) U.palm.visible = false; U.pack.visible = !!q.pack;
-      if (q.mode === 'road') { const p = posOn(Math.min(q.s + q.v * tt, ROADLEN - 7), q.u); g.position.set(p.x, p.y, p.z); g.rotation.y = face(p.tx, p.tz);
-        const w = P.walk(g, tt + q.ph, 0, { T: U.Tg, L: q.v * U.Tg / 2 }); P.pose(g, { ...w, head: [-.08, 0], lean: q.pack ? -.12 : w.lean }); }
-      else if (q.mode === 'wall') { const x = q.x + q.dir * q.v * tt; g.position.set(x, hT(x, q.z), q.z); g.rotation.y = face(q.dir, 0);
-        const w = P.walk(g, tt + q.ph, 0, { T: U.Tg, L: q.v * U.Tg / 2 }); P.pose(g, { ...w, head: [-.08, 0], lean: q.pack ? -.12 : w.lean }); }
-      else { g.position.set(q.x, hT(q.x, q.z), q.z); g.rotation.y = q.ry; P.pose(g, { ...P.idle(t, q.ph, { s: U.s }), head: [-.1, .3 * Math.sin(t * .5 + q.ph)] }); } }
-    const sd = ROADLEN - 30 + .9 * tt, p = posOn(sd, -1.2); DONKEY.visible = true; DONKEY.position.set(p.x, p.y, p.z); DONKEY.rotation.y = face(p.tx, p.tz);
-    DONKEY.userData.legs.forEach((L, i) => { L.rotation.x = .42 * Math.sin(tt * 6.4 + (i === 0 || i === 3 ? 0 : Math.PI)); }); }
-  STAGE.JR = t => {
-    STAGE.JB(t);
-    J.visible = false; setVis(CROWD, false); mist.visible = false;
-    const u = clamp((t - T.roof) / (T.cuts[3] - T.roof)), e = sine(u) * .5 + u * .5;
-    const b0 = V(45, 0, -140); b0.y = hT(b0.x, b0.z) + 10;   // down the slope he stands on, beside the road: the gate 310 m off
-    const hz = V(GATE.x - b0.x, 0, GATE.z + 25 - b0.z).normalize(), dir0 = V(hz.x * Math.cos(-9 * D2R), Math.sin(-9 * D2R), hz.z * Math.cos(-9 * D2R)), pos = b0.clone().addScaledVector(RIGHT, lerp(-11, 11, e));   // the road up the far slope with its people, the wall and the hazy city along the top   // a truck, the lens' direction fixed
-    setFov(11); setCam(pos, pos.clone().addScaledVector(dir0, 400));
-    setSun(SUN.clone(), 4.5, JRAIM, 70, 3.4); film.dofCfg.focus = pos.distanceTo(JRAIM); film.dofCfg.aperture = .15; lamp.god = .2; lamp.shimmer = .1;
-    hemi.intensity = .38; hemi.color.copy(col('#e8b48c')); film.atmos.density = .0013; film.look.contrast = 1.15;   // the shaded faces read warm; the haze layers the rooflines
-    RIMU.uSunV.value.copy(SUN).transformDirection(cam.matrixWorldInverse.copy(cam.matrixWorld).invert());
-    gateCrowdAt(t, T.roof);
+  // ---- JE · N136 → the end (v11, one shot; the camera stays): closer and higher than JB, a little to his right, so the road runs from his
+  //      feet down into the valley and up to the gate. The sun sets behind the Temple, the lamps come on, the gate glows; then he walks down the
+  //      lit road (feet planted, 1.95 m/s) from ≈7–8 % of the frame height toward the gate's light. A slight rise during N136, then a hair of drift.
+  const JE = { d: [33, 30], x: [3.2, 2.8], h: [3.4, 3.8], fov: 40, xT: 610, yT: [420, 430] };   // he ≈7.8 % at the start, ≈3.9 % at the end, his feet level with the gate's light
+  function camE(t) { const x6 = t - T.cuts[3], k = sine(clamp(x6 / 5.5)), dr = Math.max(0, t - T.walk6) * .045;
+    const pos = V(JSTOP.x, 0, JSTOP.z).addScaledVector(DIRC, -lerp(JE.d[0], JE.d[1], k)).addScaledVector(RIGHT, lerp(JE.x[0], JE.x[1], k) + dr); pos.y = hT(pos.x, pos.z) + lerp(JE.h[0], JE.h[1], k) + .25 * dr;
+    const a = aimFrom(pos, JE.fov, JE.xT, lerp(JE.yT[0], JE.yT[1], k)); return { pos, look: a.look, dirH: a.dirH, fov: JE.fov }; }
+  STAGE.JE = t => { STAGE.JB(t);
+    J.visible = true; const C = camE(t); setFov(C.fov); setCam(C.pos, C.look); sunLamp.pos.copy(cam.position).addScaledVector(SUN, 1400); lampU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2); film.atmos.density = .00065;
+    film.dofCfg.focus = C.pos.distanceTo(J.position); film.dofCfg.aperture = .32;
+    GU.uJp.value.set(J.position.x, J.position.z); GU.uJd.value.set(DIRC.x, DIRC.z); GU.uRoadGlow.value *= 3.2;   // the lit road runs from the gate to his feet (nothing lit behind him)
   };
-  // ---- J8 / J9: N137 after the first steps. The camera does not follow; two still shots further along his way (an ellipsis):
-  //      J8 from the brow, long lens, he crosses the valley floor (about 4 % of the frame); J9 from high on the slope, he reaches the lit gate (about 2.5 %)
-  const camStill = (pos, aim, fov, box) => { setFov(fov); setCam(pos, aim); film.dofCfg.focus = pos.distanceTo(J.position); film.dofCfg.aperture = .12;
-    const L = V(SUN.x, 0, SUN.z).normalize(); sunL.target.position.copy(J.position); sunL.position.copy(J.position).addScaledVector(V(L.x, Math.tan(3 * D2R), L.z).normalize(), 1200);
-    const c = sunL.shadow.camera; if (c.right !== box) { Object.assign(c, { left: -box, right: box, top: box, bottom: -box }); c.updateProjectionMatrix(); }
-    RIMU.uSunV.value.copy(SUN).transformDirection(cam.matrixWorldInverse.copy(cam.matrixWorld).invert()); };
-  STAGE.J8 = t => { STAGE.JB(t);
-    const pos = V(30, hT(30, -180) + 4, -180), j0 = posOn(J8S, J_U), dj = V(j0.x - pos.x, 0, j0.z - pos.z), pj = Math.atan2(j0.y + .9 - pos.y, dj.length()) / D2R + 2.4, hz = dj.normalize(), aim = pos.clone().add(V(hz.x * Math.cos(pj * D2R), Math.sin(pj * D2R), hz.z * Math.cos(pj * D2R)).multiplyScalar(300));   // he a little below the middle   // from the near slope: he climbs the far one, the lit gate above him
-    const dr = RIGHT.clone().multiplyScalar(lerp(-4, 4, sine(clamp((t - T.cuts[5]) / (T.cuts[6] - T.cuts[5])))));   // a slow sideways drift (it does not follow him): the trees and the slope part
-    camStill(pos.clone().add(dr), aim.clone().add(dr), 20, 40); GU.uRoadGlow.value *= .35; mist.visible = false; };
-  STAGE.J9 = t => { STAGE.JB(t);
-    const base = V(JSTOP.x, 0, JSTOP.z).addScaledVector(DIRC, -40).addScaledVector(RIGHT, 9); base.y = hT(base.x, base.z) + 16;
-    camStill(base, V(GATE.x + 1, hT(GATE.x, GATE.z) + 4, GATE.z + 6), 8, 30); GU.uRoadGlow.value *= .5; mist.visible = false; };
   // ---- mist in the valley between him and the city: slow warm bands drifting downwind (the air moves while he stands)
   const NMI = 90, miPos = new Float32Array(NMI * 3), miSz = new Float32Array(NMI), miA = new Float32Array(NMI), miSd = new Float32Array(NMI), MIST = [];
   { const r = rng(4646); for (let i = 0; i < NMI; i++) { MIST.push({ s: 140 + r() * 300, L: -200 + r() * 400, h: 4 + r() * 22, sz: 40 + r() * 45, a: .12 + r() * .12, v: 3.5 + r() * 2.5 }); miSd[i] = r() * 50; } }
@@ -1077,9 +1044,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
       const p = V(JSTOP.x, 0, JSTOP.z).addScaledVector(DIRC, q.s).addScaledVector(RIGHT, L); p.y = Math.max(hT(p.x, p.z) + 3, -40) + q.h;
       miPos[i * 3] = p.x; miPos[i * 3 + 1] = p.y; miPos[i * 3 + 2] = p.z; miSz[i] = q.sz; miA[i] = q.a * edge; });
     miU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2); const g = mist.geometry; g.attributes.position.needsUpdate = g.attributes.aSz.needsUpdate = g.attributes.aA.needsUpdate = true; }
-  STAGE.JN = t => (t >= T.roof ? STAGE.JR(t) : STAGE.JB(t));
-  STAGE.J6 = t => STAGE.JB(t);
-  STAGE.J7 = t => STAGE.JB(t);
+  STAGE.JN = t => STAGE.JB(t);
 
   function stage(t) {
     const nm = shotOf(t);
@@ -1090,9 +1055,10 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     resetLayers(); setFarCity(false); setRuin(false); farAt(t, false);
     for (const c of CLOAKS) c.visible = nm === 'JA';
     dust.visible = false; TUFTS.visible = true; smoke.visible = false; motes.visible = false;   // shadow-has-caster: no sourceless light; roof smoke without a fire goes
-    film.dofCfg.maxCoc = 22; film.atmos.scatter = 1; bank.visible = false; DONKEY.visible = false; ashU.uFade.value = 1; ARCHM.color.copy(col('#1c140e')); gateLight.power = 0; if (gateLight.light) gateLight.light.intensity = 0; GU.uRoadGlow.value = 0; SKY.time && (SKY.time.value = t * 12); mistAt(t, nm); { const c = sunL.shadow.camera; if (c.far !== 2500) { c.far = 2500; c.updateProjectionMatrix(); } }
+    film.dofCfg.maxCoc = 22; film.atmos.scatter = 1; bank.visible = false; ashU.uFade.value = 1; ARCHM.color.copy(col('#1c140e')); gateLight.power = 0; if (gateLight.light) gateLight.light.intensity = 0; GU.uRoadGlow.value = 0; SKY.time && (SKY.time.value = t * 12); mistAt(t, nm); { const c = sunL.shadow.camera; if (c.far !== 2500) { c.far = 2500; c.updateProjectionMatrix(); } }
     applyBurn(null, 0, t, 0); STAGE[nm](t);
     birdsAt(t, nm !== 'JA', null, 9); motes.visible = false;   // v8: the birds stay through the ruin (they vanished in mid-air)
+    if (mist.visible) miU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2);   // v11: the lens of THIS frame (the zoom changes it)
     if (dust.visible) dustAt(t); smokeAt(t); smkU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2);
     tuftU.uT.value = t; moteU.uT.value = t; GU.uSunG.value.copy(SUN);
     RIMU.uSunV.value.copy(SUN).transformDirection(cam.matrixWorldInverse.copy(cam.matrixWorld).invert());
@@ -1138,5 +1104,5 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     (pts || []).forEach((p, i) => { const q = V(...p).project(cam); out['p' + i] = [Math.round((q.x + 1) / 2 * W), Math.round((1 - q.y) / 2 * H)]; });
     return out; }
   S.updateMatrixWorld(true);
-  return { film, draw, probe, proj, people: { J, CROWD, SIDE }, get sunVis() { return STAGE.sunVis; } };
+  return { film, draw, probe, proj, JE, people: { J, CROWD, SIDE }, get sunVis() { return STAGE.sunVis; } };
 }

@@ -4476,6 +4476,61 @@
      "what": "역광인데 인물 주황 밝음, 다리 없는 원뿔, 문 앞에서 끝"
     }
    ]
+  },
+  "t12-jerusalem-v11": {
+   "video": "motion/out/review/sample-r10-jerusalem-720.mp4",
+   "at": "2026-12-03",
+   "note": "v11 숏 4개로 단순화 — MAJOR 2",
+   "issues": [
+    {
+     "t": "43.5–58",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "그분 옆 각진 사다리꼴 빛판, 성문 빛과 안 이어짐"
+    },
+    {
+     "t": "32–39",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "상자 탑·무늬 없는 지붕·V자 새, 사람 없음, 7초 거의 멈춤"
+    },
+    {
+     "t": "31.5–32.0",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "반투명 섞임으로 성 복원"
+    },
+    {
+     "t": "9.75",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "무리가 컷에 사라짐"
+    },
+    {
+     "t": "39–48",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "9초 서 있음"
+    },
+    {
+     "t": "48–58",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "걸음 동작 없이 미끄러지듯"
+    },
+    {
+     "t": "45–58",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "머리 윗면 평평한 상자"
+    },
+    {
+     "t": "48–58",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "왼쪽 아래 주인 없는 쐐기 그림자"
+    }
+   ]
   }
  },
  "parts_r9": [

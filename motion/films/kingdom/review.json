@@ -4415,6 +4415,67 @@
      "what": "성전 무늬 없는 상자"
     }
    ]
+  },
+  "t11-jerusalem-v10": {
+   "video": "motion/out/review/sample-r10-jerusalem-720.mp4",
+   "at": "2026-12-02",
+   "note": "v10 크레인·성문 망원 숏·N137 세 숏 — 새 숏들이 일러스트·도표, 불합격",
+   "issues": [
+    {
+     "t": "12.5–23",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "폰에서 10초 멈춤"
+    },
+    {
+     "t": "33.3–39",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "평평한 베이지 벽에 사람 떠 있음, 도표 같음, 검은 덩어리 잘림"
+    },
+    {
+     "t": "48–51",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "N137 시작인데 서 있기만"
+    },
+    {
+     "t": "51.5–54.7",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "막대사탕 나무 평면 일러스트, 성 안 보임, 인물 4px"
+    },
+    {
+     "t": "9.5–9.75",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "컷에 해 높이 바뀜·무리 사라짐"
+    },
+    {
+     "t": "31.5–32",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "세로 연기 띠 와이프"
+    },
+    {
+     "t": "39",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "32초와 같은 구도로 돌아옴"
+    },
+    {
+     "t": "45–51",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "빛길이 성문 빛에서 시작 안 함"
+    },
+    {
+     "t": "55–59",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "역광인데 인물 주황 밝음, 다리 없는 원뿔, 문 앞에서 끝"
+    }
+   ]
   }
  },
  "parts_r9": [

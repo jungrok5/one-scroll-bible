@@ -911,7 +911,12 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   const aimFrom = (pos, fov, xT, yT) => { const hf = 2 * Math.atan(Math.tan(fov / 2 * D2R) * W / H) / D2R, dT = V(TTOP.x - pos.x, 0, TTOP.z - pos.z), dist = dT.length(); dT.normalize();
     const pitch = Math.atan2(TTOP.y - pos.y, dist) / D2R - (H / 2 - yT) / (H / 2) * fov / 2, dir = rotY(dT, (xT - W / 2) / (W / 2) * hf / 2); return { look: lookFrom(pos, dir, pitch, 600), dirH: dir }; };
   const posOf = c => { const p = V(JSTOP.x, 0, JSTOP.z).addScaledVector(DIRC, -c.d).addScaledVector(RIGHT, c.X); p.y = hT(p.x, p.z) + c.h; return p; };
-  const jScrX = (pos, look) => { setCam(pos, look); return (J.position.clone().add(V(0, 1.5, 0)).project(cam).x + 1) / 2 * W; };
+  // v11d (owner #108 "28-30초 텔레포트"): solve on a scratch camera with the solve's own fov 26°. It used the film camera at whatever fov it
+  // held, so a render worker that started mid-hold (frame 888 = 29.6 s, 4 workers) cached x0 under the wrong fov and the frame jumped 70 px.
+  let camS = null;
+  const jScrX = (pos, look) => { if (!camS) camS = cam.clone(); if (camS.fov !== 26 || camS.aspect !== cam.aspect) { camS.fov = 26; camS.aspect = cam.aspect; camS.updateProjectionMatrix(); }
+    camS.position.copy(pos); camS.position.y = Math.max(pos.y, hT(pos.x, pos.z) + .8); camS.up.set(0, 1, 0); camS.lookAt(look); camS.updateMatrixWorld();
+    return (J.position.clone().add(V(0, 1.5, 0)).project(camS).x + 1) / 2 * W; };
   // after Q108b: the push slows to a creep and his place in the frame is held (a solved truck — he never slides to the edge); then on N136 a
   // crane up and back so the road down into the valley and the gate come into view; from N137 the camera stays where it is
   const E1 = 1.5, VS = .35;

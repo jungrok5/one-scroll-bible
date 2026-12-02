@@ -4243,6 +4243,74 @@
      "what": "베드로가 이마에 손 — 전하는 모습 약함"
     }
    ]
+  },
+  "t8-room-c4": {
+   "video": "motion/out/review/sample-r10-shorts-room-c-720.mp4",
+   "at": "2026-12-02",
+   "note": "문빛 실루엣 c4(누운 여인 가까이·카메라 물러남) — 다시 고쳐야 함",
+   "issues": [
+    {
+     "t": "2.1–2.47",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "누운 여인 아래 검은 삼각 그림자가 자막까지 번졌다 한 프레임에 사라짐"
+    },
+    {
+     "t": "5.3–5.85",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "물동이가 검은 네모 판으로 돌아감(평면 스프라이트)"
+    },
+    {
+     "t": "4.2–7.4",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "문틀 안 3초 제자리걸음·발 미끄러짐, 빛 속으로 안 나감"
+    },
+    {
+     "t": "2.4–2.7",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "판자처럼 통째로 일으켜져 떠 있음"
+    },
+    {
+     "t": "6.5–7.4",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "발밑 그림자가 문틀 밑동 네모, 발 떠 보임"
+    },
+    {
+     "t": "2.8–4.2",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "자막이 밝은 바닥 위 대비 낮음"
+    }
+   ]
+  },
+  "t7-room-c3": {
+   "video": "motion/out/review/sample-r10-shorts-room-c-720.mp4",
+   "at": "2026-11-29",
+   "note": "c3 누운 여인 — 처음 2초 안 읽힘",
+   "issues": [
+    {
+     "t": "0–2.2",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "누운 여인 납작 종이·반투명 버그"
+    },
+    {
+     "t": "6.9–7.3",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "문 안으로 안 나가고 문설주 쪽으로 사라짐"
+    },
+    {
+     "t": "3.7–4.6",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "물동이 옆으로 누움"
+    }
+   ]
   }
  },
  "parts_r9": [

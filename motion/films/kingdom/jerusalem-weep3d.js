@@ -49,11 +49,11 @@ export function beats(B) {
   T.drop = B.N134 + 2.0;                     // the shoulders drop once
   T.hold = B.Q108b;                          // JB: the push eases to a creep here — the ruin is the same frame
   // v8 (owner 2026-11-29 "무너진 상태에서 30초까지"): the ruin stays to the end of Q108b; the return just before N135b, behind a smoke bank
-  T.ret = [B.N135b - 2.25, B.N135b - .2];     // the bank rolls in from the left … and has gone on to the right
-  T.swap = B.N135b - 1.0;                    // the city is whole again here, hidden behind the bank at its thickest
+  T.ret = [B.N135b - 3.2, B.N135b + .7];      // v11b: the bank rolls in from the left from 28.8 s (whole by 30.6) … and rolls on off to the right by 32.7 s
+  T.swap = B.N135b - 1.2;                    // the city is whole again here, hidden behind the bank at its thickest
   T.ruin = [B.Q108b, T.swap];
   T.walk6 = B.N136 + 3.6;                    // v11: he sets off as the gate lights (so the walk is long enough to read), on through N137
-  T.zoom = [B.N135b + .1, B.N136];           // v11: N135b — the telephoto push over his shoulder into the city (one camera, no cut)
+  T.zoom = [B.N135b - 1.0, B.N136];           // v11b: one camera from the ruin on: as the bank rolls off, the lens pushes over his shoulder into the city (no cut)
   T.sunset = [B.N136 + .2, B.N137 - .4];     // J6: the Mount's shadow edge from the near slope to the Temple's gold
   T.dark = [B.C13 - 2.0, B.C13];
   return T;
@@ -137,7 +137,7 @@ export async function build(W, H) {
         float roadD(vec2 p){ float d = 1e9; for (int i = 1; i < ${RD.length}; i++){ vec2 a = uRd[i - 1], b = uRd[i], ab = b - a; float k = clamp(dot(p - a, ab) / dot(ab, ab), 0., 1.); d = min(d, length(p - a - ab * k)); } return d; }`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
           { vec3 vd = normalize(vWP - cameraPosition); float b = pow(max(dot(vd, uSunG), 0.), 5.); totalEmissiveRadiance += diffuseColor.rgb * vec3(1., .72, .45) * b * uSheen;
-            if (uRoadGlow > 0.) { float rr = 1. - smoothstep(1.6, 3.8, roadD(vWP.xz)), ah = dot(vWP.xz - uJp, uJd); rr *= smoothstep(-1.2, 1.5, ah) * (.75 + .25 * smoothstep(40., 380., ah)); totalEmissiveRadiance += vec3(1., .7, .42) * rr * uRoadGlow; } }`)
+            if (uRoadGlow > 0.) { float rd0 = roadD(vWP.xz), rr = exp(-rd0 * rd0 / 9.) * .8 + exp(-rd0 * rd0 / 60.) * .35, ah = dot(vWP.xz - uJp, uJd); rr *= smoothstep(-1.2, 1.5, ah) * (.75 + .25 * smoothstep(40., 380., ah)); totalEmissiveRadiance += vec3(1., .7, .42) * rr * uRoadGlow; } }`)
         .replace('#include <map_fragment>', `#include <map_fragment>
           { vec2 q = vWP.xz; float n = fb(q * .045), f = fb(q * .6), g = fb(q * 2.7 + 3.);
             vec3 c = mix(diffuseColor.rgb, vec3(.53, .45, .31), smoothstep(.35, .75, fb(q * .12 + 7.)));
@@ -838,8 +838,8 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     const m = new THREE.ShaderMaterial({ uniforms: bkU, transparent: true, depthWrite: false,
       vertexShader: `attribute float aSz, aA, aS; uniform float uPx; varying float vA, vS; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(uPx * aSz / -mv.z, 1., 1800.); vA = aA; vS = aS; }`,
       fragmentShader: `uniform vec3 uC, uC2, uE; uniform float uK; varying float vA, vS; ${hashGLSL} void main(){ vec2 c = gl_PointCoord - .5; float n = fb(c * 2.6 + vS), m = fb(c * 6.1 - vS);
-        float a = smoothstep(.5, .1, length(c) + (n - .5) * .5); if (a <= 0.) discard; float sh = .62 + .55 * fract(vS * .618) ;   // each billow its own shade
-        vec3 k = mix(uC, uC2, uK * (.6 + .4 * smoothstep(.2, -.4, c.y))) * sh * (.8 + .4 * m); k = mix(k, uE, (1. - uK) * .35 * smoothstep(-.1, .45, c.y));   // the fires light their undersides
+        float a = smoothstep(.5, .1, length(c) + (n - .5) * .5); if (a <= 0.) discard; float sh = .5 + .8 * fract(vS * .618) ;   // each billow its own shade
+        vec3 k = mix(uC, uC2, uK * (.6 + .4 * smoothstep(.2, -.4, c.y))) * sh * (.8 + .4 * m); k = mix(k, uE * (1.1 + .5 * fract(vS * 1.37)), (1. - uK) * .55 * smoothstep(-.1, .45, c.y));   // the fires light their undersides
         gl_FragColor = vec4(k, a * vA * (.75 + .25 * n)); }` });
     const p = new THREE.Points(g, m); p.frustumCulled = false; p.visible = false; S.add(p); return p; })();
   const bankBase = { pos: V(), dir: V() };
@@ -847,10 +847,10 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   const sunScr = V(), tq = V();
   function sunVisibility(px) {
     sunScr.copy(cam.position).addScaledVector(SUN, 900).project(cam); const sx = (sunScr.x + 1) / 2 * W, sy = (1 - sunScr.y) / 2 * H; let tr = 1;
-    const acc = (P, Sz, A, n, kA, maxPx) => { for (let i = 0; i < n; i++) { const a = A[i] * kA; if (a < .01) continue; tq.set(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]).applyMatrix4(cam.matrixWorldInverse); if (tq.z > -1) continue;
+    const acc = (P, Sz, A, n, kA, maxPx, wide = 0) => { for (let i = 0; i < n; i++) { const a = A[i] * kA; if (a < .01) continue; tq.set(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]).applyMatrix4(cam.matrixWorldInverse); if (tq.z > -1) continue;
       const ps = Math.min(maxPx, px * Sz[i] / -tq.z); tq.applyMatrix4(cam.projectionMatrix); const dx = ((tq.x + 1) / 2 * W - sx) / ps, dy = ((1 - tq.y) / 2 * H - sy) / ps, rr = Math.hypot(dx, dy * 1.1);
-      if (rr < .5) tr *= 1 - Math.min(.97, a * (1 - ss(.1, .5, rr))); } };
-    if (smoke2.visible) acc(s2Pos, s2Sz, s2A, NS2, 1, 1000); if (puffs.visible) acc(pPos, pSz, pA, NP, 1, 1400); if (bank.visible) acc(bkPos, bkSz, bkA, NB, 1, 1800);
+      if (!wide) { if (rr < .5) tr *= 1 - Math.min(.97, a * (1 - ss(.1, .5, rr))); } else if (rr < 1.5) tr *= 1 - Math.min(.9, a * .6 * (1 - ss(.15, 1.5, rr))); } };   // v11b: the bank dims the sun over a wider footprint, so it comes back over ~1 s as the bank's edge passes (no flash)
+    if (smoke2.visible) acc(s2Pos, s2Sz, s2A, NS2, 1, 1000); if (puffs.visible) acc(pPos, pSz, pA, NP, 1, 1400); if (bank.visible) acc(bkPos, bkSz, bkA, NB, 1, 1800, 1);
     return tr; }
   // x: seconds since Q108b (null: the golden city); f: fire strength; returns nothing — everything a pure function of t
   function applyBurn(x, f, t, bk) {
@@ -882,13 +882,20 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     pU.uPx.value = px; const pg = puffs.geometry; pg.attributes.position.needsUpdate = pg.attributes.aSz.needsUpdate = pg.attributes.aA.needsUpdate = true;
   }
   const fract1 = x => x - Math.floor(x);
-  function bankAt(t) { const a = T.ret[0], b = T.ret[1], on = t > a - .1 && t < b + 1.0; bank.visible = on; if (!on) return 0;
-    if (!bankBase.set) { const p = camFlow(a); bankBase.pos.copy(p.pos); bankBase.dir.copy(p.dirH); bankBase.set = true; }
+  function bankAt(t) { const a = T.ret[0], b = T.ret[1], on = t > a - .1 && t < b + 1.2; bank.visible = on; if (!on) return 0;
+    if (!bankBase.set) { const c0 = cam.position.clone(), q0 = cam.quaternion.clone(), u0 = cam.up.clone(), p = camFlow(a); bankBase.pos.copy(p.pos); bankBase.dir.copy(p.dirH); bankBase.set = true;
+      cam.position.copy(c0); cam.quaternion.copy(q0); cam.up.copy(u0); cam.updateMatrixWorld(); }   // v11b: camFlow moves the camera while it solves (jScrX) — put it back (this was the one-frame jump at 29.63 s)
     let cover = 0; const px = (H / 2) / Math.tan(cam.fov * D2R / 2);
-    BANK.forEach((q, i) => { const lx = (q.L + 52) / 122;   // 0 at the left of the bank, 1 at the right: it arrives from the left and leaves to the right
-      const hy = clamp((q.y + 25) / 95), ds = Math.max(0, t - T.swap), tout = T.swap + .1 + .7 * fract1(q.sd * 7.31) + .15 * hy, tin = a + lx * .95 + q.ph * .12, k = ss(tin, tin + .35, t) * (1 - ss(tout, tout + .7, t)), dt = t - a;   // v11: it leaves as a rolling bank — each billow thins in its own time, the top runs ahead (wind shear) and the billows climb as they go (no straight trailing edge)   // it thins like smoke (optical depth decaying), so the light comes back over a second
-      const p = bankBase.pos.clone().addScaledVector(bankBase.dir, q.D).addScaledVector(RIGHT, q.L + 9 * dt + (16 + 22 * ds) * ds * (.25 + .7 * hy + 1.5 * fract1(q.sd * 3.77)) + 1.2 * Math.sin(q.sd + t * .5)); p.y = q.y + 1.5 * dt + 6 * ds * ds * (.4 + q.ph);
-      bkPos[i * 3] = p.x; bkPos[i * 3 + 1] = p.y; bkPos[i * 3 + 2] = p.z; bkSz[i] = q.s * (1 + .12 * dt + .35 * ds); bkA[i] = .78 * k; cover += k; });
+    // v11b: the bank is one mass that TRAVELS: it rolls in from off the left edge (the top a little ahead), churns while it covers the whole
+    // frame (the swap happens only then), and rolls on off the right edge, the trailing edge ragged (each billow its own speed). Nothing fades
+    // in the frame: a billow's alpha only ramps while it is still off-screen (arrival) or long gone (exit).
+    const sw = T.swap + .1;
+    BANK.forEach((q, i) => { const hy = clamp((q.y + 25) / 95), f1 = fract1(q.sd * 3.77), dt = t - a;
+      const u = clamp((dt - .2 * (1 - hy) - .12 * q.ph) / 1.75), arr = -116 * Math.pow(1 - u, 1.15);   // its front crosses the frame over ~1 s (29.0 → 30.0), then it settles
+      const ds = Math.max(0, t - sw), out = (12 + 30 * ds) * ds * (.45 + .45 * hy + 1.0 * f1);
+      const p = bankBase.pos.clone().addScaledVector(bankBase.dir, q.D).addScaledVector(RIGHT, q.L + arr + 7 * dt + out + 2.2 * Math.sin(q.sd + t * .9)); p.y = q.y + 1.2 * dt + 2.5 * Math.sin(q.sd * 1.7 + t * .7) + 3 * ds * ds * (.4 + q.ph);
+      const k = ss(a - .05, a + .25, t) * (1 - ss(2.6, 3.0, ds));
+      bkPos[i * 3] = p.x; bkPos[i * 3 + 1] = p.y; bkPos[i * 3 + 2] = p.z; bkSz[i] = q.s * (1 + .1 * dt + .25 * ds); bkA[i] = .8 * k; cover += k * ss(-40, -8, arr) * (1 - ss(40, 90, out)); });
     bkU.uPx.value = px; bkU.uK.value = 0; const g = bank.geometry; g.attributes.position.needsUpdate = g.attributes.aSz.needsUpdate = g.attributes.aA.needsUpdate = true;
     return clamp(cover / NB * 1.25); }
 
@@ -910,13 +917,13 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   // from N137 the camera stays where it is (it does not follow him): only a slow rise in place, so the road he walks opens a little
   // v11 N135b: a cut to a long lens on the same slope (no new set) — his figure is not in it; the lens pushes (fov ZF[0] → ZF[1]) and drifts
   // sideways into the city: roofs and the Temple stacked in warm haze, cooking smoke rising from the roofs, swifts over it
-  const ZF = [21, 13], ZX = [1080, 1000], ZY = [600, 660];   // the Temple at the right edge, the roofs of the lower city stacking across the frame
+  const FZ = 14, ZX = 290, ZY = 800;   // v11b: the lens turns right and up off his shoulder (he leaves the frame low-left) and pushes onto the roofs south of the Temple, their cooking smoke against the low sun, in haze
   const trap = (u, a, b) => { u = clamp(u); const vm = 1 / (1 - a / 2 - (1 - b) / 2); return vm * (u < a ? u * u / (2 * a) : u <= b ? a / 2 + (u - a) : a / 2 + (b - a) + (u - b) - (u - b) * (u - b) / (2 * (1 - b))); };   // ease in, steady, ease out
-  const zoomK = t => trap((t - T.zoom[0]) / (T.zoom[1] - T.zoom[0]), .1, .95);
+  const zoomK = t => trap((t - T.zoom[0]) / (T.zoom[1] - T.zoom[0]), .25, .99);   // still pushing at the cut to N136
   function camFlow(t) {
-    if (t < T.zoom[0]) return camFlowAt(t);
-    const c = camFlowAt(T.zoom[0]), z = zoomK(t), fov = ZF[0] * Math.pow(ZF[1] / ZF[0], z), pos = c.pos.clone().addScaledVector(c.dirH, 8 * z).addScaledVector(RIGHT, -5 + 10 * z); pos.y += 1.5 * z;
-    const a = aimFrom(pos, fov, lerp(ZX[0], ZX[1], z), lerp(ZY[0], ZY[1], z)); return { pos, look: a.look, dirH: a.dirH, fov, z };
+    const c = camFlowAt(t); if (t <= T.zoom[0]) return c;
+    const z = zoomK(t), za = trap((t - T.zoom[0]) / 3.0, .4, .6), fov = 26 * Math.pow(FZ / 26, z), pos = c.pos.clone().addScaledVector(c.dirH, 8 * z).addScaledVector(RIGHT, 14 * z * z); pos.y += 1.2 * z;   // and a slow truck right: the mist and the city part   // the lens tilts up and over first (his figure drops out of the frame low-left), the push runs on
+    const a = aimFrom(pos, fov, lerp(JBXT, ZX, za), lerp(400, ZY, za)); return { pos, look: a.look, dirH: a.dirH, fov, z };
   }
   function camFlowAt(t) {
     const h0 = T.hold; if (t < h0) { const c = camV7(t), pos = posOf(c), a = aimFrom(pos, 26, JBXT, jbYT(t)); return { pos, look: a.look, dirH: a.dirH, fov: 26 }; }
@@ -961,14 +968,14 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     const elB = t < T.hold ? lerp(1.8, 5.2, craneK(t)) : 1.8;   // v11: at the cut the sun stands where JA left it (≈5° up) and sinks toward the Temple through the crane
     setSun(sunAt(rotY(dT, -3.4), elB), Math.max(4.5, elB), V(JSTOP.x, JSTOP.y, JSTOP.z).addScaledVector(DIRC, -12), 40, 3.4);
     SKY.sunColor.value.copy(col('#fff4d8', 28)); SKY.sunGlow.value.copy(col('#ff9858', 1.5)); SKY.top.value.copy(col('#8a4a2e', .45)); SKY.horizon.value.copy(col('#ff9450', .85)); SKY.mid.value.copy(col('#c8643a', .5)); hemi.intensity = .03; goldM.emissiveIntensity = .5; sunLamp.power = 2200; film.bloomCfg.strength = .13;
-    film.dofCfg.focus = C.z !== undefined ? pos.distanceTo(TTOP) : pos.distanceTo(J.position); if (C.z !== undefined) J.visible = false; film.dofCfg.aperture = .5;
+    film.dofCfg.focus = lerp(pos.distanceTo(J.position), pos.distanceTo(TTOP), ss(0, .3, C.z || 0)); film.dofCfg.aperture = .5;
     smoke.visible = t > T.swap; SMKK = 1;   // v11: the living city — cooking smoke from its roofs (hidden in the ruin; it starts behind the smoke bank)
-    film.atmos.density = C.z !== undefined ? .0022 : .00065; film.look.exposure = 1.0; film.look.contrast = 1.38; lamp.shimmer = .15; lamp.god = .32;
+    film.atmos.density = lerp(.00065, .0032, ss(0, .7, C.z || 0)); film.look.exposure = 1.0; film.look.contrast = 1.38; lamp.shimmer = .15; lamp.god = .32;
     moteU.uA.value = .7; moteU.uC.value.set(pos.x, pos.y - 1, pos.z).addScaledVector(DIRC, 8); RIMU.uRimC.value.copy(col('#ffc070', 1.5)); JRIM.uY0.value = J.position.y + 1.36; pastelP.u.violet.value = .3; pastelP.u.gild.value = .35; film.atmos.colorUp.copy(col('#d8885a', .62)); sunLamp.color?.copy?.(col('#ffb070'));
     // ---- Q108b → the return: the ruin (x: seconds since Q108b while the ruin stands)
     const r0 = T.ruin[0], x = inRuin(t) ? t - r0 : null, f = x === null ? 0 : ss(.1, 1.6, x);
     const bk = bankAt(t); applyBurn(x, f, t, bk);
-    const pall = ss(r0 + .6, r0 + 4.8, t) * (1 - ss(T.swap - .2, T.ret[1] + .3, t));   // the smoke's pall over the sky: it gathers as the plumes spread, the bank's wind takes it
+    const pall = ss(r0 + .6, r0 + 4.8, t) * (t < T.swap ? 1 : 0);   // v11b: the pall goes with the ruin, behind the whole bank (the sky behind it is revealed edge-first)   // the smoke's pall over the sky: it gathers as the plumes spread, the bank's wind takes it
     const wAsh = x === null ? 0 : ss(1.5, 3, x) * (1 - ss(T.ret[0] - r0 - .2, T.ret[0] - r0 + .6, x));
     if (pall > 0) {
       SKY.top.value.lerp(col('#2a1a16', .45), pall); SKY.mid.value.lerp(col('#7a3018', .85), pall); SKY.horizon.value.lerp(col('#e87434', 2.2), pall);
@@ -1024,7 +1031,9 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   function camE(t) { const x6 = t - T.cuts[3], k = sine(clamp(x6 / 5.5)), dr = Math.max(0, t - T.walk6) * .045;
     const pos = V(JSTOP.x, 0, JSTOP.z).addScaledVector(DIRC, -lerp(JE.d[0], JE.d[1], k)).addScaledVector(RIGHT, lerp(JE.x[0], JE.x[1], k) + dr); pos.y = hT(pos.x, pos.z) + lerp(JE.h[0], JE.h[1], k) + .25 * dr;
     const a = aimFrom(pos, JE.fov, JE.xT, lerp(JE.yT[0], JE.yT[1], k)); return { pos, look: a.look, dirH: a.dirH, fov: JE.fov }; }
-  STAGE.JE = t => { STAGE.JB(t);
+  let CASTERS = null;
+  const castOthers = on => { if (!CASTERS) { const mine = new Set(); J.traverse(o => mine.add(o)); CASTERS = []; S.traverse(o => { if ((o.isMesh || o.isInstancedMesh) && o.castShadow && !mine.has(o)) CASTERS.push(o); }); } for (const o of CASTERS) o.castShadow = on; };
+  STAGE.JE = t => { STAGE.JB(t); castOthers(false);   // v11b: only he casts (his long shadow toward the lens); no hard-edged light wedge from the city's skyline
     J.visible = true; const C = camE(t); setFov(C.fov); setCam(C.pos, C.look); sunLamp.pos.copy(cam.position).addScaledVector(SUN, 1400); lampU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2); film.atmos.density = .00065;
     film.dofCfg.focus = C.pos.distanceTo(J.position); film.dofCfg.aperture = .32;
     GU.uJp.value.set(J.position.x, J.position.z); GU.uJd.value.set(DIRC.x, DIRC.z); GU.uRoadGlow.value *= 3.2;   // the lit road runs from the gate to his feet (nothing lit behind him)
@@ -1052,12 +1061,12 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     film.look.saturation = 1; film.look.contrast = 1; film.atmos.color.copy(ATM0); film.atmos.colorUp.copy(ATMU0); sunLamp.power = 2000; sunL.shadow.normalBias = .012; sunL.shadow.bias = -.0002;   // shadow-has-caster: shadows sit on the feet (a larger bias lifted them off)
     TFAR.castShadow = TNEAR.castShadow = false; ridge.visible = false; ashL.intensity = 0; shaft.visible = false; ashPts.visible = false; ruinSmoke.visible = false; lamps.visible = false; lampA.fill(0); lamps.geometry.attributes.aA.needsUpdate = true;
     gateLamps.forEach(g => { g.power = 0; }); smkU.uC.value.copy(col('#d8c4b0', 1)); JRIM.uRimJ.value = 1;
-    resetLayers(); setFarCity(false); setRuin(false); farAt(t, false);
+    if (CASTERS) castOthers(true); resetLayers(); setFarCity(false); setRuin(false); farAt(t, false);
     for (const c of CLOAKS) c.visible = nm === 'JA';
     dust.visible = false; TUFTS.visible = true; smoke.visible = false; motes.visible = false;   // shadow-has-caster: no sourceless light; roof smoke without a fire goes
     film.dofCfg.maxCoc = 22; film.atmos.scatter = 1; bank.visible = false; ashU.uFade.value = 1; ARCHM.color.copy(col('#1c140e')); gateLight.power = 0; if (gateLight.light) gateLight.light.intensity = 0; GU.uRoadGlow.value = 0; SKY.time && (SKY.time.value = t * 12); mistAt(t, nm); { const c = sunL.shadow.camera; if (c.far !== 2500) { c.far = 2500; c.updateProjectionMatrix(); } }
     applyBurn(null, 0, t, 0); STAGE[nm](t);
-    birdsAt(t, nm !== 'JA', null, 9); motes.visible = false;   // v8: the birds stay through the ruin (they vanished in mid-air)
+    birdsAt(t, nm !== 'JA', null, 9 * Math.min(1, cam.fov / 26) * lerp(1, .6, clamp((26 - cam.fov) / 13)));   // v11b: in the push the swifts stay small (they do not grow with the lens) motes.visible = false;   // v8: the birds stay through the ruin (they vanished in mid-air)
     if (mist.visible) miU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2);   // v11: the lens of THIS frame (the zoom changes it)
     if (dust.visible) dustAt(t); smokeAt(t); smkU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2);
     tuftU.uT.value = t; moteU.uT.value = t; GU.uSunG.value.copy(SUN);

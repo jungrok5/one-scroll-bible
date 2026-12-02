@@ -184,7 +184,7 @@ ${readFileSync(join(HERE, 'review', 'page.css'), 'utf8')}
 <main class="wrap">
 ${sayHtml}
 ${dirHtml}
-${(RV.decisions || []).length ? `<section id="decide"><h2>정할 것 <small>${RV.decisions.length}가지</small></h2><ol class="decide">${RV.decisions.map(d => `<li><b>${esc(d.q)}</b><span>${d.options.filter(o => !/의견/.test(o)).map(esc).join(' · ')}</span></li>`).join('')}</ol></section>` : ''}
+${(RV.decisions || []).length ? `<section id="decide"><h2>정할 것 <small>${RV.decisions.length}가지</small></h2><ol class="decide">${RV.decisions.map(d => `<li><b>${esc(d.q)}</b><span>${(d.options || []).filter(o => !/의견/.test(o)).map(esc).join(' · ')}</span></li>`).join('')}</ol></section>` : ''}
 <section id="script"><h2>자세히 <small>화면 글자 · 그림 설명 · 메모 — 필요할 때만 펼쳐 보세요</small></h2>
 <p class="lede">'해설'은 목소리로 읽고 화면에도 같은 글자가 나옵니다. '성경'은 개역개정 원문 그대로입니다. '화면 글자'는 읽지 않고 화면에만 보입니다.</p>
 ${parts.map(p => `<details class="more" style="--pc: var(--p${p.n})"><summary>${p.n}부 ${esc(p.name || '')}</summary>${partHtml(p)}</details>`).join('\n')}

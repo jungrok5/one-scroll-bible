@@ -4311,6 +4311,61 @@
      "what": "물동이 옆으로 누움"
     }
    ]
+  },
+  "t9-jerusalem-v8": {
+   "video": "motion/out/review/sample-r10-jerusalem-720.mp4",
+   "at": "2026-12-02",
+   "note": "v8 돌 블록 붕괴·연기 뒤 복귀·N136 등불 — 붕괴 좋아짐, 소망 그림·정지 구간 불합격",
+   "issues": [
+    {
+     "t": "43.7–59",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "성문 등불이 무늬 없는 벽의 떠 있는 점, 성 안 등불 안 보임, 햇살이 길에 안 닿음 — 소망보다 어둠·심판"
+    },
+    {
+     "t": "47.5–59",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "걸어 내려가지 않고 11초 거의 정지"
+    },
+    {
+     "t": "10–23",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "13초 거의 정지"
+    },
+    {
+     "t": "33–40",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "N135b 같은 구도 정지, 성 안 지붕·사람 없음"
+    },
+    {
+     "t": "전체",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "성전 상자+점선 창"
+    },
+    {
+     "t": "25.2–25.6",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "벽이 톱니 탑 벽으로 갑자기 바뀜"
+    },
+    {
+     "t": "31.2–31.9",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "연기 걷힘이 페이드처럼"
+    },
+    {
+     "t": "44.5–47.5",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "자막이 인물 머리에 닿음"
+    }
+   ]
   }
  },
  "parts_r9": [

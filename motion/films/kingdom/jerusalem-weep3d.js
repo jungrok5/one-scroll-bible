@@ -45,8 +45,12 @@ export function beats(B) {
   T.jDec = 1.6;                              // he slows over two steps
   T.bow = [B.N134 + .7, B.N134 + 2.5];       // a slight bow of the head (read in his shadow, then his small back)
   T.drop = B.N134 + 2.0;                     // the shoulders drop once
-  T.hold = B.Q108b;                          // JB: the push eases to a hold here — the ruin is the same frame
-  T.ruin = [B.Q108b, T.q44b + .7];           // clean cut to the ruin; clean cut back on 「보살핌 받는 날을」
+  T.hold = B.Q108b;                          // JB: the push eases to a creep here — the ruin is the same frame
+  // v8 (owner 2026-11-29 "무너진 상태에서 30초까지"): the ruin stays to the end of Q108b; the return just before N135b, behind a smoke bank
+  T.ret = [B.N135b - 2.25, B.N135b - .2];     // the bank rolls in from the left … and has gone on to the right
+  T.swap = B.N135b - 1.0;                    // the city is whole again here, hidden behind the bank at its thickest
+  T.ruin = [B.Q108b, T.swap];
+  T.walk6 = B.N137 + .5;                     // N137: he sets off down the road toward the gate
   T.sunset = [B.N136 + .2, B.N137 - .4];     // J6: the Mount's shadow edge from the near slope to the Temple's gold
   T.dark = [B.C13 - 2.0, B.C13];
   return T;
@@ -440,7 +444,8 @@ tidyCloth(J);   // the tied head cloth (fix 2)
       const dist = tau / (JTg / 2) * L, p = posOn(S_STOP + dist, J_U); J.position.set(p.x, p.y, p.z); J.rotation.y = face(p.tx, p.tz);
       const w = P.walk(J, tau, 0, { T: JTg, L }), k = ss(a, a + 1.4, t);
       const id = P.idle(t, .3, { s });
-      P.pose(J, { ...(tau > 0 ? w : { ...id, feet: [{ u: L / 2, lift: 0 }, { u: -L / 2, lift: 0 }] }), head: [lerp(-.58, -.08, ss(a, a + 2.5, t)), 0], lean: (tau > 0 ? w.lean : 0) - .2 * (1 - ss(a, a + 2, t)), swing: tau > 0 ? w.swing.map(v => v * .8) : [0, 0], breath: P.breath(t, .3) });
+      const k0 = 1 - ss(a, a + 1.6, t);   // v8: blend out of his standing pose (head bowed −.75, lean −.39, shoulders dropped)
+      P.pose(J, { ...(tau > 0 ? w : { ...id, feet: [{ u: L / 2, lift: 0 }, { u: -L / 2, lift: 0 }] }), head: [lerp(-.75, -.1, ss(a, a + 2.5, t)), 0], lean: (tau > 0 ? w.lean : 0) * (1 - k0) - .39 * k0, bob: (tau > 0 && w.bob !== undefined ? w.bob * (1 - k0) : 0) - .1 * s * k0, swing: tau > 0 ? w.swing.map(v => v * .8 * (1 - k0) + .04 * k0) : [.04, .04], breath: P.breath(t, .3) });
       return; }
     const c = jClock(t), dist = c.tau / (JTg / 2) * JL, sNow = S_STOP - (c.total / (JTg / 2) * JL - dist), p = posOn(sNow, J_U);
     J.position.set(p.x, p.y, p.z);
@@ -490,15 +495,15 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   // the city's lamps (S6): small warm points in windows and on the roofs, lighting one after another as the light goes; two at the gate
   const LAMPS = []; { const r = rng(3131); for (const h of HOUSES) { if (r() > .05) continue; LAMPS.push({ p: V(h.x + (r() - .5) * h.w * .5, h.top - 1.6 - r() * 1.5, h.z + h.d / 2 + .05), k: .6 + r() * .6, t: r(), rank: 0 }); }
     { const ord = LAMPS.map((L, i) => [L.p.z > -1000 && Math.abs(L.p.x - 20) < 330 ? r() : 2 + r(), i]).sort((a, b) => a[0] - b[0]); ord.forEach(([, i], n) => { LAMPS[i].rank = n < 32 ? n : 1e9; }); }
-    for (const sd of [-1, 1]) LAMPS.push({ p: V(GATE.x + sd * 7.5, hT(GATE.x, GATE.z) + (sd > 0 ? 6.0 : 4.5), GATE.z + 5.4), k: 1, t: 0, gate: true, sd }); }
+    for (const sd of [-1]) LAMPS.push({ p: V(GATE.x + sd * 7.5, hT(GATE.x, GATE.z) + 5.0, GATE.z + 5.6), k: 1, t: 0, gate: true, sd }); }
   const J4L = LAMPS.map((L, i) => [L, i]).filter(([L]) => !L.gate && L.p.x > -150 && L.p.x < 200 && L.p.z < -470 && L.p.z > -820).slice(0, 4).map(([, i]) => i);
   const lampPos = new Float32Array(LAMPS.length * 3), lampA = new Float32Array(LAMPS.length), lampS = new Float32Array(LAMPS.length);
-  LAMPS.forEach((L, i) => { lampPos.set([L.p.x, L.p.y, L.p.z], i * 3); lampS[i] = L.gate ? 1.6 : .8; });
+  LAMPS.forEach((L, i) => { lampPos.set([L.p.x, L.p.y, L.p.z], i * 3); lampS[i] = L.gate ? 5.5 : 3.4; });   // v8: the old 2–3 px window lights did not read on a phone
   const lampU = { uPx: { value: 1000 } };
   const lamps = (() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(lampPos, 3)); g.setAttribute('aA', new THREE.BufferAttribute(lampA, 1)); g.setAttribute('aSz', new THREE.BufferAttribute(lampS, 1));
     const m = new THREE.ShaderMaterial({ uniforms: lampU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      vertexShader: `attribute float aA, aSz; uniform float uPx; varying float vA; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(uPx * aSz / -mv.z, 6., 30.); vA = aA; }`,
-      fragmentShader: `varying float vA; void main(){ vec2 c = gl_PointCoord - .5; float a = exp(-dot(c, c) * 18.); gl_FragColor = vec4(vec3(1., .66, .3) * 3.2, a * vA); }` });
+      vertexShader: `attribute float aA, aSz; uniform float uPx; varying float vA; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(uPx * aSz / -mv.z, 4., 64.); vA = aA; }`,
+      fragmentShader: `varying float vA; void main(){ vec2 c = gl_PointCoord - .5; float r2 = dot(c, c), a = exp(-r2 * 70.) + .3 * exp(-r2 * 14.); gl_FragColor = vec4(mix(vec3(1., .5, .2), vec3(1., .8, .5), exp(-r2 * 90.)) * 3.2, a * vA); }` });
     const p = new THREE.Points(g, m); p.frustumCulled = false; S.add(p); return p; })();
   const gateLamps = LAMPS.filter(L => L.gate).map(L => film.lamp(L.p, '#ffb060', { power: 0, size: 3, fog: 1 }));
   // motes in the low sun near the camera (crowd-evening3d.js dust, copied; tens, depth-faded)
@@ -648,7 +653,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
       fragmentShader: 'uniform float uA; varying float vY; varying vec3 vN, vV; void main(){ float e = pow(abs(dot(vN, vV)), 2.); float f = smoothstep(0., .25, vY) * (1. - smoothstep(.55, 1., vY)) + .35 * (1. - smoothstep(0., .2, vY)); gl_FragColor = vec4(vec3(.86, .88, .9), uA * e * f); }' });
     const o = new THREE.Mesh(g, m); o.position.set(TX + 12, TMB.top + 2, -606); o.rotation.set(.18, 0, -.22); o.visible = false; S.add(o); return o; })();
   // ash falling slowly past the lens (in the ruin only)
-  const ashU = { uT: { value: 0 }, uC: { value: V() }, uPx: { value: H / 1920 } };
+  const ashU = { uT: { value: 0 }, uC: { value: V() }, uPx: { value: H / 1920 }, uFade: { value: 1 } };
   const ashPts = (() => { const n = 260, Rr = rng(77), pp = new Float32Array(n * 3), sd = new Float32Array(n);
     for (let i = 0; i < n; i++) { pp[i * 3] = (Rr() - .5) * 26; pp[i * 3 + 1] = Rr() * 18; pp[i * 3 + 2] = -4 - Rr() * 34; sd[i] = Rr(); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pp, 3)); g.setAttribute('aS', new THREE.BufferAttribute(sd, 1));
@@ -656,7 +661,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
       vertexShader: `attribute float aS; uniform float uT, uPx; uniform vec3 uC; varying float vA;
         void main(){ vec3 q = position; q.y = mod(q.y - uT * (.45 + .5 * aS), 18.) - 6.; q.x += sin(uT * (.5 + aS) + aS * 40.) * .8 + mod(uT * .25, 10.); q.z += cos(uT * .4 + aS * 17.) * .5;
           vec4 mv = viewMatrix * vec4(q + uC, 1.); gl_Position = projectionMatrix * mv; float d = -mv.z; gl_PointSize = clamp(uPx * (3. + 5. * aS) * 14. / d, 1.5, 9.); vA = clamp(1.3 - d / 40., 0., 1.) * (.45 + .5 * aS); }`,
-      fragmentShader: `varying float vA; void main(){ vec2 c = gl_PointCoord - .5; float a = exp(-dot(c, c) * 10.); gl_FragColor = vec4(vec3(.82, .8, .78), a * vA * .8); }` });
+      fragmentShader: `uniform float uFade; varying float vA; void main(){ vec2 c = gl_PointCoord - .5; float a = exp(-dot(c, c) * 10.); gl_FragColor = vec4(vec3(.82, .8, .78), a * vA * .8 * uFade); }` });
     const o = new THREE.Points(g, m); o.frustumCulled = false; o.visible = false; S.add(o); return o; })();
   const NRS = 3 * 64, rsPos = new Float32Array(NRS * 3), rsSz = new Float32Array(NRS), rsA = new Float32Array(NRS);
   const rsU = { uPx: { value: 1000 }, uC: { value: col('#262220', 1) }, uE: { value: col('#a0502a', 1) } };
@@ -716,168 +721,270 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   // JB · his small back and the golden city (N134b → N135b). Long lens (9e9fa17f) from 90 m behind and 5 m up, so the city's base line sits
   //      above his shoulder and he stands against the hazy valley; push in + truck, easing to a hold on Q108b. Q108b is this camera, fixed,
   //      with setRuin(true); on 「보살핌 받는 날을」 a clean cut back to the golden frame (he is in it) and the push resumes.
-  // ---------------------------------------------------------------- v6/v7 (owner 2026-11-29): Q108b is the SAME golden city turning, in the same
-  // light and camera flow, into the burning ruin. v7: the Temple breaks from the top — each part gives way in turn (roofline first), and in that
-  // instant it becomes the stones that fill its place, which fall under gravity, land and stay; a dense dust burst rises where it broke and the
-  // rubble shows only as the dust thins. Smoke rises from fires inside the frame. The way back is a cross-dissolve of light (no white flash).
-  const BURN = { x: null };
-  const G = 22;   // a little more than real gravity so falls read at 600 m (a real 1 s fall is 35 px there)
-  const PARTS = [], FRAG = [], PUFF = [];
-  { const r = rng(6262), top = TMB.top;
-    const add = (o, kind) => { const gp = o.geometry.parameters || {}, w = (gp.width || 1) * o.scale.x, h = (gp.height || 1) * o.scale.y, d = gp.depth || 1, yTop = o.position.y + h / 2;
-      PARTS.push({ o, kind, w, h, d, yTop }); };
-    for (const o of TEMPLEPARTS) if (o.isMesh) add(o, 'temple');
-    const hi = Math.max(...PARTS.map(q => q.yTop)), lo = top;
-    for (const q of PARTS) { q.tr = q.yTop >= top + 45 ? .6 + r() * .08 : q.yTop >= top + 18 ? 1.1 + r() * .06 : 1.5 + r() * .1;   // by height band: everything at one height goes together (no thin part left standing)
-      const vol = q.w * q.h * q.d, n = Math.min(26, Math.floor(Math.sqrt(vol) / 6));
-      for (let i = 0; i < n; i++) FRAG.push({ x: q.o.position.x + (r() - .5) * q.w * .9, y0: q.yTop - r() * q.h * .9, z: q.o.position.z + (r() - .5) * q.d * .8, tr: q.tr + r() * .12,
-        land: top + 1 + r() * 4.5, s: 1.1 + r() * 2.2, sp: r() * 6, vx: (r() - .5) * 4, vz: (r() - .5) * 3 });
-      if (q.w * q.h > 60) PUFF.push({ x: q.o.position.x, y: Math.max(top + 4, q.yTop - q.h * .4), z: q.o.position.z + 6, ts: q.tr - .18, s: 18 + Math.sqrt(q.w * q.h) * 1.1, life: 4.2 }); }
-    // the wall tops: each segment breaks at its moment (behind a dust burst), a few stones fall from it
-    for (const o of [...WALLPARTS, ...TOWERS]) { const z = o.userData.rz; if (!z || !o.isMesh) continue; z.tr = .8 + r() * 1.3;
-      if (o.isInstancedMesh || o.geometry.type !== 'BoxGeometry') continue;
-      const yT = z.base + z.h + 1.5, yB = yT - 2.5;
-      for (let i = 0; i < 3; i++) FRAG.push({ x: o.position.x + (r() - .5) * 6, y0: yB + r() * (yT - yB), z: o.position.z + 2, tr: z.tr + r() * .1, land: hT(o.position.x, o.position.z + 4) - 1, s: .8 + r() * 1.4, sp: r() * 6, vx: (r() - .5) * 3, vz: 1 + r() * 2 });
-      PUFF.push({ x: o.position.x, y: yB, z: o.position.z + 3, ts: z.tr - .15, s: 40 + r() * 16, life: 3.6, a: .45 }); }
-    // the dust also hides the rubble coming into place: a low, wide bank over the Temple Mount from 0.9 s
-    for (let i = 0; i < 16; i++) PUFF.push({ x: TX + (r() - .5) * 110, y: top + 2 + r() * 6, z: -600 + (r() - .5) * 60, ts: .7 + r() * .6, s: 30 + r() * 24, life: 5.5 }); }
-  const HSTUB = RUINSET.filter(o => o.userData.house), RISE = RUINSET.filter(o => !o.userData.house);
-  const fragM = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), M.stone2, FRAG.length); fragM.frustumCulled = false; fragM.visible = false; fragM.castShadow = fragM.receiveShadow = true; S.add(fragM);
-  { const c = new THREE.Color(), r = rng(1212); for (let i = 0; i < FRAG.length; i++) { c.setHSL(.08, .05, .2 + r() * .2); fragM.setColorAt(i, c); } }
-  const NP = PUFF.length, pPos = new Float32Array(NP * 3), pSz = new Float32Array(NP), pA = new Float32Array(NP);
-  const pU = { uPx: { value: 1000 }, uC: { value: col('#7a5c48', 1) }, uE: { value: col('#c06a3a', 1) }, uF: { value: 0 } };
-  const puffs = (() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pPos, 3)); g.setAttribute('aSz', new THREE.BufferAttribute(pSz, 1)); g.setAttribute('aA', new THREE.BufferAttribute(pA, 1));
-    const m = new THREE.ShaderMaterial({ uniforms: pU, transparent: true, depthWrite: false,
-      vertexShader: `attribute float aSz, aA; uniform float uPx; varying float vA; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(uPx * aSz / -mv.z, 1., 1400.); vA = aA; }`,
-      fragmentShader: `uniform vec3 uC, uE; uniform float uF; varying float vA; void main(){ vec2 c = gl_PointCoord - .5; float a = exp(-dot(c, c) * 9.) - .04; if (a <= 0.) discard; gl_FragColor = vec4(mix(uC, uE, uF * smoothstep(-.1, .45, c.y) * .25), a * vA * 1.4); }` });
-    const p = new THREE.Points(g, m); p.frustumCulled = false; p.visible = false; S.add(p); return p; })();
-  // fires: on the Temple's heap and the two side heaps (on the Mount, seen above the east wall) and on houses just inside the east wall
-  const FIRES = [...RSRC.map(v => v.clone())];
-  { const r = rng(7171); const cand = HOUSES.filter(h => Math.abs(h.x - TX) < 70 && h.z < -470 && h.z > -540 && !(h.x > TMB.x0 - 8 && h.x < TMB.x1 + 8 && h.z > TMB.z0 - 8));
-    for (let i = 0; i < 4 && cand.length; i++) { const h = cand.splice((r() * cand.length) | 0, 1)[0]; FIRES.push(V(h.x, h.top + .5, h.z)); } }
-  const fireLamps = FIRES.map((p, i) => film.lamp(p.clone().add(V(0, 4, 0)), '#ff7a30', { power: 0, size: i < 3 ? 26 : 16, fog: 1, light: i < 3 ? 1 : 0, distance: 160 }));
-  const NFL = FIRES.length * 8, flPos = new Float32Array(NFL * 3), flSz = new Float32Array(NFL), flA = new Float32Array(NFL);
+  // ---------------------------------------------------------------- v8 (owner 2026-11-29 #104, checker t6; + "폐허가 30초까지"; + N136/N137 장면표)
+  // One camera from his small back to the end — no cut: the JB push, through the turn and the ruin, the return, then a crane up for the sunset.
+  //   Q108b  the golden Temple is (already) courses of stone blocks that tile its boxes exactly; a fire at the porch door; the top gives way first
+  //          and the break runs down irregularly (column by column, a running bond: never one straight cut); every block falls under gravity,
+  //          tumbles, lands on the pile and stays — the pile IS the ruin (nothing swapped, nothing fades). Dust billows where they land and drifts
+  //          downwind (right) across the sun: the sun dims only as much as the smoke and dust actually in front of it (sunVis, measured per frame).
+  //   ruin   held to the end of the line: the fires burn on (flame tongues, embers), smoke climbs, ash falls, the camera creeps in.
+  //   return 30.0–31.8: a bank of smoke from the burning city rolls in from the left on the wind between him and the city, thick enough to hide it
+  //          whole; behind it the city is whole again; it thins and drifts on, and the golden city is there, the light swelling back (no crossfade).
+  //   N136   the camera cranes up behind him while the sun slides down behind the Temple's porch and sets through the slot under its south wing;
+  //          lamps come on one by one in the city, then the gate's lamp; the last ray through the slot lies on the road at his feet (real shadows:
+  //          the sun's light from where its disc is). N137: he walks down the road toward the gate, the camera stays.
+  const G = 22;   // a little more than real gravity so falls read at 600 m
+  const TOP0 = TMB.top, TTOP = V(TX, TMB.top + 53, -575);
+  const STUBS = [[-19, 24, 7], [-5, 10, 9], [16, 17, 6], [27, 7, 5]];   // what stays of the porch (x from the Temple's axis, height, width)
+  const BLK = [], BGRP = [], LAND = [];
+  { const r = rng(8086), Hmax = TOP0 + 54, grp = new Map();
+    const gIdx = m => { if (!grp.has(m)) { grp.set(m, BGRP.length); BGRP.push({ m: m.isMeshBasicMaterial ? m.clone() : m, src: m, ids: [] }); } return grp.get(m); };
+    for (const o of TEMPLEPARTS) { if (!o.isMesh || o.geometry.type !== 'BoxGeometry') continue;
+      const p = o.geometry.parameters, w = p.width * o.scale.x, h = p.height * o.scale.y, d = p.depth * o.scale.z, c = o.position;
+      const big = Math.max(w, d) > 120, deep = d > 20 && !big, cx0 = big ? 7 : 3.4, cy0 = big ? 4 : 2.6, cz0 = big ? 7 : deep ? 8 : 4;
+      const nx = Math.max(1, Math.round(w / cx0)), ny = Math.max(1, Math.round(h / cy0)), nz = Math.max(1, Math.round(d / cz0));
+      const g = gIdx(o.material), porch = Math.abs(c.z + 575) < 8 || Math.abs(c.z + 568.5) < 1.6, basic = o.material.isMeshBasicMaterial;
+      for (let j = 0; j < ny; j++) {
+        const cuts = [0]; for (let k = 1; k < nx; k++) cuts.push(clamp((k - .5 * (j % 2) + (r() - .5) * .34) / nx, .02, .98)); cuts.push(1); cuts.sort((a, b) => a - b);
+        for (let s = 0; s < cuts.length - 1; s++) { if (cuts[s + 1] - cuts[s] < .01) continue;
+          for (let v = 0; v < nz; v++) {
+            const sx = w * (cuts[s + 1] - cuts[s]), sy = h / ny, sz = d / nz, bx = c.x - w / 2 + w * (cuts[s] + cuts[s + 1]) / 2, by = c.y - h / 2 + sy * (j + .5), bz = c.z - d / 2 + sz * (v + .5);
+            const yT = by + sy / 2; let keep = TOP0 + 2.2 + 1.6 * r();
+            if (porch) { for (const [dx, hh, ww] of STUBS) if (Math.abs(bx - (TX + dx)) < ww / 2 + 1) keep = Math.max(keep, TOP0 + 4 + hh * (.85 + .3 * noise1(bx * .7 + j, 3) * .5 + .15)); }
+            else if (deep) keep = TOP0 + 4 + 11 * (.5 + .5 * noise1(bx * .21 + bz * .13, 5));
+            else keep += 5 * (.5 + .5 * noise1(bx * .3 + bz * .2, 7));
+            const front = porch || bz > -575;
+            const pile = Math.max(0, yT - TOP0) * (.12 + .12 * r()), rest = TOP0 + sy * .3 + pile;
+            const stay = yT <= keep || rest > by - .4 || basic && yT < TOP0 + 30 && !porch;
+            const ts = .45 + (Hmax - yT) / 54 * 2.0 + .55 * (.5 + .5 * noise1(bx * .09, 4)) + .03 * r();   // top first; the break front wanders column by column
+            const b = { g, bx, by, bz, sx, sy, sz, stay, ts, rest, tl: stay ? 0 : Math.sqrt(2 * (by - rest) / G), vx: (r() - .5) * 1.2, vz: front ? .5 + r() * 2.2 : (r() - .5) * 1.2,
+              wx: (r() - .5) * 1.3, wy: (r() - .5) * .8, wz: (r() - .5) * 1.3 };
+            BGRP[g].ids.push(BLK.length); BLK.push(b);
+            if (!b.stay && front && r() < .16) LAND.push({ x: bx + b.vx * b.tl, y: rest + 1.5, z: bz + b.vz * b.tl + 3, ts: b.ts + b.tl - .05, s: 11 + r() * 9, life: 6 + r() * 3, a: .5 + r() * .25, sd: r() * 50 });
+            if (!b.stay && front && yT > TOP0 + 26 && r() < .13) LAND.push({ x: bx, y: by, z: bz + 4, ts: b.ts + .05, s: 9 + r() * 7, life: 5.5, a: .42, sd: r() * 50, up: 1 });   // powder where the stone breaks
+          } } } } }
+  const bm4 = new THREE.Matrix4(), bq = new THREE.Quaternion(), bv = V(), bs = V(), be = new THREE.Euler(), I4 = new THREE.Matrix4();
+  const BMESH = BGRP.map(gr => { const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), gr.m, gr.ids.length); im.frustumCulled = false; im.visible = false;
+    const cast = !gr.src.isMeshBasicMaterial && gr.src !== M.dark; im.castShadow = cast; im.receiveShadow = !gr.src.isMeshBasicMaterial;
+    gr.ids.forEach((id, i) => { const b = BLK[id]; im.setMatrixAt(i, bm4.compose(bv.set(b.bx, b.by, b.bz), bq.identity(), bs.set(b.sx, b.sy, b.sz))); }); S.add(im); return im; });
+  let blkKey = null;
+  function blocksAt(x) {   // x: seconds since Q108b (null: the whole Temple)
+    const on = x !== null; for (const o of TEMPLEPARTS) o.visible = !on; for (const m of BMESH) m.visible = on; if (!on) { blkKey = null; return; }
+    const key = Math.round(x * 1000); if (key === blkKey) return; blkKey = key;
+    BGRP.forEach((gr, gi) => { const im = BMESH[gi];
+      gr.ids.forEach((id, i) => { const b = BLK[id];
+        if (b.stay || x <= b.ts) { im.setMatrixAt(i, bm4.compose(bv.set(b.bx, b.by, b.bz), bq.identity(), bs.set(b.sx, b.sy, b.sz))); return; }
+        const d = Math.min(x - b.ts, b.tl), y = b.by - .5 * G * d * d;
+        bq.setFromEuler(be.set(b.wx * d, b.wy * d, b.wz * d)); im.setMatrixAt(i, bm4.compose(bv.set(b.bx + b.vx * d, Math.max(b.rest, y), b.bz + b.vz * d), bq, bs.set(b.sx, b.sy, b.sz))); });
+      im.instanceMatrix.needsUpdate = true; });
+  }
+  // fires: one in the porch's doorway (the cause: it catches first), then on the pile as it forms, on the courts' porticoes, and on houses inside the east wall
+  const FIRES = [];
+  { const pileTop = (x, z, rad) => { let y = TOP0 + 1, tl = 0; for (const b of BLK) { if (b.stay) continue; const lx = b.bx + b.vx * b.tl, lz = b.bz + b.vz * b.tl; if (Math.abs(lx - x) < rad && Math.abs(lz - z) < rad) { y = Math.max(y, b.rest + b.sy * .5); tl = Math.max(tl, b.ts + b.tl); } } return { y, tl }; };
+    FIRES.push({ p: V(TX + 1, TOP0 + 2.5, -567.5), t0: 0, s: 1.0, big: 1 });
+    for (const [dx, dz] of [[-13, 9], [9, 12], [24, 7], [-28, 5]]) { const q = pileTop(TX + dx, -575 + dz, 4); FIRES.push({ p: V(TX + dx, q.y - .4, -575 + dz), t0: Math.max(1.6, q.tl - .2), s: .9, big: 1 }); }
+    for (const [x, z, t0] of [[TX + 15, -530, .2], [TX + 44, -530, .5], [TX + 66, -505, 1.1], [TX + 36, -470, 1.6]]) FIRES.push({ p: V(x, TOP0 + 1.5, z), t0, s: .8, big: 1 });
+    const r = rng(7171), cand = HOUSES.filter(h => Math.abs(h.x - TX) < 70 && h.z < -470 && h.z > -540 && !(h.x > TMB.x0 - 8 && h.x < TMB.x1 + 8 && h.z > TMB.z0 - 8));
+    for (let i = 0; i < 4 && cand.length; i++) { const h = cand.splice((r() * cand.length) | 0, 1)[0]; FIRES.push({ p: V(h.x, h.top + .3, h.z), t0: .3 + i * .35, s: .6, big: 0 }); } }
+  const fireLamps = FIRES.map(F => film.lamp(F.p.clone().add(V(0, 3, 0)), '#ff7a30', { power: 0, size: F.big ? 14 : 9, fog: 1, light: F.big ? 1 : 0, distance: 45 }));
+  const FPER = 22, NFL = FIRES.length * FPER, flPos = new Float32Array(NFL * 3), flSz = new Float32Array(NFL), flA = new Float32Array(NFL), flK = new Float32Array(NFL);
   const flU = { uPx: { value: 1000 } };
-  const flames = (() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(flPos, 3)); g.setAttribute('aSz', new THREE.BufferAttribute(flSz, 1)); g.setAttribute('aA', new THREE.BufferAttribute(flA, 1));
+  const flames = (() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(flPos, 3)); g.setAttribute('aSz', new THREE.BufferAttribute(flSz, 1)); g.setAttribute('aA', new THREE.BufferAttribute(flA, 1)); g.setAttribute('aK', new THREE.BufferAttribute(flK, 1));
     const m = new THREE.ShaderMaterial({ uniforms: flU, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      vertexShader: `attribute float aSz, aA; uniform float uPx; varying float vA; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(uPx * aSz / -mv.z, 1., 300.); vA = aA; }`,
-      fragmentShader: `varying float vA; void main(){ vec2 c = gl_PointCoord - .5; c.x *= 1.6; float a = exp(-dot(c, c) * 9.) * smoothstep(.5, -.1, c.y); gl_FragColor = vec4(mix(vec3(1., .45, .12), vec3(1., .82, .45), smoothstep(.2, -.3, c.y)) * 2.4, a * vA); }` });
+      vertexShader: `attribute float aSz, aA, aK; uniform float uPx; varying float vA, vK; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(uPx * aSz / -mv.z, 1., 260.); vA = aA; vK = aK; }`,
+      // a flame tongue: hot white-yellow at its root, orange then red as it rises and thins (vK: 0 born → 1 dying); a spark (vK < 0) is a hard point
+      fragmentShader: `varying float vA, vK; void main(){ vec2 c = gl_PointCoord - .5; if (vK < 0.) { float a = exp(-dot(c, c) * 60.); gl_FragColor = vec4(vec3(1., .62, .25) * 2.6, a * vA); return; }
+        c.x *= 1.5 + vK; float a = exp(-dot(c, c) * (7. + 6. * vK)) * smoothstep(.5, .05, c.y + .15 * vK);
+        vec3 hot = mix(vec3(1., .86, .55), vec3(1., .42, .1), smoothstep(.0, .55, vK)); hot = mix(hot, vec3(.7, .16, .05), smoothstep(.55, 1., vK)); gl_FragColor = vec4(hot * 2.2, a * vA); }` });
     const p = new THREE.Points(g, m); p.frustumCulled = false; p.visible = false; S.add(p); return p; })();
-  // smoke from every fire: a continuous plume dragged by the wind, born at the fire, widening as it climbs; its leading edge thins (no round head)
-  const PER = 70, NS2 = FIRES.length * PER, s2Pos = new Float32Array(NS2 * 3), s2Sz = new Float32Array(NS2), s2A = new Float32Array(NS2), s2K = new Float32Array(NS2);
+  // smoke from every fire: a continuous plume dragged by the wind (right), born at the fire, widening as it climbs
+  const PER = 60, NS2 = FIRES.length * PER, s2Pos = new Float32Array(NS2 * 3), s2Sz = new Float32Array(NS2), s2A = new Float32Array(NS2), s2K = new Float32Array(NS2);
   const s2U = { uPx: { value: 1000 }, uC: { value: col('#2a2220', 1) }, uE: { value: col('#c0502a', 1) }, uF: { value: 0 } };
   const smoke2 = (() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(s2Pos, 3)); g.setAttribute('aSz', new THREE.BufferAttribute(s2Sz, 1)); g.setAttribute('aA', new THREE.BufferAttribute(s2A, 1)); g.setAttribute('aK', new THREE.BufferAttribute(s2K, 1));
     const m = new THREE.ShaderMaterial({ uniforms: s2U, transparent: true, depthWrite: false,
       vertexShader: `attribute float aSz, aA, aK; uniform float uPx; varying float vA, vK; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(uPx * aSz / -mv.z, 1., 1000.); vA = aA; vK = aK; }`,
-      fragmentShader: `uniform vec3 uC, uE; uniform float uF; varying float vA, vK; void main(){ vec2 c = gl_PointCoord - .5; float a = exp(-dot(c, c) * 7.) - .03; if (a <= 0.) discard;
-        float lit = uF * (1. - smoothstep(.0, .32, vK)) * (.55 + .45 * smoothstep(-.1, .4, c.y)); gl_FragColor = vec4(mix(uC, uE, lit), a * vA); }` });
+      fragmentShader: `uniform vec3 uC, uE; uniform float uF; varying float vA, vK; ${hashGLSL} void main(){ vec2 c = gl_PointCoord - .5; float n = fb(c * 3.3 + vK * 9.1);
+        float a = smoothstep(.5, .12, length(c) + (n - .5) * .32); if (a <= 0.) discard;
+        float lit = uF * (1. - smoothstep(.0, .3, vK)) * (.55 + .45 * smoothstep(-.1, .4, c.y)); gl_FragColor = vec4(mix(uC, uE, lit), a * vA); }` });
     const p = new THREE.Points(g, m); p.frustumCulled = false; p.visible = false; S.add(p); return p; })();
-  const m4b = new THREE.Matrix4(), qb = new THREE.Quaternion(), vb = V(), sb = V(), eb = new THREE.Euler();
-  // x: seconds since the turn began (null: the golden city); f: fire strength
-  function applyBurn(x, f, t) {
-    const key = x === null ? null : Math.round(x * 1000);
-    if (key !== BURN.x) { BURN.x = key;
-      for (const q of PARTS) q.o.visible = x === null || x < q.tr;
-      for (const o of [...WALLPARTS, ...TOWERS]) { const z = o.userData.rz; if (!z) continue; const br = x !== null && x >= z.tr;
-        if (o.isInstancedMesh || !o.geometry || o.geometry.type !== 'BoxGeometry') { o.visible = !br; continue; }   // the battlements (and the gate's arches) go
-        o.visible = true; o.scale.y = 1; o.position.y = z.y0; }
-      for (const o of RISE) o.visible = x !== null && x > 1.0;   // in place from 1.0 s, inside the dust; it shows as the dust thins
-      for (const o of HSTUB) o.visible = false; }
-    const on = x !== null; flames.visible = smoke2.visible = puffs.visible = fragM.visible = on;
-    for (let i = 0; i < fireLamps.length; i++) { const L = fireLamps[i], fl = .75 + .25 * Math.sin(t * 9 + i * 2.1) * Math.sin(t * 5.3 + i); L.power = f * fl * (i < 3 ? 380 : 200); if (L.light) L.light.intensity = f * fl * 9000; }
+  // dust: born where the stones land (and a little where they break), billowing, rising slowly, drifting downwind, thinning over seconds
+  const NP = LAND.length, pPos = new Float32Array(NP * 3), pSz = new Float32Array(NP), pA = new Float32Array(NP), pSd = new Float32Array(NP);
+  const pU = { uPx: { value: 1000 }, uC: { value: col('#8a6a52', 1) } };
+  const puffs = (() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pPos, 3)); g.setAttribute('aSz', new THREE.BufferAttribute(pSz, 1)); g.setAttribute('aA', new THREE.BufferAttribute(pA, 1)); g.setAttribute('aS', new THREE.BufferAttribute(pSd, 1));
+    const m = new THREE.ShaderMaterial({ uniforms: pU, transparent: true, depthWrite: false,
+      vertexShader: `attribute float aSz, aA, aS; uniform float uPx; varying float vA, vS; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(uPx * aSz / -mv.z, 1., 1400.); vA = aA; vS = aS; }`,
+      // billows, not discs: the edge broken by noise, wider than tall, the underside a little darker
+      fragmentShader: `uniform vec3 uC; varying float vA, vS; ${hashGLSL} void main(){ vec2 c = gl_PointCoord - .5; c.y *= 1.25; float n = fb(c * 3. + vS);
+        float a = smoothstep(.5, .1, length(c) + (n - .5) * .4); if (a <= 0.) discard; gl_FragColor = vec4(uC * (.8 + .3 * smoothstep(.3, -.3, c.y)), a * vA); }` });
+    const p = new THREE.Points(g, m); p.frustumCulled = false; p.visible = false; S.add(p); return p; })();
+  LAND.forEach((q, i) => { pSd[i] = q.sd; }); puffs.geometry.attributes.aS.needsUpdate = true;
+  // the smoke bank of the return: between him and the city (160–300 m out), from the brow to above the frame, rolling in from the left on the wind
+  const NB = 760, bkPos = new Float32Array(NB * 3), bkSz = new Float32Array(NB), bkA = new Float32Array(NB), bkSd = new Float32Array(NB), BANK = [];
+  { const r = rng(3030); for (let i = 0; i < NB; i++) { BANK.push({ D: 170 + r() * 130, L: -80 + r() * 150, y: -25 + r() * 95, s: 14 + r() * 13, sd: r() * 50, ph: r() }); bkSd[i] = BANK[i].sd; } }   // billows ~1/4 of the frame wide, so the front reads as it rolls in
+  const bkU = { uPx: { value: 1000 }, uC: { value: col('#5e4636', 1) }, uC2: { value: col('#c8925c', 1) }, uE: { value: col('#b0582a', 1) }, uK: { value: 0 } };
+  const bank = (() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(bkPos, 3)); g.setAttribute('aSz', new THREE.BufferAttribute(bkSz, 1)); g.setAttribute('aA', new THREE.BufferAttribute(bkA, 1)); g.setAttribute('aS', new THREE.BufferAttribute(bkSd, 1));
+    const m = new THREE.ShaderMaterial({ uniforms: bkU, transparent: true, depthWrite: false,
+      vertexShader: `attribute float aSz, aA, aS; uniform float uPx; varying float vA, vS; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(uPx * aSz / -mv.z, 1., 1800.); vA = aA; vS = aS; }`,
+      fragmentShader: `uniform vec3 uC, uC2, uE; uniform float uK; varying float vA, vS; ${hashGLSL} void main(){ vec2 c = gl_PointCoord - .5; float n = fb(c * 2.6 + vS), m = fb(c * 6.1 - vS);
+        float a = smoothstep(.5, .1, length(c) + (n - .5) * .5); if (a <= 0.) discard; float sh = .62 + .55 * fract(vS * .618) ;   // each billow its own shade
+        vec3 k = mix(uC, uC2, uK * (.6 + .4 * smoothstep(.2, -.4, c.y))) * sh * (.8 + .4 * m); k = mix(k, uE, (1. - uK) * .35 * smoothstep(-.1, .45, c.y));   // the fires light their undersides
+        gl_FragColor = vec4(k, a * vA * (.75 + .25 * n)); }` });
+    const p = new THREE.Points(g, m); p.frustumCulled = false; p.visible = false; S.add(p); return p; })();
+  const bankBase = { pos: V(), dir: V() };
+  // how much of the sun the smoke and dust in front of it let through (the same footprint the sprites draw)
+  const sunScr = V(), tq = V();
+  function sunVisibility(px) {
+    sunScr.copy(cam.position).addScaledVector(SUN, 900).project(cam); const sx = (sunScr.x + 1) / 2 * W, sy = (1 - sunScr.y) / 2 * H; let tr = 1;
+    const acc = (P, Sz, A, n, kA, maxPx) => { for (let i = 0; i < n; i++) { const a = A[i] * kA; if (a < .01) continue; tq.set(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]).applyMatrix4(cam.matrixWorldInverse); if (tq.z > -1) continue;
+      const ps = Math.min(maxPx, px * Sz[i] / -tq.z); tq.applyMatrix4(cam.projectionMatrix); const dx = ((tq.x + 1) / 2 * W - sx) / ps, dy = ((1 - tq.y) / 2 * H - sy) / ps, rr = Math.hypot(dx, dy * 1.1);
+      if (rr < .5) tr *= 1 - Math.min(.97, a * (1 - ss(.1, .5, rr))); } };
+    if (smoke2.visible) acc(s2Pos, s2Sz, s2A, NS2, 1, 1000); if (puffs.visible) acc(pPos, pSz, pA, NP, 1, 1400); if (bank.visible) acc(bkPos, bkSz, bkA, NB, 1, 1800);
+    return tr; }
+  // x: seconds since Q108b (null: the golden city); f: fire strength; returns nothing — everything a pure function of t
+  function applyBurn(x, f, t, bk) {
+    blocksAt(x); const on = x !== null; flames.visible = smoke2.visible = puffs.visible = on;
+    const px = (H / 2) / Math.tan(cam.fov * D2R / 2);
+    for (let i = 0; i < fireLamps.length; i++) { const L = fireLamps[i], F = FIRES[i], k = on ? f * ss(F.t0, F.t0 + 1.4, x) * (1 - bk) : 0, fl = .75 + .25 * Math.sin(t * 9 + i * 2.1) * Math.sin(t * 5.3 + i);
+      L.power = k * fl * (F.big ? 160 : 90); if (L.light) L.light.intensity = k * fl * 900; }
     if (!on) return;
-    FIRES.forEach((b, k) => { for (let i = 0; i < 8; i++) { const j = k * 8 + i, ph = t * (5 + i) + k * 3.3 + i * 1.7, h = (i % 4) / 4;
-      flPos[j * 3] = b.x + Math.sin(i * 2.3 + t * 1.3) * 2.2; flPos[j * 3 + 1] = b.y + 1 + h * 5 + Math.sin(ph) * .8; flPos[j * 3 + 2] = b.z + Math.cos(i * 1.9) * 2;
-      flSz[j] = (k < 3 ? 14 : 9) * (1 - h * .5) * (.8 + .3 * Math.sin(ph * 1.3)); flA[j] = f * (.55 + .45 * Math.sin(ph)) * (1 - h * .6); } });
-    flU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2); const fg = flames.geometry; fg.attributes.position.needsUpdate = fg.attributes.aSz.needsUpdate = fg.attributes.aA.needsUpdate = true;
-    // plumes: each puff's whole life from t (born at the fire after the fire has caught); wind drags it sideways from the start
-    const fireAge = Math.max(0, x - .35);
-    FIRES.forEach((b, k) => { const sc = k < 3 ? 1 : .7; for (let i = 0; i < PER; i++) { const j = k * PER + i, L = 12, age = ((t / L + i / PER + k * .37) % 1) * L;
-      if (age > fireAge) { s2A[j] = 0; continue; }
-      const lean = age * (3.2 + .8 * Math.sin(t * .45 + k * 2)) + age * age * .12, rise = 9 * age - .18 * age * age, front = 1 - ss(.55, 1, age / Math.max(.01, fireAge));
-      s2Pos[j * 3] = b.x + RIGHT.x * lean + Math.sin(i * 2.1 + age * .8 + t * .3) * (1 + 2.5 * age) * .5; s2Pos[j * 3 + 1] = b.y + 1.5 + rise * sc; s2Pos[j * 3 + 2] = b.z + RIGHT.z * lean;
-      s2Sz[j] = (4 + 4.2 * age) * sc; s2K[j] = Math.min(1, age / 4); s2A[j] = .62 * ss(0, .25, age) * (1 - ss(6, 12, age)) * Math.min(1, f * 1.5) * (.35 + .65 * front); } });
-    s2U.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2); s2U.uF.value = f; const sg2 = smoke2.geometry; sg2.attributes.position.needsUpdate = sg2.attributes.aSz.needsUpdate = sg2.attributes.aA.needsUpdate = sg2.attributes.aK.needsUpdate = true;
-    // stones: in place until their part gives way, then fall (with a little outward drift), land on the pile and stay
-    FRAG.forEach((q, i) => { const dt = x - q.tr;
-      if (dt < 0) { fragM.setMatrixAt(i, m4b.makeScale(0, 0, 0)); return; }
-      const tl = Math.sqrt(Math.max(0, 2 * (q.y0 - q.land) / G)), d = Math.min(dt, tl), y = q.y0 - .5 * G * d * d, sp = Math.min(dt, tl) * 2.5;
-      qb.setFromEuler(eb.set(q.sp + sp, q.sp * 2 + sp * .7, 0)); fragM.setMatrixAt(i, m4b.compose(vb.set(q.x + q.vx * d, y, q.z + q.vz * d), qb, sb.set(q.s, q.s * .7, q.s))); });
-    fragM.instanceMatrix.needsUpdate = true;
-    // dust: dense at the break (it hides the swap), drifting with the wind and thinning slowly
-    PUFF.forEach((q, i) => { const dt = x - q.ts, k = clamp(dt / q.life); pPos[i * 3] = q.x + RIGHT.x * dt * 2.5; pPos[i * 3 + 1] = q.y + 4 * Math.sqrt(Math.max(0, dt)); pPos[i * 3 + 2] = q.z + RIGHT.z * dt * 2.5;
-      pSz[i] = q.s * (.55 + .9 * Math.sqrt(k)); pA[i] = dt < 0 ? 0 : (q.a || .85) * ss(0, .12, dt) * (1 - ss(.35, 1, k)); });
-    pU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2); pU.uF.value = f; const pg = puffs.geometry; pg.attributes.position.needsUpdate = pg.attributes.aSz.needsUpdate = pg.attributes.aA.needsUpdate = true;
+    // flames: tongues born at the root, rising and thinning over 0.5–0.9 s, swaying; sparks climbing out of them
+    FIRES.forEach((F, k) => { const g = ss(F.t0, F.t0 + 1.4, x) * f, b = F.p, sc = F.s;
+      for (let i = 0; i < FPER; i++) { const j = k * FPER + i, spark = i >= FPER - 5, L = spark ? 1.6 + (i % 3) * .4 : .55 + (i % 5) * .09, age = ((t / L + i * .618 + k * .37) % 1), cyc = Math.floor(t / L + i * .618 + k * .37);
+        const rx = Math.sin(cyc * 12.9898 + i * 4.1 + k) * 43758.5453 % 1, rz = Math.sin(cyc * 78.233 + i * 1.7 + k) * 12543.3 % 1;
+        if (spark) { flPos[j * 3] = b.x + rx * 3 * sc + Math.sin(t * 2 + i) * age * 2; flPos[j * 3 + 1] = b.y + 2 + age * 12 * sc; flPos[j * 3 + 2] = b.z + rz * 2;
+          flSz[j] = 1.1; flK[j] = -1; flA[j] = g * (1 - age) * (.5 + .5 * Math.sin(t * 23 + i * 3.1)); continue; }
+        const sway = Math.sin(t * 3.1 + i * 1.3 + k) * (.4 + age * 1.6);
+        flPos[j * 3] = b.x + rx * 2.6 * sc + sway; flPos[j * 3 + 1] = b.y + .3 + age * age * 7 * sc * (.7 + .3 * g); flPos[j * 3 + 2] = b.z + rz * 2.2 * sc;
+        flSz[j] = (F.big ? 7.5 : 5) * sc * (1 - .55 * age) * (.6 + .4 * g); flK[j] = age; flA[j] = g * (.5 + .5 * (1 - age)) * (.8 + .2 * Math.sin(t * 17 + i)); } });
+    flU.uPx.value = px; const fg = flames.geometry; fg.attributes.position.needsUpdate = fg.attributes.aSz.needsUpdate = fg.attributes.aA.needsUpdate = fg.attributes.aK.needsUpdate = true;
+    // plumes: each puff's whole life from t (born at its fire once the fire has caught); the wind drags it right from the start
+    FIRES.forEach((F, k) => { const sc = F.big ? 1 : .65, fa = Math.max(0, x - F.t0 - .2); for (let i = 0; i < PER; i++) { const j = k * PER + i, L = 13, age = ((t / L + i / PER + k * .37) % 1) * L;
+      if (age > fa) { s2A[j] = 0; continue; }
+      const lean = age * (4.2 + .8 * Math.sin(t * .45 + k * 2)) + age * age * .15, rise = 13 * age - .25 * age * age, front = 1 - ss(.55, 1, age / Math.max(.01, fa));
+      s2Pos[j * 3] = F.p.x + RIGHT.x * lean + Math.sin(i * 2.1 + age * .8 + t * .3) * (1 + 2.5 * age) * .5; s2Pos[j * 3 + 1] = F.p.y + 2 + rise * sc; s2Pos[j * 3 + 2] = F.p.z + RIGHT.z * lean;
+      s2Sz[j] = (4 + 4.4 * age) * sc; s2K[j] = Math.min(1, age / 4); s2A[j] = .6 * ss(0, .3, age) * (1 - ss(6, 13, age)) * Math.min(1, f * 1.5) * (.35 + .65 * front); } });
+    s2U.uPx.value = px; s2U.uF.value = f; const sg2 = smoke2.geometry; sg2.attributes.position.needsUpdate = sg2.attributes.aSz.needsUpdate = sg2.attributes.aA.needsUpdate = sg2.attributes.aK.needsUpdate = true;
+    LAND.forEach((q, i) => { const dt = x - q.ts, k = clamp(dt / q.life);
+      pPos[i * 3] = q.x + RIGHT.x * dt * 3.2; pPos[i * 3 + 1] = q.y + (q.up ? 2.2 * Math.max(0, dt) : 6 * (1 - Math.exp(-Math.max(0, dt) * .5)) + .4 * Math.max(0, dt)); pPos[i * 3 + 2] = q.z + RIGHT.z * dt * 3.2;
+      pSz[i] = q.s * (.5 + 1.7 * Math.sqrt(k)); pA[i] = dt < 0 ? 0 : q.a * ss(0, .25, dt) * (1 - ss(.3, 1, k)); });
+    pU.uPx.value = px; const pg = puffs.geometry; pg.attributes.position.needsUpdate = pg.attributes.aSz.needsUpdate = pg.attributes.aA.needsUpdate = true;
   }
-  let BURNOVR = null;   // the way back: the draw renders the ruin once more over the returning golden city and dissolves it
+  function bankAt(t) { const a = T.ret[0], b = T.ret[1], on = t > a - .1 && t < b + 1.0; bank.visible = on; if (!on) return 0;
+    if (!bankBase.set) { const p = camFlow(a); bankBase.pos.copy(p.pos); bankBase.dir.copy(p.dirH); bankBase.set = true; }
+    let cover = 0; const px = (H / 2) / Math.tan(cam.fov * D2R / 2);
+    BANK.forEach((q, i) => { const lx = (q.L + 80) / 150;   // 0 at the left of the bank, 1 at the right: it arrives from the left and leaves to the right
+      const tin = a + lx * .95 + q.ph * .12, tout = T.swap - .35 + lx * .3 + q.ph * .25, k = ss(tin, tin + .35, t) * (t < tout ? 1 : Math.exp(-(t - tout) / .3) * (1 - ss(tout + 1.4, tout + 1.8, t))), dt = t - a;   // it thins like smoke (optical depth decaying), so the light comes back over a second
+      const p = bankBase.pos.clone().addScaledVector(bankBase.dir, q.D).addScaledVector(RIGHT, q.L + 9 * dt + 1.2 * Math.sin(q.sd + t * .5)); p.y = q.y + 1.5 * dt;
+      bkPos[i * 3] = p.x; bkPos[i * 3 + 1] = p.y; bkPos[i * 3 + 2] = p.z; bkSz[i] = q.s * (1 + .12 * dt); bkA[i] = .78 * k; cover += k; });
+    bkU.uPx.value = px; bkU.uK.value = ss(T.swap, b, t); const g = bank.geometry; g.attributes.position.needsUpdate = g.attributes.aSz.needsUpdate = g.attributes.aA.needsUpdate = true;
+    return clamp(cover / NB * 1.25); }
 
-  const JBD = [72, 54], JBX = [2.0, 6.0], JBH = [6.4, 4.6], JBYT = 400, JBXT = 620;   // the city and the sun sit below the Q108 label band   // a clear push (18 m) with a slight crane down: he grows 6 → 8 %, his place in the frame holds
+  // ---------------------------------------------------------------- the one camera (JB → end): before Q108b exactly the v7 push
+  const JBD = [72, 54], JBX = [2.0, 6.0], JBH = [6.4, 4.6], JBYT = 400, JBXT = 620;
   const inRuin = t => t >= T.ruin[0] && t < T.ruin[1];
-  const jbK = t => { const a = T.cuts[1], h = T.hold, r1 = T.ruin[1], e1 = T.cuts[3];
-    const v = .8 / (h - a - .25);   // k per second at full speed (a .6 s soft start: ∫ of a 1.2 s smoothstep ramp)
-    const x = t - a; return x < .5 ? v * .5 * rampI(x / .5) : v * (x - .25); };   // v6: one continuous push through the turn and back (no hold, no cut)
-  const TTOP = V(TX, TMB.top + 53, -575);
+  const jbK = t => { const a = T.cuts[1], h = T.hold; const v = .8 / (h - a - .25), x = t - a; return x < .5 ? v * .5 * rampI(x / .5) : v * (x - .25); };
+  const camV7 = t => { const kd = Math.min(jbK(t), 1.35); return { d: lerp(JBD[0], JBD[1], kd), X: lerp(JBX[0], JBX[1], kd), h: lerp(JBH[0], JBH[1], kd) }; };
+  const aimFrom = (pos, fov, xT, yT) => { const hf = 2 * Math.atan(Math.tan(fov / 2 * D2R) * W / H) / D2R, dT = V(TTOP.x - pos.x, 0, TTOP.z - pos.z), dist = dT.length(); dT.normalize();
+    const pitch = Math.atan2(TTOP.y - pos.y, dist) / D2R - (H / 2 - yT) / (H / 2) * fov / 2, dir = rotY(dT, (xT - W / 2) / (W / 2) * hf / 2); return { look: lookFrom(pos, dir, pitch, 600), dirH: dir }; };
+  const posOf = c => { const p = V(JSTOP.x, 0, JSTOP.z).addScaledVector(DIRC, -c.d).addScaledVector(RIGHT, c.X); p.y = hT(p.x, p.z) + c.h; return p; };
+  const jScrX = (pos, look) => { setCam(pos, look); return (J.position.clone().add(V(0, 1.5, 0)).project(cam).x + 1) / 2 * W; };
+  // after Q108b: the push slows to a creep and his place in the frame is held (a solved truck — he never slides to the edge); then on N136 a
+  // crane up and back so the road down into the valley and the gate come into view; from N137 the camera stays where it is
+  const E1 = 1.5, VS = .35;
+  function camFlow(t) {
+    const h0 = T.hold; if (t < h0) { const c = camV7(t), pos = posOf(c), a = aimFrom(pos, 26, JBXT, JBYT); return { pos, look: a.look, dirH: a.dirH, fov: 26 }; }
+    const c0 = camV7(h0), c1 = camV7(h0 - .05), vd = (c0.d - c1.d) / .05, vh = (c0.h - c1.h) / .05;
+    const tc = Math.min(t, T.cuts[4]), tau = tc - h0, ex = 1 - Math.exp(-tau / E1);
+    let d = c0.d - VS * tau + (vd + VS) * E1 * ex, hh = c0.h + vh * E1 * ex;
+    const n6 = T.cuts[3], u6 = sine(clamp((tc - n6) / 8.0));
+    d += 7 * u6; hh += 1.2 * u6;
+    // his target x: the v7 path's own position and speed at Q108b, eased to a hold, then over to the right third for the sunset
+    if (!camFlow.x0) { const p0 = posOf(c0), p1 = posOf(c1); camFlow.x0 = jScrX(p0, aimFrom(p0, 26, JBXT, JBYT).look); camFlow.vx = (camFlow.x0 - jScrX(p1, aimFrom(p1, 26, JBXT, JBYT).look)) / .05; }
+    const TE = 2.2, xa = tau < TE ? camFlow.x0 + camFlow.vx * (tau - tau * tau / (2 * TE)) : camFlow.x0 + camFlow.vx * TE / 2;
+    const xt = lerp(lerp(xa, xa + 40, sine(clamp((tc - T.cuts[2]) / 7))), 430, u6), yT = lerp(JBYT, 420, u6);
+    // solve the truck X so he sits at xt (secant, three steps)
+    let X0 = c0.X, X1 = c0.X + .6, f0 = jScrX(posOf({ d, X: X0, h: hh }), aimFrom(posOf({ d, X: X0, h: hh }), 26, JBXT, yT).look) - xt;
+    for (let i = 0; i < 3; i++) { const p1 = posOf({ d, X: X1, h: hh }), f1 = jScrX(p1, aimFrom(p1, 26, JBXT, yT).look) - xt; if (Math.abs(f1 - f0) < 1e-6) break; const X2 = X1 - f1 * (X1 - X0) / (f1 - f0); X0 = X1; f0 = f1; X1 = X2; }
+    const pos = posOf({ d, X: X1, h: hh }), a = aimFrom(pos, 26, JBXT, yT); return { pos, look: a.look, dirH: a.dirH, fov: 26 };
+  }
+  // the sunset's sun: from F (his feet) the sun slides down the hills' line toward the Temple's porch and sets through the slot under its south
+  // wing (az −1.9° from F→Temple, between the porch's body and the hills; skyline measured by raycasts 2026-11-29: hills 1.52° at −2.2°)
+  const F6 = V(JSTOP.x, JSTOP.y + .3, JSTOP.z), D6 = V(30 - F6.x, 0, -575 - F6.z).normalize();
+  const SUNPATH = [[0, -3.35, 1.86], [3.0, -2.6, 1.66], [5.8, -2.32, 1.45], [7.6, -2.25, .85], [9.6, -2.2, -.2], [12, -2.2, -.9]];   // the last light lingers ~1.5 s on his slope
+  const sun6 = x => { let i = 1; while (i < SUNPATH.length - 1 && SUNPATH[i][0] < x) i++; const [a, za, ea] = SUNPATH[i - 1], [b, zb, eb] = SUNPATH[i], u = sine(clamp((x - a) / (b - a))); return [lerp(za, zb, u), lerp(ea, eb, u)]; };
+  // the lamps of N136 (chosen once from where the camera is when they light): in frame, apart from each other (never a pair like two eyes)
+  let LAMP6 = null;
+  function pickLamps() { const c = camFlow(T.cuts[3] + 5), cam2 = cam.clone(); cam2.position.copy(c.pos); cam2.lookAt(c.look); cam2.updateMatrixWorld(); cam2.updateProjectionMatrix();
+    // lamps on roofs and at doors of houses the camera can actually see (a ray from the lens reaches them), in the city band of the frame
+    const rc = new THREE.Raycaster(), occ = [...CITYHIDE, PLATREF.v].filter(o => o.isMesh), cand = [];
+    for (const h of HOUSES) { const p = V(h.x, h.top + .7, h.z + h.d / 2 - .3), q = p.clone().project(cam2), x = (q.x + 1) / 2 * W, y = (1 - q.y) / 2 * H;
+      if (!(q.z < 1 && x > 70 && x < W - 70 && y > 420 && y < 720)) continue; const dv = p.clone().sub(c.pos), dist = dv.length(); rc.set(c.pos, dv.normalize()); rc.far = dist - 1.5;
+      if (rc.intersectObjects(occ, false).length) continue; cand.push({ p, x, y }); }
+    const r = rng(2468), out = []; cand.sort(() => r() - .5); for (const q of cand) { if (out.length >= 12) break; if (out.every(o => Math.hypot(o.x - q.x, (o.y - q.y) * 1.6) > 90)) out.push(q); }
+    const free = LAMPS.map((L, i) => i).filter(i => !LAMPS[i].gate);
+    LAMP6 = out.map((o, n) => { const i = free[n]; lampPos.set([o.p.x, o.p.y, o.p.z], i * 3); return { i, at: 2.4 + n * (6.0 / Math.max(1, out.length - 1)) + r() * .2 }; });
+    lamps.geometry.attributes.position.needsUpdate = true; }
+
   STAGE.JB = t => {
-    setVis(SIDE, false); setVis(CROWD, false); jPose(t, 'JB'); J.visible = true;   // v6: he stays, watching the city turn
-    const k = jbK(t), kd = Math.min(k, 1.35), d = lerp(JBD[0], JBD[1], kd), pos = V(JSTOP.x, 0, JSTOP.z).addScaledVector(DIRC, -d).addScaledVector(RIGHT, lerp(JBX[0], JBX[1], kd)); pos.y = hT(pos.x, pos.z) + lerp(JBH[0], JBH[1], kd);
-    const fov = 26; setFov(fov);
-    const hf = 2 * Math.atan(Math.tan(fov / 2 * D2R) * W / H) / D2R, dT = V(TTOP.x - pos.x, 0, TTOP.z - pos.z), dist = dT.length(); dT.normalize();
-    const pitch = Math.atan2(TTOP.y - pos.y, dist) / D2R - (H / 2 - JBYT) / (H / 2) * fov / 2, dir = rotY(dT, (JBXT - W / 2) / (W / 2) * hf / 2);
-    setCam(pos, lookFrom(pos, dir, pitch, 600));
+    if (!LAMP6 && t >= T.cuts[3] - .001) pickLamps();   // before the camera is set (it moves the camera to choose)
+    setVis(SIDE, false); setVis(CROWD, false); J.visible = true; jPose(t, T.walk6 && t >= T.walk6 ? 'J7' : 'JB');
+    const C = camFlow(t), pos = C.pos; setFov(26); setCam(pos, C.look); const dir = C.dirH;
+    const dT = V(TTOP.x - pos.x, 0, TTOP.z - pos.z).normalize();
     setSun(sunAt(rotY(dT, -3.4), 1.8), 4.5, V(JSTOP.x, JSTOP.y, JSTOP.z).addScaledVector(DIRC, -12), 40, 3.4);
-    SKY.sunColor.value.copy(col('#fff4d8', 28)); SKY.sunGlow.value.copy(col('#ff9858', 1.5)); SKY.top.value.copy(col('#8a4a2e', .45)); SKY.horizon.value.copy(col('#ff9450', .85)); SKY.mid.value.copy(col('#c8643a', .5)); hemi.intensity = .03; goldM.emissiveIntensity = .5; sunLamp.power = 2200; film.bloomCfg.strength = .13;   // v5: a softer bloom (it bleached the top to yellow-white; under the label it read grey-green)
+    SKY.sunColor.value.copy(col('#fff4d8', 28)); SKY.sunGlow.value.copy(col('#ff9858', 1.5)); SKY.top.value.copy(col('#8a4a2e', .45)); SKY.horizon.value.copy(col('#ff9450', .85)); SKY.mid.value.copy(col('#c8643a', .5)); hemi.intensity = .03; goldM.emissiveIntensity = .5; sunLamp.power = 2200; film.bloomCfg.strength = .13;
     film.dofCfg.focus = pos.distanceTo(J.position); film.dofCfg.aperture = .5;
     film.atmos.density = .00065; film.look.exposure = 1.0; film.look.contrast = 1.38; lamp.shimmer = .15; lamp.god = .32;
-    moteU.uA.value = .7; moteU.uC.value.set(pos.x, pos.y - 1, pos.z).addScaledVector(DIRC, 8); RIMU.uRimC.value.copy(col('#ffc070', 1.5)); JRIM.uY0.value = J.position.y + 1.36; pastelP.u.violet.value = .3; pastelP.u.gild.value = .35; film.atmos.colorUp.copy(col("#d8885a", .62)); sunLamp.color?.copy?.(col("#ffb070"));   // v5: warm the top under the label band (it read grey-green)
-    // v7: the turn — the same light dims and reddens as the fires take over; the sun goes only once the smoke has risen across it
-    const r0 = T.ruin[0], r1 = T.ruin[1], x = BURNOVR ? BURNOVR.x : (t >= r0 && t < r1 ? t - r0 : null);
-    const f = x === null ? 0 : ss(.3, 1.8, x), w = x === null ? 0 : ss(0, 2.6, x), ws = x === null ? 0 : ss(1.2, 3.0, x);
-    applyBurn(x, f, t);
-    if (w > 0) {
-      sunL.intensity = 3.4 * (1 - .85 * w); SKY.sunColor.value.multiplyScalar(Math.pow(1 - ws, 3)); SKY.sunGlow.value.multiplyScalar(1 - .85 * ws); sunLamp.power = 2200 * Math.pow(1 - ws, 2);
-      SKY.top.value.lerp(col('#2a1a16', .45), w); SKY.mid.value.lerp(col('#7a3018', .85), w); SKY.horizon.value.lerp(col('#e87434', 2.5), w);
-      SKY.clouds.value = lerp(SKY.clouds.value, .7, w); SKY.cloudColor.value.lerp(col('#6a3a2a', .7), w); SKY.cloudShade.value.lerp(col('#2a1a18', .5), w);
-      film.atmos.color.lerp(col('#5a3426', .5), w); film.atmos.colorUp.lerp(col('#4a2c22', .45), w); film.atmos.density = lerp(film.atmos.density, .0011, w);
-      goldM.emissiveIntensity *= 1 - w; CRIM.value.multiplyScalar(1 - w); lamp.god *= 1 - w; RIMU.uRimC.value.multiplyScalar(1 - .5 * w);
-      hemi.intensity = .03 + .05 * w; hemi.color.copy(col('#8a5a48'));
-      if (w > .5) { ashPts.visible = true; ashU.uT.value = t; ashU.uC.value.copy(pos).addScaledVector(dir, 6); ashU.uPx.value = H / 1920; } }
+    moteU.uA.value = .7; moteU.uC.value.set(pos.x, pos.y - 1, pos.z).addScaledVector(DIRC, 8); RIMU.uRimC.value.copy(col('#ffc070', 1.5)); JRIM.uY0.value = J.position.y + 1.36; pastelP.u.violet.value = .3; pastelP.u.gild.value = .35; film.atmos.colorUp.copy(col('#d8885a', .62)); sunLamp.color?.copy?.(col('#ffb070'));
+    // ---- Q108b → the return: the ruin (x: seconds since Q108b while the ruin stands)
+    const r0 = T.ruin[0], x = inRuin(t) ? t - r0 : null, f = x === null ? 0 : ss(.1, 1.6, x);
+    const bk = bankAt(t); applyBurn(x, f, t, bk);
+    const pall = ss(r0 + .6, r0 + 4.8, t) * (1 - ss(T.swap - .2, T.ret[1] + .3, t));   // the smoke's pall over the sky: it gathers as the plumes spread, the bank's wind takes it
+    const wAsh = x === null ? 0 : ss(1.5, 3, x) * (1 - ss(T.ret[0] - r0 - .2, T.ret[0] - r0 + .6, x));
+    if (pall > 0) {
+      SKY.top.value.lerp(col('#2a1a16', .45), pall); SKY.mid.value.lerp(col('#7a3018', .85), pall); SKY.horizon.value.lerp(col('#e87434', 2.2), pall);
+      SKY.clouds.value = lerp(SKY.clouds.value, .7, pall); SKY.cloudColor.value.lerp(col('#6a3a2a', .7), pall); SKY.cloudShade.value.lerp(col('#2a1a18', .5), pall);
+      film.atmos.color.lerp(col('#5a3426', .5), pall); film.atmos.colorUp.lerp(col('#4a2c22', .45), pall); film.atmos.density = lerp(film.atmos.density, .0011, pall);
+      goldM.emissiveIntensity *= 1 - pall; CRIM.value.multiplyScalar(1 - pall); hemi.intensity = .03 + .05 * pall; hemi.color.copy(col('#8a5a48')); }
+    if (wAsh > 0) { ashPts.visible = true; ashU.uT.value = t; ashU.uC.value.copy(pos).addScaledVector(dir, 6); ashU.uPx.value = H / 1920; ashU.uFade.value = wAsh; }
+    pU.uC.value.copy(lerp3(col('#a07e62'), col('#5e4a3e'), pall));
+    // ---- N136 / N137: the sunset (u: 0 → 1 over N136's first seconds; the sun then sinks on its path)
+    const n6 = T.cuts[3];
+    if (t >= n6 - .001) {
+      const x6 = t - n6, u = sine(clamp(x6 / 9)), ul = ss(0, 2.5, x6), [az, el] = sun6(x6);
+      const seen = sunAt(rotY(D6, az), el), lightEl = lerp(4.5, el, ul);
+      // continuity at N136: the JB sun (from the camera) → the same sun measured from his feet
+      const sd = sunAt(rotY(dT, -3.4), 1.8).lerp(seen, ss(0, 1.2, x6)).normalize();
+      setSun(sd, lightEl, F6.clone().addScaledVector(D6, 30), lerp(40, 110, ul), lerp(3.4, 9, ul));
+      { const c = sunL.shadow.camera; sunL.position.copy(sunL.target.position).addScaledVector(V(SUN.x, Math.tan(lightEl * D2R) * Math.hypot(SUN.x, SUN.z), SUN.z).normalize(), lerp(1200, 2800, ul)); if (c.far !== 3600) { c.far = 3600; c.updateProjectionMatrix(); } }
+      sunL.shadow.normalBias = .02; sunL.shadow.bias = -.0003;
+      const lowSun = ss(1.6, .2, el);   // the disc going behind the hills
+      sunL.color.copy(lerp3(col('#ffc890'), col('#ff9050'), u)); sunL.intensity *= 1 - .85 * ss(1.76, 1.5, el) - .15 * ss(1.5, 1.42, el);   // the big disc sinks over seconds: the light is mostly gone before the hills' hard edge crosses the slope
+      SKY.sunColor.value.copy(lerp3(col('#fff4d8', 28), col('#ffb070', 14), u)); SKY.sunGlow.value.copy(lerp3(col('#ff9858', 1.5), col('#ff7a40', 1.2), u));
+      SKY.top.value.copy(lerp3(col('#8a4a2e', .45), col('#3a2418', .32), u)); SKY.mid.value.copy(lerp3(col('#c8643a', .5), col('#9a4a26', .42), u)); SKY.horizon.value.copy(lerp3(col('#ff9450', .85), col('#e0703a', .7), u));
+      film.atmos.colorUp.copy(lerp3(col('#d8885a', .62), col('#8a5232', .5), u)); hemi.intensity = lerp(.03, .045, u); hemi.color.copy(col('#a07850')); hemi.groundColor.copy(col('#3a2a1e'));
+      sunLamp.power = 2200 * (1 - .7 * lowSun); lamp.god = .32 * (1 - .6 * lowSun); goldM.emissiveIntensity = .5 * (1 - lowSun); CRIM.value.multiplyScalar(1 - lowSun);
+      film.dofCfg.focus = pos.distanceTo(J.position); film.dofCfg.aperture = .45;
+      // lamps: one by one in the city, the gate's lamp last of the first wave (big enough to read on a phone); they flicker a little
+      lamps.visible = true; lampA.fill(0);
+      for (const q of LAMP6) lampA[q.i] = ss(q.at, q.at + .5, x6) * (.86 + .14 * Math.sin(t * 7 + q.i) * Math.sin(t * 3.3 + q.i * 1.7));
+      const gi = LAMPS.findIndex(L => L.gate), gk = ss(4.6, 5.3, x6) * (.9 + .1 * Math.sin(t * 6.1) * Math.sin(t * 2.7));
+      lampA[gi] = gk; gateLamps.forEach(g => { g.power = 26 * gk; }); lamps.geometry.attributes.aA.needsUpdate = true; lampU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2);
+      // the end (C13 − 4 s): a dark gold, never violet-brown
+      const dusk = ss(n6 + 7, n6 + 15, t), dk = ss(T.end - 4.2, T.end, t);   // after the sun: the sky deepens to a dark amber; the end a dark gold
+      SKY.top.value.lerp(col('#3a2c14', .3), dusk); SKY.mid.value.lerp(col('#7a5520', .38), dusk); SKY.horizon.value.lerp(col('#b88a3c', .55), dusk);   // dark amber/gold, not red SKY.sunGlow.value.multiplyScalar(1 - .85 * dusk); SKY.sunColor.value.multiplyScalar(1 - dusk); 
+      film.atmos.color.multiplyScalar(1 - .5 * dusk); film.atmos.colorUp.multiplyScalar(1 - .55 * dusk); film.atmos.colorUp.lerp(col('#6a5226', .3), .6 * dusk); film.atmos.color.lerp(col('#6a5228', .32), .5 * dusk);
+      film.look.exposure = lerp(1, .8, dusk) * lerp(1, .5, dk); film.look.saturation = lerp(1, .85, dusk); film.atmos.scatter = 1 - .65 * dusk; sunLamp.power *= 1 - .85 * dusk; lamp.god *= 1 - dusk; pastelP.u.violet.value = lerp(.3, 0, u); pastelP.u.gild.value = lerp(.35, .6, u) + .25 * dk;
+      film.look.contrast = lerp(1.38, 1.25, u); lamp.shimmer = .15 * (1 - u);
+    }
+    // the sun is dimmed only by what is actually in front of it
+    const sv = sunVisibility((H / 2) / Math.tan(cam.fov * D2R / 2)), svk = .12 + .88 * sv;
+    SKY.sunColor.value.multiplyScalar(sv * sv); SKY.sunGlow.value.multiplyScalar(svk); sunLamp.power *= sv; sunL.intensity *= .15 + .85 * sv; lamp.god *= sv; RIMU.uRimC.value.multiplyScalar(.35 + .65 * sv);
+    for (const gr of BGRP) if (gr.src.isMeshBasicMaterial) gr.m.color.copy(gr.src.color).multiplyScalar(sv);
+    STAGE.sunVis = sv;
   };
-  STAGE.JN = t => STAGE.JB(t);   // placeholder for N135b (full scene later): the JB push simply goes on
-  // J6 · 「산 그림자가 성을 덮다」 (N136): from high on the Mount (26 m over the slope) a locked long lens on the city across the Kidron. The sun is
-  //      behind the camera's left shoulder and sinks behind the Mount's summit: its shadow edge comes out from under the lens, crosses the
-  //      valley floor, climbs the wall, takes the roofs and last the Temple's gold. Only the sun's bearing and elevation move.
-  const J6YT = 520;
-  // the sun's elevation over N136 (s after N136 → degrees): the Temple top's shadow tops the brow ≈ 3.8°, reaches his feet ≈ 3.3°, the lens
-  // ≈ 2.9°; below ≈ 2.6° the far hills take the Temple's foot and the rim climbs; the gold top goes out ≈ 1.1°
-  const EL6 = [[0, 5.2], [1.4, 3.9], [4.6, 3.3], [6.2, 2.85], [8.1, 1.05], [12, .3]];
-  const el6 = x => { let i = 1; while (i < EL6.length - 1 && EL6[i][0] < x) i++; const [a, ea] = EL6[i - 1], [b, eb] = EL6[i]; return lerp(ea, eb, sine(clamp((x - a) / (b - a)))); };
-  STAGE.J6 = t => {
-    setVis(SIDE, false); setVis(CROWD, false); jPose(t, 'J6'); J.visible = true;
-    const fov = 28; setFov(fov);
-    const pos = V(JSTOP.x, 0, JSTOP.z).addScaledVector(DIRC, -52).addScaledVector(RIGHT, 3.4); pos.y = hT(pos.x, pos.z) + 5.5;
-    const hf = 2 * Math.atan(Math.tan(fov / 2 * D2R) * W / H) / D2R, dT = V(TTOP.x - pos.x, 0, TTOP.z - pos.z), dist = dT.length(); dT.normalize();
-    const pitch = Math.atan2(TTOP.y - pos.y, dist) / D2R - (H / 2 - 360) / (H / 2) * fov / 2;
-    setCam(pos, lookFrom(pos, rotY(dT, (620 - W / 2) / (W / 2) * hf / 2), pitch, 600));
-    const x = t - T.cuts[3], el = el6(x), u = clamp(x / 8.1);
-    // the sun stands straight behind the Temple as seen from where he stands, so the Temple's own shadow is the one that reaches him
-    const sH = V(TTOP.x - JSTOP.x, 0, TTOP.z - JSTOP.z).normalize();
-    setSun(sunAt(sH, el), el, V(JSTOP.x, -10, -280), 110, lerp(3.6, 2.4, u)); sunL.shadow.normalBias = .015; sunL.shadow.bias = -.0002;
-    sunL.color.copy(lerp3(col('#ffc890'), col('#ff9a58'), u));
-    SKY.sunColor.value.copy(lerp3(col('#fff0cc', 22), col('#ffb070', 9), u)); SKY.sunGlow.value.copy(lerp3(col('#ffb070', 2.4), col('#ff8a50', 1.6), u));
-    SKY.top.value.copy(lerp3(col('#6a6478', .5), col('#3a3040', .4), u)); SKY.mid.value.copy(lerp3(col('#d89a6c', .95), col('#a8684c', .8), u)); SKY.horizon.value.copy(lerp3(col('#ffb870', 1.35), col('#d8784a', .95), u));
-    hemi.intensity = lerp(.08, .05, u); hemi.color.copy(col('#b89878')); hemi.groundColor.copy(col('#3a2a1e'));
-    film.atmos.color.copy(lerp3(col('#d49c6c', .6), col('#a8643c', .5), u)); film.atmos.density = .0012; sunLamp.power = lerp(3600, 1800, u); film.bloomCfg.strength = .3;
-    film.dofCfg.focus = pos.distanceTo(J.position); film.dofCfg.aperture = .5; film.look.exposure = .86; film.look.contrast = 1.22; lamp.shimmer = 0; lamp.god = .18;
-    moteU.uA.value = .6; moteU.uC.value.set(pos.x, pos.y - 1, pos.z).addScaledVector(DIRC, 8);
-    RIMU.uRimC.value.copy(col('#ffc070', 1.5)); JRIM.uY0.value = J.position.y + 1.36; JRIM.uRimJ.value = ss(3.2, 3.45, el);   // his rim goes out as the shadow takes him
-    // the far hills' shadow climbs the Temple: the rim withdraws up its edges; the gold on top goes out last
-    const rimY = lerp(TMB.top - 2, TMB.top + 56, ss(2.65, 1.05, el)); for (const q of RIMSEG) q.m.visible = q.y > rimY;
-    goldM.emissiveIntensity = .55 * (1 - ss(TMB.top + 50, TMB.top + 55, rimY)); CRIM.value.copy(col('#ffd58a', .9 * (1 - ss(2.6, 1.6, el))));
-    pastelP.u.violet.value = .1; pastelP.u.gild.value = .25 + .35 * u;
-    if (T.names.indexOf('J7') > -1 && t >= T.cuts[4]) {   // J7 placeholder (full scene later): the same frame settles toward a dark gold
-      const dk = ss(T.dark[0], T.dark[1], t); film.look.exposure = lerp(.86, .5, dk); pastelP.u.gild.value = .6 + .3 * dk; }
-  };
-  STAGE.J7 = t => STAGE.J6(t);
+  STAGE.JN = t => STAGE.JB(t);
+  STAGE.J6 = t => STAGE.JB(t);
+  STAGE.J7 = t => STAGE.JB(t);
 
   function stage(t) {
     const nm = shotOf(t);
@@ -888,8 +995,9 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     resetLayers(); setFarCity(false); setRuin(false); farAt(t, false);
     for (const c of CLOAKS) c.visible = nm === 'JA';
     dust.visible = false; TUFTS.visible = true; smoke.visible = false; motes.visible = false;   // shadow-has-caster: no sourceless light; roof smoke without a fire goes
-    film.dofCfg.maxCoc = 22; film.atmos.scatter = 1; applyBurn(null, 0, t); STAGE[nm](t);
-    birdsAt(t, (nm === 'JB' || nm === 'JN' || nm === 'J6') && !(inRuin(t) && t > T.ruin[0] + .8), null, 9); motes.visible = false;
+    film.dofCfg.maxCoc = 22; film.atmos.scatter = 1; bank.visible = false; ashU.uFade.value = 1; { const c = sunL.shadow.camera; if (c.far !== 2500) { c.far = 2500; c.updateProjectionMatrix(); } }
+    applyBurn(null, 0, t, 0); STAGE[nm](t);
+    birdsAt(t, nm === 'JB' || nm === 'JN' || nm === 'J6', null, 9);   // v8: the birds stay through the ruin (they vanished in mid-air) motes.visible = false;
     if (dust.visible) dustAt(t); smokeAt(t); smkU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2);
     tuftU.uT.value = t; moteU.uT.value = t; GU.uSunG.value.copy(SUN);
     RIMU.uSunV.value.copy(SUN).transformDirection(cam.matrixWorldInverse.copy(cam.matrixWorld).invert());
@@ -921,10 +1029,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   }
   const tmpV = V();
   function draw(ctx, t, TB) {
-    T = TB; stage(t); renderAll(t); blit(ctx, t, lamp.shimmer);
-    if (T.ruin && t >= T.ruin[1] && t < T.ruin[1] + 1.4) { const a = 1 - ss(T.ruin[1], T.ruin[1] + 1.4, t);
-      BURNOVR = { x: t - T.ruin[0] }; stage(t); renderAll(t); BURNOVR = null;
-      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.drawImage(film.canvas, 0, 0, W, H); ctx.restore(); stage(t); }
+    T = TB; stage(t); renderAll(t); blit(ctx, t, lamp.shimmer);   // v8: no second render, no dissolve — one world per frame
     tmpV.copy(cam.position).addScaledVector(SUN, 900).project(cam);
     if (lamp.god > .01 && tmpV.z < 1) { const e = Math.max(Math.abs(tmpV.x), Math.abs(tmpV.y)), k = lamp.god * (1 - ss(.95, 1.55, e)); if (k > .004) godRays(ctx, (tmpV.x + 1) / 2 * W, (1 - tmpV.y) / 2 * H, k); }
   }
@@ -938,5 +1043,5 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     (pts || []).forEach((p, i) => { const q = V(...p).project(cam); out['p' + i] = [Math.round((q.x + 1) / 2 * W), Math.round((1 - q.y) / 2 * H)]; });
     return out; }
   S.updateMatrixWorld(true);
-  return { film, draw, probe, proj, people: { J, CROWD, SIDE } };
+  return { film, draw, probe, proj, people: { J, CROWD, SIDE }, get sunVis() { return STAGE.sunVis; } };
 }

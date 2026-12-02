@@ -4366,6 +4366,55 @@
      "what": "자막이 인물 머리에 닿음"
     }
    ]
+  },
+  "t10-jerusalem-v9": {
+   "video": "motion/out/review/sample-r10-jerusalem-720.mp4",
+   "at": "2026-12-02",
+   "note": "v9 잔광·등불·성문 빛·길 — 나아짐, 수치는 통과했으나 눈에는 정지",
+   "issues": [
+    {
+     "t": "33.25–38.75",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "골목 숏이 상자 미로·지도, 사람 안 보임"
+    },
+    {
+     "t": "48.2–59",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "걷는 게 안 보여 11초 멈춤"
+    },
+    {
+     "t": "9.75–22.75",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "빈 모래밭 한 사람 13초 거의 정지"
+    },
+    {
+     "t": "30.25–32",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "연기 걷힘 페이드·성 반투명 떠오름"
+    },
+    {
+     "t": "39–44",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "같은 구도 5초 정지"
+    },
+    {
+     "t": "44.25–",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "빛길 앞 그림자 사라짐"
+    },
+    {
+     "t": "전체",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "성전 무늬 없는 상자"
+    }
+   ]
   }
  },
  "parts_r9": [

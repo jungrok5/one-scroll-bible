@@ -4538,6 +4538,55 @@
      "what": "왼쪽 아래 주인 없는 쐐기 그림자"
     }
    ]
+  },
+  "t9-room-c5": {
+   "video": "motion/out/review/sample-r10-shorts-room-c5-720.mp4",
+   "at": "2026-12-03",
+   "note": "c5 3D 인형으로 기법 바꿈(규칙 위반) — 불합격, c4로 되돌림(git stash)",
+   "issues": [
+    {
+     "t": "0–1.9",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "이불이 자루·검은 덩어리, 사람으로 안 읽힘, 다리 삐져나옴"
+    },
+    {
+     "t": "2.1–2.3",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "이불 뒤에서 다른 몸이 솟음"
+    },
+    {
+     "t": "2.5–2.7",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "이불이 막대로 쪼그라듦"
+    },
+    {
+     "t": "3.25–3.45",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "웅크림→선 몸 0.2초 윤곽 일그러짐"
+    },
+    {
+     "t": "6.6–7.3",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "옆으로 미끄러져 문설주 뒤로 사라짐"
+    },
+    {
+     "t": "3.7–4.4",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "네모 팔꿈치·마네킹 비율"
+    },
+    {
+     "t": "전체",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "발 그림자 없음, 주인 없는 사선 그림자"
+    }
+   ]
   }
  },
  "parts_r9": [

@@ -2175,6 +2175,20 @@
    "said": "예루살렘 v13 이상 점검 MAJOR 5개 + 작은 것(지붕 사람·정지 구간 등) 제안대로 — 응 수정하고. 장모영상은? 오순절 샷 보내줘",
    "status": "open",
    "round": 7
+  },
+  {
+   "at": "2026-12-03 21:48 KST",
+   "who": "관리자",
+   "said": "오순절은 (가) 지금 방식 다듬기로 하고 싶은데 (나) 빛·안개 실루엣도 궁금하네",
+   "status": "open",
+   "round": 7
+  },
+  {
+   "at": "2026-12-03 21:56 KST",
+   "who": "관리자",
+   "said": "오순절 (가) 첫 번째(베드로→드론 숨은 컷)는 너무 어색하게 한 사람 어깨 위로 지나가려는 거야",
+   "status": "open",
+   "round": 7
   }
  ],
  "process_changes": [
@@ -4839,6 +4853,99 @@
      "why": "원고 N111 screen(웅크린 여인→문빛→일어나 걸어 나감)과 맞음 — 확인 의뢰문 표현 탓"
     }
    ]
+  },
+  "t7-pentecost-ga": {
+   "video": "motion/out/review/sample-r10-pentecost-720.mp4",
+   "at": "2026-12-03",
+   "note": "(가) 다듬기, 미리보기 0 = 필름 975.0. 설계 의도 모르는 확인자. 고치기 전에 관리자 확인",
+   "issues": [
+    {
+     "t": 3.3,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "P1→P3 계획 컷이 같은 축 점프 컷처럼 — 해가 갑자기 생기고 빈 계단이 한 프레임에 군중"
+    },
+    {
+     "t": 0,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "0–3.3초 걷는 사람이 거의 안 나아가 정지처럼, 앞사람 각진 NPC"
+    },
+    {
+     "t": 4,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "베드로 화면 2%로 너무 작고 3.5–5초 서 있기만"
+    },
+    {
+     "t": 7.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "오른쪽 위 지붕 각진 다면체·마른 가지 정체불명"
+    },
+    {
+     "t": 9,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "9–13초 드론 거리 부감이 전략 게임 유닛 화면 — 원통 모자 네모 머리 남자, 수녀 같은 여자, 복제 모델"
+    },
+    {
+     "t": 12.7,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "9–14.7초 카메라가 너무 빨라 앞사람이 검은 얼룩"
+    },
+    {
+     "t": 15,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "물가 군중이 같은 둥근 두건 인형 덩어리(볼링핀), 원형 못이 경기장·게임 맵"
+    }
+   ]
+  },
+  "t7-pentecost-na": {
+   "video": "motion/out/review/sample-r10-pentecost-haze-720.mp4",
+   "at": "2026-12-03",
+   "note": "(나) 빛·안개 시험(?alt=haze), 0–9초 (가)와 같음",
+   "issues": [
+    {
+     "t": 3.3,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "(가)와 같은 점프 컷"
+    },
+    {
+     "t": 9.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "안개 속 네모 어깨·머리 실루엣 3–4명씩 분대처럼 복제"
+    },
+    {
+     "t": 10,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "9–12.5초 대비 낮아 360px에서 3초 넘게 정지처럼"
+    },
+    {
+     "t": 14,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "끝 장면 위 절반이 상자 지붕 바둑판 — 도시 건설 게임"
+    },
+    {
+     "t": 15,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "세례가 안 읽힘 — 못이 안개 속 옅은 타원, 물속 사람 안 보임"
+    },
+    {
+     "t": 13.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "오른쪽 아래 지붕 둥근 그릇·돔 정체 모호"
+    }
+   ],
+   "compare": "거리(9–13)는 (나)가 영화 같고 이어짐, 물가(13–16)는 (가)가 세례가 읽힘. 둘 다 끝 복제 핀 군중 남음"
   }
  },
  "parts_r9": [

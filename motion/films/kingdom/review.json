@@ -2273,8 +2273,10 @@
    "at": "2026-12-04 08:14 KST",
    "who": "관리자",
    "said": "오순절 좋다 잘 나왔어 (t10 = 67fcd6ed 확정)",
-   "status": "open",
-   "round": 7
+   "status": "applied",
+   "round": 7,
+   "applied": "오순절 t10(67fcd6ed) 확정",
+   "applied_at": "2026-12-04 08:15 KST"
   }
  ],
  "process_changes": [

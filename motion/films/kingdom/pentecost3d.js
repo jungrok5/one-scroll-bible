@@ -349,7 +349,18 @@ export async function build(W, H) {
   // 38392d88 s3; edc61537 itself still had the 80° top-down crane): the stepped pool, five streets, dark small figures, long hard shadows.
   // Copied unchanged except: the sun locked at 15° (council plan), the first draft's riser shade (pave3), and one street of walkers added
   // for the drone to skim (STR[1], toward the lens; its own random stream, so the first draft's crowd is the same).
-  const pave3 = patch(K.std('#c4ae8e', { roughness: .9 }), 'pv3', { map: PAVE.replace('if (N.y < .5) c *= .88;', 'if (N.y < .5) c *= .6;') });   // t8: softer risers (the rings read as a stadium)
+  // t10 (관리자 #119: the steps must read on a phone): each tread lighter at its worn nosing and darker toward the foot of the riser
+  // behind it (a sawtooth from the lens on every side), its own tone; the stone darkened and greened where it is wet at the waterline
+  const RING3 = `{ vec3 N = normalize(vLWN); vec3 p = vLWP - vec3(${PO.x.toFixed(3)}, 0., ${PO.z.toFixed(3)});
+      vec2 L = vec2(p.x * ${Math.cos(PSI).toFixed(6)} - p.z * ${Math.sin(PSI).toFixed(6)}, p.x * ${Math.sin(PSI).toFixed(6)} + p.z * ${Math.cos(PSI).toFixed(6)});
+      if (dot(L, L) < 1600.) { vec3 c = diffuseColor.rgb;
+        if (N.y > .7) { float lo = ${(-B0 + .03).toFixed(3)}, hi = 40.;
+          for (int i = 0; i < 18; i++) { float m = (lo + hi) * .5; if (pow(abs(L.x) / (${A0.toFixed(3)} + m), 3.) + pow(abs(L.y) / (${B0.toFixed(3)} + m), 3.) > 1.) lo = m; else hi = m; }
+          float sR = lo / ${DR.toFixed(4)}, k = floor(sR), fr = sR - k;
+          if (k >= 0. && k < ${NR}. && abs(vLWP.y + (${NR}. - k) * ${STEP.toFixed(3)}) < .03) c *= mix(1.16, .7, smoothstep(.02, .72, fr)) * (.93 + .14 * h12(vec2(k, 7.))) * mix(.8, 1., smoothstep(.0, .03, fr)); }
+        float wet = (1. - smoothstep(${(YW + .03).toFixed(3)}, ${(YW + .28).toFixed(3)}, vLWP.y)) * step(vLWP.y, ${(YW + .3).toFixed(3)});
+        c = mix(c, c * vec3(.42, .47, .4), wet); diffuseColor.rgb = c; } }`;
+  const pave3 = patch(K.std('#c4ae8e', { roughness: .9 }), 'pv3', { map: PAVE.replace('if (N.y < .5) c *= .88;', 'if (N.y < .5) c *= .6;') + RING3 });   // t8: softer risers (the rings read as a stadium)
   // ================================================================ shot 3: the pool at the bottom of the city
   const pool = new THREE.Group(); pool.position.copy(PO); pool.rotation.y = PSI; G.pool.add(pool);
   const NE = 3;   // t8 (점검: a square / a stadium): the pool's rings rounder (superellipse exponent 4 → 3)
@@ -360,7 +371,20 @@ export async function build(W, H) {
   // the continuous ring index of a local point (bisection on the superellipse family): < 0 inside the water's edge
   function ringS(x, z) { let lo = -A0 + .2, hi = 80; const f = s => Math.pow(Math.abs(x) / (A0 + s), NE) + Math.pow(Math.abs(z) / (B0 + s), NE) - 1;
     for (let i = 0; i < 26; i++) { const m = (lo + hi) / 2; if (f(m) > 0) lo = m; else hi = m; } return lo / DR; }
-  const groundAt = (x, z) => { const s = ringS(x, z); if (s >= NR) return 0; if (s < 0) return YF; const k = Math.floor(s), fr = s - k, y0 = treadY(k), y1 = k + 1 >= NR ? 0 : treadY(k + 1);
+  // t10 (관리자 #119, 점검 MAJOR 14 s: a flat plate, no bank, no steps, no depth): a stone bank (coping) along the water's edge, 0.22 m above
+  // the lowest tread (0.58 m above the water), cut where four flights of steps go down into the water (two where the streams' first
+  // people wade in, one on the far side facing the lens, one on the left)
+  const COPE_H = .22, COPE_W = .5 / DR, FLW = 1.5, FLD = .4, FLN = 4, FLY = [-2.06, -2.36, -2.66, -2.96];
+  const FLIGHTS = [18, 92, 160, 276].map(a => { a *= D2R; const [ex, ez] = seP(RA(0), RB(0), a), [ix, iz] = seP(RA(0) - 1.6, RB(0) - 1.6, a), d = V(ix - ex, 0, iz - ez).normalize(); return { a, E: V(ex, 0, ez), d }; });
+  const _fl = { u: 0, v: 0, F: null };
+  const flightAt = (x, z, mu = -.7, mv = 0) => { for (const F of FLIGHTS) { const rx = x - F.E.x, rz = z - F.E.z, u = rx * F.d.x + rz * F.d.z, v = rz * F.d.x - rx * F.d.z;   // u: metres in from the edge
+      if (Math.abs(v) > FLW + mv || u < mu || u > FLD * FLN + .3) continue; _fl.u = u; _fl.v = v; _fl.F = F; return _fl; } return null; };
+  const flH = j => j < 0 ? treadY(0) : j < FLN ? FLY[j] : YF + .05;
+  const groundAt = (x, z) => { const s = ringS(x, z); if (s >= NR) return 0;
+    if (s < COPE_W + .05) { const f = flightAt(x, z); if (f) { const u = f.u; if (u < 0) return lerp(flH(-1), flH(0), ss(-.1, 0, u)); const j = Math.floor(u / FLD), fr = u / FLD - j; return lerp(flH(j), flH(j + 1), ss(.86, 1, fr)); }
+      if (s < 0) return YF + .05;   // the water's floor (waist-deep)
+      return treadY(0) + COPE_H * (1 - ss(COPE_W - .1, COPE_W, s)); }   // on the bank
+    const k = Math.floor(s), fr = s - k, y0 = treadY(k), y1 = k + 1 >= NR ? 0 : treadY(k + 1);
     return lerp(y0, y1, ss(.86, 1, fr)); };   // the riser eased over its last 12 cm: no pop when a figure steps down
   { const parts = [];
     for (let k = 0; k < NR; k++) { const sh = new THREE.Shape(ring(RA(k + 1), RB(k + 1))); sh.holes.push(new THREE.Path(ring(RA(k), RB(k)))); const dep = treadY(k) - YF + .02, g = new THREE.ExtrudeGeometry(sh, { depth: dep, bevelEnabled: false, curveSegments: 1 }); g.rotateX(-Math.PI / 2); g.translate(0, YF - .02, 0); parts.push([g]); }
@@ -371,24 +395,60 @@ export async function build(W, H) {
     const m = new THREE.Mesh(K.mergeGeometries(parts), pave3); m.receiveShadow = true; m.castShadow = true; pool.add(m);
     const es = new THREE.Shape([[-3000, -3000], [3000, -3000], [3000, 3000], [-3000, 3000]].map(([x, y]) => new THREE.Vector2(x, y))); es.holes.push(new THREE.Path([[-158, -158], [-158, 158], [158, 158], [158, -158]].map(([x, y]) => new THREE.Vector2(x, y))));
     const ext = new THREE.Mesh(new THREE.ShapeGeometry(es, 1), M.pave); ext.rotation.x = -Math.PI / 2; ext.position.y = -.03; ext.receiveShadow = true; pool.add(ext); }   // t7: the land goes on past the city (the lower looks reach its edge)
+  // t10: the bank — dressed blocks 0.5 m wide along the water's edge, each its own length, height and tone, joints between them
+  { const copeM = patch(K.std('#ece0c6', { roughness: .72 }), 'cp3', { map: `{ vec3 N = normalize(vLWN); vec2 q = abs(N.y) > .7 ? vLWP.xz : (abs(N.x) > abs(N.z) ? vLWP.zy : vLWP.xy);
+        vec3 c = diffuseColor.rgb * mix(.84, 1.06, fbm(q * .9 + 5.)) * mix(.93, 1.05, vnoise(q * 5.3)); if (N.y < .5) c *= .66; diffuseColor.rgb = c; }` });
+    const pts = []; for (let i = 0; i <= 2400; i++) { const [x, z] = seP(RA(0) + .25, RB(0) + .25, i / 2400 * Math.PI * 2); pts.push(V(x, 0, z)); }
+    const m4 = new THREE.Matrix4(), cs = [], ms = []; let acc = 0, start = 0, nb = 0, len = .85;
+    for (let i = 1; i <= 2400; i++) { acc += pts[i].distanceTo(pts[i - 1]); if (acc < len) continue;
+      const a = pts[start], b = pts[i], c = a.clone().add(b).multiplyScalar(.5), L = a.distanceTo(b), h = COPE_H + (hsh(nb, 61) - .5) * .05;
+      if (!flightAt(c.x, c.z, -1, .15)) { m4.compose(V(c.x, treadY(0) + h / 2 - .01, c.z), new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), Math.atan2(b.x - a.x, b.z - a.z) + (hsh(nb, 62) - .5) * .03), V(.5, h, L - .035)); ms.push(m4.clone()); cs.push(new THREE.Color().setScalar(.88 + .2 * hsh(nb, 63))); }
+      nb++; start = i; acc = 0; len = .7 + .4 * hsh(nb, 64); }
+    const cg = new THREE.InstancedMesh(K.roundedBox(1, 1, 1, .04, 2), copeM, ms.length); ms.forEach((q, i) => { cg.setMatrixAt(i, q); cg.setColorAt(i, cs[i]); }); cg.castShadow = cg.receiveShadow = true; pool.add(cg);
+    // the flights: four steps from the lowest tread down into the water, the first just above it, the rest under it (the water shows them)
+    for (const F of FLIGHTS) for (let j = 0; j < FLN; j++) { const top = FLY[j], b = new THREE.Mesh(new THREE.BoxGeometry(2 * FLW, top - YF + .02, FLD + .02), pave3);
+      b.position.copy(F.E).addScaledVector(F.d, FLD * (j + .5)); b.position.y = (top + YF - .02) / 2; b.rotation.y = Math.atan2(F.d.x, F.d.z); b.castShadow = b.receiveShadow = true; pool.add(b); } }
   // the water: dark green-teal, the sky in it, a warm sheen that grows, rings where men are baptised (up to 8 at once)
-  const NRIP = 12, waterU = { uT: { value: 0 }, uRip: { value: Array.from({ length: NRIP }, () => new THREE.Vector4(0, 0, -99, 0)) }, uWarm: { value: 0 }, uRefl: { value: 0 } };
+  // t10 (관리자 #119): ripples of their own size, speed and life (uRipB: speed, life, foam, seed), drawn uneven; the waterline round
+  // every body standing in the water (uBod: x, y, radius); the four flights' submerged steps seen through the shallow water (uFl)
+  const NRIP = 16, NBOD = 40, waterU = { uT: { value: 0 }, uRip: { value: Array.from({ length: NRIP }, () => new THREE.Vector4(0, 0, -99, 0)) }, uRipB: { value: Array.from({ length: NRIP }, () => new THREE.Vector4(1, 3.2, 0, 0)) },
+    uBod: { value: Array.from({ length: NBOD }, () => new THREE.Vector3(0, 0, 0)) }, uFl: { value: FLIGHTS.map(F => new THREE.Vector4(F.E.x, -F.E.z, F.d.x, -F.d.z)) }, uWarm: { value: 0 }, uRefl: { value: 0 } };
   const waterM = new THREE.MeshStandardMaterial({ color: '#173634', roughness: .2, metalness: 0 });
   waterM.onBeforeCompile = sh => { Object.assign(sh.uniforms, waterU);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWL;').replace('#include <project_vertex>', '#include <project_vertex>\nvWL = position;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vWL; uniform float uT, uWarm, uRefl; uniform vec4 uRip[${NRIP}]; vec3 wGlow, wDir;\n${GLSL.hash}`)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vWL; uniform float uT, uWarm, uRefl; uniform vec4 uRip[${NRIP}], uRipB[${NRIP}], uFl[4]; uniform vec3 uBod[${NBOD}]; vec3 wGlow, wDir, wNew;\n${GLSL.hash}`)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
         { vec2 q = vWL.xy; float n = fbm(q * .9 + vec2(uT * .12, -uT * .08)), g = vnoise(q * 3.3 + vec2(-uT * .5, uT * .35));
           float rr = 0.; for (int i = 0; i < ${NRIP}; i++){ vec4 R = uRip[i]; float a = uT - R.z; if (a < 0. || a > 3.2) continue; float d = length(q - R.xy), w = a * 1.05 + .15; rr += R.w * exp(-pow((d - w) / (.12 + a * .1), 2.)) * pow(1. - a / 3.2, 2.) * .32 * smoothstep(0., .45, a); }
           vec3 sky = mix(vec3(.42, .5, .55), vec3(1., .84, .58), uWarm);
           float g2 = vnoise(q * 8.3 + vec2(uT * .9, -uT * .6)), far = smoothstep(-1., 5., dot(q, vec2(-.31, .95))), gl = smoothstep(.72, .86, g * g2) * far * far * .8;   // t5: few glints, only on the sun's side (the sun at −32°, seen in the pool's frame)
           wGlow = sky * (.012 + .016 * n) + vec3(1., .82, .52) * (gl * .9 + rr * .4 + far * .035 * (.6 + .4 * n)) * (.7 + uWarm * .6);
-          if (uRefl > 0.) {   // t9 (관리자 #117): the water a bright face that gives back the warm sky, brighter toward the sun's side, glittering there; the rings bright
-            float fr = mix(.3, .78, far) * (.82 + .18 * n), g3 = vnoise(q * 13.1 + vec2(-uT * 1.3, uT * .8)), sp = smoothstep(.6, .8, g * g3) * (.25 + .75 * far);
-            vec3 refl = mix(vec3(.5, .56, .6), vec3(1., .83, .58), clamp(far * .75 + uWarm * .35, 0., 1.));
-            wGlow = mix(wGlow, refl * fr * .5 + vec3(1., .88, .66) * (sp * 2.4 + gl * 1.6 + rr * 1.1), uRefl); }
+          wNew = vec3(0.);
+          if (uRefl > 0.) {   // t10 (관리자 #119; t9's bright face read as ice / a mirror / a sticker): deep dark water — teal and olive-brown, darkest in
+            // the shade just inside the bank; a little of the hazy sky in it (≈ 1–3 % looking down, more at a grazing look — Fresnel — so from low on the
+            // rise it is a dim sheen of the sky, from above dark: the haze in front already lifts it to the air's tone); the sun's glitter only in a
+            // band along the far edge (the sun is off the top of the frame, beyond the pool); the submerged steps paler through the shallows
+            float lo = ${(-B0 + .03).toFixed(3)}, hi = 30.; for (int i = 0; i < 18; i++) { float m = (lo + hi) * .5; if (pow(abs(q.x) / (${A0.toFixed(3)} + m), 3.) + pow(abs(q.y) / (${B0.toFixed(3)} + m), 3.) > 1.) lo = m; else hi = m; }
+            float dE = -lo, sax = dot(q, vec2(-.31, .95)), farK = smoothstep(.4, 3.6, sax), g3 = vnoise(q * 13.1 + vec2(-uT * 1.3, uT * .8));
+            vec3 deep = vec3(.002, .0075, .0075), olive = vec3(.009, .0065, .0025), skyC = vec3(1., .8, .56) * (1.05 + .4 * uWarm);
+            vec3 wc = mix(olive, deep, smoothstep(.3, 2.8, dE) * (.6 + .4 * farK)) * (.86 + .28 * n);
+            wc *= mix(.42, 1., smoothstep(.0, .75, dE));   // the bank's shade on the water just inside it
+            for (int k = 0; k < 4; k++) { vec4 F = uFl[k]; vec2 r = q - F.xy; float u = dot(r, F.zw), v = abs(r.x * F.w - r.y * F.z);
+              if (u > .4 && u < ${(FLD * FLN + .3).toFixed(2)} && v < ${FLW.toFixed(2)}) { float j = min(floor(u / ${FLD.toFixed(2)}), ${FLN}.), dep = j < ${FLN}. ? .2 + .3 * (j - 1.) : .95, sh = (1. - dep / .95) * smoothstep(${FLW.toFixed(2)}, ${(FLW - .12).toFixed(2)}, v);
+                wc = mix(wc, vec3(.075, .063, .036) * (.85 + .3 * n), sh * .85); wc *= 1. - .45 * sh * (1. - smoothstep(.0, .06, fract(u / ${FLD.toFixed(2)}))); } }
+            float rr2 = 0., foam = 0.;
+            for (int i = 0; i < ${NRIP}; i++) { vec4 R = uRip[i], B = uRipB[i]; float a = uT - R.z; if (a < 0. || a > B.y) continue; vec2 dq = q - R.xy; float d = length(dq);
+              float wob = (vnoise(dq * 1.7 + B.w * 7.3) - .5) * (.12 + .1 * a), rad = a * B.x + .14, w1 = .08 + a * .07, life = 1. - a / B.y;
+              rr2 += R.w * life * life * smoothstep(.0, .25, a) * (exp(-pow((d + wob - rad) / w1, 2.)) + .5 * exp(-pow((d + wob - rad + .3 + .12 * B.w) / (w1 * 1.3), 2.)) + .25 * exp(-pow((d - wob - rad * .55) / (w1 * 1.5), 2.)));
+              foam += R.w * B.z * exp(-d * d / (.12 + a * .35)) * smoothstep(.0, .14, a) * (1. - smoothstep(.1, .85, a)); }
+            float cr = 0.; for (int j = 0; j < ${NBOD}; j++) { vec3 Bd = uBod[j]; if (Bd.z <= 0.) continue; vec2 dq = q - Bd.xy; float d = length(dq) - Bd.z - .03 * sin(atan(dq.y, dq.x) * 3. + uT * 2.1 + Bd.x);
+              cr += (exp(-d * d / .0025) + .3 * exp(-pow(d - .13 - .03 * sin(uT * 1.7 + Bd.y * 3.), 2.) / .003)) * (.55 + .45 * vnoise(dq * 6. + Bd.xy * 4.)); }
+            float band = smoothstep(1.4, 3.8, sax) * smoothstep(.25, .7, dE) * (1. - smoothstep(1.1, 2.2, dE)), sp = smoothstep(.58, .8, g * g3);
+            wNew = wc + skyC * ((mix(.008, .03, farK) + .35 * pow(1. - clamp(dot(normalize(vViewPosition), normal), 0., 1.), 5.)) * (.8 + .4 * n) + rr2 * (.03 + .07 * farK) + cr * (.008 + .016 * farK))
+              + vec3(1., .86, .62) * (sp * band * 2.2 + band * .03 * (.5 + .5 * n) + rr2 * band * smoothstep(.5, .8, g3) * 1.2);
+            wNew = mix(wNew, vec3(.26, .25, .22) * (1. + .4 * farK), clamp(foam, 0., .8)); }
           wDir = reflectedLight.directDiffuse; }`)
-      .replace('#include <opaque_fragment>', `outgoingLight = (vec3(.006, .024, .024) + wDir * .25) * (1. - .5 * uRefl) + wGlow;
+      .replace('#include <opaque_fragment>', `outgoingLight = uRefl > 0. ? wNew : (vec3(.006, .024, .024) + wDir * .25) + wGlow;
         #include <opaque_fragment>`); };
   waterM.customProgramCacheKey = () => 'pc-water';
   { const g = new THREE.ShapeGeometry(new THREE.Shape(ring(RA(0) + .05, RB(0) + .05)), 1); const w = new THREE.Mesh(g, waterM); w.rotation.x = -Math.PI / 2; w.position.y = YW; pool.add(w); }
@@ -468,10 +528,12 @@ export async function build(W, H) {
     const up = new THREE.CapsuleGeometry(.058, .5, 3, 8); up.rotateZ(2.72); up.translate(.36, 1.62, -.04); return K.mergeGeometries([[lg], [sh], [sl], [up]]); })();
   const STONEP = [];   // t9: where the stones lie (the people round the pool keep off them)
   // t8 (점검: the round stepped pool read as a stadium): rough fallen stones along the water's edge and here and there on the steps
-  { const r = rng(5151), n = 150, geo = new THREE.DodecahedronGeometry(.3, 0), inst = new THREE.InstancedMesh(geo, pave3, n), m4 = new THREE.Matrix4(); let k = 0;
-    for (let i = 0; i < 900 && k < n; i++) { const th = r() * 6.283, sr = i % 3 ? -.25 + r() * .7 : r() * NR, [x, z] = seP(RA(0) + sr * DR, RB(0) + sr * DR, th);
+  { const r = rng(5151), n = 150, geo = new THREE.DodecahedronGeometry(.3, 0), inst = new THREE.InstancedMesh(geo, pave3, n), m4 = new THREE.Matrix4(); let k = 0, kA = 0;
+    for (let i = 0; i < 900 && kA < n; i++, kA = STONEP.length) { const th = r() * 6.283, sr = i % 3 ? -.25 + r() * .7 : r() * NR, [x, z] = seP(RA(0) + sr * DR, RB(0) + sr * DR, th);
       if (ALL_ST.some(S => Math.hypot(S.W.x - x, S.W.z - z) < 2.2 || Math.hypot(S.En.x - x, S.En.z - z) < 2.2)) continue;   // the streams' ways down stay clear
-      const y = sr < 0 ? YW - .12 : groundAt(x, z); STONEP.push([x, z]); m4.compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(r() * .5, r() * 6, r() * .5)), V(.7 + r() * 1.4, .35 + r() * .5, .6 + r() * 1.1)); inst.setMatrixAt(k++, m4); }
+      const y = sr < 0 ? YW - .12 : groundAt(x, z); STONEP.push([x, z]); m4.compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(r() * .5, r() * 6, r() * .5)), V(.7 + r() * 1.4, .35 + r() * .5, .6 + r() * 1.1));
+      if ((sr > -.08 && sr < COPE_W + .15) || flightAt(x, z, -1.2, .5)) continue;   // t10: none buried in the bank or lying on the flights (the people still keep off where they were)
+      inst.setMatrixAt(k++, m4); }
     inst.count = k; inst.castShadow = inst.receiveShadow = true; pool.add(inst); }
   const crowd3 = [], NW = 3;
   { const r = rng(4848);
@@ -521,56 +583,154 @@ export async function build(W, H) {
     const slots = [];
     for (let i = 0; i < 40000 && slots.length < 1600; i++) { const x = (r9() * 2 - 1) * 19, z = (r9() * 2 - 1) * 16, sr = ringS(x, z);
       if (sr < .16 || sr > NR + 6 || r9() > .15 + .85 * holes(x + 3.1, z - 1.7)) continue; const md = .68 + r9() * .32; if (!room(x, z, md)) continue; put(x, z, md); slots.push({ x, z, sr, free: true }); }
+    // t10 (관리자 #119, 점검 MAJOR 13.5 s: one wall of round heads along the near edge, the pool a white bar behind it): the near side —
+    // the corridor between the lens and the water — opened. (Done after the places above are drawn, without new draws from r9, so
+    // everyone else round the pool stands where t9 had him.) There the gathered are thinned to a few, spaced apart; of those some sit on
+    // the steps, some go down to the bank; a few small knots stand slanting across the steps; the newcomers' places there are closed,
+    // and those from the drone's street part just inside the square and cross it to either side before going down to their places.
+    const VC3 = V(-.2, 0, .98).normalize();   // from the pool's middle toward the lens over the rise and the landing (pool frame, level)
+    const frontW = (x, z) => { const al = x * VC3.x + z * VC3.z, pe = Math.abs(x * VC3.z - z * VC3.x); return ss(-.5, 2.5, al) * (1 - ss(5.4, 7.8, pe)); };
+    const perpS = (x, z) => x * VC3.z - z * VC3.x;
+    const downTo = (p, goal) => { let lo = 0, hi = 1; for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; if (ringS(p.x * (1 - m), p.z * (1 - m)) > goal) lo = m; else hi = m; }
+      p.P1 = V(p.x * (1 - lo), 0, p.z * (1 - lo)); p.dist = Math.hypot(p.P1.x - p.x, p.P1.z - p.z); p.yawW = Math.atan2(p.x, p.z) + p.turn * .15; };
+    const keptF = [], base9 = crowd3.length;
+    gath.forEach((p, gi) => { p.hi = base9 + gi;   // the hash index t9 gave him (tones, size): unchanged for everyone kept
+      if (p.water) { p.water = false; downTo(p, .62 + hsh(gi, 73) * .3); }   // no one walks into the water off the flights: they stop on the bank
+      const sr = ringS(p.x, p.z), w = frontW(p.x, p.z) * (1 - ss(NR + 7, NR + 10, sr)); if (w < .05) return;
+      if (hsh(gi, 71) > .3 * (1 - .55 * w) || keptF.some(q => Math.hypot(q.x - p.x, q.z - p.z) < 1.5)) { p.cut = true; return; }
+      keptF.push(p); const h2 = hsh(gi, 72);
+      if (sr < NR - .5 && h2 < .5) { p.mode = 'sit'; if (p.kind === 2) p.kind = 0; }
+      else if (sr > 1.6 && sr < NR && h2 < .78) { p.mode = 'down'; downTo(p, .62 + hsh(gi, 74) * .3); p.tS = -1 + hsh(gi, 75) * 4.5; } });
+    // small knots slanting across the near steps: [across the lens's axis (m), ring, how many, who sits]
+    const FK = [[-4.7, 1.25, 2, 'ss'], [3.9, 1.05, 2, 'sd'], [-1.8, 2.9, 3, 'sts'], [1.6, 4.3, 2, 'tt'], [-3.4, 4.9, 3, 'ttd'], [4.7, 3.8, 2, 'dt'], [.2, 5.6, 2, 'tt'],
+      [-5.6, 8.0, 3, 'tst'], [5.4, 9.0, 2, 'tt'], [-2.6, 10.5, 2, 'ts'], [2.8, 12, 2, 'tt'],   // and on the square in front, loose knots with gaps
+      [-4.2, 9.6, 3, 'ttt'], [3.8, 10.6, 3, 'tst'], [-5.9, 11.8, 2, 'tt'], [1.6, 12.9, 4, 'tttt'], [-3.0, 13.2, 3, 'tst'], [5.3, 13.4, 2, 'tt'], [-.9, 14.6, 3, 'ttt'], [3.6, 15.2, 2, 'tt'], [-5.0, 15.6, 3, 'ttt']];
+    const extra = [];
+    FK.forEach(([pe, sr0, n, who], ki) => { let lo = 0, hi = 30;   // the knot's centre: on ring sr0, `pe` across the axis, on the lens's side
+      for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (ringS(VC3.x * m + VC3.z * pe, VC3.z * m - VC3.x * pe) < sr0) lo = m; else hi = m; }
+      const cx = VC3.x * lo + VC3.z * pe, cz = VC3.z * lo - VC3.x * pe, rd = Math.atan2(cz, cx) + (ki % 2 ? .75 : -.75) + (hsh(ki, 81) - .5) * .4;   // slanting to the radial
+      for (let m = 0; m < n; m++) { const sp = (.72 + .2 * hsh(ki * 7 + m, 82)) * (m - (n - 1) / 2), x = cx + Math.cos(rd) * sp, z = cz + Math.sin(rd) * sp, sr = ringS(x, z);
+        if (sr < .75 || corr(x, z) < 0 || STONEP.some(([sx, sz]) => Math.hypot(sx - x, sz - z) < .65) || keptF.concat(extra).some(q => Math.hypot(q.x - x, q.z - z) < .62)) continue;
+        const c = who[m], kd = hsh(ki * 7 + m, 83), mode = c === 's' ? 'sit' : c === 'd' ? 'down' : 'stand';
+        const p = { g: true, x, z, mode, kind: kd < .6 ? 0 : 1, ph: hsh(ki * 7 + m, 84), child: false, turn: (hsh(ki * 7 + m, 85) - .5) * 1.6, tS: -1.2 + hsh(ki * 7 + m, 86) * 4, v: .5 + hsh(ki * 7 + m, 87) * .22, hi: 90000 + ki * 7 + m };
+        p.yawS = Math.atan2(x, z) + p.turn; if (mode === 'down') downTo(p, .62 + hsh(ki * 7 + m, 88) * .3); extra.push(p); } });
+    slots.forEach((q, si) => { const w = frontW(q.x, q.z) * (1 - ss(NR + 7, NR + 10, q.sr)); if (q.free && (hsh(si, 76) < w * .93 || keptF.concat(extra).some(p => Math.hypot(p.x - q.x, p.z - q.z) < 1.1))) q.free = false; });
+    // a path: the walker's way from the top step to his place, as a polyline (pure function of the distance walked)
+    const setPath = (p, pts) => { p.pts = pts; p.cum = [0]; for (let i = 1; i < pts.length; i++) p.cum.push(p.cum[i - 1] + pts[i].distanceTo(pts[i - 1])); p.dist = p.cum[p.cum.length - 1]; };
     const arr = crowd3.filter(p => p.tE < 7.6).sort((a, b) => a.tE - b.tE), wN = new Map();
     for (const p of arr) { const S = p.S, e = streamAt(S, S.L, p.lane); p.En = V(e.x, 0, e.z); const wn = wN.get(p.j) || 0;
-      if (wn < NW && S.head < 2.6) { wN.set(p.j, wn + 1); const [x, z] = seP(RA(0) - .8 - .55 * wn, RB(0) - .8 - .55 * wn, S.a + (wn - 1) * .1); p.slot = V(x, 0, z); p.water = true; }   // the first few go on into the water
+      if (wn < NW && S.head < 2.6) { wN.set(p.j, wn + 1); const [x, z] = seP(RA(0) - .8 - .55 * wn, RB(0) - .8 - .55 * wn, S.a + (wn - 1) * .1); p.slot = V(x, 0, z); p.water = true; p.wn = wn; }   // the first few go on into the water
       else { // each newcomer makes for his own spot (up to ±70° round the ring from his street, on the steps or just above them), the nearest free place to it
-        const th = S.a + (r9() - .5) * 2.4, sp = Math.pow(r9(), 1.1) * (NR + 4.5), [tx, tz] = seP(RA(0) + sp * DR, RB(0) + sp * DR, th);
+        let th = S.a + (r9() - .5) * 2.4; const sp = Math.pow(r9(), 1.1) * (NR + 4.5); let [tx, tz] = seP(RA(0) + sp * DR, RB(0) + sp * DR, th);
+        if (frontW(tx, tz) > .25) { const dth = perpS(tx, tz) < 0 ? .05 : -.05; for (let k = 0; k < 60 && frontW(tx, tz) > .08; k++) { th += dth; [tx, tz] = seP(RA(0) + sp * DR, RB(0) + sp * DR, th); }   // t10: out of the near corridor, to its side
+          th += dth * 8 * hsh(p.s0 * 13.1 + p.lane * 7.7, 3); [tx, tz] = seP(RA(0) + sp * DR, RB(0) + sp * DR, th); }
         let best = null, bc = 1e9; for (const q of slots) { if (!q.free) continue; const c = Math.hypot(q.x - tx, q.z - tz) + 1.2 * nz(q.x, q.z) + .2 * Math.hypot(q.x - p.En.x, q.z - p.En.z); if (c < bc) { bc = c; best = q; } }
         if (!best) continue; best.free = false; p.slot = V(best.x, 0, best.z); }
-      p.dist = p.En.distanceTo(p.slot); p.yawS = Math.atan2(p.slot.x, p.slot.z) + p.turn;   // standing: facing the water (yaw: the figure faces −z), some turned to a neighbour
-      if (p.water) { let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2, q = p.En.clone().lerp(p.slot, m); if (ringS(q.x, q.z) > 0) lo = m; else hi = m; } p.tR = p.tE + lo * p.dist / (p.v * STEPV); p.rp = p.En.clone().lerp(p.slot, lo); } }
-    crowd3.push(...gath);
-    // in the water: six pairs (one stands, one is dipped); Peter in the first pair, his indigo cloth
-    for (let i = 0; i < 6; i++) { const th = [1.4, -1.85, 1.95, -1.2, -.2, 3.3][i], [x, z] = seP(A0 - 3.7, B0 - 2.75, th), dx = Math.cos(th) * .34, dz = Math.sin(th) * .34;
-      crowd3.push({ pair: true, x, z, kind: 0, ph: r(), face: th + Math.PI, body: i ? '#d8ccb0' : '#a58f6f', head: i ? '#c4b08a' : '#3b4f6b' });
-      crowd3.push({ pair: true, x: x - dx * 2.2, z: z - dz * 2.2, kind: 0, ph: r(), dip: i, face: th, body: '#f0e8d8', head: '#efe7d6' }); } }
-  const VAR = [[], [], []]; crowd3.forEach((p, i) => { p.i = i; p.jv = VAR[p.kind].length; VAR[p.kind].push(p);
-    p.bodyC = new THREE.Color(p.body || robeTop[(hsh(i, 45) * robeTop.length) | 0]); p.headC = new THREE.Color(p.head || clothTop[(hsh(i, 46) * clothTop.length) | 0]);
-    if (!p.pair) { p.bodyC.multiplyScalar(.4 + .22 * hsh(i, 42)); p.headC.multiplyScalar(.3 + .22 * hsh(i, 43)); }   // backlit earth tones; t8: darker head cloths (no rows of pale domes)
-    p.sv = p.child ? V(.72, .64, .72) : V(.82 + .36 * hsh(i, 91), .86 + .28 * hsh(i, 92), .82 + .36 * hsh(i, 93)); p.lean = (hsh(i, 94) - .5) * .14;   // heights and builds differ; a few children
-    if (p.mode === 'sit') { p.sv.multiply(V(1.14, .56, 1.14)); p.lean += .16 + .1 * hsh(i, 95); } });   // t9: sitting on the steps and the square — low, hunched, wider
+      p.yawS = Math.atan2(p.slot.x, p.slot.z) + p.turn;   // standing: facing the water (yaw: the figure faces −z), some turned to a neighbour
+      if (p.water) {   // t10: down the flight of steps where his stream comes in (no drop off the bank), then to his place in the water
+        const F = FLIGHTS.reduce((a, b) => Math.hypot(b.E.x - p.slot.x, b.E.z - p.slot.z) < Math.hypot(a.E.x - p.slot.x, a.E.z - p.slot.z) ? b : a), lat = V(F.d.z, 0, -F.d.x);
+        const l = clamp((p.slot.x - F.E.x) * lat.x + (p.slot.z - F.E.z) * lat.z, -.8, .8), A = F.E.clone().addScaledVector(F.d, -.45).addScaledVector(lat, l), B = F.E.clone().addScaledVector(F.d, 1.75).addScaledVector(lat, l);
+        // t10: they stop on the flight itself (the first on the step above the water, the others shin- and knee-deep below it), waiting their turn
+        const u = .18 + .42 * p.wn, l2 = (p.wn - 1) * .62 + (hsh(p.j, 52) - .5) * .3; p.slot = F.E.clone().addScaledVector(F.d, u).addScaledVector(lat, l2); p.yawS = Math.atan2(p.slot.x, p.slot.z) + p.turn * .3;
+        setPath(p, [p.En, A.clone().addScaledVector(lat, l2 - l), p.slot]); p.rp = F.E.clone().addScaledVector(F.d, .45).addScaledVector(lat, l2); p.tR = p.wn ? p.tE + (p.cum[1] + .9) / (p.v * STEPV) : 1e9; }
+      else if (p.j === 1) {   // t10: the drone's street parts just inside the square: each walker bears off across it to his side of the lens's corridor, then to his place
+        const sB = S.L1 + 1.2 + 1.6 * hsh(p.s0 * 5.3 + p.lane, 8), b0 = streamAt(S, sB, p.lane), Bp = V(b0.x, 0, b0.z), sg = perpS(p.slot.x, p.slot.z) < 0 ? 1 : -1, srW = NR + 4.4 + 1.6 * hsh(p.s0 + p.lane * 3.1, 10);
+        const at = th => { const [x, z] = seP(RA(0) + srW * DR, RB(0) + srW * DR, th); return V(x, 0, z); };
+        let th = S.a; for (let k = 0; k < 80 && frontW(at(th).x, at(th).z) > .1; k++) th += sg * .03;
+        th += sg * .14 * hsh(p.s0 * 3.7 + p.lane, 9); setPath(p, [Bp, at(th), p.slot]); p.sB = sB; p.pf = .92; p.tA = (sB - p.s0) / p.v; }
+      else setPath(p, [p.En, p.slot]); }
+    crowd3.push(...gath.filter(p => !p.cut), ...extra); }
+  // t10 (관리자 #119, 점검 MAJOR 15.2 s: the people in the water were small dark dots — no baptism): eight pairs in the water, each a man
+  // (tied head cloth with its cord, broad shoulders) who holds the other by the back, lays him back under the water and raises him up
+  // again (2.4–2.9 s), the pairs one after another, a ripple and a little foam where each goes under and comes up; between them people
+  // stand waist-deep in the water waiting their turn. Peter (his indigo cloth) is the first pair's man. All a pure function of t.
+  // the hazy sky over the square lights pale cloth from above (in this backlight the dark robes keep their silhouette; the linen in the
+  // water and the pale head cloths take the sky's fill — `fill` is that skylight, a fraction of the cloth's own colour)
+  const bapCol = (c, k, key, rim, fill = 0) => { const m = patch(K.std(new THREE.Color(c).multiplyScalar(k), { roughness: .95, side: THREE.DoubleSide }), key, { rim }); m.emissive = new THREE.Color(c).multiplyScalar(k * fill); return m; };
+  const candR = ['#f2eee4', '#ece6d8', '#f4f1ea', '#e6dfcf'].map((c, i) => bapCol(c, .9, 'cr' + i, 1.2, .15)), candC = ['#f6f3ec', '#ece5d6', '#ddd4c0'].map((c, i) => bapCol(c, .9, 'cc' + i, 1.2, .15));
+  const veilW = ['#b8a284', '#b07e5e', '#9a98a4', '#c2a882', '#a48c6c'].map((c, i) => bapCol(c, .8, 'vw' + i, .8, .1));   // the women's veils: coloured (a pale veil over the whole upper body read as a hood)
+  const bapR = ['#6a5642', '#5a4834', '#7a6650'].map((c, i) => bapCol(c, .8, 'br' + i, .7, .05)), bapC = ['#e4dac4', '#d8c8a4', '#3b4f6b'].map((c, i) => bapCol(c, .88, 'bc' + i, .8, i < 2 ? .16 : .05));
+  const waitR = ['#8a7458', '#a08a6a', '#6a5642', '#9a8a70', '#7c6a54', '#b8a688'].map((c, i) => bapCol(c, .8, 'wr' + i, .6, .07)), waitC = ['#d8cdb4', '#c4b08a', '#efe7d6', '#b8a07c', '#d2c6ae', '#e6dcc8'].map((c, i) => bapCol(c, .8, 'wc' + i, .6, .12));
+  function poolMan(r, robe, cloth, { h = 1.72, broad = 1.08, veil = false } = {}) {
+    const p = P.robeMan({ mat: robe, cloth, face: faceM, h, head: veil ? 'veil' : 'cloth', broad: veil ? .88 : broad }), U = p.userData;
+    if (!veil) { tiedHead(p, cloth, true); const yk = new THREE.Mesh(new THREE.SphereGeometry(.17 * U.s, 18, 10), cloth); yk.scale.set(1.6 + r() * .4, .36, .95); yk.position.y = U.torsoH - .03 * U.s; yk.castShadow = yk.receiveShadow = true; U.upper.add(yk);   // broad level shoulders
+      U.arms.forEach(A => { A.up.scale.set(1.35, 1, 1.35); A.fo.scale.set(1.08, 1, 1.08); }); }
+    dressMan(p, { hem: veil ? 1 : .9, flare: .94 }); U.legs.forEach(L => { L.shin.material = legM; L.foot.material = legM; }); U.ph = r(); return p; }
+  // [x, z (pool frame), the way he falls back (+1: toward +x), the start of his dip after 「그날」 (s), its length]: the far pairs first,
+  // the near ones (seen once the lens is high enough) later — at every moment from 13 s one pair is going under or coming up
+  const BAPS = [[-3.6, 1.5, 1, 5.95, 2.6], [2.0, 1.85, -1, 5.15, 2.75], [4.4, .2, -1, 4.35, 2.5], [-5.3, -.9, 1, 3.45, 2.85], [-1.4, -.4, 1, 4.75, 2.45], [1.9, -1.4, 1, 3.85, 2.7], [-3.0, -2.6, -1, 3.1, 2.55], [4.6, -2.2, -1, 5.55, 2.9]];
+  const pairs = BAPS.map(([x, z, sd, t0, D], i) => { const r = rng(7400 + i), veil = i === 3 || i === 6;
+    const cand = poolMan(r, candR[i % 4], veil ? veilW[i % 5] : candC[i % 3], { h: veil ? 1.56 + r() * .08 : 1.64 + r() * .16, veil }), hip = .9 * cand.userData.s;
+    const outer = new THREE.Group(), tilt = new THREE.Group(); outer.add(tilt); tilt.position.y = hip; tilt.add(cand); cand.position.y = -hip;
+    outer.position.set(x, YF, z); outer.rotation.order = 'YXZ'; outer.rotation.y = yawTo(V(-sd, 0, 0)) + (hsh(i, 31) - .5) * .3; pool.add(outer);
+    const bap = poolMan(r, bapR[i % 3], i ? bapC[i % 2] : bapC[2], { h: 1.78 + r() * .08, broad: 1.18 + r() * .1 }); bap.position.set(x + sd * .22, YF, z - .56); bap.rotation.y = yawTo(V(sd * .55, 0, .56)); pool.add(bap);
+    return { x, z, sd, t0, D, cand, tilt, outer, bap, hip, ph: hsh(i, 32) }; });
+  // waiting their turn, waist-deep (a few on the flights' lower steps, shallower): [x, z, facing x, facing z]
+  const WAIT = [[-5.0, 1.9, 1, -.2], [-5.9, 2.5, 1, -.4], [3.3, 2.5, -.6, -.6], [5.9, -.35, -1, .2], [-6.5, -.6, 1, -.2], [-2.75, .15, 1, -.3], [.4, -1.55, 1, .1], [-1.7, -2.9, -1, .2], [5.85, -1.75, -1, -.3], [.3, .75, .6, .7], [-.4, -3.25, .4, .9]];
+  const waiting = WAIT.map(([x, z, fx, fz], i) => { const r = rng(7500 + i), veil = hsh(i, 33) < .35, p = poolMan(r, waitR[i % 6], veil ? veilW[(i * 3) % 5] : waitC[(i * 5) % 6], { h: veil ? 1.52 + r() * .1 : 1.62 + r() * .18, broad: 1 + r() * .14, veil });
+    p.position.set(x, groundAt(x, z), z); p.rotation.y = yawTo(V(fx, 0, fz)); p.userData.ph = hsh(i, 34); pool.add(p); return p; });
+  const VAR = [[], [], []]; crowd3.forEach((p, i) => { p.i = i; p.jv = VAR[p.kind].length; VAR[p.kind].push(p); const hi = p.hi ?? i;   // t10: the gathered keep t9's tones and sizes
+    p.bodyC = new THREE.Color(robeTop[(hsh(hi, 45) * robeTop.length) | 0]); p.headC = new THREE.Color(clothTop[(hsh(hi, 46) * clothTop.length) | 0]);
+    p.bodyC.multiplyScalar(.4 + .22 * hsh(hi, 42)); p.headC.multiplyScalar(.3 + .22 * hsh(hi, 43));   // backlit earth tones; t8: darker head cloths (no rows of pale domes)
+    p.sv = p.child ? V(.72, .64, .72) : V(.82 + .36 * hsh(hi, 91), .86 + .28 * hsh(hi, 92), .82 + .36 * hsh(hi, 93)); p.lean = (hsh(hi, 94) - .5) * .14;   // heights and builds differ; a few children
+    if (p.mode === 'sit') { p.sv.multiply(V(1.14, .56, 1.14)); p.lean += .16 + .1 * hsh(hi, 95); } });   // t9: sitting on the steps and the square — low, hunched, wider
   const BI = [new THREE.InstancedMesh(bodyM2, figM, VAR[0].length), new THREE.InstancedMesh(bodyW, figM, VAR[1].length), new THREE.InstancedMesh(bodyM3, figM, VAR[2].length)];
   const HI = [new THREE.InstancedMesh(headG, figH, VAR[0].length), new THREE.InstancedMesh(veilG, figH, VAR[1].length), new THREE.InstancedMesh(headG, figH, VAR[2].length)];
   for (let v = 0; v < 3; v++) { VAR[v].forEach((p, j) => { BI[v].setColorAt(j, p.bodyC); HI[v].setColorAt(j, p.headC); }); for (const m of [BI[v], HI[v]]) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; pool.add(m); } }
-  const DIPS = [0, 1, 2, 3, 4, 5, 0].map((p, i) => [p, .6 + i * .9]);   // which pair dips, seconds after the cut
   let ARR = 0;
-  const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e4 = new THREE.Euler(), one = V(1, 1, 1), RIPS = [];
+  const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e4 = new THREE.Euler(), one = V(1, 1, 1), RIPS = [], BODS = [];
   const angL = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
-  function setCrowd3(t, T) { let arrived = 0; const tau = t - T.c2; RIPS.length = 0;
+  const _pp = { x: 0, z: 0 }, along = (p, d) => { const c = p.cum, Q = p.pts; let i = 1; while (i < c.length - 1 && d > c[i]) i++; const L = c[i] - c[i - 1], k = L > 1e-6 ? clamp((d - c[i - 1]) / L) : 1;
+    _pp.x = lerp(Q[i - 1].x, Q[i].x, k); _pp.z = lerp(Q[i - 1].z, Q[i].z, k); return _pp; };
+  // a ripple: [x, z, start, strength, speed (m/s), life (s), foam, seed]
+  const rip = (x, z, t0, a, sp, life, foam, seed) => RIPS.push([x, z, t0, a, sp, life, foam, seed]);
+  // t10: the baptisms. u = (t − start) / length: laid back (0 → .4, smootherstep), under (.4 → .55), raised (.55 → .95)
+  const dipK = u => u <= 0 || u >= 1 ? 0 : sst(0, .4, u) * (1 - sst(.55, .95, u));
+  const _bk = V(), _ch = V(), _mi = new THREE.Matrix4(), _mc = new THREE.Matrix4();
+  function setBaptism(t, T) { const tau = t - T.c2;
+    for (const [i, Q] of pairs.entries()) { const u = (tau - Q.t0) / Q.D, k = dipK(u), cU = Q.cand.userData, s = cU.s, pre = ss(-1.1, -.35, u) * (1 - ss(-.12, .05, u));
+      Q.tilt.rotation.x = 1.42 * k; Q.outer.position.y = YF - .36 * k;
+      const wipe = ss(.95, 1.1, u) * (1 - ss(1.35, 1.6, u)), hc = [V(-.07 * s, 1.17 * s, -.2 * s), V(.07 * s, 1.17 * s, -.2 * s)], hw = [V(-.05 * s, 1.5 * s, -.13 * s), V(.05 * s, 1.5 * s, -.13 * s)];
+      const idC = P.idle(t, Q.ph, { s });
+      P.pose(Q.cand, { ...idC, head: [-.25 * k + .12 * wipe + .1 * pre, idC.head[1]], hands: [hc[0].lerp(hw[0], wipe), hc[1].lerp(hw[1], wipe)] });
+      // the man's hands: one on the upper back, one on the folded hands at the chest (in his own frame, through both bodies' transforms)
+      Q.outer.updateMatrix(); Q.tilt.updateMatrix(); Q.cand.updateMatrix(); _mc.copy(Q.outer.matrix).multiply(Q.tilt.matrix).multiply(Q.cand.matrix);
+      const bU = Q.bap.userData; Q.bap.updateMatrix(); _mi.copy(Q.bap.matrix).invert();
+      _bk.set(0, 1.22 * s, .16 * s).applyMatrix4(_mc).applyMatrix4(_mi); _ch.set(0, 1.17 * s, -.24 * s).applyMatrix4(_mc).applyMatrix4(_mi);
+      const idB = P.idle(t, Q.ph + .4, { s: bU.s }), right = _bk.x > _ch.x, raise = V((right ? .2 : -.2) * bU.s, 1.7 * bU.s, -.18 * bU.s);
+      P.pose(Q.bap, { ...idB, lean: -.32 * k - .04 * pre, bob: -.1 * k, head: [.28 + .2 * k, 0], hands: right ? [_ch.clone(), _bk.clone().lerp(raise, pre)] : [_bk.clone().lerp(raise, pre), _ch.clone()], handsW: [.95, .95] });
+      // ripples: where he goes under (≈ .28 of the dip) and where he comes up (≈ .67), each its own size and speed; the man braces (a small one)
+      const ax = Q.x + Q.sd * .55, tU = Q.t0 + .28 * Q.D, tE = Q.t0 + .67 * Q.D;
+      if (tau > Q.t0 + .05) rip(Q.x + Q.sd * .2, Q.z - .3, T.c2 + Q.t0 + .05, .2, .55 + .2 * Q.ph, 2.2, 0, i + .3);
+      if (tau > tU) rip(ax, Q.z + (Q.ph - .5) * .2, T.c2 + tU, 1.15, .8 + .35 * hsh(i, 41), 3.0 + .8 * hsh(i, 42), .9, i + .6);
+      if (tau > tE) rip(ax - Q.sd * .15, Q.z, T.c2 + tE, .75, .6 + .3 * hsh(i, 43), 2.4 + .6 * hsh(i, 44), .7, i + .9);
+      // the waterline round them: the man always, the other while his shoulders are above the water
+      BODS.push([Q.bap.position.x, Q.bap.position.z, .3]); if (k < .5) BODS.push([Q.x + Q.sd * .5 * Math.sin(1.42 * k), Q.z, .26 * (1 - k)]); }
+    for (const p of waiting) { const U = p.userData, id = P.idle(t, U.ph, { s: U.s }); P.pose(p, { ...id, head: [.12, id.head[1]], hands: [V(-.1 * U.s, 1.08 * U.s, -.22 * U.s), V(.1 * U.s, 1.08 * U.s, -.22 * U.s)], handsW: [.9, .9] });
+      if (p.position.y < YW - .3) BODS.push([p.position.x, p.position.z, .27]); } }
+  function setCrowd3(t, T) { let arrived = 0; const tau = t - T.c2; RIPS.length = 0; BODS.length = 0;
     for (const p of crowd3) { let x, z, y, yaw, walk = 0;
-      if (p.pair) { x = p.x; z = p.z; yaw = p.face + Math.sin(t * .4 + p.ph * 6) * .05; y = YF - .05;
-        if (p.dip != null) { let dip = 0; for (const [pi, dt] of DIPS) if (pi === p.dip) { const u = (tau - dt) / 1.25; if (u > 0 && u < 1) dip = Math.sin(Math.PI * u) * ss(0, .25, u) * ss(1, .75, u) * 1.15; if (tau > dt + .35) RIPS.push([x, z, T.c2 + dt + .35, 1]); }
-          y -= dip * .9; }
-        m4.compose(V(x, y, z), q4.setFromEuler(e4.set(0, yaw, 0)), one); BI[p.kind].setMatrixAt(p.jv, m4); HI[p.kind].setMatrixAt(p.jv, m4); continue; }
       if (p.g) { x = p.x; z = p.z; yaw = p.yawS + Math.sin(t * .3 + p.ph * 9) * .07;
         if (p.mode === 'down') { const k = clamp((tau - p.tS) * p.v / p.dist), kk = k * k * (3 - 2 * k), wk = ss(0, .06, k) * (1 - ss(.94, 1, k));
-          x = lerp(p.x, p.P1.x, kk); z = lerp(p.z, p.P1.z, kk); yaw = angL(yaw, p.yawW, wk); walk = wk;
-          if (p.water && tau > p.tR) RIPS.push([p.rp.x, p.rp.z, T.c2 + p.tR, .7]); }
-        y = groundAt(x, z); if (y < YW - .2) y = YF + .05;
+          x = lerp(p.x, p.P1.x, kk); z = lerp(p.z, p.P1.z, kk); yaw = angL(yaw, p.yawW, wk); walk = wk; }
+        y = groundAt(x, z);
         const sw = walk * Math.sin(t * 4.8 + p.ph * 6.283) * .03, bob = walk * Math.abs(Math.sin(t * 4.8 + p.ph * 6.283)) * .02;
         m4.compose(V(x, y + bob, z), q4.setFromEuler(e4.set(p.lean - walk * .04, yaw, sw, 'YXZ')), p.sv); BI[p.kind].setMatrixAt(p.jv, m4); HI[p.kind].setMatrixAt(p.jv, m4); continue; }
-      const S = p.S, s = p.s0 + p.v * tau;
-      if (s <= S.L || !p.slot) { const o = streamAt(S, Math.min(s, S.L), p.lane); x = o.x; z = o.z; yaw = Math.atan2(-o.dx, -o.dz) + Math.sin(t * .7 + p.ph * 9) * .06; walk = 1; }
-      else { arrived++; const d = (s - S.L) * STEPV, k = p.dist > 1e-3 ? Math.min(1, d / p.dist) : 1, dx = p.slot.x - p.En.x, dz = p.slot.z - p.En.z;
-        x = lerp(p.En.x, p.slot.x, k); z = lerp(p.En.z, p.slot.z, k); const yw = p.dist > .05 ? Math.atan2(-dx, -dz) : p.yawS, tS = p.tE + p.dist / (p.v * STEPV);
+      const S = p.S, s = p.s0 + p.v * tau, sE = p.sB ?? S.L, pf = p.pf ?? STEPV;
+      if (s <= sE || !p.slot) { const o = streamAt(S, Math.min(s, S.L), p.lane); x = o.x; z = o.z; yaw = Math.atan2(-o.dx, -o.dz) + Math.sin(t * .7 + p.ph * 9) * .06; walk = 1; }
+      else { arrived++; const d = Math.min((s - sE) * pf, p.dist), k = p.dist > 1e-3 ? d / p.dist : 1;
+        const o = along(p, d); x = o.x; z = o.z; let yw = p.yawS;
+        if (p.dist > .05) { const a = along(p, Math.min(p.dist, d + .35)), ax = a.x, az = a.z, b = along(p, Math.max(0, d - .35)); yw = Math.atan2(-(ax - b.x), -(az - b.z)); }   // facing along the way, turning smoothly at its corners
+        const tS = (p.tA ?? p.tE) + p.dist / (p.v * pf);
         yaw = angL(yw, p.yawS, ss(tS - .2, tS + 1.2, tau)) + Math.sin(t * .3 + p.ph * 9) * .07; walk = 1 - ss(.82, 1, k);
-        if (p.water && tau > p.tR) RIPS.push([p.rp.x, p.rp.z, T.c2 + p.tR, .8]); }
-      y = groundAt(x, z); if (y < YW - .2) y = YF + .05;
+        if (p.water && tau > p.tR) rip(p.rp.x, p.rp.z, T.c2 + p.tR, .7, .65 + .2 * hsh(p.i, 47), 2.6, .25, p.i % 7); }
+      y = groundAt(x, z); if (y < YW - .3) BODS.push([x, z, .26]);
       const sw = walk * Math.sin(t * 5.6 * (p.v / 1.3) + p.ph * 6.283) * .035, bob = walk * Math.abs(Math.sin(t * 5.6 * (p.v / 1.3) + p.ph * 6.283)) * .025;
       m4.compose(V(x, y + bob, z), q4.setFromEuler(e4.set(p.lean - walk * .05, yaw, sw, 'YXZ')), p.sv); BI[p.kind].setMatrixAt(p.jv, m4); HI[p.kind].setMatrixAt(p.jv, m4); }
-    const rip = waterU.uRip.value; rip.forEach(v => v.set(0, 0, -99, 0)); RIPS.sort((a, b) => b[2] - a[2]);
-    for (let i = 0, n = 0; i < RIPS.length && n < NRIP; i++) { const R0 = RIPS[i]; if (t - R0[2] > 3.2) continue; rip[n++].set(R0[0], -R0[1], R0[2], R0[3]); }
+    setBaptism(t, T);
+    const ru = waterU.uRip.value, rb = waterU.uRipB.value; ru.forEach(v => v.set(0, 0, -99, 0)); RIPS.sort((a, b) => b[2] - a[2]);
+    for (let i = 0, n = 0; i < RIPS.length && n < NRIP; i++) { const R0 = RIPS[i]; if (t - R0[2] > R0[5]) continue; ru[n].set(R0[0], -R0[1], R0[2], R0[3]); rb[n++].set(R0[4], R0[5], R0[6], R0[7]); }
+    const bo = waterU.uBod.value; bo.forEach((v, i) => i < BODS.length ? v.set(BODS[i][0], -BODS[i][1], BODS[i][2]) : v.set(0, 0, 0));
     for (const m of [...BI, ...HI]) m.instanceMatrix.needsUpdate = true; ARR = arrived; }
 
 

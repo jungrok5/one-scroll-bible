@@ -2277,6 +2277,22 @@
    "round": 7,
    "applied": "오순절 t10(67fcd6ed) 확정",
    "applied_at": "2026-12-04 08:15 KST"
+  },
+  {
+   "at": "2026-12-04 08:21 KST",
+   "who": "관리자",
+   "said": "예루살렘 V16으로 하고, 먼지로 덮었다가 성 안으로 갈 때는 v14처럼 해 줘. 지금은 뭔가 컴컴한 게 중간에 보여서 — 색이",
+   "status": "open",
+   "round": 7
+  },
+  {
+   "at": "2026-12-04 08:27 KST",
+   "who": "관리자",
+   "said": "장모도 c9로 하자 (3c029d23 확정)",
+   "status": "applied",
+   "round": 7,
+   "applied": "장모 방 c9(3c029d23) 확정",
+   "applied_at": "2026-12-04 08:27 KST"
   }
  ],
  "process_changes": [

@@ -117,7 +117,7 @@ const VS = `#version 300 es
 const ROOM = `#version 300 es
   precision highp float; in vec2 vUv; out vec4 o; ${NOISE}
   uniform vec2 uRes; uniform vec3 uO, uSun, uB0, uB1; uniform float uYaw, uPitch, uF, uT, uGain, uVig, uXL, uXR, uZB, uYC, uOpen, uReach, uSunI, uHaze, uState, uBreath, uShoulder, uZc, uLeaf;
-  uniform vec4 uDoor, uSlit, uNiche, uWin; uniform float uLW, uSwell, uOcc, uSpill, uSky, uSlip; uniform vec3 uDc, uDn;
+  uniform vec4 uDoor, uSlit, uNiche, uWin; uniform float uLW, uSwell, uOcc, uSpill, uSky, uSlip, uSheet7; uniform vec3 uDc, uDn;
   const vec3 SUNC = vec3(1., .902, .69);
   float stones(vec2 q, float sx, float sy){ float yy = q.y + (fb3(q * 1.3) - .5) * .1; vec2 b = vec2(q.x, yy) / vec2(sx, sy); float row = floor(b.y); b.x += hh(vec2(row, 3.)) * 2. + (vn(vec2(q.x * 1.7, row)) - .5) * .5;
     vec2 f = fract(b); return smoothstep(-.02, .1, min(min(f.x, 1. - f.x) * 1.6, min(f.y, 1. - f.y)) + (fb3(q * 11.) - .5) * .22); }
@@ -163,6 +163,14 @@ const ROOM = `#version 300 es
       h = max(max(max(base, pil), arm), hand);
       kind = hand > 0. && hand >= h - .002 ? 4. : arm > 0. && arm >= h - .002 ? 5. : veil > 0. && veil >= h - .002 ? 2. : bl > .02 && bl >= h - .002 ? 1. : pil > .02 && pil >= h - .003 ? 3. : 0.;
       h += mat; }
+    else if (uSheet7 > .5) {   // c9 (관리자 #121): shot C keeps c7's bed exactly (her shape pressed into the sheet, the rolled blanket)
+      float body = bodyH(vec2(u, v)), press = -.05 * smoothstep(.0, .14, body) + .014 * smoothstep(.0, .02, body) * (1. - smoothstep(.02, .08, body));   // her shape pressed into the sheet (rim pushed up)
+      press += .008 * sin(u * 23. + 9. * v + 3. * fb3(vec2(u, v) * 4.)) * smoothstep(.0, .1, body);   // the sheet creased where she lay
+      float dent = pil - .045 * exp(-pow((u - .21) / .08, 2.) - pow((v + .03) / .12, 2.));   // the bolster keeps the dent of her head
+      float e = 1.02 + .3 * (v + Wd) / (2. * Wd), side = smoothstep(e - .03, e + .05, u);   // the turned-back edge runs diagonally
+      float heap = side * (.035 + .045 * smoothstep(e + .05, e + .45, u) + .055 * exp(-pow((u - e - .06) / .06, 2.)) + .02 * sin(u * 16. + 4. * sin(v * 6.)) * smoothstep(e + .1, e + .3, u) + .012 * sin(v * 13. + u * 5.)) * smoothstep(.0, .05, de);
+      h = mat + max(press, max(dent, heap));
+      kind = heap > .012 && heap > dent && heap > press ? 1. : dent > .02 && dent >= heap ? 3. : clamp(-press * 8., 0., .4); }   // (sheet: kind 0…0.4 = how pressed: the creased hollow is darker)
     else {   // c8 (관리자 #118 "검은 흔적은 빼 줘"): no trace of a body — the linen only rumpled (a broad soft unevenness and a few long shallow creases), nothing dark, no outline
       float rum = .006 * (fb3(vec2(u, v) * 2.2 + 4.) - .5) + .0035 * sin(u * 17. + 7. * v + 2.5 * fb3(vec2(u, v) * 3.)) * smoothstep(.35, .75, fb3(vec2(u, v) * 1.6 + 9.));
       float dent = pil - .03 * exp(-pow((u - .21) / .09, 2.) - pow((v + .03) / .13, 2.));   // the bolster keeps a soft dent
@@ -416,7 +424,7 @@ export async function build(W, H, opt = {}) {
   //   floor as a parallelogram wedge running diagonally to the right, ending above the caption band. The shaft in the air is faint. Dolly in.
   // Shot 2 (p2 → end): the courtyard wall in the sun, shadows only (see the header).
   const RM = { XL: -2.7, XR: 2.9, ZB: 3.6, YC: 2.7, door: [-1.62, -.82, 1.9], b0: [60, 0, 60], b1: [61, .45, 61], zc: 60, slit: [60, 61, 60, 61], niche: [60, 61, 60, 61] };
-  const CASTER = (typeof location !== 'undefined' && (location.search.match(/[?&]caster=([abcd])/) || [])[1]) || 'd';   // d = c7 (관리자 2026-12-03 "장모방 그대로 해봐": the empty bed, below); c = c6   // c (default, 관리자 2026-11-29 "응 네제안대로 해"): the door shot all through, she herself in it; a / b: the wall cut (below) — kept for comparison; it
+  const CASTER = (typeof location !== 'undefined' && (location.search.match(/[?&]caster=([abcd])/) || [])[1]) || 'd';   // d = c9 (관리자 #121: c8's empty bed + c7's walk; below) / was c7 (관리자 2026-12-03 "장모방 그대로 해봐": the empty bed, below); c = c6   // c (default, 관리자 2026-11-29 "응 네제안대로 해"): the door shot all through, she herself in it; a / b: the wall cut (below) — kept for comparison; it
   { const a = (CASTER === 'c' ? -12 : 50) * Math.PI / 180, e = (CASTER === 'c' ? 30 : 45) * Math.PI / 180; RM.sun = [Math.sin(a) * Math.cos(e), -Math.sin(e), -Math.cos(a) * Math.cos(e)]; if (CASTER === 'c') RM.door = [-1.75, -.75, 1.95];
     if (CASTER === 'd') { const a2 = 42 * Math.PI / 180, e2 = 32 * Math.PI / 180; RM.sun = [Math.sin(a2) * Math.cos(e2), -Math.sin(e2), -Math.cos(a2) * Math.cos(e2)]; RM.door = [-1.75, -.75, 1.95]; RM.b0 = [-.55, .1, 1.95]; RM.b1 = [1.45, .3, 2.85]; RM.zc = 2.4; RM.sunB = RM.sun; } }   // (c7) the sun from the door's left: the light runs from the door to the right, across the floor onto the bed   // (c6) a 1 m courtyard door, the light running from it almost straight toward the lens   // the light's travel: in through the door, down, to the right and toward us
   const R1 = { O: [.7, .5, .85], target: [-.45, .5, RM.ZB], pitch: -4 * Math.PI / 180, F: 1150 };   // floor-height lens, 35° off the door's axis (probe: wedge 1046–1272 px, door x 166–415)
@@ -619,12 +627,17 @@ export async function build(W, H, opt = {}) {
   //   (light comes — she is up). The sheet keeps no trace of her body. The two shots stay far apart (B high and close, C on the door's axis).
   //   C's sun is cheated onto the door's axis (az 6°, el 36°; B keeps az 42°, el 32°): she walks inside the door's light from the first frame,
   //   her shadow from her feet straight back toward the lens; the bed beside her is then in the doorway's soft light only (wood, stripes).
+  //   c9 (2026-12-04, 관리자 #121 "장모는 이전 버전의 걸어가는 부분 그대로 쓰자"): B as c8; C back to c7 exactly — c7 lens (SHD.C), c7 sun (az 42°, el 32°,
+  //   the same as B), c6/c7 silhouette (drawC6), c7 shadow (no fold clamp), c7 bed (uSheet7: her shape pressed into the sheet, uSlip 0),
+  //   c7 dust (MOTES_R), uSky .04, uBreath as c7. c8's C changes (SUN_C, SHD.C8, drawC8) are kept below unused, for comparison.
+  //   Only the end white stays c8 (even to the bottom edge; c7 left the lower 40 % a brown band).
   const RAD = { sunI: 2.5, haze: .1, gain: 2.65 };
   const cutsD = T => ({ b: T.room[0], c: T.p3 - .8 });
   const SUN_C = (() => { const a = 6 * Math.PI / 180, e = 36 * Math.PI / 180; return [Math.sin(a) * Math.cos(e), -Math.sin(e), -Math.cos(a) * Math.cos(e)]; })();
   // per shot: lens from → to, target from → to (metres); linear (a steady slow push; the cut carries the change)
   const SHD = { B: [[.53, 1.79, .07], [.38, 1.62, .45], [.17, .3, 2.08], [.13, .3, 2.12]],
-    C: [[-.98, 1.15, -.92], [-.98, 1.15, -.67], [-.63, .31, 3.6], [-.63, .31, 3.6]] };   // (c8) turned 5° right of c7: the door left of centre, the bed's length and its striped blanket in frame
+    C: [[-1.25, 1.0, -.45], [-1.25, 1.0, -.2], [-1.22, .31, 3.6], [-1.22, .31, 3.6]],   // (c9 = c7) on the door's axis
+    C8: [[-.98, 1.15, -.92], [-.98, 1.15, -.67], [-.63, .31, 3.6], [-.63, .31, 3.6]] };   // (c8, unused in c9) turned 5° right of c7: the door left of centre, the bed's length and its striped blanket in frame
   function camD(t, T) { const k = cutsD(T), [nm, a, b] = t < k.c ? ['B', T.room[0], k.c] : ['C', k.c, T.room[1]], S = SHD[nm], u = clamp((t - a) / (b - a));
     const O = v3.lerp(S[0], S[1], u), tg = v3.lerp(S[2], S[3], u), dx = tg[0] - O[0], dy = tg[1] - O[1], dz = tg[2] - O[2];
     return { O, yaw: Math.atan2(dx, dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)), F: 1150, shot: nm }; }
@@ -683,15 +696,15 @@ export async function build(W, H, opt = {}) {
   // the end (c8): the doorway's light opens out from the door and then the whole frame goes evenly to warm white (the page fades its caption band with it)
   const endD = (t, T) => ss(T.room[1] - .8, T.room[1] - .03, t);
   function roomFrameD(t, T) { const c = camD(t, T), sh = c.shot, tt = t - T.room[0], open = .92, B = sh === 'B';
-    RM.sun = B ? RM.sunB : SUN_C;   // (c8) C's light cheated onto the door's axis (set per frame: pure in t)
+    RM.sun = RM.sunB;   // (c9) both shots in c7's sun (c8 cheated C's onto the door's axis: SUN_C, now unused); set per frame: pure in t
     // B: a cloudy room (the doorway's soft light only), the sun out from ≈2.3 s; its wedge runs from the door over the floor onto the bed by ≈4.2 s
     const swell = B ? .2 + .08 * ss(0, 2.4, tt) + .72 * sine((tt - 2.3) / 1.8) : 1, reach = B ? .15 + .55 * ss(0, 2.6, tt) + 2.4 * sine((tt - 2.4) / 1.9) : 9, sunUp = B ? ss(2.3, 4.0, tt) : 1;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, VW, VH); gl.disable(gl.BLEND); gl.useProgram(PR.p);
     const u1 = (n, v) => gl.uniform1f(PR.u(n), v), u3 = (n, v) => gl.uniform3f(PR.u(n), v[0], v[1], v[2]);
     gl.uniform4f(PR.u('uRect'), 0, 0, 1, 1); gl.uniform2f(PR.u('uRes'), VW, VH); u3('uO', c.O); u1('uYaw', c.yaw); u1('uPitch', c.pitch); u1('uF', c.F);
     u1('uXL', RM.XL); u1('uXR', RM.XR); u1('uZB', RM.ZB); u1('uYC', RM.YC); u1('uT', t); u1('uOpen', open); u1('uReach', reach); u1('uLeaf', 1.35);
-    u1('uSunI', (B ? 1.6 : RAD.sunI) * swell); u1('uHaze', RAD.haze); u1('uGain', RAD.gain); u1('uSwell', B ? .25 + .75 * swell : 1); u1('uVig', .5); u1('uState', 1); u1('uBreath', 0); u1('uShoulder', 0); u1('uZc', RM.zc);
-    u1('uOcc', .1); u1('uSpill', B ? lerp(2.2, 1.4, sunUp) : 1.4); u1('uSky', B ? lerp(.12, .04, sunUp) : .12); u1('uSlip', B ? ss(.5, 4.3, tt) : 1);   // the cloudy doorway's soft light keeps the bed readable before the sun
+    u1('uSunI', (B ? 1.6 : RAD.sunI) * swell); u1('uHaze', RAD.haze); u1('uGain', RAD.gain); u1('uSwell', B ? .25 + .75 * swell : 1); u1('uVig', .5); u1('uState', 1); u1('uBreath', B ? 0 : Math.sin(TAU * tt / 2.9)); u1('uShoulder', 0); u1('uZc', RM.zc);
+    u1('uOcc', .1); u1('uSpill', B ? lerp(2.2, 1.4, sunUp) : 1.4); u1('uSky', B ? lerp(.12, .04, sunUp) : .04); u1('uSlip', B ? ss(.5, 4.3, tt) : 0); u1('uSheet7', B ? 0 : 1);   // (c9) C: c7's values   // the cloudy doorway's soft light keeps the bed readable before the sun
     gl.uniform4f(PR.u('uDoor'), RM.door[0], RM.door[1], RM.door[2], 0); gl.uniform4f(PR.u('uSlit'), ...RM.slit); gl.uniform4f(PR.u('uNiche'), ...RM.niche); u3('uSun', RM.sun); u1('uLW', 0);
     gl.uniform4f(PR.u('uWin'), 0, 0, 0, 0); u3('uDc', [(RM.door[0] + RM.door[1]) / 2, .95, RM.ZB]); u3('uDn', [0, 0, -1]); u3('uB0', RM.b0); u3('uB1', RM.b1);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -699,13 +712,16 @@ export async function build(W, H, opt = {}) {
     // dust: bright in the door's light; a few faint ones in the doorway's soft light before the sun (lit by it, near the door)
     const dc = [(RM.door[0] + RM.door[1]) / 2, 1.0, RM.ZB - .3];
     o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'lighter';
-    for (const [a, b, cc, ph, br, sp] of MOTES_D) { const fy = ((b - .011 * sp * t) % 1 + 1) % 1, fx = ((a + .006 * sp * t) % 1 + 1) % 1, wrap = Math.sin(Math.PI * fy) * Math.sin(Math.PI * fx);
+    if (!B) for (const [a, b, cc, ph, br] of MOTES_R) { const P = [lerp(-1.8, 1.4, a) + .05 * Math.sin(t * .31 + ph), lerp(.05, 1.9, b) + .04 * Math.sin(t * .23 + ph * 1.7), lerp(1.0, 3.55, cc)];   // (c9) C: c7's dust
+      const k = doorLightJS(P, open, reach) * swell; if (k <= .01) continue; const q = projC(c, P); if (q[2] <= 0) continue; const df = 1.3 + Math.abs(q[2] - 300) * .004, al = .22 * br * k;
+      const gr = o.createRadialGradient(q[0], q[1], 0, q[0], q[1], df * 2.2); gr.addColorStop(0, `rgba(255,232,186,${al})`); gr.addColorStop(1, 'rgba(255,232,186,0)'); o.fillStyle = gr; o.fillRect(q[0] - df * 2.2, q[1] - df * 2.2, df * 4.4, df * 4.4); }
+    if (B) for (const [a, b, cc, ph, br, sp] of MOTES_D) { const fy = ((b - .011 * sp * t) % 1 + 1) % 1, fx = ((a + .006 * sp * t) % 1 + 1) % 1, wrap = Math.sin(Math.PI * fy) * Math.sin(Math.PI * fx);
       const P = [lerp(-1.8, 1.5, fx) + .04 * Math.sin(t * .31 * sp + ph), lerp(.15, 2.0, fy) + .03 * Math.sin(t * .23 + ph * 1.7), lerp(1.3, 3.55, cc) + .04 * Math.sin(t * .19 + ph * 2.3)];
       const dd = Math.hypot(P[0] - dc[0], P[1] - dc[1], P[2] - dc[2]), k = (doorLightJS(P, open, reach) * swell + (B ? .2 * (1 - sunUp) * Math.exp(-dd * dd / 1.3) : 0)) * Math.min(1, wrap * 2.5); if (k <= .01) continue;
       const q = projC(c, P); if (q[2] <= 0 || q[0] < -20 || q[0] > VW + 20 || q[1] < -20 || q[1] > VH + 20) continue; const df = 1.3 + Math.abs(q[2] - 300) * .004, al = .22 * br * k;
       const gr = o.createRadialGradient(q[0], q[1], 0, q[0], q[1], df * 2.2); gr.addColorStop(0, `rgba(255,232,186,${al})`); gr.addColorStop(1, 'rgba(255,232,186,0)'); o.fillStyle = gr; o.fillRect(q[0] - df * 2.2, q[1] - df * 2.2, df * 4.4, df * 4.4); }
     o.restore();
-    if (!B) herC(t, T, c, open, 1, 9, poseC7(t, T), true, drawC8);
+    if (!B) herC(t, T, c, open, 1, 9, poseC7(t, T), true);   // (c9) c7's figure and shadow (drawC6; drawC8 unused)
     { const gd = o.createLinearGradient(0, 1150, 0, VH); gd.addColorStop(0, 'rgb(255,255,255)'); gd.addColorStop(.45, 'rgb(196,192,188)'); gd.addColorStop(1, 'rgb(150,146,142)'); o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'multiply'; o.fillStyle = gd; o.fillRect(0, 1150, VW, VH - 1150); o.restore(); }   // the caption zone kept darker
     const ke = endD(t, T); if (ke > 0) { const q = projC(c, [(RM.door[0] + RM.door[1]) / 2, 1.0, RM.ZB]), rr = lerp(260, 2100, sine(ke)), gr = o.createRadialGradient(q[0], q[1], 0, q[0], q[1], rr);
       gr.addColorStop(0, `rgba(255,244,222,${.95 * ke})`); gr.addColorStop(.55, `rgba(255,236,205,${.75 * ke})`); gr.addColorStop(1, `rgba(255,230,196,${.35 * ke * ke})`);

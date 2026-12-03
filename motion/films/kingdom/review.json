@@ -4705,6 +4705,87 @@
      "what": "올리브산이 나무 없는 모래언덕, 상자 지붕방 한 줄(관리자 세션 판단)"
     }
    ]
+  },
+  "jer-v13": {
+   "render": "32326678-59b2962a15a3",
+   "video": "motion/out/sample-r10-jerusalem-v.mp4",
+   "at": "2026-12-03",
+   "sheets": "motion/out/frames/sample-r10-jerusalem-v",
+   "note": "시각 = 미리보기 초(필름 496.1 + u). 설계 의도 모르는 확인자. 고치기 전에 관리자 확인",
+   "issues": [
+    {
+     "t": 30.2,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "30.2–31.2초 약 1초 화면 전체가 고른 갈색 연기뿐 — 빈 화면처럼 멈춤"
+    },
+    {
+     "t": 31.6,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "연기가 걷힐 때 위아래 곧은 세로 경계 — 왼쪽 맑은 산/오른쪽 연기, 분할 화면·와이프처럼(31.5–31.7)"
+    },
+    {
+     "t": 31.3,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "걷히자마자 31.3–33초 카메라가 빠르게 돌며 내려옴 — 어지럽고 어디인지 안 읽힘"
+    },
+    {
+     "t": 56,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "끝 54–59초 그분이 가운데, 발밑 길·그림자가 빛에 묻혀 떠 보이고 뒤 주황 빛 기둥이 후광처럼"
+    },
+    {
+     "t": 40.5,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "해가 진 뒤에도 성벽 뒤 가운데 주황 빛이 계속 솟음 — 광원 안 보이고 앞이 불타는 성이라 불난 것처럼"
+    },
+    {
+     "t": 58.5,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "자막은 들어가셨습니다인데 끝까지 성벽 바깥 언덕길 — 들어가시는 모습 없음"
+    },
+    {
+     "t": 33.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "33.5–39초 약 5.5초 거의 정지(360px)"
+    },
+    {
+     "t": 44.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "44.5–49초 약 4.5초 거의 정지 — 문 안 작은 실루엣뿐"
+    },
+    {
+     "t": 34.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "지붕 사람들이 모양 없는 원뿔 실루엣 — 머리띠·어깨·동작 안 읽힘, 여인 옆 빛나는 네모 판 정체 불명"
+    },
+    {
+     "t": 34,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "블록 집·둥근 덩어리 나무·줄무늬 비탈이 로우폴리 게임처럼"
+    },
+    {
+     "t": 9.77,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "계획 컷 뒤 무리가 통째로 사라지고 빈 들판에 한 사람 — 원고는 무리가 흐려짐"
+    },
+    {
+     "t": 12,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "10–29초 땅이 모래언덕처럼, 성전이 무늬 없는 큰 상자; Q108 어깨 너머 구도 아님"
+    }
+   ]
   }
  },
  "parts_r9": [

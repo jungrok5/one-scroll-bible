@@ -59,11 +59,12 @@ export function beats(B) {
   T.n135b = B.N135b; T.n136 = B.N136; T.n137 = B.N137;
   T.fly = [B.N135b - 2.5, B.N135b - 1.15];
   T.sw = B.N135b - 1.15;                       // the change of world, under the full cover
-  T.turn = [T.sw - .3, B.N135b + 1.5];          // yaw 78° → 0 (the first part under the smoke)
+  // v14: the turn starts at T.sw under the full cover (T.turnH s, unseen), then decelerates from ≤ 20°/s as the smoke opens (ends T.turn[1])
+  T.turn = [T.sw, T.sw + 6.87]; T.turnH = .12;
   T.gold = [B.N136, B.N136 + 3.0];
   T.door0 = B.N136 + 1.2; T.doorDt = 1.25;
   T.walker = [B.N136 + 5.0, B.N136 + 8.4];
-  T.jWalk = B.N137 + .3;
+  T.jWalk = B.N137 + .2;                       // v14: he stands nearer the gate (mid-arch), so he is in it before the line ends
   T.cuts = [B.N133, T.n134b, T.sw];
   T.names = ['JA', 'JB', 'JC'];
   T.crane = [B.N133, B.N134 + .1];          // JA: the crane lands as his shadow stops
@@ -596,15 +597,15 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   // or the blur): billows drifting right on the wind and opening outward (we fly into them); it comes and goes by a threshold on its own
   // billows (lumps thicken, holes open) — never a flat dissolve, never still
   const overP = FS(`varying vec2 vUv; uniform float uA, uT, uAsp; ${hashGLSL}
-    void main(){ vec2 p = (vUv - .5) * vec2(uAsp, 1.); float zt = 1. / (1. + .3 * (uT + 1.));
-      vec2 q = p * 2.6 * zt + vec2(-.3 * uT, -.06 * uT), w = vec2(fb(q * 1.1 + vec2(3.1, uT * .12)), fb(q * 1.1 + vec2(7.7, -uT * .1)));
+    void main(){ vec2 p = (vUv - .5) * vec2(uAsp, 1.); float zt = 1. / (1. + .55 * (uT + 1.));   // v14: livelier — faster wind, the billows opening outward faster, the warp churning
+      vec2 q = p * 2.6 * zt + vec2(-.85 * uT, -.16 * uT), w = vec2(fb(q * 1.1 + vec2(3.1, uT * .6)), fb(q * 1.1 + vec2(7.7, -uT * .5)));
       float n = fb(q * 1.7 + (w - .5) * 1.6), m = fb(q * 4.3 + w * 2. + 4.);
       float lit = smoothstep(.38, .78, n) * (.5 + .5 * smoothstep(-.55, .55, p.y + (m - .5) * .4));
       vec3 c = mix(vec3(.47, .27, .18), vec3(.66, .4, .26), lit); c = mix(c, vec3(.78, .5, .32), smoothstep(.6, .88, n) * smoothstep(-.2, .5, p.y) * .6); c *= .93 + .14 * m;   // the colours of the near smoke it continues
-      float th = 1. - uA, a = smoothstep(th - .2, th + .02, n * .85 + m * .15 + .04);
+      float th = mix(.18, .86, 1. - uA), a = smoothstep(th - .07, th + .05, n * .85 + m * .15 + .04);   // v14: a sharp threshold — holes open in the billows (never a flat veil)
       gl_FragColor = vec4(c, a * smoothstep(0., .12, uA)); }`, { uA: { value: 0 }, uT: { value: 0 }, uAsp: { value: W / H } });
   overP.m.transparent = true; overP.m.blending = THREE.NormalBlending;
-  const overK = t => T && T.sw ? ss(T.sw - .55, T.sw - .06, t) * (1 - ss(T.sw + .08, T.sw + .85, t)) : 0;
+  const overK = t => T && T.sw ? ss(T.sw - .34, T.sw - .08, t) * (1 - ss(T.sw - .02, T.sw + .7, t)) : 0;   // v14: whole ≈ 30.6–31.05 s only
   function smokeOver(t) { const k = overK(t); if (k < .001) return; overP.u.uA.value = k; overP.u.uT.value = t - T.sw; const ac = R.autoClear; R.autoClear = false; realSRT(null); R.render(overP.sc, ocam); R.autoClear = ac; }
   const realSRT = R.setRenderTarget.bind(R);
   function renderAll(t) {
@@ -938,22 +939,27 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   // in 2 frames); round T.sw one smoke layer drawn over the whole frame after the pastel pass (smokeOver: it moves, it is never flat) hides
   // the change of world; phase C (from T.sw) billows round the city camera, thinning from the left while the camera turns left.
   function bankWorld(i, t, out) { const q = BANK[i], a = T.ret[0], dt = t - a;
-    if (q.near) { const tA = T.sw - .95 + .45 * clamp((50 - q.D) / 38) + .12 * q.ph, k = ss(tA, tA + .55, t), e = t - tA;
+    if (q.near) { const tA = T.sw - .6 + .38 * clamp((50 - q.D) / 38) + .12 * q.ph, k = ss(tA, tA + .5, t), e = t - tA;   // v14: .27 s later — the slope shows through to ≈30.4 s (full cover ≤ 0.5 s)
       out.copy(bankBase.pos).addScaledVector(bankBase.dir, q.D).addScaledVector(RIGHT, q.L + 2.2 * e + 1.2 * Math.sin(q.sd + t * .9)); out.y = hT(out.x, out.z) + q.h + .5 * e + 1.0 * Math.sin(q.sd * 1.7 + t * .7);
       return [q.s * (.8 + .2 * k + .05 * Math.max(0, e)), .85 * k]; }
     const hy = clamp((q.y + 25) / 95), f1 = fract1(q.sd * 3.77), sw = T.swap + .1;
     const u = clamp((dt - .2 * (1 - hy) - .12 * q.ph) / 1.75), arr = -116 * Math.pow(1 - u, 1.15);   // its front crosses the frame over ~1 s (29.0 → 30.0), then it settles
     const ds = Math.max(0, t - sw), outD = (12 + 30 * ds) * ds * (.45 + .45 * hy + 1.0 * f1);
     out.copy(bankBase.pos).addScaledVector(bankBase.dir, q.D).addScaledVector(RIGHT, q.L + arr + 7 * dt + outD + 2.2 * Math.sin(q.sd + t * .9)); out.y = q.y + 1.2 * dt + 2.5 * Math.sin(q.sd * 1.7 + t * .7) + 3 * ds * ds * (.4 + q.ph);
-    const k = ss(a - .05, a + .25, t) * (1 - ss(2.6, 3.0, ds)); q.cov = k * ss(-40, -8, arr) * (1 - ss(40, 90, outD)); return [q.s * (1 + .1 * dt + .25 * ds), .8 * k]; }
+    const k = ss(a - .05, a + .25, t) * (1 - ss(2.6, 3.0, ds)); q.cov = k * ss(-40, -8, arr) * (1 - ss(40, 90, outD)); return [q.s * (1 + .1 * dt + .25 * ds), .56 * k]; }   // v14: thinner (.8 → .56) — the burning city and the slope show through its gaps until the overlay (full cover ≤ 0.5 s)
   // phase C: NC billows laid out in the city camera's view at T.sw (depth 3–34 m, overlapping, a little wider than the frame), left in the
   // world; the wind takes them right and up, each thins on its own clock (left ones first, so the clearing runs with the turn)
+  // v14 (blind check of v13: a straight vertical edge at 31.5 s = the edge of the billow population coming into view in the turn, and the
+  // clearing ran left → right): the billows now fill the whole arc the turn sweeps (−20° … +66° left of the view at T.sw), the outer ones
+  // thin by angle with a random jitter (no population edge), each clears on its own random clock (no front), and they are lighter — the
+  // full cover is the overlay's (smokeOver) alone
   const NC = 300; let bkC = null;
   function buildBankC() { const c = camC(T.sw), X = poseX(c), M = X.matrixWorld.clone(), R = V(1, 0, 0).applyQuaternion(X.quaternion); R.y = 0; R.normalize();
-    const r = rng(6262), ty = Math.tan(c.fov * D2R / 2), tx = ty * W / H;
-    bkC = []; for (let i = 0; i < NC; i++) { const z = 3 + 31 * Math.pow(r(), 1.4), xn = (r() * 2 - 1) * 1.25, yn = (r() * 2 - 1) * 1.15;
-      const p = V(xn * tx * z, yn * ty * z, -z).applyMatrix4(M), s = (.55 + .5 * r()) * 2 * ty * z;
-      bkC.push({ p, s, xn, tf: T.sw + .4 + .8 * (xn + 1.25) / 2.5 + .35 * r() + .25 * z / 34, a: .78 + .15 * r(), up: .3 + .5 * r(), w: .7 + .6 * r() }); }
+    const r = rng(6262), ty = Math.tan(c.fov * D2R / 2);
+    bkC = []; for (let i = 0; i < NC; i++) { const z = 5 + 36 * Math.pow(r(), 1.2), ph = -20 + 86 * r(), yn = (r() * 2 - 1) * 1.15;
+      const p = V(-Math.sin(ph * D2R) * z, yn * ty * z, -Math.cos(ph * D2R) * z).applyMatrix4(M), s = (.4 + .5 * r()) * 2 * ty * z;
+      const a = (.1 + .16 * r()) * (1 - .85 * ss(30, 64, ph + 16 * (r() - .5)));
+      bkC.push({ p, s, tf: T.sw + .15 + 1.1 * r() + .2 * z / 38, a, up: .3 + .5 * r(), w: .7 + .6 * r() }); }
     bkC.R = R; }
   function bankAt(t) { const a = T.ret[0], sw = T.sw, on = t > a - .1 && t < sw + 2.8; bank.visible = bankN.visible = on; backdrop.visible = false; if (!on) return 0;
     if (!bankBase.set) { const c0 = cam.position.clone(), q0 = cam.quaternion.clone(), u0 = cam.up.clone(), p = camFlow(a); bankBase.pos.copy(p.pos); bankBase.dir.copy(p.dirH); bankBase.set = true;
@@ -966,7 +972,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
         bkPos[i * 3] = P.x; bkPos[i * 3 + 1] = P.y; bkPos[i * 3 + 2] = P.z; bkSz[i] = w.s * (1 + .12 * dt); bkA[i] = w.a * (1 - ss(w.tf, w.tf + 1.1, t)); } }
     // (in the city the billows are lit by the low sun: lighter, softer; the pan carries them off the right edge: they thin over the outer
     // quarter of the frame, never culled whole)
-    bkU.uPx.value = px; bkU.uK.value = t < sw ? 0 : .55 + .45 * ss(sw + .2, sw + .9, t); bkU.uWin.value = 1; bkU.uEdge.value = 1; bkU.uE0.value = t < sw ? .9 : .5; const g = bank.geometry; g.attributes.position.needsUpdate = g.attributes.aSz.needsUpdate = g.attributes.aA.needsUpdate = true;
+    bkU.uPx.value = px; bkU.uK.value = t < sw ? 0 : .55 + .45 * ss(sw + .2, sw + .9, t); bkU.uWin.value = 1; bkU.uEdge.value = 1; bkU.uE0.value = t < sw ? .9 : .82; const g = bank.geometry; g.attributes.position.needsUpdate = g.attributes.aSz.needsUpdate = g.attributes.aA.needsUpdate = true;
     return clamp(cover / NB0 * 1.25); }
 
   // ---------------------------------------------------------------- the one camera (JB → end): before Q108b exactly the v7 push
@@ -1094,6 +1100,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   // and the lights stay on 0.
   const LM = 5, LJ = 6;
   { const keep = new Set([J, bank, bankN, backdrop, sky.mesh]); for (const o of S.children) { if (keep.has(o) || o.isLight) continue; o.traverse(m => { if (!m.isLight) m.layers.set(LM); }); } }
+  for (const g of BIRDS) g.traverse(m => m.layers.enable(LJ));   // v14: the swifts fly in JC too
   const JO = V(5200, 0, 0), JCOBJ = [];
   const addJ = o => { S.add(o); o.traverse(m => m.layers.set(LJ)); JCOBJ.push(o); return o; };
   // ---- the land: f = east from the wall's line, l = right (south) when facing east; the city rises west to the upper city
@@ -1105,7 +1112,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     const sh = (10 * noise1(l * .006 + 3.1, 47) + 14 * ss(160, 520, Math.abs(l))) * ss(60, 420, f);
     return 2 + 9 * ss(4, 30, f) + rise + sh + 1.4 * n * ss(30, 80, f); };
   const hJ = (f, l) => { const y = hJb(f, l); if (f < 30) return y;
-    const k = ss(34, 62, f) * (1 - ss(520, 600, f)) * ss(4, 9, roadDJ(f, l)) * (1 - .6 * ss(200, 420, Math.abs(l))), Hs = 3.2, x = y / Hs, fx = x - Math.floor(x);
+    const k = ss(34, 62, f) * (1 - ss(520, 600, f)) * ss(4, 24, roadDJ(f, l)) * (1 - .6 * ss(200, 420, Math.abs(l))), Hs = 3.2, x = y / Hs, fx = x - Math.floor(x);
     return y + ((Math.floor(x) + ss(.7, 1, fx)) * Hs - y) * k * .85 - .5 * k; };   // terraces: level treads, steep dry-stone risers (not on the road)
   const at = (f, l, y = null) => V(JO.x - l, y ?? hJ(f, l), JO.z + f);
   const DFJ = V(0, 0, 1), RFJ = V(-1, 0, 0);
@@ -1124,7 +1131,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
         uniform float uShOn, uShY, uShW, uShS, uShZ; varying vec3 vSW;
         float shh(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
         float shv(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2. * f); return mix(mix(shh(i), shh(i + vec2(1, 0)), u.x), mix(shh(i + vec2(0, 1)), shh(i + vec2(1, 1)), u.x), u.y); }
-        float litK(){ float f = vSW.z - uShZ, e = uShY + uShS * max(f, 0.) + 8. * (1. - smoothstep(-8., 0., f)) + 5. * (shv(vSW.xz * .03) - .5) + 2. * (shv(vSW.xz * .11) - .5);
+        float litK(){ float f = vSW.z - uShZ, e = uShY + uShS * max(f, 0.) + 8. * (1. - smoothstep(-8., 0., f)) + 13. * (1. - smoothstep(7., 16., f)) + 5. * (shv(vSW.xz * .03) - .5) + 2. * (shv(vSW.xz * .11) - .5);
           return mix(1., smoothstep(e - uShW, e + uShW, vSW.y), uShOn); }`)
         .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', 'getDirectionalLightInfo( directionalLight, directLight ); directLight.color *= litK();')); };   // (the chunk is expanded here: onBeforeCompile sees #include lines)
     m.customProgramCacheKey = () => (pk ? pk() : key) + '+sl'; m.needsUpdate = true; return m; };
@@ -1143,13 +1150,13 @@ tidyCloth(J);   // the tied head cloth (fix 2)
             float n = fb(q * .045), f = fb(q * .6), g = fb(q * 2.7 + 3.);
             vec3 c = mix(vec3(.62, .5, .33), vec3(.55, .46, .31), smoothstep(.35, .75, fb(q * .1 + 7.)));
             c = mix(c, vec3(.47, .37, .26), smoothstep(.45, .7, fb(q * .035 + 2.)) * smoothstep(40., 80., lf.y) * .6);
-            float riser = smoothstep(.62, .3, N.y) * smoothstep(30., 50., lf.y); c = mix(c, vec3(.76, .64, .46), riser * .8);
+            float riser = smoothstep(.62, .3, N.y) * smoothstep(30., 50., lf.y); c = mix(c, vec3(.7, .6, .44), riser * .45);
             c *= mix(.82, 1.1, n) * mix(.9, 1.06, f) * mix(.94, 1.04, g);
             float rd = roadJ(lf), road = 1. - smoothstep(1.0, 1.9, rd);
-            { float fy = fract(vWP.y / 3.2), tk = smoothstep(34., 62., lf.y) * (1. - smoothstep(520., 600., lf.y)) * smoothstep(4., 9., rd);
-              c = mix(c, vec3(.8, .68, .5) * mix(.9, 1.1, g), smoothstep(.7, .78, fy) * (1. - smoothstep(.96, 1., fy)) * tk * .7);   // the risers' dry stone
-              c *= 1. - .35 * tk * (smoothstep(.0, .03, fy) * (1. - smoothstep(.06, .16, fy))); }                                  // a dark line at each riser's foot
-            c = mix(c, vec3(.8, .7, .53) * mix(.92, 1.04, f), road * .75);
+            { float fy = fract(vWP.y / 3.2), tk = smoothstep(34., 62., lf.y) * (1. - smoothstep(520., 600., lf.y)) * smoothstep(4., 24., rd);
+              c = mix(c, vec3(.74, .63, .47) * mix(.9, 1.1, g), smoothstep(.7, .78, fy) * (1. - smoothstep(.96, 1., fy)) * tk * (.32 + .2 * fb(q * .2 + 5.)));   // the risers' dry stone
+              c *= 1. - .14 * tk * (smoothstep(.0, .03, fy) * (1. - smoothstep(.06, .16, fy))); }                                  // a dark line at each riser's foot
+            c = mix(c, vec3(.8, .7, .53) * mix(.92, 1.04, f), road * .75 * (1. - .65 * smoothstep(20., 44., lf.y)));   // v14: the pale road softer up the hill (seen end-on behind him it read as a beam); near the gate the lamps light it
             c = mix(c, vec3(.42, .36, .3) * mix(.85, 1.1, n), 1. - smoothstep(-3., -1., lf.y));
             diffuseColor.rgb = c; }`); };
     m.customProgramCacheKey = () => 'jc-ground'; return shadeLine(m, 'jc-ground'); })();
@@ -1160,22 +1167,26 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   const NEARB = [-400, 400, -320, 720], dIn = (f, l) => Math.min(l - NEARB[0], NEARB[1] - l, f - NEARB[2], NEARB[3] - f);
   { const tn = new THREE.Mesh(gridGeo(320, 416, (u, v) => { const l = lerp(NEARB[0], NEARB[1], u), f = lerp(NEARB[2], NEARB[3], v); return at(f, l, hJ(f, l) - 1.5 * (1 - ss(0, 30, dIn(f, l)))); }), jGroundM);
     const tf = new THREE.Mesh(gridGeo(208, 208, (u, v) => { const l = lerp(-2600, 2600, u), f = lerp(-2200, 3000, v); return at(f, l, hJ(f, l) - 1.5 - 1.5 * ss(0, 30, dIn(f, l))); }), jGroundM);
-    tn.receiveShadow = tf.receiveShadow = true; tn.castShadow = true; addJ(tn); addJ(tf); }
+    tn.receiveShadow = tf.receiveShadow = true; tn.castShadow = true; tn.userData.sunCast = true; addJ(tn); addJ(tf); }
   // ---- olive groves on the terraces: dark grey-green crowns on short twisted trunks, in groves with gaps; none on the road, none round
   //      his place and the stretch he walks (a clear bright patch: his small figure reads on its own)
-  const JST = { f: 46, l: 9.6 };
+  const JST = { f: 31, l: 9.2 }, TREEJM = [];
+  // v14: the shade's base line lower (the slope round his place in the gold), and a bump over the wall and the gate (+13 m to f 7, gone by f 16):
+  // the gate stands in the city's shade, the arch frames the lit slope
+  const SHB = 9.5;   // v14: nearer the gate (seen through its arch), so he is inside it before the end
   { const r = rng(7373), pts = [];
     for (let n = 0; n < 60000 && pts.length < 3400; n++) { const f = 26 + Math.pow(r(), 1.25) * 570, l = (r() - .5) * 900;
       if (roadDJ(f, l) < 4.5) continue; if (Math.hypot((f - JST.f) * .9, l - JST.l) < 11 || (f < 50 && Math.abs(l - 9) < 7)) continue;
       const gr = noise1(f * .012 + 4.1, 51) * .5 + noise1(l * .011 - 2.3, 53) * .5 + .5 * noise1(f * .03 + l * .027, 57);
       if (gr < -.15 || r() > .5 + .45 * ss(-.15, .45, gr)) continue; pts.push([f, l, 3.8 + r() * 2.6]); }
-    const tg = new THREE.CylinderGeometry(.22, .4, 1, 6); tg.translate(0, .5, 0); const cg = new THREE.IcosahedronGeometry(1, 1);
-    const leafJ = shadeLine(K.std('#56604a', { roughness: .95 }), 'jleaf'), trunkJ = shadeLine(K.std('#3a3026', { roughness: .95 }), 'jtrunk');
+    const tg = new THREE.CylinderGeometry(.22, .4, 1, 6); tg.translate(0, .5, 0);
+    const cg = new THREE.IcosahedronGeometry(1, 2); { const pp = cg.attributes.position; for (let k = 0; k < pp.count; k++) { const x = pp.getX(k), y = pp.getY(k), z = pp.getZ(k), f = 1 + .22 * Math.sin(x * 7.1 + y * 3.3) * Math.sin(z * 6.3 - x * 2.1) + .12 * Math.sin(y * 13 + z * 11); pp.setXYZ(k, x * f, y * f * .9, z * f); } cg.computeVertexNormals(); }   // v14: ragged crowns
+    const leafJ = shadeLine(K.std('#6e7660', { roughness: .95 }), 'jleaf'), trunkJ = shadeLine(K.std('#3a3026', { roughness: .95 }), 'jtrunk'); TREEJM.push(leafJ, trunkJ);
     const ti = new THREE.InstancedMesh(tg, trunkJ, pts.length), ci = new THREE.InstancedMesh(cg, leafJ, pts.length * 6), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
     pts.forEach(([f, l, h], i) => { const p = at(f, l); p.y -= .2; ti.setMatrixAt(i, m4.compose(p, q.setFromEuler(new THREE.Euler((r() - .5) * .45, 0, (r() - .5) * .45)), V(1.2, h * .36, 1.2)));   // olives: a short thick trunk, a broad low ragged crown
       for (let k = 0; k < 6; k++) { const a = r() * 6.283, rr = (.15 + r() * .85) * h * .48; ci.setMatrixAt(i * 6 + k, m4.compose(V(p.x + Math.cos(a) * rr, p.y + h * (.42 + r() * .3), p.z + Math.sin(a) * rr), q.setFromEuler(new THREE.Euler(r(), r() * 3, r())), V(1.5, .7, 1.3).multiplyScalar((.65 + r() * .7) * h / 5)));
-        c.setHSL(.2 + r() * .06, .1 + r() * .08, .3 + r() * .08); ci.setColorAt(i * 6 + k, c); } });
-    ti.castShadow = ci.castShadow = ti.receiveShadow = ci.receiveShadow = true; addJ(ti); addJ(ci); }
+        c.setHSL(.19 + r() * .06, .07 + r() * .07, .4 + r() * .1); ci.setColorAt(i * 6 + k, c); } });   // v14: the olive's silver-green, lighter
+    ti.castShadow = ci.castShadow = ti.receiveShadow = ci.receiveShadow = true; ti.userData.sunCast = ci.userData.sunCast = true; addJ(ti); addJ(ci); }
   // ---- the east wall (the same city: stone courses, a toothed top, towers), and the gate with its two towers and lamps
   const jStone = shadeLine(wallM('#cfb690', 'jw'), 'jw'), jStone2 = shadeLine(wallM('#bea47e', 'jw2'), 'jw2'), jHouse = shadeLine(wallM('#d2bc98', 'jh'), 'jh'), jHouse2 = shadeLine(wallM('#c2a682', 'jh2'), 'jh2');
   const jDark = K.std('#120d0a', { roughness: 1 });
@@ -1189,10 +1200,22 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     for (let l = -330; l < 430; l += 2.3) if (Math.abs(l - GATEL) > 11.5 && TOWERL.every(t => Math.abs(l - t) > 4.8)) mer(1.7, l, WT);
     for (const tl of TOWERL) { jbox(8.2, 14, 9, 1.4, tl, -1, jStone2); for (let k = -3; k <= 3; k++) { mer(-3, tl + k * 1.25, 13, .8, 1.1, .7); mer(5.8, tl + k * 1.25, 13, .8, 1.1, .7); } }
     // the gate: two towers (taller), the gatehouse between, the passage (an arch on the inner face, lamp-lit inside)
-    for (const tl of GTW) { jbox(7.2, 14.8, 10, 1.6, tl, -1, jStone); for (let k = -2; k <= 2; k++) { mer(-3.3, tl + k * 1.45, 13.8, .9, 1.2, .7); mer(6.5, tl + k * 1.45, 13.8, .9, 1.2, .7); } for (const sd of [-1, 1]) for (let k = -2; k <= 2; k++) mer(1.6 + k * 1.9, tl + sd * 3.3, 13.8, .7, 1.2, .9); }
-    jbox(8.1, 12.4 - 6.4, 4.6, 0, GATEL, 5.4, jStone2); for (const sd of [-1, 1]) jbox(1.9, 6.6, 4.6, 0, GATEL + sd * 3.1, -1, jStone2);
+    // v14: the gate towers rise to 21.6 m and carry a round arch between them (spring 14.6 m, crown 18.6 m) over the wall-walk that crosses
+    // the passage (the gatehouse top, 11.4 m, its lamps on the outer parapet): from the roof the road outside is seen THROUGH the arch, and
+    // on N137 he walks down it into the lamps' light and the gate's parapet takes him from sight
+    const GTOP = 21.6;
+    for (const tl of GTW) { jbox(7.2, GTOP + 1, 10, 1.6, tl, -1, jStone).castShadow = false;   // (the gate stands in the hills' shade: it casts no sun shadow up the slope)
+      for (let k = -2; k <= 2; k++) { mer(-3.3, tl + k * 1.45, GTOP, .9, 1.2, .7); mer(6.5, tl + k * 1.45, GTOP, .9, 1.2, .7); } for (const sd of [-1, 1]) for (let k = -2; k <= 2; k++) mer(1.6 + k * 1.9, tl + sd * 3.3, GTOP, .7, 1.2, .9); }
+    { const AS = 14.6, AR = 4, half = GTW[1] - GATEL - 3.6 + .05, top = 20.8;
+      const sh = new THREE.Shape(); sh.moveTo(-half, 0); sh.lineTo(-half, top - AS); sh.lineTo(half, top - AS); sh.lineTo(half, 0); sh.lineTo(AR, 0); sh.absarc(0, 0, AR, 0, Math.PI, false); sh.lineTo(-half, 0);
+      const ag = new THREE.ExtrudeGeometry(sh, { depth: 6, bevelEnabled: false, curveSegments: 24 }), am = new THREE.Mesh(ag, jStone); am.position.copy(at(-1.4, GATEL, AS)); am.receiveShadow = true; addJ(am); am.castShadow = false;
+      const rs = new THREE.Shape(); rs.moveTo(AR + .55, 0); rs.absarc(0, 0, AR + .55, 0, Math.PI, false); rs.lineTo(-AR, 0); rs.absarc(0, 0, AR, Math.PI, 0, true); rs.lineTo(AR + .55, 0);
+      const rg = new THREE.ExtrudeGeometry(rs, { depth: .32, bevelEnabled: false, curveSegments: 24 }), rm = new THREE.Mesh(rg, jStone2); rm.position.copy(at(-1.72, GATEL, AS)); rm.receiveShadow = true; addJ(rm); rm.castShadow = false;   // the archivolt: a moulded ring on the inner face
+      for (const sd of [-1, 1]) jbox(.7, .45, .5, -1.55, GATEL + sd * (half - .3), AS - .45, jStone2);   // the imposts the arch springs from (on the piers only)
+      for (let k = -2; k <= 2; k++) { mer(-1.0, GATEL + k * 1.55, top, .8, 1.1, .7); mer(4.2, GATEL + k * 1.55, top, .8, 1.1, .7); } }
+    jbox(8.1, 12.4 - 6.4, 4.6, 0, GATEL, 5.4, jStone2).castShadow = false; for (const sd of [-1, 1]) jbox(1.9, 6.6, 4.6, 0, GATEL + sd * 3.1, -1, jStone2).castShadow = false;
     for (let k = -2; k <= 2; k++) mer(1.7, GATEL + k * 1.55, 11.4, .75, 1.0, .7);   // the gatehouse's parapet: small teeth
-    const mg = new THREE.BoxGeometry(1, 1, 1), im = new THREE.InstancedMesh(mg, jStone2, MER.length); MER.forEach((m, i) => im.setMatrixAt(i, m)); im.castShadow = im.receiveShadow = true; addJ(im); }
+    const mg = new THREE.BoxGeometry(1, 1, 1), im = new THREE.InstancedMesh(mg, jStone2, MER.length); MER.forEach((m, i) => im.setMatrixAt(i, m)); im.receiveShadow = true; im.castShadow = false; addJ(im); }
   // ---- room interiors lit by a clay lamp (the Zacchaeus door, N33): a back-faced box, warm near the flame, dark far from it
   const inUni = [];
   const inGeoM = () => { const u = { uOn: { value: 0 }, uFl: { value: 1 }, uL: { value: V() } }; inUni.push(u);
@@ -1269,23 +1292,38 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     const p = new THREE.Points(g, m); p.frustumCulled = false; addJ(p); return p; })();
   // the gate's lamps: on poles above the outer corners of its towers (their flames show over the battlements) — they light the road outside
   const GLAMP = [at(2.0, GATEL - 2.35, 13.15), at(2.0, GATEL + 2.35, 13.15)];   // on the gatehouse's outer parapet, right over the passage
-  { const pm = K.std('#1c140e', { roughness: 1 }); for (const p of GLAMP) { const o = new THREE.Mesh(new THREE.CylinderGeometry(.06, .07, 1.9, 5), pm); o.position.copy(p).add(V(0, -.95, 0)); addJ(o);
+  { const pm = K.std('#1c140e', { roughness: 1 }); for (const p of GLAMP) { const o = new THREE.Mesh(new THREE.CylinderGeometry(.06, .07, 1.9, 5), pm); o.position.copy(p).add(V(0, -.95, 0)); addJ(o); o.castShadow = false;
       const b = new THREE.Mesh(new THREE.CylinderGeometry(.22, .16, .2, 8), pm); b.position.copy(p).add(V(0, -.08, 0)); addJ(b); } }
   // their light: a cone from each lamp out and up the road (a point light lit the towers' sides beside it into glowing slabs)
-  const gatePL = GLAMP.map((p, k) => { const L = new THREE.SpotLight(col("#ffa050"), 0, 90, .27, .75, 2); L.position.copy(p).add(V(0, .3, 0)).addScaledVector(DFJ, 1.2); L.target.position.copy(at(36, JST.l + (k ? .8 : -.8), 15)); S.add(L, L.target); return L; });
-  const gateGlow = GLAMP.map(p => film.lamp(p.clone().add(V(0, .2, 0)), '#ffb060', { power: 0, size: .6, fog: 1 }));
+  // v14 (blind check: the orange cone up the slope read as the city burning again): a small warm-yellow pool on the last stretch of road
+  // before the gate, the size of a door lamp's — no beam up the hill, no glow over the wall
+  const GPOW = +(QS.get('gpow') || 1300);
+  const gatePL = GLAMP.map((p, k) => { const L = new THREE.SpotLight(col('#ffd890'), 0, 27, .14, 1, 2); L.position.copy(p).add(V(0, .3, 0)).addScaledVector(DFJ, .6); L.target.position.copy(at(27, 8.9 + (k ? .5 : -.5), hJ(27, 8.9))); S.add(L, L.target); return L; });
+  const gateGlow = GLAMP.map(p => film.lamp(p.clone().add(V(0, .16, 0)), '#ffd080', { power: 0, size: .3, fog: 1 }));
   // ---- the roof people (new figures, nobody from the procession), each one evening task; readable silhouettes (≈ 8–10 % of the frame)
+  // v14 (blind check: "shapeless cones"): each in two tones — a light veil / head cloth over a dark robe, so the head, the tied band, the
+  // shoulders and the raised arms read against the dark roofs on a phone; every material takes the city's shade (shadeLine)
+  const rpM = (hex, key) => shadeLine(rimSun(K.std(hex, { roughness: .95, side: THREE.DoubleSide }), 'rp' + key), 'rp' + key);
+  const mkRP = (r, kind, robe, cloth, h) => { const o = { h, mat: rpM(robe, robe.slice(1)), cloth: rpM(cloth, cloth.slice(1)), face: faceM };
+    if (kind === 'woman') { const g = P.robeMan({ ...o, broad: .88, head: 'veil' }); g.userData.kind = 'woman'; return g; }
+    const child = kind === 'child', g = P.robeMan({ ...o, broad: child ? .9 : 1.12, head: 'cloth', child }); P.headwear(g, 'cloth', { mat: o.cloth }); tidyCloth(g); g.userData.kind = kind; return g; };
   const RPJ = (() => { const r = rng(1313), mk = (fn, o) => { const g = fn(r); addJ(g); g.userData.jc = o; return g; };
-    return { wash: mk(mkWoman, { f: -50.9, l: .7, y: HERO[0][4] }), oven: mk(mkWoman, { f: -36.2, l: 4.9, y: HERO[3][4] }),
-      lamp: mk(rr => mkMan(rr, { head: 'cloth' }), { f: -39.9, l: 4.2, y: HERO[3][4] }), child: mk(mkChild, { y: HERO[5][4] }),
-      walker: mk(rr => mkMan(rr, { head: 'cloth' }), { y: HERO[2][4] }) }; })();
-  const lineY = RPJ.wash.userData.jc.y + 1.78, LINEJ = [at(-50.2, -.5, lineY), at(-50.2, 1.9, lineY)];
-  { const pm = K.std('#2a2018', { roughness: .9 }); for (const p of LINEJ) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(.035, .04, 1.86, 6), pm); pole.position.copy(p).add(V(0, -.9, 0)); addJ(pole); }
-    const ln = new THREE.Mesh(new THREE.CylinderGeometry(.01, .01, LINEJ[0].distanceTo(LINEJ[1]), 4), pm); ln.position.copy(LINEJ[0]).lerp(LINEJ[1], .5); ln.quaternion.setFromUnitVectors(V(0, 1, 0), LINEJ[1].clone().sub(LINEJ[0]).normalize()); addJ(ln); }
-  const clothJ = [K.std('#b8b0a0', { roughness: 1, side: THREE.DoubleSide }), K.std('#8a5a4a', { roughness: 1, side: THREE.DoubleSide }), K.std('#a8a090', { roughness: 1, side: THREE.DoubleSide }), K.std('#5a6070', { roughness: 1, side: THREE.DoubleSide })];
-  const CLOTHJ = [.15, .5, .85].map((k, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(.62, .7, 1, 4).translate(0, -.35, 0), clothJ[i]); m.userData.k = k; m.castShadow = true; addJ(m); return m; });
-  const basketJ = new THREE.Mesh(new THREE.CylinderGeometry(.26, .2, .28, 10), K.std('#5a4430', { roughness: 1 })); addJ(basketJ);
-  const lampBodyJ = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), K.std('#5a3a26', { roughness: 1 })); lampBodyJ.scale.set(1.4, .6, 1); addJ(lampBodyJ);
+    return { wash: mk(rr => mkRP(rr, 'woman', '#3e3030', '#d2c6ae', 1.56), { f: -50.9, l: .5, y: HERO[0][4] }), oven: mk(rr => mkRP(rr, 'woman', '#3a302c', '#a89884', 1.52), { f: -36.2, l: 4.9, y: HERO[3][4] }),
+      lamp: mk(rr => mkRP(rr, 'man', '#342a24', '#c4b496', 1.74), { f: -39.9, l: 4.0, y: HERO[3][4] }), child: mk(rr => mkRP(rr, 'child', '#5a4434', '#c8b898', 1.12), { y: HERO[5][4] }),
+      walker: mk(rr => mkRP(rr, 'man', '#2e2620', '#a8987e', 1.72), { y: HERO[2][4] }) }; })();
+  const lineY = RPJ.wash.userData.jc.y + 1.86, LINEJ = [at(-50.2, -.45, lineY), at(-50.2, 1.65, lineY)];
+  { const pm = shadeLine(K.std('#2a2018', { roughness: .9 }), 'jpole'); for (const p of LINEJ) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(.035, .04, 1.95, 6), pm); pole.position.copy(p).add(V(0, -.95, 0)); addJ(pole); }
+    const ln = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, LINEJ[0].distanceTo(LINEJ[1]), 4), pm); ln.position.copy(LINEJ[0]).lerp(LINEJ[1], .5); ln.quaternion.setFromUnitVectors(V(0, 1, 0), LINEJ[1].clone().sub(LINEJ[0]).normalize()); addJ(ln); }
+  // the washing: cloths folded over the line (sagging, creased, in the city's shade — v13's flat sunlit squares read as glowing panels)
+  const clothJ = ['#b0a690', '#7a4c40', '#9a947e', '#4e5466'].map((c, i) => shadeLine(K.std(c, { roughness: 1, side: THREE.DoubleSide }), 'jcl' + i));
+  const clothGeo = (() => { const g = new THREE.PlaneGeometry(.56, .62, 6, 6).translate(0, -.31, 0), p = g.attributes.position;
+    for (let k = 0; k < p.count; k++) { const x = p.getX(k), y = p.getY(k); p.setZ(k, .035 * Math.sin(x * 23 + 1.3) * (-y / .62) + .02 * Math.sin(x * 41)); p.setY(k, y - .05 * (1 - Math.pow(x / .28, 2)) * (-y / .62) + .03 * Math.sin(x * 17) * (-y / .62)); }
+    g.computeVertexNormals(); return g; })();
+  const CLOTHJ = [.12, .38, .62, .88].map((k, i) => { const m = new THREE.Mesh(clothGeo, clothJ[i]); m.userData.k = k; m.castShadow = true; addJ(m); return m; });
+  const basketJ = new THREE.Mesh(new THREE.CylinderGeometry(.26, .2, .28, 10), shadeLine(K.std('#5a4430', { roughness: 1 }), 'jbasket')); addJ(basketJ);
+  const lampBodyJ = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), shadeLine(K.std('#5a3a26', { roughness: 1 }), 'jlampb')); lampBodyJ.scale.set(1.4, .6, 1); addJ(lampBodyJ);
+  // v14: the lamp he carries lights him (a real light at its flame: his arm, his robe's front, the roof round his feet)
+  const handPL = new THREE.PointLight(col('#ffd27a'), 0, 3.2, 2); S.add(handPL);
   // ovens on the roofs (a clay dome, its mouth glowing) and their smoke, drifting east on the evening air
   const OVENS = [[-35.4, 6.0, HERO[3][4]], [-46.5, 1.8, HERO[0][4]], [-27.6, -.6, HERO[5][4]], [-27, 9.6, HERO[6][4]]].map(([f, l, y]) => ({ p: at(f, l, y), m: at(f - .5, l, y + .2) }));
   { const om = jHouse2; for (const o of OVENS) { const ov = new THREE.Mesh(new THREE.SphereGeometry(.5, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), om); ov.position.copy(o.p); ov.castShadow = true; addJ(ov); } }
@@ -1308,8 +1346,8 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     // the laundry: side-on to us, she reaches up to a cloth, draws it down and lays it in the basket — four cloths, one after another
     { const g = RPJ.wash, o = g.userData.jc, s = g.userData.s; g.position.copy(at(o.f, o.l, o.y)); g.rotation.y = faceFL(-.3, 1);
       const base = basketJ.position.copy(at(o.f - .2, o.l - .55, o.y + .14));
-      const T0 = T.sw + .2, per = 3.1, id = P.idle(t, .4, { s }); let hands = null, hW = 0, lean = 0, head = [-.05, 0];
-      CLOTHJ.forEach((c, i) => { const hang = LINEJ[0].clone().lerp(LINEJ[1], c.userData.k), a = T0 + [0, 6, 13.5][i], u = (t - a) / per;
+      const T0 = T.sw + .2, per = 3.1, id = P.idle(t, .4, { s }); /* v14: four cloths back to back (33.0 → 46.4 s) */ let hands = null, hW = 0, lean = 0, head = [-.05, 0];
+      CLOTHJ.forEach((c, i) => { const hang = LINEJ[0].clone().lerp(LINEJ[1], c.userData.k), a = T0 + [1.9, 5.3, 8.7, 12.1][i], u = (t - a) / per;
         if (u < .3) { c.position.copy(hang); c.rotation.set(0, Math.PI / 2 * 0, Math.sin(t * 1.3 + i) * .04); c.scale.set(1, 1, 1); if (u >= 0) { hands = hang.clone().add(V(0, -.04, 0)); hW = ss(0, .26, u); head = [.35 * hW, 0]; lean = .04 * hW; } return; }
         if (u < .75) { const k = ss(.3, .75, u), h = hang.clone().lerp(base.clone().add(V(0, .6, 0)), k); h.y += .25 * Math.sin(Math.PI * k); c.position.copy(h); c.rotation.set(0, 0, 0); c.scale.set(1, lerp(1, .45, k), 1); hands = h.clone().add(V(0, -.05, 0)); hW = 1; head = [lerp(.35, -.25, k), 0]; lean = lerp(.04, -.22, k); return; }
         c.position.copy(base).add(V(0, .15 + i * .05, 0)); c.rotation.set(-Math.PI / 2, 0, 0); c.scale.set(.7, .45, 1);
@@ -1320,14 +1358,17 @@ tidyCloth(J);   // the tied head cloth (fix 2)
       const c = ((t + 1.3) % 4.4) / 4.4, b = ss(.05, .3, c) * (1 - ss(.55, .8, c)), id = P.idle(t, .8, { s });
       const tip = handW(g, OVENS[0].m.clone().add(V(0, .15, 0)));
       P.pose(g, { ...id, lean: -.55 * b, bob: -.06 * b, head: [lerp(-.05, .25, b), .25 * (1 - b) * Math.sin(t * .6)], hands: [null, tip], handsW: [0, b * .95], swing: [.05, 0] }); }
-    // the lamp: a man walks slowly right across the roof, a small clay lamp held before him, and stops (on a completed step)
-    { const g = RPJ.lamp, o = g.userData.jc, s = g.userData.s, Tg = 1.25, L = .32, n = 9, D = n * L, d = planted(D, T.sw + .6, T.n135b + 8.5, t);
-      g.position.copy(at(o.f, o.l + d, o.y)); g.rotation.y = faceFL(0, 1);
-      const w = P.walk(g, d / L * Tg / 2, 0, { T: Tg, L }), hand = V(.12 * s, 1.1 * s, -.34 * s);
-      P.pose(g, { ...w, lean: w.lean * .5, head: [-.15, -.3], hands: [null, hand], swing: [w.swing[0] * .6, 0] });
-      g.updateMatrix(); const hw = hand.clone().applyMatrix4(g.matrix); lampBodyJ.position.copy(hw).add(V(0, .03, 0)); lampBodyJ.rotation.y = g.rotation.y; o.flame = hw.clone().add(V(0, .13, 0)); }
-    // the child runs round the room on his roof (in front of it, round its far side and out again — hidden behind it half the time)
-    { const g = RPJ.child, o = g.userData.jc, R0 = ROOMSJ[3], cf = R0[1] + 1.4, cl = R0[2], a = 1.65, b = 1.95, v = 2.3, Tg = .6, L = v * Tg / 2;
+    // the lamp: a man walks right across the roof, a small clay lamp held out before him, stops, turns (toward us) and walks back — v14: the
+    // hold had five still seconds; the lamp lights him (handPL). Every step planted (distance → stride phase); each walk ends on a whole step
+    { const g = RPJ.lamp, o = g.userData.jc, s = g.userData.s, Tg = 1.15, n = 9, D = 3.2, L = D / n, tA = T.n135b + 1.5, tB = tA + 5, tC = tB + .5, tD = tC + 1.6, tE = tD + .3, tF = tE + 5;
+      const d1 = planted(D, tA, tB, t), d2 = planted(D, tE, tF, t), turn = sine(clamp((t - tC) / (tD - tC)));
+      g.position.copy(at(o.f, o.l + d1 - d2, o.y)); g.rotation.y = Math.PI / 2 - Math.PI * turn;
+      const w = P.walk(g, (d1 + d2) / L * Tg / 2, 0, { T: Tg, L }), hand = V(.1 * s, 1.16 * s, -.4 * s), lift = .06 * s * Math.sin(Math.PI * turn);
+      P.pose(g, { ...w, lean: w.lean * .5, head: [-.12, .3 * Math.sin(Math.PI * turn)], hands: [null, hand.clone().add(V(0, lift, 0))], swing: [w.swing[0] * .9, 0] });
+      g.updateMatrix(); const hw = hand.clone().add(V(0, lift, 0)).applyMatrix4(g.matrix); lampBodyJ.position.copy(hw).add(V(0, .03, 0)); lampBodyJ.rotation.y = g.rotation.y; o.flame = hw.clone().add(V(0, .13, 0));
+      handPL.position.copy(o.flame).add(V(0, .05, 0)); handPL.intensity = HANDI * (.9 + .1 * Math.sin(t * 9.1) * Math.sin(t * 4.7)); }
+    // the child runs round the room on his roof (in front of it, round its far side and out again — hidden behind it a third of the time)
+    { const g = RPJ.child, o = g.userData.jc, R0 = ROOMSJ[3], cf = R0[1] + 1.4, cl = R0[2], a = 2.25, b = 2.4, v = 2.4, Tg = .56, L = v * Tg / 2;   // v14: a wider loop — out in the open both sides of the room
       const per = 2 * Math.PI * Math.sqrt((a * a + b * b) / 2) / v, ph = ((t - T.n135b) / per) * 2 * Math.PI + 2.2;
       g.position.copy(at(cf - b * Math.cos(ph), cl + a * Math.sin(ph), o.y)); const vf = b * Math.sin(ph), vl = a * Math.cos(ph); g.rotation.y = faceFL(vf, vl);
       const w = P.walk(g, t, 0, { T: Tg, L }); P.pose(g, { ...w, lean: -.16, swing: w.swing.map(x => x * 1.5), head: [.05, 0] }); }
@@ -1345,14 +1386,23 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   }
   // him: standing on the road below the city, facing it; on N137 he comes down the road toward the gate (gait eased in; feet planted)
   const JK = 1.15, JCOL0 = [jRobe.color.clone(), jCloth.color.clone()];
-  const RDS = (() => { const pts = RDJ.slice(1, 5).reverse(), L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return { pts, L }; })();   // the road from his place down to the gate
+  const RDS = (() => { const pts = RDJ.slice(1, 4).reverse(), L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return { pts, L }; })();   // the road from his place down to the gate
   const roadDown = s => { const { pts, L } = RDS; let i = 1; while (i < pts.length - 1 && L[i] < s) i++; const k = clamp((s - L[i - 1]) / (L[i] - L[i - 1])), [al, af] = pts[i - 1], [bl, bf] = pts[i]; return { l: lerp(al, bl, k), f: lerp(af, bf, k), dl: bl - al, df: bf - af }; };
-  const JTG = 1.08, JLS = .74;   // a steady walk: 0.74 m steps (scaled) at 1.08 s strides
+  const JTG = 1.08, JLS = .64;   // v14: an unhurried walk (1.36 m/s)
+    // a steady walk: 0.74 m steps (scaled) at 1.08 s strides
   const jTau = t => { const a = T.jWalk, e = 1.4; return t <= a ? 0 : t < a + e ? e * rampI((t - a) / e) : e * .5 + (t - a - e); };
   const jDist = t => jTau(t) / (JTG / 2) * JLS * JK;
   const jPosC = t => { const q = roadDown(jDist(t)); return at(q.f, q.l); };
+  // v14 (blind check: "he floats"): a short soft contact shadow on the road round his feet (the shade of the open twilight sky under a
+  // body; it spreads to both sides and a little in front, where the lens sees it below the robe) — it moves with him, laid on the slope
+  const jShadow = (() => { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, uniforms: { uA: { value: .8 } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      fragmentShader: 'uniform float uA; varying vec2 vUv; void main(){ vec2 c = (vUv - vec2(.5, .47)) * vec2(2., 2.2); float a = exp(-dot(c, c) * 3.6); gl_FragColor = vec4(vec3(.06, .045, .07), a * uA); }' });
+    const o = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.5).rotateX(-Math.PI / 2), m); o.renderOrder = 2; addJ(o); return o; })();
   function jPoseC(t) {
     const s = J.userData.s, a = T.jWalk, tau = jTau(t), q = roadDown(jDist(t)), p = at(q.f, q.l); J.position.copy(p); J.scale.setScalar(JK);
+    { const d = .6, gf = (hJ(q.f + d, q.l) - hJ(q.f - d, q.l)) / (2 * d), gl = (hJ(q.f, q.l + d) - hJ(q.f, q.l - d)) / (2 * d), n = V(gl, 1, -gf).normalize();
+      jShadow.quaternion.setFromUnitVectors(V(0, 1, 0), n); jShadow.position.copy(p).addScaledVector(n, .2); }
     const yCity = faceFL(-1, -.05), yRoad = faceFL(q.df, q.dl), k = ss(a, a + 1.2, t); J.rotation.y = yCity + Math.atan2(Math.sin(yRoad - yCity), Math.cos(yRoad - yCity)) * k;
     const id = P.idle(t, .3, { s }), w = P.walk(J, tau, 0, { T: JTG, L: JLS }), k0 = 1 - ss(a, a + 1.6, t);
     P.pose(J, { ...(tau > 0 ? w : { ...id, feet: [{ u: JLS / 2, lift: 0 }, { u: -JLS / 2, lift: 0 }] }), head: [lerp(-.25, -.1, ss(a, a + 2, t)), 0], lean: (tau > 0 ? w.lean : 0) * (1 - k0) - .08 * k0, swing: tau > 0 ? w.swing.map(v => v * .8 * (1 - k0) + .03 * k0) : [.03, .03], breath: P.breath(t, .3) });
@@ -1362,13 +1412,24 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   const EYE = at(EYEF, 0, EYEY);
   const aimDir = (pos, tgt, fov, xT, yT) => { const hf = 2 * Math.atan(Math.tan(fov / 2 * D2R) * W / H) / D2R, dT = V(tgt.x - pos.x, 0, tgt.z - pos.z), dist = dT.length(); dT.normalize();
     return { dir: rotY(dT, (xT - W / 2) / (W / 2) * hf / 2), pitch: Math.atan2(tgt.y - pos.y, dist) / D2R + (yT - H / 2) / (H / 2) * fov / 2 }; };
-  const FOVH = 33, FOVZ = 15.5, JXT = .62 * W, JYT = .355 * H;
-  const camPosC = t => { const dr = ss(T.turn[1] - 1, T.jWalk + 2, t), pz = sine(clamp((t - T.jWalk) / (T.end - T.jWalk))); return EYE.clone().addScaledVector(RFJ, 1.3 * dr).addScaledVector(DFJ, 1.8 * pz).add(V(0, -.3 * pz, 0)); };
+  const FOVH = 33, FOVZ = 18, JXT = .62 * W, JYT = .355 * H;   // v14: the close-in stops at 18° (the whole arch stays in frame round him)
+  // v14: how far down the road he is when his head goes below the gate's parapet (seen from the lens), and when that is — the lens stops
+  // following him there (a soft stop) and holds on the arch, the lamps and the empty road
+  const DHIDE = (() => { const e = EYE.clone().addScaledVector(RFJ, 6).addScaledVector(DFJ, 9.4).add(V(0, -.65, 0)), pp = at(1.7, GATEL, 12.4), Lm = RDS.L[RDS.L.length - 1];
+    for (let s = 0; s < Lm; s += .05) { const q = roadDown(s), p = at(q.f, q.l); p.y += 1.78 * JK; if (p.y < e.y + (pp.y - e.y) * (p.z - e.z) / (pp.z - e.z)) return s; } return Lm; })();
+  const tHide = () => T.jWalk + 1.4 + (DHIDE / (JLS * JK) * (JTG / 2) - .7);
+  // v14 (blind check: 33.5–39 and 44.5–49 s read as stills at 360 px): through the hold the lens drifts slowly forward over the roofs and a
+  // little right (≈ 0.5 m/s at most, eased in and out — parallax on the near roofs, never a shake); N137 closes in as before
+  const trap = (u, a = .12) => (u <= 0 ? 0 : u >= 1 ? 1 : (u < a ? u * u / (2 * a) : u < 1 - a ? u - a / 2 : 1 - a - (1 - u) * (1 - u) / (2 * a)) / (1 - a));   // eased in/out, steady between
+  const camPosC = t => { const dr = trap((t - (T.turn[1] - 1.8)) / (T.jWalk + 2.2 - (T.turn[1] - 1.8))), pz = sine(clamp((t - T.jWalk) / (T.end - T.jWalk)));
+    return EYE.clone().addScaledVector(RFJ, 6 * dr).addScaledVector(DFJ, 8 * dr + 1.8 * pz).add(V(0, -.4 * dr - .3 * pz, 0)); };
   const FOVJ = 30.5, fovC = t => t < T.jWalk ? lerp(46, FOVH, sine(clamp((t - T.sw) / (T.turn[1] - T.sw)))) * lerp(1, FOVJ / FOVH, sine(clamp((t - T.turn[1] + .6) / (T.jWalk - T.turn[1] + .6)))) : FOVJ * Math.pow(FOVZ / FOVJ, sine(clamp((t - T.jWalk - .2) / (T.end - .9 - T.jWalk))));   // the hold creeps in (33° → 30.5°), N137 closes in to 15.5°
   function camC(t) {
-    const pos = camPosC(t), fov = fovC(t), tn = Math.max(t, T.jWalk), z = sine(clamp((t - T.jWalk) / 3));
+    const pos = camPosC(t), fov = fovC(t), tq = tHide() - .8, tn0 = Math.max(t, T.jWalk), tn = tn0 < tq ? tn0 : tq + 1.2 * (1 - Math.exp(-(tn0 - tq) / 1.2)), z = sine(clamp((t - T.jWalk) / 3));
     const tg = jPosC(tn).add(V(0, .95 * JK * 1.78, 0)), A = aimDir(pos, tg, fov, lerp(JXT, .615 * W, z), lerp(JYT, .38 * H, sine(clamp((t - T.jWalk) / (T.end - T.jWalk)))));
-    const u = clamp((t - T.turn[0]) / (T.turn[1] - T.turn[0])), yo = 62 * (1 - u * u * u * (u * (6 * u - 15) + 10)), dir = rotY(A.dir, -yo), pitch = lerp(A.pitch, 2.5, yo / 62);
+    // v14 (blind check: up to 33°/s in the open): 62° → 45° under the overlay's full cover (T.turnH), then 45° → 0 decelerating from 20°/s
+    const tH = T.turn[0] + T.turnH, yo = t < tH ? lerp(62, 45, sine(clamp((t - T.turn[0]) / T.turnH))) : 45 * Math.pow(1 - clamp((t - tH) / (T.turn[1] - tH)), 3);   // (cubic: 20°/s at the reveal, a long slow settle to ≈ 37.8 s)
+    const dir = rotY(A.dir, -yo), pitch = lerp(A.pitch, 2.5, yo / 62);
     const d = V(dir.x * Math.cos(pitch * D2R), Math.sin(pitch * D2R), dir.z * Math.cos(pitch * D2R));
     return { pos, look: pos.clone().addScaledVector(d, 600), fov };
   }
@@ -1382,7 +1443,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     const dusk = ss(T.gold[0] - .2, T.gold[1] + 2.6, t), dk = ss(T.end - 2.2, T.end, t);
     { const u = clamp((t - T.gold[0]) / (T.gold[1] - T.gold[0])), ue = u * u * (3 - 2 * u) * .3 + u * .7, E = lerp(SHE[0][1], SHE[SHE.length - 1][1], ue); let i = 1; while (i < SHE.length - 1 && SHE[i][1] < E) i++;
       const [fa, ea] = SHE[i - 1], [fb2, eb] = SHE[i], fe = lerp(fa, fb2, clamp((E - ea) / Math.max(1e-6, eb - ea)));
-      SHU.uShOn.value = 1; SHU.uShY.value = 12.5 + (Math.max(12.5, hJb(fe, JST.l) - .06 * fe + 1.5) + 60 * ss(.88, 1, u) - 12.5) * ss(0, .14, u); SHU.uShW.value = lerp(4.5, 7, u); }   // the edge's height in the frame rises at a steady rate
+      SHU.uShOn.value = 1; SHU.uShY.value = SHB + (Math.max(SHB, hJb(fe, JST.l) - .06 * fe + 1.5) + 60 * ss(.88, 1, u) - SHB) * ss(0, .14, u); SHU.uShW.value = lerp(4.5, 7, u); }   // the edge's height in the frame rises at a steady rate
     SUN = SUNJ.clone(); SKY.sunDir.value.copy(SUN);
     sunL.target.position.copy(at(260, 0, 60)); sunL.position.copy(sunL.target.position).addScaledVector(SUN, 1300);
     { const c = sunL.shadow.camera; if (c.top !== 110 || c.right !== 360 || c.far !== 2800) { Object.assign(c, { left: -360, right: 360, top: 110, bottom: -110, near: 1, far: 2800 }); c.updateProjectionMatrix(); } }
@@ -1393,16 +1454,16 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     SKY.top.value.copy(lerp3(col('#4a5a8c', .6), col('#1c2648', .42), dusk)); SKY.mid.value.copy(lerp3(col('#a88aa4', .8), col('#45507a', .52), dusk)); SKY.horizon.value.copy(lerp3(col('#f2b298', 1.15), col('#8c80a0', .62), dusk));
     SKY.sunColor.value.copy(col('#fff0d0', 20 * gOff)); SKY.sunGlow.value.copy(col('#ffa060', 1.6 * gOff + .3 * (1 - dusk) + .15));
     SKY.clouds.value = .22; SKY.cloudColor.value.copy(lerp3(col('#f4c4a4', .95), col('#6a6a8e', .45), dusk)); SKY.cloudShade.value.copy(lerp3(col('#6a6082', .5), col('#2a3050', .35), dusk));
-    film.atmos.density = .00045; film.atmos.color.copy(lerp3(col('#d8a690', .5), col('#6a7298', .45), dusk)); film.atmos.colorUp.copy(lerp3(col('#c4a0ac', .5), col('#4a5480', .42), dusk));
+    film.atmos.density = ATMJ; film.atmos.color.copy(lerp3(col('#d8a690', .5), col('#6a7298', .45), dusk)); film.atmos.colorUp.copy(lerp3(col('#c4a0ac', .5), col('#4a5480', .42), dusk));
     goldM.emissiveIntensity = 0; CRIM.value.setRGB(0, 0, 0);
-    jgU.uDuskJ.value.copy(col('#b8a2c8', .42 * dusk));   // the open slope keeps the twilight of the western sky
+    jgU.uDuskJ.value.copy(col('#b8a2c8', .42 * dusk)); for (const m of TREEJM) m.emissive.copy(col('#b8a2c8', .42 * dusk * (m === TREEJM[0] ? .42 : .2)));   // v14: the olives take the same twilight (they were black cut-outs)   // the open slope keeps the twilight of the western sky
     const kl = ss(T.sw, T.sw + .6, t);
     film.look.exposure = lerp(1, .9, dusk) * lerp(1, .2, dk); film.look.contrast = lerp(1, 1.06, kl); film.bloomCfg.strength = .13;
     pastelP.u.violet.value = lerp(.3, lerp(.35, .6, dusk), kl); pastelP.u.gild.value = lerp(.35, .2 * gOff + .1 * dk, kl);
     lamp.god = 0; lamp.shimmer = 0; RIMU.uRimK.value = 0; RIMU.uRimC.value.setRGB(0, 0, 0); JRIM.uRimJ.value = 0;
     // the gate lamps: lit before the gold goes (the city keeps them), their light only shows as the slope darkens
     const fl = k => .86 + .08 * Math.sin(t * 7.1 + k * 2.3) * Math.sin(t * 2.9 + k) + .06 * Math.sin(t * 12.7 + k * 4.1);
-    gatePL.forEach((L, k) => { L.intensity = 9000 * fl(k) * lerp(.3, 1, dusk); }); gateGlow.forEach((L, k) => { L.power = 2.2 * fl(k); });
+    gatePL.forEach((L, k) => { L.intensity = GPOW * fl(k) * lerp(.4, 1, dusk); }); gateGlow.forEach((L, k) => { L.power = 1.1 * fl(k); });
     return { g, dusk };
   }
   function doorsAt(t) {
@@ -1412,10 +1473,14 @@ tidyCloth(J);   // the tied head cloth (fix 2)
       lfPos.set([D.wl.x, D.wl.y + .07, D.wl.z], nf * 3); lfA[nf] = lit * fl; lfS[nf] = .17; nf++; });
     const o = RPJ.lamp.userData.jc; if (o.flame) { lfPos.set([o.flame.x, o.flame.y, o.flame.z], nf * 3); lfA[nf] = .9 + .1 * Math.sin(t * 9.1) * Math.sin(t * 4.7); lfS[nf] = .16; nf++; }
     OVENS.forEach((O, k) => { lfPos.set([O.m.x, O.m.y, O.m.z], nf * 3); lfA[nf] = .65 + .2 * Math.sin(t * 5.3 + k) * Math.sin(t * 2.9 + k * 2); lfS[nf] = .22; nf++; });
-    GLAMP.forEach((p, k) => { lfPos.set([p.x, p.y + .12, p.z], nf * 3); lfA[nf] = .95 + .05 * Math.sin(t * 8.3 + k * 3); lfS[nf] = .34; nf++; });
+    GLAMP.forEach((p, k) => { lfPos.set([p.x, p.y + .12, p.z], nf * 3); lfA[nf] = .95 + .05 * Math.sin(t * 8.3 + k * 3); lfS[nf] = .26; nf++; });
     lfU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2); const g = lflames.geometry; g.attributes.position.needsUpdate = g.attributes.aA.needsUpdate = g.attributes.aSz.needsUpdate = true;
   }
-  const BIRDC = at(60, 4, 42);
+  // v14: everything in the city and the wall stands in the western hills' shade (shadeLine), so none of it casts a sun shadow out onto the
+  // lit slope (v13/v14 test: a house's square shadow lay beside him in the arch); only the land, the olives and he cast
+  for (const o of JCOBJ) o.traverse(m => { if (m.isMesh && !m.userData.sunCast) m.castShadow = false; });
+  const BIRDC = at(-12, 8, 36);   // v14: swifts wheeling over the roofs in the hold (dark flecks against the slope: the frame is never still)
+  const HANDI = +(QS.get('handi') || .35), ATMJ = +(QS.get('atm') || .0028);
   STAGE.JC = t => {
     setVis(SIDE, false); setVis(CROWD, false); cityPeopleAt(t, false); mist.visible = false;
     cam.layers.disable(LM); cam.layers.enable(LJ); for (const o of JCOBJ) o.visible = true;
@@ -1432,13 +1497,13 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     film.look.saturation = 1; film.look.contrast = 1; film.atmos.color.copy(ATM0); film.atmos.colorUp.copy(ATMU0); sunLamp.power = 2000; sunL.shadow.normalBias = .012; sunL.shadow.bias = -.0002;   // shadow-has-caster: shadows sit on the feet (a larger bias lifted them off)
     TFAR.castShadow = TNEAR.castShadow = false; ridge.visible = false; ashL.intensity = 0; shaft.visible = false; ashPts.visible = false; ruinSmoke.visible = false; lamps.visible = false; lampA.fill(0); lamps.geometry.attributes.aA.needsUpdate = true;
     gateLamps.forEach(g => { g.power = 0; }); smkU.uC.value.copy(col('#d8c4b0', 1)); JRIM.uRimJ.value = 1;
-    for (const o of JCOBJ) o.visible = false; cam.layers.enable(LM); cam.layers.disable(LJ); SHU.uShOn.value = 0; gatePL.forEach(L => { L.intensity = 0; }); gateGlow.forEach(L => { L.power = 0; }); bank.material.depthTest = true; J.scale.setScalar(1); jRobe.color.copy(JCOL0[0]); jCloth.color.copy(JCOL0[1]); RIMU.uRimK.value = 1; sunLamp.color.copy(col('#ffc890'));
+    for (const o of JCOBJ) o.visible = false; cam.layers.enable(LM); cam.layers.disable(LJ); SHU.uShOn.value = 0; gatePL.forEach(L => { L.intensity = 0; }); gateGlow.forEach(L => { L.power = 0; }); handPL.intensity = 0; bank.material.depthTest = true; J.scale.setScalar(1); jRobe.color.copy(JCOL0[0]); jCloth.color.copy(JCOL0[1]); RIMU.uRimK.value = 1; sunLamp.color.copy(col('#ffc890'));
     setTreesNear(nm !== 'JA' && t > T.swap); resetLayers(); setFarCity(false); setRuin(false); farAt(t, false);
     for (const c of CLOAKS) c.visible = nm === 'JA';
     dust.visible = false; TUFTS.visible = true; smoke.visible = false; motes.visible = false;   // shadow-has-caster: no sourceless light; roof smoke without a fire goes
     film.dofCfg.maxCoc = 22; film.atmos.scatter = 1; bank.visible = bankN.visible = false; ashU.uFade.value = 1; ARCHM.color.copy(col('#1c140e')); gateLight.power = 0; if (gateLight.light) gateLight.light.intensity = 0; GU.uRoadGlow.value = 0; GU.uDusk.value.setRGB(0, 0, 0); SKY.time && (SKY.time.value = t * 12); mistAt(t, nm); { const c = sunL.shadow.camera; if (c.far !== 2500) { c.far = 2500; c.updateProjectionMatrix(); } }
     applyBurn(null, 0, t, 0); STAGE[nm](t);
-    birdsAt(t, nm === 'JB', null, 9 * Math.min(1, cam.fov / 26) * lerp(1, .6, clamp((26 - cam.fov) / 13)));   // v11b: in the push the swifts stay small (they do not grow with the lens) motes.visible = false;   // v8: the birds stay through the ruin (they vanished in mid-air)
+    if (nm === 'JC') birdsAt(t, true, BIRDC, 1.5); else birdsAt(t, nm === 'JB', null, 9 * Math.min(1, cam.fov / 26) * lerp(1, .6, clamp((26 - cam.fov) / 13)));   // v11b: in the push the swifts stay small (they do not grow with the lens) motes.visible = false;   // v8: the birds stay through the ruin (they vanished in mid-air)
     if (mist.visible) miU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2);   // v11: the lens of THIS frame (the zoom changes it)
     if (dust.visible) dustAt(t); smokeAt(t); smkU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2);
     tuftU.uT.value = t; moteU.uT.value = t; GU.uSunG.value.copy(SUN);

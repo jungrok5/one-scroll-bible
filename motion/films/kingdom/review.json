@@ -5539,6 +5539,67 @@
      "what": "N134 무리 흐려짐·멈춰 선 한 사람 없음"
     }
    ]
+  },
+  "t10-pentecost": {
+   "video": "motion/out/review/sample-r10-pentecost-720.mp4",
+   "at": "2026-12-04",
+   "note": "#119 반영본. 설계 의도 모르는 확인자. 솟구침 자연스러움",
+   "issues": [
+    {
+     "t": 14.5,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "휴대폰 크기에서 연못이 불투명 회백색 타원판(얼음판·흰 접시), 왼쪽 위 반짝이 덩어리"
+    },
+    {
+     "t": 15,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "세례가 안 읽힘 — 세례받는 사람 키 8–10px 흰 점, 동작은 4배 확대해야 보임"
+    },
+    {
+     "t": 15.2,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "잠기는 자리마다 하얀 타원 얼룩(광원 없는 빛 조각)"
+    },
+    {
+     "t": 15.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "흰옷 몇 명 반투명 회색 유령, 가운데 갈고리 모양 형체"
+    },
+    {
+     "t": 15.9,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "앞 둑 위 검은 옷 5–8명 한 줄 벽, 물 위 검은 덩어리"
+    },
+    {
+     "t": 15.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "둑 낮은 턱, 계단 거의 안 보임"
+    },
+    {
+     "t": 14,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "광장 부채꼴로 텅 빔·13초 군중 두 줄로 갈라짐 — 억지 연출"
+    },
+    {
+     "t": 15.9,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "광장 바닥 어두운 상자·밝은 원반 정체 불명"
+    },
+    {
+     "t": 1,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "해 앞 야자수, 빛 중심이 베드로 아님"
+    }
+   ]
   }
  },
  "parts_r9": [

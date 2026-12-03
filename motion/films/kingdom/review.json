@@ -2154,6 +2154,20 @@
    "said": "예루살렘 28-30초에 예수님이 텔레포트함 — 의도야 놓친거야? 33-39초는 무엇을 의미하고 무엇을 보여주려는 거지",
    "status": "open",
    "round": 7
+  },
+  {
+   "at": "2026-12-03 08:44 KST",
+   "who": "관리자",
+   "said": "33-39초: 카메라를 반대쪽에서 — 평소대로 살아가는 사람을 앞에, 성 밖 예수님은 멀리. 뒤쪽 이후 장면까지 다 써서 점프 없이 예수님을 지나 마을까지 들어가 반대로 비추는 형태 어때?",
+   "status": "open",
+   "round": 7
+  },
+  {
+   "at": "2026-12-03 08:44 KST",
+   "who": "관리자",
+   "said": "삭개오 부분 씬(N136)도 잘 이해 안 됨",
+   "status": "open",
+   "round": 7
   }
  ],
  "process_changes": [
@@ -4592,6 +4606,103 @@
      "severity": "MINOR",
      "status": "open",
      "what": "발 그림자 없음, 주인 없는 사선 그림자"
+    }
+   ]
+  },
+  "jer-v12": {
+   "video": "motion/out/review/sample-r10-jerusalem-720.mp4",
+   "at": "2026-12-03",
+   "note": "v12 컷 없는 한 숏 — 의도 모르는 점검자 + 세션 판단",
+   "issues": [
+    {
+     "t": 29.6,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "불타는 성·풀밭이 2–3프레임 만에 안개로 바뀜(뚝)"
+    },
+    {
+     "t": 29.7,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "29.7–31.8 고른 주황 안개만 2초, 연기 기둥 깜빡임"
+    },
+    {
+     "t": 30.1,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "안개 속 가로 직선 판 모서리"
+    },
+    {
+     "t": 32.23,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "오른쪽 연기 기둥이 한 프레임에 사라짐"
+    },
+    {
+     "t": 35.3,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "왼쪽 끝 검은 기둥이 0.3초 솟았다 사라짐"
+    },
+    {
+     "t": 39.75,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "그림자 띠가 0.3초에 쓸려 올라가 와이프처럼 어두워짐"
+    },
+    {
+     "t": 46.87,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "문간 사람 윗몸이 한 프레임에 사라짐, 문빛 L자"
+    },
+    {
+     "t": 37,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "왼쪽 벽 광원 없는 푸른 사선 빛"
+    },
+    {
+     "t": 47,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "47–55 거의 정지"
+    },
+    {
+     "t": 53,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "들어가셨습니다 동안 성에 들어오는 모습 없음, 먼 점으로 끝남"
+    },
+    {
+     "t": 36.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "성이 작은 마을로 보여 예루살렘으로 안 읽힘"
+    },
+    {
+     "t": 10,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "성전이 무늬 없는 큰 상자"
+    },
+    {
+     "t": 13,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "출처 표기 360px에서 안 읽힘"
+    },
+    {
+     "t": 33,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "눈앞에 두고도 동안 그분이 화면에 없음(36.5에 등장)"
+    },
+    {
+     "t": 38,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "올리브산이 나무 없는 모래언덕, 상자 지붕방 한 줄(관리자 세션 판단)"
     }
    ]
   }

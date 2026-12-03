@@ -5448,6 +5448,97 @@
      "what": "발치 줄무늬 이불 둔덕이 다리 있는 것처럼 보일 여지"
     }
    ]
+  },
+  "jer-v16": {
+   "video": "motion/out/sample-r10-jerusalem-v.mp4",
+   "at": "2026-12-04",
+   "note": "v14 바탕 두 곳(#120). 확정은 v15(#122), v16은 비교안. 설계 의도 모르는 확인자",
+   "issues": [
+    {
+     "t": 41.5,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "해 진 뒤 비탈이 하늘과 같은 보라에 묻혀 나무가 납작한 보라 덩어리·하늘에 뜬 구름처럼"
+    },
+    {
+     "t": 33,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "올리브 각진 다각형, 비탈·둔덕 매끈한 덩어리, 무늬 없는 상자 집 — 로우폴리"
+    },
+    {
+     "t": 29.6,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "29.5–29.67 그분만 5프레임에 반투명해지며 사라짐(이음매와 겹침, 순간이동 아님)"
+    },
+    {
+     "t": 30,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "29.8–30.4 고른 붉은 안개 0.6초 + 30.4–31.3 검붉은 연기만, 빈 화면 1.5초"
+    },
+    {
+     "t": 44.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "ㄱ자 문 불빛·가운데 검은 가로줄, 문으로 들어가는 사람 안 보임"
+    },
+    {
+     "t": 46,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "36–48 그분 12초 꼼짝 않고 서 계심, 42초 뒤 발밑 땅 안개에 묻힘"
+    },
+    {
+     "t": 45.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "42.5–47.5 360px 4초 넘게 정지처럼"
+    },
+    {
+     "t": 55,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "53–58 아치 아래 거의 제자리, 발 안 보이고 접지 그림자 없어 살짝 떠 보임"
+    },
+    {
+     "t": 54,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "50–58 아치 안 밝은 안개 면·기둥 안쪽 주황빛 — 후광 같은 액자로 읽힐 수 있음"
+    },
+    {
+     "t": 46,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "출처 없는 흰 연기, 연기 기둥이 규칙적인 꽈배기"
+    },
+    {
+     "t": 46,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "하늘 가로 줄무늬(밴딩)"
+    },
+    {
+     "t": 35,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "등잔 든 사람 뾰족 두건·좁은 어깨, 42초 뒤 지붕 사람 덩어리"
+    },
+    {
+     "t": 16,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "성전 민무늬 상자"
+    },
+    {
+     "t": 8.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "N134 무리 흐려짐·멈춰 선 한 사람 없음"
+    }
+   ]
   }
  },
  "parts_r9": [

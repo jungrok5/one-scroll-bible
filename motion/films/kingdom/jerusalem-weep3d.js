@@ -598,27 +598,18 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   // v13: the one smoke layer over the whole frame round T.sw (after the pastel pass, so nothing of the world behind it shows through the fog
   // or the blur): billows drifting right on the wind and opening outward (we fly into them); it comes and goes by a threshold on its own
   // billows (lumps thicken, holes open) — never a flat dissolve, never still
-  const overP = FS(`varying vec2 vUv; uniform float uA, uT, uAsp, uTh; ${hashGLSL}
+  const overP = FS(`varying vec2 vUv; uniform float uA, uT, uAsp; ${hashGLSL}
     void main(){ vec2 p = (vUv - .5) * vec2(uAsp, 1.); float zt = 1. / (1. + .55 * (uT + 1.));   // v14: livelier — faster wind, the billows opening outward faster, the warp churning
       vec2 q = p * 2.6 * zt + vec2(-.85 * uT, -.16 * uT), w = vec2(fb(q * 1.1 + vec2(3.1, uT * .6)), fb(q * 1.1 + vec2(7.7, -uT * .5)));
       float n = fb(q * 1.7 + (w - .5) * 1.6), m = fb(q * 4.3 + w * 2. + 4.);
       float lit = smoothstep(.38, .78, n) * (.5 + .5 * smoothstep(-.55, .55, p.y + (m - .5) * .4));
-      vec3 c = mix(vec3(.34, .19, .13), vec3(.7, .43, .28), lit); c = mix(c, vec3(.84, .55, .36), smoothstep(.6, .88, n) * smoothstep(-.2, .5, p.y) * .7); c *= (.7 + .5 * m) * (.78 + .3 * smoothstep(.3, .62, n));   // v15: lumps lit, folds dark — under the full cover the billows are seen to roll (v14 read as one flat brown)
-      float v = n * .85 + m * .15 + .04, a = smoothstep(uTh - .07, uTh + .05, v);   // v14: a sharp threshold — holes open in the billows (never a flat veil); v15: uTh from the billows' own spread, so the cover grows and opens at an even rate
-      gl_FragColor = vec4(c, a * smoothstep(0., .12, uA)); }`, { uA: { value: 0 }, uT: { value: 0 }, uAsp: { value: W / H }, uTh: { value: 1 } });
+      vec3 c = mix(vec3(.47, .27, .18), vec3(.66, .4, .26), lit); c = mix(c, vec3(.78, .5, .32), smoothstep(.6, .88, n) * smoothstep(-.2, .5, p.y) * .6); c *= .93 + .14 * m;   // the colours of the near smoke it continues
+      float th = mix(.18, .86, 1. - uA), a = smoothstep(th - .07, th + .05, n * .85 + m * .15 + .04);   // v14: a sharp threshold — holes open in the billows (never a flat veil)
+      gl_FragColor = vec4(c, a * smoothstep(0., .12, uA)); }`, { uA: { value: 0 }, uT: { value: 0 }, uAsp: { value: W / H } });
   overP.m.transparent = true; overP.m.blending = THREE.NormalBlending;
-  // v15 (review of v14: about 1 s of one flat brown, then a sudden clearing): the share of the frame covered rises and falls at an even rate —
-  // the threshold is read off the billows' own spread (OVQ, the same noise in JS) — whole only for ≈ 0.3 s round the change of world (T.sw),
-  // then it opens over 0.6 s
-  const OVQ = (() => { const fr = x => x - Math.floor(x), hh = (x, y) => { let a = fr(x * .1031), b = fr(y * .1031), c = fr(x * .1031); const d = a * b + b * c + c * a; const e = a * (b + 33.33) + b * (c + 33.33) + c * (a + 33.33); a += e; b += e; c += e; void d; return fr((a + b) * c); };
-      const vn = (x, y) => { const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy); return lerp(lerp(hh(ix, iy), hh(ix + 1, iy), ux), lerp(hh(ix, iy + 1), hh(ix + 1, iy + 1), ux), uy); };
-      const fb = (x, y) => { let s = 0, a = .5; for (let i = 0; i < 4; i++) { s += a * vn(x, y); x = x * 2.03 + 11.7; y = y * 2.03 + 11.7; a *= .5; } return s; };
-      const vals = []; for (const uT of [-.45, -.25, -.05, .15, .35, .55, .75]) for (let i = 0; i < 27; i++) for (let j = 0; j < 48; j++) { const px = ((i + .5) / 27 - .5) * (W / H), py = (j + .5) / 48 - .5, zt = 1 / (1 + .55 * (uT + 1));
-        const qx = px * 2.6 * zt - .85 * uT, qy = py * 2.6 * zt - .16 * uT, wx = fb(qx * 1.1 + 3.1, qy * 1.1 + uT * .6), wy = fb(qx * 1.1 + 7.7, qy * 1.1 - uT * .5);
-        const n = fb(qx * 1.7 + (wx - .5) * 1.6, qy * 1.7 + (wy - .5) * 1.6), m = fb(qx * 4.3 + wx * 2 + 4, qy * 4.3 + wy * 2 + 4); vals.push(n * .85 + m * .15 + .04); }
-      vals.sort((a, b) => a - b); return u => vals[Math.min(vals.length - 1, Math.max(0, Math.round(u * (vals.length - 1))))]; })();
-  const overK = t => !(T && T.sw) ? 0 : t < T.sw - .12 ? sine(clamp((t - T.sw + .55) / .43)) : t < T.sw + .12 ? 1 : 1 - sine(clamp((t - T.sw - .12) / .62));
-  function smokeOver(t) { const k = overK(t); if (k < .001) return; overP.u.uA.value = k; overP.u.uTh.value = k > .999 ? -1 : OVQ(1 - k) - .02; overP.u.uT.value = t - T.sw; const ac = R.autoClear; R.autoClear = false; realSRT(null); R.render(overP.sc, ocam); R.autoClear = ac; }
+  // v17 (owner #124): v14's smoke back — overlay, near front and phase-C billows (v15/v16's darker rolling cover read as a dark-red murk mid-change)
+  const overK = t => T && T.sw ? ss(T.sw - .34, T.sw - .08, t) * (1 - ss(T.sw - .02, T.sw + .7, t)) : 0;   // v14: whole ≈ 30.6–31.05 s only
+  function smokeOver(t) { const k = overK(t); if (k < .001) return; overP.u.uA.value = k; overP.u.uT.value = t - T.sw; const ac = R.autoClear; R.autoClear = false; realSRT(null); R.render(overP.sc, ocam); R.autoClear = ac; }
   const realSRT = R.setRenderTarget.bind(R);
   function renderAll(t) {
     R.setRenderTarget = (tg, ...a) => realSRT(tg === null ? rtA : tg, ...a);
@@ -881,10 +872,9 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     const p = new THREE.Points(g, m); p.frustumCulled = false; p.visible = false; S.add(p); return p; })();
   LAND.forEach((q, i) => { pSd[i] = q.sd; }); puffs.geometry.attributes.aS.needsUpdate = true;
   // the smoke bank of the return: between him and the city (160–300 m out), from the brow to above the frame, rolling in from the left on the wind
-  const NB0 = 760, NB = NB0 + 244, bkPos = new Float32Array(NB * 3), bkSz = new Float32Array(NB), bkA = new Float32Array(NB), bkSd = new Float32Array(NB), BANK = [];
+  const NB0 = 760, NB = NB0 + 220, bkPos = new Float32Array(NB * 3), bkSz = new Float32Array(NB), bkA = new Float32Array(NB), bkSd = new Float32Array(NB), BANK = [];
   { const r = rng(3030); for (let i = 0; i < NB0; i++) { BANK.push({ D: 170 + r() * 130, L: -52 + r() * 122, y: -25 + r() * 95, s: 14 + r() * 13, sd: r() * 50, ph: r() }); bkSd[i] = BANK[i].sd; }   // billows ~1/4 of the frame wide, so the front reads as it rolls in
-    const r2 = rng(3232); for (let i = NB0; i < NB0 + 220; i++) { BANK.push({ near: 1, D: 12 + r2() * 58, L: -30 + r2() * 60, h: -1.5 + r2() * 14, s: 9 + r2() * 9, sd: r2() * 50, ph: r2() }); bkSd[i] = BANK[i].sd; }   // v15: on to the crest (70 m) and down to the ground (the crest's straight line showed through)
-    const r3 = rng(3434); for (let i = NB0 + 220; i < NB; i++) { BANK.push({ near: 1, him: 1, D: -7 + r3() * 10, L: (r3() - .5) * 9, h: r3() * 3.5, s: 4 + r3() * 4, sd: r3() * 50, ph: r3() }); bkSd[i] = BANK[i].sd; } }   // v15: the smoke takes Him first (he slid out of the frame's edge uncovered)   // v12: its low front, rolling over the slope at his feet
+    const r2 = rng(3232); for (let i = NB0; i < NB; i++) { BANK.push({ near: 1, D: 12 + r2() * 38, L: -30 + r2() * 60, h: 1 + r2() * 13, s: 9 + r2() * 9, sd: r2() * 50, ph: r2() }); bkSd[i] = BANK[i].sd; } }   // v12: its low front, rolling over the slope at his feet
   const bkU = { uWin: { value: 0 }, uEdge: { value: 0 }, uE0: { value: .9 }, uPx: { value: 1000 }, uC: { value: col('#5e4636', 1) }, uC2: { value: col('#c8925c', 1) }, uE: { value: col('#b0582a', 1) }, uK: { value: 0 } };
   const bank = (() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(bkPos, 3)); g.setAttribute('aSz', new THREE.BufferAttribute(bkSz, 1)); g.setAttribute('aA', new THREE.BufferAttribute(bkA, 1)); g.setAttribute('aS', new THREE.BufferAttribute(bkSd, 1));
     const m = new THREE.ShaderMaterial({ uniforms: bkU, transparent: true, depthWrite: false,
@@ -952,10 +942,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   // in 2 frames); round T.sw one smoke layer drawn over the whole frame after the pastel pass (smokeOver: it moves, it is never flat) hides
   // the change of world; phase C (from T.sw) billows round the city camera, thinning from the left while the camera turns left.
   function bankWorld(i, t, out) { const q = BANK[i], a = T.ret[0], dt = t - a;
-    if (q.him) { const tA = T.sw - 1.34 + .14 * q.ph, k = ss(tA, tA + .32, t), e = t - tA;
-      out.copy(bankBase.pos).addScaledVector(bankBase.dir, bankBase.jD + q.D).addScaledVector(RIGHT, bankBase.jL + q.L + 1.6 * e + .6 * Math.sin(q.sd + t)); out.y = hT(out.x, out.z) + q.h + .4 * e + .5 * Math.sin(q.sd * 1.7 + t * .8);
-      return [q.s * (.7 + .3 * k + .1 * Math.max(0, e)), .9 * k]; }
-    if (q.near) { const tA = T.sw - 1.2 + .7 * clamp((70 - q.D) / 58) + .12 * q.ph, k = ss(tA, tA + .5, t), e = t - tA;   // v15: from the crest in (the straight crest line goes first), from ≈29.65 s
+    if (q.near) { const tA = T.sw - .6 + .38 * clamp((50 - q.D) / 38) + .12 * q.ph, k = ss(tA, tA + .5, t), e = t - tA;   // v14: .27 s later — the slope shows through to ≈30.4 s (full cover ≤ 0.5 s)
       out.copy(bankBase.pos).addScaledVector(bankBase.dir, q.D).addScaledVector(RIGHT, q.L + 2.2 * e + 1.2 * Math.sin(q.sd + t * .9)); out.y = hT(out.x, out.z) + q.h + .5 * e + 1.0 * Math.sin(q.sd * 1.7 + t * .7);
       return [q.s * (.8 + .2 * k + .05 * Math.max(0, e)), .85 * k]; }
     const hy = clamp((q.y + 25) / 95), f1 = fract1(q.sd * 3.77), sw = T.swap + .1;
@@ -969,16 +956,16 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   // clearing ran left → right): the billows now fill the whole arc the turn sweeps (−20° … +66° left of the view at T.sw), the outer ones
   // thin by angle with a random jitter (no population edge), each clears on its own random clock (no front), and they are lighter — the
   // full cover is the overlay's (smokeOver) alone
-  const NC = 460; let bkC = null;
+  const NC = 300; let bkC = null;
   function buildBankC() { const c = camC(T.sw), X = poseX(c), M = X.matrixWorld.clone(), R = V(1, 0, 0).applyQuaternion(X.quaternion); R.y = 0; R.normalize();
     const r = rng(6262), ty = Math.tan(c.fov * D2R / 2);
-    bkC = []; for (let i = 0; i < NC; i++) { const z = 5 + 36 * Math.pow(r(), 1.2), ph = -20 + 86 * r(), yn = -2.7 + 3.9 * r();   // v15: down to where the lens looks at the end of the turn (its lower edge was a straight band at 31.5 s)
+    bkC = []; for (let i = 0; i < NC; i++) { const z = 5 + 36 * Math.pow(r(), 1.2), ph = -20 + 86 * r(), yn = (r() * 2 - 1) * 1.15;
       const p = V(-Math.sin(ph * D2R) * z, yn * ty * z, -Math.cos(ph * D2R) * z).applyMatrix4(M), s = (.4 + .5 * r()) * 2 * ty * z;
-      const a = (.1 + .16 * r()) * (1 - .85 * ss(30, 64, ph + 16 * (r() - .5))) * (1 - .8 * ss(1.9, 2.7, -yn + .5 * (r() - .5)));
+      const a = (.1 + .16 * r()) * (1 - .85 * ss(30, 64, ph + 16 * (r() - .5)));
       bkC.push({ p, s, tf: T.sw + .15 + 1.1 * r() + .2 * z / 38, a, up: .3 + .5 * r(), w: .7 + .6 * r() }); }
     bkC.R = R; }
   function bankAt(t) { const a = T.ret[0], sw = T.sw, on = t > a - .1 && t < sw + 2.8; bank.visible = bankN.visible = on; backdrop.visible = false; if (!on) return 0;
-    if (!bankBase.set) { const c0 = cam.position.clone(), q0 = cam.quaternion.clone(), u0 = cam.up.clone(), p = camFlow(a); bankBase.pos.copy(p.pos); bankBase.dir.copy(p.dirH); bankBase.set = true; { const d = V(JSTOP.x, JSTOP.y, JSTOP.z).sub(p.pos); bankBase.jD = d.dot(p.dirH); bankBase.jL = d.dot(RIGHT); }
+    if (!bankBase.set) { const c0 = cam.position.clone(), q0 = cam.quaternion.clone(), u0 = cam.up.clone(), p = camFlow(a); bankBase.pos.copy(p.pos); bankBase.dir.copy(p.dirH); bankBase.set = true;
       cam.position.copy(c0); cam.quaternion.copy(q0); cam.up.copy(u0); cam.updateMatrixWorld(); }   // v11b: camFlow moves the camera while it solves (jScrX) — put it back (this was the one-frame jump at 29.63 s)
     let cover = 0; const px = (H / 2) / Math.tan(cam.fov * D2R / 2), P = V();
     if (t < sw) for (let i = 0; i < NB; i++) { const [sz, al] = bankWorld(i, t, P); bkPos[i * 3] = P.x; bkPos[i * 3 + 1] = P.y; bkPos[i * 3 + 2] = P.z; bkSz[i] = sz; bkA[i] = al; if (!BANK[i].near) cover += BANK[i].cov; }

@@ -20,9 +20,9 @@
 //   P4     N172 → N173      the drone over the first draft's world, sun LOCKED at 15° (shadows ≈ 3.7× height, dark-brown and hard):
 //                           skim  N172 → c2b      ≈ 5 m up, 35° down, 7 m/s along the street of walkers toward the pool and the sun:
 //                                                 backlit dark figures with a thin gold rim, their long shadows streaming at the lens
-//                           rise  c2b → c2b+2.0   「사람을 취하리라던」: ease in-out up to the aerial (5 → ≈ 57 m, 35° → 52°, fov 62 → 36),
-//                                                 curving onto the first draft's axis; no roll
-//                           land  → N173          「말씀대로」: the first-draft framing, still craning up slowly and orbiting 4°; no stop
+//                           rise  N172+1.9 → past N173   (t9, 관리자 #117) one slow smootherstep climb over 6.1 s (7 → ≈ 35 m, pitch 15° → 35°,
+//                                                 fov 54 → 38), the tilt a little behind the climb, still easing at the cut; peak 6.8°/s (t8 14.8°/s);
+//                                                 the crane-and-orbit of the landing look runs under it; no roll, no stop
 //                           (motion blur: 5 sub-frames while the camera is fast; no net shape, no rope lines)
 // Rules kept: Peter = broad shoulders, tied head cloth, no face, small/backlit; no close heads; no flames, no dove; no words in the
 //   art; fixed dither; everything a pure function of t; clean cuts.
@@ -79,8 +79,11 @@ export function beats(B) {
   //   are in the frame from the first frame. The only cut is 「그날」 (관리자 #113).
   T.shots = [['op', B.N170, T.cut], ['p4', T.cut, end]];
   T.t0 = B.N170; T.c1 = c1; T.p3 = c1; T.c2 = c2; T.c2b = B.N172b ?? c2 + 3.6; T.end = end;
-  T.rise = [T.c2b + .1, T.c2b + 2.1];           // 「사람을 취하리라던」: the drone rises (2 s, ease in-out) …
-  T.land = T.rise[1];                           // … and lands on the first-draft framing at 「말씀대로」
+  // t9 (관리자 #117: the climb from the horizon to the look down came in 1.3 s — too sudden): the rise starts gently ≈ 1.9 s after
+  //   「그날」 and runs past the end of the shot (smootherstep over 6.1 s, still easing at the cut to N173): no start or stop, the tilt
+  //   spread over ≈ 5 s, the peak angular speed ≈ 40 % of t8's
+  T.rise = [c2 + 1.9, end + 1.0];
+  T.land = T.rise[0];                           // the crane-and-orbit of the landing look runs under the whole rise
   T.sun = [B.N170 + .05, B.N170 + 1.0];        // the sun comes out of the cloud
   T.fr0 = B.N170;                               // the front: z = −110 at fr0, +45 m/s toward the lens (passes it ≈ fr0 + 2.8)
   T.bow = [c1 - .7, c1 + .4];                   // t8 (점검: 3.5–5 s he only stood): small Peter straightens toward 「일어나」 …
@@ -369,19 +372,23 @@ export async function build(W, H) {
     const es = new THREE.Shape([[-3000, -3000], [3000, -3000], [3000, 3000], [-3000, 3000]].map(([x, y]) => new THREE.Vector2(x, y))); es.holes.push(new THREE.Path([[-158, -158], [-158, 158], [158, 158], [158, -158]].map(([x, y]) => new THREE.Vector2(x, y))));
     const ext = new THREE.Mesh(new THREE.ShapeGeometry(es, 1), M.pave); ext.rotation.x = -Math.PI / 2; ext.position.y = -.03; ext.receiveShadow = true; pool.add(ext); }   // t7: the land goes on past the city (the lower looks reach its edge)
   // the water: dark green-teal, the sky in it, a warm sheen that grows, rings where men are baptised (up to 8 at once)
-  const NRIP = 12, waterU = { uT: { value: 0 }, uRip: { value: Array.from({ length: NRIP }, () => new THREE.Vector4(0, 0, -99, 0)) }, uWarm: { value: 0 } };
+  const NRIP = 12, waterU = { uT: { value: 0 }, uRip: { value: Array.from({ length: NRIP }, () => new THREE.Vector4(0, 0, -99, 0)) }, uWarm: { value: 0 }, uRefl: { value: 0 } };
   const waterM = new THREE.MeshStandardMaterial({ color: '#173634', roughness: .2, metalness: 0 });
   waterM.onBeforeCompile = sh => { Object.assign(sh.uniforms, waterU);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWL;').replace('#include <project_vertex>', '#include <project_vertex>\nvWL = position;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vWL; uniform float uT, uWarm; uniform vec4 uRip[${NRIP}]; vec3 wGlow, wDir;\n${GLSL.hash}`)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vWL; uniform float uT, uWarm, uRefl; uniform vec4 uRip[${NRIP}]; vec3 wGlow, wDir;\n${GLSL.hash}`)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
         { vec2 q = vWL.xy; float n = fbm(q * .9 + vec2(uT * .12, -uT * .08)), g = vnoise(q * 3.3 + vec2(-uT * .5, uT * .35));
           float rr = 0.; for (int i = 0; i < ${NRIP}; i++){ vec4 R = uRip[i]; float a = uT - R.z; if (a < 0. || a > 3.2) continue; float d = length(q - R.xy), w = a * 1.05 + .15; rr += R.w * exp(-pow((d - w) / (.12 + a * .1), 2.)) * pow(1. - a / 3.2, 2.) * .32 * smoothstep(0., .45, a); }
           vec3 sky = mix(vec3(.42, .5, .55), vec3(1., .84, .58), uWarm);
           float g2 = vnoise(q * 8.3 + vec2(uT * .9, -uT * .6)), far = smoothstep(-1., 5., dot(q, vec2(-.31, .95))), gl = smoothstep(.72, .86, g * g2) * far * far * .8;   // t5: few glints, only on the sun's side (the sun at −32°, seen in the pool's frame)
           wGlow = sky * (.012 + .016 * n) + vec3(1., .82, .52) * (gl * .9 + rr * .4 + far * .035 * (.6 + .4 * n)) * (.7 + uWarm * .6);
+          if (uRefl > 0.) {   // t9 (관리자 #117): the water a bright face that gives back the warm sky, brighter toward the sun's side, glittering there; the rings bright
+            float fr = mix(.3, .78, far) * (.82 + .18 * n), g3 = vnoise(q * 13.1 + vec2(-uT * 1.3, uT * .8)), sp = smoothstep(.6, .8, g * g3) * (.25 + .75 * far);
+            vec3 refl = mix(vec3(.5, .56, .6), vec3(1., .83, .58), clamp(far * .75 + uWarm * .35, 0., 1.));
+            wGlow = mix(wGlow, refl * fr * .5 + vec3(1., .88, .66) * (sp * 2.4 + gl * 1.6 + rr * 1.1), uRefl); }
           wDir = reflectedLight.directDiffuse; }`)
-      .replace('#include <opaque_fragment>', `outgoingLight = vec3(.006, .024, .024) + wDir * .25 + wGlow;
+      .replace('#include <opaque_fragment>', `outgoingLight = (vec3(.006, .024, .024) + wDir * .25) * (1. - .5 * uRefl) + wGlow;
         #include <opaque_fragment>`); };
   waterM.customProgramCacheKey = () => 'pc-water';
   { const g = new THREE.ShapeGeometry(new THREE.Shape(ring(RA(0) + .05, RB(0) + .05)), 1); const w = new THREE.Mesh(g, waterM); w.rotation.x = -Math.PI / 2; w.position.y = YW; pool.add(w); }
@@ -459,6 +466,13 @@ export async function build(W, H) {
   const bodyM3 = (() => { const lg = new THREE.LatheGeometry([[.25, 0], [.255, .04], [.215, .35], [.18, .8], [.17, 1.0], [.19, 1.18], [.2, 1.27], [.14, 1.36], [.05, 1.42]].map(([r, y]) => new THREE.Vector2(r, y)), 14); lg.scale(1, 1, .78);
     const sh = new THREE.SphereGeometry(.17, 12, 8); sh.scale(1.9, .5, .95); sh.translate(0, 1.3, 0); const sl = new THREE.CapsuleGeometry(.062, .42, 3, 8); sl.rotateZ(.1); sl.translate(-.27, 1.02, .02);
     const up = new THREE.CapsuleGeometry(.058, .5, 3, 8); up.rotateZ(2.72); up.translate(.36, 1.62, -.04); return K.mergeGeometries([[lg], [sh], [sl], [up]]); })();
+  const STONEP = [];   // t9: where the stones lie (the people round the pool keep off them)
+  // t8 (점검: the round stepped pool read as a stadium): rough fallen stones along the water's edge and here and there on the steps
+  { const r = rng(5151), n = 150, geo = new THREE.DodecahedronGeometry(.3, 0), inst = new THREE.InstancedMesh(geo, pave3, n), m4 = new THREE.Matrix4(); let k = 0;
+    for (let i = 0; i < 900 && k < n; i++) { const th = r() * 6.283, sr = i % 3 ? -.25 + r() * .7 : r() * NR, [x, z] = seP(RA(0) + sr * DR, RB(0) + sr * DR, th);
+      if (ALL_ST.some(S => Math.hypot(S.W.x - x, S.W.z - z) < 2.2 || Math.hypot(S.En.x - x, S.En.z - z) < 2.2)) continue;   // the streams' ways down stay clear
+      const y = sr < 0 ? YW - .12 : groundAt(x, z); STONEP.push([x, z]); m4.compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(r() * .5, r() * 6, r() * .5)), V(.7 + r() * 1.4, .35 + r() * .5, .6 + r() * 1.1)); inst.setMatrixAt(k++, m4); }
+    inst.count = k; inst.castShadow = inst.receiveShadow = true; pool.add(inst); }
   const crowd3 = [], NW = 3;
   { const r = rng(4848);
     ALL_ST.forEach((S, j) => {
@@ -473,17 +487,50 @@ export async function build(W, H) {
         if (bad) continue; (grid.get(key(ci, cj)) || grid.set(key(ci, cj), []).get(key(ci, cj))).push([s0, ln]); n++;
         const kind = r(), p = { j, S, s0, lane, v: S.v * (.95 + .1 * r()), ph: r(), kind: kind < .6 ? 0 : kind < .9 ? 1 : 2, child: kind < .6 && r() < .07, turn: r() < .32 ? (r() - .5) * 1.8 : (r() - .5) * .3 };
         p.tE = (S.L - s0) / p.v; crowd3.push(p); } });
-    // places on the steps (and just above the top step), taken in the order people reach the top step: nearest the water where
-    // their stream came in, with some noise — the fill grows unevenly from the streams' sides
-    const slots = [], nz = (x, z) => (Math.sin(x * .9 + 1.3) * Math.sin(z * 1.1 - .7) + Math.sin((x - z) * .53 + 2.1)) * .5;
-    for (let gx = -30; gx <= 30; gx += .62) for (let gz = -24; gz <= 24; gz += .62) { const x = gx + (r() - .5) * .4, z = gz + (r() - .5) * .4, sr = ringS(x, z); if (sr < .16 || sr > NR + 3 || r() < .14) continue; slots.push({ x, z, sr, free: true }); }   // loose, with holes (no packed pins)
+    // t9 (관리자 #117: the ring kept bare read as forced, and the knot below the pool's middle as a lump): people are already round the
+    // pool on every side when the drone comes — standing, sitting, going down to the water — in small knots with gaps, thinning toward
+    // the edge of the square; the newcomers fan out along the steps from where their stream came in, not into one knot. Each body its
+    // own height, build, lean, spacing (0.6–0.95 m) and pose. Everything chosen here at build time; the motion below is a pure function of t.
+    const r9 = rng(9117), nz = (x, z) => (Math.sin(x * .9 + 1.3) * Math.sin(z * 1.1 - .7) + Math.sin((x - z) * .53 + 2.1)) * .5;
+    const holes = (x, z) => ss(.05, .45, Math.sin(x * .41 + 2.3) * Math.sin(z * .47 - 1.1) + .6 * Math.sin((x + z) * .29 + .7) + .35);   // open ground between the knots
+    const KN = []; for (let i = 0; i < 22; i++) { const th = r9() * 6.283, sr = Math.pow(r9(), 1.3) * (NR + 7), [x, z] = seP(RA(0) + sr * DR, RB(0) + sr * DR, th); KN.push([x, z, 1.1 + r9() * 2.2, .55 + r9() * .55]); }
+    const knot = (x, z) => { let k = 0; for (const [cx, cz, rd, w] of KN) k += w * Math.exp(-((x - cx) ** 2 + (z - cz) ** 2) / (rd * rd)); return k; };
+    const plaza = (x, z) => Math.pow(Math.abs(x) / PLA, 4) + Math.pow(Math.abs(z) / PLB, 4);
+    const corr = (x, z) => { let d = 1e9; for (const S of ALL_ST) for (const [A, B, w] of [[S.Mo, S.En, S.hw * .74 + .35], [S.En, S.W, .75]]) {   // the streams' ways in stay open
+        const ax = B.x - A.x, az = B.z - A.z, u = clamp(((x - A.x) * ax + (z - A.z) * az) / (ax * ax + az * az)); d = Math.min(d, Math.hypot(x - A.x - ax * u, z - A.z - az * u) - w); } return d; };
+    const PG = new Map(), pk = (x, z) => Math.floor(x / 1.2) * 4096 + Math.floor(z / 1.2), room = (x, z, md) => { const cx = Math.floor(x / 1.2), cz = Math.floor(z / 1.2);
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const q of PG.get((cx + a) * 4096 + cz + b) || []) if (Math.hypot(q[0] - x, q[1] - z) < Math.max(md, q[2])) return false; return true; };
+    const put = (x, z, md) => { const k = pk(x, z); (PG.get(k) || PG.set(k, []).get(k)).push([x, z, md]); };
+    let nW9 = 0; const gath = [];
+    for (let i = 0; i < 26000 && gath.length < 190; i++) { const x = (r9() * 2 - 1) * PLA, z = (r9() * 2 - 1) * PLB, sr = ringS(x, z);
+      if (sr < .2 || plaza(x, z) > .8 || corr(x, z) < 0 || STONEP.some(([sx, sz]) => Math.hypot(sx - x, sz - z) < .75)) continue;
+      const base = sr < NR ? lerp(.75, .45, sr / NR) : .42 * Math.exp(-(sr - NR) / 3.2);   // denser near the water, thinning over the square
+      if (r9() > clamp(base * (.1 + 1.4 * knot(x, z)) * holes(x, z))) continue;
+      const md = .6 + r9() * .35; if (!room(x, z, md)) continue; put(x, z, md);
+      const kd = r9(), onStep = sr < NR, mode = onStep && sr > 1.4 && r9() < .2 ? 'down' : r9() < (onStep ? .2 : .14) ? 'sit' : 'stand';
+      const p = { g: true, x, z, mode, kind: mode === 'sit' ? (kd < .62 ? 0 : 1) : kd < .58 ? 0 : kd < .94 ? 1 : 2, ph: r9(), child: kd < .5 && r9() < .07,
+        turn: r9() < .35 ? (r9() - .5) * 2.2 : (r9() - .5) * .4, tS: -1.5 + r9() * 6.2, v: .5 + r9() * .25 };
+      p.yawS = Math.atan2(x, z) + p.turn;
+      if (mode === 'down') { const into = nW9 < 5 && r9() < .5, goal = into ? -1.05 : .25 + r9() * .35; if (into) nW9++; p.water = into;   // down the steps to the water's edge; a few on into the water
+        let lo = 0, hi = 1; for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; if (ringS(x * (1 - m), z * (1 - m)) > goal) lo = m; else hi = m; }
+        p.P1 = V(x * (1 - lo), 0, z * (1 - lo)); p.dist = Math.hypot(p.P1.x - x, p.P1.z - z); p.yawW = Math.atan2(x, z) + p.turn * .15;
+        if (into) { let a2 = 0, b2 = 1; for (let k = 0; k < 24; k++) { const m = (a2 + b2) / 2; if (ringS(lerp(x, p.P1.x, m), lerp(z, p.P1.z, m)) > 0) a2 = m; else b2 = m; } p.rp = V(lerp(x, p.P1.x, a2), 0, lerp(z, p.P1.z, a2));
+          let c0 = 0, c1 = 1; for (let k = 0; k < 24; k++) { const m = (c0 + c1) / 2; if (m * m * (3 - 2 * m) < a2) c0 = m; else c1 = m; } p.tR = p.tS + c0 * p.dist / p.v; } }   // the eased walk crosses the water's edge at tR
+      gath.push(p); }
+    // places for the newcomers on the steps and just above them: loose (0.68–1.0 m apart), with holes, none where the gathered stand
+    const slots = [];
+    for (let i = 0; i < 40000 && slots.length < 1600; i++) { const x = (r9() * 2 - 1) * 19, z = (r9() * 2 - 1) * 16, sr = ringS(x, z);
+      if (sr < .16 || sr > NR + 6 || r9() > .15 + .85 * holes(x + 3.1, z - 1.7)) continue; const md = .68 + r9() * .32; if (!room(x, z, md)) continue; put(x, z, md); slots.push({ x, z, sr, free: true }); }
     const arr = crowd3.filter(p => p.tE < 7.6).sort((a, b) => a.tE - b.tE), wN = new Map();
     for (const p of arr) { const S = p.S, e = streamAt(S, S.L, p.lane); p.En = V(e.x, 0, e.z); const wn = wN.get(p.j) || 0;
       if (wn < NW && S.head < 2.6) { wN.set(p.j, wn + 1); const [x, z] = seP(RA(0) - .8 - .55 * wn, RB(0) - .8 - .55 * wn, S.a + (wn - 1) * .1); p.slot = V(x, 0, z); p.water = true; }   // the first few go on into the water
-      else { let best = null, bc = 1e9; for (const q of slots) { if (!q.free) continue; const c = Math.hypot(q.x - S.W.x, q.z - S.W.z) + 2.1 * nz(q.x, q.z) + .25 * q.sr; if (c < bc) { bc = c; best = q; } }
+      else { // each newcomer makes for his own spot (up to ±70° round the ring from his street, on the steps or just above them), the nearest free place to it
+        const th = S.a + (r9() - .5) * 2.4, sp = Math.pow(r9(), 1.1) * (NR + 4.5), [tx, tz] = seP(RA(0) + sp * DR, RB(0) + sp * DR, th);
+        let best = null, bc = 1e9; for (const q of slots) { if (!q.free) continue; const c = Math.hypot(q.x - tx, q.z - tz) + 1.2 * nz(q.x, q.z) + .2 * Math.hypot(q.x - p.En.x, q.z - p.En.z); if (c < bc) { bc = c; best = q; } }
         if (!best) continue; best.free = false; p.slot = V(best.x, 0, best.z); }
       p.dist = p.En.distanceTo(p.slot); p.yawS = Math.atan2(p.slot.x, p.slot.z) + p.turn;   // standing: facing the water (yaw: the figure faces −z), some turned to a neighbour
       if (p.water) { let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2, q = p.En.clone().lerp(p.slot, m); if (ringS(q.x, q.z) > 0) lo = m; else hi = m; } p.tR = p.tE + lo * p.dist / (p.v * STEPV); p.rp = p.En.clone().lerp(p.slot, lo); } }
+    crowd3.push(...gath);
     // in the water: six pairs (one stands, one is dipped); Peter in the first pair, his indigo cloth
     for (let i = 0; i < 6; i++) { const th = [1.4, -1.85, 1.95, -1.2, -.2, 3.3][i], [x, z] = seP(A0 - 3.7, B0 - 2.75, th), dx = Math.cos(th) * .34, dz = Math.sin(th) * .34;
       crowd3.push({ pair: true, x, z, kind: 0, ph: r(), face: th + Math.PI, body: i ? '#d8ccb0' : '#a58f6f', head: i ? '#c4b08a' : '#3b4f6b' });
@@ -491,16 +538,11 @@ export async function build(W, H) {
   const VAR = [[], [], []]; crowd3.forEach((p, i) => { p.i = i; p.jv = VAR[p.kind].length; VAR[p.kind].push(p);
     p.bodyC = new THREE.Color(p.body || robeTop[(hsh(i, 45) * robeTop.length) | 0]); p.headC = new THREE.Color(p.head || clothTop[(hsh(i, 46) * clothTop.length) | 0]);
     if (!p.pair) { p.bodyC.multiplyScalar(.4 + .22 * hsh(i, 42)); p.headC.multiplyScalar(.3 + .22 * hsh(i, 43)); }   // backlit earth tones; t8: darker head cloths (no rows of pale domes)
-    p.sv = p.child ? V(.72, .64, .72) : V(.82 + .36 * hsh(i, 91), .86 + .28 * hsh(i, 92), .82 + .36 * hsh(i, 93)); p.lean = (hsh(i, 94) - .5) * .14; });   // heights and builds differ; a few children
+    p.sv = p.child ? V(.72, .64, .72) : V(.82 + .36 * hsh(i, 91), .86 + .28 * hsh(i, 92), .82 + .36 * hsh(i, 93)); p.lean = (hsh(i, 94) - .5) * .14;   // heights and builds differ; a few children
+    if (p.mode === 'sit') { p.sv.multiply(V(1.14, .56, 1.14)); p.lean += .16 + .1 * hsh(i, 95); } });   // t9: sitting on the steps and the square — low, hunched, wider
   const BI = [new THREE.InstancedMesh(bodyM2, figM, VAR[0].length), new THREE.InstancedMesh(bodyW, figM, VAR[1].length), new THREE.InstancedMesh(bodyM3, figM, VAR[2].length)];
   const HI = [new THREE.InstancedMesh(headG, figH, VAR[0].length), new THREE.InstancedMesh(veilG, figH, VAR[1].length), new THREE.InstancedMesh(headG, figH, VAR[2].length)];
   for (let v = 0; v < 3; v++) { VAR[v].forEach((p, j) => { BI[v].setColorAt(j, p.bodyC); HI[v].setColorAt(j, p.headC); }); for (const m of [BI[v], HI[v]]) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; pool.add(m); } }
-  // t8 (점검: the round stepped pool read as a stadium): rough fallen stones along the water's edge and here and there on the steps
-  { const r = rng(5151), n = 150, geo = new THREE.DodecahedronGeometry(.3, 0), inst = new THREE.InstancedMesh(geo, pave3, n), m4 = new THREE.Matrix4(); let k = 0;
-    for (let i = 0; i < 900 && k < n; i++) { const th = r() * 6.283, sr = i % 3 ? -.25 + r() * .7 : r() * NR, [x, z] = seP(RA(0) + sr * DR, RB(0) + sr * DR, th);
-      if (ALL_ST.some(S => Math.hypot(S.W.x - x, S.W.z - z) < 2.2 || Math.hypot(S.En.x - x, S.En.z - z) < 2.2)) continue;   // the streams' ways down stay clear
-      const y = sr < 0 ? YW - .12 : groundAt(x, z); m4.compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(r() * .5, r() * 6, r() * .5)), V(.7 + r() * 1.4, .35 + r() * .5, .6 + r() * 1.1)); inst.setMatrixAt(k++, m4); }
-    inst.count = k; inst.castShadow = inst.receiveShadow = true; pool.add(inst); }
   const DIPS = [0, 1, 2, 3, 4, 5, 0].map((p, i) => [p, .6 + i * .9]);   // which pair dips, seconds after the cut
   let ARR = 0;
   const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e4 = new THREE.Euler(), one = V(1, 1, 1), RIPS = [];
@@ -511,6 +553,13 @@ export async function build(W, H) {
         if (p.dip != null) { let dip = 0; for (const [pi, dt] of DIPS) if (pi === p.dip) { const u = (tau - dt) / 1.25; if (u > 0 && u < 1) dip = Math.sin(Math.PI * u) * ss(0, .25, u) * ss(1, .75, u) * 1.15; if (tau > dt + .35) RIPS.push([x, z, T.c2 + dt + .35, 1]); }
           y -= dip * .9; }
         m4.compose(V(x, y, z), q4.setFromEuler(e4.set(0, yaw, 0)), one); BI[p.kind].setMatrixAt(p.jv, m4); HI[p.kind].setMatrixAt(p.jv, m4); continue; }
+      if (p.g) { x = p.x; z = p.z; yaw = p.yawS + Math.sin(t * .3 + p.ph * 9) * .07;
+        if (p.mode === 'down') { const k = clamp((tau - p.tS) * p.v / p.dist), kk = k * k * (3 - 2 * k), wk = ss(0, .06, k) * (1 - ss(.94, 1, k));
+          x = lerp(p.x, p.P1.x, kk); z = lerp(p.z, p.P1.z, kk); yaw = angL(yaw, p.yawW, wk); walk = wk;
+          if (p.water && tau > p.tR) RIPS.push([p.rp.x, p.rp.z, T.c2 + p.tR, .7]); }
+        y = groundAt(x, z); if (y < YW - .2) y = YF + .05;
+        const sw = walk * Math.sin(t * 4.8 + p.ph * 6.283) * .03, bob = walk * Math.abs(Math.sin(t * 4.8 + p.ph * 6.283)) * .02;
+        m4.compose(V(x, y + bob, z), q4.setFromEuler(e4.set(p.lean - walk * .04, yaw, sw, 'YXZ')), p.sv); BI[p.kind].setMatrixAt(p.jv, m4); HI[p.kind].setMatrixAt(p.jv, m4); continue; }
       const S = p.S, s = p.s0 + p.v * tau;
       if (s <= S.L || !p.slot) { const o = streamAt(S, Math.min(s, S.L), p.lane); x = o.x; z = o.z; yaw = Math.atan2(-o.dx, -o.dz) + Math.sin(t * .7 + p.ph * 9) * .06; walk = 1; }
       else { arrived++; const d = (s - S.L) * STEPV, k = p.dist > 1e-3 ? Math.min(1, d / p.dist) : 1, dx = p.slot.x - p.En.x, dz = p.slot.z - p.En.z;
@@ -657,14 +706,15 @@ export async function build(W, H) {
   // 관리자 #114 승인 (2026-12-03): the council lock (sun 15°) gives way to 11° for this drone shot only (P4); the opening shot keeps its own sun
   const SUNH = (() => { const h = SDW.clone().negate().applyAxisAngle(V(0, 1, 0), 8 * D2R); h.y = 0; h.normalize(); const el = 11 * D2R; return V(h.x * Math.cos(el), Math.sin(el), h.z * Math.cos(el)); })(), SUNP = HAZE ? SUNH : SUN3;
   const angDir = (yaw, pit) => V(Math.sin(yaw) * Math.cos(pit), -Math.sin(pit), Math.cos(yaw) * Math.cos(pit));
+  const sst = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * k * (k * (k * 6 - 15) + 10); };   // t9: smootherstep (no jolt of acceleration at either end)
   function P4C(t, T) { const [r0, r1] = T.rise, R = r1 - r0, eR0 = E_END + V4 * R / 2;
-    const tau = clamp(t - r0, 0, R), e = t < r0 ? eR0 + V4 * (r0 - t) : eR0 - V4 * (tau - tau * tau / (2 * R));   // 7 m/s, easing to 0 over the rise
+    const tau = clamp(t - r0, 0, R), e = t < r0 ? eR0 + V4 * (r0 - t) : eR0 - V4 * (tau - tau * tau / (2 * R));   // 4.5 m/s, easing to 0 over the rise
     const S = SMW.clone().addScaledVector(SDW, e); S.y = H4;
     const uL = (t - T.land) / (T.end - T.land), pitL = (PITL + 2.5 * uL) * D2R, yawL = 4 * uL * D2R, DL = LR4 / Math.cos(pitL);   // crane up + orbit (linear: no start/stop)
     const L = TG4.clone().add(V(Math.sin(yawL) * Math.cos(pitL) * DL, Math.sin(pitL) * DL, Math.cos(yawL) * Math.cos(pitL) * DL));
-    const k = ss(r0, r1, t), c = S.clone().lerp(L, k);
+    const k = sst(r0, r1, t), kd = sst(r0 + .3, r1 + .2, t), c = S.clone().lerp(L, k);   // t9: the tilt follows the climb a little behind
     const yS = Math.atan2(-SDW.x, -SDW.z), dL = TG4.clone().sub(L).normalize(), yLk = Math.atan2(dL.x, dL.z), pLk = Math.asin(-dL.y);
-    const dy = Math.atan2(Math.sin(yLk - yS), Math.cos(yLk - yS)), dir = angDir(yS + dy * k, lerp(PIT4 * D2R, pLk, k));
+    const dy = Math.atan2(Math.sin(yLk - yS), Math.cos(yLk - yS)), dir = angDir(yS + dy * kd, lerp(PIT4 * D2R, pLk, kd));
     return { c, l: c.clone().add(dir), fov: lerp(FOV4, vert ? FOVL : 26, k), k, S, L }; }
   // the shadow map follows the lens (texel-snapped in light space: no crawl on the shadow edges)
   function shadowSnap(c, half, dir) { const f = dir.clone().normalize(), r = V().crossVectors(V(0, 1, 0), f).normalize(), u = V().crossVectors(f, r), tx = 2 * half / 4096;
@@ -676,15 +726,15 @@ export async function build(W, H) {
     const a = film.atmos; a.color.set('#d8a878').multiplyScalar(lerp(.64, .78, k)); a.colorUp.set('#d8c0a0').multiplyScalar(lerp(.58, .74, k)); a.density = lerp(.0026, .0068, k); a.falloff = lerp(.012, .03, k); a.base = 0; a.start = lerp(30, 12, k); a.scatter = .8; a.anisotropy = .7; a.phaseMix = .8; a.max = 2000;
     hemi.color.set('#a8b0c4'); hemi.groundColor.set('#6a5038'); hemi.intensity = lerp(.62, .3, k); sunL.color.set('#ffd29a'); sunL.intensity = lerp(4.2, 4.6, warm);   // skim: more sky fill on the backlit sides (mean 52 → ~75)
     SK.sunColor.value.set('#fff1d4').multiplyScalar(18); SK.sunGlow.value.set('#ffc583').multiplyScalar(1.4); sunLamp.power = 0; frontLamp.power = 0; doorLamps.forEach(d => d.power = 0);
-    LU.uRimC.value.set('#ffc078').multiplyScalar(lerp(1.0, 1.4, k)); LU.uFront.value = 1e4; LU.uShade.value = 1; LU.uEdgeK.value = 0; waterU.uWarm.value = .25 + .55 * warm;   // the thin gold rim, stronger while the figures are near
+    LU.uRimC.value.set('#ffc078').multiplyScalar(lerp(1.0, 1.4, k)); LU.uFront.value = 1e4; LU.uShade.value = 1; LU.uEdgeK.value = 0; waterU.uWarm.value = .25 + .55 * warm; waterU.uRefl.value = HAZE ? 1 : 0;   // the thin gold rim, stronger while the figures are near
     const L = film.look; L.exposure = lerp(1.1, 1.22, warm) * lerp(1.9, 1.14, k); L.saturation = 1.06; L.contrast = 1.1; L.shadowTint.set('#d4d0e4'); L.highTint.set('#fff2dc'); L.vignette = .3;   // skim: +90 % exposure, the aerial +14 % (t4: the crowd massed on the near side darkened the frame) (t2: +38 → +90 with the sun moved to the side), eased out over the rise
     setCam(q.c, q.l, q.fov); film.dofCfg.focus = lerp(14, q.c.distanceTo(PO), k); film.dofCfg.aperture = lerp(.35, .12, k); film.dofCfg.maxCoc = 8;
     if (HAZE) hazeLight(t, T, q, k, warm);
     setCrowd3(t, T); poseDroneMen(t, T); motes.visible = false; }
   // (나) the light: thick warm air low over the city (height fog + the drifting layer), the sun's glow in it, almost no sky fill —
   // people and walls toward the lens become dark shapes, edged where the light comes past them
-  function hazeLight(t, T, q, k, warm) { const a = film.atmos; a.color.set('#f0c890').multiplyScalar(1.05); a.colorUp.set('#f4dcb4').multiplyScalar(1.0); a.density = lerp(.012, .006, k); a.falloff = lerp(.07, .035, k);   /* t8 (점검 MINOR 9–12.5: low contrast, read as a still): less air between the lens and the near figures */ a.start = 2; a.scatter = 1.2; a.anisotropy = .85; a.phaseMix = .9; a.max = 6000;
-    film.cloud = HCLOUD; HCLOUD.density = lerp(.026, .007, k); HCLOUD.top = lerp(4.5, 3.2, k); sunLamp.power = 1400; hemi.intensity = .14; sunL.intensity = 5.2; LU.uRimC.value.set('#ffc078').multiplyScalar(lerp(2.7, 2.1, k));   // t8: the haze layer thins as the lens rises — the pool and the streams must read
+  function hazeLight(t, T, q, k, warm) { const a = film.atmos; a.color.set('#f0c890').multiplyScalar(1.05); a.colorUp.set('#f4dcb4').multiplyScalar(1.0); a.density = lerp(.012, .0085, k); a.falloff = lerp(.07, .035, k);   /* t8 (점검 MINOR 9–12.5: low contrast, read as a still): less air between the lens and the near figures */ a.start = lerp(2, 52, k);   /* t9 (관리자 #117: the pool lay under the haze): the air thickens only beyond ≈ 52 m of the lens — the pool and its ring clear, the city beyond still in the haze */ a.scatter = 1.2; a.anisotropy = .85; a.phaseMix = .9; a.max = 6000;
+    film.cloud = HCLOUD; HCLOUD.density = lerp(.026, .003, k); HCLOUD.top = lerp(4.5, 3.2, k); sunLamp.power = 1400; hemi.intensity = .14; sunL.intensity = 5.2; LU.uRimC.value.set('#ffc078').multiplyScalar(lerp(2.7, 2.1, k));   // t8: the haze layer thins as the lens rises — the pool and the streams must read
     SK.horizon.value.set('#ffe2b0').multiplyScalar(1.9); SK.mid.value.set('#f6d4a0').multiplyScalar(1.3); SK.sunGlow.value.set('#ffc583').multiplyScalar(2.4);
     const L = film.look; L.exposure = lerp(1.05, 1.0, k); L.contrast = lerp(1.26, 1.2, k); L.saturation = .96; L.vignette = .36; film.dofCfg.aperture = lerp(.25, .1, k); }
   function poseDroneMen(t, T) { const side = V(SDW.z, 0, -SDW.x);
@@ -749,7 +799,7 @@ export async function build(W, H) {
   function probe(t, T) { const nm = shotAt(t, T)[0]; STAGE[nm](t, T); cam.updateMatrixWorld(); const d = V(); cam.getWorldDirection(d);
     let em = 0; if (nm !== 'p4') for (let i = 0; i < NMO; i++) em += moA[i] > .05 ? 1 : 0;
     const out = { shot: nm, p: cam.position.toArray(), d: d.toArray(), fov: cam.fov, emit: em, front: LU.uFront.value };
-    if (nm === 'p4') { out.arrived = ARR; out.people = crowd3.length + droneMen.length; out.pitch = Math.asin(-d.y) / D2R; out.k = P4C(t, T).k; }
+    if (nm === 'p4') { out.arrived = ARR; out.people = crowd3.length + droneMen.length; out.gathered = crowd3.filter(p => p.g).length; out.modes = ['stand', 'sit', 'down'].map(m => crowd3.filter(p => p.g && p.mode === m).length).join('/'); out.intoWater = crowd3.filter(p => p.g && p.water).length; out.pitch = Math.asin(-d.y) / D2R; out.k = P4C(t, T).k; }
     if (nm === 'p3' || nm === 'op') { out.h = cam.position.y; PT.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(PT), a = project(V((bb.min.x + bb.max.x) / 2, bb.min.y, (bb.min.z + bb.max.z) / 2)), b = project(V((bb.min.x + bb.max.x) / 2, bb.max.y, (bb.min.z + bb.max.z) / 2));
       if (a && b) out.peter = { x: Math.round(b[0]), y0: Math.round(b[1]), y1: Math.round(a[1]), pct: +((a[1] - b[1]) / H * 100).toFixed(2) };
       if (SUNOP && nm === 'op') out.sun = project(cam.position.clone().addScaledVector(SUNOP, 1500))?.map(Math.round); }

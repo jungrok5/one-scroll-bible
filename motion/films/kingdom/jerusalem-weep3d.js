@@ -63,9 +63,9 @@ export function beats(B) {
   T.turn = [T.sw, T.sw + 6.87]; T.turnH = .12;
   T.gold = [B.N136, B.N136 + 3.0];
   T.door0 = B.N136 + 1.2; T.doorDt = 1.25;
-  T.walker = [B.N136 + 3.6, B.N136 + 7.0];     // v15: the man goes in at a lit door a little earlier (on 「돌아오는」), before He sets off
-  // v15 (owner-approved review of v14): He sets off down the road as N136 ends, so on N137 「그분은 그 성으로 들어가셨습니다」 He passes
-  // through the gate and comes up the lamp-lit street toward us, between lit doors, before the end's dark
+  T.walker = [B.N136 + 5.0, B.N136 + 8.4];
+  // v16 (owner #120: v14 back, two fixes): He stands on the slope beside the gate (not in its arch); He sets off as N136 ends (「나라였습니다」),
+  // so on N137 He comes down the road, through the gate and into the lamp-lit street toward us before the end's dark
   T.jWalk = B.N137 - 1.8;
   T.cuts = [B.N133, T.n134b, T.sw];
   T.names = ['JA', 'JB', 'JC'];
@@ -1120,25 +1120,29 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   const JO = V(5200, 0, 0), JCOBJ = [];
   const addJ = o => { S.add(o); o.traverse(m => m.layers.set(LJ)); JCOBJ.push(o); return o; };
   // ---- the land: f = east from the wall's line, l = right (south) when facing east; the city rises west to the upper city
-  // v15 (review of v14: the big bright arch round him read as a shrine, his feet were never on ground): the lens now stands high on a roof of
-  // the upper city (25 m) and looks DOWN over the lower city, which falls east to a low dark gate in a low wall (the gate's ground G0); outside,
-  // a short scarp under the wall, then the open slope where He stands on the road, the ground round his feet seen over the wall
-  const G0 = -8, GATEL = -2, WALLD = 3.6;   // the gate's ground, its line (l), the wall's thickness
-  const RDJ = [[GATEL, -40], [GATEL, -2], [GATEL, 2], [GATEL, 8.4], [GATEL + .7, 10.6], [GATEL + 4.5, 17], [GATEL + 11, 23], [GATEL + 5, 33], [GATEL + 14, 47], [GATEL + 15.5, 64], [19, 96], [29, 140], [24, 196], [4, 250], [-22, 312], [-34, 390], [-30, 470], [-24, 560], [-20, 760]];   // the road [l, f]
+  // v16 (owner #120): the gate's floor is raised (YG: the upper city's street runs in through it); outside, a short knoll by the gate (its
+  // ground SHH) where He stands on the road beside the gate, His feet seen above the battlements; the road comes down it diagonally into the
+  // gate, and from His place zigzags up the Mount away from the arch (the old road ran straight up behind the arch and read as a beam)
+  const YG = 9.9, SHH = 12.9, JS = { f: 8.2, l: 16.6 };
+  const RDJ = [[8.4, -14], [8.4, -2.4], [8.7, -1.2], [9.1, 1.4], [10.4, 5.6], [13.4, 7.4], [JS.l, JS.f], [21, 13], [24.5, 24], [23, 40], [19.5, 62], [19, 96], [29, 140], [24, 196], [4, 250], [-22, 312], [-34, 390], [-30, 470], [-24, 560], [-20, 760]];   // the road [l, f]
   const roadDJ = (f, l) => { let d = 1e9; for (let i = 1; i < RDJ.length; i++) { const [al, af] = RDJ[i - 1], [bl, bf] = RDJ[i], dl = bl - al, df = bf - af, k = clamp(((l - al) * dl + (f - af) * df) / (dl * dl + df * df)); d = Math.min(d, Math.hypot(l - al - dl * k, f - af - df * k)); } return d; };
   const hJb = (f, l) => { const n = noise1(f * .021 + l * .013, 41) + .45 * noise1(f * .07 - l * .05, 43);
-    if (f < 0) return G0 + 17 * ss(-5, -88, f) + 8 * ss(-75, -150, f) + 5 * ss(-170, -320, f) + .3 * n * ss(-3, -12, f) + 3 * ss(160, 420, Math.abs(l)) * ss(-20, -200, f);
+    if (f < 0) return 8 * ss(-20, -110, f) + 5 * ss(-170, -320, f) + .3 * n * ss(-3, -12, f) + 3 * ss(160, 420, Math.abs(l)) * ss(-20, -200, f);
     const g = Math.max(0, f - 24), rise = 100 * (1 - Math.exp(-g / 240)) - 34 * ss(560, 900, f);
     const sh = (10 * noise1(l * .006 + 3.1, 47) + 14 * ss(160, 520, Math.abs(l))) * ss(60, 420, f);
-    return G0 + 5.2 * ss(1.5, 9, f) + 15 * ss(6, 40, f) + rise + sh + 1.4 * n * ss(30, 80, f); };
+    const y0 = 2 + 9 * ss(4, 30, f) + rise + sh + 1.4 * n * ss(30, 80, f), kw = 1 - ss(10, 22, Math.abs(l - 13)); if (kw <= 0) return y0;
+    const yk = YG + (SHH - YG) * ss(.8, 8.5, f) + .3 * clamp(f - 7, 0, 13) * ss(6, 12, f) + .3 * n * ss(3, 12, f), hk = clamp(.5 + .5 * (y0 - yk) / 1.5);
+    return lerp(y0, lerp(yk, y0, hk) + 1.5 * hk * (1 - hk), kw); };   // v16: the knoll by the gate (a smooth max with the slope)
   const hJ = (f, l) => { const y = hJb(f, l); if (f < 30) return y;
     const k = ss(34, 62, f) * (1 - ss(520, 600, f)) * ss(4, 24, roadDJ(f, l)) * (1 - .6 * ss(200, 420, Math.abs(l))), Hs = 3.2, x = y / Hs, fx = x - Math.floor(x);
     return y + ((Math.floor(x) + ss(.7, 1, fx)) * Hs - y) * k * .85 - .5 * k; };   // terraces: level treads, steep dry-stone risers (not on the road)
   const at = (f, l, y = null) => V(JO.x - l, y ?? hJ(f, l), JO.z + f);
+  const PLAT = { f0: -17, f1: .8, l0: 3.95, l1: 13.4 };   // v16: the gate's floor and the street inside it (level at YG)
+  const hW = (f, l) => (f <= PLAT.f1 && f >= PLAT.f0 && l > PLAT.l0 && l < PLAT.l1) ? YG : hJ(f, l);
   const DFJ = V(0, 0, 1), RFJ = V(-1, 0, 0);
   // ---- the shade of the western hills on every lit material of the set (and on him and the roof people): the sun's direct light is cut
   //      below a soft line e(f) = uShY + uShS·f (+8 m over the city), its edge broken by noise
-  const SHU = { uShOn: { value: 0 }, uShY: { value: -10 }, uShW: { value: 4.5 }, uShS: { value: .06 }, uShZ: { value: JO.z } };
+  const SHU = { uShOn: { value: 0 }, uShY: { value: 12.5 }, uShW: { value: 4.5 }, uShS: { value: .06 }, uShZ: { value: JO.z } };
   const shadeLine = (m, key) => { const prev = m.onBeforeCompile, pk = m.customProgramCacheKey && m.customProgramCacheKey !== THREE.Material.prototype.customProgramCacheKey ? m.customProgramCacheKey.bind(m) : null;
     m.onBeforeCompile = (sh, r) => { if (prev) prev.call(m, sh, r); Object.assign(sh.uniforms, SHU);
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSW;').replace('#include <project_vertex>', `#include <project_vertex>
@@ -1151,7 +1155,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
         uniform float uShOn, uShY, uShW, uShS, uShZ; varying vec3 vSW;
         float shh(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
         float shv(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2. * f); return mix(mix(shh(i), shh(i + vec2(1, 0)), u.x), mix(shh(i + vec2(0, 1)), shh(i + vec2(1, 1)), u.x), u.y); }
-        float litK(){ float f = vSW.z - uShZ, e = uShY + uShS * max(f, 0.) + 40. * (1. - smoothstep(-3., 0., f)) + 17. * (1. - smoothstep(3.5, 7., f)) + 5. * (shv(vSW.xz * .03) - .5) + 2. * (shv(vSW.xz * .11) - .5);   // v15: the city and the wall in the hills' shade, the scarp too; the slope above lit
+        float litK(){ float f = vSW.z - uShZ, e = uShY + uShS * max(f, 0.) + 8. * (1. - smoothstep(-8., 0., f)) + 13. * (1. - smoothstep(4., 7., f)) + 5. * (shv(vSW.xz * .03) - .5) + 2. * (shv(vSW.xz * .11) - .5);
           return mix(1., smoothstep(e - uShW, e + uShW, vSW.y), uShOn); }`)
         .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', 'getDirectionalLightInfo( directionalLight, directLight ); directLight.color *= litK();')); };   // (the chunk is expanded here: onBeforeCompile sees #include lines)
     m.customProgramCacheKey = () => (pk ? pk() : key) + '+sl'; m.needsUpdate = true; return m; };
@@ -1164,7 +1168,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;').replace('#include <project_vertex>', '#include <project_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.)).xyz; vWN = normalize(mat3(modelMatrix) * objectNormal);');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vWP; varying vec3 vWN; uniform vec2 uRdJ[${RDJ.length}]; uniform vec2 uJO; uniform vec3 uDuskJ;\n` + hashGLSL + `
         float roadJ(vec2 p){ float d = 1e9; for (int i = 1; i < ${RDJ.length}; i++){ vec2 a = uRdJ[i - 1], b = uRdJ[i], ab = b - a; float k = clamp(dot(p - a, ab) / dot(ab, ab), 0., 1.); d = min(d, length(p - a - ab * k)); } return d; }`)
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * uDuskJ * smoothstep(-1., 5., vWP.z - uJO.y);')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n { float fq = vWP.z - uJO.y; totalEmissiveRadiance += diffuseColor.rgb * uDuskJ * mix(.3, 1., smoothstep(22., 70., fq)); }')   // v16: the near ground (knoll, gate, street) keeps less of the western sky — it reads as ground, darker than the far slope
         .replace('#include <map_fragment>', `#include <map_fragment>
           { vec2 lf = vec2(uJO.x - vWP.x, vWP.z - uJO.y), q = vWP.xz; vec3 N = normalize(vWN);
             float n = fb(q * .045), f = fb(q * .6), g = fb(q * 2.7 + 3.);
@@ -1174,10 +1178,15 @@ tidyCloth(J);   // the tied head cloth (fix 2)
             c *= mix(.82, 1.1, n) * mix(.9, 1.06, f) * mix(.94, 1.04, g);
             float rd = roadJ(lf), road = 1. - smoothstep(1.0, 1.9, rd);
             { float fy = fract(vWP.y / 3.2), tk = smoothstep(34., 62., lf.y) * (1. - smoothstep(520., 600., lf.y)) * smoothstep(4., 24., rd);
-              c = mix(c, vec3(.74, .63, .47) * mix(.9, 1.1, g), smoothstep(.7, .78, fy) * (1. - smoothstep(.96, 1., fy)) * tk * (.13 + .1 * fb(q * .2 + 5.)));   // the risers' dry stone (v15: fainter — at dusk they read as stripes)
-              c *= 1. - .06 * tk * (smoothstep(.0, .03, fy) * (1. - smoothstep(.06, .16, fy))); }                                  // a dark line at each riser's foot
-            c = mix(c, vec3(.76, .66, .5) * mix(.92, 1.04, f), road * mix(.42, .08, smoothstep(12., 30., lf.y)) * (.75 + .25 * fb(q * .25 + 9.)));   // v15: the road plain earth beyond his place (at dusk the pale strip read as a beam of light)
+              c = mix(c, vec3(.74, .63, .47) * mix(.9, 1.1, g), smoothstep(.7, .78, fy) * (1. - smoothstep(.96, 1., fy)) * tk * (.32 + .2 * fb(q * .2 + 5.)));   // the risers' dry stone
+              c *= 1. - .14 * tk * (smoothstep(.0, .03, fy) * (1. - smoothstep(.06, .16, fy))); }                                  // a dark line at each riser's foot
+            c = mix(c, vec3(.8, .7, .53) * mix(.92, 1.04, f), road * .75 * (1. - .92 * smoothstep(12., 30., lf.y)));   // v16: up the hill the road is only a trace (its pale band seen down the slope read as a sourceless beam)   // v14: the pale road softer up the hill (seen end-on behind him it read as a beam); near the gate the lamps light it
             c = mix(c, vec3(.42, .36, .3) * mix(.85, 1.1, n), 1. - smoothstep(-3., -1., lf.y));
+            { float rq = roadJ(lf), st = (1. - smoothstep(1.5, 2.3, rq)) * smoothstep(.6, 1.1, lf.y) * (1. - smoothstep(6.4, 7.2, lf.y)), sp = fract((lf.y - .8) / .48);   // v16: the stone steps down to the gate (treads light, risers dark)
+              c *= 1. - st * (.42 * smoothstep(.6, .68, sp) * (1. - smoothstep(.92, 1., sp)) - .1 * (1. - smoothstep(.1, .5, sp)));
+              vec2 sl = vec2(lf.x / 1.05 + .5 * floor(lf.y / .72), lf.y / .72), fs = fract(sl), wj = fwidth(sl);   // the gate's floor and the street: paving slabs, dark joints
+              float jn = max(1. - smoothstep(0., 1.5 * wj.x + .05, min(fs.x, 1. - fs.x)), 1. - smoothstep(0., 1.5 * wj.y + .06, min(fs.y, 1. - fs.y)));
+              c *= 1. - (1. - smoothstep(.6, 1.2, lf.y)) * (.38 * jn + .16 * hh(floor(sl))); }
             diffuseColor.rgb = c; }`); };
     m.customProgramCacheKey = () => 'jc-ground'; return shadeLine(m, 'jc-ground'); })();
   const gridGeo = (nx, nz, fn) => { const pos = new Float32Array((nx + 1) * (nz + 1) * 3), idx = new Uint32Array(nx * nz * 6); let n = 0;
@@ -1187,57 +1196,58 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   const NEARB = [-400, 400, -320, 720], dIn = (f, l) => Math.min(l - NEARB[0], NEARB[1] - l, f - NEARB[2], NEARB[3] - f);
   { const tn = new THREE.Mesh(gridGeo(320, 416, (u, v) => { const l = lerp(NEARB[0], NEARB[1], u), f = lerp(NEARB[2], NEARB[3], v); return at(f, l, hJ(f, l) - 1.5 * (1 - ss(0, 30, dIn(f, l)))); }), jGroundM);
     const tf = new THREE.Mesh(gridGeo(208, 208, (u, v) => { const l = lerp(-2600, 2600, u), f = lerp(-2200, 3000, v); return at(f, l, hJ(f, l) - 1.5 - 1.5 * ss(0, 30, dIn(f, l))); }), jGroundM);
-    tn.receiveShadow = tf.receiveShadow = true; tn.castShadow = false;   // v15: the land casts no sun shadow (the high upper city laid its shadow over the gate and his slope with a ruler-straight edge — the hills' shade is litK's)
-    addJ(tn); addJ(tf); }
+    tn.receiveShadow = tf.receiveShadow = true; tn.castShadow = true; tn.userData.sunCast = true; addJ(tn); addJ(tf); }
   // ---- olive groves on the terraces: dark grey-green crowns on short twisted trunks, in groves with gaps; none on the road, none round
   //      his place and the stretch he walks (a clear bright patch: his small figure reads on its own)
-  const JST = { f: 10.4, l: GATEL + .64 }, TREEJM = [];   // v15: his place — on the road where it tops the scarp, the ground round his feet seen over the wall
-  // v15: the shade's base line under his feet (the slope round him in the gold); the city, the wall and the scarp in the hills' shade (litK)
-  const SHB = -10;
+  const JST = { f: 31, l: 9.2 }, TREEJM = [];
+  // v14: the shade's base line lower (the slope round his place in the gold), and a bump over the wall and the gate (+13 m to f 7, gone by f 16):
+  // the gate stands in the city's shade, the arch frames the lit slope
+  const SHB = 9.5;   // v14: nearer the gate (seen through its arch), so he is inside it before the end
   { const r = rng(7373), pts = [];
-    for (let n = 0; n < 60000 && pts.length < 3400; n++) { const f = 13 + Math.pow(r(), 1.25) * 583, l = (r() - .5) * 900;   // v15: from just above his place (the open slope round Him kept clear)
-      if (roadDJ(f, l) < 4.5) continue; if (Math.hypot((f - JST.f) * .9, l - JST.l) < 14) continue;
+    for (let n = 0; n < 60000 && pts.length < 3400; n++) { const f = 26 + Math.pow(r(), 1.25) * 570, l = (r() - .5) * 900;
+      if (roadDJ(f, l) < 4.5) continue; if (Math.hypot((f - JS.f) * .9, l - JS.l) < 11) continue;
       const gr = noise1(f * .012 + 4.1, 51) * .5 + noise1(l * .011 - 2.3, 53) * .5 + .5 * noise1(f * .03 + l * .027, 57);
       if (gr < -.15 || r() > .5 + .45 * ss(-.15, .45, gr)) continue; pts.push([f, l, 3.8 + r() * 2.6]); }
     const tg = new THREE.CylinderGeometry(.22, .4, 1, 6); tg.translate(0, .5, 0);
-    const cg = new THREE.IcosahedronGeometry(1, 2); { const pp = cg.attributes.position, vc = new Float32Array(pp.count * 3); for (let k = 0; k < pp.count; k++) { const x = pp.getX(k), y = pp.getY(k), z = pp.getZ(k), f = 1 + .22 * Math.sin(x * 7.1 + y * 3.3) * Math.sin(z * 6.3 - x * 2.1) + .12 * Math.sin(y * 13 + z * 11); pp.setXYZ(k, x * f, y * f * .9, z * f);
-      const sh = (.5 + .5 * ss(-.9, .8, y)) * (.88 + .12 * Math.sin(x * 9.1 + z * 7.7)); vc.set([sh, sh * .98, sh * .95], k * 3); } cg.setAttribute('color', new THREE.BufferAttribute(vc, 3)); cg.computeVertexNormals(); }   // v14: ragged crowns; v15: each crown dark under, light on top (at dusk they read as flat lilac cut-outs)
-    const leafJ = shadeLine(K.std('#6e7660', { roughness: .95, vertexColors: true }), 'jleaf'), trunkJ = shadeLine(K.std('#3a3026', { roughness: .95 }), 'jtrunk'); TREEJM.push(leafJ, trunkJ);
+    const cg = new THREE.IcosahedronGeometry(1, 2); { const pp = cg.attributes.position; for (let k = 0; k < pp.count; k++) { const x = pp.getX(k), y = pp.getY(k), z = pp.getZ(k), f = 1 + .22 * Math.sin(x * 7.1 + y * 3.3) * Math.sin(z * 6.3 - x * 2.1) + .12 * Math.sin(y * 13 + z * 11); pp.setXYZ(k, x * f, y * f * .9, z * f); } cg.computeVertexNormals(); }   // v14: ragged crowns
+    const leafJ = shadeLine(K.std('#6e7660', { roughness: .95 }), 'jleaf'), trunkJ = shadeLine(K.std('#3a3026', { roughness: .95 }), 'jtrunk'); TREEJM.push(leafJ, trunkJ);
     const ti = new THREE.InstancedMesh(tg, trunkJ, pts.length), ci = new THREE.InstancedMesh(cg, leafJ, pts.length * 6), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
     pts.forEach(([f, l, h], i) => { const p = at(f, l); p.y -= .2; ti.setMatrixAt(i, m4.compose(p, q.setFromEuler(new THREE.Euler((r() - .5) * .45, 0, (r() - .5) * .45)), V(1.2, h * .36, 1.2)));   // olives: a short thick trunk, a broad low ragged crown
       for (let k = 0; k < 6; k++) { const a = r() * 6.283, rr = (.15 + r() * .85) * h * .48; ci.setMatrixAt(i * 6 + k, m4.compose(V(p.x + Math.cos(a) * rr, p.y + h * (.42 + r() * .3), p.z + Math.sin(a) * rr), q.setFromEuler(new THREE.Euler(r(), r() * 3, r())), V(1.5, .7, 1.3).multiplyScalar((.65 + r() * .7) * h / 5)));
         c.setHSL(.19 + r() * .06, .07 + r() * .07, .4 + r() * .1); ci.setColorAt(i * 6 + k, c); } });   // v14: the olive's silver-green, lighter
-    ti.castShadow = ci.castShadow = ti.receiveShadow = ci.receiveShadow = true; ti.userData.sunCast = ci.userData.sunCast = true; addJ(ti); addJ(ci);
-    // v15: at dusk the crowns take the twilight through their own colour (dark under, light on top) — a flat tint made lilac paper cut-outs
-    { const prev = leafJ.onBeforeCompile, pk = leafJ.customProgramCacheKey.bind(leafJ); leafJ.onBeforeCompile = (sh, rr) => { prev.call(leafJ, sh, rr); sh.uniforms.uDuskL = jgU.uDuskJ;
-        sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uDuskL;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * uDuskL * 1.9;'); };
-      leafJ.customProgramCacheKey = () => pk() + '+dk'; } }
-  // v15: stones and low scrub on the open slope round his place and above it (the gold slope was one flat colour; at dusk they keep its form)
-  { const r = rng(5151), n = 170, g = new THREE.IcosahedronGeometry(1, 1), pp = g.attributes.position; for (let k = 0; k < pp.count; k++) { const f = 1 + .3 * Math.sin(pp.getX(k) * 5 + pp.getZ(k) * 3); pp.setXYZ(k, pp.getX(k) * f, Math.max(-.2, pp.getY(k)) * f, pp.getZ(k) * f); } g.computeVertexNormals();
-    const sm = shadeLine(K.std('#8a7a62', { roughness: 1 }), 'jstone'), inst = new THREE.InstancedMesh(g, sm, n), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color(); TREEJM.push(sm);
-    for (let i = 0; i < n; i++) { let f, l, tries = 0; do { f = 10.5 + Math.pow(r(), 1.4) * 90; l = (r() - .5) * 110; tries++; } while ((roadDJ(f, l) < 2.6 || Math.hypot(f - JST.f, l - JST.l) < 3.2) && tries < 50);
-      const shrub = r() < .3, sz = shrub ? .3 + r() * .3 : .16 + r() * r() * .5; q.setFromEuler(new THREE.Euler(0, r() * 6, 0));
-      inst.setMatrixAt(i, m4.compose(at(f, l, hJ(f, l) - .05), q, shrub ? V(sz * 1.5, sz * .8, sz * 1.3) : V(sz * (1 + r() * .4), sz * (.5 + r() * .3), sz)));
-      if (shrub) c.setHSL(.17 + r() * .06, .12 + r() * .08, .36 + r() * .08); else c.setHSL(.08 + r() * .04, .1 + r() * .08, .55 + r() * .12); inst.setColorAt(i, c); }
-    inst.castShadow = inst.receiveShadow = true; inst.userData.sunCast = true; addJ(inst); }
-  // ---- the east wall (the same city: stone courses, a toothed top, towers) — v15 (review of v14: the big bright arch round him read as a
-  //      shrine): LOW (5.2 m to the wall-walk, the battlements on its outer edge) and the gate a plain low dark door cut through it under a
-  //      stone lintel (no towers, no arch over it), off to the left of the frame; a clay lamp burns in its passage and two on its inner face
+    ti.castShadow = ci.castShadow = ti.receiveShadow = ci.receiveShadow = true; ti.userData.sunCast = ci.userData.sunCast = true; addJ(ti); addJ(ci); }
+  // ---- the east wall (the same city: stone courses, a toothed top, towers), and the gate with its two towers and lamps
   const jStone = shadeLine(wallM('#cfb690', 'jw'), 'jw'), jStone2 = shadeLine(wallM('#bea47e', 'jw2'), 'jw2'), jHouse = shadeLine(wallM('#d2bc98', 'jh'), 'jh'), jHouse2 = shadeLine(wallM('#c2a682', 'jh2'), 'jh2');
   const jDark = K.std('#120d0a', { roughness: 1 });
-  const WTOP = G0 + 5.2, PW = 3.4, PH = 4.2, TOWERL = []; for (let k = -8; k <= 9; k++) TOWERL.push(GATEL + k * 44 + 10);
+  const GATEL = 8, GTW = [GATEL - 7.6, GATEL + 7.6], GR = 13.05, TOWERL = []; for (let k = -8; k <= 9; k++) if (k) TOWERL.push(GATEL + k * 44);
   const MER = [];   // merlon matrices
   const jbox = (w, h, d, f, l, y, m, ry = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.copy(at(f, l, y + h / 2)); o.rotation.y = ry; o.castShadow = o.receiveShadow = true; addJ(o); return o; };   // w along l, d along f
   const mer = (f, l, y, w = 1.1, h = 1.2, d = .8) => MER.push(new THREE.Matrix4().compose(at(f, l, y + h / 2), new THREE.Quaternion(), V(w, h, d)));
-  { const y0 = G0 - 1, hw = WTOP - y0, gl = GATEL - PW / 2, gr = GATEL + PW / 2;
-    for (let l0 = -330; l0 < 430; l0 += 20) { const l1 = l0 + 20, m = (Math.floor(l0 / 20) & 1) ? jStone : jStone2;
-      if (l1 <= gl || l0 >= gr) { jbox(20.02, hw, WALLD, 0, (l0 + l1) / 2, y0, m); continue; }
-      if (l0 < gl) jbox(gl - l0, hw, WALLD, 0, (l0 + gl) / 2, y0, m); if (l1 > gr) jbox(l1 - gr, hw, WALLD, 0, (gr + l1) / 2, y0, m); }
-    jbox(PW + .04, WTOP - G0 - PH, WALLD, 0, GATEL, G0 + PH, jStone2);                                    // over the door: the wall-walk crosses on
-    jbox(PW + 1.5, .5, .34, -WALLD / 2 - .17, GATEL, G0 + PH - .02, jStone2);                               // the lintel stone on the inner face
-    for (const sd of [-1, 1]) jbox(.42, PH, .3, -WALLD / 2 - .15, GATEL + sd * (PW / 2 + .21), G0, jStone2);   // the jambs
-    for (let l = -330; l < 430; l += 2.3) if (TOWERL.every(t => Math.abs(l - t) > 4.4)) mer(WALLD / 2 - .45, l, WTOP);
-    for (const tl of TOWERL) { jbox(7.4, WTOP + 3.2 - y0, WALLD + 2.6, .7, tl, y0, jStone2); for (let k = -2; k <= 2; k++) { mer(-WALLD / 2 - .6, tl + k * 1.35, WTOP + 3.2, .8, 1.1, .7); mer(WALLD / 2 + 1.6, tl + k * 1.35, WTOP + 3.2, .8, 1.1, .7); } }
+  { const WT = 10.5;
+    for (let l0 = -330; l0 < 430; l0 += 20) { const l1 = l0 + 20, lm = (l0 + l1) / 2; if (l1 > GATEL - 11 && l0 < GR) { if (l0 < GATEL - 11) jbox(GATEL - 11 - l0, WT + 1, 4.4, 0, (l0 + GATEL - 11) / 2, -1, jStone); if (l1 > GR) jbox(l1 - GR, WT + 1, 4.4, 0, (GR + l1) / 2, -1, jStone); continue; }
+      jbox(20.02, WT + 1, 4.4, 0, lm, -1, (Math.floor(l0 / 20) & 1) ? jStone : jStone2); }
+    for (let l = -330; l < 430; l += 2.3) if ((l < GATEL - 11.5 || l > GR + .7) && TOWERL.every(t => Math.abs(l - t) > 4.8)) mer(1.7, l, WT);
+    for (const tl of TOWERL) { jbox(8.2, 14, 9, 1.4, tl, -1, jStone2); for (let k = -3; k <= 3; k++) { mer(-3, tl + k * 1.25, 13, .8, 1.1, .7); mer(5.8, tl + k * 1.25, 13, .8, 1.1, .7); } }
+    // the gate: two towers (taller), the gatehouse between, the passage (an arch on the inner face, lamp-lit inside)
+    // v14: the gate towers rise to 21.6 m and carry a round arch between them (spring 14.6 m, crown 18.6 m) over the wall-walk that crosses
+    // the passage (the gatehouse top, 11.4 m, its lamps on the outer parapet): from the roof the road outside is seen THROUGH the arch, and
+    // on N137 he walks down it into the lamps' light and the gate's parapet takes him from sight
+    const GTOP = 21.6;
+    for (const tl of [GTW[0]]) { jbox(7.2, GTOP + 1, 10, 1.6, tl, -1, jStone).castShadow = false;   // (the gate stands in the hills' shade: it casts no sun shadow up the slope)
+      for (let k = -2; k <= 2; k++) { mer(-3.3, tl + k * 1.45, GTOP, .9, 1.2, .7); mer(6.5, tl + k * 1.45, GTOP, .9, 1.2, .7); } for (const sd of [-1, 1]) for (let k = -2; k <= 2; k++) mer(1.6 + k * 1.9, tl + sd * 3.3, GTOP, .7, 1.2, .9); }
+    { const AS = 14.6, AR = 4, half = GTW[1] - GATEL - 3.6 + .05, top = 20.8;
+      const sh = new THREE.Shape(); sh.moveTo(-half, 0); sh.lineTo(-half, top - AS); sh.lineTo(half, top - AS); sh.lineTo(half, 0); sh.lineTo(AR, 0); sh.absarc(0, 0, AR, 0, Math.PI, false); sh.lineTo(-half, 0);
+      const ag = new THREE.ExtrudeGeometry(sh, { depth: 3, bevelEnabled: false, curveSegments: 24 }), am = new THREE.Mesh(ag, jStone); am.position.copy(at(-2.2, GATEL, AS)); am.receiveShadow = true; addJ(am); am.castShadow = false;
+      const rs = new THREE.Shape(); rs.moveTo(AR + .55, 0); rs.absarc(0, 0, AR + .55, 0, Math.PI, false); rs.lineTo(-AR, 0); rs.absarc(0, 0, AR, Math.PI, 0, true); rs.lineTo(AR + .55, 0);
+      const rg = new THREE.ExtrudeGeometry(rs, { depth: .32, bevelEnabled: false, curveSegments: 24 }), rm = new THREE.Mesh(rg, jStone2); rm.position.copy(at(-2.52, GATEL, AS)); rm.receiveShadow = true; addJ(rm); rm.castShadow = false;   // the archivolt: a moulded ring on the inner face
+      for (const sd of [-1, 1]) jbox(.7, .45, .5, -2.35, GATEL + sd * (half - .3), AS - .45, jStone2);   // the imposts the arch springs from (on the piers only)
+      for (let k = -2; k <= 3; k++) { mer(-1.8, GATEL + k * 1.55, top, .8, 1.1, .7); mer(.4, GATEL + k * 1.55, top, .8, 1.1, .7); }
+      jbox(GR - GATEL - half, top + 1, 3, -.7, (GATEL + half + GR) / 2, -1, jStone).castShadow = false; }   // v16: the right pier (was a 7 m tower)
+    // v16: no gatehouse in the arch — the passage floor (YG) under it, the street inside on a terrace of the upper city (both in the land's
+    // material: the road's paving runs on through), two low houses each side of the street
+    jbox(PLAT.l1 - PLAT.l0, YG + 1, PLAT.f1 - PLAT.f0, (PLAT.f0 + PLAT.f1) / 2, (PLAT.l0 + PLAT.l1) / 2, -1, jGroundM).castShadow = false;
+    for (const [f0, f1, l0, l1, tp] of [[-4.0, -8.4, 3.95, 6.3, 12.2], [-9.3, -14.8, 3.95, 6.3, 12.0], [-8.8, -14.8, 10.6, 13.4, 11.9]]) {
+      jbox(l1 - l0, tp + 1, Math.abs(f1 - f0), (f0 + f1) / 2, (l0 + l1) / 2, -1, jHouse).castShadow = false; jbox(l1 - l0 + .12, .45, Math.abs(f1 - f0) + .12, (f0 + f1) / 2, (l0 + l1) / 2, tp, jStone2).castShadow = false; }
     const mg = new THREE.BoxGeometry(1, 1, 1), im = new THREE.InstancedMesh(mg, jStone2, MER.length); MER.forEach((m, i) => im.setMatrixAt(i, m)); im.receiveShadow = true; im.castShadow = false; addJ(im); }
   // ---- room interiors lit by a clay lamp (the Zacchaeus door, N33): a back-faced box, warm near the flame, dark far from it
   const inUni = [];
@@ -1246,29 +1256,18 @@ tidyCloth(J);   // the tied head cloth (fix 2)
       vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
       fragmentShader: `uniform float uOn, uFl; uniform vec3 uL; varying vec3 vP; void main(){ float d = length(vP - uL), k = uOn * uFl * (1.25 / (1. + d * d * .7) + .42);
         vec3 c = mix(vec3(.03, .026, .03), vec3(1., .6, .28) * 1.8, clamp(k, 0., 1.4)); c += vec3(1., .85, .6) * uOn * uFl * .8 * exp(-d * d * 6.); gl_FragColor = vec4(c, 1.); }` }); };
-  // ---- the city: v15 — the lower city falls east to the gate below the lens; houses at every depth on a jittered grid of plots, never one row;
-  //      rooms on roofs, parapets, domes, outside stairs. Open: the small square inside the gate and the street from it west toward the lens.
-  //      Every house that stands in a sight line from the lens to the door, the square, the street doors and the stretch He walks is kept
-  //      under it (capAt), so the whole way in reads from the roof
-  const EYEF = -110, EYEY = 32;
-  const KEYP = []; for (const f of [-1.6, -3.4, -5.3, -7.2, -9.2]) for (let l = GATEL - 4.8; l <= GATEL + 4.81; l += 1.2) KEYP.push([f, l, G0 + .05]);
-  for (const f of [-1.6, -3.5, -5.5, -7.5, -9.5]) for (const dl of [-.7, 0, .7]) KEYP.push([f, GATEL + dl, G0 + 2.5]);
-  for (const dl of [-1.5, 0, 1.5]) KEYP.push([-WALLD / 2, GATEL + dl, G0 + PH]);
-  const capAt = (fc, lc, w, d, pad = .6) => { let top = 1e9;
-    for (const [pf, pl, py] of KEYP) for (const fe of [fc - d / 2, fc + d / 2]) { const k = (fe - EYEF) / (pf - EYEF); if (k <= 0 || k >= 1) continue;
-      if (Math.abs(pl * k - lc) > w / 2 + pad) continue; top = Math.min(top, EYEY + (py - EYEY) * k - .35); }
-    return top; };
-  const OPEN = (fc, lc, w, d) => (fc + d / 2 > -10 && Math.abs(lc - GATEL) < 5.4 + w / 2) || Math.abs(lc - GATEL) < 1.9 + w / 2 || fc + d / 2 > -WALLD / 2 - .15;
-  // the near roofs with the people and the doors [f0, f1, l0, l1, height over the ground] — v15: placed for the high lens, clear of every
-  // sight line to the gate: three far roofs right of the square (the first lit doors, the child, an oven) and three near ones low in the
-  // frame below the words (the washing, the walker's door, the oven and the man with the lamp); v14's places on them move with each (HO)
-  const HERO0 = [[-52, -45, -4.6, 2.6], [-50.5, -44.5, 3.4, 9.4], [-43, -36, -5.4, 2.8], [-41, -34, 3.6, 9.6], [-33, -26, -9, -2.6], [-31.5, -24.5, -1.4, 5.0], [-28.5, -21.5, 6.5, 13]];
-  const HEROC = [[-79, -.4, 7, 7.2, 5.5], [-16, 21, 6, 6, 3], [-70.5, 1.5, 7, 8.2, 5.0], [-75.5, 6.2, 7, 6, 5.2], [-22, 8.6, 7, 6.4, 3.8], [-27.5, 12.8, 7, 6.4, 3.6], [-26.4, 4.3, 7, 4, 3.4]];   // [centre f, centre l, depth, width, height]
-  const HERO = HEROC.map(([fc, lc, d, w, rel]) => [fc - d / 2, fc + d / 2, lc - w / 2, lc + w / 2, Math.max(hJ(fc - d / 2, lc), hJ(fc + d / 2, lc)) + rel]);
-  const HO = HEROC.map(([fc, lc], i) => ({ f: fc - (HERO0[i][0] + HERO0[i][1]) / 2, l: lc - (HERO0[i][2] + HERO0[i][3]) / 2 }));
-  HERO.push([EYEF - 4, EYEF + 4, -5, 5, EYEY - 1.7]);   // the lens's own roof
-  const atH = (hi, f, l, y) => at(f + HO[hi].f, l + HO[hi].l, y);   // v14's literal places on the near roofs, moved with their roof
+  // the gate's passage: seen through its inner arch, lit by a lamp inside (lit from the start of JC: the city keeps its gate lamps)
+  { const g = new THREE.Group(); g.position.copy(at(-2.35, GATEL, -1)); addJ(g);
+    const ins = new THREE.Mesh(new THREE.BoxGeometry(4.2, 6.4, 4.4), inGeoM()); ins.position.set(0, 3.2, 2.25); g.add(ins); ins.layers.set(LJ); ins.visible = false; g.visible = false; inUni[0].uL.value.set(.6, -.9, 1.3); inUni[0].uOn.value = 1; }
+  // ---- the city: houses at every depth, a jittered grid of plots with alleys, never one row; rooms on roofs, parapets on some sides,
+  //      domes, outside stairs, ovens; in the final view every house stays under the line from the lens to the wall's top (the battlements read)
+  const EYEF = -80, EYEY = 16.2, WTOP = 11.7;
+  const sight = f => EYEY - (EYEY - WTOP) * (f - EYEF) / -EYEF;
+  const HERO = [   // the near roofs with the people and the doors [f0, f1, l0, l1, top]
+    [-52, -45, -4.6, 2.6, 12.4], [-50.5, -44.5, 3.4, 9.4, 11.6], [-43, -36, -5.4, 2.8, 12.6], [-41, -34, 3.6, 9.6, 12.0],
+    [-33, -26, -9, -2.6, 15.0], [-31.5, -24.5, -1.4, 5.0, 11.2], [-28.5, -21.5, 6.5, 13, 10.6], [-86, -77.6, -6, 5, 14.5]];   // nearer rows lower: every roof and door shows above the one in front
   const inHero = (f, l, pad) => HERO.some(([f0, f1, l0, l1]) => f > f0 - pad && f < f1 + pad && l > l0 - pad && l < l1 + pad);
+  const LVIEW = d => .036 * d;   // the final view's centre line (l at distance d from the lens)
   const HOUSESJ = [];
   { const r = rng(2468), B = [], U = [], PA = [], DO = [], ST = [], CB = [], CU = [];
     const house = (fc, lc, w, d, top, ry, o = {}) => { const base = Math.min(hJ(fc - d / 2, lc), hJ(fc + d / 2, lc)) - 1.2, h = top - base, q = new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), ry);
@@ -1278,35 +1277,36 @@ tidyCloth(J);   // the tied head cloth (fix 2)
       if (o.room !== false && r() < (o.room ? 1 : .4)) { const uw = w * (.38 + r() * .2), ud = d * (.38 + r() * .2), uh = 2.3 + r() * .6, sdl = (r() < .5 ? -1 : 1) * (w - uw) / 2 * .9, sdf = (r() < .6 ? 1 : -1) * (d - ud) / 2 * .9;
         U.push(new THREE.Matrix4().compose(loc(sdf, sdl, top + uh / 2), q, V(uw, uh, ud))); CU.push(new THREE.Color(k * .97, k * .93, k * .85));
         if (r() < .25) DO.push(new THREE.Matrix4().compose(loc(sdf, sdl, top + uh), q, V(1, 1, 1).multiplyScalar(Math.min(uw, ud) * .42))); }
-      else if (r() < .14 && o.room !== false) DO.push(new THREE.Matrix4().compose(loc((r() - .5) * d * .3, (r() - .5) * w * .3, top), q, V(1, 1, 1).multiplyScalar(Math.min(w, d) * (.22 + r() * .1))));
+      else if (r() < .14) DO.push(new THREE.Matrix4().compose(loc((r() - .5) * d * .3, (r() - .5) * w * .3, top), q, V(1, 1, 1).multiplyScalar(Math.min(w, d) * (.22 + r() * .1))));
       if (o.par !== false && r() < .6) for (const [sf, sl, pw, pd] of [[d / 2, 0, w, .22], [-d / 2, 0, w, .22], [0, w / 2, .22, d], [0, -w / 2, .22, d]]) if (r() < .7) PA.push(new THREE.Matrix4().compose(loc(sf, sl, top + .25), q, V(pw + .05, .5, pd + .05)));
       if (o.stair !== false && r() < .22 && h > 4) { const sd = r() < .5 ? -1 : 1, a = Math.atan2(h, d * .92) * (r() < .5 ? -1 : 1), len = Math.hypot(h, d * .92);   // an outside stair up one side
         ST.push(new THREE.Matrix4().compose(loc(0, sd * (w / 2 + .55), base + h / 2), q.clone().multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), a)), V(1.0, .45, len))); } };
     for (const [f0, f1, l0, l1, top] of HERO) house((f0 + f1) / 2, (l0 + l1) / 2, l1 - l0, f1 - f0, top, 0, { room: false, par: false, stair: false });
-    for (let f = -2.2; f > -112; f -= 8.6 + r() * 2.2) for (let l = -130 + r() * 5; l < 330; l += 7.4 + r() * 2.6) {
+    for (let f = -9; f > -112; f -= 8.6 + r() * 2.2) for (let l = -130 + r() * 5; l < 330; l += 7.4 + r() * 2.6) {
       if (r() < .12) continue; const fc = f - 4.3 + (r() - .5) * 2, lc = l + 3.7 + (r() - .5) * 2, w = 4.6 + r() * 3.6, d = 5 + r() * 3.4;
-      if (inHero(fc, lc, 3.5) || fc - d / 2 < -112 || OPEN(fc, lc, w, d)) continue;
+      if (inHero(fc, lc, 3.5) || fc - d / 2 < -112 || fc + d / 2 > -6.5) continue;
+      if (fc + d / 2 > PLAT.f0 - 1 && lc + w / 2 > PLAT.l0 - .5 && lc - w / 2 < PLAT.l1 + .5) continue;   // v16: the street's terrace
+      const dd = fc - EYEF, inView = dd > 2 && Math.abs(lc - LVIEW(dd)) < dd * .2 + 6;
+      let top = Math.min(hJ(fc, lc), hJ(fc - d / 2, lc)) + 4.4 + r() * r() * 4.6 + (r() < .14 ? 2.8 : 0);
+      if (inView) top = Math.min(top, sight(fc + d / 2) - .6 - (r() < .5 ? r() * 2.2 : 0));
       if (Math.hypot(fc - EYEF, lc) < 9) continue;
-      const g = Math.min(hJ(fc, lc), hJ(fc - d / 2, lc), hJ(fc + d / 2, lc)); let top = g + 4.4 + r() * r() * 4.6 + (r() < .14 ? 2.8 : 0);
-      const cap = capAt(fc, lc, w, d); if (cap - g < 2.4) continue; top = Math.min(top, cap);
-      house(fc, lc, w, d, top, (r() - .5) * .16, { room: cap - top < 3.2 ? false : undefined, stair: cap - top < 1 ? false : undefined }); }
+      house(fc, lc, w, d, top, (r() - .5) * .16, { room: inView && dd < 75 ? false : undefined }); }
     const bg = new THREE.BoxGeometry(1, 1, 1), dg = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
     const inst = (geo, m, L, C) => { const im = new THREE.InstancedMesh(geo, m, L.length); L.forEach((mm, i) => { im.setMatrixAt(i, mm); if (C) im.setColorAt(i, C[i]); }); im.castShadow = im.receiveShadow = true; addJ(im); return im; };
     inst(bg, jHouse, B, CB); inst(bg, jHouse2, U, CU); inst(bg, jStone2, PA); inst(dg, jHouse, DO); inst(bg, jStone2, ST); }
-  // ---- rooms with a door facing the lens: walls 0.22 m, a doorway (0.86 × 1.95), a leaf that swings in flat against the inside of the front
-  //      wall (hidden once open: the doorway reads plain), a clay lamp on a ledge in line with the door. Four on the near roofs (v14) and — v15 —
-  //      two small houses on the square inside the gate, one each side of the way in (He passes between their lit doors at the end)
+  // ---- rooms on the near roofs: walls 0.22 m, a doorway (0.86 × 1.95) facing the lens, a leaf that swings in flat against the inside of the
+  //      front wall (hidden once open: the doorway reads plain), a clay lamp on a ledge in line with the door
+  const ROOMSJ = [   // [house, front f, centre l, width, door offset, height]
+    [4, -31.4, -4.6, 2.6, .4, 2.45], [0, -50.4, -2.4, 2.5, .4, 2.55], [2, -40.0, 0, 2.3, .35, 2.6], [5, -29.4, 2.6, 2.6, -.3, 2.45]];
   const DOORS = [], woodJ = K.std('#140e0a', { roughness: .95 });
-  function room(P0, w, dx, Hh, D = 2.8, street = 0) { const dw = .86, dh = 1.95, th = .22;
-    const g = new THREE.Group(); g.position.copy(P0); addJ(g);   // local: +z = away from the lens (east), −x = right … (the group is unrotated: x = −l)
+  ROOMSJ.forEach(([hi, f0, l, w, dx, Hh], n) => { const y0 = HERO[hi][4], D = 2.8, dw = .86, dh = 1.95, th = .22;
+    const g = new THREE.Group(); g.position.copy(at(f0, l, y0)); addJ(g);   // local: +z = away from the lens (east), −x = right … (the group is unrotated: x = −l)
     const bx = (bw, bh, bd, x, y, z, m = jHouse) => { const o = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; o.layers.set(LJ); g.add(o); return o; };
     bx(w, Hh, th, 0, Hh / 2, D - th / 2); bx(th, Hh, D, -w / 2 + th / 2, Hh / 2, D / 2); bx(th, Hh, D, w / 2 - th / 2, Hh / 2, D / 2);
     bx(w + .3, .24, D + .3, 0, Hh + .12, D / 2, jHouse2);
-    if (street) { bx(w + .3, .5, .22, 0, Hh + .45, -.04, jStone2); bx(w - .6, .12, .5, 0, -.06, -.3, jStone2); }   // a low parapet over the front; a stone step
     const xd = -dx, xl = xd - dw / 2, xr = xd + dw / 2; bx(xl + w / 2, Hh, th, (-w / 2 + xl) / 2, Hh / 2, th / 2); bx(w / 2 - xr, Hh, th, (xr + w / 2) / 2, Hh / 2, th / 2);
     bx(dw, Hh - dh, th, xd, dh + (Hh - dh) / 2, th / 2);
-    // the room's inside: from the doorway's sill up, never below the floor, never wider than the walls
-    const inside = new THREE.Mesh(new THREE.BoxGeometry(w - 2 * th - .06, Hh - .1, D - 2 * th - .06), inGeoM()); inside.position.set(0, (Hh - .1) / 2 + .04, D / 2); inside.layers.set(LJ); g.add(inside);
+    const inside = new THREE.Mesh(new THREE.BoxGeometry(w - 2 * th - .04, Hh - .06, D - 2 * th - .04), inGeoM()); inside.position.set(0, Hh / 2, D / 2); inside.layers.set(LJ); g.add(inside);
     const lampL = V(xd + .1, .95, D - th - .12), ui = inUni[inUni.length - 1]; ui.uL.value.copy(lampL).sub(inside.position);
     bx(.36, .06, .2, lampL.x, lampL.y - .07, lampL.z + .02, woodJ);
     // the leaf: hinged on the doorway's right jamb (x = xr, seen from the lens: its left edge) on the inside face; it swings in through 170°
@@ -1314,16 +1314,9 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     const leaf = new THREE.Mesh(new THREE.BoxGeometry(dw - .02, dh - .02, .06), woodJ); leaf.position.set(-(dw - .02) / 2, dh / 2, 0); leaf.castShadow = true; leaf.layers.set(LJ); pivot.add(leaf);
     const wl = lampL.clone().add(g.position);
     const halo = film.lamp(wl.clone().add(V(0, .06, 0)), '#ffb060', { power: 0, size: .35, fog: 1 });
-    // a street door throws its light out over the square (and onto Him as He passes: the edge of the body only, from the side)
-    const pl = street ? (() => { const L = new THREE.PointLight(col('#ffb868'), 0, 7, 2); L.position.copy(g.position).add(V(xd, 1.25, -.55)); S.add(L); return L; })() : null;
-    DOORS.push({ pivot, wl, halo, n: inUni.length - 1, pl }); }
-  const ROOMSJ = [[4, -31.4, -4.6, 2.6, .4, 2.45], [0, -50.4, -2.4, 2.5, .4, 2.55], [2, -40.0, 0, 2.3, .35, 2.6], [5, -29.4, 2.6, 2.6, -.3, 2.45]];   // [house, front f, centre l, width, door offset, height]
-  ROOMSJ.forEach(([hi, f0, l, w, dx, Hh]) => room(atH(hi, f0, l, HERO[hi][4]), w, dx, Hh));
-  HERO.slice(0, 7).forEach((h, i) => { const c = capAt((h[0] + h[1]) / 2, (h[2] + h[3]) / 2, h[3] - h[2], h[1] - h[0], 0); if (h[4] + 2.6 > c) console.log('[jw] near roof', i, 'stands in a sight line to the gate by', +(h[4] + 2.6 - c).toFixed(2), 'm'); });
-  const SQD = 3.3, SQF = -WALLD / 2 - SQD - .02;   // the square's two houses: their fronts (and doors) 3.3 m in from the wall
-  room(at(SQF, GATEL - 4.05, G0), 3.9, .85, 3.0, SQD, 1); room(at(SQF, GATEL + 4.05, G0), 3.9, -.85, 3.0, SQD, 1);
+    DOORS.push({ pivot, wl, halo, n: inUni.length - 1, f0, l: l + dx }); });
   // ---- lamp flames (hard teardrops: white-yellow core, orange edge) — the source of every warm light in the frame
-  const NLF = 24, lfPos = new Float32Array(NLF * 3), lfA = new Float32Array(NLF), lfS = new Float32Array(NLF);
+  const NLF = 16, lfPos = new Float32Array(NLF * 3), lfA = new Float32Array(NLF), lfS = new Float32Array(NLF);
   const lfU = { uPx: { value: 1000 } };
   const lflames = (() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(lfPos, 3)); g.setAttribute('aA', new THREE.BufferAttribute(lfA, 1)); g.setAttribute('aSz', new THREE.BufferAttribute(lfS, 1));
     const m = new THREE.ShaderMaterial({ uniforms: lfU, transparent: true, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending,
@@ -1331,14 +1324,21 @@ tidyCloth(J);   // the tied head cloth (fix 2)
       fragmentShader: `varying float vA; void main(){ vec2 c = gl_PointCoord - .5; c.x *= 1.9; c.y = c.y * 1.15 + .08 * (c.y > 0. ? 1. : 0.); float r = dot(c, c), a = exp(-r * 30.) + .25 * exp(-r * 8.);
         gl_FragColor = vec4(mix(vec3(1., .5, .16), vec3(1., .93, .72), exp(-r * 70.)) * 2.6, a * vA); }` });
     const p = new THREE.Points(g, m); p.frustumCulled = false; addJ(p); return p; })();
-  // the gate's lamps (v15): two clay lamps on iron brackets on the wall's inner face either side of the door, and one hung in the passage — the
-  // city keeps its gate lit; their light is small (a pool on the square, the passage's sides) and lies on Him only at his edges as He passes
-  const GLAMP = [at(-WALLD / 2 - .32, GATEL - PW / 2 - .75, G0 + 3.35), at(-WALLD / 2 - .32, GATEL + PW / 2 + .75, G0 + 3.35), at(.2, GATEL - PW / 2 + .14, G0 + 2.75)];
-  { const pm = K.std('#1c140e', { roughness: 1 }); GLAMP.forEach((p, k) => { const arm = new THREE.Mesh(new THREE.BoxGeometry(.05, .05, .36), pm); arm.position.copy(p).add(k < 2 ? V(0, -.12, -.17) : V(-.17, -.12, 0)); if (k === 2) arm.rotation.y = Math.PI / 2; addJ(arm);
-      const b = new THREE.Mesh(new THREE.CylinderGeometry(.11, .08, .09, 8), pm); b.position.copy(p).add(V(0, -.07, 0)); addJ(b); }); }
-  const GPOW = +(QS.get('gpow') || 9);
-  const gatePL = GLAMP.map((p, k) => { const L = new THREE.PointLight(col('#ffc274'), 0, k < 2 ? 9 : 5, 2); L.position.copy(p).add(k < 2 ? V(0, .1, 0).addScaledVector(DFJ, -.25) : V(0, .1, 0)); S.add(L); return L; });
-  const gateGlow = GLAMP.map(p => film.lamp(p.clone().add(V(0, .1, 0)), '#ffd080', { power: 0, size: .25, fog: 1 }));
+  // the gate's lamps: on poles above the outer corners of its towers (their flames show over the battlements) — they light the road outside
+  const GLAMP = [at(-3.0, GATEL - 3.3, YG + 2.5), at(-3.0, GATEL + 3.3, YG + 2.5)];   // v16: on posts at the passage's inner end (the street's first lamps)
+  { const pm = K.std('#1c140e', { roughness: 1 }); for (const p of GLAMP) { const o = new THREE.Mesh(new THREE.CylinderGeometry(.06, .07, 2.5, 5), pm); o.position.copy(p).add(V(0, -1.25, 0)); addJ(o); o.castShadow = false;
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(.22, .16, .2, 8), pm); b.position.copy(p).add(V(0, -.08, 0)); addJ(b); } }
+  // their light: a cone from each lamp out and up the road (a point light lit the towers' sides beside it into glowing slabs)
+  // v14 (blind check: the orange cone up the slope read as the city burning again): a small warm-yellow pool on the last stretch of road
+  // before the gate, the size of a door lamp's — no beam up the hill, no glow over the wall
+  const GPOW = +(QS.get('gpow') || 5), SPOW = +(QS.get('spow') || 3);
+  const gatePL = GLAMP.map(p => { const L = new THREE.PointLight(col('#ffd27a'), 0, 9, 2); L.position.copy(p).add(V(0, .3, 0)); S.add(L); return L; });
+  // v16: two wall lamps down the street (on the houses' fronts), the same flames and light
+  const SLAMP = [at(-6.2, 6.45, YG + 2.1), at(-11.6, 10.45, YG + 2.1)];
+  { const pm = K.std('#1c140e', { roughness: 1 }); for (const p of SLAMP) { const b = new THREE.Mesh(new THREE.BoxGeometry(.34, .06, .14), pm); b.position.copy(p).add(V(0, -.1, 0)); addJ(b); b.castShadow = false; } }
+  const streetPL = SLAMP.map(p => { const L = new THREE.PointLight(col('#ffd27a'), 0, 7, 2); L.position.copy(p).add(V(0, .25, 0)); S.add(L); return L; });
+  const streetGlow = SLAMP.map(p => film.lamp(p.clone().add(V(0, .14, 0)), '#ffd080', { power: 0, size: .25, fog: 1 }));
+  const gateGlow = GLAMP.map(p => film.lamp(p.clone().add(V(0, .16, 0)), '#ffd080', { power: 0, size: .3, fog: 1 }));
   // ---- the roof people (new figures, nobody from the procession), each one evening task; readable silhouettes (≈ 8–10 % of the frame)
   // v14 (blind check: "shapeless cones"): each in two tones — a light veil / head cloth over a dark robe, so the head, the tied band, the
   // shoulders and the raised arms read against the dark roofs on a phone; every material takes the city's shade (shadeLine)
@@ -1350,7 +1350,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     return { wash: mk(rr => mkRP(rr, 'woman', '#3e3030', '#d2c6ae', 1.56), { f: -50.9, l: .5, y: HERO[0][4] }), oven: mk(rr => mkRP(rr, 'woman', '#3a302c', '#a89884', 1.52), { f: -36.2, l: 4.9, y: HERO[3][4] }),
       lamp: mk(rr => mkRP(rr, 'man', '#342a24', '#c4b496', 1.74), { f: -39.9, l: 4.0, y: HERO[3][4] }), child: mk(rr => mkRP(rr, 'child', '#5a4434', '#c8b898', 1.12), { y: HERO[5][4] }),
       walker: mk(rr => mkRP(rr, 'man', '#2e2620', '#a8987e', 1.72), { y: HERO[2][4] }) }; })();
-  const lineY = RPJ.wash.userData.jc.y + 1.86, LINEJ = [atH(0, -50.2, -.45, lineY), atH(0, -50.2, 1.65, lineY)];
+  const lineY = RPJ.wash.userData.jc.y + 1.86, LINEJ = [at(-50.2, -.45, lineY), at(-50.2, 1.65, lineY)];
   { const pm = shadeLine(K.std('#2a2018', { roughness: .9 }), 'jpole'); for (const p of LINEJ) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(.035, .04, 1.95, 6), pm); pole.position.copy(p).add(V(0, -.95, 0)); addJ(pole); }
     const ln = new THREE.Mesh(new THREE.CylinderGeometry(.012, .012, LINEJ[0].distanceTo(LINEJ[1]), 4), pm); ln.position.copy(LINEJ[0]).lerp(LINEJ[1], .5); ln.quaternion.setFromUnitVectors(V(0, 1, 0), LINEJ[1].clone().sub(LINEJ[0]).normalize()); addJ(ln); }
   // the washing: cloths folded over the line (sagging, creased, in the city's shade — v13's flat sunlit squares read as glowing panels)
@@ -1364,7 +1364,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   // v14: the lamp he carries lights him (a real light at its flame: his arm, his robe's front, the roof round his feet)
   const handPL = new THREE.PointLight(col('#ffd27a'), 0, 3.2, 2); S.add(handPL);
   // ovens on the roofs (a clay dome, its mouth glowing) and their smoke, drifting east on the evening air
-  const OVENS = [[3, -35.4, 6.0], [0, -46.5, 1.8], [5, -27.6, -.6], [6, -27, 9.6]].map(([hi, f, l]) => ({ p: atH(hi, f, l, HERO[hi][4]), m: atH(hi, f - .5, l, HERO[hi][4] + .2) }));
+  const OVENS = [[-35.4, 6.0, HERO[3][4]], [-46.5, 1.8, HERO[0][4]], [-27.6, -.6, HERO[5][4]], [-27, 9.6, HERO[6][4]]].map(([f, l, y]) => ({ p: at(f, l, y), m: at(f - .5, l, y + .2) }));
   { const om = jHouse2; for (const o of OVENS) { const ov = new THREE.Mesh(new THREE.SphereGeometry(.5, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), om); ov.position.copy(o.p); ov.castShadow = true; addJ(ov); } }
   const NOS = 40 * OVENS.length, osPos = new Float32Array(NOS * 3), osSz = new Float32Array(NOS), osA = new Float32Array(NOS);
   const osU = { uPx: { value: 1000 }, uC: { value: col('#6a6878', 1) } };
@@ -1383,8 +1383,8 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   const planted = (D, T0, T1, t) => D * (u => u * u * u * (u * (6 * u - 15) + 10))(clamp((t - T0) / (T1 - T0)));
   function roofPeopleAt(t) {
     // the laundry: side-on to us, she reaches up to a cloth, draws it down and lays it in the basket — four cloths, one after another
-    { const g = RPJ.wash, o = g.userData.jc, s = g.userData.s; g.position.copy(atH(0, o.f, o.l, o.y)); g.rotation.y = faceFL(-.3, 1);
-      const base = basketJ.position.copy(atH(0, o.f - .2, o.l - .55, o.y + .14));
+    { const g = RPJ.wash, o = g.userData.jc, s = g.userData.s; g.position.copy(at(o.f, o.l, o.y)); g.rotation.y = faceFL(-.3, 1);
+      const base = basketJ.position.copy(at(o.f - .2, o.l - .55, o.y + .14));
       const T0 = T.sw + .2, per = 3.1, id = P.idle(t, .4, { s }); /* v14: four cloths back to back (33.0 → 46.4 s) */ let hands = null, hW = 0, lean = 0, head = [-.05, 0];
       CLOTHJ.forEach((c, i) => { const hang = LINEJ[0].clone().lerp(LINEJ[1], c.userData.k), a = T0 + [1.9, 5.3, 8.7, 12.1][i], u = (t - a) / per;
         if (u < .3) { c.position.copy(hang); c.rotation.set(0, Math.PI / 2 * 0, Math.sin(t * 1.3 + i) * .04); c.scale.set(1, 1, 1); if (u >= 0) { hands = hang.clone().add(V(0, -.04, 0)); hW = ss(0, .26, u); head = [.35 * hW, 0]; lean = .04 * hW; } return; }
@@ -1393,7 +1393,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
         if (u < 1) { const k = ss(.75, 1, u); hands = base.clone().add(V(0, .3 + .25 * k, 0)); hW = 1 - k; head = [-.25 * (1 - k), 0]; lean = -.22 * (1 - k); } });
       const hl = hands ? handW(g, hands) : null; P.pose(g, { ...id, lean, head, hands: hl ? [V(hl.x - .12, hl.y, hl.z), hl] : null, handsW: [hW * .8, hW] }); }
     // the oven: a woman bends to the oven's mouth, feeds it, straightens and looks down into the street (a 4.4 s cycle)
-    { const g = RPJ.oven, o = g.userData.jc, s = g.userData.s; g.position.copy(atH(3, o.f, o.l, o.y)); g.rotation.y = faceFL(.15, 1);
+    { const g = RPJ.oven, o = g.userData.jc, s = g.userData.s; g.position.copy(at(o.f, o.l, o.y)); g.rotation.y = faceFL(.15, 1);
       const c = ((t + 1.3) % 4.4) / 4.4, b = ss(.05, .3, c) * (1 - ss(.55, .8, c)), id = P.idle(t, .8, { s });
       const tip = handW(g, OVENS[0].m.clone().add(V(0, .15, 0)));
       P.pose(g, { ...id, lean: -.55 * b, bob: -.06 * b, head: [lerp(-.05, .25, b), .25 * (1 - b) * Math.sin(t * .6)], hands: [null, tip], handsW: [0, b * .95], swing: [.05, 0] }); }
@@ -1401,7 +1401,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     // hold had five still seconds; the lamp lights him (handPL). Every step planted (distance → stride phase); each walk ends on a whole step
     { const g = RPJ.lamp, o = g.userData.jc, s = g.userData.s, Tg = 1.15, n = 9, D = 3.2, L = D / n, tA = T.n135b + 1.5, tB = tA + 5, tC = tB + .5, tD = tC + 1.6, tE = tD + .3, tF = tE + 5;
       const d1 = planted(D, tA, tB, t), d2 = planted(D, tE, tF, t), turn = sine(clamp((t - tC) / (tD - tC)));
-      g.position.copy(atH(3, o.f, o.l + d1 - d2, o.y)); g.rotation.y = Math.PI / 2 - Math.PI * turn;
+      g.position.copy(at(o.f, o.l + d1 - d2, o.y)); g.rotation.y = Math.PI / 2 - Math.PI * turn;
       const w = P.walk(g, (d1 + d2) / L * Tg / 2, 0, { T: Tg, L }), hand = V(.1 * s, 1.16 * s, -.4 * s), lift = .06 * s * Math.sin(Math.PI * turn);
       P.pose(g, { ...w, lean: w.lean * .5, head: [-.12, .3 * Math.sin(Math.PI * turn)], hands: [null, hand.clone().add(V(0, lift, 0))], swing: [w.swing[0] * .9, 0] });
       g.updateMatrix(); const hw = hand.clone().add(V(0, lift, 0)).applyMatrix4(g.matrix); lampBodyJ.position.copy(hw).add(V(0, .03, 0)); lampBodyJ.rotation.y = g.rotation.y; o.flame = hw.clone().add(V(0, .13, 0));
@@ -1409,7 +1409,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     // the child runs round the room on his roof (in front of it, round its far side and out again — hidden behind it a third of the time)
     { const g = RPJ.child, o = g.userData.jc, R0 = ROOMSJ[3], cf = R0[1] + 1.4, cl = R0[2], a = 2.25, b = 2.4, v = 2.4, Tg = .56, L = v * Tg / 2;   // v14: a wider loop — out in the open both sides of the room
       const per = 2 * Math.PI * Math.sqrt((a * a + b * b) / 2) / v, ph = ((t - T.n135b) / per) * 2 * Math.PI + 2.2;
-      g.position.copy(atH(5, cf - b * Math.cos(ph), cl + a * Math.sin(ph), o.y)); const vf = b * Math.sin(ph), vl = a * Math.cos(ph); g.rotation.y = faceFL(vf, vl);
+      g.position.copy(at(cf - b * Math.cos(ph), cl + a * Math.sin(ph), o.y)); const vf = b * Math.sin(ph), vl = a * Math.cos(ph); g.rotation.y = faceFL(vf, vl);
       const w = P.walk(g, t, 0, { T: Tg, L }); P.pose(g, { ...w, lean: -.16, swing: w.swing.map(x => x * 1.5), head: [.05, 0] }); }
     // the walker: stands in the dark by the room's left side; when its door is lit he walks round to it, in, and aside behind the wall
     { const g = RPJ.walker, o = g.userData.jc, s = g.userData.s, R0 = ROOMSJ[2], f0 = R0[1], doorL = R0[2] + R0[4], Tg = 1.15, L = .46, w0 = R0[3];
@@ -1417,63 +1417,58 @@ tidyCloth(J);   // the tied head cloth (fix 2)
       const seg = [P0, P1, P2, P2i, P3i], len = []; let tot = 0; for (let i = 1; i < seg.length; i++) { len.push(Math.hypot(seg[i][0] - seg[i - 1][0], seg[i][1] - seg[i - 1][1])); tot += len[i - 1]; }
       const D = Math.round(tot / L) * L, d = planted(D, T.walker[0], T.walker[1], t) * tot / D;
       let k = d, i = 0; while (i < len.length - 1 && k > len[i]) { k -= len[i]; i++; } const A = seg[i], Bq = seg[i + 1], u = clamp(k / len[i]);
-      g.position.copy(atH(2, lerp(A[0], Bq[0], u), lerp(A[1], Bq[1], u), o.y));
+      g.position.copy(at(lerp(A[0], Bq[0], u), lerp(A[1], Bq[1], u), o.y));
       const hd = [Bq[0] - A[0], Bq[1] - A[1]], hn = seg[Math.min(seg.length - 1, i + 2)], nd = hn ? [hn[0] - Bq[0], hn[1] - Bq[1]] : hd, tb = ss(.75, 1, u) * (i < len.length - 1 ? .5 : 0);
       const h0 = faceFL(hd[0], hd[1]), h1 = faceFL(nd[0], nd[1]); g.rotation.y = d <= 0 ? faceFL(-.7, -1) : h0 + Math.atan2(Math.sin(h1 - h0), Math.cos(h1 - h0)) * tb;
       const w = P.walk(g, d / (L * 2 / Tg), 0, { T: Tg, L });
       P.pose(g, d <= 0 ? { ...P.idle(t, .7, { s }), head: [-.2, .1] } : { ...w, head: [-.08, 0] }); }
   }
-  // him (v15): standing on the road on the open slope above the scarp, facing the city, the ground round his feet seen over the low wall;
-  // from T.jWalk He comes down the road to the gate, through its passage, out into the square and up the street toward the lens, between
-  // the two lit doors (gait eased in; feet planted — distance = stride phase). While the wall hides Him wholly (the last of the scarp) the
-  // stride phase runs on faster: nobody sees those steps, and the way in fits the line
+  // him: standing on the road below the city, facing it; on N137 he comes down the road toward the gate (gait eased in; feet planted)
   const JK = 1.15, JCOL0 = [jRobe.color.clone(), jCloth.color.clone()];
-  const JPATH = (() => { const pts = [[JST.l, JST.f], [GATEL + .15, 8.6], [GATEL, 7.0], [GATEL, WALLD / 2 + .1], [GATEL, -WALLD / 2 - .1], [GATEL - .05, SQF - .3], [GATEL - .2, SQF - 4.5]], L = [0];
-    for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return { pts, L }; })();
-  const roadDown = s => { const { pts, L } = JPATH; let i = 1; while (i < pts.length - 1 && L[i] < s) i++; const k = clamp((s - L[i - 1]) / (L[i] - L[i - 1])), [al, af] = pts[i - 1], [bl, bf] = pts[i]; return { l: lerp(al, bl, k), f: lerp(af, bf, k), dl: bl - al, df: bf - af }; };
-  const JTG = 1.0, JLS = .66;   // v15: a steady, purposeful walk (1.5 m/s)
-  const EYE = at(EYEF, 0, EYEY);
-  // how much of Him the wall hides at path distance s (five points up the body, seen from the lens as it stands during the walk)
-  const wallHides = (e, p) => { for (let fx = -WALLD / 2; fx <= WALLD / 2 + .001; fx += .12) { const k = (JO.z + fx - e.z) / (p.z - e.z); if (k <= 0 || k >= 1) continue;
-      const y = lerp(e.y, p.y, k), l = JO.x - lerp(e.x, p.x, k), top = fx > WALLD / 2 - .9 ? WTOP + 1.2 : WTOP;
-      if (y < top && !(Math.abs(l - GATEL) < PW / 2 - .05 && y < G0 + PH - .05)) return true; } return false; };
-  let JTAB = null;
-  const jTab = () => { if (JTAB && JTAB.a === T.jWalk) return JTAB; const a = T.jWalk, e = 1.0, dt = 1 / 240, eye = EYE.clone().addScaledVector(DFJ, 2), tab = [0];
-    const hid = s => { const q = roadDown(s), p = at(q.f, q.l); let n = 0; for (const h of [.15, .6, 1.1, 1.6, 2.0]) if (wallHides(eye, p.clone().add(V(0, h * JK / 1.15, 0)))) n++; return n / 5; };
-    let tau = 0; for (let t = a; t < a + 16; t += dt) { const s = tau / (JTG / 2) * JLS * JK, m = 1 + 2.4 * ss(.99, 1, hid(s)); tau += dt * ss(0, 1, (t - a) / e) * m; tab.push(tau); }
-    return (JTAB = { a, dt, tab }); };
-  const jTau = t => { const { a, dt, tab } = jTab(); if (t <= a) return 0; const x = (t - a) / dt, i = Math.floor(x); return i >= tab.length - 1 ? tab[tab.length - 1] : lerp(tab[i], tab[i + 1], x - i); };
-  const jDist = t => Math.min(jTau(t) / (JTG / 2) * JLS * JK, JPATH.L[JPATH.L.length - 1]);
-  const jPosC = t => { const q = roadDown(jDist(t)); return at(q.f, q.l); };
+  // v16 (owner #120): His way — from His place on the knoll down the road diagonally to the gate, under the arch (His feet on its floor),
+  // and up the lamp-lit street toward us; a Catmull-Rom curve through [l, f] points, sampled by arclength (heading = its tangent)
+  const JPATH = (() => { const K0 = [[JS.l, JS.f], [13.4, 7.4], [10.4, 5.6], [9.1, 1.4], [8.5, -2.4], [8.4, -7], [8.4, -14]], P2 = [K0[0], ...K0, K0[K0.length - 1]], pts = [];
+    for (let i = 1; i < P2.length - 2; i++) for (let k = 0; k < 24; k++) { const u = k / 24, [a, b, c, d] = [P2[i - 1], P2[i], P2[i + 1], P2[i + 2]];
+      pts.push([0, 1].map(j => .5 * (2 * b[j] + (-a[j] + c[j]) * u + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u * u + (-a[j] + 3 * b[j] - 3 * c[j] + d[j]) * u * u * u))); }
+    pts.push(K0[K0.length - 1]); const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return { pts, L }; })();
+  const roadDown = s => { const { pts, L } = JPATH; s = clamp(s, 0, L[L.length - 1]); let i = 1; while (i < pts.length - 1 && L[i] < s) i++; const k = clamp((s - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1])), [al, af] = pts[i - 1], [bl, bf] = pts[i];
+    const j = Math.min(pts.length - 1, i + 1), h = Math.max(0, i - 2), dl = lerp(bl - pts[h][0], pts[j][0] - al, k), df = lerp(bf - pts[h][1], pts[j][1] - af, k); return { l: lerp(al, bl, k), f: lerp(af, bf, k), dl, df }; };
+  const JTG = .96, JLS = .71;   // v16: 1.7 m/s, a steady walk (v14 1.36 m/s) — the way is ~21 m in ~12 s; behind the pier ≈ 1.2 s
+    // a steady walk: 0.74 m steps (scaled) at 1.08 s strides
+  const jTau = t => { const a = T.jWalk, e = 1.4; return t <= a ? 0 : t < a + e ? e * rampI((t - a) / e) : e * .5 + (t - a - e); };
+  const jDist = t => jTau(t) / (JTG / 2) * JLS * JK;
+  const jPosC = t => { const q = roadDown(jDist(t)); return at(q.f, q.l, hW(q.f, q.l)); };
   // v14 (blind check: "he floats"): a short soft contact shadow on the road round his feet (the shade of the open twilight sky under a
   // body; it spreads to both sides and a little in front, where the lens sees it below the robe) — it moves with him, laid on the slope
-  const jShadow = (() => { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, uniforms: { uA: { value: .85 } },
+  const jShadow = (() => { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, uniforms: { uA: { value: .8 } },
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
       fragmentShader: 'uniform float uA; varying vec2 vUv; void main(){ vec2 c = (vUv - vec2(.5, .47)) * vec2(2., 2.2); float a = exp(-dot(c, c) * 3.6); gl_FragColor = vec4(vec3(.06, .045, .07), a * uA); }' });
-    const o = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.7).rotateX(-Math.PI / 2), m); o.renderOrder = 2; addJ(o); return o; })();
+    const o = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 1.8).rotateX(-Math.PI / 2), m); o.renderOrder = 2; addJ(o); return o; })();
   function jPoseC(t) {
-    const s = J.userData.s, a = T.jWalk, tau = jTau(t), q = roadDown(jDist(t)), p = at(q.f, q.l); J.position.copy(p); J.scale.setScalar(JK);
-    { const d = .6, gf = (hJ(q.f + d, q.l) - hJ(q.f - d, q.l)) / (2 * d), gl = (hJ(q.f, q.l + d) - hJ(q.f, q.l - d)) / (2 * d), n = V(gl, 1, -gf).normalize();
+    const s = J.userData.s, a = T.jWalk, tau = jTau(t), q = roadDown(jDist(t)), p = at(q.f, q.l, hW(q.f, q.l)); J.position.copy(p); J.scale.setScalar(JK);
+    { const d = .6, gf = (hW(q.f + d, q.l) - hW(q.f - d, q.l)) / (2 * d), gl = (hW(q.f, q.l + d) - hW(q.f, q.l - d)) / (2 * d), n = V(gl, 1, -gf).normalize();
       jShadow.quaternion.setFromUnitVectors(V(0, 1, 0), n); jShadow.position.copy(p).addScaledVector(n, .2); }
     const yCity = faceFL(-1, -.05), yRoad = faceFL(q.df, q.dl), k = ss(a, a + 1.2, t); J.rotation.y = yCity + Math.atan2(Math.sin(yRoad - yCity), Math.cos(yRoad - yCity)) * k;
     const id = P.idle(t, .3, { s }), w = P.walk(J, tau, 0, { T: JTG, L: JLS }), k0 = 1 - ss(a, a + 1.6, t);
     P.pose(J, { ...(tau > 0 ? w : { ...id, feet: [{ u: JLS / 2, lift: 0 }, { u: -JLS / 2, lift: 0 }] }), head: [lerp(-.25, -.1, ss(a, a + 2, t)), 0], lean: (tau > 0 ? w.lean : 0) * (1 - k0) - .08 * k0, swing: tau > 0 ? w.swing.map(v => v * .8 * (1 - k0) + .03 * k0) : [.03, .03], breath: P.breath(t, .3) });
   }
-  // ---- the camera (v15): high on its roof in the upper city; the turn (left, from the south-east over the roofs to the Mount) ends on the
-  //      slope where He stands by 33.5 s; through the hold it only creeps forward 2 m (parallax on the roofs; nothing that lights leaves the
-  //      frame); on the walk it stays where it is and turns a few degrees down while the lens closes in a little, so the gate, the square and
-  //      the street doors come to the middle — it never follows Him
+  // ---- the camera: on its roof; the turn (left, from the south-east over the roofs to the Mount) ends on him by 33.5 s; a slow drift
+  //      right in the hold (parallax on the roofs); N137: the lens closes in on him (33° → 15.5°) and follows him down to the gate
+  const EYE = at(EYEF, 0, EYEY);
   const aimDir = (pos, tgt, fov, xT, yT) => { const hf = 2 * Math.atan(Math.tan(fov / 2 * D2R) * W / H) / D2R, dT = V(tgt.x - pos.x, 0, tgt.z - pos.z), dist = dT.length(); dT.normalize();
     return { dir: rotY(dT, (xT - W / 2) / (W / 2) * hf / 2), pitch: Math.atan2(tgt.y - pos.y, dist) / D2R + (yT - H / 2) / (H / 2) * fov / 2 }; };
-  const FOVH = +(QS.get('fovh') || 24), FOVE = +(QS.get('fove') || 20.5), JXT = +(QS.get('jxt') || .31) * W, JYT = +(QS.get('jyt') || .3) * H;
-  const JSTH = at(JST.f, JST.l, hJ(JST.f, JST.l) + 1.8 * JK), QEND = at(-3.2, GATEL, G0 + 1.6), QXT = +(QS.get('qxt') || .3) * W, QYT = +(QS.get('qyt') || .5) * H;
+  // v16: the hold keeps v14's clock (its drift and creep end at v14's set-off, N137 + .2 s); He stands right of the gate (JXT); from His
+  // set-off the lens follows Him down to the gate and into the street, rising 1.6 m (the street's floor shows over the near roofs) and
+  // closing in to 24° (He stays under 8 % of the frame)
+  const FOVH = 33, FOVZ = 24, JXT = .74 * W, JYT = .37 * H, JW14 = () => T.n137 + .2;
   const trap = (u, a = .12) => (u <= 0 ? 0 : u >= 1 ? 1 : (u < a ? u * u / (2 * a) : u < 1 - a ? u - a / 2 : 1 - a - (1 - u) * (1 - u) / (2 * a)) / (1 - a));   // eased in/out, steady between
-  const camPosC = t => { const dr = trap((t - (T.turn[1] - 1.8)) / (T.end - (T.turn[1] - 1.8)), .08); return EYE.clone().addScaledVector(DFJ, 5.5 * dr).add(V(0, -.6 * dr, 0)); };   // v15: one slow even creep forward to the end (≈ 0.25 m/s — the roofs slide a little against the wall; never still)
-  const walkW = t => sine(clamp((t - T.jWalk - .6) / (T.end - 1.2 - T.jWalk - .6)));
-  const fovC = t => t < T.jWalk ? lerp(46, FOVH, sine(clamp((t - T.sw) / (T.turn[1] - T.sw)))) : lerp(FOVH, FOVE, walkW(t));
+  const camPosC = t => { const dr = trap((t - (T.turn[1] - 1.8)) / (JW14() + 2.2 - (T.turn[1] - 1.8))), pz = sine(clamp((t - T.jWalk) / (T.end - T.jWalk)));
+    return EYE.clone().addScaledVector(RFJ, 6 * dr).addScaledVector(DFJ, 8 * dr + 1.8 * pz).add(V(0, -.4 * dr + 5 * pz, 0)); };
+  const FOVJ = 30.5, fovHold = t => lerp(46, FOVH, sine(clamp((t - T.sw) / (T.turn[1] - T.sw)))) * lerp(1, FOVJ / FOVH, sine(clamp((t - T.turn[1] + .6) / (JW14() - T.turn[1] + .6))));
+  const fovC = t => fovHold(t) * Math.pow(FOVZ / FOVJ, sine(clamp((t - T.jWalk - .2) / (T.end - .9 - T.jWalk))));
   function camC(t) {
-    const pos = camPosC(t), fov = fovC(t), w = t < T.jWalk ? 0 : walkW(t);
-    const A0 = aimDir(pos, JSTH, fov, JXT, JYT), A1 = w > 0 ? aimDir(pos, QEND, fov, QXT, QYT) : A0, A = { dir: A0.dir.clone().lerp(A1.dir, w).normalize(), pitch: lerp(A0.pitch, A1.pitch, w) };
+    const pos = camPosC(t), fov = fovC(t), tn = Math.max(t, T.jWalk), zx = sine(clamp((t - T.jWalk - .6) / 7.5));
+    const tg = jPosC(tn).add(V(0, .95 * JK * 1.78, 0)), A = aimDir(pos, tg, fov, lerp(JXT, .56 * W, zx), lerp(JYT, .41 * H, sine(clamp((t - T.jWalk) / (T.end - T.jWalk)))));
     // v14 (blind check: up to 33°/s in the open): 62° → 45° under the overlay's full cover (T.turnH), then 45° → 0 decelerating from 20°/s
     const tH = T.turn[0] + T.turnH, yo = t < tH ? lerp(62, 45, sine(clamp((t - T.turn[0]) / T.turnH))) : 45 * Math.pow(1 - clamp((t - tH) / (T.turn[1] - tH)), 3);   // (cubic: 20°/s at the reveal, a long slow settle to ≈ 37.8 s)
     const dir = rotY(A.dir, -yo), pitch = lerp(A.pitch, 2.5, yo / 62);
@@ -1484,7 +1479,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
   function poseX(c) { if (!camX) camX = cam.clone(); camX.fov = c.fov; camX.aspect = cam.aspect; camX.updateProjectionMatrix(); camX.position.copy(c.pos); camX.up.set(0, 1, 0); camX.lookAt(c.look); camX.updateMatrixWorld(true); return camX; }
   // ---- light: the sun low in the west behind the lens; only the Mount keeps it; N136 the shade climbs off it over 3 s, the sky cools
   const SUNJ = sunAt(V(.28, 0, -1).normalize(), 3.6);
-  const SHE = []; { let em = -1; for (let f = 8; f <= 620; f += 2) { em = Math.max(em, Math.atan2(hJb(f, JST.l) - EYEY, f - EYEF)); SHE.push([f, em]); } }   // the slope's height in the frame (elevation from the lens) by distance
+  const SHE = []; { let em = -1; for (let f = 30; f <= 620; f += 2) { em = Math.max(em, Math.atan2(hJb(f, JST.l) - EYEY, f - EYEF)); SHE.push([f, em]); } }   // the slope's height in the frame (elevation from the lens) by distance
   function lightC(t) {
     const g = clamp((t - T.gold[0]) / (T.gold[1] - T.gold[0])), gl = g * g * (3 - 2 * g) * .35 + g * .65, gOff = 1 - ss(.7, 1, g);
     const dusk = ss(T.gold[0] - .2, T.gold[1] + 2.6, t), dk = ss(T.end - 2.2, T.end, t);
@@ -1503,31 +1498,33 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     SKY.clouds.value = .22; SKY.cloudColor.value.copy(lerp3(col('#f4c4a4', .95), col('#6a6a8e', .45), dusk)); SKY.cloudShade.value.copy(lerp3(col('#6a6082', .5), col('#2a3050', .35), dusk));
     film.atmos.density = ATMJ; film.atmos.color.copy(lerp3(col('#d8a690', .5), col('#6a7298', .45), dusk)); film.atmos.colorUp.copy(lerp3(col('#c4a0ac', .5), col('#4a5480', .42), dusk));
     goldM.emissiveIntensity = 0; CRIM.value.setRGB(0, 0, 0);
-    jgU.uDuskJ.value.copy(col('#b8a2c8', .42 * dusk)); for (const m of TREEJM) m.emissive.copy(col('#9aa2b8', .42 * dusk * (m === TREEJM[0] ? .2 : .12)));   // v14: the olives take the same twilight (they were black cut-outs); v15: less of it (flat lilac cut-outs) — the crowns' own shading and the haze carry them   // the open slope keeps the twilight of the western sky
+    jgU.uDuskJ.value.copy(col('#b8a2c8', .42 * dusk)); for (const m of TREEJM) m.emissive.copy(col('#b8a2c8', .42 * dusk * (m === TREEJM[0] ? .42 : .2)));   // v14: the olives take the same twilight (they were black cut-outs)   // the open slope keeps the twilight of the western sky
     const kl = ss(T.sw, T.sw + .6, t);
     film.look.exposure = lerp(1, .9, dusk) * lerp(1, .2, dk); film.look.contrast = lerp(1, 1.06, kl); film.bloomCfg.strength = .13;
     pastelP.u.violet.value = lerp(.3, lerp(.35, .6, dusk), kl); pastelP.u.gild.value = lerp(.35, .2 * gOff + .1 * dk, kl);
     lamp.god = 0; lamp.shimmer = 0; RIMU.uRimK.value = 0; RIMU.uRimC.value.setRGB(0, 0, 0); JRIM.uRimJ.value = 0;
     // the gate lamps: lit before the gold goes (the city keeps them), their light only shows as the slope darkens
     const fl = k => .86 + .08 * Math.sin(t * 7.1 + k * 2.3) * Math.sin(t * 2.9 + k) + .06 * Math.sin(t * 12.7 + k * 4.1);
-    gatePL.forEach((L, k) => { L.intensity = GPOW * fl(k) * lerp(.4, 1, dusk) * (k < 2 ? 1 : .45); }); gateGlow.forEach((L, k) => { L.power = (k < 2 ? .55 : .3) * fl(k); });
+    gatePL.forEach((L, k) => { L.intensity = GPOW * fl(k) * lerp(.4, 1, dusk); }); gateGlow.forEach((L, k) => { L.power = 1.1 * fl(k); });
+    streetPL.forEach((L, k) => { L.intensity = SPOW * fl(k + 2) * lerp(.4, 1, dusk); }); streetGlow.forEach((L, k) => { L.power = .9 * fl(k + 2); });
     return { g, dusk };
   }
   function doorsAt(t) {
     lfA.fill(0); let nf = 0;
     DOORS.forEach((D, n) => { const a = T.door0 + n * T.doorDt, open = ss(a, a + .9, t), lit = ss(a + .45, a + 1.15, t), fl = .9 + .06 * Math.sin(t * 7.3 + n * 2.1) * Math.sin(t * 3.1 + n) + .04 * Math.sin(t * 13.7 + n * 4.3);
-      D.pivot.rotation.y = 2.95 * open; inUni[D.n].uOn.value = lerp(.1 * open, 1, lit); inUni[D.n].uFl.value = fl; D.halo.power = 2.4 * lit * fl; if (D.pl) D.pl.intensity = DPOW * lit * fl;
+      D.pivot.rotation.y = 2.95 * open; inUni[D.n].uOn.value = lerp(.1 * open, 1, lit); inUni[D.n].uFl.value = fl; D.halo.power = 2.4 * lit * fl;
       lfPos.set([D.wl.x, D.wl.y + .07, D.wl.z], nf * 3); lfA[nf] = lit * fl; lfS[nf] = .17; nf++; });
     const o = RPJ.lamp.userData.jc; if (o.flame) { lfPos.set([o.flame.x, o.flame.y, o.flame.z], nf * 3); lfA[nf] = .9 + .1 * Math.sin(t * 9.1) * Math.sin(t * 4.7); lfS[nf] = .16; nf++; }
     OVENS.forEach((O, k) => { lfPos.set([O.m.x, O.m.y, O.m.z], nf * 3); lfA[nf] = .65 + .2 * Math.sin(t * 5.3 + k) * Math.sin(t * 2.9 + k * 2); lfS[nf] = .22; nf++; });
-    GLAMP.forEach((p, k) => { lfPos.set([p.x, p.y + .12, p.z], nf * 3); lfA[nf] = .95 + .05 * Math.sin(t * 8.3 + k * 3); lfS[nf] = .2; nf++; });
+    GLAMP.forEach((p, k) => { lfPos.set([p.x, p.y + .12, p.z], nf * 3); lfA[nf] = .95 + .05 * Math.sin(t * 8.3 + k * 3); lfS[nf] = .26; nf++; });
+    SLAMP.forEach((p, k) => { lfPos.set([p.x, p.y + .1, p.z], nf * 3); lfA[nf] = .92 + .06 * Math.sin(t * 7.7 + k * 2); lfS[nf] = .2; nf++; });
     lfU.uPx.value = (H / 2) / Math.tan(cam.fov * D2R / 2); const g = lflames.geometry; g.attributes.position.needsUpdate = g.attributes.aA.needsUpdate = g.attributes.aSz.needsUpdate = true;
   }
   // v14: everything in the city and the wall stands in the western hills' shade (shadeLine), so none of it casts a sun shadow out onto the
   // lit slope (v13/v14 test: a house's square shadow lay beside him in the arch); only the land, the olives and he cast
   for (const o of JCOBJ) o.traverse(m => { if (m.isMesh && !m.userData.sunCast) m.castShadow = false; });
-  const BIRDC = at(-22, GATEL + 4, G0 + 17), DPOW = +(QS.get('dpow') || 5);   // v14: swifts wheeling over the roofs in the hold (dark flecks against the slope: the frame is never still)
-  const HANDI = +(QS.get('handi') || .35), ATMJ = +(QS.get('atm') || .0013);   // v15: the lens is farther and higher — v14's haze washed the city into one lilac
+  const BIRDC = at(-12, 8, 36);   // v14: swifts wheeling over the roofs in the hold (dark flecks against the slope: the frame is never still)
+  const HANDI = +(QS.get('handi') || .35), ATMJ = +(QS.get('atm') || .0028);
   STAGE.JC = t => {
     setVis(SIDE, false); setVis(CROWD, false); cityPeopleAt(t, false); mist.visible = false;
     cam.layers.disable(LM); cam.layers.enable(LJ); for (const o of JCOBJ) o.visible = true;
@@ -1544,7 +1541,7 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     film.look.saturation = 1; film.look.contrast = 1; film.atmos.color.copy(ATM0); film.atmos.colorUp.copy(ATMU0); sunLamp.power = 2000; sunL.shadow.normalBias = .012; sunL.shadow.bias = -.0002;   // shadow-has-caster: shadows sit on the feet (a larger bias lifted them off)
     TFAR.castShadow = TNEAR.castShadow = false; ridge.visible = false; ashL.intensity = 0; shaft.visible = false; ashPts.visible = false; ruinSmoke.visible = false; lamps.visible = false; lampA.fill(0); lamps.geometry.attributes.aA.needsUpdate = true;
     gateLamps.forEach(g => { g.power = 0; }); smkU.uC.value.copy(col('#d8c4b0', 1)); JRIM.uRimJ.value = 1;
-    for (const o of JCOBJ) o.visible = false; cam.layers.enable(LM); cam.layers.disable(LJ); SHU.uShOn.value = 0; gatePL.forEach(L => { L.intensity = 0; }); gateGlow.forEach(L => { L.power = 0; }); for (const D of DOORS) if (D.pl) D.pl.intensity = 0; handPL.intensity = 0; bank.material.depthTest = true; J.scale.setScalar(1); jRobe.color.copy(JCOL0[0]); jCloth.color.copy(JCOL0[1]); RIMU.uRimK.value = 1; sunLamp.color.copy(col('#ffc890'));
+    for (const o of JCOBJ) o.visible = false; cam.layers.enable(LM); cam.layers.disable(LJ); SHU.uShOn.value = 0; gatePL.forEach(L => { L.intensity = 0; }); gateGlow.forEach(L => { L.power = 0; }); streetPL.forEach(L => { L.intensity = 0; }); streetGlow.forEach(L => { L.power = 0; }); handPL.intensity = 0; bank.material.depthTest = true; J.scale.setScalar(1); jRobe.color.copy(JCOL0[0]); jCloth.color.copy(JCOL0[1]); RIMU.uRimK.value = 1; sunLamp.color.copy(col('#ffc890'));
     setTreesNear(nm !== 'JA' && t > T.swap); resetLayers(); setFarCity(false); setRuin(false); farAt(t, false);
     for (const c of CLOAKS) c.visible = nm === 'JA';
     dust.visible = false; TUFTS.visible = true; smoke.visible = false; motes.visible = false;   // shadow-has-caster: no sourceless light; roof smoke without a fire goes
@@ -1599,5 +1596,5 @@ tidyCloth(J);   // the tied head cloth (fix 2)
     (pts || []).forEach((p, i) => { const q = V(...p).project(cam); out['p' + i] = [Math.round((q.x + 1) / 2 * W), Math.round((1 - q.y) / 2 * H)]; });
     return out; }
   S.updateMatrixWorld(true);
-  return { film, draw, probe, proj, people: { J, CROWD, SIDE }, jc: { at, atH, HERO, ROOMSJ, SQF, GATEL, G0, JST, hJ, jPosC }, get sunVis() { return STAGE.sunVis; } };   // jc: for the framing checks
+  return { film, draw, probe, proj, people: { J, CROWD, SIDE }, get sunVis() { return STAGE.sunVis; } };
 }

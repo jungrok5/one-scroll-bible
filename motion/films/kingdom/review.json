@@ -2168,6 +2168,13 @@
    "said": "삭개오 부분 씬(N136)도 잘 이해 안 됨",
    "status": "open",
    "round": 7
+  },
+  {
+   "at": "2026-12-03 21:29 KST",
+   "who": "관리자",
+   "said": "예루살렘 v13 이상 점검 MAJOR 5개 + 작은 것(지붕 사람·정지 구간 등) 제안대로 — 응 수정하고. 장모영상은? 오순절 샷 보내줘",
+   "status": "open",
+   "round": 7
   }
  ],
  "process_changes": [
@@ -4784,6 +4791,52 @@
      "severity": "MINOR",
      "status": "open",
      "what": "10–29초 땅이 모래언덕처럼, 성전이 무늬 없는 큰 상자; Q108 어깨 너머 구도 아님"
+    }
+   ]
+  },
+  "t10-room-c6": {
+   "render": "5693040-2b30424e2fc9",
+   "video": "motion/out/sample-r10-shorts-v.mp4",
+   "at": "2026-12-03",
+   "sheets": "motion/out/frames/sample-r10-shorts-v (0.2초)",
+   "note": "설계 의도 모르는 확인자. 고치기 전에 관리자 확인",
+   "issues": [
+    {
+     "t": "3.0–3.5",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "일어서기 시작할 때 바닥 그림자가 각진 큰 다각형 덩어리로 부풀어 화면 하단을 덮고 3.2초엔 발에서 떨어져 보임"
+    },
+    {
+     "t": "3.1–3.5",
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "웅크림→선 중간 자세에서 다리·허리가 네모 판자 한 덩어리로 꺾임 — 종이 오림 인형이 접히듯"
+    },
+    {
+     "t": "3.6–4.6",
+     "severity": "MINOR",
+     "status": "open",
+     "what": "팔이 굵기 같은 곧은 막대, 물동이가 손끝에 붙어 떠 있는 느낌"
+    },
+    {
+     "t": 4,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "선 몸이 두께 없는 판자·마네킹 실루엣(관절 없음)"
+    },
+    {
+     "t": 4.7,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "옆모습→뒷모습 회전 0.3초, 카드 뒤집히듯 뻣뻣"
+    },
+    {
+     "t": 2.2,
+     "severity": "MINOR",
+     "status": "ok",
+     "what": "누워 있지 않고 손을 잡아 일으키는 모습 없음",
+     "why": "원고 N111 screen(웅크린 여인→문빛→일어나 걸어 나감)과 맞음 — 확인 의뢰문 표현 탓"
     }
    ]
   }

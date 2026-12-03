@@ -5281,6 +5281,97 @@
      "what": "안개 속 연못만 광원처럼 하얗게"
     }
    ]
+  },
+  "jer-v15": {
+   "video": "motion/out/sample-r10-jerusalem-v.mp4",
+   "at": "2026-12-04",
+   "note": "v14보다 나빠짐(관리자 #116 반영본). 설계 의도 모르는 확인자",
+   "issues": [
+    {
+     "t": 31.5,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "비탈이 주황·보랏빛 하늘처럼 읽혀 나무·돌이 공중에 뜬 덩어리"
+    },
+    {
+     "t": 32.5,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "성벽·지붕 네모 상자, 각진 나무 — 마인크래프트 같은 로우폴리"
+    },
+    {
+     "t": 36,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "36–48 그분이 하늘 같은 배경 가운데 떠 보임"
+    },
+    {
+     "t": 48.5,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "성벽 톱니 위를 걷다가 벽 뒤로 가라앉음"
+    },
+    {
+     "t": 50.5,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "50.5–56 문 통로 위쪽에서 머리부터 나타나 뜬 채 미끄러져 내려옴"
+    },
+    {
+     "t": 53,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "N137 들어오심으로 안 읽힘 — 카메라 쪽 걸음 거의 없음"
+    },
+    {
+     "t": 40,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "지붕 위 사람들 거의 안 보임"
+    },
+    {
+     "t": 42,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "불 켜진 문이 테두리 없는 노란 판, 하나는 파이고 하나는 아래 끝 반쯤 잘림"
+    },
+    {
+     "t": 44.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "자막이 밝은 문 위에 얹혀 흐림"
+    },
+    {
+     "t": 34,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "출처 없는 흰 연기 가닥"
+    },
+    {
+     "t": 29.8,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "29.7–30.3 고른 주황 안개 0.6초"
+    },
+    {
+     "t": 10,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "성전 상자, 수평 어두운 띠"
+    },
+    {
+     "t": 9.77,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "컷 뒤 무리 통째로 사라짐"
+    },
+    {
+     "t": 12.8,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "Q108 어깨 너머 구도 아님"
+    }
+   ]
   }
  },
  "parts_r9": [

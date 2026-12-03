@@ -28,6 +28,10 @@
 //     Camera: slow push, a small tilt up with the rise, then a truck left with her walk (away from the side the hand came from).
 //     Jesus rule: only his hand and forearm (≤ ~.45 m visible, at the right edge, never central); no body, head or profile shadow.
 //   ?nohand=1 (RENDER_QUERY=nohand=1): the same shot without the hand — she pushes herself up from her knee (the fallback of §C 4).
+// ROOM c7 (2026-12-03, 관리자 "장모방 그대로 해봐"; default, ?caster=d): approach 1 「빈 자리, 그리고 물동이」 again, on c6's room and figure —
+//   A she lies under the striped blanket, the sun comes out and the door's light reaches the bed; cut in: B the bed empty in that light
+//   (pressed sheet, dented cushion, blanket thrown back, sandals gone); cut: C she walks into the doorway's light, the jar on her hip.
+//   See roomFrameD. ?caster=c = c6.
 // ROAD — part 6's Gothic charcoal (kit-charcoal.js = motion-skills canvas-film/kits/charcoal, vendored; charcoal-calvary.js's hand:
 //   rubbed tone, eraser lifts, vine strokes, the paper tooth moving with the camera; one red point = the title board, far). After
 //   「Rebecca」 (OPUSCAR 13) and 「Schindler's List」's one red. The hill with the three crosses very small at the top edge; the road comes
@@ -113,7 +117,7 @@ const VS = `#version 300 es
 const ROOM = `#version 300 es
   precision highp float; in vec2 vUv; out vec4 o; ${NOISE}
   uniform vec2 uRes; uniform vec3 uO, uSun, uB0, uB1; uniform float uYaw, uPitch, uF, uT, uGain, uVig, uXL, uXR, uZB, uYC, uOpen, uReach, uSunI, uHaze, uState, uBreath, uShoulder, uZc, uLeaf;
-  uniform vec4 uDoor, uSlit, uNiche, uWin; uniform float uLW, uSwell; uniform vec3 uDc, uDn;
+  uniform vec4 uDoor, uSlit, uNiche, uWin; uniform float uLW, uSwell, uOcc, uSpill, uSky; uniform vec3 uDc, uDn;
   const vec3 SUNC = vec3(1., .902, .69);
   float stones(vec2 q, float sx, float sy){ float yy = q.y + (fb3(q * 1.3) - .5) * .1; vec2 b = vec2(q.x, yy) / vec2(sx, sy); float row = floor(b.y); b.x += hh(vec2(row, 3.)) * 2. + (vn(vec2(q.x * 1.7, row)) - .5) * .5;
     vec2 f = fract(b); return smoothstep(-.02, .1, min(min(f.x, 1. - f.x) * 1.6, min(f.y, 1. - f.y)) + (fb3(q * 11.) - .5) * .22); }
@@ -126,28 +130,47 @@ const ROOM = `#version 300 es
   // fix 1 (b3-room-d1): the bed holds a readable lying woman — feet, shins, bent knees, thigh, hip, waist, shoulder, neck, the head on the raised
   // roll — under a raw-wool blanket that drapes down to the straw; the madder veil round the head and over the roll. Body coordinates: x along the
   // bed (q.x, head to the right), z across it about uZc. In r2 the same footprint is pressed into the straw and the blanket lies thrown back at the foot.
-  float bodyH(vec2 q){ vec2 b = vec2(q.x, q.y - uZc); float h = 0., k = .11;   // one continuous body under the wool (strong soft union: no row of bumps)
-    h = smax(h, ell(b, vec2(.0, .0), vec2(.3, .12), .12), k);            // feet and shins
-    h = smax(h, ell(b, vec2(.42, -.08), vec2(.17, .16), .19), k);        // the bent knees, a little forward
-    h = smax(h, ell(b, vec2(.86, -.01), vec2(.36, .2), .26), k);         // thigh into the hip (she lies on her side, the hip the high point)
-    h = smax(h, ell(b, vec2(1.25, .02), vec2(.18, .17), .2), k);         // waist
-    h = smax(h, ell(b, vec2(1.5, .02), vec2(.19, .19), .25 * (1. + uBreath)), k);   // shoulder and chest (the breath)
+  // c7 (2026-12-03, 빈 침대판 다시): a low wooden bed (frame = the box uB0–uB1, four legs below it), a straw mattress in a linen sheet with
+  // rounded edges, a linen bolster across the head end (the LEFT end, by the door), and in r1 (uState 0) a woman lying on her side facing
+  // us under a striped wool blanket (shoulder, ribs, waist dip, hip high point, thigh, knees drawn up toward us, shins, feet), the madder
+  // veil over her head and shoulder, her forearm out on the blanket and the hand resting in front of her; the shoulder rises and falls
+  // with uBreath. In r2 (uState 1) the bed she left: her shape pressed into the sheet, the bolster dented where her head lay, the blanket
+  // thrown back toward the foot in folds (its turned-back edge running diagonally across the bed).
+  // Bed coordinates: u along the bed from its head end (x = uB0.x), v across it from uZc (v < 0 toward the lens).
+  float el3(vec2 p, vec2 r, float H){ return ell(p, vec2(0.), r, H); }
+  float elr(vec2 p, vec2 c, float an, vec2 r, float H){ vec2 d = p - c; float cs = cos(an), sn = sin(an); return el3(vec2(cs * d.x + sn * d.y, -sn * d.x + cs * d.y), r, H); }
+  float smx(float a, float b, float k){ return smax(a, b, k * smoothstep(.0, .04, min(a, b)) + 1e-4); }   // (c7) soft union only where both parts are there: 0 off her
+  float bodyH(vec2 uv){ float u = uv.x, v = -uv.y, k = .1, br = 1. + .1 * uBreath, h = 0.;   // (v mirrored: her knees come toward us) few, long forms: cloth over a body
+    h = smx(h, el3(vec2(u - .8, v), vec2(.36, .165), .27 * (1. + .03 * uBreath)), k);   // the trunk, shoulder to hip
+    h = smx(h, el3(vec2(u - .6, v), vec2(.18, .165), .31 * br), k);               // the shoulder (side-lying: as high as the shoulders are wide)
+    h = smx(h, el3(vec2(u - 1.12, v - .01), vec2(.18, .17), .32), k);             // the hip, the high point
+    h = smx(h, elr(vec2(u, v), vec2(1.33, .08), -.38, vec2(.23, .12), .2), k);     // thigh, out toward us
+    h = smx(h, elr(vec2(u, v), vec2(1.7, .1), .32, vec2(.23, .095), .15), k);     // the shin coming back to the feet
     return h; }
-  float bedH(vec2 q0, out float kind){ vec2 q = q0 - vec2(.3, 0.), b = vec2(q.x, q.y - uZc); float h; kind = 0.;
-    float roll = min(.17, ell(b, vec2(1.92, 0.), vec2(.2, .34), .26));
+  float capB(vec2 p, vec2 a, vec2 b, float r){ vec2 pa = p - a, ba = b - a; float k = clamp(dot(pa, ba) / dot(ba, ba), 0., 1.), d = length(pa - ba * k); return d < r ? sqrt(r * r - d * d) * .85 : 0.; }   // a limb's bump on what it lies on
+  float bedH(vec2 q0, out float kind){ float L = uB1.x - uB0.x, Wd = (uB1.z - uB0.z) * .5, u = q0.x - uB0.x, v = q0.y - uZc, h; kind = 0.;
+    float de = min(min(u, L - u), min(v + Wd, Wd - v)), mat = .1 * sqrt(clamp(de / .07, 0., 1.)) + .004 * sin(u * 31. + v * 7.) * smoothstep(.02, .1, de);   // the mattress, rounded at its edges
+    float pde = min(min(u - .05, .37 - u), .34 - abs(v)), pil = .085 * sqrt(clamp(pde / .06, 0., 1.)) * step(0., pde);   // a flat linen cushion across the head end
     if (uState < .5) {
-      float body = bodyH(q), skirt = .07 * exp(-pow(b.y / .3, 2.)) * smoothstep(-.32, -.1, q.x) * smoothstep(1.72, 1.5, q.x);
-      float blanket = smax(body, skirt, .06) + .008 * sin(q.x * 26. + b.y * 11. + 2. * fb3(q * 4.)) * smoothstep(.02, .1, body);   // wool folds
-      float neck = ell(b, vec2(1.68, .03), vec2(.13, .14), .2), head = .14 + ell(b, vec2(1.84, .03), vec2(.15, .12), .11);
-      float veil = smax(neck, head * step(.001, ell(b, vec2(1.84, .03), vec2(.2, .17), 1.)), .06) + .006 * sin(b.y * 40. + q.x * 12.);
-      h = max(max(blanket, veil), roll);
-      kind = veil >= h - .002 && veil > .01 ? 2. : roll >= h - .002 && roll > blanket ? 3. : blanket > .02 ? 1. : 0.;
-      h += .005 * fb3(q * 23.) * step(.5, kind); }
+      float body = bodyH(vec2(u, v)), ridge = bodyH(vec2(u, clamp(v, -.14, .02)));
+      float cover = smoothstep(.4, .46, u) * smoothstep(.0, .06, de), drape = ridge * pow(clamp(1. - abs(v + .04) / .5, 0., 1.), 1.6);   // the wool falls off her toward the bed's edges
+      float bl = cover * (smax(body, drape, .05) + .012 + .009 * sin(u * 19. + 5. * v + 1.7 * fb3(vec2(u, v) * 3.)) * smoothstep(.05, .2, drape) + .02 * smoothstep(.47, .44, u) * step(.4, u));   // folds; the hem turned over at her shoulder
+      float head = el3(vec2(u - .21, v + .03), vec2(.115, .1), .15), neck = el3(vec2(u - .37, v + .01), vec2(.08, .075), .2);
+      float veil = max(max(head > 0. ? pil + head : 0., neck), body > .01 && u < .47 ? body + .008 : 0.);   // the veil over her head, neck and the top of her shoulder (the blanket from there down)
+      veil += veil > 0. ? .005 * sin(v * 40. + u * 14.) : 0.;
+      float base = max(bl, veil), fa = capB(vec2(u, v), vec2(.8, -.15), vec2(1.0, -.27), .042), hd = capB(vec2(u, v), vec2(1.0, -.27), vec2(1.11, -.31), .036);   // forearm (sleeve) and hand, lying on what is under them
+      float arm = fa > 0. ? base + fa : 0., hand = hd > 0. ? base + hd : 0.;
+      h = max(max(max(base, pil), arm), hand);
+      kind = hand > 0. && hand >= h - .002 ? 4. : arm > 0. && arm >= h - .002 ? 5. : veil > 0. && veil >= h - .002 ? 2. : bl > .02 && bl >= h - .002 ? 1. : pil > .02 && pil >= h - .003 ? 3. : 0.;
+      h += mat; }
     else {
-      float foot = bodyH(q), press = -.045 * smoothstep(.0, .1, foot) + .012 * smoothstep(.0, .03, foot) * (1. - smoothstep(.03, .12, foot));   // her pressed shape, the straw pushed up at its rim
-      float fx = smoothstep(-.42, -.25, q.x) * (1. - smoothstep(.12, .34, q.x)), heap = fx * (.05 + .05 * smoothstep(.3, -.2, q.x)) * smoothstep(.42, .2, abs(b.y)) * (1. + .22 * sin(q.x * 18. + .8 * sin(b.y * 5.)) + .1 * sin(b.y * 9. + q.x * 4.));   // the blanket thrown back toward the foot: long folds across the bed
-      float rd = roll - .05 * exp(-pow((q.x - 1.88) / .09, 2.) - pow(b.y / .1, 2.));   // the roll keeps the dent of her head
-      h = max(.02 + press, max(heap, rd)); kind = rd > heap && rd > .03 ? 3. : heap > .025 ? 1. : clamp(-press * 9., 0., .4); h += .008 * fb3(q * 19.); }   // (straw: kind 0…0.4 = how pressed)
+      float body = bodyH(vec2(u, v)), press = -.05 * smoothstep(.0, .14, body) + .014 * smoothstep(.0, .02, body) * (1. - smoothstep(.02, .08, body));   // her shape pressed into the sheet (rim pushed up)
+      press += .008 * sin(u * 23. + 9. * v + 3. * fb3(vec2(u, v) * 4.)) * smoothstep(.0, .1, body);   // the sheet creased where she lay
+      float dent = pil - .045 * exp(-pow((u - .21) / .08, 2.) - pow((v + .03) / .12, 2.));   // the bolster keeps the dent of her head
+      float e = 1.02 + .3 * (v + Wd) / (2. * Wd), side = smoothstep(e - .03, e + .05, u);   // the turned-back edge runs diagonally
+      float heap = side * (.035 + .045 * smoothstep(e + .05, e + .45, u) + .055 * exp(-pow((u - e - .06) / .06, 2.)) + .02 * sin(u * 16. + 4. * sin(v * 6.)) * smoothstep(e + .1, e + .3, u) + .012 * sin(v * 13. + u * 5.)) * smoothstep(.0, .05, de);
+      h = mat + max(press, max(dent, heap));
+      kind = heap > .012 && heap > dent && heap > press ? 1. : dent > .02 && dent >= heap ? 3. : clamp(-press * 8., 0., .4); }   // (sheet: kind 0…0.4 = how pressed: the creased hollow is darker)
     return h; }
   float bedHs(vec2 q){ float k; return bedH(q, k); }
   // the door's light at P (0..1)
@@ -157,7 +180,7 @@ const ROOM = `#version 300 es
     pe = .012 + .02 * s; xf = mix(a1, a0, uOpen);
     k = smoothstep(xf - pe, xf + pe, qa) * (1. - smoothstep(a1 - pe, a1 + pe, qa)) * (1. - smoothstep(uDoor.z - pe, uDoor.z + pe, qy)) * step(-.02, qy) * smoothstep(.0, .25, uOpen);   // (no light through the shut door)
     k *= smoothstep(uReach + .05, uReach - .5, s);
-    if (k > 0.) { vec3 dir = -uSun, iv = 1. / dir, t0 = (uB0 - P) * iv, t1 = (vec3(uB1.x, uB1.y + .08, uB1.z) - P) * iv, a = min(t0, t1), b = max(t0, t1); float tn = max(max(a.x, a.y), a.z), tf = min(min(b.x, b.y), b.z); if (tn < tf && tf > .02 && tn < s && tn > .01) k = 0.; }
+    if (k > 0.) { vec3 dir = -uSun, iv = 1. / dir, t0 = (uB0 - P) * iv, t1 = (vec3(uB1.x, uB1.y + uOcc, uB1.z) - P) * iv, a = min(t0, t1), b = max(t0, t1); float tn = max(max(a.x, a.y), a.z), tf = min(min(b.x, b.y), b.z); if (tn < tf && tf > .02 && tn < s && tn > .01) k = 0.; }
     // (optional) one shoulder's shadow at the light's edge: someone standing just outside the door, head never in the light's reach of the frame
     if (uShoulder > 0.) { float a = xf + .05; k *= 1. - uShoulder * .85 * smoothstep(a - .025, a + .025, qa) * (1. - smoothstep(a + .16, a + .21, qa)) * (1. - smoothstep(1.22, 1.32, qy)); }
     return k; }
@@ -175,15 +198,19 @@ const ROOM = `#version 300 es
     if (d.x > 0.) { float t = (uXR - O.x) / d.x; if (t < tt) { tt = t; id = 2; N = vec3(-1., 0., 0.); } }
     if (d.y < 0.) { float t = -O.y / d.y; if (t < tt) { tt = t; id = 3; N = vec3(0., 1., 0.); } }
     if (d.y > 0.) { float t = (uYC - O.y) / d.y; if (t < tt) { tt = t; id = 4; N = vec3(0., -1., 0.); } }
-    // the bench (stone box below the mattress line)
-    { vec3 iv = 1. / d, t0 = (uB0 - O) * iv, t1 = (uB1 - O) * iv, a = min(t0, t1), b = max(t0, t1); float tn = max(max(a.x, a.y), a.z), tf = min(min(b.x, b.y), b.z);
+    // the bed's wooden frame (the box below the mattress line) and (c7) its four legs
+    for (int lg = 0; lg < 5; lg++) { vec3 B0 = uB0, B1 = uB1;
+      if (lg > 0) { float lx = (lg & 1) == 1 ? uB0.x + .04 : uB1.x - .11, lz = lg > 2 ? uB0.z + .04 : uB1.z - .11; B0 = vec3(lx, 0., lz); B1 = vec3(lx + .07, uB0.y, lz + .07); }
+      vec3 iv = 1. / d, t0 = (B0 - O) * iv, t1 = (B1 - O) * iv, a = min(t0, t1), b = max(t0, t1); float tn = max(max(a.x, a.y), a.z), tf = min(min(b.x, b.y), b.z);
       if (tn < tf && tn > 0. && tn < tt) { tt = tn; id = 5; N = tn == a.x ? vec3(-sign(d.x), 0., 0.) : tn == a.y ? vec3(0., -sign(d.y), 0.) : vec3(0., 0., -sign(d.z)); } }
     // the mattress / blanket height field above it (marched)
-    float bk = -1.; { vec3 bmin = vec3(uB0.x, uB1.y - .002, uB0.z), bmax = vec3(uB1.x, uB1.y + .3, uB1.z), iv = 1. / d, t0 = (bmin - O) * iv, t1 = (bmax - O) * iv, a = min(t0, t1), b = max(t0, t1);
+    float bk = -1.; { vec3 bmin = vec3(uB0.x, uB1.y - .002, uB0.z), bmax = vec3(uB1.x, uB1.y + .55, uB1.z), iv = 1. / d, t0 = (bmin - O) * iv, t1 = (bmax - O) * iv, a = min(t0, t1), b = max(t0, t1);
       float tn = max(max(a.x, a.y), a.z), tf = min(min(b.x, b.y), b.z);
       if (tn < tf && tf > 0. && tn < tt) { tn = max(tn, 0.); float pt = tn;
-        for (int i = 0; i < 56; i++) { float t = mix(tn, tf, float(i) / 55.); vec3 P = O + d * t; if (P.y <= uB1.y + bedHs(P.xz)) { float lo = pt, hi = t; for (int j = 0; j < 6; j++) { float m = (lo + hi) * .5; vec3 Q = O + d * m; if (Q.y <= uB1.y + bedHs(Q.xz)) hi = m; else lo = m; }
-          if (hi < tt) { tt = hi; id = 6; vec3 Q = O + d * hi; float e = .006; N = normalize(vec3(-(bedHs(Q.xz + vec2(e, 0.)) - bedHs(Q.xz - vec2(e, 0.))) / (2. * e), 1., -(bedHs(Q.xz + vec2(0., e)) - bedHs(Q.xz - vec2(0., e))) / (2. * e))); bedH(Q.xz, bk); } break; } pt = t; } } }
+        float lo = -1., hi = -1.;   // (c7) march to the first step under the surface, then refine once outside the loop (the D3D compiler unrolls loops: one copy of bedH per step, not seven)
+        for (int i = 0; i < 64; i++) { float t = mix(tn, tf, float(i) / 63.); vec3 P = O + d * t; if (P.y <= uB1.y + bedHs(P.xz)) { lo = pt; hi = t; break; } pt = t; }
+        if (hi > 0.) { for (int j = 0; j < 6; j++) { float m = (lo + hi) * .5; vec3 Q = O + d * m; if (Q.y <= uB1.y + bedHs(Q.xz)) hi = m; else lo = m; }
+          if (hi < tt) { tt = hi; id = 6; vec3 Q = O + d * hi; float e = .006; N = normalize(vec3(-(bedHs(Q.xz + vec2(e, 0.)) - bedHs(Q.xz - vec2(e, 0.))) / (2. * e), 1., -(bedHs(Q.xz + vec2(0., e)) - bedHs(Q.xz - vec2(0., e))) / (2. * e))); bedH(Q.xz, bk); } } } }
     // the door leaf, hinged at the doorway's left edge, swung into the room by uLeaf (rad)
     { vec3 hA = vec3(uDoor.x, 0., uZB - .02), ax = vec3(cos(uLeaf), 0., -sin(uLeaf)), nL = vec3(-ax.z, 0., ax.x); float dn = dot(d, nL);
       if (abs(dn) > 1e-4) { float t = dot(hA - O, nL) / dn; vec3 P = O + d * t; float u = dot(P - hA, ax); if (t > 0. && t < tt && u > 0. && u < uDoor.y - uDoor.x && P.y < uDoor.z) { tt = t; id = 7; N = dn < 0. ? nL : -nL; } } }
@@ -200,13 +227,17 @@ const ROOM = `#version 300 es
       else if (id == 1 || id == 2 || id == 5 && abs(N.x) > .5) { q = P.zy; Tg = vec3(0., 0., 1.); Bt = vec3(0., 1., 0.); }
       else { q = P.xz; Tg = vec3(1., 0., 0.); Bt = vec3(0., 0., 1.); }
       vec3 alb;
-      if (id == 6) { // straw, wool, madder veil, linen
-        float n = fb3(P.xz * vec2(9., 30.)); alb = bk > 2.5 ? vec3(.68, .62, .52) * (.85 + .2 * n) : bk > 1.5 ? vec3(.557, .231, .18) * (.85 + .2 * n) : bk > .5 ? vec3(.42, .37, .31) * (.82 + .2 * fb3(P.xz * 14.)) : vec3(.64, .52, .27) * (.62 + .45 * fb3(P.xz * vec2(70., 5.)) + .1 * fb3(P.xz * vec2(9., 200.))) * (1. - 1.9 * bk);   // pressed straw is darker: her shape shows
+      if (id == 6) { // c7: 0 linen sheet, 1 striped wool blanket, 2 madder veil, 3 linen bolster, 4 skin, 5 sleeve
+        float n = fb3(P.xz * vec2(9., 30.)), uu = P.x - uB0.x + .025 * sin((P.z - uZc) * 9. + 2. * fb3(P.xz * 3.)), fs = fract(uu * 3.3);
+        float red = smoothstep(.0, .012, fs) * (1. - smoothstep(.075, .087, fs)) + smoothstep(.17, .178, fs) * (1. - smoothstep(.2, .208, fs)), dk = smoothstep(.11, .118, fs) * (1. - smoothstep(.135, .143, fs));
+        vec3 wool = mix(mix(vec3(.4, .27, .16), vec3(.46, .11, .07), red), vec3(.13, .11, .13), dk) * (.84 + .22 * fb3(P.xz * vec2(40., 12.)));
+        alb = bk > 4.5 ? vec3(.36, .24, .17) * (.85 + .2 * n) : bk > 3.5 ? vec3(.58, .4, .29) : bk > 2.5 ? vec3(.46, .4, .32) * (.88 + .15 * n) * (1. - .25 * smoothstep(.02, .06, abs(fract((P.z - uZc) * 6.) - .5))) : bk > 1.5 ? vec3(.5, .19, .13) * (.85 + .2 * n) : bk > .5 ? wool : (N.y < .75 ? vec3(.36, .28, .19) * (.8 + .3 * fb3(P.xz * vec2(60., 6.))) : vec3(.44, .39, .32) * (.86 + .16 * fb3(P.xz * vec2(30., 8.))) * (1. - 1.3 * bk));   // the mattress's sides: straw ticking
         amp = 0.; hx = hy = 0.; }
       else if (id == 7) { alb = vec3(.32, .22, .14) * (.7 + .4 * fb3(P.xy * vec2(3., 40.))); amp = 0.; hx = hy = 0.; }
-      else if (id == 3) { h = floorH(q); hx = floorH(q + vec2(e, 0.)) - h; hy = floorH(q + vec2(0., e)) - h; alb = vec3(.5, .41, .32) * (.62 + .5 * h); }
+      else if (id == 3) { h = floorH(q); hx = floorH(q + vec2(e, 0.)) - h; hy = floorH(q + vec2(0., e)) - h; alb = vec3(.5, .41, .32) * (.62 + .5 * h);
+        vec2 bc = (uB0.xz + uB1.xz) * .5, bh = (uB1.xz - uB0.xz) * .5, dq = abs(P.xz - bc) - bh; float sdb = length(max(dq, 0.)) + min(max(dq.x, dq.y), 0.); alb *= 1. - .8 * (1. - smoothstep(-.15, .12, sdb)); }   // c7: dark under the bed
       else if (id == 4) { float bm = smoothstep(.06, .0, abs(fract(P.z / .7) - .5) - .36); alb = mix(vec3(.12, .09, .07), vec3(.3, .24, .18), bm) * (.7 + .5 * fb3(P.xz * vec2(6., 1.))); hx = hy = 0.; amp = 0.; }
-      else if (id == 5) { alb = vec3(.55, .47, .38) * (.3 + .55 * stones(q, .3, .19) + .15 * fb3(q * 9.)) * .7; hx = hy = 0.; amp = 0.; }
+      else if (id == 5) { alb = vec3(.36, .25, .16) * (.7 + .3 * fb3(q * vec2(2., 30.)) + .15 * fb3(q * vec2(40., 4.))) * (abs(N.y) > .5 ? .8 : 1.); hx = hy = 0.; amp = 0.; }   // c7: oiled wood, the grain along the rails
       else { h = wallH(q); hx = wallH(q + vec2(e, 0.)) - h; hy = wallH(q + vec2(0., e)) - h; alb = vec3(.29, .255, .225) * (.55 + .62 * h);   // dark lime plaster #2b2622–#4a4038
         { float cx = (uNiche.x + uNiche.y) * .5, hw = (uNiche.y - uNiche.x) * .5, u = (P.x - cx) / hw, top = uNiche.w - hw * (1. - sqrt(max(0., 1. - u * u)));
           float inN = (1. - smoothstep(.96, 1., abs(u))) * smoothstep(uNiche.z - .005, uNiche.z + .005, P.y) * (1. - smoothstep(top - .01, top + .01, P.y));
@@ -220,7 +251,8 @@ const ROOM = `#version 300 es
       vec3 Sc = vec3((uSlit.x + uSlit.y) * .5, (uSlit.z + uSlit.w) * .5, uZB - .05), Ls = Sc - P; float ds = length(Ls); Ls /= ds; float fillS = (.25 + .75 * max(dot(Nb, Ls), 0.)) * max(-Ls.z, .2) / (1. + ds * ds / 2.5);
       // the open door's daylight spill (soft, grows as the door opens) and the warm bounce off the lit floor and bed
       vec3 Ld = uDc - P; float dd = length(Ld); Ld /= dd; float dl = max(dot(Nb, Ld), 0.) * max(dot(-Ld, uDn), 0.) / (1. + dd * dd / 1.4) * uOpen;
-      col = alb * (vec3(.03, .027, .026) + SUNC * uSunI * sd + vec3(1., .86, .7) * .13 * fillS + vec3(1., .82, .6) * .28 * dl + vec3(1., .74, .5) * .05 * uSunI * smoothstep(2.5, 4.5, uReach) * (.4 + .6 * max(Nb.y, 0.)));
+      col = alb * (vec3(.03, .027, .026) + SUNC * uSunI * sd + vec3(1., .86, .7) * .13 * fillS + vec3(1., .82, .6) * .28 * uSpill * dl + vec3(1., .74, .5) * .05 * uSunI * smoothstep(2.5, 4.5, uReach) * (.4 + .6 * max(Nb.y, 0.)));
+      col += alb * vec3(.92, .88, .82) * uSky * (.35 + .65 * max(dot(Nb, Ld), 0.)) * (id == 6 || id == 5 ? 1. : .45);   // (c7) the cloudy day through the doorway: a broad soft light from its side (strongest on the bed)
       col += vec3(1., .85, .6) * 1.4 * leak;
       if (id == 0) { float fx = smoothstep(uSlit.x - .03, uSlit.x + .03, P.x) * (1. - smoothstep(uSlit.y - .03, uSlit.y + .03, P.x)), fy = smoothstep(uSlit.z - .012, uSlit.z + .012, P.y) * (1. - smoothstep(uSlit.w - .012, uSlit.w + .012, P.y));
         float slats = 1. - .75 * (1. - smoothstep(.0, .012, abs(fract((P.x - uSlit.x) / ((uSlit.y - uSlit.x) / 3.)) - .5) - .44));
@@ -383,11 +415,12 @@ export async function build(W, H, opt = {}) {
   //   floor as a parallelogram wedge running diagonally to the right, ending above the caption band. The shaft in the air is faint. Dolly in.
   // Shot 2 (p2 → end): the courtyard wall in the sun, shadows only (see the header).
   const RM = { XL: -2.7, XR: 2.9, ZB: 3.6, YC: 2.7, door: [-1.62, -.82, 1.9], b0: [60, 0, 60], b1: [61, .45, 61], zc: 60, slit: [60, 61, 60, 61], niche: [60, 61, 60, 61] };
-  const CASTER = (typeof location !== 'undefined' && (location.search.match(/[?&]caster=([abc])/) || [])[1]) || 'c';   // c (default, 관리자 2026-11-29 "응 네제안대로 해"): the door shot all through, she herself in it; a / b: the wall cut (below) — kept for comparison; it
-  { const a = (CASTER === 'c' ? -12 : 50) * Math.PI / 180, e = (CASTER === 'c' ? 30 : 45) * Math.PI / 180; RM.sun = [Math.sin(a) * Math.cos(e), -Math.sin(e), -Math.cos(a) * Math.cos(e)]; if (CASTER === 'c') RM.door = [-1.75, -.75, 1.95]; }   // (c6) a 1 m courtyard door, the light running from it almost straight toward the lens   // the light's travel: in through the door, down, to the right and toward us
+  const CASTER = (typeof location !== 'undefined' && (location.search.match(/[?&]caster=([abcd])/) || [])[1]) || 'd';   // d = c7 (관리자 2026-12-03 "장모방 그대로 해봐": the empty bed, below); c = c6   // c (default, 관리자 2026-11-29 "응 네제안대로 해"): the door shot all through, she herself in it; a / b: the wall cut (below) — kept for comparison; it
+  { const a = (CASTER === 'c' ? -12 : 50) * Math.PI / 180, e = (CASTER === 'c' ? 30 : 45) * Math.PI / 180; RM.sun = [Math.sin(a) * Math.cos(e), -Math.sin(e), -Math.cos(a) * Math.cos(e)]; if (CASTER === 'c') RM.door = [-1.75, -.75, 1.95];
+    if (CASTER === 'd') { const a2 = 42 * Math.PI / 180, e2 = 32 * Math.PI / 180; RM.sun = [Math.sin(a2) * Math.cos(e2), -Math.sin(e2), -Math.cos(a2) * Math.cos(e2)]; RM.door = [-1.75, -.75, 1.95]; RM.b0 = [-.55, .1, 1.95]; RM.b1 = [1.45, .3, 2.85]; RM.zc = 2.4; } }   // (c7) the sun from the door's left: the light runs from the door to the right, across the floor onto the bed   // (c6) a 1 m courtyard door, the light running from it almost straight toward the lens   // the light's travel: in through the door, down, to the right and toward us
   const R1 = { O: [.7, .5, .85], target: [-.45, .5, RM.ZB], pitch: -4 * Math.PI / 180, F: 1150 };   // floor-height lens, 35° off the door's axis (probe: wedge 1046–1272 px, door x 166–415)
   R1.yaw = Math.atan2(R1.target[0] - R1.O[0], R1.target[2] - R1.O[2]);
-  function camRoomAt(t, T) { if (CASTER === 'c') return camC6(t, T);
+  function camRoomAt(t, T) { if (CASTER === 'c') return camC6(t, T); if (CASTER === 'd') return camD(t, T);
     const u = clamp((t - T.room[0]) / (T.p2 - T.room[0])), d = .2 * (.3 * u + .7 * sine(u));   // dolly in (already moving at the cut in)
     return { O: [R1.O[0] + Math.sin(R1.yaw) * d, R1.O[1], R1.O[2] + Math.cos(R1.yaw) * d], yaw: R1.yaw, pitch: R1.pitch, F: R1.F, shot: t < T.p2 ? 1 : 2 }; }
   const projC = (c, P) => { const vx = P[0] - c.O[0], vy = P[1] - c.O[1], vz = P[2] - c.O[2], cy = Math.cos(c.yaw), sy = Math.sin(c.yaw), x1 = vx * cy - vz * sy, z1 = vx * sy + vz * cy, cp = Math.cos(c.pitch), sp = Math.sin(c.pitch), y2 = vy * cp - z1 * sp, z2 = vy * sp + z1 * cp;
@@ -398,6 +431,7 @@ export async function build(W, H, opt = {}) {
   const reachAt = () => 9;   // test R-A: no light running across the floor — the wedge opens with the door, as parallel light does
   const MOTES_R = Array.from({ length: 70 }, (_, i) => { const r = rngOf(331 + i * 17); r(); return [r(), r(), r(), r() * TAU, .4 + .6 * r()]; });
   function roomFrame(t, T) {
+    if (CASTER === 'd') return roomFrameD(t, T);
     if (t >= T.p2 && CASTER !== 'c') return wallFrame(t, T);
     const c = camRoomAt(t, T), open = CASTER === 'c' ? .92 : openAt(t, T), reach = CASTER === 'c' ? reachC(t, T) : reachAt(t, T), EX = CASTER === 'c' ? RAC : RA;
     const swell = CASTER === 'c' ? .16 + .84 * sine((t - T.open[0]) / 1.6) : 1;   // (c) the door stands ajar from the start and never moves; the sun comes out of a cloud: the light swells over 1.6 s
@@ -405,7 +439,7 @@ export async function build(W, H, opt = {}) {
     const u1 = (n, v) => gl.uniform1f(PR.u(n), v), u3 = (n, v) => gl.uniform3f(PR.u(n), v[0], v[1], v[2]);
     gl.uniform4f(PR.u('uRect'), 0, 0, 1, 1); gl.uniform2f(PR.u('uRes'), VW, VH); u3('uO', c.O); u1('uYaw', c.yaw); u1('uPitch', c.pitch); u1('uF', c.F);
     u1('uXL', RM.XL); u1('uXR', RM.XR); u1('uZB', RM.ZB); u1('uYC', RM.YC); u1('uT', t); u1('uOpen', open); u1('uReach', reach); u1('uLeaf', CASTER === 'c' ? 1.35 : open * 1.3);
-    u1('uSunI', EX.sunI * swell); u1('uHaze', EX.haze); u1('uGain', EX.gain); u1('uSwell', swell); u1('uVig', .5); u1('uState', 0); u1('uBreath', 0); u1('uShoulder', 0); u1('uZc', RM.zc);
+    u1('uSunI', EX.sunI * swell); u1('uHaze', EX.haze); u1('uGain', EX.gain); u1('uSwell', swell); u1('uVig', .5); u1('uState', 0); u1('uBreath', 0); u1('uShoulder', 0); u1('uZc', RM.zc); u1('uOcc', .08); u1('uSpill', 1); u1('uSky', 0);
     gl.uniform4f(PR.u('uDoor'), RM.door[0], RM.door[1], RM.door[2], 0); gl.uniform4f(PR.u('uSlit'), ...RM.slit); gl.uniform4f(PR.u('uNiche'), ...RM.niche); u3('uSun', RM.sun); u1('uLW', 0);
     gl.uniform4f(PR.u('uWin'), 0, 0, 0, 0); u3('uDc', [(RM.door[0] + RM.door[1]) / 2, .95, RM.ZB]); u3('uDn', [0, 0, -1]); u3('uB0', RM.b0); u3('uB1', RM.b1);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -524,20 +558,20 @@ export async function build(W, H, opt = {}) {
     for (const [A, B, ra, rb] of caps) { const a = pj(A), b = pj(B); if (a[2] <= 0 || b[2] <= 0) continue; limb(g, a[0], a[1], ra * a[2], b[0], b[1], rb * b[2]); }
     for (const Q of hulls) poly(Q.map(pj));
     if (shadow) for (const Q of jarRings(J.jar, C6.jarS)) poly(Q.map(pj));
-    else { const q = pj(J.jar); g.save(); g.translate(q[0], q[1]); g.scale(q[2] * C6.jarS, -q[2] * C6.jarS); jarShape(g, [0, 0], 0); g.restore(); } }   // the jar never turns on screen: always round
+    else { const q = pj(J.jar); g.save(); g.translate(q[0], q[1]); g.scale(q[2] * C6.jarS, -q[2] * C6.jarS); jarShape(g, [0, 0], J.jarTilt || 0); g.restore(); } }   // the jar never turns on screen: always round
   function camC6(t, T) { const tt = t - T.room[0];
     const O = mono3([[0, [-1.6, .5, -.42]], [2.2, [-1.59, .51, -.3]], [4.8, [-1.27, 1.02, -.5]], [7.9, [-1.25, 1.0, -.42]]], tt), tg = mono3([[0, [-1.58, .36, 1.85]], [2.2, [-1.57, .37, 1.85]], [4.8, [-1.22, .3, 3.6]], [7.9, [-1.22, .31, 3.6]]], tt);
     const dx = tg[0] - O[0], dy = tg[1] - O[1], dz = tg[2] - O[2]; return { O, yaw: Math.atan2(dx, dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)), F: 1150, shot: 1 }; }
   const MAT6 = (() => { const c = v3.add(C6.seat, [1, 0, 0], .2); return [[-.55, -.33], [.62, -.33], [.62, .33], [-.55, .33]].map(([a, b]) => [c[0] + a, .004, c[2] - b]); })();
   const depC = (c, P) => { const vx = P[0] - c.O[0], vy = P[1] - c.O[1], vz = P[2] - c.O[2], z1 = vx * Math.sin(c.yaw) + vz * Math.cos(c.yaw); return vy * Math.sin(c.pitch) + z1 * Math.cos(c.pitch); };
   const nearClip = (Q, c, zn = .35) => { const out = []; for (let i = 0; i < Q.length; i++) { const A = Q[i], B = Q[(i + 1) % Q.length], da = depC(c, A) - zn, db = depC(c, B) - zn; if (da >= 0) out.push(A); if ((da >= 0) !== (db >= 0)) out.push(v3.lerp(A, B, da / (da - db))); } return out; };   // floor polygons cut at the lens
-  function herC(t, T, c, open, swell = 1, reach = 9) { const J = poseC6(t, T), pj = P => projC(c, P), sun = RM.sun, kS = 1 / -sun[1], pjS = P => { let Fp = [P[0] + sun[0] * P[1] * kS, 0, P[2] + sun[2] * P[1] * kS]; const d1 = depC(c, Fp); if (d1 < .35) { const G0 = [P[0], 0, P[2]], d0 = depC(c, G0); Fp = v3.lerp(G0, Fp, clamp((d0 - .35) / Math.max(1e-6, d0 - d1))); } return projC(c, Fp); };
+  function herC(t, T, c, open, swell = 1, reach = 9, J0 = null, noMat = false) { const J = J0 || poseC6(t, T), pj = P => projC(c, P), sun = RM.sun, kS = 1 / -sun[1], pjS = P => { let Fp = [P[0] + sun[0] * P[1] * kS, 0, P[2] + sun[2] * P[1] * kS]; const d1 = depC(c, Fp); if (d1 < .35) { const G0 = [P[0], 0, P[2]], d0 = depC(c, G0); Fp = v3.lerp(G0, Fp, clamp((d0 - .35) / Math.max(1e-6, d0 - d1))); } return projC(c, Fp); };
     const d = RM.door, xf = lerp(d[1], d[0], open), lit = swell, Pq = P => { const q = pj(P); return [q[0], q[1]]; };
     const doorQ = [[d[0], 0], [d[1], 0], [d[1], d[2]], [d[0], d[2]]].map(([x, y]) => Pq([x, y, RM.ZB]));
     const pathPoly = (g, Q) => { g.beginPath(); Q.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); };
     // the mat (straw, a little lighter than the floor where the light lies on it)
-    o.save(); o.setTransform(1, 0, 0, 1, 0, 0); pathPoly(o, MAT6.map(Pq)); o.globalCompositeOperation = 'multiply'; o.fillStyle = 'rgb(186,168,140)'; o.filter = 'blur(1.5px)'; o.fill();
-    o.globalCompositeOperation = 'source-over'; o.globalAlpha = .05 + .04 * lit; o.fillStyle = 'rgb(140,118,84)'; o.fill(); o.restore();
+    if (!noMat) { o.save(); o.setTransform(1, 0, 0, 1, 0, 0); pathPoly(o, MAT6.map(Pq)); o.globalCompositeOperation = 'multiply'; o.fillStyle = 'rgb(186,168,140)'; o.filter = 'blur(1.5px)'; o.fill();
+    o.globalCompositeOperation = 'source-over'; o.globalAlpha = .05 + .04 * lit; o.fillStyle = 'rgb(140,118,84)'; o.fill(); o.restore(); }
     // contact shade under her and under the jar (always; it comes from her, not from the sun)
     { const gp = [J.pel[0], 0, J.pel[2]], sit = 1 - ss(2.9, 3.6, J.tt), cg = v3.add(gp, J.f, .14 * sit + .02), Q = ring(cg, J.f, J.r, .2 + .3 * sit, .16 + .12 * sit, 18).map(Pq), Qj = ring([J.jar[0], 0, J.jar[2]], [1, 0, 0], [0, 0, 1], .13, .13, 12).map(Pq);
       o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'multiply'; o.filter = 'blur(7px)'; o.fillStyle = 'rgba(70,60,50,.55)'; pathPoly(o, Q); o.fill(); o.globalAlpha = 1 - ss(2.85, 3.3, J.tt); pathPoly(o, Qj); o.fill(); o.restore(); }
@@ -562,6 +596,89 @@ export async function build(W, H, opt = {}) {
     tb.globalCompositeOperation = 'destination-out'; for (const [dx, dy] of [[0, 2.2], [1.7, 1.1], [-1.7, 1.1]]) tb.drawImage(tA, dx, dy); tb.globalCompositeOperation = 'source-over';
     o.globalCompositeOperation = 'lighter'; o.filter = 'blur(.8px)'; o.globalAlpha = rimA * .75; o.drawImage(tB, 0, 0); o.restore();
     return { J }; }
+  // ---- caster d, round c7 (2026-12-03; 관리자 "장모방 그대로 해봐" — director's approach 1 「빈 자리, 그리고 물동이」 rebuilt on c6's room
+  //   and c6's figure; same techniques: the ray-cast room, the bed in the same shader, her as c6's flat silhouette). Three shots
+  //   (scene seconds, r0 = 0, p2 ≈ 2.2, p3 ≈ 5.5; cuts from cutsD):
+  //   A 0 → p2 + .75   a high three-quarter view: the low wooden bed in the middle, the door ajar at the upper left; a cloudy moment —
+  //     only the doorway's soft light. She lies on her side, her back to us, under a striped wool blanket, the madder veil over her
+  //     head and shoulder, one hand out on the blanket; her shoulder rises and falls. On p2 the sun comes out: the door's light runs
+  //     across the floor as a wedge and climbs onto the bed. A slow push in.
+  //   B → p3 − .8      cut in (closer, higher, from further round): the same bed in the same light — empty. The blanket thrown back
+  //     toward the foot, her shape pressed into the sheet, the bolster dented where her head lay, the sandals gone. Slow push in.
+  //   C → end          c6's view down the door's axis: she walks away from us into the doorway's light, the water jar on her right
+  //     hip (the arm bent round it), the empty bed at the right; planted feet, her shadow from her feet. The last .8 s the light
+  //     fills the frame (the bridge to the next scene).
+  //   Why a cut and not a change inside one shot: a lying body that becomes an empty bed in view reads as magic however it is
+  //   hidden (a melt, or a white flash doing the same job). A cut-in on the light's arrival is the plain film ellipsis — we saw
+  //   her lie there; the light came; she is up.
+  const RAD = { sunI: 2.5, haze: .1, gain: 2.65 };
+  const cutsD = T => ({ b: T.p2 + .75, c: T.p3 - .8 });
+  // per shot: lens from → to, target from → to (metres); linear (a steady slow push; the cuts carry the change)
+  const SHD = { A: [[.55, 1.45, -.15], [.5, 1.4, .05], [.3, .45, 2.4], [.28, .45, 2.4]], B: [[.45, 1.7, .25], [.38, 1.62, .45], [.15, .3, 2.1], [.13, .3, 2.12]],
+    C: [[-1.25, 1.0, -.45], [-1.25, 1.0, -.2], [-1.22, .31, 3.6], [-1.22, .31, 3.6]] };
+  function camD(t, T) { const k = cutsD(T), [nm, a, b] = t < k.b ? ['A', T.room[0], k.b] : t < k.c ? ['B', k.b, k.c] : ['C', k.c, T.room[1]], S = SHD[nm], u = clamp((t - a) / (b - a));
+    const O = v3.lerp(S[0], S[1], u), tg = v3.lerp(S[2], S[3], u), dx = tg[0] - O[0], dy = tg[1] - O[1], dz = tg[2] - O[2];
+    return { O, yaw: Math.atan2(dx, dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)), F: 1150, shot: nm }; }
+  // her walk (shot C): straight along x = C7.x toward the door at a steady pace, begun 1 s before the cut (so the cut lands mid-stride);
+  // the feet planted as c6's (a planted foot never moves), the right foot first
+  const C7 = { x: -1.22, z0: .8, V: .95, L: .55, pre: 1.0 };
+  const path7 = s => [C7.x, 0, C7.z0 + Math.max(0, s)], lift7 = [.02 + C7.L, .02];
+  const plant7 = (j, m) => v3.add(path7(lift7[j] + 2 * C7.L * m + 1.2 * C7.L), [1, 0, 0], j ? .09 : -.09);
+  function foot7(j, s) { const L = C7.L, lift = lift7[j], sw = .8 * L, init = v3.add(path7(0), [1, 0, 0], j ? .09 : -.09); if (s <= lift) return { p: init, lift: 0, st: -1 };
+    const m = Math.floor((s - lift) / (2 * L)), q = s - lift - m * 2 * L, A = m > 0 ? plant7(j, m - 1) : init, B = plant7(j, m);
+    if (q < sw) { const k = q / sw; return { p: v3.lerp(A, B, sine(k)), lift: Math.sin(Math.PI * k), st: 0 }; }
+    return { p: B, lift: 0, st: m + 1 }; }
+  function poseC7(t, T) { const tt = t - T.room[0], s = Math.max(0, t - (cutsD(T).c - C7.pre)) * C7.V, f = [0, 0, 1], r = [1, 0, 0];
+    const sm = lift7[1] + 1.2 * C7.L, bob = .026 * (.5 - .5 * Math.cos(TAU * (s - sm) / C7.L)), sway = .012 * Math.cos(Math.PI * (s - sm) / C7.L);
+    const pel = v3.add(v3.add(path7(s), UP, .87 - bob), r, sway), lam = .1, gam = .1;
+    const sd = v3.add(v3.mul(UP, Math.cos(lam)), f, Math.sin(lam)), fsp = v3.sub(v3.mul(f, Math.cos(lam)), v3.mul(UP, Math.sin(lam)));
+    const Sc = v3.add(pel, sd, C6.torso), hdA = lam + gam, hu = v3.add(v3.mul(UP, Math.cos(hdA)), f, Math.sin(hdA)), hf = v3.sub(v3.mul(f, Math.cos(hdA)), v3.mul(UP, Math.sin(hdA)));
+    const Hc = v3.add(v3.add(Sc, sd, .03), hu, .13);
+    const feet = [0, 1].map(j => { const F = foot7(j, s); return { A: v3.add(F.p, UP, .065 + .07 * F.lift), ff: f, lift: F.lift, st: F.st, g: F.p }; });
+    const legs = feet.map((F, j) => { const Hj = v3.add(pel, r, j ? .09 : -.09), q = ik3(Hj, F.A, C6.thigh, C6.shin, v3.add(f, UP, .5)); return { H: Hj, K: q.E, A: q.W, ff: F.ff, lift: F.lift }; });
+    const ShL = v3.add(v3.add(Sc, r, -.17), sd, -.02), ShR = v3.add(v3.add(Sc, r, .17), sd, -.02);
+    // the jar on her right hip, its top leaning out a little; the right arm bent round it (elbow out and back, the hand under its belly in front)
+    const jar = v3.add(v3.add(v3.add(pel, r, .25), UP, .04 - .3 * bob), f, .02), wR = v3.add(v3.add(v3.add(jar, r, .05), f, .1), UP, -.07);
+    const arm = (S, W, pole) => { const q = ik3(S, W, C6.up1, C6.fore, pole); return { S, E: q.E, W: q.W }; };
+    const swing = .24 * Math.cos(Math.PI * (s - (lift7[1] + .8 * C7.L)) / C7.L), wL = v3.add(v3.add(ShL, v3.add(v3.mul(UP, -Math.cos(swing)), f, Math.sin(swing)), .54), r, -.02);
+    const aR = arm(ShR, wR, v3.add(v3.add(r, f, -.6), UP, -.1)), aL = arm(ShL, wL, v3.add(v3.add(r, f, -.35), UP, -.4));
+    return { tt, s, h: 0, f, r, pel, sd, fsp, Sc, Hc, hu, hf, legs, feet, aR, aL, jar, jarTilt: -.22, ShL, ShR, lam, wk: 1, drape: .5 }; }
+  const feetC7 = (t, T) => { const c = camD(t, T), J = poseC7(t, T); return J.feet.map(F => ({ st: F.st, lift: +F.lift.toFixed(3), w: F.g.map(v => +v.toFixed(4)), q: projC(c, F.g).slice(0, 2).map(v => +v.toFixed(2)) })); };
+  // her sandals by the bed (shot A only; in B the floor there is bare): two leather soles with a strap, lying on the floor
+  const SANDALS = [[-.32, 1.78, .2], [-.08, 1.74, -.1]];
+  function sandals(c, lit) { const sole = [[-.13, 0], [-.1, .042], [.0, .046], [.1, .05], [.135, .02], [.13, -.025], [.08, -.045], [-.02, -.04], [-.11, -.034]];
+    o.save(); o.setTransform(1, 0, 0, 1, 0, 0);
+    for (const [x, z, a] of SANDALS) { const ca = Math.cos(a), sa = Math.sin(a), W2 = ([p, q]) => [x + p * ca - q * sa, 0, z + p * sa + q * ca], Q = sole.map(W2).map(P => projC(c, P));
+      const sh = sole.map(([p, q]) => W2([p * 1.08 + .012, q * 1.15 - .01])).map(P => projC(c, P));
+      o.filter = 'blur(3px)'; o.fillStyle = 'rgba(20,14,10,.55)'; o.beginPath(); spline(o, sh); o.fill(); o.filter = 'none';   // their contact shade
+      const k = doorLightJS([x, .01, z], .92, 9) * lit; o.fillStyle = `rgb(${lerp(66, 120, k) | 0},${lerp(46, 84, k) | 0},${lerp(30, 52, k) | 0})`; o.beginPath(); spline(o, Q); o.fill();
+      const s1 = projC(c, W2([.04, -.045])), s2 = projC(c, W2([.04, .045])); o.strokeStyle = `rgba(30,20,13,.9)`; o.lineWidth = Math.max(1.5, .018 * s1[2]); o.beginPath(); o.moveTo(s1[0], s1[1]); o.quadraticCurveTo((s1[0] + s2[0]) / 2, (s1[1] + s2[1]) / 2 - .03 * s1[2], s2[0], s2[1]); o.stroke(); }
+    o.restore(); }
+  function roomFrameD(t, T) { const c = camD(t, T), sh = c.shot, tt = t - T.room[0], open = .92;
+    const swell = sh === 'A' ? .22 + .78 * sine((t - T.p2 + .1) / 1.0) : 1, reach = sh === 'A' ? .5 + 6 * ss(T.p2, T.p2 + .85, t) : 9;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, VW, VH); gl.disable(gl.BLEND); gl.useProgram(PR.p);
+    const u1 = (n, v) => gl.uniform1f(PR.u(n), v), u3 = (n, v) => gl.uniform3f(PR.u(n), v[0], v[1], v[2]);
+    gl.uniform4f(PR.u('uRect'), 0, 0, 1, 1); gl.uniform2f(PR.u('uRes'), VW, VH); u3('uO', c.O); u1('uYaw', c.yaw); u1('uPitch', c.pitch); u1('uF', c.F);
+    u1('uXL', RM.XL); u1('uXR', RM.XR); u1('uZB', RM.ZB); u1('uYC', RM.YC); u1('uT', t); u1('uOpen', open); u1('uReach', reach); u1('uLeaf', 1.35);
+    u1('uSunI', (sh === 'B' ? 1.6 : RAD.sunI) * swell); u1('uHaze', RAD.haze); u1('uGain', RAD.gain); u1('uSwell', swell); u1('uVig', .5); u1('uState', sh === 'A' ? 0 : 1); u1('uBreath', Math.sin(TAU * tt / 2.9)); u1('uShoulder', 0); u1('uZc', RM.zc);
+    u1('uOcc', sh === 'A' ? .3 : .1); u1('uSpill', sh === 'A' ? lerp(2.6, 1.4, ss(T.p2, T.p2 + .8, t)) : 1.4); u1('uSky', sh === 'A' ? lerp(.16, .06, ss(T.p2, T.p2 + .8, t)) : .04);   // the cloudy doorway keeps her readable on a phone   // the cloudy doorway's soft light keeps her readable on a phone (figure mean ≥ 60)
+    gl.uniform4f(PR.u('uDoor'), RM.door[0], RM.door[1], RM.door[2], 0); gl.uniform4f(PR.u('uSlit'), ...RM.slit); gl.uniform4f(PR.u('uNiche'), ...RM.niche); u3('uSun', RM.sun); u1('uLW', 0);
+    gl.uniform4f(PR.u('uWin'), 0, 0, 0, 0); u3('uDc', [(RM.door[0] + RM.door[1]) / 2, .95, RM.ZB]); u3('uDn', [0, 0, -1]); u3('uB0', RM.b0); u3('uB1', RM.b1);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over'; o.filter = 'none'; o.drawImage(glc, 0, 0); o.restore();
+    if (sh === 'A') sandals(c, swell);
+    o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'lighter';   // dust in the light only (fixed motes drifting)
+    for (const [a, b, cc, ph, br] of MOTES_R) { const P = [lerp(-1.8, 1.4, a) + .05 * Math.sin(t * .31 + ph), lerp(.05, 1.9, b) + .04 * Math.sin(t * .23 + ph * 1.7), lerp(1.0, 3.55, cc)];
+      const k = doorLightJS(P, open, reach) * swell; if (k <= .01) continue; const q = projC(c, P); if (q[2] <= 0) continue; const df = 1.3 + Math.abs(q[2] - 300) * .004, al = .22 * br * k;
+      const gr = o.createRadialGradient(q[0], q[1], 0, q[0], q[1], df * 2.2); gr.addColorStop(0, `rgba(255,232,186,${al})`); gr.addColorStop(1, 'rgba(255,232,186,0)'); o.fillStyle = gr; o.fillRect(q[0] - df * 2.2, q[1] - df * 2.2, df * 4.4, df * 4.4); }
+    o.restore();
+    if (sh === 'C') herC(t, T, c, open, 1, 9, poseC7(t, T), true);
+    { const gd = o.createLinearGradient(0, 1150, 0, VH); gd.addColorStop(0, 'rgb(255,255,255)'); gd.addColorStop(.45, 'rgb(196,192,188)'); gd.addColorStop(1, 'rgb(150,146,142)'); o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'multiply'; o.fillStyle = gd; o.fillRect(0, 1150, VW, VH - 1150); o.restore(); }   // the caption zone kept darker
+    const ke = ss(T.room[1] - .8, T.room[1] - .03, t); if (ke > 0) { const q = projC(c, [(RM.door[0] + RM.door[1]) / 2, 1.0, RM.ZB]), rr = lerp(260, 2100, sine(ke)), gr = o.createRadialGradient(q[0], q[1], 0, q[0], q[1], rr);
+      gr.addColorStop(0, `rgba(255,244,222,${.95 * ke})`); gr.addColorStop(.55, `rgba(255,236,205,${.75 * ke})`); gr.addColorStop(1, `rgba(255,230,196,${.35 * ke * ke})`);
+      o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'screen'; o.fillStyle = gr; o.fillRect(0, 0, VW, VH); o.restore(); }   // the end: the doorway's light fills the frame
+    bloom(o, .3, 'brightness(.5) contrast(2.8)'); grain(o, .1);
+    return { c, open, reach }; }
   // for the checks: the two feet's floor points on screen, and whether each is planted (st ≥ 1 = the n-th plant; −1 before the walk)
   const feetC6 = (t, T) => { const c = camC6(t, T), J = poseC6(t, T); return J.feet.map(F => ({ st: F.st, lift: +F.lift.toFixed(3), w: F.g.map(v => +v.toFixed(4)), q: projC(c, F.g).slice(0, 2).map(v => +v.toFixed(2)) })); };
 
@@ -866,5 +983,5 @@ export async function build(W, H, opt = {}) {
     let pa = null; for (let t = T.alley[0]; t < T.alley[1]; t += dt) { const Q = poseAlleyN(t, T), a = { pHeadLift: Math.acos(clamp(V.dot(Q.Bd, Q0.Bd), -1, 1)) }; if (pa) for (const k in a) note(k, Math.abs(a[k] - pa[k]), t); pa = a; }
     return { rows, maxJoint: { rad: +mx.v.toFixed(4), deg: +(mx.v * 180 / Math.PI).toFixed(2), t: mx.t, who: mx.who, per: Object.fromEntries(Object.entries(J).map(([k, v]) => [k, +(v * 180 / Math.PI).toFixed(2)])) },
       ALLEY_END: AE, room: { yaw: +(R1.yaw * 180 / Math.PI).toFixed(1), hand: [T.clasp, T.rise[0] + .6, T.rise[1]].map(t => handSize(t, T)) }, edge: { start: +hbN(T.alley[0], T).toFixed(3), end: +hbN(T.alley[1], T).toFixed(3) } }; }
-  return { draw, measure, poseC6, camC6, feetC6, refC, alleyFrame, roomFrame, camRoomAt, projC, R1, RM, poseRA, handRA, camRA, handSize, RA, CL };
+  return { draw, measure, poseC6, camC6, feetC6, poseC7, camD, feetC7, cutsD, refC, alleyFrame, roomFrame, camRoomAt, projC, R1, RM, poseRA, handRA, camRA, handSize, RA, CL };
 }

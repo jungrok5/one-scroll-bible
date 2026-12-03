@@ -2203,6 +2203,13 @@
    "said": "오순절은 (나) 안이 훨씬 좋고 3천 명이니까 사람들 더 바글바글 모여들고 있게. 처음부터 연못가에 있으면 사각형 같으니까 주변에 몰려들고 있는 순간을 보여 주면 될 듯",
    "status": "open",
    "round": 7
+  },
+  {
+   "at": "2026-12-03 23:31 KST",
+   "who": "관리자",
+   "said": "그래 (예루살렘 v15: 큰 아치 없애고 성문 비켜 낮게, 그분 금빛 흙길 발밑 땅·그림자, 성문 지나 성 안 등불 거리로 우리 쪽 걸어 들어오심, 연기 0.5초 미만·곧은 띠 없음, 작은 것들)",
+   "status": "open",
+   "round": 7
   }
  ],
  "process_changes": [
@@ -5063,6 +5070,79 @@
      "severity": "MINOR",
      "status": "open",
      "what": "13–15초 인용 표기 번짐이 해 위에"
+    }
+   ]
+  },
+  "t8-pentecost": {
+   "video": "motion/out/review/sample-r10-pentecost-720.mp4",
+   "at": "2026-12-03",
+   "note": "(나) 기본·몰려드는 4천 명(#115). 설계 의도 모르는 확인자. 고치기 전에 관리자 확인",
+   "issues": [
+    {
+     "t": 0.5,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "0–3초 앞줄 큰 인물 3–4명 네모 어깨·막대 팔·뻣뻣한 걸음 — 목각 마네킹/NPC"
+    },
+    {
+     "t": 15,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "13.5–16초 연못 둘레 군중 둥근 머리 같은 몸 빽빽 — 볼링핀·RTS 부대"
+    },
+    {
+     "t": 14,
+     "severity": "MAJOR",
+     "status": "open",
+     "what": "13–16초 회색 상자 지붕 도시, 연못이 테두리 없는 연청색 땅콩 스티커 — 도시 건설 게임"
+    },
+    {
+     "t": 13.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "9–13.5초 목적지 연못이 안 보여 그냥 행렬, 13.5초 연못도 작고 흐림"
+    },
+    {
+     "t": 15.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "연못 아래 밝은 사각 조각 5–6개 정체 불명"
+    },
+    {
+     "t": 13,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "12.7–14초 카메라가 1.3초 만에 내려다보기로 꺾임"
+    },
+    {
+     "t": 8.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "6–9초 모서리 나무 수관이 검은 공 포도송이, 8.5초 줄기 없이 떠 있음"
+    },
+    {
+     "t": 1,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "해 원반이 야자수 줄기에 꿰여 막대사탕처럼"
+    },
+    {
+     "t": 6.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "베드로 4–5% 점에 가깝고 팔이 꺾인 판자"
+    },
+    {
+     "t": 10.5,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "9–12초 행렬 같은 베이지·같은 어깨 복제 느낌 약간"
+    },
+    {
+     "t": 6.1,
+     "severity": "MINOR",
+     "status": "open",
+     "what": "한 프레임 1px 밀림·해 밝기 변화(1.5배)"
     }
    ]
   }

@@ -1,3 +1,19 @@
+// nocturne3d.js — 「kingdom」 4부 삭개오 (round 10, batch 10-4 B; film 467.8 (Q19b) → 496.1 (N133)): the light that went out of Zacchaeus's door.
+//   Round 10-4 (2026-12-04, page sample-r10-zacchaeus.html) uses C1–C2 only (Q19b · Q19c · N34 · N35); C3–C5 (Matthew 25) are now drawn by
+//   nocturne25.js (agent C's copy) and stay here dormant. Fixes from the blind check part7c-pilot2 (t ≤ 34):
+//   * the gouache → 3D development ghosted people for 1.5 s → C1 opens in 3D on a CUT (low and from the side of the street, clearly
+//     unlike gouache-house.js's last frame through the door); no paint pass in this block.
+//   * Q19c held an empty lane for 7 s → the light runs down lane A to a man sitting in the dark at a doorway (the lost one); it reaches
+//     him and he lifts his head (Luke 19:10).
+//   * hands as hollow hexagon rings → robeMan's open sleeve tubes closed, hands 1.6× (Zacchaeus 1.8×, arms 1.12×: a real arm).
+//   * an orange veil read as long red hair, another figure in Zacchaeus's colour → the woman's veil is blue-grey; only he wears rust.
+//   * N35 the lamp vanished from his hand → he holds it out at his left side, the side the lens sees as he walks into alley B.
+//   * thin vertical lines on the walls → the bevelled wall boxes of the special houses met in seams; their boxes are flush now.
+//   * the end: the knocked-at door opens wide on warm light (the next block, sample-r10-jerusalem.html, opens on a golden hillside).
+//   Sound cues (film s, length): 467.8 the door's light swells (1.8 s, low warm tone) · 469.0 murmurers' steps away (4 s) · 474.3 the light
+//   reaches the man in the dark (soft swell 1.5) · 479.7 bread passed (0.4) · 481.2 coins in a palm (0.5) · 482.1 bread torn (0.4) ·
+//   485.6 lamp taken (0.3) · 487.4 footsteps into the alley (5.5) · 493.1 three knocks (1.2) · 494.6 door opens, warm room tone (1.5).
+// (the original header follows — block 7-3 of the old part 7)
 // nocturne3d.js — 「kingdom」 7부 「왕을 모신 사람들」 block 7-3 (film 805.8 → 905.6): the light that went out of Zacchaeus's door.
 //   Q19b 눅 19:9 「오늘 구원이 이 집에 이르렀으니」 · Q19c 눅 19:10 · N34 「아무도 시키지 않았습니다 …」 · N35 「왕이 먼저 찾아와 …」 ·
 //   N36 「예수님은, 자신이 왕으로 다시 오시는 날 …」 · L13/Q20a 마 25:34 · Q20b 마 25:35 · N36c 「그들은 그 일이 왕께 한 일인 줄은 몰랐다며 …」 ·
@@ -50,20 +66,21 @@ const Q = typeof location !== 'undefined' ? new URLSearchParams(location.search)
 export function beats(B) {
   const pc = B.pc || {}, pq = (id, i, d) => (pc[id] && pc[id][i] != null ? pc[id][i] : d);
   const T = { start: B.Q19b, c2: B.N34, c3: B.N36, c4: B.Q20b, c5: B.Q20, end: B.END };
-  // C1
-  T.pour = [B.Q19b + .1, B.Q19b + 1.8];                   // the door's light swells and pours out
-  T.dev = [B.Q19b + .5, B.Q19b + 3.7];                    // gouache → 3D (3.2 s), the camera starts with it
-  T.flowK = [[B.Q19b + .25, 0], [B.Q19b + 2.4, 4.6], [B.Q19b + 4.3, 10.5], [B.Q19c, 17], [B.Q19c + 3.4, 37], [B.Q19c + 6.4, 60], [B.N34 + .4, 80]];
+  // C1 (a cut in; the camera already moving)
+  T.pour = [B.Q19b - .2, B.Q19b + 1.6];                   // the door's light swells and pours out
+  T.dev = [B.Q19b, B.Q19b + .01];                         // (the old gouache development — gone; kept for the dormant code)
+  T.flowK = [[B.Q19b + .2, 0], [B.Q19b + 1.7, 4.6], [B.Q19b + 3.3, 10.5], [B.Q19c + .2, 17], [B.Q19c + 3.0, 37], [B.Q19c + 5.4, 60], [B.N34 + .4, 80]];
+  T.reach = [B.Q19c + 1.7, B.Q19c + 3.6];                 // the light reaches the man in the dark; he lifts his head
   // C2 (N34: three pieces, N35: two)
-  const n34b = pq('N34', 1, B.N34 + 2.9), n34c = pq('N34', 2, B.N34 + 6.9), n35b = pq('N35', 1, B.N35 + 4.3);
-  T.give1 = [B.N34 + .5, B.N34 + 1.7, B.N34 + 2.6];      // Zacchaeus → the old man: reach, meet, back
-  T.give2 = [B.N34 + 2.0, B.N34 + 3.2, B.N34 + 4.0];     // the servant → the woman (coins)
-  T.give3 = [n34b + .1, n34b + 1.4, n34b + 2.2];         // the old man halves his loaf for the child (light hand to hand)
-  T.give4 = [n34b + 1.2, n34b + 2.6, n34b + 3.5];        // Zacchaeus bends to the lame man
-  T.lamp = [n34c + .55, n34c + 1.55, n34c + 2.3];        // the servant hands him the lamp
-  T.walk = [n34c + 2.35, n35b + 1.35];                   // into alley B, to the door
-  T.knock = [n35b + 1.55, n35b + 2.75];                  // three knocks
-  T.open = [n35b + 3.0, B.N36 + .2];                     // the door opens on a crack of light
+  const n34b = pq('N34', 1, B.N34 + 2.65), n34c = pq('N34', 2, B.N34 + 5.8), n35b = pq('N35', 1, B.N35 + 3.3);
+  T.give1 = [B.N34 + .4, B.N34 + 1.5, B.N34 + 2.3];      // Zacchaeus → the old man: reach, meet, back
+  T.give2 = [B.N34 + 1.6, B.N34 + 2.7, B.N34 + 3.5];     // the servant → the woman (coins)
+  T.give3 = [n34b + .1, n34b + 1.3, n34b + 2.1];         // the old man halves his loaf for the child (light hand to hand)
+  T.give4 = [n34b + 1.0, n34b + 2.3, n34b + 3.1];        // Zacchaeus bends to the lame man
+  T.lamp = [n34c + .4, n34c + 1.35, n34c + 2.0];         // the servant hands him the lamp
+  T.walk = [n34c + 2.05, n35b + 1.25];                   // into alley B, to the door
+  T.knock = [n35b + 1.4, n35b + 2.55];                   // three knocks
+  T.open = [n35b + 2.75, B.END - .15];                   // the door opens — wide, on warm light (the cut to the golden hillside)
   // C3
   T.dis = [B.N36 - .6, B.N36 + .4];
   T.gate = [B.Q20a + .2, B.Q20a + 3.6];                  // the gate's leaves open
@@ -335,9 +352,9 @@ export async function build(W, H, B) {
   function wallWithOpening(axis, fix, inward, a0, a1, top, o0, o1, oh, c) {
     const th = .45 * inward;
     if (axis === 'z') { const z0 = Math.min(fix, fix + th), z1 = Math.max(fix, fix + th);
-      addBox(parts.wall, a0, o0, 0, top, z0, z1, c, .06); addBox(parts.wall, o1, a1, 0, top, z0, z1, c, .06); addBox(parts.wall, o0, o1, oh, top, z0, z1, c, .04); }
+      addBox(parts.wall, a0, o0, 0, top, z0, z1, c, 0); addBox(parts.wall, o1, a1, 0, top, z0, z1, c, 0); addBox(parts.wall, o0, o1, oh, top, z0, z1, c, 0); }   // flush (bevelled boxes met in seams: thin lines)
     else { const x0 = Math.min(fix, fix + th), x1 = Math.max(fix, fix + th);
-      addBox(parts.wall, x0, x1, 0, top, a0, o0, c, .06); addBox(parts.wall, x0, x1, 0, top, o1, a1, c, .06); addBox(parts.wall, x0, x1, oh, top, o0, o1, c, .04); } }
+      addBox(parts.wall, x0, x1, 0, top, a0, o0, c, 0); addBox(parts.wall, x0, x1, 0, top, o1, a1, c, 0); addBox(parts.wall, x0, x1, oh, top, o0, o1, c, 0); } }
   const roomBox = (x0, x1, z0, z1, hgt) => { // the inside: floor, walls, ceiling (seen through the door), drawn with the room material
     const g = []; const add = (a, b, c2, d, e, f) => { const w = b - a, hh = d - c2, dd = f - e; const m = new THREE.Mesh(boxG, roomM); m.scale.set(w, hh, dd); m.position.set((a + b) / 2, (c2 + d) / 2, (e + f) / 2); m.receiveShadow = true; S.add(m); g.push(m); };
     add(x0, x1, -.02, .01, z0, z1); add(x0, x1, hgt, hgt + .05, z0, z1); return g; };
@@ -370,7 +387,7 @@ export async function build(W, H, B) {
   const KNOCK = { x: 6.0, z: -3.5, leaf: null };
   { const s = SPECIAL.KN, c = '#a99378';
     wallWithOpening('x', 6.0, 1, s.z0, s.z1, s.h, -3.82, -3.18, 1.85, c);
-    addBox(parts.wall, 6.0, s.x1, 0, s.h, s.z1 - .45, s.z1, c, .06); addBox(parts.wall, s.x1 - .45, s.x1, 0, s.h, s.z0, s.z1, c, .06); addBox(parts.wall, 6.0, s.x1, 0, s.h, s.z0, s.z0 + .45, c, .06);
+    addBox(parts.wall, 6.0, s.x1, 0, s.h, s.z1 - .45, s.z1, c, 0); addBox(parts.wall, s.x1 - .45, s.x1, 0, s.h, s.z0, s.z1, c, 0); addBox(parts.wall, 6.0, s.x1, 0, s.h, s.z0, s.z0 + .45, c, 0);
     addBox(parts.wall, 6.0, s.x1, s.h - .2, s.h, s.z0, s.z1, c, .04); addBox(parts.wall, 6.0, s.x1, s.h, s.h + .38, s.z1 - .2, s.z1, c, .05); addBox(parts.wall, 6.0, 6.2, s.h, s.h + .38, s.z0, s.z1, c, .05);
     parts.wood.push([boxG, mtx(5.94, 1.94, -3.5, Math.PI / 2, 1.05, .17, .2), '#4a3626']); parts.wall.push([boxG, mtx(5.84, .04, -3.5, Math.PI / 2, .95, .08, .34), '#8a7c68']);
     const g = roomBox(6.45, s.x1 - .45, s.z0 + .45, s.z1 - .45, s.h - .2);
@@ -539,6 +556,7 @@ export async function build(W, H, B) {
       const U = g.userData; if (U.skirt) { const k = .5, top = .99 * U.s; U.skirt.scale.y = k; U.skirt.position.y = top * (1 - k); } }
     else { g = P.robeMan({ h: s0, broad: o.broad || 1, mat: pm(o.robe), cloth: pm(o.mantle || o.robe), face: faceM, head: 'cloth', kind: o.kind || 'stand' }); P.headwear(g, o.wear || 'cloth', { dark: hairM, mat: pm(o.cloth || o.robe) });
       if (o.cloth && (o.wear || 'cloth') === 'cloth') { const n = g.userData.neck; n.children.forEach((c, i) => { if (i === 1 || i === 3) c.material = pm(o.cloth); }); } }
+    { const U = g.userData; for (const A of U.arms) { A.fo.geometry.dispose(); A.fo.geometry = new THREE.CylinderGeometry(.085 * U.s, .06 * U.s, U.lb, 10, 1, false); A.hand.scale.multiplyScalar(1.6); } }   // closed sleeves (no hollow rings), a hand that reads
     g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
     g.userData.name = name; g.visible = false; S.add(g); const F = { name, g, shots: new Set(o.shots), anim: null, s: g.userData.s }; FIG.push(F); return F; }
   const place = (g, x, z, yaw) => { g.position.set(x, 0, z); g.rotation.set(0, yaw, 0); g.updateMatrix(); g.updateMatrixWorld(true); };
@@ -582,11 +600,12 @@ export async function build(W, H, B) {
       P.pose(F.g, { ...w.pose, head: [-.03, hy * (1 - .45 * k) + .1 * Math.sin(t * .8 + d0 * 5)] }); }; }
 
   // ---- C2: the household and the poor at Zacchaeus's door; then Zacchaeus with the lamp into alley B
-  const ZA = person('zacchaeus', { h: 1.5, broad: 1.06, robe: '#24363a', mantle: '#2c3e42', cloth: robes.rust, shots: ['c2'] });
+  const ZA = person('zacchaeus', { h: 1.48, broad: 1.04, robe: '#3a4e68', mantle: '#96683e', cloth: robes.rust, shots: ['c2'] });   // the same man as watercolour-jericho.js / gouache-house.js
+  { const U = ZA.g.userData, k = 1.12; U.la *= k; U.lb *= k; for (const A of U.arms) { A.up.scale.y = k; A.fo.scale.y = k; A.hand.scale.multiplyScalar(1.12); } }
   const SV = person('servant', { h: 1.7, robe: '#3a3228', cloth: '#4a4034', shots: ['c2'] });
   const OM = person('oldman', { h: 1.66, robe: '#4a4236', cloth: '#3a3632', shots: ['c2'] });
   const CH = person('child', { h: 1.12, child: true, robe: '#4e4232', shots: ['c2'] });
-  const WM = person('woman', { h: 1.6, woman: true, robe: '#262c3a', cloth: '#3a2e26', shots: ['c2'] });
+  const WM = person('woman', { h: 1.6, woman: true, robe: '#262c3a', cloth: '#3e4a56', shots: ['c2'] });   // (a brown veil under the door light read as long red hair)
   const LM2 = person('lame', { h: 1.7, robe: '#3a2c22', cloth: '#443a2e', shots: ['c2'] });
   const AR1 = person('arr1', { h: 1.72, robe: robes.olive, cloth: robes.oat, shots: ['c2'] }), AR2 = person('arr2', { h: 1.58, woman: true, robe: robes.grey, cloth: robes.sand, shots: ['c2'] });
   const it = {
@@ -602,7 +621,7 @@ export async function build(W, H, B) {
   const shoulder = (p, yaw, s, sd, { broad = 1, lean = 0, y = null } = {}) => p.clone().addScaledVector(rightOf(yaw), sd * .235 * s * broad).addScaledVector(fwdOf(yaw), lean).setY(y ?? 1.38 * s);
   const mid = (a, b, drop) => a.clone().lerp(b, .5).add(V(0, -drop, 0));
   // the turns (unwrapped once, each the short way)
-  const zs = 1.5 / 1.75, ZY = {}; ZY.om = face(OMp.x - ZD.x, OMp.z - ZD.z); ZY.lm = un(face(LMp.x - ZD.x, LMp.z - ZD.z), ZY.om); ZY.sv = un(Math.PI, ZY.lm);
+  const zs = 1.48 / 1.75, ZY = {}; ZY.om = face(OMp.x - ZD.x, OMp.z - ZD.z); ZY.lm = un(face(LMp.x - ZD.x, LMp.z - ZD.z), ZY.om); ZY.sv = un(Math.PI, ZY.lm);
   const ZW = mkWalk([[.12, .62], [.9, 1.0], [2.4, 1.3], [3.9, .7], [4.6, -1.1], [5.25, -3.05], [5.42, -3.45]], T.walk[0], T.walk[1], zs, 1.0);
   ZY.walk = un(ZW.at(T.walk[0] + .25).yaw, ZY.sv);
   const OY = { z: face(ZD.x - OMp.x, ZD.z - OMp.z) }; OY.ch = un(face(CHp.x - OMp.x, CHp.z - OMp.z), OY.z);
@@ -626,7 +645,7 @@ export async function build(W, H, B) {
     const s = ZA.s, g = ZA.g, wp = walkPose(ZA, ZW, t); place(g, wp.p.x, wp.p.z, zYaw(t));
     const g1 = give(t, T.give1), g4 = give(t, T.give4), g5 = give(t, T.lamp), kn = T.knock;
     const bend = sine(ss(T.give4[0] - .3, T.give4[1], t)) * (1 - ss(T.give4[1] + .2, T.give4[2] + .3, t));
-    const restR = V(.13 * s, 1.0 * s, -.26 * s), restL = V(-.12 * s, 1.07 * s, -.3 * s);
+    const restR = V(.13 * s, 1.0 * s, -.26 * s), restL = V(-.34 * s, 1.02 * s, -.16 * s);   // the lamp held out at his left side (in front of the chest the body hid it)
     // right hand: bread to the old man, bread to the lame man, then (empty, after it has hung free) the three knocks on the door
     let hR, wR; if (t < T.give4[2] + 1) { hR = t < T.give4[0] ? restR.clone().lerp(L3(g, MEET.m1), g1.out) : restR.clone().lerp(L3(g, MEET.m4), g4.out); wR = t < T.give4[2] ? 1 : 1 - ss(T.give4[2], T.give4[2] + .9, t); }
     else { const pulse = [0, 1, 2].reduce((a, i) => a + bump(kn[0] + i * .36, kn[0] + i * .36 + .3, t), 0); hR = L3(g, V(5.965, 1.32, -3.38)); hR.z += .07 * pulse; wR = ss(kn[0] - .8, kn[0], t) * (1 - ss(kn[1] + .15, kn[1] + .8, t)); }
@@ -658,16 +677,16 @@ export async function build(W, H, B) {
     const kh = [P.kneeHand(LM2.g, -1, sit), P.kneeHand(LM2.g, 1, sit)], m = L3(LM2.g, MEET.m4), hold = V(-.04, .82, -.3);
     const hL = t < T.give4[1] ? kh[0].clone().lerp(m, g4.in) : m.lerp(hold, ss(T.give4[1], T.give4[2] + .3, t));
     P.pose(LM2.g, { ...id, ...sit, head: [-.12 + .12 * g4.in, 0], hands: [hL, kh[1]], handsW: [1, 1] }); };
-  const AW1 = mkWalk([[-10.5, 4.2], [-6.5, 3.6], [-3.4, 2.7], [-2.2, 2.25]], T.c2 - .2, T.c2 + 6.5, AR1.s, .9), AW2 = mkWalk([[-11.4, 5.1], [-7.2, 4.4], [-3.9, 3.3], [-2.8, 2.9]], T.c2 + .4, T.c2 + 7.6, AR2.s, .9);
+  const AW1 = mkWalk([[-4.6, -7], [-4.5, -2], [-3.4, 1.2], [-2.2, 2.25]], T.c2 - .2, T.c2 + 6.5, AR1.s, .9), AW2 = mkWalk([[-4.4, -9.5], [-4.5, -4], [-3.6, .6], [-2.8, 2.0]], T.c2 + .4, T.c2 + 7.6, AR2.s, .9);   // (10-4: down lane A, not across the new C2 lens)
   AR1.anim = t => { const w = walkPose(AR1, AW1, t); place(AR1.g, w.p.x, w.p.z, t > AW1.t1 ? angLerp(w.yaw, face(ZD.x + 2.2, ZD.z - 2.25), ss(AW1.t1 - .3, AW1.t1 + 1, t)) : w.yaw); P.pose(AR1.g, w.pose); };
   AR2.anim = t => { const w = walkPose(AR2, AW2, t); place(AR2.g, w.p.x, w.p.z, t > AW2.t1 ? angLerp(w.yaw, face(ZD.x + 2.8, ZD.z - 2.9), ss(AW2.t1 - .3, AW2.t1 + 1, t)) : w.yaw); P.pose(AR2.g, w.pose); };
-  const knockLeaf = t => 0 - .42 * eio((t - T.open[0]) / (T.open[1] - T.open[0]));   // inward (−) a crack: ≈ 24°
+  const knockLeaf = t => 0 - 1.15 * eio((t - T.open[0]) / (T.open[1] - T.open[0]));   // inward (−): from a crack to wide open
 
   // ---- C3: lane A at night (a woman at her door, a man by his door, the small man in the dark, a walker far ahead with a lamp)
   const C3W = person('c3woman', { h: 1.58, woman: true, robe: robes.brown, cloth: robes.oat, shots: ['c3'] });
   const C3M = person('c3man', { h: 1.72, robe: robes.oat, cloth: robes.grey, shots: ['c3'] });
   const WK = person('walker', { h: 1.7, robe: robes.dun, cloth: robes.sand, shots: ['c3'] });
-  const SP = person('small', { h: 1.42, broad: .88, robe: '#4a3e32', cloth: '#5a4a3a', shots: ['c3', 'c4'] });
+  const SP = person('small', { h: 1.42, broad: .88, robe: '#4a3e32', cloth: '#5a4a3a', shots: ['c1', 'c3', 'c4'] });
   C3W.anim = t => { const sit = P.rockSit(.3, C3W.s, { lean: -.1 }); place(C3W.g, -3.15, -13.2, face(-1, .1)); const id = P.idle(t, .2, { s: C3W.s }); P.pose(C3W.g, { ...id, ...sit, head: [.1, .1 * Math.sin(t * .4)], hands: [P.kneeHand(C3W.g, -1, sit), P.kneeHand(C3W.g, 1, sit)], handsW: [1, 1] }); };
   C3M.anim = t => { place(C3M.g, -5.75, -14.9, face(1, -.3)); const id = P.idle(t, .7); P.pose(C3M.g, { ...id, head: [0, -.25 + .08 * Math.sin(t * .5)] }); };
   const WKW = mkWalk([[-4.4, -42], [-4.5, -56], [-4.0, -59.6], [-1.5, -60.6], [4, -60.6]], T.c3 - 1.5, T.c3 + 25, WK.s, 1.2);   // (never a figure standing in the open gate)
@@ -675,7 +694,8 @@ export async function build(W, H, B) {
   WK.anim = t => { const w = walkPose(WK, WKW, t); place(WK.g, w.p.x, w.p.z, w.yaw); P.pose(WK.g, { ...w.pose, hands: [V(-.1, 1.06, -.3), null], handsW: [1, 0] }); };
   SP.anim = t => { const sit = P.rockSit(.24, SP.s, { tuck: .14, lean: -.38 }); place(SP.g, -5.78, -20.2, face(1, .05)); const id = P.idle(t, .05, { s: SP.s });
     const kh = [P.kneeHand(SP.g, -1, sit), P.kneeHand(SP.g, 1, sit)]; kh[0].z -= .04; kh[1].z -= .04;
-    P.pose(SP.g, { ...id, ...sit, head: [.42, .0], breath: id.breath * .6, hands: kh, handsW: [1, 1], twist: 0, side: 0 }); };
+    const up = T.reach && t < T.c2 ? sine((t - T.reach[0]) / (T.reach[1] - T.reach[0])) : 0;
+    P.pose(SP.g, { ...id, ...sit, lean: sit.lean + .22 * up, head: [.42 - .5 * up, .12 * up], breath: id.breath * .6, hands: kh, handsW: [1, 1], twist: 0, side: 0 }); };
 
   // ---- C4: the three doors (bread · water · a stranger), the lamp-bearers
   const E1W = person('e1woman', { h: 1.6, woman: true, robe: robes.wine, cloth: robes.cream, shots: ['c4'] });
@@ -746,20 +766,19 @@ export async function build(W, H, B) {
     let i = 0; while (i < n - 2 && t > keys[i + 1].t) i++;
     const k0 = keys[i], k1 = keys[i + 1], h = k1.t - k0.t, u = (t - k0.t) / h, u2 = u * u, u3 = u2 * u;
     return f(k0).clone().multiplyScalar(2 * u3 - 3 * u2 + 1).addScaledVector(tan(i), (u3 - 2 * u2 + u) * h).addScaledVector(f(k1), -2 * u3 + 3 * u2).addScaledVector(tan(i + 1), (u3 - u2) * h); }
-  const K1 = [   // C1: the gouache frame (handoff.md: 1.6 m, ~7 m, the door centred) → low tracking after the light into lane A
-    { t: T.dev[0] + .05, p: V(0, 1.6, 7.0), l: V(0, .95, 0), f: 68.3 },
-    { t: T.dev[0] + 2.6, p: V(-1.15, 1.32, 6.35), l: V(-1.6, .78, 0), f: 65 },
-    { t: T.dev[0] + 4.6, p: V(-2.9, 1.0, 5.15), l: V(-4.0, .6, -2.5), f: 61 },
-    { t: B.Q19c + 1.2, p: V(-4.25, .74, 2.6), l: V(-4.55, .5, -9), f: 56 },
-    { t: B.Q19c + 4.6, p: V(-4.5, .64, -3.4), l: V(-4.5, .55, -24), f: 53 },
-    { t: B.N34, p: V(-4.55, .68, -10.4), l: V(-4.45, .9, -40), f: 52 } ];
-  const K2 = [   // C2: from the square's right, a slow truck left → pan right and follow him into alley B
-    { t: B.N34, p: V(2.9, 1.18, 9.0), l: V(-.05, 1.12, .5), f: 36, go: true },
-    { t: B.N34 + 5.5, p: V(2.2, 1.17, 8.9), l: V(0, 1.12, .55), f: 36 },
-    { t: T.walk[0] - .2, p: V(1.75, 1.2, 8.3), l: V(.7, 1.08, .8), f: 38 },
-    { t: T.walk[0] + 3.6, p: V(2.65, 1.52, 6.7), l: V(4.05, 1.0, -1.3), f: 44 },
+  const K1 = [   // C1 (10-4): low from the street's left side, the door to the right; tracking after the light into lane A
+    { t: B.Q19b, p: V(-3.7, .7, 6.4), l: V(-1.1, .62, .6), f: 58, go: true },
+    { t: B.Q19b + 2.3, p: V(-3.95, .72, 5.2), l: V(-3.0, .55, -1.2), f: 57 },
+    { t: B.Q19c + .5, p: V(-4.3, .72, 2.4), l: V(-4.5, .52, -9), f: 55 },
+    { t: B.Q19c + 3.6, p: V(-4.5, .66, -2.8), l: V(-4.7, .6, -24), f: 53 },
+    { t: B.N34, p: V(-4.6, .7, -8.6), l: V(-4.9, .75, -30), f: 52 } ];
+  const K2 = [   // C2 (10-4): from the square's west side (the old view put the old man in front of Zacchaeus) → pan right and follow him into alley B
+    { t: B.N34, p: V(-4.0, 1.3, 5.7), l: V(.35, 1.0, .9), f: 40, go: true },
+    { t: B.N34 + 5.2, p: V(-3.6, 1.3, 5.4), l: V(.4, 1.0, .85), f: 40 },
+    { t: T.walk[0] - .2, p: V(-2.2, 1.28, 5.2), l: V(1.2, 1.05, .6), f: 42 },
+    { t: T.walk[0] + 3.0, p: V(.6, 1.45, 6.0), l: V(4.05, 1.0, -1.3), f: 44 },
     { t: T.knock[0] - .3, p: V(1.45, 1.5, 5.0), l: V(5.3, 1.15, -3.3), f: 43 },
-    { t: B.N36 + .45, p: V(1.0, 1.5, 4.25), l: V(5.65, 1.2, -3.55), f: 42 } ];
+    { t: B.END, p: V(1.1, 1.5, 4.3), l: V(5.65, 1.2, -3.55), f: 42 } ];
   const K3 = [   // C3: a slow dolly down lane A between the door lamps
     { t: B.N36 - .65, p: V(-4.35, 1.55, .9), l: V(-4.45, 1.55, -40), f: 50, go: true },
     { t: B.N36 + 6, p: V(-4.45, 1.52, -3.0), l: V(-4.5, 1.6, -45), f: 50 },
@@ -883,8 +902,9 @@ export async function build(W, H, B) {
   const moteBeam = (i0, n, f) => { for (let i = 0; i < n; i++) { const r = MSEED[(i0 + i) % NM], q = f(r, i); if (!q) continue; motes.geometry.attributes.position.setXYZ(i0 + i, q[0], q[1], q[2]); motes.geometry.attributes.aK.setX(i0 + i, q[3]); } };
 
   function setupC1(t) {
-    setMoon(-6, -26, 52);
-    film.dofCfg.focus = lerp(7.0, 9, ss(T.dev[1], B.Q19c + 3, t)); film.dofCfg.aperture = lerp(.6, 2.0, ss(T.dev[0], T.dev[1], t));
+    setMoon(-6, -26, 52); film.look.exposure = look0.exposure * 1.5;   // (look-check: Q19c's lane sat at 57/255)
+    film.dofCfg.focus = lerp(cam.position.distanceTo(V(0, .8, .5)), cam.position.distanceTo(V(-5.7, .7, -20.2)), ss(B.Q19c, B.Q19c + 2.5, t)); film.dofCfg.aperture = 1.6;
+    { const rk = ss(T.reach[0] - .3, T.reach[1], t); WU.uRest.value.set(-5.7, .45, -20.2, 1.5 * rk); setLamp(L.rest, V(-5.5, 1.6, -19.9), .45 * rk); }
     // the room's lamp and the door: burning already (the end of 7-2), then pouring out
     const pour = ss(T.pour[0], T.pour[1], t);
     ROOM.k.value = 2.2 + 1.6 * pour; setLamp(L.room, ROOM.pos.clone().add(V(0, .1, 0)), 1.5 + pour);
@@ -901,7 +921,7 @@ export async function build(W, H, B) {
       const inB = Math.exp(-x * x / (sp * sp * .5)); return [x, y, z, inB * .7 * pour * ss(T.dev[1] - 1.2, T.dev[1], t) * ss(0, .1, u) * (1 - ss(.85, 1, u)) * (1 - ss(B.Q19c - 1, B.Q19c + 2, t))]; });
   }
   function setupC2(t) {
-    setMoon(2, 0, 30);
+    setMoon(2, 0, 30); film.look.exposure = look0.exposure * 1.08;
     // focus on the giving, then on him with the lamp
     const zd = ZA.g.position.distanceTo(cam.position); film.dofCfg.focus = lerp(cam.position.distanceTo(V(0, 1, 1.1)), zd, ss(T.walk[0] - .3, T.walk[0] + 1.5, t)); film.dofCfg.aperture = 2.4;
     ROOM.k.value = 3.6; setLamp(L.room, ROOM.pos.clone().add(V(0, .1, 0)), 1.0); dynFlame(V(0, .83, -3.0), 1.2, 1.2, 1.2);
@@ -921,7 +941,7 @@ export async function build(W, H, B) {
     { const fp = lampOnHand(t < T.lamp[1] ? SV : ZA, 0, it.zlamp, 1, L.hand), away = ss(T.walk[0], T.walk[0] + 3, t); DYN[0].set(fp.x, fp.y, fp.z, .18 + 2.2 * away); }   // in the servant's hand, then his
     dynFlame(LEDGE.clone().add(V(0, .02, -.06)), .9); DYN[1].set(LEDGE.x, LEDGE.y + .05, LEDGE.z + .1, .8);   // the lamp on the ledge keeps burning
     const op = ss(T.open[0], T.open[1], t); KNOCK.leaf.rotation.y = knockLeaf(t);
-    knockSpot.intensity = 95 * op; setLamp(L.knock, V(6.1, 1.1, -3.4), 2.6 * op); POOL[1].set(5.85, 0, -3.5, 1.6 * op); POOLN[1].set(-1, 0, 0, 0);
+    knockSpot.intensity = 140 * op; setLamp(L.knock, V(6.1, 1.1, -3.4), 3.4 * op); POOL[1].set(5.85, 0, -3.5, 2.2 * op); POOLN[1].set(-1, 0, 0, 0);
     // motes: in the doorway's beam (the giving), then in the crack's light
     moteBeam(0, 34, (r) => { const u = (r[0] + t * .011 * (1 + r[3])) % 1, z = .3 + u * 4.5, sp = .25 + z * .22, x = (r[1] - .5) * 2 * sp, y = .2 + r[2] * 1.8; return [x, y, z, Math.exp(-x * x / (sp * sp * .5)) * .9 * ss(0, .1, u) * (1 - ss(.85, 1, u)) * (1 - ss(T.walk[0], T.walk[0] + 3, t))]; });
     moteBeam(34, 18, (r) => { const u = (r[0] + t * .015) % 1, x = 5.9 - u * 2.4, sp = .2 + u * .5, z = -3.5 + (r[1] - .5) * 2 * sp, y = .3 + r[2] * 1.5; return [x, y, z, op * .9 * Math.exp(-((z + 3.5) ** 2) / (sp * sp * .6)) * ss(0, .1, u) * (1 - ss(.8, 1, u))]; });
@@ -984,7 +1004,7 @@ export async function build(W, H, B) {
   function frame(t, shot) {
     setup(shot, t);
     S.updateMatrixWorld(true);
-    const uG = shot === 'c1' ? 1 - eio((t - T.dev[0]) / (T.dev[1] - T.dev[0])) : 0;
+    const uG = 0;   // (10-4: no gouache development — a clean cut from gouache-house.js)
     renderAll(t, uG);
   }
   function draw(ctx, t, shot) {

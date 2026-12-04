@@ -5657,6 +5657,264 @@
      "what": "해 앞 야자수, 빛 중심이 베드로 아님"
     }
    ]
+  },
+  "r10-caesarea-a1": {
+   "video": "motion/out/sample-r10-caesarea-v.mp4",
+   "at": "2026-12-04",
+   "sheets": "motion/out/frames/sample-r10-caesarea-v",
+   "note": "시각 = 영상 초(필름 265.3 + u). 고치기 전에 관리자 확인",
+   "issues": [
+    {
+     "t": 39.2,
+     "what": "베드로 옆→정면→반대 옆 0.3초 블렌드에서 몸이 두 겹(유령)",
+     "severity": "MAJOR",
+     "status": "open"
+    },
+    {
+     "t": 38,
+     "what": "두 사람 투샷 머리:키 1:4.7 인형 같음, 예수님 43초 전 팔 없는 통짜 겉옷",
+     "severity": "MAJOR",
+     "status": "open"
+    },
+    {
+     "t": 39.3,
+     "what": "정면 베드로 얼굴 눈코 없는 살색 타원·가슴 하트 얼룩",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 39.6,
+     "what": "'붙들고 항변' 동안 두 팔 벌림(환영처럼), 붙드는 건 43초부터 악수처럼",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 43,
+     "what": "거두는 팔 43.0–43.1 손끝만 엉덩이 옆에",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 40,
+     "what": "예수님만 색 바래 반투명 유령처럼(37.6–49.5)",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 2,
+     "what": "screen 둘러앉은 제자들인데 걸음·선 무리",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 13,
+     "what": "빛 웅덩이가 베드로보다 빈 길바닥에 가장 밝음",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 20,
+     "what": "긴 그림자 방향이 노을 방향과 안 맞음, 26.2 컷 뒤 그림자 안 이어짐",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 30,
+     "what": "예루살렘 길이 어두워지지 않고 가장 밝은 띠로 남음",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 49.5,
+     "what": "컷에서 밝기 91→70 뚝, 장소 처음 길로 돌아감",
+     "severity": "MINOR",
+     "status": "open"
+    }
+   ]
+  },
+  "r10-matt25-c1": {
+   "video": "motion/out/sample-r10-matt25-v.mp4",
+   "at": "2026-12-04",
+   "sheets": "motion/out/frames/sample-r10-matt25-v",
+   "note": "시각 = 영상 초(필름 1023.6 + u). 고치기 전에 관리자 확인",
+   "issues": [
+    {
+     "t": 15,
+     "what": "나그네·떡 받는 사람 등 얼굴이 검은 세로 구멍 — 비명 가면처럼(14.5–18, 11–12.8, 29.2–30)",
+     "severity": "MAJOR",
+     "status": "open"
+    },
+    {
+     "t": 20.1,
+     "what": "문으로 들어가는 사람이 문설주에서 잘려 벽 속으로 미끄러져 사라짐, 반쪽 유령",
+     "severity": "MAJOR",
+     "status": "open"
+    },
+    {
+     "t": 12,
+     "what": "떡 주는 팔이 판자, 인물들이 각진 마네킹",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 12.4,
+     "what": "벽에 떠 있는 가는 검은 세로선",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 27.93,
+     "what": "앞쪽 큰 그림자가 한 프레임에 사라짐(튐 3.06 vs 0.85)",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 6,
+     "what": "길을 덮는 계단·성벽 모양 그림자, 드리우는 물체 없음",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 33.5,
+     "what": "등불 꺼지고 빛이 빈 골목 끝에 모여 빈 땅에서 빛기둥",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 34,
+     "what": "별 밤하늘이 32–35.5에 금빛 낮 하늘로, 33초 겹침",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 22,
+     "what": "N36c 등불이 안 보이다 24.6 갑자기 빛, 돌아서는 동작 거의 없음",
+     "severity": "MINOR",
+     "status": "open"
+    }
+   ]
+  },
+  "r10-zacchaeus-b1": {
+   "video": "motion/out/sample-r10-zacchaeus-v.mp4",
+   "at": "2026-12-04",
+   "sheets": "motion/out/frames/sample-r10-zacchaeus-v",
+   "note": "시각 = 영상 초(필름 412.5 + u). 고치기 전에 관리자 확인",
+   "issues": [
+    {
+     "t": 34,
+     "what": "실내 33.9–51.8 화면 아래 1/4이 프레임마다 갈색↔회청색 번쩍임(차이 11 vs 0.1)",
+     "severity": "MAJOR",
+     "status": "open"
+    },
+    {
+     "t": 17.2,
+     "what": "점프 컷 — 같은 나무·같은 자리 거의 같은 구도",
+     "severity": "MAJOR",
+     "status": "open"
+    },
+    {
+     "t": 70.8,
+     "what": "돌아선 삭개오 몸통이 주황 통, 팔 사라짐; 66.7–83.6 저폴리 마네킹·얼굴 빈 구멍",
+     "severity": "MAJOR",
+     "status": "open"
+    },
+    {
+     "t": 17.2,
+     "what": "컷 앞뒤 빛 방향 반대",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 22.5,
+     "what": "카메라 내려가며 삭개오 화면 밖, 빛줄기가 군중 한 사람에게, 앞 사람이 올려다보지 않음",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 8,
+     "what": "나무 위 삭개오가 가운데 크고 곧게 — 숨듯 작은 사람 아님, 다리 원통",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 1,
+     "what": "군중이 납작 상자 모자 블록 마네킹",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 24.5,
+     "what": "금빛 노을 → 청회색 저녁 갑자기",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 35,
+     "what": "실내 출처 없는 흰 연기 덩어리",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 43.5,
+     "what": "팔·손이 밝은 판자",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 44,
+     "what": "등잔이 주머니 뒤 — 불꽃이 주머니에서, 46.2 사라짐, 위치 왔다 갔다",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 48.4,
+     "what": "주머니 여럿 → 하나만 남음",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 52.5,
+     "what": "문 안 삭개오가 주황 불덩이",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 55.5,
+     "what": "잘린 블록 인물 그림자 방향 반대",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 57.07,
+     "what": "팬 중 문빛 밝기 한 프레임 툭(57.07·57.83)",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 67.6,
+     "what": "떡 건네는 손 블록, 지팡이 혼자 섬",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 75.3,
+     "what": "겹쳐 넘어가며 두 인물 반투명 두 겹",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 77,
+     "what": "등불 물체 없이 빛 덩어리만, 82초 사라짐",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 80.4,
+     "what": "두드리는 팔 막대·블록 손",
+     "severity": "MINOR",
+     "status": "open"
+    }
+   ]
   }
  },
  "parts_r9": [

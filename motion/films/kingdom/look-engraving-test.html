@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>판화 콜라주 룩 시험</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@400;600&display=swap">
+<script type="importmap">{ "imports": { "three": "../lib3d/three.module.min.js" } }</script>
+</head>
+<body>
+<script src="../../pilot/lib.js"></script>
+<script>
+/* 「kingdom」 룩 시험 (2026-12-04, 관리자 승인): C:/Project/motion-skills/engraving-collage-film 의 판화 콜라주 2.5D 룩.
+   lib/core.js · engrave.js · world.js · kit.js 를 ./ec/ 에 복사(출처 주석, 'kingdom:' 표시만 고침: 따뜻한 종이와 갈색 먹).
+   장면 12 s, 세로 1080×1920, 말 없음: 해 질 녘 예루살렘으로 오르는 굽은 길. 작은 제자 무리가 언덕 위 성벽 도시를 향해 걷고,
+   길가 올리브나무 카드들이 카메라가 다가가면 경첩처럼 일어선다(스킬의 서명 동작). 하늘은 선 스크린으로 새긴 저녁 하늘과 낮은 해의 빛살.
+   우리 규칙이 스킬보다 우선: 셀 캐릭터 대신 같은 판화 선으로 새긴 뒷모습(묶은 머릿수건, 넓고 평평한 어깨, 얼굴 없음),
+   예수님은 화면의 8 % 이하·가운데 아님·얼굴/후광 없음, 카메라는 dolly(부드러운 시작과 끝)로 계속 움직임, 색은 낮은 해의 따뜻한 빛 하나.
+   얼굴 없음·글자 없음. 메이킹 분해 화면 없이 합성 화면만.
+   node motion/render.mjs v --page films/kingdom/look-engraving-test.html */
+const W = Pilot.W, H = Pilot.H, DUR = 12;
+let draw3 = null;
+Pilot.run({ W, H, dur: DUR, fonts: [],
+  init: async () => {
+    const THREE = await import('three');
+    const { Plate, PAPER } = await import('./ec/engrave.js');
+    const { Stage, U } = await import('./ec/world.js');
+    const { rng, clamp, lerp, keyed, ease, hash01 } = await import('./ec/core.js');
+    THREE.ColorManagement.enabled = false;
+    const done = (P, ppm, o = {}) => { const r = P.done({ margin: o.margin ?? 4, ...o }); r.m = [r.w / ppm, r.h / ppm]; r.base = r.pad; return r; };
+    const sstep = x => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); };   // smootherstep
+
+    // ---------------------------------------------------------------- the road (world: −z toward the city)
+    const roadX = z => 2.3 * Math.sin((z + 4) * .075) - .045 * z;   // a gentle S winding up toward the city
+
+    // ---------------------------------------------------------------- plates (new subjects for this topic, in the kit's tone habits)
+    // the dusk sky: line screen darker at the top, near paper at the horizon, a low sun behind the city with engraved rays, low cloud bands
+    const SKY = { ppm: 7, w: 360, h: 130, y0: -10, z: -235 }, SUN = { x: 16, y: 22 };
+    function duskSky() {
+      const { ppm, w, h } = SKY, Wp = w * ppm, Hp = h * ppm, r = rng(41), P = new Plate(Wp, Hp, { seed: 41, gap: 2.6, angle: 1.5, wave: .35 });
+      const sx = Wp / 2 + SUN.x * ppm, sy = Hp - (SUN.y - SKY.y0) * ppm;
+      P.fill(P.rect(0, 0, Wp, Hp), { tone: { x0: 0, y0: 0, x1: 0, y1: Hp, stops: [[0, .42], [.45, .25], [.8, .1], [1, .04]] } });
+      // the sun's rays: wedges of lighter screen fanning up from the sun, between them the darker screen
+      // the glow round the low sun: the screen thins to paper; then the rays as the engravers drew them — fine lines radiating from it
+      P.fill(P.ellipse(sx, sy, 60 * ppm, 34 * ppm), { tone: { cx: sx, cy: sy, r: 60 * ppm, stops: [[0, 0], [.35, .06], [1, .3]] }, angle: 1.5, gap: 2.6 });
+      // long thin streaks of cloud lying low across the sun (a horizontal screen, darker bellies)
+      for (let i = 0; i < 7; i++) { const y = sy - Hp * (.05 + .055 * i) - r() * Hp * .02, x = Wp * (.15 + .7 * r()), rx = Wp * (.12 + .1 * r()), ry = Hp * (.006 + .005 * r());
+        P.fill(P.ellipse(x, y, rx, ry), { tone: { x0: 0, y0: y - ry, x1: 0, y1: y + ry, from: .12, to: .5 }, angle: 0, gap: 2.2, wave: .3 }); }
+      for (let i = 0; i < 46; i++) { const a = -Math.PI * (.05 + .9 * i / 45) + (r() - .5) * .02, r0 = 8 * ppm, r1 = (34 + 40 * r()) * ppm;
+        P.line(sx + Math.cos(a) * r0, sy + Math.sin(a) * r0, sx + Math.cos(a) * r1, sy + Math.sin(a) * r1, 2.2 + 1.2 * r(), { tone: 0 }); }   // rays cut as paper-white lines through the screen
+      P.white(P.ellipse(sx, sy, 5.5 * ppm, 5.5 * ppm)); P.stroke(P.ellipse(sx, sy, 5.5 * ppm, 5.5 * ppm), 1.3, { tone: .35 });
+      return done(P, ppm, { margin: 0, light: false, blur: 2 });
+    }
+    // the walled city on its hill (far: light tones, fine gap): the hill, the wall with towers and a gate, houses stacked up, the temple
+    function jerusalem() {
+      const ppm = 14, wm = 92, hm = 40, Wp = wm * ppm, Hp = hm * ppm, r = rng(77), P = new Plate(Wp, Hp, { seed: 77, gap: 2.3 });
+      const hill = P.poly([[0, Hp], [Wp * .06, Hp * .78], [Wp * .22, Hp * .62], [Wp * .5, Hp * .56], [Wp * .78, Hp * .6], [Wp * .94, Hp * .76], [Wp, Hp]]);
+      P.fill(hill, { tone: { x0: 0, y0: Hp * .55, x1: Wp * .3, y1: Hp, from: .12, to: .34 }, angle: 28 }); P.stroke(hill, 1.4, { tone: .8 });
+      for (let i = 0; i < 26; i++) { const x = Wp * (.08 + .84 * r()), y = Hp * (.7 + .26 * r()); P.solid(P.blob(x, y, ppm * (.8 + .6 * r()), ppm * .6, 6, 500 + i, .4), { tone: .5, angle: 30, gap: 2 }, 1.1); }   // olive groves on the slope
+      const wy = Hp * .55, wt = Hp * .36;   // the wall: top at wt, foot at wy
+      // houses and the temple behind the wall first
+      for (let i = 0; i < 40; i++) { const bw = ppm * (2.5 + 3 * r()), bh = ppm * (2 + 3 * r()), x = Wp * (.12 + .76 * r()), y = wt - bh * (.2 + .9 * r());
+        P.fill(P.rect(x, y, bw, bh), { tone: { from: .1, to: .3, x0: x, y0: 0, x1: x + bw, y1: 0 }, angle: 0 }); P.white(P.rect(x - 1, y - 2, bw + 2, 3)); P.stroke(P.rect(x, y, bw, bh), 1.1, { tone: .85 });
+        if (r() < .5) P.fill(P.rect(x + bw * .3, y + bh * .35, ppm * .6, ppm * .9), { tone: .7, angle: 90 }); }
+      { const tx = Wp * .58, tw = ppm * 16, th = ppm * 9, ty = wt - th - ppm * 4;   // the temple: a tall block on its platform, columns, a white crown
+        P.fill(P.rect(tx - ppm * 4, ty + th, tw + ppm * 8, ppm * 4), { tone: .22, angle: 0 }); P.stroke(P.rect(tx - ppm * 4, ty + th, tw + ppm * 8, ppm * 4), 1.2);
+        P.fill(P.rect(tx, ty, tw, th), { tone: { from: .08, to: .3, x0: tx, y0: 0, x1: tx + tw, y1: 0 }, angle: 0 });
+        for (let k = 0; k < 9; k++) P.fill(P.rect(tx + ppm * (1 + k * 1.7), ty + ppm * 2.2, ppm * .55, th - ppm * 2.6), { tone: .62, angle: 90 });
+        P.white(P.rect(tx - 4, ty - ppm * 1.2, tw + 8, ppm * 1.2)); P.stroke(P.rect(tx - 4, ty - ppm * 1.2, tw + 8, ppm * 1.2), 1.3); P.stroke(P.rect(tx, ty, tw, th), 1.4); }
+      // the wall with crenellations, towers and a gate
+      P.fill(P.rect(Wp * .08, wt, Wp * .84, wy - wt), { tone: { from: .14, to: .38, x0: 0, y0: wt, x1: 0, y1: wy }, angle: 0 });
+      for (let x = Wp * .08; x < Wp * .92; x += ppm * 1.4) P.fill(P.rect(x, wt - ppm * .8, ppm * .8, ppm * .8), { tone: .2 });
+      for (const u of [.1, .24, .4, .62, .8, .9]) { const x = Wp * u, tw2 = ppm * 4.2, th2 = (wy - wt) + ppm * 5;
+        P.fill(P.rect(x - tw2 / 2, wy - th2, tw2, th2), { tone: { from: .1, to: .42, x0: x - tw2 / 2, y0: 0, x1: x + tw2 / 2, y1: 0 }, angle: 0 });
+        for (let k = 0; k < 3; k++) P.fill(P.rect(x - tw2 / 2 + k * tw2 / 3 + 2, wy - th2 - ppm * .9, tw2 / 3 - 4, ppm * .9), { tone: .25 });
+        P.fill(P.rect(x - ppm * .3, wy - th2 + ppm * 1.4, ppm * .6, ppm * 1.2), { tone: .8, angle: 90 }); P.stroke(P.rect(x - tw2 / 2, wy - th2, tw2, th2), 1.3); }
+      P.fill(P.arch(Wp * .5 - ppm * 1.6, wy - ppm * 5, ppm * 3.2, ppm * 5), { tone: .86, angle: 90 }); P.stroke(P.arch(Wp * .5 - ppm * 1.6, wy - ppm * 5, ppm * 3.2, ppm * 5), 1.4);
+      P.stroke(P.rect(Wp * .08, wt, Wp * .84, wy - wt), 1.3);
+      // the path up to the gate
+      P.stroke(P.poly([[Wp * .5, wy], [Wp * .44, Hp * .66], [Wp * .55, Hp * .76], [Wp * .42, Hp * .88], [Wp * .5, Hp]], false), 2.2, { tone: 0 });
+      return done(P, ppm, { margin: 3 });
+    }
+    // rolling ridges between us and the city
+    function ridge(seed, wm, hm, t0, t1, ppm) {
+      const Wp = wm * ppm, Hp = hm * ppm, r = rng(seed), P = new Plate(Wp, Hp, { seed, gap: ppm > 12 ? 3 : 2.4 }), pts = [[0, Hp]];
+      for (let i = 0; i <= 14; i++) pts.push([Wp * i / 14, Hp * (.2 + .45 * (.5 + .5 * Math.sin(i * 1.3 + seed)) * (.6 + .4 * r()))]);
+      pts.push([Wp, Hp]); const p = P.poly(pts);
+      P.fill(p, { tone: { x0: 0, y0: 0, x1: 0, y1: Hp, from: t0, to: t1 }, angle: 24, wave: .2 });
+      for (let i = 0; i < 40; i++) { const x = Wp * r(), y = Hp * (.55 + .4 * r()); P.solid(P.blob(x, y, ppm * (1 + r()), ppm * .8, 6, seed * 10 + i, .4), { tone: { cx: x - ppm, cy: y - ppm, r: ppm * 2.2, from: .2, to: .75 }, angle: 30, wave: .3 }, 1.2); }
+      P.stroke(P.poly(pts.slice(1, -1), false), 1.6);
+      return done(P, ppm, { margin: 3 });
+    }
+    // an olive: a short gnarled trunk that twists and splits, a broad low crown of silvery clumps
+    function olive(seed, hm = 5.2) {
+      const ppm = 60, wm = hm * 1.15, Wp = wm * ppm, Hp = hm * ppm, r = rng(seed), P = new Plate(Wp, Hp, { seed, gap: 3.6 }), cx = Wp / 2;
+      const lean = (r() - .5) * .3 * Wp;
+      for (const s of [-1, 1]) { const p = P.poly([[cx - Wp * .07, Hp], [cx - Wp * .05 + lean * .4, Hp * .7], [cx + s * Wp * .14 + lean, Hp * .42], [cx + s * Wp * .1 + lean, Hp * .4], [cx + Wp * .02 + lean * .4, Hp * .66], [cx + Wp * .07, Hp]]);
+        P.fill(p, { tone: { from: .4, to: .9, x0: cx - Wp * .1, y0: 0, x1: cx + Wp * .1, y1: 0 }, angle: 80, wave: .45 }); P.stroke(p, 2); }
+      P.strokes(Array.from({ length: 40 }, () => [cx + (r() - .5) * Wp * .12, Hp * (.6 + .38 * r())]), { len: ppm * .25, dir: -96, width: 1.4, jit: .5, tone: .95 });
+      const cl = []; for (let i = 0; i < 9; i++) cl.push([cx + lean + (r() - .5) * Wp * .7, Hp * (.18 + .22 * r()), Wp * (.13 + .08 * r()), Hp * (.08 + .05 * r())]);
+      cl.sort((a, b) => a[1] - b[1]).forEach(([x, y, rx, ry], i) => P.solid(P.blob(x, y, rx, ry, 9, seed * 31 + i, .5), { tone: { cx: x - rx * .4, cy: y - ry * .6, r: Math.max(rx, ry) * 1.7, from: .1, to: .74 }, angle: 30 + (r() - .5) * 30, wave: .4 }, 1.6));
+      return done(P, ppm);
+    }
+    // a stone / a low dry-stone wall bit by the road
+    function stone(seed, wm = 1.4, hm = .7) {
+      const ppm = 60, Wp = wm * ppm, Hp = hm * ppm, P = new Plate(Wp, Hp, { seed, gap: 3.2 });
+      const b = P.blob(Wp / 2, Hp * .6, Wp * .45, Hp * .45, 7, seed, .35); P.solid(b, { tone: { cx: Wp * .3, cy: Hp * .2, r: Wp * .8, from: .1, to: .8 }, angle: 60 }, 1.6);
+      return done(P, ppm);
+    }
+    // the ground: the winding road in light strokes along its length, ruts, dry grass tufts beside it, laid flat
+    const FL = { w: 48, d: 110, zc: -38, ppm: 16 };
+    function roadSheet() {
+      const { w, d, zc, ppm } = FL, Wp = w * ppm, Hp = d * ppm, r = rng(9), P = new Plate(Wp, Hp, { seed: 9, gap: 3.4 });
+      const z0 = zc - d / 2, toPx = (x, z) => [(x + w / 2) * ppm, (z - z0) * ppm];
+      P.fill(P.rect(0, 0, Wp, Hp), { tone: .2, angle: 6, wave: .25 });
+      const L = [], Rr = []; for (let z = z0; z <= z0 + d; z += .8) { const x = roadX(z), hw = 1.9 + .5 * Math.sin(z * .2); L.push(toPx(x - hw, z)); Rr.push(toPx(x + hw, z)); }
+      const road = P.poly([...L, ...Rr.reverse()]); P.fill(road, { tone: .05, angle: 90, gap: 3.2, wave: .3 });
+      for (const off of [-.7, .7]) P.stroke(P.poly(L.map((_, i) => { const z = z0 + i * .8; return toPx(roadX(z) + off, z); }), false), 1.3, { tone: .45 });
+      P.stroke(P.poly(L, false), 1.8); P.stroke(P.poly(Rr, false), 1.8);
+      const pts = []; for (let i = 0; i < 2600; i++) { const z = z0 + r() * d, x = -w / 2 + r() * w; if (Math.abs(x - roadX(z)) < 2.6) continue; pts.push(toPx(x, z)); }
+      P.strokes(pts, { len: .22 * ppm, dir: -90, width: 1.3, jit: .9, tone: .85 });
+      return done(P, ppm, { margin: 0, light: false });
+    }
+    // a walker seen from behind, engraved in the same lines (our rule: no cel characters, no faces): a tied head cloth falling to the
+    // shoulders, broad level shoulders, a long robe, sleeves; three frames of the step (passing, left foot back, right foot back);
+    // backlit by the low sun ahead — dark tones with a paper-white rim along the head cloth and the shoulders
+    function walker(seed, frame, o = {}) {
+      const ppm = 110, hm = o.h ?? 1.76, Wp = 1.05 * ppm, Hp = (hm + .12) * ppm, P = new Plate(Wp, Hp, { seed: seed * 3 + frame, gap: 2.7 }), u = hm * ppm / 7.6, cx = Wp / 2, top = Hp - hm * ppm;
+      const robeT = o.robe ?? .74, clothT = o.cloth ?? .6, sw = [0, 1, -1][frame];
+      // feet under the hem (back view): the back foot lifted, heel showing
+      for (const s of [-1, 1]) { const back = sw === s, fy = Hp - .25 * u - (back ? .32 * u : 0), fx = cx + s * .32 * u;
+        P.fill(P.ellipse(fx, fy, .22 * u, back ? .13 * u : .17 * u), { tone: .9 }); }
+      // the robe: shoulders level and broad, falling to the ankles, a little flare; the hem swings with the step
+      const sh = 1.22 * u, hem = 1.08 * u, hy = Hp - .42 * u, ys = top + 1.55 * u;
+      const robe = P.poly([[cx - sh, ys], [cx + sh, ys], [cx + sh * .98, ys + .35 * u], [cx + hem + sw * .1 * u, hy], [cx - hem + sw * .1 * u, hy], [cx - sh * .98, ys + .35 * u]]);
+      P.fill(robe, { tone: { from: robeT - .14, to: robeT + .12, x0: cx - sh, y0: 0, x1: cx + sh, y1: 0 }, angle: 84, wave: .2 }); P.stroke(robe, 1.8);
+      P.line(cx - .9 * u, ys + 2.6 * u, cx + .9 * u, ys + 2.6 * u, 1.6, { tone: .95 });   // the belt
+      // sleeves, swinging opposite the step
+      for (const s of [-1, 1]) { const a = -sw * s * .18 * u, p = P.poly([[cx + s * sh, ys + .05 * u], [cx + s * (sh + .18 * u), ys + .4 * u], [cx + s * (sh + .12 * u) + a, ys + 2.7 * u], [cx + s * (sh - .32 * u) + a, ys + 2.75 * u], [cx + s * (sh - .3 * u), ys + .5 * u]]);
+        P.fill(p, { tone: robeT + .1, angle: 80 }); P.stroke(p, 1.5); }
+      // the head cloth from behind: round crown, the cloth falling to the shoulders, the tied band
+      const hc = P.path(p => { p.moveTo(cx - .5 * u, top + .55 * u); p.bezierCurveTo(cx - .55 * u, top - .05 * u, cx + .55 * u, top - .05 * u, cx + .5 * u, top + .55 * u); p.lineTo(cx + .86 * u, ys + .12 * u); p.lineTo(cx - .86 * u, ys + .12 * u); p.closePath(); });
+      P.fill(hc, { tone: { from: clothT - .12, to: clothT + .12, x0: cx - u, y0: 0, x1: cx + u, y1: 0 }, angle: 76 }); P.stroke(hc, 1.6);
+      P.line(cx - .52 * u, top + .52 * u, cx + .52 * u, top + .52 * u, 2.4, { tone: 1 });
+      // the rim of light from the low sun ahead
+      P.stroke(P.path(p => { p.moveTo(cx - .45 * u, top + .3 * u); p.bezierCurveTo(cx - .4 * u, top + .02 * u, cx + .4 * u, top + .02 * u, cx + .45 * u, top + .3 * u); }), 1.6, { tone: 0 });
+      P.line(cx - sh + 3, ys + 2, cx - .9 * u, ys + 2, 1.5, { tone: 0 }); P.line(cx + .9 * u, ys + 2, cx + sh - 3, ys + 2, 1.5, { tone: 0 });
+      if (o.staff) { P.line(cx + sh + .1 * u, top + .9 * u, cx + sh + .25 * u, Hp - .1 * u, 2.6); }
+      return done(P, ppm, { margin: 3 });
+    }
+
+    // ---------------------------------------------------------------- the stage
+    const S = new Stage({ haze: [26, 150, .5], name: 'road' });
+    U.uHaze.value.set(26, 150, .5);
+    S.card(duskSky(), { at: [0, SKY.y0, SKY.z], h: SKY.h, shadow: false, haze: 0, layer: 'sky' });
+    S.card(jerusalem(), { at: [12, -1, -128], h: 40, shadow: false, haze: .55, layer: 'far' });
+    S.card(ridge(5, 190, 16, .1, .32, 8), { at: [-4, -.5, -92], h: 16, shadow: false, layer: 'far' });
+    S.card(ridge(8, 150, 12, .16, .48, 10), { at: [6, -.3, -66], h: 12, rot: -4, shadow: false, layer: 'far' });
+    S.floor(roadSheet(), { at: [0, 0, FL.zc] });
+    // the camera: up the road, low past the olives, craning up toward the city (one dolly ease: soft start and stop)
+    const camKeys = [
+      { pos: [roadX(9) + .9, 1.25, 9], look: [roadX(-22) - .6, 2.1, -40] },
+      { pos: [roadX(3) - .7, 2.0, 3.2], look: [roadX(-28), 3.2, -52] },
+      { pos: [roadX(-2.5) + .5, 3.3, -2.5], look: [roadX(-36) + 2, 5.2, -70] },
+      { pos: [roadX(-7) + .9, 4.6, -7], look: [6, 8.5, -100] } ];
+    const camAt = t => keyed(camKeys, t / DUR, ease.dolly);
+    const camZ = []; for (let i = 0; i <= 240; i++) camZ.push(camAt(DUR * i / 240).pos[2]);
+    const arrive = (z, d) => { for (let i = 0; i <= 240; i++) if (camZ[i] - z <= d) return DUR * i / 240; return DUR + 1; };
+    // olives along both sides, staggered, at collage angles; each hinges up as the camera comes within ~15 m
+    const R = rng(123);
+    for (let k = 0; k < 18; k++) { const z = 4 - k * 3.4 - R() * 1.5, side = k % 2 ? 1 : -1, x = roadX(z) + side * (3.4 + R() * 3.2), h = 4.2 + R() * 2.4;
+      const c = S.card(olive(700 + k, h), { at: [x, 0, z], h, rot: side * (12 + R() * 22), layer: 'props' });
+      const t0 = arrive(z, 15 + R() * 3); if (t0 > .2 && t0 < DUR) S.rise(c, t0 - .9, 1.0); }
+    for (let k = 0; k < 10; k++) { const z = 6 - k * 5.2 - R() * 2, side = R() < .5 ? -1 : 1, x = roadX(z) + side * (2.3 + R() * .8);
+      S.card(stone(900 + k, .8 + R() * 1.1, .4 + R() * .4), { at: [x, 0, z], h: .45 + R() * .35, rot: side * 20, layer: 'props' }); }
+    // the band: six, in a loose file on the road, walking away from us. Jesus is the second, left of the road's line, the same
+    // clothes as the others (≤ 8 % of the frame: they stay 23–27 m ahead), never central
+    const BAND = [{ dx: .35, dz: 0, robe: .7, cloth: .66, staff: true }, { dx: -.55, dz: -1.1, robe: .64, cloth: .58, jesus: true }, { dx: .55, dz: -1.9, robe: .78, cloth: .7 },
+      { dx: -.3, dz: -3.0, robe: .72, cloth: .6, staff: true }, { dx: .4, dz: -3.9, robe: .8, cloth: .72 }, { dx: -.5, dz: -4.8, robe: .7, cloth: .64 }];
+    const walkers = BAND.map((b, i) => { const frames = [0, 1, 2].map(f => S.card(walker(40 + i, f, b), { at: [0, 0, 0], h: 1.88, layer: 'cast', shadow: false }));
+      return { ...b, frames, ph: i * .37 }; });
+    const WSPD = 1.12, STEP = .56;   // m/s, s per step (stride 0.63 m)
+    // ---------------------------------------------------------------- render
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const R3 = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true }); R3.setPixelRatio(1); R3.setSize(W, H, false);
+    R3.outputColorSpace = THREE.LinearSRGBColorSpace; R3.setClearColor(new THREE.Color(PAPER[0] / 255, PAPER[1] / 255, PAPER[2] / 255), 1);
+    const cam = new THREE.PerspectiveCamera(48, W / H, .1, 600);
+    const sunW = new THREE.Vector3(SUN.x, SUN.y, SKY.z);
+    draw3 = (ctx, t) => {
+      const c = camAt(t); cam.position.set(...c.pos); cam.lookAt(...c.look); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+      U.uTime.value = t; U.uMode.value = 0; U.uFocus.value = 24; U.uDof.value = 1;
+      S.pose(t);
+      // the band walks: along the road, a step cycle of three engraved frames (the stance foot does not slide: the card advances one
+      // stride per step and the frame changes at contact)
+      walkers.forEach(w => { const z0 = -20.5 + w.dz, z = z0 - WSPD * t, x = roadX(z) + w.dx;
+        const ph = ((t + w.ph) / STEP) % 2, fr = ph < .5 ? 1 : ph < 1 ? 0 : ph < 1.5 ? 2 : 0, bob = .02 * Math.abs(Math.sin(Math.PI * ph));
+        w.frames.forEach((card, i) => { card.group.visible = i === fr; card.group.position.set(x, bob, z); card.group.rotation.set(0, Math.atan2(cam.position.x - x, cam.position.z - z), 0); }); });
+      S.scene.updateMatrixWorld(true);
+      R3.render(S.scene, cam);
+      ctx.drawImage(cv, 0, 0, W, H);
+      // the one accent: the low sun's warm wash, strongest round the sun, fading up the sky and over the road
+      const s = sunW.clone().project(cam), sx = (s.x + 1) / 2 * W, sy = (1 - s.y) / 2 * H;
+      ctx.save(); ctx.globalCompositeOperation = 'multiply';
+      const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, H * .5); g.addColorStop(0, 'rgba(238,170,100,1)'); g.addColorStop(.4, 'rgba(248,214,172,1)'); g.addColorStop(1, 'rgba(255,255,255,1)');   // only round the sun: the rest stays paper and ink
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      const v = ctx.createRadialGradient(W / 2, H * .48, H * .35, W / 2, H * .5, H * .78); v.addColorStop(0, 'rgba(255,255,255,1)'); v.addColorStop(1, 'rgba(222,212,196,1)');
+      ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore();
+      ctx.save(); ctx.globalCompositeOperation = 'screen'; const gl = ctx.createRadialGradient(sx, sy, 0, sx, sy, H * .16); gl.addColorStop(0, 'rgba(255,214,150,.55)'); gl.addColorStop(1, 'rgba(255,214,150,0)'); ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H); ctx.restore();
+    };
+    window.__S = S; window.__camAt = camAt; window.__band = () => walkers.map(w => w.jesus);
+  },
+  draw: (ctx, u) => { if (draw3) draw3(ctx, u); else { ctx.fillStyle = '#f1e7d3'; ctx.fillRect(0, 0, W, H); } } });
+</script>
+</body>
+</html>

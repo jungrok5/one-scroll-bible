@@ -4,7 +4,7 @@
  "_about": "A film's state and decisions — every field a gate reads (film.mjs new copies this). Fill by stage: topic → logline·topic_*; script → story_spine·ending·parts·looks·message_check; review → artifact_url; picture → shots_check; clips → clips; site → site_slug. Feedback and rounds only through film.mjs feedback/applied/round.",
  "stage": "picture",
  "round": 7,
- "status": "3묶음 확정(4부 다듬는 중) — 4묶음 시작",
+ "status": "4묶음 제작 중(10-4 가이사랴·삭개오·마 25)",
  "logline": "예수님이 가장 많이 하신 말은 하나님 나라 — 하나님이 왕으로 다스리시는 것이다. 그 말을 삼 년 동안 곁에서 들은 베드로도 끝까지 잘못 알아들어 칼을 뽑고 세 번 부인하고 통곡했지만, 왕은 십자가로 문을 여시고 숯불 앞에서 그를 다시 부르셨으며, 그는 땅 끝까지 그 나라를 들고 나갔다. 이제 그 차례는 우리다.",
  "topic_id": "kingdom",
  "topic_evidence": [
@@ -2542,12 +2542,12 @@
   {
    "batch": "10-3",
    "what": "새 장면 — 4부 예루살렘 환호 속에 우심(N133–N137), 8부 오순절 베드로 · 삼천 명(N170–N172), 2부 장모(N111), 6부 빈 길(N150), 7부 골목 새벽(N159)",
-   "status": "제작 중 2026-11-24 — rounds/r10-pilot/batch3.md, 에이전트 셋(예루살렘 · 오순절 · 짧은 셋)"
+   "status": "확정 2026-12-04 — 예루살렘 v18 · 오순절 t10 · 장모 방 c9. 빈 길(N150)·골목 새벽(N159)은 수정 2(11-26) 뒤 따로 확정 기록 없음 — 10-5 이어 붙일 때 확인"
   },
   {
    "batch": "10-4",
    "what": "다시 쓰는 장면 — 가이사랴 바위는 「그리스도」 그림에서(Q105–N124), 7부 시험본(삭개오 4부 · 밤 골목·마 25는 8부)을 이상 확인 목록대로 고침",
-   "status": "다음"
+   "status": "제작 중 2026-12-04 — rounds/r10-pilot/batch4.md, 에이전트 셋(가이사랴 길 · 삭개오 · 마 25)"
   },
   {
    "batch": "10-5",

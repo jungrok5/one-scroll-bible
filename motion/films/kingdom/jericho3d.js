@@ -12,6 +12,13 @@
 //   * the sky: a saturated anime-summer blue, deeper at the top, white cumulus with blue-grey undersides, drifting slowly (sky time = t).
 //   * the walkers of N132 walk away close along the sunlit wall, small simple figures; their shadows slide over it.
 //   * Jesus (Q18) lifts his head only a little: from the high angle the head cloth and shoulders hide any face.
+// #135 (2026-12-04): light-pass carries the sunlight (scatter from the real gaps of the crown toward the sun projected each frame, beams
+// and a pool placed for the look-down, a grade that adds); canopy-light-loop's way kept in spirit (backlit leaves glow through the sun's
+// side, motes only in the light) — its deep-opacity sun map + haze march were not ported this round. The upper limb no longer passes
+// through Zacchaeus. The throng walks by a deterministic predictive-avoidance simulation run once (1/30 s steps from before the block),
+// looked up by t: people slow, turn and step aside early round each other, round Jesus (seen ~4 s ahead) and round the trunk; nobody
+// touches; the legs are driven by the distance each one walks and the body faces where it moves (nothing glides). Jesus walks toward
+// us down the road from its far end, stops under the limb and, after a beat, lifts head and chest (smootherstep, 1.8 s).
 // (the watercolour module's own header follows; its shots and timings are this module's)
 // watercolour-jericho.js — 「kingdom」 4부 삭개오 (round 10, batch 10-4 B; film 412.5 → 437.0): 여리고, 돌무화과나무
 //   N132 「여리고에서는, 모두가 손가락질하던 / 한 사람을 찾아가셨습니다.」 ·
@@ -69,6 +76,156 @@ import { Film, THREE, V, col, rng } from '../lib3d/cine.js';
 import * as K from '../lib3d/kit.js';
 import * as P from './people3d.js';
 
+// ---- light-pass (C:/Project/motion-skills/light-pass/lib/lightpass.js v1.0.0, copied whole; owner #135): art-directed sunlight over the
+// finished frame — scatter from the real sky gaps toward the projected sun, a few placed beams and a pool, a grade that adds and never washes.
+const LPM = {};
+// light-pass · lightpass.js — art-directed sunlight laid over a finished picture (a canvas, a video, an image).
+// One WebGL 2 context of its own; the host keeps drawing its piece as it always did and hands each frame here.
+//
+//   const lp = LightPass.create(outCanvas);              // outCanvas: where the lit picture goes (any size)
+//   lp.draw(source, plan, t);                            // source: canvas | video | image | ImageBitmap; t: seconds
+//   lp.view = 'lit' | 'mask' | 'off';                    // 'mask' draws the beams and pools as outlines, like a mask view
+//
+// The plan (JSON, see references/PLAN.md) says where the light comes from and what it does:
+//   { sun:{x,y}, color, auto:{amount,threshold,decay,length}, beams:[…], pools:[…], halo:{…}, haze, grade:{…} }
+// Any number or point in it may be keyframed: [[t0, v0], [t1, v1], …] — eased between keys, held before the first and
+// after the last. Everything is a function of t: the same plan and t give the same picture, frame by frame.
+(function (root) {
+  'use strict';
+  const MAXB = 16, MAXP = 8;
+
+  // ── keyframes ─────────────────────────────────────────────────────────────────────────────────────────────────
+  const ease = (u) => u * u * (3 - 2 * u);
+  const lerp = (a, b, u) => (Array.isArray(a) ? a.map((x, i) => x + (b[i] - x) * u) : a + (b - a) * u);
+  const isKeys = (v) => Array.isArray(v) && v.length > 0 && Array.isArray(v[0]) && v[0].length === 2 && typeof v[0][0] === 'number' && (typeof v[0][1] === 'number' || Array.isArray(v[0][1]));
+  function at(v, t, d) {
+    if (v === undefined || v === null) return d;
+    if (!isKeys(v)) return v;
+    if (t <= v[0][0]) return v[0][1];
+    for (let i = 1; i < v.length; i++) if (t <= v[i][0]) { const [t0, a] = v[i - 1], [t1, b] = v[i]; return lerp(a, b, ease((t - t0) / Math.max(1e-6, t1 - t0))); }
+    return v[v.length - 1][1];
+  }
+  const pt = (v, t, d) => { const p = at(v, t, d); return Array.isArray(p) ? p : [p.x, p.y]; };
+
+  // ── shaders ───────────────────────────────────────────────────────────────────────────────────────────────────
+  const VS = `#version 300 es
+in vec2 p; out vec2 uv; void main(){ uv = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
+  const HEAD = `#version 300 es
+precision highp float; in vec2 uv; out vec4 o;
+float luma(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+float ign(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }`;
+  // 1. where the light gets through: bright, pale, high in the picture (sky between trunks and leaves)
+  const MASK = HEAD + `
+uniform sampler2D src; uniform vec2 thr; uniform float pale, high; uniform vec4 region;
+void main(){ vec3 c = texture(src, vec2(uv.x, 1.0 - uv.y)).rgb; float l = luma(c), s = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b));
+  float m = smoothstep(thr.x, thr.y, l) * (1.0 - pale * smoothstep(0.08, 0.45, s));
+  m *= mix(1.0, smoothstep(1.0 - high, 1.0 - high * 0.25, uv.y), step(0.001, high));
+  vec2 q = vec2(uv.x, 1.0 - uv.y); m *= step(region.x, q.x) * step(q.x, region.z) * step(region.y, q.y) * step(q.y, region.w);
+  o = vec4(m, m, m, 1.0); }`;
+  // 2. the light carried from those gaps away from the sun (screen-space scattering: march toward the sun, sum the gaps)
+  const SCATTER = HEAD + `
+uniform sampler2D mask; uniform vec2 sun, res; uniform float decay, len, frame; const int N = 72;
+void main(){ vec2 q = vec2(uv.x, 1.0 - uv.y); vec2 d = (sun - q) * len / float(N); float j = ign(gl_FragCoord.xy + frame * 7.0);
+  vec2 s = q + d * j; float w = 1.0, acc = 0.0, wsum = 0.0;
+  for (int i = 0; i < N; i++){ acc += texture(mask, vec2(s.x, 1.0 - s.y)).r * w; wsum += w; w *= decay; s += d; }
+  o = vec4(vec3(acc / max(wsum, 1e-4)), 1.0); }`;
+  // 3. everything on the picture: scattered light, drawn beams, pools, halo, haze, grade — or the mask view
+  const COMP = HEAD + `
+uniform sampler2D src, scat; uniform vec2 res, sun; uniform vec3 sunCol; uniform float autoAmt, time, view, haze, occl, shade;
+uniform int nb, np;
+uniform vec4 bA[${MAXB}], bB[${MAXB}], bC[${MAXB}];   // A: from.xy, to.xy (px) · B: w0, w1, soft, gain · C: drift, shimmer, phase, taper
+uniform vec4 pA[${MAXP}], pB[${MAXP}];                // A: cx, cy, rx, ry (px) · B: rot, soft, gain, warmth
+uniform vec4 halo; uniform vec4 gA, gB;               // halo: size (px), gain, -, - · grade A: warm, lift, contrast, sat · B: vignette, exposure, -, -
+float beam(vec2 p, int i){ vec2 a = bA[i].xy, b = bA[i].zw; vec2 ab = b - a; float L = length(ab); vec2 dir = ab / L, nor = vec2(-dir.y, dir.x);
+  float drift = sin(time * bC[i].x + bC[i].z) * 0.5 * (bB[i].x + bB[i].y) * 0.08;
+  vec2 r = p - a; float u = dot(r, dir) / L, v = dot(r, nor) - drift * u; if (u < 0.0 || u > 1.0) return 0.0;
+  float hw = 0.5 * mix(bB[i].x, bB[i].y, u), q = abs(v) / max(hw, 1.0), e = exp(-q * q * mix(4.0, 1.4, bB[i].z)) * (1.0 - smoothstep(1.2, 1.6, q));
+  float along = smoothstep(0.0, 0.05, u) * pow(1.0 - u, bC[i].w);
+  float sh = 1.0 - bC[i].y * (0.5 + 0.5 * sin(time * 1.7 + bC[i].z * 3.1 + u * 5.0));
+  return e * along * sh * bB[i].w; }
+float beamEdge(vec2 p, int i){ vec2 a = bA[i].xy, b = bA[i].zw; vec2 ab = b - a; float L = length(ab); vec2 dir = ab / L, nor = vec2(-dir.y, dir.x);
+  vec2 r = p - a; float u = dot(r, dir) / L, v = dot(r, nor); float hw = 0.5 * mix(bB[i].x, bB[i].y, clamp(u, 0.0, 1.0));
+  float side = (u >= 0.0 && u <= 1.0) ? 1.0 - smoothstep(0.8, 1.8, abs(abs(v) - hw)) : 0.0;
+  float ends = (abs(v) <= hw + 1.0) ? max(1.0 - smoothstep(0.8, 1.8, abs(u * L)), 1.0 - smoothstep(0.8, 1.8, abs((u - 1.0) * L))) : 0.0;
+  return max(side, ends); }
+vec2 poolQ(vec2 p, int i){ vec2 d = p - pA[i].xy; float c = cos(pB[i].x), s = sin(pB[i].x); d = vec2(c * d.x + s * d.y, -s * d.x + c * d.y); return d / pA[i].zw; }
+void main(){ vec2 px = vec2(uv.x, 1.0 - uv.y) * res; vec3 c = texture(src, vec2(uv.x, 1.0 - uv.y)).rgb;
+  if (view > 1.5) { o = vec4(c, 1.0); return; }
+  if (view > 0.5) {     // mask view: the picture dimmed, the light's shapes drawn as outlines
+    vec3 m = c * 0.55; float line = 0.0;
+    for (int i = 0; i < ${MAXB}; i++){ if (i >= nb) break; line = max(line, beamEdge(px, i)); }
+    for (int i = 0; i < ${MAXP}; i++){ if (i >= np) break; float r = length(poolQ(px, i)); line = max(line, 1.0 - smoothstep(0.0, 1.6 / min(pA[i].z, pA[i].w), abs(r - 1.0))); }
+    float ds = length(px - sun * res); line = max(line, 1.0 - smoothstep(0.8, 2.0, abs(ds - 14.0)));
+    line = max(line, (1.0 - smoothstep(0.8, 2.0, abs(px.x - sun.x * res.x))) * step(ds, 26.0)); line = max(line, (1.0 - smoothstep(0.8, 2.0, abs(px.y - sun.y * res.y))) * step(ds, 26.0));
+    vec3 g = texture(scat, vec2(uv.x, uv.y)).rgb * autoAmt; m += sunCol * g * 0.6;
+    o = vec4(mix(m, vec3(1.0, 0.92, 0.55), line), 1.0); return; }
+  float l = luma(c), behind = mix(1.0, smoothstep(0.04, 0.4, l), occl);      // a beam dims across dark trunks, as if it passed behind them
+  vec3 L = sunCol * texture(scat, vec2(uv.x, uv.y)).r * autoAmt;
+  float B = 0.0; for (int i = 0; i < ${MAXB}; i++){ if (i >= nb) break; B += beam(px, i); }
+  L += sunCol * B * behind;
+  float ds = length(px - sun * res); L += sunCol * halo.y * exp(-ds / max(1.0, halo.x));
+  c *= 1.0 - shade * (1.0 - clamp(luma(L) * 2.5, 0.0, 1.0));                 // what the light misses sinks a little, so the light reads
+  vec3 lit = 1.0 - (1.0 - c) * (1.0 - clamp(L, 0.0, 1.0));                   // screen: light adds without blowing out what is already bright
+  for (int i = 0; i < ${MAXP}; i++){ if (i >= np) break; float r = length(poolQ(px, i)), e = 1.0 - smoothstep(1.0 - pB[i].y, 1.0, r);
+    vec3 warm = mix(vec3(1.0), sunCol, pB[i].w); lit += lit * warm * e * pB[i].z + warm * e * pB[i].z * 0.08; }
+  lit = mix(lit, sunCol, haze * texture(scat, vec2(uv.x, uv.y)).r);
+  // grade: exposure, warmth, lift, contrast, saturation, vignette
+  lit *= gB.y; lit *= mix(vec3(1.0), vec3(1.06, 1.0, 0.9), gA.x); lit = lit + gA.y * (1.0 - lit);
+  lit = clamp((lit - 0.5) * gA.z + 0.5, 0.0, 1.5); float ll = luma(lit); lit = mix(vec3(ll), lit, gA.w);
+  vec2 vq = uv - 0.5; lit *= 1.0 - gB.x * smoothstep(0.25, 0.85, dot(vq, vq) * 2.2);
+  o = vec4(clamp(lit, 0.0, 1.0), 1.0); }`;
+
+  function create(canvas, opts = {}) {
+    const gl = canvas.getContext('webgl2', { premultipliedAlpha: false, preserveDrawingBuffer: !!opts.preserve, antialias: false });
+    if (!gl) throw new Error('light-pass: WebGL 2 is not available');
+    const prog = (fs) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error('light-pass shader: ' + gl.getShaderInfoLog(sh)); gl.attachShader(p, sh); }
+      gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+      for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i), name = a.name.replace(/\[0\]$/, ''); u[name] = gl.getUniformLocation(p, a.name); } return { p, u }; };
+    const P = { mask: prog(MASK), scat: prog(SCATTER), comp: prog(COMP) };
+    const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const va = gl.createVertexArray(); gl.bindVertexArray(va); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const tex = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return t; };
+    const srcT = tex(); const rts = {};
+    const rt = (name, w, h) => { let r = rts[name]; if (r && r.w === w && r.h === h) return r; if (r) { gl.deleteTexture(r.t); gl.deleteFramebuffer(r.f); }
+      const t = tex(); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return (rts[name] = { t, f, w, h }); };
+    const self = { canvas, gl, view: 'lit', frame: 0 };
+    const pass = (pr, target, w, h) => { gl.useProgram(pr.p); gl.bindFramebuffer(gl.FRAMEBUFFER, target ? target.f : null); gl.viewport(0, 0, w, h); };
+    const draw3 = () => gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    self.draw = function (source, plan, t = 0) {
+      const sw = source.videoWidth || source.naturalWidth || source.width, sh = source.videoHeight || source.naturalHeight || source.height;
+      const W = canvas.width || sw, H = canvas.height || sh; if (!canvas.width) { canvas.width = W; canvas.height = H; }
+      gl.bindTexture(gl.TEXTURE_2D, srcT); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, source);
+      const hw = Math.max(64, Math.round(W / 2)), hh = Math.max(36, Math.round(H / 2)), A = plan.auto || {}, sun = pt(plan.sun, t, [0.5, -0.1]);
+      // 1 mask
+      const mk = rt('mask', hw, hh); pass(P.mask, mk, hw, hh); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, srcT); gl.uniform1i(P.mask.u.src, 0);
+      const th = at(A.threshold, t, [0.55, 0.85]); gl.uniform2f(P.mask.u.thr, th[0], th[1]); gl.uniform1f(P.mask.u.pale, at(A.pale, t, 0.6)); gl.uniform1f(P.mask.u.high, at(A.high, t, 0.0));
+      const rg = at(A.region, t, [0, 0, 1, 1]); gl.uniform4f(P.mask.u.region, rg[0], rg[1], rg[2], rg[3]); draw3();
+      // 2 scatter
+      const sc = rt('scat', hw, hh); pass(P.scat, sc, hw, hh); gl.bindTexture(gl.TEXTURE_2D, mk.t); gl.uniform1i(P.scat.u.mask, 0);
+      gl.uniform2f(P.scat.u.sun, sun[0], sun[1]); gl.uniform2f(P.scat.u.res, hw, hh); gl.uniform1f(P.scat.u.decay, at(A.decay, t, 0.965)); gl.uniform1f(P.scat.u.len, at(A.length, t, 0.85)); gl.uniform1f(P.scat.u.frame, self.frame++ % 64); draw3();
+      // 3 composite
+      const C = P.comp.u; pass(P.comp, null, W, H); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, srcT); gl.uniform1i(C.src, 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, sc.t); gl.uniform1i(C.scat, 1);
+      gl.uniform2f(C.res, W, H); gl.uniform2f(C.sun, sun[0], sun[1]); const col = at(plan.color, t, [1.0, 0.86, 0.62]); gl.uniform3f(C.sunCol, col[0], col[1], col[2]);
+      gl.uniform1f(C.autoAmt, at(A.amount, t, 0.6)); gl.uniform1f(C.time, t); gl.uniform1f(C.view, self.view === 'mask' ? 1 : self.view === 'off' ? 2 : 0); gl.uniform1f(C.haze, at(plan.haze, t, 0.06)); gl.uniform1f(C.occl, at(plan.occlusion, t, 0.75)); gl.uniform1f(C.shade, at(plan.shade, t, 0.18));
+      const beams = (plan.beams || []).slice(0, MAXB), pools = (plan.pools || []).slice(0, MAXP), fa = new Float32Array(MAXB * 4), fb = new Float32Array(MAXB * 4), fc = new Float32Array(MAXB * 4);
+      beams.forEach((b, i) => { const f = pt(b.from, t), to = pt(b.to, t), w = at(b.width, t, [0.01, 0.06]); fa.set([f[0] * W, f[1] * H, to[0] * W, to[1] * H], i * 4); fb.set([w[0] * W, w[1] * W, at(b.soft, t, 0.7), at(b.gain, t, 0.45)], i * 4); fc.set([at(b.drift, t, 0.35), at(b.shimmer, t, 0.15), b.phase !== undefined ? b.phase : i * 1.618, at(b.falloff, t, 1.4)], i * 4); });
+      gl.uniform4fv(C.bA, fa); gl.uniform4fv(C.bB, fb); gl.uniform4fv(C.bC, fc); gl.uniform1i(C.nb, beams.length);
+      const pa = new Float32Array(MAXP * 4), pb = new Float32Array(MAXP * 4);
+      pools.forEach((p, i) => { const c = pt(p.at, t), r = at(p.radius, t, [0.08, 0.03]); pa.set([c[0] * W, c[1] * H, r[0] * W, r[1] * W], i * 4); pb.set([at(p.rotate, t, 0) * Math.PI / 180, at(p.soft, t, 0.8), at(p.gain, t, 0.25), at(p.warmth, t, 0.6)], i * 4); });
+      gl.uniform4fv(C.pA, pa); gl.uniform4fv(C.pB, pb); gl.uniform1i(C.np, pools.length);
+      const hl = plan.halo || {}; gl.uniform4f(C.halo, at(hl.size, t, 0.12) * W, at(hl.gain, t, 0.25), 0, 0);
+      const g = plan.grade || {}; gl.uniform4f(C.gA, at(g.warm, t, 0.4), at(g.lift, t, 0.02), at(g.contrast, t, 1.05), at(g.saturation, t, 1.08)); gl.uniform4f(C.gB, at(g.vignette, t, 0.25), at(g.exposure, t, 1.0), 0, 0);
+      draw3(); return self; };
+    // a host that draws into a canvas of its own: put the lit picture on a canvas laid over it, and call after each frame
+    self.overlay = function (host) { canvas.style.position = 'absolute'; canvas.style.pointerEvents = 'none'; const r = () => { canvas.style.left = host.offsetLeft + 'px'; canvas.style.top = host.offsetTop + 'px'; canvas.style.width = host.clientWidth + 'px'; canvas.style.height = host.clientHeight + 'px'; canvas.width = host.width; canvas.height = host.height; };
+      r(); host.parentNode.insertBefore(canvas, host.nextSibling); addEventListener('resize', r); return self; };
+    return self;
+  }
+  const api = { create, at, version: '1.0.0' };
+  if (typeof module === 'object' && module.exports) module.exports = api; else root.LightPass = api;
+})(LPM);
+
 const { clamp, lerp, ss } = P;
 const eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 const sst = x => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); };   // smootherstep: soft start and soft end
@@ -87,11 +244,11 @@ export function beats(B) {
   T.shrink = [n32[2] + .7, n32[2] + 2.6];             // 「죄인이라」: he draws back into the leaves
   T.peek = [n32[0] + .9, n32[0] + 3.1];
   T.shaft = [n32[0] + 1.4, n32[1] + 1.0];
-  T.jw = [B.L12 - 2.4, B.L12 + 2.3];                  // WB: Jesus walks down the road toward the tree (the sun behind him) and stops
-  T.jturn = [B.L12 + 1.9, B.Q18 + 2.4];               // … turns to the branch (seen from above and behind)
-  T.look = [B.Q18 + 1.7, B.Q18 + 3.2];                // … and lifts his head (the call)
+  T.jw = [B.L12 - 6.8, B.L12 + 1.9];                  // WB: Jesus walks down the road toward the tree (the sun behind him) and stops
+  T.jturn = [B.L12 + 1.5, B.L12 + 2.9];               // … turns to the branch (seen from above and behind)
+  T.look = [B.L12 + 2.6, B.L12 + 4.4];   // (#135: a beat after he stops, then the slow look up: 1.8 s)                // … and lifts his head (the call)
   T.pour = [B.L12 + .2, B.Q18 + 2.6];                 // the light pours through the branches
-  T.cslow = [B.L12 + .3, B.Q18 + 2.3];                // (#134) the crowd slows and stops round him
+  T.cslow = [B.L12 - .4, B.L12 + 2.4];                // (#134) the crowd slows and stops round him
   T.climb0 = 1e9;                                     // (round 1's climb — gone)
     return T;
 }
@@ -102,7 +259,7 @@ export function beats(B) {
 const TR = V(3.6, 0, -20);
 const LIMB = {
   seat: [V(-.15, 1.55, .2), V(-2.2, 2.85, 1.72), .26, .14],   // (round 2: up in the crown again — no climb)
-  upper: [V(-.35, 1.25, .45), V(-1.95, 3.35, 1.65), .2, .1],
+  upper: [V(-.35, 1.25, .45), V(-1.95, 4.25, .95), .2, .1],   // (#135: it passed through his chest — now above and behind him)
 };
 const limbAt = (k, u) => TR.clone().add(L3(LIMB[k][0], LIMB[k][1], u));
 const SEAT_U = .72;
@@ -147,7 +304,7 @@ function tubes(segs, sides) { const a = []; for (const g of segs) a.push(g.a.x, 
 
 // ---------------------------------------------------------------- places and cameras (world metres): pos and look per shot, one move each
 const SW = limbAt('seat', SEAT_U);                                   // the seat limb's axis where he sits (world)
-const JP = V(1.6, 0, -17.45), JP0 = V(-.7, 0, -13.4);   // (round 3) under Zacchaeus' branch, his back to our high lens: only the head cloth and shoulders   // (round 3) he stops in the crown's dappled shade under Zacchaeus' branch (the noon sun throws the canopy's shadow here)   // (round 2) where Jesus stops in the road (west of the tree, the sun behind him) and where he comes from
+const JP = V(1.55, 0, -17.75), JP0 = V(1.1, 0, -27.0);   // (#135) he comes toward us down the road and stops under Zacchaeus' limb   // (round 3) under Zacchaeus' branch, his back to our high lens: only the head cloth and shoulders   // (round 3) he stops in the crown's dappled shade under Zacchaeus' branch (the noon sun throws the canopy's shadow here)   // (round 2) where Jesus stops in the road (west of the tree, the sun behind him) and where he comes from
 // round 2: WA — the wall, the tilt into the crown, the push through the leaves (Hermite keys: one move, soft start and end, no stop
 // between); WB — high in the crown looking down on the road (the leaves before the lens), a slow drift
 const SUNW = V(-.4, .91, -.1).normalize();   // midsummer noon: high (≈ 66°), from the west: the crown's dapples lie on the road where he stops
@@ -173,6 +330,9 @@ export async function build(W, H) {
     W, H, dur: 1e4, fov: 42, near: .05, far: 4000,
     atmos: { density: .0005, falloff: .02, base: 0, start: 20, color: col('#cfe2ff', .9), colorUp: col('#bcd4ff', .8), max: 2600, scatter: 1, anisotropy: .7, phaseMix: .8 },
     bloom: { strength: .11, radius: 1.0, tint: col('#fff6e6') },
+    // volumetric cumulus: lib3d/cine.js's ray-marched cloud slab (the vendored cinematic-3d engine) — 3D noise cumulus high over Jericho,
+    // sunlit white tops, self-shadowing inside (light sampled up the column), blue-grey undersides, soft edges; drifts with wind × t
+    cloud: { bottom: 150, top: 380, density: .05, scale: .0034, cover: .62, steps: 48, wind: V(.0045, 0, .0016), litTop: col('#ffffff', 2.4), litBottom: col('#a8badc', .85), shadow: col('#6f84b0', .32) },
     dof: { focus: 14, aperture: 2.2, maxCoc: 16 },
     look: { exposure: 1.0, contrast: 1.18, saturation: 1.32, lift: col('#000000'), shadowTint: col('#d8e4ff'), highTint: col('#fff6e8'), vignette: .14, grain: .01, ca: .08 },
   });
@@ -183,7 +343,24 @@ export async function build(W, H) {
 
   // ---------------------------------------------------------------- light: the sun low behind the crown (aimed per shot)
   const SUN = V(0, .2, -1).normalize();
-  const sky = K.sky(film, { top: col('#1f4fc4', 1.05), mid: col('#3c86ea', 1.3), horizon: col('#a6d0f6', 1.6), sunDir: SUN, sunColor: col('#fffaf0', 30), sunGlow: col('#fff2d6', 1.0), clouds: .62, cloudColor: col('#ffffff', 3.2), cloudShade: col('#8ea4c8', 1.6) });
+  // the sky's stops after street-run-montage lib/look.js LIGHTS.noon (zenith #1f63d6, mid #4b93ec, horizon #cfe6fb — anime clear day)
+  const sky = K.sky(film, { top: col('#1f63d6', 1.1), mid: col('#4b93ec', 1.28), horizon: col('#cfe6fb', 1.45), sunDir: SUN, sunColor: col('#fffaf0', 30), sunGlow: col('#fff6ea', .8), clouds: 0 });
+  // painted cumulus cards, copied from street-run-montage lib/look.js cloudTex()/clouds() (crisp white puffs, lilac-blue undersides
+  // from the noon shadow tint #7088c8): a ring far off, raised so the cards show through the crown's gaps; they drift slowly with t
+  const mixHex = (a, b, k) => { const A = new THREE.Color(a), Bc = new THREE.Color(b); return '#' + A.lerp(Bc, k).getHexString(); };
+  function cloudTex(seed) { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'), w = 512, h = 256, r = rng(seed * 97 + 5), puffs = [];
+    for (let i = 0; i < 16; i++) { const x = w * (.15 + .7 * r()), base = h * .78, rr = h * (.12 + .2 * r()) * (1 - Math.abs(x / w - .5)); puffs.push([x, base - rr * (.4 + r() * .9), rr]); }
+    const under = mixHex('#7088c8', '#ffffff', .45), mid = mixHex('#7088c8', '#ffffff', .75);
+    for (const [x, y, rr] of puffs) { g.fillStyle = under; g.beginPath(); g.arc(x, y + rr * .18, rr, 0, 7); g.fill(); }
+    for (const [x, y, rr] of puffs) { g.fillStyle = mid; g.beginPath(); g.arc(x - rr * .06, y - rr * .02, rr * .92, 0, 7); g.fill(); }
+    for (const [x, y, rr] of puffs) { g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x - rr * .16, y - rr * .16, rr * .74, 0, 7); g.fill(); }
+    g.globalCompositeOperation = 'destination-out'; g.fillRect(0, h * .8, w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+  const CLOUDS = new THREE.Group(); { const r = rng(3), n = 16;
+    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 + r() * .3, d = 420 + r() * 260, sz = 90 + r() * 150;
+      const m = new THREE.SpriteMaterial({ map: cloudTex(1 + (i % 6)), fog: false, depthWrite: false, transparent: true, color: new THREE.Color(1.6, 1.6, 1.6) });
+      const sp = new THREE.Sprite(m); sp.scale.set(sz * 2, sz, 1); sp.position.set(Math.cos(a) * d, 150 + r() * 160 + sz * .3, -20 + Math.sin(a) * d); sp.renderOrder = -5; CLOUDS.add(sp); } }
+  CLOUDS.visible = false;   // (owner: the painted cards read as illustration — the volumetric slab below carries the cumulus)
   const hemi = new THREE.HemisphereLight(col('#bcd6ff'), col('#c8a070'), 1.05); S.add(hemi);
   const sunL = new THREE.DirectionalLight(col('#fff4e0'), 4.4); sunL.castShadow = true; sunL.shadow.mapSize.set(4096, 4096);
   Object.assign(sunL.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 40, far: 260 }); sunL.shadow.bias = -.0002; sunL.shadow.normalBias = .02;
@@ -266,7 +443,7 @@ export async function build(W, H) {
   const seatR = SW.clone().sub(TR), cA = seatR.clone().add(V(0, .55, 0)), cB = seatR.clone().addScaledVector(n1, .45).addScaledVector(dH, -.35).setY(-.5);
   const gapA = WBC[0].clone().sub(TR), gapB = V(2.1, .25, -18.05).sub(TR), gapL = gapA.distanceTo(gapB);
   const inGap = p => { const ab = gapB.clone().sub(gapA), k = clamp(p.clone().sub(gapA).dot(ab) / ab.lengthSq()); return p.distanceTo(gapA.clone().addScaledVector(ab, k)) < .45 + .55 * k * gapL / 4; };   // WB's view cone through the crown
-  const kept = leafPts.filter(p => p.y > 2.05 && p.distanceTo(cA) > .5 && !inGap(p));   // (round 2) a small pocket: he is half hidden
+  const kept = leafPts.filter(p => p.y > 2.05 && p.distanceTo(cA) > .78 && p.distanceTo(cA.clone().addScaledVector(n1, .35).add(V(0, -.5, 0))) > .55 && !inGap(p));   // (round 2) a small pocket: he is half hidden
   const leafMat = new THREE.MeshStandardMaterial({ roughness: .62, side: THREE.DoubleSide, color: '#ffffff' });
   const LU = { uSunV: { value: V() }, uSunC: { value: col('#ffdc9a', 1) }, uTrans: { value: 1 } };
   leafMat.onBeforeCompile = sh => { Object.assign(sh.uniforms, LU);
@@ -334,6 +511,7 @@ export async function build(W, H) {
   // Jesus (A3): back view, the same undyed oatmeal robe and grey-brown head cloth as other men (shared.md)
   const jesus = adult({ h: 1.76, mat: rimify(K.std('#c8b694', { roughness: .95, side: THREE.DoubleSide })), cloth: rimify(K.std('#8a7a66', { roughness: .95, side: THREE.DoubleSide })), broad: 1.03 });
   jesus.position.copy(JP); jesus.visible = false; S.add(jesus);
+  jesus.userData.neck.children[0].material = K.std('#140c08', { roughness: 1 });
   // Zacchaeus: a small man (1.48 m), a rust-red head cloth (the one colour accent), a deep blue-grey robe, an ochre-brown mantle —
   // the same man in gouache-house.js and nocturne3d.js
   const rust = K.std('#5a2414', { roughness: .95, side: THREE.DoubleSide });   // (#134 fix: his own colours, deep — a small dark figure in the leaf shade, not a lit toy)
@@ -341,6 +519,7 @@ export async function build(W, H) {
   P.headwear(zac, 'cloth', { dark: hairM });
   { const n = zac.userData.neck.children; n[1].material = rust; n[3].material = rust; n[2].material = cordM; const bd = n[n.length - 1]; bd.scale.multiplyScalar(.72); bd.position.y -= .01; }
   closeSleeves(zac);
+  { const U = zac.userData, k = .32, top = .99 * U.s; U.skirt.scale.y = k; U.skirt.position.y = top * (1 - k); }   // (#135) seated on the limb: the robe drapes from the hips, its hem does not hang down through the branch
   { const U = zac.userData, k = 1.12; U.la *= k; U.lb *= k; for (const A of U.arms) { A.up.scale.y = k; A.fo.scale.y = k; A.hand.scale.multiplyScalar(1.8); } }   // a real arm (0.44 × height) and hand, not a doll's
   S.add(zac);
   // (round 2) the walkers of WA: their shadows slide over the wall; the lens sees them only small and far or not at all
@@ -353,28 +532,59 @@ export async function build(W, H) {
   const robesC = ['#c8b694', '#b08a4a', '#4e5f80', '#8a4a3a', '#7a5a40', '#8a8478', '#d0c0a0', '#9a7a50', '#5e6a7e', '#a0603e'].map(c => rimify(K.std(c, { roughness: .95, side: THREE.DoubleSide })));
   const clothC = ['#e8dcc4', '#c8b694', '#8a7a66', '#b0a08a', '#6a6a72', '#a08060'].map(c => rimify(K.std(c, { roughness: .95, side: THREE.DoubleSide })));
   const THRONG = []; { const RN = rng(1717), pts = [];
-    for (let tries = 0; tries < 9000 && pts.length < 96; tries++) { const x = -2.6 + RN() * 6.3, z = -15 + RN() * 24;
-      if (pts.some(p => Math.hypot(p[0] - x, (p[1] - z) * .85) < .78)) continue; pts.push([x, z]); }
-    pts.forEach(([x, z]) => { const r = RN(), m = robesC[(RN() * robesC.length) | 0], cl = clothC[(RN() * clothC.length) | 0]; let g;
-      if (r < .07) g = child({ h: 1.0 + RN() * .25, mat: m, cloth: cl, girl: RN() < .4 }); else if (r < .2) g = woman({ h: 1.55 + RN() * .1, mat: m, cloth: cl });
+    for (let tries = 0; tries < 12000 && pts.length < 130; tries++) { const x = -2.6 + RN() * 6.3, z = -60 + RN() * 50;
+      if (pts.some(p => Math.hypot(p[0] - x, (p[1] - z) * .8) < .95) || Math.hypot(x - JP0.x, z - JP0.z) < 2.2) continue; pts.push([x, z]); }
+    pts.forEach(([x, z]) => { const r = RN(), m = robesC[(RN() * robesC.length) | 0], cl = clothC[(RN() * clothC.length) | 0]; let g, kid = false;
+      if (r < .07) { g = child({ h: 1.0 + RN() * .25, mat: m, cloth: cl, girl: RN() < .4 }); kid = true; } else if (r < .2) g = woman({ h: 1.55 + RN() * .1, mat: m, cloth: cl });
       else g = adult({ h: 1.64 + RN() * .18, mat: m, cloth: cl, broad: 1.02 + RN() * .1, wear: RN() < .15 ? 'bare' : 'cloth' });
-      Object.assign(g.userData, { cx: x, z0: z, Tg: 1.0 + RN() * .26, ph: RN(), hd: RN() }); g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S.add(g); THRONG.push(g); }); }
-  const SPEED = 1.0, smI = u => u * u * u * u * (2.5 + u * (-3 + u));   // ∫ smootherstep
-  function crowdE(t, T) {   // the crowd's gait time: full speed, then easing to a near stop (.08) over T.cslow — its integral, pure in t
-    const t0 = T.a1[0] - 3, a = T.cslow[0], b = T.cslow[1], k = .92; if (t <= a) return t - t0;
-    if (t <= b) { const u = (t - a) / (b - a); return (a - t0) + (b - a) * (u - k * smI(u)); }
-    return (a - t0) + (b - a) * (1 - k * .5) + (1 - k) * (t - b); }
+      Object.assign(g.userData, { cx: x, z0: z, Tg: 1.0 + RN() * .26, ph: RN(), hd: RN(), vp: .88 + RN() * .2, rad: kid ? .2 : .26 }); g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S.add(g); THRONG.push(g); }); }
+  // the simulation: run once (deterministic), 1/30 s steps; looked up by t (every frame a pure function of t, every worker the same)
+  const SIM = { P: null };
+  function simulate(T) {
+    if (SIM.P) return SIM;
+    const dt = 1 / 30, t0 = T.a1[0] - 7, t1 = T.a2[1] + .6, steps = Math.ceil((t1 - t0) / dt) + 1, N = THRONG.length;
+    const U = THRONG.map(g => g.userData), px = Float64Array.from(U, u => u.cx), pz = Float64Array.from(U, u => u.z0), vx = new Float64Array(N), vz = Float64Array.from(U, u => u.vp);
+    const yaw = new Float64Array(N).fill(Math.PI), dist = new Float64Array(N), Pm = new Float32Array(steps * N * 2), Ym = new Float32Array(steps * N), Dm = new Float32Array(steps * N), Vm = new Float32Array(steps * N);
+    let minGap = 1e9, minGapT = 0, minJ = 1e9;
+    for (let s = 0; s < steps; s++) { const t = t0 + s * dt, J = jPos(t, T), Jb = jPos(t - .2, T), jvx = (J.x - Jb.x) / .2, jvz = (J.z - Jb.z) / .2;
+      const stop = sst((t - T.cslow[0]) / (T.cslow[1] - T.cslow[0])), Sf = 1 - .96 * stop, jStop = sst((t - T.jw[1] + .8) / 1.2);
+      const ax = new Float64Array(N), az = new Float64Array(N);
+      for (let i = 0; i < N; i++) { const ri = U[i].rad;
+        ax[i] = (.12 * (U[i].cx - px[i]) - vx[i]) / .6; az[i] = (U[i].vp * Sf - vz[i]) / .6;   // walk south at one's own pace, drift back to one's lane
+        for (let j = 0; j < N; j++) { if (j === i) continue; const dx = px[i] - px[j], dz = pz[i] - pz[j]; if (Math.abs(dx) > 3.5 || Math.abs(dz) > 3.5) continue;
+          const d = Math.hypot(dx, dz) || 1e-4, rr = ri + U[j].rad, rvx = vx[i] - vx[j], rvz = vz[i] - vz[j], rv2 = rvx * rvx + rvz * rvz;
+          const tc = rv2 > 1e-6 ? clamp(-(dx * rvx + dz * rvz) / rv2, 0, 2.5) : 0, cx = dx + rvx * tc, cz = dz + rvz * tc, cd = Math.hypot(cx, cz) || 1e-4, want = rr + .4;
+          if (cd < want) { const w = (want - cd) / want / (tc + .5) * 1.8; ax[i] += cx / cd * w; az[i] += cz / cd * w; }   // see it coming: step aside early
+          if (d < rr + .22) { const w = (rr + .22 - d) * 7; ax[i] += dx / d * w; az[i] += dz / d * w; }                   // personal space
+          if (i < j && t >= T.a1[0] && d - rr < minGap) { minGap = d - rr; minGapT = t; } }
+        // Jesus: noticed ~4 s ahead; a wider berth, wider still when he stops
+        { const dx = px[i] - J.x, dz = pz[i] - J.z, d = Math.hypot(dx, dz) || 1e-4, rvx = vx[i] - jvx, rvz = vz[i] - jvz, rv2 = rvx * rvx + rvz * rvz;
+          const tc = rv2 > 1e-6 ? clamp(-(dx * rvx + dz * rvz) / rv2, 0, 4) : 0, cx = dx + rvx * tc, cz = dz + rvz * tc, cd = Math.hypot(cx, cz) || 1e-4, want = ri + .3 + lerp(1.0, 1.55, jStop);
+          if (cd < want) { const w = (want - cd) / want / (tc + .6) * 3.2; ax[i] += cx / cd * w; az[i] += cz / cd * w; }
+          if (d < want) { const w = (want - d) * 3; ax[i] += dx / d * w; az[i] += dz / d * w; }
+          if (t >= T.a1[0] && d - ri - .25 < minJ) minJ = d - ri - .25; }
+        // the trunk, and the road's edges (the houses west, the garden wall east)
+        { const dx = px[i] - TR.x, dz = pz[i] - TR.z, d = Math.hypot(dx, dz) || 1e-4, want = ri + .75 + .6; if (d < want + 1.2) { const tc = 1.2, k = clamp((want + 1.2 - d) / 1.2); ax[i] += dx / d * k * 2.2 + (dx > 0 ? .6 : -.6) * k * Math.sign(vz[i]) * 0; az[i] += dz / d * k * .6; } }
+        if (px[i] < -2.9) ax[i] += (-2.9 - px[i]) * 6; if (px[i] > 3.95) ax[i] += (3.95 - px[i]) * 6; }
+      for (let i = 0; i < N; i++) { vx[i] += ax[i] * dt; vz[i] += az[i] * dt; const sp = Math.hypot(vx[i], vz[i]), mx = U[i].vp * 1.3; if (sp > mx) { vx[i] *= mx / sp; vz[i] *= mx / sp; }
+        px[i] += vx[i] * dt; pz[i] += vz[i] * dt; const sp2 = Math.min(sp, mx); dist[i] += sp2 * dt;
+        if (sp2 > .07) { const target = Math.atan2(-vx[i], -vz[i]); let dy = target - yaw[i]; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); yaw[i] += dy * Math.min(1, dt * 5); }
+        const o = s * N + i; Pm[o * 2] = px[i]; Pm[o * 2 + 1] = pz[i]; Ym[o] = yaw[i]; Dm[o] = dist[i]; Vm[o] = sp2; } }
+    Object.assign(SIM, { P: Pm, Y: Ym, D: Dm, V: Vm, t0, dt, steps, N, minGap, minGapT, minJ }); window.__crowdCheck = { minGap: +minGap.toFixed(3), atFilm: +minGapT.toFixed(2), minToJesus: +minJ.toFixed(3) };
+    return SIM;
+  }
   function throngPose(t, T, shot) {
-    const e = crowdE(t, T), stop = sst((t - T.cslow[0]) / (T.cslow[1] - T.cslow[0])), J = shot === 'A2' ? jesus.position : null, R = lerp(.75, 1.55, stop);
-    for (const g of THRONG) { const U = g.userData, w = P.walk(g, e + U.ph * U.Tg, 0, { T: U.Tg, L: SPEED * U.Tg / 2 }), id = P.idle(t, U.ph, { s: U.s });
-      let x = U.cx, z = U.z0 - SPEED * e;
-      const near = Math.sin(Math.PI * clamp((z + 23.5) / 7)); if (x > 2.45) x -= (x - 2.45) * near;   // round the trunk
+    const M = simulate(T), f = clamp((t - M.t0) / M.dt, 0, M.steps - 1.001), s0 = Math.floor(f), k = f - s0, stop = sst((t - T.cslow[0]) / (T.cslow[1] - T.cslow[0])), J = jesus.position;
+    THRONG.forEach((g, i) => { const U = g.userData, a = s0 * M.N + i, b = a + M.N;
+      const x = lerp(M.P[a * 2], M.P[b * 2], k), z = lerp(M.P[a * 2 + 1], M.P[b * 2 + 1], k), dist = lerp(M.D[a], M.D[b], k), sp = lerp(M.V[a], M.V[b], k);
+      let dy = M.Y[b] - M.Y[a]; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); const yw = M.Y[a] + dy * k;
+      g.position.set(x, 0, z); g.rotation.y = yw;
+      // the legs walk the distance actually walked (planted feet); standing still eases to the idle stance
+      const w = P.walk(g, dist / U.vp + U.ph * U.Tg, 0, { T: U.Tg, L: U.vp * U.Tg / 2 }), id = P.idle(t, U.ph, { s: U.s }), kw = ss(.04, .32, sp);
+      const feet = w.feet.map((ft, j) => ({ u: lerp(id.feet[j].u, ft.u, kw), lift: ft.lift * kw, pitch: (ft.pitch || 0) * kw }));
       let head = [0, .06 * Math.sin(t * .7 + U.hd * 9)];
-      if (J) { const dx = x - J.x, dz = z - J.z, d = Math.hypot(dx, dz) || 1e-3; if (d < R + .6) { const push = clamp((R + .6 - d) / .6) * (R + .6 - d) * .9; x += dx / d * push; z += dz / d * push; }
-        if (d < 4.5) { const yaw = Math.atan2(-(J.x - x), -(J.z - z)), rel = Math.atan2(Math.sin(yaw), Math.cos(yaw)); head = [.05, clamp(rel, -.9, .9) * stop]; } }
-      g.position.set(x, 0, z); g.rotation.y = 0;
-      const feet = w.feet.map((f, i) => ({ u: lerp(f.u, id.feet[i].u, stop * .85), lift: f.lift * (1 - stop * .85), pitch: (f.pitch || 0) * (1 - stop) }));
-      P.pose(g, { ...w, feet, bob: lerp(w.bob, id.bob, stop), swing: [w.swing[0] * (1 - stop), w.swing[1] * (1 - stop)], head, breath: id.breath }); }
+      if (shot === 'A2') { const dx = J.x - x, dz = J.z - z, d = Math.hypot(dx, dz); if (d < 4.5) { const rel = Math.atan2(Math.sin(Math.atan2(-dx, -dz) - yw), Math.cos(Math.atan2(-dx, -dz) - yw)); head = [.05, clamp(rel, -.9, .9) * stop]; } }
+      P.pose(g, { ...w, feet, bob: lerp(id.bob, w.bob, kw), lean: lerp(-.01, w.lean, kw), swing: [w.swing[0] * kw, w.swing[1] * kw], head, breath: id.breath }); });
   }
   S.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
 
@@ -384,7 +594,7 @@ export async function build(W, H) {
   const un = (a, ref) => { let d = a - ref; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return ref + d; };
   const yawN1 = face(n1.x, n1.z), yawN2 = yawN1 + Math.PI;   // facing the road · facing the limb (a turn to his LEFT, through −dH)
   const SL = Math.hypot(LIMB.seat[1].x - LIMB.seat[0].x, LIMB.seat[1].z - LIMB.seat[0].z);   // the seat limb's horizontal length (u per metre along dH)
-  const onLimb = (h, out = 0) => { const u = SEAT_U + h / SL, r = LIMB.seat[2] + (LIMB.seat[3] - LIMB.seat[2]) * u; return limbAt('seat', u).addScaledVector(n1, out).add(V(0, r + .012, 0)); };   // a hand on top of the limb, h metres out along it
+  const onLimb = (h, out = 0) => { const u = SEAT_U + h / SL, r = LIMB.seat[2] + (LIMB.seat[3] - LIMB.seat[2]) * u; return limbAt('seat', u).addScaledVector(n1, out).add(V(0, r + .04, 0)); };   // a hand on top of the limb, h metres out along it
   const TOP = SW.y + rSeat;
   // apply a body state { piv (world pelvis), yaw, lean, twist, feet: [world | {u, lift, x}], hands: [world|null], hw, head }
   function applyBody(g, k) {
@@ -412,7 +622,7 @@ export async function build(W, H) {
   const LAND = SW.clone().addScaledVector(n1, .7).setY(0), DIRJ = JP.clone().sub(LAND).setY(0).normalize(), yawJ = un(face(DIRJ.x, DIRJ.z), yawN1);
   const YAW = [[0, yawN1], [2.85, yawN1], [3.7, yawJ]];
   const right1 = rightOf(yawN1), F = (base, sd, out) => base.clone().addScaledVector(right1, sd * .1 * zs).addScaledVector(n1, out);
-  const PIV = [[0, SW.clone().addScaledVector(n1, .04).setY(TOP + .08)], [.55, SW.clone().addScaledVector(n1, .1).setY(TOP + .07)],
+  const PIV = [[0, SW.clone().addScaledVector(n1, .2).setY(TOP + .16)], [.55, SW.clone().addScaledVector(n1, .1).setY(TOP + .07)],
     [1.25, SW.clone().addScaledVector(n1, .33).setY(ROCKTOP + .063 + .69)], [1.6, SW.clone().addScaledVector(n1, .36).setY(ROCKTOP + .063 + .715)],
     [2.05, SW.clone().addScaledVector(n1, .52).setY(.86)], [2.45, SW.clone().addScaledVector(n1, .64).setY(.735)], [2.9, SW.clone().addScaledVector(n1, .7).setY(.757)],
     [3.4, SW.clone().addScaledVector(n1, .7).addScaledVector(DIRJ, .24).setY(.75)], [3.85, SW.clone().addScaledVector(n1, .7).addScaledVector(DIRJ, .52).setY(.757)], [4.6, SW.clone().addScaledVector(n1, .7).addScaledVector(DIRJ, .6).setY(.757)]];
@@ -453,6 +663,8 @@ export async function build(W, H) {
   }
   // Jesus (WB): walks in from under the lens toward the north, eases to a stop, turns to the tree and lifts his head (no gesture)
   const JLEN = JP.distanceTo(JP0), JDIR = JP.clone().sub(JP0).normalize(), JGT = { T: 1.15, L: .56 };
+  function jPos(t, T) { const D = T.jw[1] - T.jw[0], acc = .8, e = Math.max(0, t - T.jw[0]), full = D - acc, tau = e < full ? e : full + acc * (1 - Math.pow(1 - clamp((e - full) / acc), 2)) / 2;
+    return JP0.clone().addScaledVector(JDIR, Math.min(JLEN, tau * JLEN / (full + acc / 2))); }
   function jesusPose(t, T) {
     const s = jesus.userData.s, D = T.jw[1] - T.jw[0], v = JGT.L / (JGT.T / 2), acc = .8;
     // a gait time that runs at full speed, then eases to rest over the last 0.8 s (planted feet: the body moves with walk().dist)
@@ -464,7 +676,7 @@ export async function build(W, H) {
     jesus.rotation.y = lerp(yWalk, yTree, k);
     const feet = w.feet.map((f, i) => ({ u: lerp(f.u, id.feet[i].u, stop), lift: f.lift * (1 - stop) + .03 * Math.sin(Math.PI * k) * (i === (k < .5 ? 0 : 1) ? 1 : 0), pitch: (f.pitch || 0) * (1 - stop) }));
     const lk = sst((t - T.look[0]) / (T.look[1] - T.look[0]));
-    P.pose(jesus, { ...id, feet, bob: lerp(w.bob, id.bob, stop), lean: lerp(w.lean, -.01, stop) + .05 * lk, swing: [w.swing[0] * (1 - stop), w.swing[1] * (1 - stop)], head: [.2 * lk, 0] });   // (round 3: a small lift — the head cloth and shoulders hide the face from our high angle)
+    P.pose(jesus, { ...id, feet, bob: lerp(w.bob, id.bob, stop), lean: lerp(w.lean, -.01, stop) + .1 * lk, swing: [w.swing[0] * (1 - stop), w.swing[1] * (1 - stop)], head: [.62 * lk, 0] });   // (round 3: a small lift — the head cloth and shoulders hide the face from our high angle)
   }
   function walkersPose(t) { for (const g of WALK) { const U = g.userData, w = P.walk(g, t - T0w + U.t0 + 3, 0, { T: U.Tg, L: .52 }); g.position.set(U.x, 0, U.z0 - w.dist); g.rotation.y = 0; P.pose(g, { ...w, breath: .5, head: [0, .05 * Math.sin(t + U.ph * 6)] }); } }
   let T0w = 0;
@@ -508,19 +720,20 @@ export async function build(W, H) {
     const c = camAt(t, T); setCam(c); T0w = T.a1[0];
     aimSun(c.pos); LU.uSunV.value.copy(SUN).transformDirection(cam.matrixWorldInverse);
     const pour = c.shot === 'A2' ? eio((t - T.pour[0]) / (T.pour[1] - T.pour[0])) : ss(T.shaft[0], T.shaft[1], t);
-    sunLamp.power = 900; sunL.intensity = 4.4; LU.uTrans.value = 1.1; keyL.intensity = 0; swayLeaves(t); sky.u.time.value = t;
-    const wa = c.shot === 'A1'; jesus.visible = !wa; zac.visible = wa;   // (WB is his view from the crown: he is not in his own frame)
+    sunLamp.power = 900; sunL.intensity = 4.4; LU.uTrans.value = 1.1; keyL.intensity = 0; swayLeaves(t); sky.u.time.value = t; CLOUDS.position.set(t * .9, 0, t * .25);
+    const wa = c.shot === 'A1'; jesus.visible = true; zac.visible = wa;   // (WB is his view from the crown: he is not in his own frame)
     if (!LANE) LANE = new Set(crowd.filter(g => segD(g.position, JP0, JP) < 1.0 || g.position.distanceTo(JP) < 1.8 || Math.hypot(g.position.x - SW.x, g.position.z - SW.z) < 1.2));
     for (const g of crowd) g.visible = false;   // (#134: the moving throng replaces it)
     for (const g of WALK) g.visible = wa;
-    if (wa) walkersPose(t); else jesusPose(t, T);
+    if (wa) walkersPose(t);
+    jesusPose(t, T);
     throngPose(t, T, c.shot);
     zacPose(t, T, c.shot);
     // the focus: the wall's shadows → the crown → him (WA); the man in the road (WB)
     const fA = c.pos.distanceTo(V(5.45, 1.2, -11)), fB = c.pos.distanceTo(SW), fk = ss(T.a1[0] + 2.5, T.k1 + 1.5, t);
     film.dofCfg.focus = wa ? lerp(fA, fB, fk) : c.pos.distanceTo(JP.clone().setY(1)); film.dofCfg.aperture = wa ? 2.4 : 1.8;
     film.look.exposure = .9;
-    renderAll(t, wa ? 1.0 : .6);
+    renderAll(t, 0);
     return c;
   }
   const project = v => { const q = v.clone().project(cam); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H]; };
@@ -551,9 +764,20 @@ export async function build(W, H) {
   const star = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const g = x.createRadialGradient(64, 64, 0, 64, 64, 60);
     g.addColorStop(0, 'rgba(255,248,224,1)'); g.addColorStop(.12, 'rgba(255,230,170,.7)'); g.addColorStop(1, 'rgba(255,210,140,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
     x.globalCompositeOperation = 'lighter'; for (const a of [0, Math.PI / 2]) { x.save(); x.translate(64, 64); x.rotate(a + .3); const h = x.createLinearGradient(-64, 0, 64, 0); h.addColorStop(0, 'rgba(255,220,160,0)'); h.addColorStop(.5, 'rgba(255,236,190,.8)'); h.addColorStop(1, 'rgba(255,220,160,0)'); x.fillStyle = h; x.fillRect(-64, -1.5, 128, 3); x.restore(); } return c; })();
+  const lpCanvas = document.createElement('canvas'); lpCanvas.width = W; lpCanvas.height = H; const LPA = LPM.LightPass.create(lpCanvas, { preserve: true });
   function draw(ctx, t, T) {
     const c = frame(t, T);
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(film.canvas, 0, 0, W, H);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    { const sp = cam.position.clone().addScaledVector(SUN, 900).project(cam), fw = V(0, 0, -1).applyQuaternion(cam.quaternion), kS = ss(.05, .4, fw.dot(SUN)), behind = false, sun = kS > 0 ? [(sp.x + 1) / 2, (1 - sp.y) / 2] : [.15, -.8];
+      const plan = { sun: behind ? [.1, -.6] : sun, color: [1.0, .97, .9], auto: { amount: (c.shot === 'A1' ? .55 : .0) * kS, threshold: [.62, .92], pale: .45, decay: .965, length: .9 },
+        haze: .025, occlusion: .65, shade: .05, halo: { size: .14, gain: .08 * kS }, grade: { warm: .04, lift: 0, contrast: 1.02, saturation: 1.03, vignette: 0, exposure: 1.0 }, beams: [], pools: [] };
+      if (c.shot === 'A2') { const jq = jesus.position.clone().add(V(0, .9, 0)).project(cam), j = [(jq.x + 1) / 2, (1 - jq.y) / 2];
+        // the look-down: three beams from the leaves at the upper left (the sun's side, west), widening to the road; a pool round him
+        plan.beams = [{ from: [.04, .02], to: [j[0] + .02, j[1] + .06], width: [.02, .16], gain: .26, soft: .8, shimmer: .12, drift: .2 },
+          { from: [.2, -.02], to: [j[0] + .2, j[1] + .02], width: [.015, .11], gain: .18, soft: .8, shimmer: .15, drift: .25 },
+          { from: [-.05, .2], to: [j[0] - .14, j[1] + .2], width: [.012, .09], gain: .14, soft: .85, shimmer: .1, drift: .2 }];
+        plan.pools = [{ at: [j[0], j[1] + .04], radius: [.16, .07], gain: .16, soft: .9, warmth: .3 }]; }
+      LPA.frame = Math.round(t * 30) % 64; LPA.draw(film.canvas, plan, t); ctx.drawImage(lpCanvas, 0, 0, W, H); }
     const sunS = project(c.pos.clone().addScaledVector(SUN, 900)), k = moteK(t, T, c.shot);
     const to = c.shot === 'A1' ? project(zac.position.clone().add(V(0, 1.0 * zs, 0))) : project(jesus.position.clone().add(V(0, 1.2, 0)));
     const sk = c.shot === 'A1' ? shaftK(t, T, c.shot) * ss(T.k1 - 1, T.k1 + 1, t) : shaftK(t, T, c.shot);
@@ -587,5 +811,5 @@ export async function build(W, H) {
       prev = d; prevF = fw; }
     for (const k of Object.keys(out)) if (typeof out[k] === 'number') out[k] = +out[k].toFixed(3); return out; }
   S.updateMatrixWorld(true);
-  return { film, draw, beats, probe, moteCount, joints, climbCheck, dbg: { crowd, zac, jesus, SW, JP, n1, dH, camAt, climbState, applyBody } };
+  return { film, draw, beats, probe, moteCount, joints, climbCheck, dbg: { crowd, zac, jesus, SW, JP, n1, dH, camAt, climbState, applyBody, TREE, TR, kept, cA } };
 }

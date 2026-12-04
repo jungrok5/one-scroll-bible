@@ -107,6 +107,10 @@ export function beats(B) {
   T.glow = [B.Q19 + .3, B.Q19b];                      // the lamp's pool spreads (one smooth rise over B3–B4)
   // B4
   T.look = [B.N33c + .2, B.N33c + 2.2];               // the guest raises his head
+  // round 2 — the insert (N33b → Q19): the press as he rises, the two sweeps, the spills
+  T.ins = [B.N33b, B.N33c]; T.press = [B.N33b + .2, B.N33b + 3.9];
+  T.ip1 = [B.Q19 + 1.0, B.Q19 + 4.2]; T.ispill1 = [B.Q19 + 2.6, B.Q19 + 6.4]; T.ib = [B.Q19 + 5.0, T.q19b - .1];
+  T.ip2 = [T.q19b + .3, T.q19b + 3.8]; T.ispill2 = [T.q19b + 3.0, T.q19b + 6.2];
     return T;
 }
 
@@ -348,6 +352,115 @@ export async function build(W, H) {
   const murCentre = [V(-.82, 0, 7.3), V(.83, 0, 7.68)];
   MUR.forEach((g, i) => { const c = murCentre[i < 3 ? 0 : 1]; g.userData.base = face(c.x - g.position.x, c.z - g.position.z); g.rotation.y = g.userData.base; });
 
+  // ---------------------------------------------------------------- a hand for inserts (10-4 round 2; the same builder is in
+  // gouache-house.js and nocturne3d.js). Robe-sleeve, wrist, a palm with knuckles, four three-joint fingers and a two-joint thumb,
+  // each joint a pivot (curl), so the hand reads as a hand in silhouette (BODY-CHECK: fingers and thumb, no planks, no rings).
+  // Local frame: the wrist at the origin, the fingers along +x, the back of the hand +y, the thumb on +z for a right hand (side 1).
+  function makeHand({ s = 1, skin, sleeve, side = 1, sleeveLen = .55 }) {
+    const g = new THREE.Group(), mk = (geo, m, p = g) => { const o = new THREE.Mesh(geo, m); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+    const palm = mk(K.roundedBox(.092 * s, .03 * s, .082 * s, .012 * s, 2), skin); palm.position.set(.046 * s, 0, 0);
+    mk(new THREE.SphereGeometry(.03 * s, 10, 8), skin).scale.set(1.3, .75, 1.25);   // the heel of the hand / wrist
+    const sl = mk(new THREE.CylinderGeometry(.036 * s, .046 * s, sleeveLen * s, 12, 1, false), sleeve);   // (round 2b: thinner — the fat sleeves read as pipes) sl.rotation.z = Math.PI / 2; sl.position.set(-sleeveLen * s / 2 - .01 * s, .004 * s, 0);
+    const F = [];
+    const LEN = [[.044, .028, .022], [.048, .031, .024], [.046, .029, .023], [.036, .023, .019]], ZS = [.027, .009, -.009, -.026];   // index … little (index on the thumb side)
+    for (let f = 0; f < 4; f++) { let parent = g, x = .09 * s - (f === 3 ? .006 * s : 0); const joints = [];
+      for (let k = 0; k < 3; k++) { const piv = new THREE.Group(); piv.position.set(k ? LEN[f][k - 1] * s : x, 0, k ? 0 : ZS[f] * s * side); parent.add(piv); joints.push(piv);
+        const r = (.0098 - .0012 * k) * s, l = LEN[f][k] * s, c = mk(new THREE.CapsuleGeometry(r, Math.max(.001, l - 2 * r), 3, 7), skin, piv); c.rotation.z = Math.PI / 2; c.position.x = l / 2; parent = piv; }
+      F.push(joints); }
+    const th = []; { let parent = g; const L = [.04, .032];
+      for (let k = 0; k < 2; k++) { const piv = new THREE.Group(); if (!k) { piv.position.set(.022 * s, -.006 * s, .036 * s * side); piv.rotation.y = -.75 * side; } else piv.position.set(L[0] * s, 0, 0); parent.add(piv); th.push(piv);
+        const r = .0115 * s, l = L[k] * s, c = mk(new THREE.CapsuleGeometry(r, l - 2 * r, 3, 7), skin, piv); c.rotation.z = Math.PI / 2; c.position.x = l / 2; parent = piv; } }
+    g.userData = { F, th, side };
+    return g;
+  }
+  // curl 0 = flat … 1 = a loose fist; spread: fingers fanned; thumbIn: the thumb folded toward the palm; cup: the palm hollowed
+  function poseHand(h, { curl = .15, spread = .1, thumbIn = .2, cup = 0, tip = 0 } = {}) {
+    const { F, th, side } = h.userData;
+    F.forEach((j, f) => { const c = curl * (1 + .12 * f); j[0].rotation.set(0, -side * spread * (f - 1.5) * .22, -c * .9 - cup * .3); j[1].rotation.z = -c * 1.1 - tip; j[2].rotation.z = -c * .8 - tip * .6; });
+    th[0].rotation.z = -thumbIn * .6 - cup * .3; th[1].rotation.z = -thumbIn * .7;
+  }
+  // place a hand: wrist at W (world), fingers toward `dir`, the back of the hand toward `back`
+  const _mx = new THREE.Matrix4();
+  function placeHand(h, W, dir, back) {
+    const x = dir.clone().normalize(), z = x.clone().cross(back).normalize(), y = z.clone().cross(x).normalize();
+    _mx.makeBasis(x, y, z); h.quaternion.setFromRotationMatrix(_mx); h.position.copy(W); h.updateMatrixWorld(true);
+  }
+  // where a point of the hand is in the world (e.g. the palm centre, for what the hand holds)
+  const handPoint = (h, lx, ly, lz) => V(lx, ly, lz).applyMatrix4(h.matrixWorld);
+  // ================================================================ round 2 (2026-12-04, batch4b.md B): the INSERT — N33b → Q19
+  // One lamp and the table, shallow focus. The lamp near the lens (low, a warm bokeh), the purses beyond it in its light (lit, never
+  // against it), the dark room soft behind. N33b: a hand comes down flat on the table edge and presses — he rises — and lifts away.
+  // Q19 first half: the hand comes in from the right and sweeps the three purses into the lamplight (they slide on the wood; the
+  // lying one spills coins that glint); second half: it brings the big purse after them, which tips and pours. Dust in the beam.
+  // The camera drifts slowly in and left; the focus racks from the hand on the table edge to the purses.
+  const IL = V(-.12, TY, -2.2);                         // the insert's lamp (a second clay lamp: this one is the table's, by his hand)
+  const ilampG = new THREE.Group(); ilampG.position.copy(IL); RM.add(ilampG); ilampG.visible = false;
+  { const body = new THREE.Mesh(new THREE.SphereGeometry(.07, 16, 10), surfM('#7a5236', 'lamp2')); body.scale.set(1, .42, .78); body.position.y = .025; body.castShadow = true; ilampG.add(body);
+    const sp = new THREE.Mesh(new THREE.CylinderGeometry(.016, .022, .07, 8), body.material); sp.rotation.z = -Math.PI / 2 + .3; sp.position.set(.07, .035, 0); ilampG.add(sp);
+    const fl = new THREE.Mesh(new THREE.SphereGeometry(.014, 10, 8), K.glow('#ffd8a0', 14)); fl.scale.set(.75, 1.9, .75); fl.position.set(.1, .068, 0); ilampG.add(fl); }
+  const iFlameP = IL.clone().add(V(.1, .07, 0));
+  const iLamp = new THREE.PointLight(col('#ffbf7a'), 0, 4, 1.6); iLamp.castShadow = true; iLamp.shadow.mapSize.set(1024, 1024); iLamp.shadow.bias = -.002; iLamp.shadow.normalBias = .02; iLamp.shadow.radius = 3; iLamp.shadow.camera.near = .03; iLamp.position.copy(iFlameP).add(V(0, .32, .05)); S.add(iLamp);   // (the light's origin a little above the flame: short shadows, not long cones at the lens)
+  const iLampF = film.lamp(iFlameP.clone(), '#ffcf96', { power: 0, size: .1, fog: 1 });
+  const SKIN = K.std('#6a442c', { roughness: .8 }), SLEEVE = K.std('#1e2a36', { roughness: 1 });   // his blue-grey robe, in shadow   // Zacchaeus' blue-grey robe
+  const hand = makeHand({ s: 1.12, skin: SKIN, sleeve: SLEEVE, side: 1, sleeveLen: .6 }); hand.visible = false; S.add(hand);   // a short cuff (a long sleeve came at the lens as a dark cone)
+  // the purses for the insert: [x, z, scale, leather, lying] — three together right of the lamp's pool, the big one further right
+  const IP = [[-.06, -1.52, .85, 0, 0], [.07, -1.47, .75, 1, 0], [.0, -1.6, .8, 2, 1], [.25, -1.44, 1.05, 3, 0]].map(([x, z, sc, mi, lie]) => ({ x, z, sc, lie }));   // all on the table top (x ±.43, z −1.24…−2.36)
+  const IPUSH1 = .36, IPUSH2 = .42;
+  const iPush1 = t => IPUSH1 * sine((t - T.ip1[0]) / (T.ip1[1] - T.ip1[0])), iPush2 = t => IPUSH2 * sine((t - T.ip2[0]) / (T.ip2[1] - T.ip2[0]));
+  function iPurse(i, t) { const p = IP[i], k1 = iPush1(t), k2 = iPush2(t), lag = [1, .92, 1.04][i] || 1;
+    const dz = i < 3 ? k1 * lag + .05 * k2 : k2, tip = i === 3 ? ss(T.ip2[1] - .7, T.ip2[1] + .3, t) : 0;
+    return { x: p.x - (i === 3 ? .3 * k2 : 0), z: p.z - dz, lie: i === 3 ? tip : p.lie, tip }; }   // pushed up the table (−z) into the lamp's pool
+  const IMOUTH = [0, 0, .5, .2];   // the lying purses' mouths open toward the lamp (−x): the coins run into the light
+  // the hand's path (world wrist + finger direction + back + pose), all from the beats
+  function iHand(t) {
+    const pr = (t - T.press[0]) / (T.press[1] - T.press[0]);
+    if (t < T.ip1[0] - 1.3) {   // N33b: down flat on the near table edge, a press (fingers spread, the wrist lifts: he pushes himself up), away
+      const into = sine(pr / .28), out = sine((pr - .72) / .28), press = Math.sin(Math.PI * clamp((pr - .25) / .5));
+      const W = V(.16, TY + .025 + .5 * (1 - into) + .5 * out + .03 * press, -1.2 + .9 * (1 - into) + .9 * out);   // (enters and leaves past the frame's lower edge: no pop)
+      return { show: pr > 0 && pr < 1, W, dir: V(-.12, -.06 - .2 * press, -1), back: V(0, 1, -.1 * press), pose: { curl: .18, spread: .12 + .22 * press, thumbIn: .12 } };
+    }
+    // Q19: in from the near edge to the backs of the three, sweep them up the table; back for the big one, sweep it; away
+    const a = purseBackI(1, t), b = purseBackI(3, t), kIn = sine((t - (T.ip1[0] - 1.2)) / 1.2), kBack = sine((t - T.ib[0]) / (T.ib[1] - T.ib[0])), kOut = sine((t - T.ip2[1] - .2) / 1.3);
+    const off = V(.04, .5, .9), W = L3(L3(a.clone().add(off), a, kIn), b, kBack).add(V(.05 * kOut, .5 * kOut + .08 * Math.sin(Math.PI * kBack), .95 * kOut));   // (in and out past the frame edge)
+    return { show: t < T.ip2[1] + 1.5, W, dir: V(-.05, -.22, -1), back: V(0, 1, .2), pose: { curl: .42, spread: .08, thumbIn: .45, tip: .15 } };
+  }
+  const L3 = (a, b, k) => a.clone().lerp(b, k);
+  function purseBackI(i, t) { const q = iPurse(i, t), sc = IP[i].sc; return V(q.x + .01, TY + .05, q.z + .06 * sc + .15); }   // the wrist, so the fingertips rest on the purse's near side
+  function setInsert(t) {
+    MUR.forEach(g => g.visible = false); zac.visible = guestS.visible = guestW.visible = false;
+    lampG.visible = false; lampL.intensity = 0; lampF.power = 0; niche.intensity = .35; nicheGl.power = .12; nicheF.visible = true;
+    ilampG.visible = true; const fl = 1 + .03 * Math.sin(t * 2.1) + .015 * Math.sin(t * 3.3 + 1), gl = ss(T.ins[0], T.ins[1], t);
+    iLamp.intensity = (1.1 + .5 * gl) * fl; iLampF.power = .26 * fl;
+    bounce.intensity = .8; bounce.position.set(.25, 1.5, -.95); spill.intensity = 0; moon.intensity = .3; hemi.intensity = .22; hemi.color.copy(col('#7a6050')); hemi.groundColor.copy(col('#2a1c14'));   // a soft warm fill from the near side (the room's bounce)
+    doorCool.intensity = 0; zKey.intensity = 0; gRim.intensity = 0;
+    const fu = film.fogU; fu.uFogDensity.value = .02; fu.uFogColor.value.copy(col('#3a2a20', .55)); fu.uFogColorUp.value.copy(col('#3a2a20', .55)); film.atmos.density = fu.uFogDensity.value;
+    // purses + coins (the room's own purse meshes, re-placed)
+    PURSES.forEach((p, i) => { const a = iPurse(i, t), sc = p.sc; p.g.visible = true; p.g.position.set(a.x, TY + a.lie * .049 * sc, a.z);
+      p.g.rotation.set(-Math.PI / 2 * a.lie, a.lie ? IMOUTH[i] : (i - 1.5) * .45, 0, 'YXZ'); });
+    board.visible = false;
+    for (const c of COINS) { const si = c.grp ? 3 : 2, win = c.grp ? T.ispill2 : T.ispill1, ts = lerp(win[0], win[1], c.u), tau = t - ts;
+      if (tau <= 0) { c.m.visible = false; continue; }
+      const a = iPurse(si, ts), sc = PURSES[si].sc, my = IMOUTH[si], mx = a.x - Math.sin(my) * .13 * sc, mz = a.z - Math.cos(my) * .13 * sc;
+      const s = c.d * (1 - Math.exp(-tau / .8)), ca = my + c.ang * .85, dx = -Math.sin(ca), dz = -Math.cos(ca);
+      c.m.visible = true; c.m.position.set(mx + dx * s, TY + .0021 + c.tilt * .005, mz + dz * s); c.m.rotation.set(c.tilt, c.spin * (1 - Math.exp(-tau / .8)), 0); }
+    // the hand
+    const h = iHand(t); hand.visible = h.show; if (h.show) { poseHand(hand, h.pose); placeHand(hand, h.W, h.dir, h.back); }
+    // dust in the beam: round the insert's flame
+    moteM.uniforms.uK.value = .9 + .4 * gl;
+    for (let i = 0; i < MOTES; i++) { const [x, y, z, ph, sz] = MOTE0[i], a = t * .11 + ph, rr = Math.hypot(x, z);
+      moteP[i * 3] = iFlameP.x + x * .8 + .04 * Math.sin(a); moteP[i * 3 + 1] = TY + .05 + ((y + t * .02 * sz) % .7); moteP[i * 3 + 2] = iFlameP.z + z * .8 - .2 + .04 * Math.cos(a * 1.3);
+      moteS[i] = sz * (1 - ss(.28, .42, rr)); }
+    moteGeo.attributes.position.needsUpdate = true; moteGeo.attributes.aS.needsUpdate = true;
+    // the camera: low over the table edge, the lamp a bokeh low in frame; a slow drift in and left; focus racks hand → purses
+    const u = sst2((t - T.ins[0]) / (T.ins[1] - T.ins[0]));
+    const p = V(lerp(.12, .05, u), lerp(1.95, 1.86, u), lerp(-.72, -.82, u)), l = V(lerp(.03, -.01, u), .72, lerp(-1.4, -1.5, u));   // steep: the hand and purses in the picture area above the words   // oblique, from above the near edge: a slow drift in
+    lookAt(p, l); cam.fov = 44; cam.near = .02; cam.updateProjectionMatrix();
+    const fk = ss(T.ip1[0] - 2.6, T.ip1[0] - .6, t);   // the focus racks from the near edge (the press) to the purses
+    film.dofCfg.focus = lerp(p.distanceTo(V(.16, TY, -1.25)), p.distanceTo(V(0, TY + .04, -1.75)), fk); film.dofCfg.aperture = 2.6; film.dofCfg.maxCoc = 30;
+    film.look.exposure = 1.3; film.bloomCfg.strength = .07; pass2.u.bk.value = .7; pass1.u.ks.value = pxk * .6; pass1.u.ramp.value = .5; pass2.u.ground.value.set(.2, .13, .09);
+    return { p, l };
+  }
+  const sst2 = x => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); };
   // ---------------------------------------------------------------- the gouache pass (on the finished frame, display values)
   const FS = (frag, uniforms) => { const m = new THREE.ShaderMaterial({ vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: frag, uniforms, depthTest: false, depthWrite: false });
     const sc = new THREE.Scene(), q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m); q.frustumCulled = false; sc.add(q); return { m, sc, u: m.uniforms }; };
@@ -376,7 +489,7 @@ export async function build(W, H) {
       float v = sqrt(l) * bands + (br - .5) * .16, i = floor(v), f = v - i, q = (i + smoothstep(.44, .56, f)) / bands, lq = q * q;
       vec3 c = col * (lq / l);
       // the two gouache ramps, chosen by the pixel's own warmth (the lamp decides the split): night teal-blue / lamp umber-orange
-      float w = smoothstep(-.015, .09, col.r - col.b);
+      float w = mix(.55, smoothstep(-.06, .18, col.r - col.b), smoothstep(.03, .14, lum(col)));   // (10-4 r2: a wide blend — the narrow edge flickered the dark floor brown ↔ blue-grey)
       vec3 cool = rampC(q * 1.02, vec3(.06, .09, .12), vec3(.11, .165, .22), vec3(.173, .255, .322), vec3(.29, .38, .44), vec3(.5, .59, .64), vec3(.86, .89, .88));
       vec3 warm = rampC(q * 1.02, vec3(.1, .06, .04), vec3(.227, .141, .094), vec3(.45, .26, .14), vec3(.79, .54, .32), vec3(.914, .647, .306), vec3(1., .93, .74));
       vec3 rp = mix(cool, warm, w);
@@ -547,7 +660,7 @@ export async function build(W, H) {
     nicheGl.power = (room ? .25 : .4 * up) * fl; nicheF.visible = room || up > .02;
     bounce.intensity = shot === 'b3' ? .3 + .15 * gl : shot === 'b2' ? .35 : room ? .55 + .2 * gl : lerp(.15, .6, up);   // (B2/B3: low fill — he is a rim-lit silhouette against the lamp)
     spill.intensity = street ? lerp(1.4, 7, up) * fl : 0;
-    moon.intensity = street ? 1.35 : .5;   // (1.9 turned the guest's oatmeal robe white under the chalky lights) hemi.intensity = street ? .62 : .25; hemi.color.copy(col(street ? '#5d7d96' : '#7a6050')); hemi.groundColor.copy(col(street ? '#202a30' : '#2a1c14'));
+    moon.intensity = street ? 1.35 : .5; hemi.intensity = street ? .62 : .25; hemi.color.copy(col(street ? '#5d7d96' : '#7a6050')); hemi.groundColor.copy(col(street ? '#202a30' : '#2a1c14'));   // (1.9 turned the guest's oatmeal robe white under the chalky lights)
     doorCool.intensity = shot === 'b2' ? 1.2 : 0; doorCool.angle = .6; doorCool.target.position.set(0, 1.0, -2.6);   // the night through the door rims him from the front-left (cool on warm)
     gRim.intensity = shot === 'b4' ? 7 : 0;
     zKey.intensity = shot === 'b2' ? 2.4 : shot === 'b3' ? 1.8 : shot === 'b4' ? 1.8 + 1.6 * ss(T.look[0], T.end, t) : 0;
@@ -573,6 +686,8 @@ export async function build(W, H) {
   };
   function setState(t, shot) {
     if (!T) throw new Error('beats first');
+    if (shot === 'ins') { film.time = t; const c = setInsert(t); return { p: c.p, l: c.l, fov: 34 }; }
+    ilampG.visible = false; iLamp.intensity = 0; iLampF.power = 0; hand.visible = false; lampG.visible = true; bounce.position.set(0, 1.9, -2.6);
     const inside = shot !== 'b1';
     film.time = t;
     // people
@@ -617,5 +732,5 @@ export async function build(W, H) {
   }
 
   S.updateMatrixWorld(true);
-  return { film, draw, measure, beats: () => T, people, setState };
+  return { film, draw, measure, beats: () => T, people, setState, dbg: { hand, iHand: t => iHand(t) } };
 }

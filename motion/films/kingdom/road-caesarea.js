@@ -175,24 +175,28 @@ function rcProfile(P, o, k) {
     [X(-.04, -.835), -.835 + bob], [X(-.11, -.79), -.79 + bob], [X(-.145, -.7), -.7 + bob], [X(-.14, -.5), -.5 + bob], [X(-.15, -.3), -.3 + bob], [X(-.156 * hem, hy - .02) + sw, hy - .02], [X(-.138 * hem, hy + .004) + sw, hy + .004]]);
   add([[X(.145, -.545), -.545 + bob], [X(.15, -.5), -.5 + bob], [X(-.145, -.5), -.5 + bob], [X(-.14, -.545), -.545 + bob]], hb);
   const px = l * .9 + .022 * f, py = -.905 + bob;
+  // (kingdom 10-4 fix) headK < 1: a smaller head for adult proportions (the blind check measured 1:4.7 — dolls); scaled about the head,
+  // set down so it still sits on the neck; the cloth's fall keeps its points at the shoulders (only points at head height are scaled)
+  const HK = o.headK || 1, pyH = py + .072 * (1 - HK), hp = ([x, y]) => [px + (x - px) * HK, pyH + (y - py) * HK];
+  const addH = (pts, ...also) => add(pts.map(hp), ...also), addHF = (pts, ...also) => add(pts.map(q => q[1] < py + .03 ? hp(q) : q), ...also);
   add([[px - .03 * f, py + .05], [px + .03 * f, py + .05], [X(.04, -.82), -.82 + bob], [X(-.03, -.82), -.82 + bob]], hd);   // the neck
-  add(circ(px, py, .064, .072), hf);
+  addH(circ(px, py, .064, .072), hf);
   if (o.hood) {   // hood: the cloth drawn forward over the head — one soft round shape, no face, no brow, no nose, no chin (관리자 2026-11-14 측면 구도)
-    add(circ(px + .014 * f, py - .004, .086, .09), hc);
-    add([[px + .07 * f, py + .02], [px + .066 * f, py + .08], [X(.115, -.79), -.79 + bob], [X(-.13, -.76), -.76 + bob], [px - .118 * f, py + .04], [px - .08 * f, py - .05]], hc);
+    addH(circ(px + .014 * f, py - .004, .086, .09), hc);
+    addHF([[px + .07 * f, py + .02], [px + .066 * f, py + .08], [X(.115, -.79), -.79 + bob], [X(-.13, -.76), -.76 + bob], [px - .118 * f, py + .04], [px - .08 * f, py - .05]], hc);
     // the dark band round the cloth above the brow, as every man in this film wears it (관리자 2026-11-15 "그래 고쳐": without it the
     // pale hood beside bearded, banded Peter read as a veiled woman — rules.json figures-gender-legible)
-    add([[px + .1 * f, py - .036], [px + .094 * f, py - .062], [px + .02 * f, py - .088], [px - .07 * f, py - .084], [px - .108 * f, py - .056], [px - .104 * f, py - .032], [px - .068 * f, py - .058], [px + .02 * f, py - .062]], hb);
+    addH([[px + .1 * f, py - .036], [px + .094 * f, py - .062], [px + .02 * f, py - .088], [px - .07 * f, py - .084], [px - .108 * f, py - .056], [px - .104 * f, py - .032], [px - .068 * f, py - .058], [px + .02 * f, py - .062]], hb);
     Object.assign(q, { hd, hf: null, hr, hc, hb, arm, noFace: true, hs: null }); return q; }
-  if (!noFace) { add([[px + .055 * f, py - .022], [px + .088 * f, py + .012], [px + .06 * f, py + .028]], hf);   // the nose
-    if (beard) add([[px + .03 * f, py + .026], [px + .066 * f, py + .046], [px + .07 * f, py + .085], [px + .04 * f, py + .122], [px - .012 * f, py + .11], [px - .05 * f, py + .06], [px - .046 * f, py + .01], [px - .01 * f, py + .04]], hr); }
+  if (!noFace) { addH([[px + .055 * f, py - .022], [px + .088 * f, py + .012], [px + .06 * f, py + .028]], hf);   // the nose
+    if (beard) addH([[px + .03 * f, py + .026], [px + .066 * f, py + .046], [px + .07 * f, py + .085], [px + .04 * f, py + .122], [px - .012 * f, py + .11], [px - .05 * f, py + .06], [px - .046 * f, py + .01], [px - .01 * f, py + .04]], hr); }
   // the crown of the cloth down to the brow, the face (brow, nose, beard) under it; noFace: the cloth round the whole head …
-  add(noFace ? circ(px - .01 * f, py - .008, .078, .082) : [[px + .064 * f, py - .034], [px + .06 * f, py - .074], [px + .01 * f, py - .102], [px - .064 * f, py - .09], [px - .092 * f, py - .045], [px - .094 * f, py + .03], [px - .05 * f, py + .024], [px - .02 * f, py - .028], [px + .03 * f, py - .036]], hc);
-  add([[px + .02 * f, py - .095], [px - .085 * f, py - .062], [px - .118 * f, py + .04], [X(-.135, -.73), -.73 + bob], [X(-.05, -.8), -.8 + bob], [px - .035 * f, py + .06]], hc);
-  const hs = new Path2D(); if (noFace) add(circ(px + .034 * f, py + .02, .031, .047), hs);   // … and its opening in shade, a rim of cloth in front
+  addH(noFace ? circ(px - .01 * f, py - .008, .078, .082) : [[px + .064 * f, py - .034], [px + .06 * f, py - .074], [px + .01 * f, py - .102], [px - .064 * f, py - .09], [px - .092 * f, py - .045], [px - .094 * f, py + .03], [px - .05 * f, py + .024], [px - .02 * f, py - .028], [px + .03 * f, py - .036]], hc);
+  addHF([[px + .02 * f, py - .095], [px - .085 * f, py - .062], [px - .118 * f, py + .04], [X(-.135, -.73), -.73 + bob], [X(-.05, -.8), -.8 + bob], [px - .035 * f, py + .06]], hc);
+  const hs = new Path2D(); if (noFace) addH(circ(px + .034 * f, py + .02, .031, .047), hs);   // … and its opening in shade, a rim of cloth in front
   // the band: on the cloth above the brow (관리자 2026-11-14: at eye level it read as a blindfold)
-  if (noFace) add([[px + .015 * f, py - .06], [px - .02 * f, py - .078], [px - .116 * f, py - .05], [px - .118 * f, py - .026], [px - .02 * f, py - .054], [px + .017 * f, py - .038]], hb);
-  else add([[px + .066 * f, py - .052], [px + .062 * f, py - .072], [px - .01 * f, py - .098], [px - .088 * f, py - .068], [px - .092 * f, py - .048], [px - .01 * f, py - .076]], hb);
+  if (noFace) addH([[px + .015 * f, py - .06], [px - .02 * f, py - .078], [px - .116 * f, py - .05], [px - .118 * f, py - .026], [px - .02 * f, py - .054], [px + .017 * f, py - .038]], hb);
+  else addH([[px + .066 * f, py - .052], [px + .062 * f, py - .072], [px - .01 * f, py - .098], [px - .088 * f, py - .068], [px - .092 * f, py - .048], [px - .01 * f, py - .076]], hb);
   Object.assign(q, { hd, hf: noFace ? null : hf, hr, hc, hb, arm, noFace, hs: noFace ? hs : null }); return q;
 }
 // a soft rim: the shape minus itself shifted with the light, on a scratch canvas, strongest on head and shoulders and gone down the
@@ -213,7 +217,7 @@ function rcParts(g, path, o, body) {
   const skin = o.skin || '#9a7a68';
   g.fillStyle = body; g.fill(path);
   if (path.hb) { g.fillStyle = o.bandCol || '#3e2e2c'; g.fill(path.hb); }
-  if (path.arm) { g.fillStyle = body; g.fill(path.arm); g.fillStyle = 'rgba(28,16,30,.18)'; g.fill(path.arm); }
+  if (path.arm) { g.fillStyle = body; g.fill(path.arm); g.fillStyle = `rgba(28,16,30,${o.armShade || .18})`; g.fill(path.arm); }
   if (path.hd) { g.fillStyle = skin; g.fill(path.hd); }
   if (path.hf) { g.fillStyle = path.noFace ? (o.shadeCol || '#4a3a48') : skin; g.fill(path.hf); }
   if (path.hr) { g.fillStyle = o.hairCol || '#3a2a26'; g.fill(path.hr); }
@@ -579,22 +583,22 @@ function rcProtest(ctx, u, T, C, rt = u) {   // (kingdom) u = the warped action 
   // where they are: Jesus walks at .6 body heights a second and eases to a stop at u 1.5; Peter hurries at 1.9 and stops at u 1.3 in front
   // of him, turned round (u 1.0–1.3); at u 2.3–2.85 he steps in close
   const xJ = xJs - .6 * hS * rcRem(.7, 1.5, u), wJ = 1 - ss(.75, 1.5, u), phJ = 12 * xJ / hS;
-  const zP = 1.03, hP = hS * zP, fyP = fy + SV.cH * hS * (zP - 1), step = ss(2.05, 2.6, u), xP = xJs + gapB - 1.9 * hS * rcRem(.95, 1.3, u) - (gapB - gapP) * step;
+  const zP = 1.03, hP = hS * zP, fyP = fy + SV.cH * hS * (zP - 1), step = ss(2.05, 2.6, u), xP = xJs + gapB + 1.9 * hS * rcRem(.95, 1.3, u) - (gapB - gapP) * step;   // (kingdom 10-4 fix) he comes back toward him from the right, already facing him: no turn, no pose blend
   const run = 1 - ss(.95, 1.3, u), phP = 9 * xP / hS, turn = ss(1.0, 1.32, u), spread = ss(1.08, 1.5, u), hold = ss(2.1, 2.75, u);
   const life = ss(2.5, 3.1, u) * (1 - ss(PQ.quiet, PQ.quiet + 1.6, rt)), ph6 = rt * 4.6, tug = life * (.5 + .5 * Math.sin(ph6 - .7));
   const land = C('land'), tint = (c, k = .22) => rgb(mix(Pilot.hex(c).map((v, j) => v * land[j] / 255), [52, 40, 74], k)), light = rgb(mix(C('light'), [255, 224, 186], .45), 1);
   const Pj = (x, y) => S(xJ + x * hS, fy + y * hS), Pp = (x, y) => S(xP + x * hP, fyP + y * hP), loc = ([cx, cy]) => [((cx - ax) / z + ax - xP) / hP, ((cy - ay) / z + ay - fyP) / hP];
   const sJ = hS * z, sP = hP * z;
   // Jesus: from the side, hooded; his near arm hangs and swings; once Peter takes hold, his forearm is drawn out a little toward him
-  const jo = { w: RC_JESUS.w, profile: true, hood: true, face: 1, ph: phJ, walk: wJ, lean: .008 * wJ, hem: 1.03, wind: .01 * Math.sin(rt * 2.1) };
+  const jo = { w: RC_JESUS.w, profile: true, hood: true, face: 1, ph: phJ, walk: wJ, lean: .008 * wJ, hem: 1.03, wind: .01 * Math.sin(rt * 2.1), headK: .72, armShade: .45 };   // (kingdom 10-4 fix) adult head size; the sleeve a clear shade darker so the arm reads
   const jesus = rcPerson(Pj, jo), shJ = Pj(.008 * wJ * .8 * 1.05, -.765);
-  const tgJ = Pj(lerp(.03 + .09 * Math.sin(phJ + Math.PI) * wJ, .33 + .012 * tug, hold), lerp(-.42, -.52 - .006 * tug, hold)), aJ = rcIK(shJ, tgJ, .18 * sJ, .172 * sJ, 1);
+  const tgJ = Pj(lerp(.17 + .06 * Math.sin(phJ + Math.PI) * wJ, .33 + .012 * tug, hold), lerp(-.47, -.52 - .006 * tug, hold)), aJ = rcIK(shJ, tgJ, .18 * sJ, .172 * sJ, 1);
   { const p = new Path2D(); rcLimb(p, shJ, aJ.el, .05 * sJ, .046 * sJ); rcLimb(p, aJ.el, aJ.wr, .046 * sJ, .038 * sJ); jesus.addPath(p); jesus.arm.addPath(p);
     const hd = new Path2D(); hd.ellipse(aJ.wr[0], aJ.wr[1] + .01 * sJ, .026 * sJ, .032 * sJ, 0, 0, 6.283); jesus.hd.addPath(hd); jesus.addPath(hd); }
-  rcLook({ jesus: true, hc: RC_JESUS.hc, band: RC_JESUS.band }, jo, land); jo.hcCol = rgb(mix(Pilot.hex(RC_JESUS.hc).map((v, j) => v * land[j] / 255), [52, 40, 74], .3));   // backlit: the hood a shade down too
+  rcLook({ jesus: true, hc: RC_JESUS.hc, band: RC_JESUS.band }, jo, land); jo.hcCol = rgb(mix(Pilot.hex(RC_JESUS.hc).map((v, j) => v * land[j] / 255), [52, 40, 74], .22));   // backlit: the hood a shade down too
   // Peter running (from the side, leaning into it, the near arm swinging) …
   const poR = { w: RC_PETER.w, profile: true, face: 1, beard: true, ph: phP, walk: (.75 + .5 * Math.min(1, PQ.pace)) * run, lean: (.03 + .05 * Math.min(1, PQ.pace)) * run, hem: 1 };   // (kingdom) a hurried stride at the slower pace, not a slow-motion run
-  const peterR = run > 0 ? rcPerson(Pp, poR) : null;
+  const peterR = null;   // (kingdom 10-4 fix: the running and front-view poses are not drawn — one pose only, moving continuously)
   if (peterR) { const sh = Pp(.08 * run * .8 * 1.05, -.765), tg = Pp(.05 + .15 * Math.sin(phP + Math.PI) * run, -.48 + .05 * run), a = rcIK(sh, tg, .18 * sP, .172 * sP, 1), p = new Path2D();
     rcLimb(p, sh, a.el, .05 * sP, .046 * sP); rcLimb(p, a.el, a.wr, .046 * sP, .038 * sP); peterR.addPath(p); peterR.arm.addPath(p);
     const hd = new Path2D(); hd.ellipse(a.wr[0], a.wr[1] + .01 * sP, .026 * sP, .032 * sP, 0, 0, 6.283); peterR.hd.addPath(hd); peterR.addPath(hd); rcLook({ hc: RC_PETER.hc, band: RC_PETER.band, hairCol: RC_PETER.hair }, poR, land); }
@@ -609,17 +613,17 @@ function rcProtest(ctx, u, T, C, rt = u) {   // (kingdom) u = the warped action 
   // wide from the shoulders at an angle — the near arm toward him, the far arm back (a three-quarter spread), elbows a little bent, the
   // wide sleeves hanging from the forearms, palms open toward him — pumping a little as he pleads (never still); then (u 2.1–) his near
   // hand on Jesus's forearm and his far hand on his arm at the elbow, as before
-  const k1 = ss(1.0, 1.06, u), k2 = ss(1.05, 1.15, u), peterF = k1 > 0 && k2 < 1 ? rcPerson(Pp, poF) : null; if (peterF) rcLook({ hc: RC_PETER.hc, band: RC_PETER.band, hairCol: RC_PETER.hair }, poF, land);
-  let peterS = null, farS = null; const poS = { w: RC_PETER.w, profile: true, face: -1, beard: true, hem: 1, ph: Math.PI / 2 + Math.PI * step, walk: lerp(.42 * spread, .8, Math.sin(Math.PI * step)), wind: .01 * Math.sin(rt * 2.3 + 2) };
-  if (k2 > 0) { const f = -1, live = ss(1.3, 1.75, u) * (1 - hold), pu = Math.sin(rt * 5.2), pu2 = Math.sin(rt * 2.5 + .8);   // the pleading pulse
-    const l = -(.055 * spread + .036 * live * (.5 + .5 * pu) + .06 * hold + .015 * tug); poS.lean = l;
+  const k1 = ss(1.0, 1.06, u), k2 = ss(1.05, 1.15, u), peterF = null; if (peterF) rcLook({ hc: RC_PETER.hc, band: RC_PETER.band, hairCol: RC_PETER.hair }, poF, land);
+  let peterS = null, farS = null; const poS = { w: RC_PETER.w, profile: true, face: -1, beard: true, hem: 1, headK: .72, ph: lerp(Math.PI / 2 + Math.PI * step, phP, run), walk: Math.max(lerp(.42 * spread, .8, Math.sin(Math.PI * step)), (.75 + .4 * Math.min(1, PQ.pace)) * run), wind: .01 * Math.sin(rt * 2.3 + 2) };
+  { const f = -1, live = ss(1.3, 1.75, u) * (1 - hold), pu = Math.sin(rt * 5.2), pu2 = Math.sin(rt * 2.5 + .8);   // the pleading pulse
+    const l = -(.055 * spread + .036 * live * (.5 + .5 * pu) + .06 * hold + .015 * tug + .045 * run); poS.lean = l;
     const bob = -.014 * Math.abs(Math.sin(poS.ph)) * poS.walk, shL = [[.012 * f + l * .755 * 1.05, -.755 + bob], [-.035 * f + l * .775 * 1.05, -.775 + bob]];   // near, far shoulder (local)
     const gripL = [[toWr[0] + .01, toWr[1] - .004], toSh], wrapA = a => Math.atan2(Math.sin(a), Math.cos(a));
     const arms = [0, 1].map(s => { const sh = shL[s], gp = gripL[s], gA = Math.atan2(gp[1] - sh[1], gp[0] - sh[0]), gR = Math.min(.35, Math.hypot(gp[0] - sh[0], gp[1] - sh[1]));
       // polar targets round the shoulder: hanging (down) → spread (near: forward toward him a little above the shoulder; far: back, higher) →
       // the grip (the far arm swings down and forward, its elbow bend easing through straight so it never flips)
       const aW = s ? -.12 - .1 * pu2 * live : Math.PI - .02 + .11 * pu * live, aG = gA + 2 * Math.PI * (gA < 0);   // wrists about shoulder high, the arms out
-      const A = lerp(lerp(Math.PI / 2, aW, spread), aG, hold), R = lerp(lerp(.33, .335 - .01 * pu * live, spread), gR, hold);
+      const A = lerp(lerp(Math.PI / 2 + (s ? -1 : 1) * .35 * Math.sin(phP) * run, aW, spread), aG, hold), R = lerp(lerp(.33, .335 - .01 * pu * live, spread), gR, hold);
       const tg = Pp(sh[0] + Math.cos(A) * R, sh[1] + Math.sin(A) * R), a = rcIK(Pp(...sh), tg, .18 * sP, .172 * sP, s ? lerp(1, -1, hold) : lerp(-1, -.55, hold));
       const fa = Math.atan2(a.wr[1] - a.el[1], a.wr[0] - a.el[0]), open = -Math.PI / 2 + (s ? -.6 * f : .7 * f) + .1 * pu * live;   // palms toward him: the fingers up and forward (near) / up and out (far)
       return { sh: Pp(...sh), el: a.el, wr: a.wr, hA: open + wrapA(fa + .15 * (s ? -1 : 1) - open) * hold }; });
@@ -643,12 +647,12 @@ function rcProtest(ctx, u, T, C, rt = u) {   // (kingdom) u = the warped action 
   // the figures (Jesus, then Peter, nearer by a step), a thin rim of the last light on the side toward it
   const fl = RCP.fl, g = fl.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H);
   const rimA = clamp(.95 - .35 * ss(PQ.len * .45, PQ.len, rt)), Lt = [-1, .12];
-  rcFigure(g, jesus, Pj, jo, tint(RC_JESUS.body, .4), light, Lt, Math.max(1.1, .012 * sJ), rimA);
+  rcFigure(g, jesus, Pj, jo, rgb(mix(Pilot.hex(RC_JESUS.body).map((v, j) => v * land[j] / 255 * .86), [60, 46, 74], .3)), light, Lt, Math.max(1.1, .012 * sJ), rimA);
   const drawP = (x, path, o) => { if (path === peterS) rcFigure(x, farS, Pp, o, tint(RC_PETER.body, .34), light, Lt, Math.max(1.1, .012 * sP), rimA);   // the far arm behind him
     rcFigure(x, path, Pp, o, tint(RC_PETER.body), light, Lt, Math.max(1.1, .012 * sP), rimA); };
   // the turn: running → the front view → turned to him from the side (on a scratch layer each, so none shows through itself)
   // (the leading pose drawn last and solid, the others under it at up to twice their weight — so the body never goes see-through mid-turn)
-  const layers = [[peterR, poR, run > 0 ? 1 - k1 : 0], [peterF, poF, k1 * (1 - k2)], [peterS, poS, k2]].filter(([p, , a]) => p && a > 0).sort((a, b) => a[2] - b[2]);
+  const layers = [[peterR, poR, run > 0 ? 1 - k1 : 0], [peterF, poF, k1 * (1 - k2)], [peterS, poS, 1]].filter(([p, , a]) => p && a > 0).sort((a, b) => a[2] - b[2]);
   if (layers.length === 1) drawP(g, layers[0][0], layers[0][1]);
   else { const pc = RCP.pc, q = pc.getContext('2d');
     layers.forEach(([path, o, a], i) => { q.setTransform(1, 0, 0, 1, 0, 0); q.globalAlpha = 1; q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, W, H); drawP(q, path, o);

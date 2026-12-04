@@ -17,6 +17,13 @@
 //     short hair) in mid-tone cloths; women stand only in the far crowd.
 //   * MINOR the blue evening wash left the quote and him half visible → no wash; clean cut to the night street (gouache-house.js).
 //   The paper paint-in (old A0, chapter title C6) and N31 are no longer in the script — dropped.
+// ROUND 2 (2026-12-04, batch4b.md B — owner #128 "too literal": cinematic, one image and one light per beat). Two shots, one fixed sun
+// (west-north-west, low: no light flips at the cut). WA N132+N32 (one shot, no jump cut): the crowd only as SHADOWS sliding over a
+// sunlit mud wall (the walkers out of frame or small and far) → a soft tilt up into the backlit sycamore → a slow push through
+// foreground leaves (a young fig by the wall) to a small dark shape hidden in the crown (≤ 12 %, never central, no glow); on 「부자」 a
+// glint at his belt (a small flare), on 「죄인」 he draws back into the leaves. WB L12/Q18: from high in the leaves looking down on the
+// road: one small figure walks in, stops, turns to the tree and looks up — backlit (the sun behind him), the light pours through the
+// branches. The climb, the key light, the turbans and the people near the lens of round 1 are gone.
 // Look: transparent watercolour — soft Kuwahara abstraction (washes laid in flat patches), the pigment pooled at every wash border
 // (edge darkening), wet-edge bleed (the borders wander with a fixed low-frequency field), granulating cobalt in the shadows, uneven
 // pigment, cotton-paper tooth; the lights are the paper left bare. A subtractive (glaze) colour model: pigment = 1 − colour/paper.
@@ -59,16 +66,18 @@ const L3 = (a, b, k) => a.clone().lerp(b, k);
 export function beats(B) {
   const pc = B.pc || {}, n32 = pc.N32 || [B.N32, B.N32 + 3.4, B.N32 + 7.0], q18 = pc.Q18 || [B.Q18, B.Q18 + 2.7];
   const T = { start: B.N132, end: B.N33 };
-  T.a1 = [B.N132, B.N32]; T.a2 = [B.N32, B.L12]; T.a3 = [B.L12, B.N33];
-  T.peek = [n32[0] + .9, n32[0] + 3.1];               // A2: he leans out to see (piece 1)
-  T.shaft = [n32[0] + 1.4, n32[1] + 1.0];             // A2: a shaft of sun finds him
-  T.sinner = n32[2];                                  // 「사람들은 그를 죄인이라 불렀습니다」: heads turn up to him (staggered)
-  T.shrink = [n32[2] + 1.1, n32[2] + 2.9];            // … and he draws back a little
-  T.stop = [B.L12 - .6, B.L12 + .5];                  // A3: the man in the road has just stopped (the last step settles)
-  T.look = [B.L12 + .1, B.Q18 + 1.5];                 // … his head lifts to look up into the tree
-  T.pour = [B.L12 + .2, B.Q18 + 2.0];                 // the light pours through the branches onto Zacchaeus
-  T.climb0 = q18[1] + .1;                             // A3, second piece: the climb (its own key table)
-  return T;
+  T.a1 = [B.N132, B.L12]; T.a2 = [B.L12, B.N33];        // (round 2) WA · WB
+  T.k1 = B.N32;                                       // WA: the tilt up ends / the push through the leaves begins (one continuous move)
+  T.glint = [n32[1] + .3, n32[1] + 2.4];              // 「로마를 위해 세금을 걷는 부자였고」: a glint at his belt
+  T.shrink = [n32[2] + .7, n32[2] + 2.6];             // 「죄인이라」: he draws back into the leaves
+  T.peek = [n32[0] + .9, n32[0] + 3.1];
+  T.shaft = [n32[0] + 1.4, n32[1] + 1.0];
+  T.jw = [B.L12 - 2.4, B.L12 + 2.3];                  // WB: Jesus walks down the road toward the tree (the sun behind him) and stops
+  T.jturn = [1e9, 1e9 + 1];                           // (no turn: he already faces the tree — never a profile)
+  T.look = [B.Q18 + 1.7, B.Q18 + 3.2];                // … and lifts his head (the call)
+  T.pour = [B.L12 + .2, B.Q18 + 2.6];                 // the light pours through the branches
+  T.climb0 = 1e9;                                     // (round 1's climb — gone)
+    return T;
 }
 
 // ---------------------------------------------------------------- the sycamore-fig (after tree3d-mustard.js makeTree, re-shaped)
@@ -76,7 +85,7 @@ export function beats(B) {
 // climb), the UPPER limb above him carries the crown over his head.
 const TR = V(3.6, 0, -20);
 const LIMB = {
-  seat: [V(-.15, 1.0, .2), V(-2.2, 1.82, 1.72), .26, .14],
+  seat: [V(-.15, 1.55, .2), V(-2.2, 2.85, 1.72), .26, .14],   // (round 2: up in the crown again — no climb)
   upper: [V(-.35, 1.25, .45), V(-1.95, 3.35, 1.65), .2, .1],
 };
 const limbAt = (k, u) => TR.clone().add(L3(LIMB[k][0], LIMB[k][1], u));
@@ -122,22 +131,25 @@ function tubes(segs, sides) { const a = []; for (const g of segs) a.push(g.a.x, 
 
 // ---------------------------------------------------------------- places and cameras (world metres): pos and look per shot, one move each
 const SW = limbAt('seat', SEAT_U);                                   // the seat limb's axis where he sits (world)
-const JP = SW.clone().addScaledVector(n1, 2.6).addScaledVector(dH, .8).setY(0);   // where Jesus stops in the road, looking up at him
-// A2 from the road, front-left (the backlit far crown behind him, the trunk beside him); A3 wide and low from behind Jesus at 6+ m
-// (Jesus ≤ 8 % of the frame, lower left; the climb plays in the same frame at ~8.5 m) — two clearly different compositions
-const A2C = [SW.clone().addScaledVector(n1, 10.2).addScaledVector(dH, -4.2).setY(1.05), SW.clone().addScaledVector(n1, 7.6).addScaledVector(dH, -3.1).setY(1.1)];   // low: he sits above the roofline, against the bright sky
-const A3C = [SW.clone().addScaledVector(n1, 9.6).addScaledVector(dH, -.6).setY(1.3), SW.clone().addScaledVector(n1, 9.0).addScaledVector(dH, -.55).setY(1.32)];
+const JP = V(.4, 0, -21.8), JP0 = V(.2, 0, -26.6);   // (round 2) where Jesus stops in the road (west of the tree, the sun behind him) and where he comes from
+// round 2: WA — the wall, the tilt into the crown, the push through the leaves (Hermite keys: one move, soft start and end, no stop
+// between); WB — high in the crown looking down on the road (the leaves before the lens), a slow drift
+const SUNW = V(-.75, .3, -.52).normalize();   // low: long shadows reach the wall
+const WBC = [V(2.7, 6.1, -16.4), V(2.55, 5.95, -16.75)];
+const WAK = [[0, V(4.55, 1.35, -5.0), V(5.45, 1.0, -11.5)], [1, V(4.85, 1.78, -6.3), V(2.9, 4.0, -19.5)], [2, V(4.05, 2.55, -10.4), null]];
+const herm3 = (ks, x, f) => { const n = ks.length; if (x <= ks[0][0]) return f(ks[0]).clone(); if (x >= ks[n - 1][0]) return f(ks[n - 1]).clone();
+  const tan = j => j === 0 || j === n - 1 ? V() : f(ks[j + 1]).clone().sub(f(ks[j - 1])).divideScalar(ks[j + 1][0] - ks[j - 1][0]);
+  let i = 0; while (i < n - 2 && x > ks[i + 1][0]) i++; const a = ks[i][0], b = ks[i + 1][0], h = b - a, u = (x - a) / h, u2 = u * u, u3 = u2 * u;
+  return f(ks[i]).clone().multiplyScalar(2 * u3 - 3 * u2 + 1).addScaledVector(tan(i), (u3 - 2 * u2 + u) * h).addScaledVector(f(ks[i + 1]), -2 * u3 + 3 * u2).addScaledVector(tan(i + 1), (u3 - u2) * h); };
 function camAt(t, T) {
-  if (t < T.a1[1]) { const p = sst((t - T.a1[0]) / (T.a1[1] - T.a1[0]));   // crane: soft start, soft end (owner: never rushes up)
-    return { shot: 'A1', pos: L3(V(.4, 1.6, -2.2), V(.9, 4.3, -5.4), p), look: L3(V(1.7, 1.9, -22), V(2.7, 4.6, -21), p), fov: 42 }; }
-  if (t < T.a2[1]) { const p = glide((t - T.a2[0]) / (T.a2[1] - T.a2[0]), .6);
-    return { shot: 'A2', pos: L3(A2C[0], A2C[1], p), look: L3(SW.clone().add(V(0, .5, 0)), SW.clone().add(V(0, .6, 0)), p), fov: 40 }; }
-  // A3: a slow push-in; the look eases down with him as he comes down (a tilt-follow inside the same move)
-  const p = glide((t - T.a3[0]) / (T.a3[1] - T.a3[0]), .6), dn = sst((t - T.climb0 - .4) / 3.2);
-  const lk = L3(L3(JP.clone().setY(1.7), SW.clone().add(V(0, .6, 0)), .62), L3(JP.clone().setY(1.5), SW.clone().addScaledVector(n1, .9).setY(1.1), .55), dn);
-  return { shot: 'A3', pos: L3(A3C[0], A3C[1], p), look: lk, fov: 40 };
+  if (t < T.a2[0]) { // time warp: both segments eased so the whole move starts and ends softly; the keys are passed at the line times
+    const a = T.a1[0], b = T.a2[0], xs = glide((t - a) / (b - a), .25) * (b - a);   // one move: eased only at its two ends
+    const ks = WAK.map((k, i) => [[0, T.k1 - a, b - a][i], k[1], k[2] || SW.clone().add(V(.95, .28, 0))]);
+    return { shot: 'A1', pos: herm3(ks, xs, k => k[1]), look: herm3(ks, xs, k => k[2]), fov: 40 }; }
+  const p = glide((t - T.a2[0]) / (T.a2[1] - T.a2[0]), .6);
+  return { shot: 'A2', pos: L3(WBC[0], WBC[1], p), look: L3(V(1.25, .5, -22.6), V(1.2, .45, -22.4), p), fov: 38 };   // high in the crown, looking down through a gap in the leaves
 }
-const SUBJ = { A1: V(2.7, 4.2, -20), A2: null, A3: null };   // the subject point per shot (for the motion table); null = him
+const SUBJ = { A1: null, A2: JP.clone().setY(1.5) };   // the subject point per shot (for the motion table); null = him
 
 const NOPASS = typeof location !== 'undefined' && /[?&]nopass=1/.test(location.search);   // debug: the 3D frame without the watercolour pass
 export async function build(W, H) {
@@ -162,7 +174,7 @@ export async function build(W, H) {
   S.add(sunL, sunL.target); sunL.target.position.copy(TR).add(V(-2, 0, 4));
   const sunLamp = film.lamp(V(0, 0, 0), '#ffd49c', { power: 1700, size: 60, fog: 1 });
   const keyL = new THREE.SpotLight(col('#ffd6a0'), 0, 20, .2, .65, 1.0); S.add(keyL, keyL.target);   // (10-4) the light that finds him
-  function aimSun(from, at) { SUN.copy(at).sub(from).normalize(); sky.u.sunDir.value.copy(SUN); sunL.position.copy(sunL.target.position).addScaledVector(SUN, 150); sunLamp.pos.copy(from).addScaledVector(SUN, 1500); }
+  function aimSun(from) { SUN.copy(SUNW); sky.u.sunDir.value.copy(SUN); sunL.position.copy(sunL.target.position).addScaledVector(SUN, 150); sunLamp.pos.copy(from).addScaledVector(SUN, 1500); }
 
   const hashGLSL = `float hh(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
     float vn(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2. * f); return mix(mix(hh(i), hh(i + vec2(1, 0)), u.x), mix(hh(i + vec2(0, 1)), hh(i + vec2(1, 1)), u.x), u.y); }
@@ -214,6 +226,9 @@ export async function build(W, H) {
       e.set(0, az, droop, 'YZX'); q.setFromEuler(e); m4.compose(p.top, q, V(1, 1, 1).multiplyScalar(.8 + RP() * .4)); inst.setMatrixAt(k, m4); inst.setColorAt(k, new THREE.Color('#ffffff').multiplyScalar(.7 + RP() * .5)); k++; }
     inst.castShadow = true; S.add(inst); }
 
+  // ---------------------------------------------------------------- (round 2) a garden wall east of the road, facing the sun
+  { const wm = WM[0], b = new THREE.Mesh(K.roundedBox(.5, 2.8, 9.5, .08, 2), wm); b.position.set(5.7, 1.4, -12.6); b.castShadow = b.receiveShadow = true; S.add(b);
+    const cap = new THREE.Mesh(K.roundedBox(.62, .14, 9.6, .04, 2), roofM); cap.position.set(5.7, 2.86, -12.6); cap.castShadow = cap.receiveShadow = true; S.add(cap); }
   // ---------------------------------------------------------------- the sycamore-fig
   const TREE = makeSycamore(23);
   const bark = new THREE.MeshStandardMaterial({ color: '#7a6a52', roughness: .92 });
@@ -230,7 +245,9 @@ export async function build(W, H) {
   // keep a window round where he sits (half hidden, not buried), the climb's space below it, and nothing below 2 m (heads)
   const segDist = (p, a, b) => { const ab = b.clone().sub(a), k = clamp(p.clone().sub(a).dot(ab) / ab.lengthSq()); return p.distanceTo(a.clone().addScaledVector(ab, k)); };
   const seatR = SW.clone().sub(TR), cA = seatR.clone().add(V(0, .55, 0)), cB = seatR.clone().addScaledVector(n1, .45).addScaledVector(dH, -.35).setY(-.5);
-  const kept = leafPts.filter(p => p.y > 2.05 && segDist(p, cA, cB) > .8 && p.distanceTo(cA) > 1.15);   // a clear pocket round him (he reads in 1 s)
+  const gapA = WBC[0].clone().sub(TR), gapB = V(.45, .5, -22.1).sub(TR), gapL = gapA.distanceTo(gapB);
+  const inGap = p => { const ab = gapB.clone().sub(gapA), k = clamp(p.clone().sub(gapA).dot(ab) / ab.lengthSq()); return p.distanceTo(gapA.clone().addScaledVector(ab, k)) < .45 + .55 * k * gapL / 4; };   // WB's view cone through the crown
+  const kept = leafPts.filter(p => p.y > 2.05 && p.distanceTo(cA) > .7 && !inGap(p));   // (round 2) a small pocket: he is half hidden
   const leafMat = new THREE.MeshStandardMaterial({ roughness: .62, side: THREE.DoubleSide, color: '#ffffff' });
   const LU = { uSunV: { value: V() }, uSunC: { value: col('#ffdc9a', 1) }, uTrans: { value: 1 } };
   leafMat.onBeforeCompile = sh => { Object.assign(sh.uniforms, LU);
@@ -243,6 +260,7 @@ export async function build(W, H) {
     kept.forEach((p, i) => { e.set((LR() - .5) * 2.4, LR() * Math.PI * 2, (LR() - .3) * 1.6); q.setFromEuler(e); const s = .8 + LR() * .6; m.compose(p.clone().add(TR), q, V(s, s, s)); leaves.setMatrixAt(i, m);
       leaves.setColorAt(i, new THREE.Color(cols[(LR() * cols.length) | 0]).multiplyScalar(.75 + LR() * .4)); }); }
   leaves.castShadow = true; leaves.receiveShadow = true; S.add(leaves);
+  // (the young fig by the wall of the first try stood before the lens — removed)
 
   // ---------------------------------------------------------------- people (robeMan bodies; backlit, mid/far — never close)
   const robes = ['#9a6a54', '#5a6a88', '#a8885c', '#7a8068', '#b89a7c', '#8a5a5a', '#6a5a7a', '#c0a888', '#7a6a58', '#94785e', '#6a7a6a'];
@@ -273,7 +291,7 @@ export async function build(W, H) {
     pts.forEach(([x, z], i) => { const r = RC(), ph = RC(); let g;
       if (r < .1) g = child({ h: .98 + RC() * .3, mat: RM[(RC() * RM.length) | 0], cloth: CM[(RC() * 5) | 0], girl: z < -17 && RC() < .4 });
       else if (r < .26 && z < -17) g = woman({ h: 1.56 + RC() * .1, mat: RM[(RC() * RM.length) | 0], cloth: CM[(RC() * 5) | 0] });   // women only in the far crowd
-      else { const w = RC(); g = adult({ h: 1.66 + RC() * .18, mat: RM[(RC() * RM.length) | 0], cloth: CM[(RC() * 5) | 0], broad: 1.0 + RC() * .1, wear: w < .3 ? 'turban' : w < .45 ? 'bare' : 'cloth' }); }
+      else { const w = RC(); g = adult({ h: 1.66 + RC() * .18, mat: RM[(RC() * RM.length) | 0], cloth: CM[(RC() * 5) | 0], broad: 1.0 + RC() * .1, wear: w < .2 ? 'bare' : 'cloth' }); }   // (round 2: no turbans — the box-hat crowd)
       // facing: toward the road and the tree (they wait for Him to pass), each a little differently; a few turned to a neighbour
       const toward = face(TR.x - 1.5 - x, TR.z + 3 - z) * .5 + face(0, -1) * .5 + (RC() - .5) * .7 + (RC() < .12 ? (RC() < .5 ? 1.4 : -1.4) : 0);
       g.position.set(x, 0, z); g.rotation.y = toward; g.userData.ph = ph; g.userData.i = i; S.add(g); crowd.push(g); });
@@ -297,6 +315,9 @@ export async function build(W, H) {
   closeSleeves(zac);
   { const U = zac.userData, k = 1.12; U.la *= k; U.lb *= k; for (const A of U.arms) { A.up.scale.y = k; A.fo.scale.y = k; A.hand.scale.multiplyScalar(1.8); } }   // a real arm (0.44 × height) and hand, not a doll's
   S.add(zac);
+  // (round 2) the walkers of WA: their shadows slide over the wall; the lens sees them only small and far or not at all
+  const WALK = []; { const RW = rng(808); for (let i = 0; i < 11; i++) { const g = adult({ h: 1.64 + RW() * .18, mat: RM[(RW() * RM.length) | 0], cloth: CM[(RW() * 5) | 0], broad: 1.0 + RW() * .1, wear: 'cloth' });
+    g.userData.x = 2.55 + RW() * .4; g.userData.z0 = -9.5 - i * .75 - RW() * .5; g.userData.t0 = -RW() * .9; g.userData.Tg = 1.08 + RW() * .14; g.userData.ph = RW(); g.visible = false; S.add(g); WALK.push(g); } }
   S.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
 
   // ---------------------------------------------------------------- Zacchaeus' body: every contact a fixed world point (BODY-CHECK §4)
@@ -362,7 +383,7 @@ export async function build(W, H) {
     return st;
   }
   // seated (A1–A3 and the climb's first frame): the same contacts as τ = 0, with the lean of the line
-  function zacPose(t, T, shot) {
+  function zacPose(t, T, shot) { if (shot === 'A2') return applyBody(zac, { ...climbState(0), head: [-.35, .2] });
     if (shot === 'A3' && t >= T.climb0) { applyBody(zac, climbState(t - T.climb0)); return; }
     const st = climbState(0), id = P.idle(t, .37, { s: zs });
     let lean = 0, headP = st.head[0] + .1, headY = 0;
@@ -372,13 +393,23 @@ export async function build(W, H) {
       lean = -.18 * pk + .14 * sk; headP = -.1 - .25 * pk + .25 * sk; headY = .12 * pk; }
     applyBody(zac, { ...st, lean: st.lean + lean, head: [headP, headY + id.head[1] * .5], breath: id.breath });
   }
-  // Jesus' pose: the last step settles as he stops, then his head lifts to the tree (no hand gesture: stillness is the call)
+  // Jesus (WB): walks in from under the lens toward the north, eases to a stop, turns to the tree and lifts his head (no gesture)
+  const JLEN = JP.distanceTo(JP0), JDIR = JP.clone().sub(JP0).normalize(), JGT = { T: 1.15, L: .56 };
   function jesusPose(t, T) {
-    const s = jesus.userData.s, id = P.idle(t, .2, { s }), st = eio((t - T.stop[0]) / (T.stop[1] - T.stop[0])), lk = eio((t - T.look[0]) / (T.look[1] - T.look[0]));
-    jesus.position.copy(JP); jesus.rotation.y = face(SW.x - JP.x, SW.z - JP.z);
-    const feet = [{ u: lerp(.2 * s, id.feet[0].u, st), lift: 0 }, { u: lerp(-.18 * s, id.feet[1].u, st), lift: 0 }];
-    P.pose(jesus, { ...id, feet, bob: lerp(-.015 * s, id.bob, st), lean: lerp(-.04, -.01, st) + .06 * lk, head: [.62 * lk, 0], swing: [.03 * (1 - st), -.03 * (1 - st)] });
+    const s = jesus.userData.s, D = T.jw[1] - T.jw[0], v = JGT.L / (JGT.T / 2), acc = .8;
+    // a gait time that runs at full speed, then eases to rest over the last 0.8 s (planted feet: the body moves with walk().dist)
+    const e = Math.max(0, t - T.jw[0]), full = D - acc, tau = e < full ? e : full + acc * (1 - Math.pow(1 - clamp((e - full) / acc), 2)) / 2;
+    const w = P.walk(jesus, T.jw[0] + tau, T.jw[0], JGT), id = P.idle(t, .2, { s }), stop = sst((t - T.jw[1] + .3) / .8);
+    const dist = Math.min(JLEN, w.dist * (JLEN / Math.max(1e-3, v * (full + acc / 2))));
+    jesus.position.copy(JP0).addScaledVector(JDIR, dist);
+    const yWalk = face(JDIR.x, JDIR.z), yTree = un(face(SW.x - JP.x, SW.z - JP.z), yWalk), k = sst((t - T.jturn[0]) / (T.jturn[1] - T.jturn[0]));
+    jesus.rotation.y = lerp(yWalk, yTree, k);
+    const feet = w.feet.map((f, i) => ({ u: lerp(f.u, id.feet[i].u, stop), lift: f.lift * (1 - stop) + .03 * Math.sin(Math.PI * k) * (i === (k < .5 ? 0 : 1) ? 1 : 0), pitch: (f.pitch || 0) * (1 - stop) }));
+    const lk = sst((t - T.look[0]) / (T.look[1] - T.look[0]));
+    P.pose(jesus, { ...id, feet, bob: lerp(w.bob, id.bob, stop), lean: lerp(w.lean, -.01, stop) + .05 * lk, swing: [w.swing[0] * (1 - stop), w.swing[1] * (1 - stop)], head: [.45 * lk, 0] });
   }
+  function walkersPose(t) { for (const g of WALK) { const U = g.userData, w = P.walk(g, t - T0w + U.t0 + 3, 0, { T: U.Tg, L: .52 }); g.position.set(U.x, 0, U.z0 + w.dist); g.rotation.y = Math.PI; P.pose(g, { ...w, breath: .5, head: [0, .05 * Math.sin(t + U.ph * 6)] }); } }
+  let T0w = 0;
   function crowdPose(t, T, shot) {
     for (const g of crowd) { const U = g.userData, id = P.idle(t, U.ph, { s: U.s });
       let head = id.head; if (U.turnAt != null && (shot === 'A2' || shot === 'A3' || shot === 'A4')) { const k = shot === 'A2' ? eio((t - T.sinner - U.turnAt) / 1.5) : 1;
@@ -453,38 +484,24 @@ export async function build(W, H) {
   }
 
   // ---------------------------------------------------------------- a frame
-  // the sun low behind each shot's subject, on the lens axis (cheated per shot, a film habit), a little above it
-  const behind = (c0, at, up) => at.clone().add(at.clone().sub(c0).setY(0).normalize().multiplyScalar(30)).add(V(0, up, 0));
-  const SUNAT = { A1: V(3.2, 6.4, -21.5), A2: behind(A2C[1], SW, 9).addScaledVector(dH, 7), A3: behind(A3C[1], SW, 9).addScaledVector(dH, -8) };
   function setCam(c) { cam.position.copy(c.pos); cam.up.set(0, 1, 0); cam.lookAt(c.look); cam.fov = c.fov; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
-  // nobody stands in the line from the lens to the shot's subject, nor right in front of the lens (per shot — between cuts only)
   const segD = (q, A, B) => { const ax = B.x - A.x, az = B.z - A.z, k = clamp(((q.x - A.x) * ax + (q.z - A.z) * az) / (ax * ax + az * az)); return Math.hypot(q.x - A.x - ax * k, q.z - A.z - az * k); };
-  const HIDE = {};
-  function hidden(shot, c) {   // fixed per shot (computed from the shot's first and last camera)
-    if (HIDE[shot]) return HIDE[shot];
-    const subj = shot === 'A3' ? [JP, SW, SW.clone().addScaledVector(n1, 1.0)] : shot === 'A1' ? [] : [SW.clone().addScaledVector(n1, .3)], set = new Set();
-    for (const g of crowd) { const p = g.position;
-      if (c.some(cc => Math.hypot(p.x - cc.pos.x, p.z - cc.pos.z) < (shot === 'A1' ? 1.6 : shot === 'A3' ? 4.2 : 3.2))) set.add(g);
-      for (const sj of subj) if (c.some(cc => segD(p, cc.pos, sj) < (shot === 'A3' ? 1.4 : 1.0))) set.add(g);
-      if (shot === 'A3' && (p.distanceTo(JP) < 2.4 || Math.hypot(p.x - SW.x, p.z - SW.z) < 3.4)) set.add(g); }   // the climb stands clear against the lit ground
-    return (HIDE[shot] = set);
-  }
+  let LANE = null;
   function frame(t, T) {
-    const c = camAt(t, T); setCam(c);
-    // the sun behind the crown on the shot's axis (A1: it rides up with the crane into the crown)
-    const sa = c.shot === 'A1' ? L3(V(2.6, 4.2, -22), SUNAT.A1, sst((t - T.a1[0]) / (T.a1[1] - T.a1[0]))) : SUNAT[c.shot];
-    aimSun(c.pos, sa); LU.uSunV.value.copy(SUN).transformDirection(cam.matrixWorldInverse);
-    const pour = c.shot === 'A3' ? eio((t - T.pour[0]) / (T.pour[1] - T.pour[0])) : c.shot === 'A2' ? ss(T.shaft[0], T.shaft[1], t) : c.shot === 'A4' ? 1 : 0;
-    sunLamp.power = 1500 + 900 * pour; sunL.intensity = 3.2; LU.uTrans.value = 1.1 + .35 * pour;
-    jesus.visible = c.shot === 'A3'; zac.visible = true;
-    { const zc = zac.position.clone().add(V(0, .85 * zs, 0)); keyL.target.position.copy(zc); keyL.position.copy(zc).addScaledVector(SUN, 9).add(V(0, 2.5, 0)); keyL.target.updateMatrixWorld();
-      keyL.intensity = c.shot === 'A2' ? 26 + 30 * ss(T.shaft[0], T.shaft[1], t) : c.shot === 'A3' ? 56 : 0; }
-    const sh = c.shot, a = T['a' + sh[1]], hs = hidden(sh, [camAt(a[0] + 1e-3, T), camAt(a[1] - 1e-3, T)]);
-    for (const g of crowd) g.visible = !hs.has(g);
-    crowdPose(t, T, sh); zacPose(t, T, sh); if (sh === 'A3') jesusPose(t, T);
-    const focusP = sh === 'A2' ? seatP : sh === 'A3' ? L3(JP.clone().setY(1.4), zac.position.clone().add(V(0, 1, 0)), .55) : V(2.5, 3.0, -18);
-    film.dofCfg.focus = c.pos.distanceTo(focusP); film.dofCfg.aperture = sh === 'A1' ? 1.2 : 1.8;
-    film.look.exposure = sh === 'A1' ? 1.08 : 1.2;
+    const c = camAt(t, T); setCam(c); T0w = T.a1[0];
+    aimSun(c.pos); LU.uSunV.value.copy(SUN).transformDirection(cam.matrixWorldInverse);
+    const pour = c.shot === 'A2' ? eio((t - T.pour[0]) / (T.pour[1] - T.pour[0])) : ss(T.shaft[0], T.shaft[1], t);
+    sunLamp.power = 1500 + 700 * pour; sunL.intensity = 3.2; LU.uTrans.value = 1.25 + .3 * pour; keyL.intensity = 0;
+    const wa = c.shot === 'A1'; jesus.visible = !wa; zac.visible = wa;   // (WB is his view from the crown: he is not in his own frame)
+    if (!LANE) LANE = new Set(crowd.filter(g => segD(g.position, JP0, JP) < 1.0 || g.position.distanceTo(JP) < 1.8 || Math.hypot(g.position.x - SW.x, g.position.z - SW.z) < 1.2));
+    for (const g of crowd) g.visible = !wa && !LANE.has(g);
+    for (const g of WALK) g.visible = wa;
+    if (wa) walkersPose(t); else { crowdPose(t, T, 'A3'); jesusPose(t, T); }
+    zacPose(t, T, c.shot);
+    // the focus: the wall's shadows → the crown → him (WA); the man in the road (WB)
+    const fA = c.pos.distanceTo(V(5.45, 1.2, -11)), fB = c.pos.distanceTo(SW), fk = ss(T.a1[0] + 2.5, T.k1 + 1.5, t);
+    film.dofCfg.focus = wa ? lerp(fA, fB, fk) : c.pos.distanceTo(JP.clone().setY(1)); film.dofCfg.aperture = wa ? 2.4 : 1.8;
+    film.look.exposure = 1.3;
     renderAll(t, 1);
     return c;
   }
@@ -510,22 +527,27 @@ export async function build(W, H) {
     return n;
   }
   // the light's strength per shot — it eases across every cut (A2 ends where A3 begins; A3 ends near A4's level): no step at a cut
-  const moteK = (t, T, shot) => shot === 'A1' ? .2 + .1 * sst((t - T.a1[0]) / (T.a1[1] - T.a1[0])) : shot === 'A2' ? .3 + .45 * ss(T.shaft[0], T.shaft[1], t)
-    : shot === 'A3' ? .75 + .15 * eio((t - T.pour[0]) / (T.pour[1] - T.pour[0])) : .8;
-  const shaftK = (t, T, shot) => shot === 'A2' ? .4 * ss(T.shaft[0], T.shaft[1], t) : shot === 'A3' ? .4 + .22 * eio((t - T.pour[0]) / (T.pour[1] - T.pour[0])) : shot === 'A4' ? .45 : 0;
+  const moteK = (t, T, shot) => shot === 'A1' ? .25 + .35 * ss(T.shaft[0], T.shaft[1], t) : .6 + .25 * eio((t - T.pour[0]) / (T.pour[1] - T.pour[0]));
+  const shaftK = (t, T, shot) => shot === 'A1' ? .28 * ss(T.shaft[0], T.shaft[1], t) * (1 - .6 * ss(T.shrink[0], T.shrink[1], t)) : .35 + .25 * eio((t - T.pour[0]) / (T.pour[1] - T.pour[0]));
 
+  const star = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const g = x.createRadialGradient(64, 64, 0, 64, 64, 60);
+    g.addColorStop(0, 'rgba(255,248,224,1)'); g.addColorStop(.12, 'rgba(255,230,170,.7)'); g.addColorStop(1, 'rgba(255,210,140,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+    x.globalCompositeOperation = 'lighter'; for (const a of [0, Math.PI / 2]) { x.save(); x.translate(64, 64); x.rotate(a + .3); const h = x.createLinearGradient(-64, 0, 64, 0); h.addColorStop(0, 'rgba(255,220,160,0)'); h.addColorStop(.5, 'rgba(255,236,190,.8)'); h.addColorStop(1, 'rgba(255,220,160,0)'); x.fillStyle = h; x.fillRect(-64, -1.5, 128, 3); x.restore(); } return c; })();
   function draw(ctx, t, T) {
     const c = frame(t, T);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(film.canvas, 0, 0, W, H);
     const sunS = project(c.pos.clone().addScaledVector(SUN, 900)), k = moteK(t, T, c.shot);
-    if (c.shot !== 'A1') { const zh = project(zac.position.clone().add(V(0, 1.05 * zs, 0)));
-      shaft(ctx, sunS, zh, W * .45, shaftK(t, T, c.shot), c.shot === 'A3' ? 1.6 : 1.3); motes(ctx, t, sunS, zh, W * .45, k); }
-    else motes(ctx, t, sunS, [sunS[0] - W * .25, H * .7], W * .5, k);
+    const to = c.shot === 'A1' ? project(zac.position.clone().add(V(0, 1.0 * zs, 0))) : project(jesus.position.clone().add(V(0, 1.2, 0)));
+    const sk = c.shot === 'A1' ? shaftK(t, T, c.shot) * ss(T.k1 - 1, T.k1 + 1, t) : shaftK(t, T, c.shot);
+    shaft(ctx, sunS, to, W * .5, sk, 1.25); motes(ctx, t, sunS, to, W * .5, k);
+    // the glint at his belt on 「부자」 (a small flare; the coins of his purse catch the sun)
+    if (c.shot === 'A1') { const g = Math.sin(Math.PI * clamp((t - T.glint[0]) / (T.glint[1] - T.glint[0]))); if (g > .01) { const p = project(zac.position.clone().add(V(0, .62 * zs, 0)));
+      const sz = H * .05 * (.6 + .4 * g); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = .85 * g; ctx.drawImage(star, p[0] - sz / 2, p[1] - sz / 2, sz, sz); } }
     ctx.restore();
   }
 
   // ---------------------------------------------------------------- checks
-  function probe(t, T) { const c = camAt(t, T); setCam(c); const p = SUBJ[c.shot] || (c.shot === 'A3' ? JP.clone().setY(1.5) : (zacPose(t, T, c.shot), zac.position.clone().add(V(0, .9, 0))));
+  function probe(t, T) { const c = camAt(t, T); setCam(c); const p = SUBJ[c.shot] || (zacPose(t, T, c.shot), zac.position.clone().add(V(0, .9, 0)));
     const [sx, sy] = project(p); return { shot: c.shot, sx, sy, d: c.pos.distanceTo(p) }; }
   const moteCount = (t, T) => motes(null, t, [0, 0], [1, 1], 1, moteK(t, T, camAt(t, T).shot), false);
   // Zacchaeus' and Jesus' bone directions — the measure takes the change per frame
@@ -547,5 +569,5 @@ export async function build(W, H) {
       prev = d; prevF = fw; }
     for (const k of Object.keys(out)) if (typeof out[k] === 'number') out[k] = +out[k].toFixed(3); return out; }
   S.updateMatrixWorld(true);
-  return { film, draw, beats, probe, moteCount, joints, climbCheck, dbg: { crowd, zac, jesus, SW, JP, n1, dH, camAt, hidden, climbState, applyBody } };
+  return { film, draw, beats, probe, moteCount, joints, climbCheck, dbg: { crowd, zac, jesus, SW, JP, n1, dH, camAt, climbState, applyBody } };
 }

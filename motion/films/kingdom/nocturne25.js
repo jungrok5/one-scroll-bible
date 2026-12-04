@@ -121,7 +121,7 @@ export async function build(W, H, B) {
       for (int i = 0; i < ${NS}; i++){ vec4 sf = uSegF[i]; if (sf.z <= 0.) continue; vec4 sa = uSegA[i];
         vec2 a = sa.xy, ab = sa.zw - sa.xy; float L = max(sf.y, 1e-3); vec2 dir = ab / L;
         float u = clamp(dot(P.xz - a, dir), -1., L + 1.); float d = length(P.xz - a - dir * clamp(u, 0., L));
-        float lit = smoothstep(sf.x + .4, sf.x - 3.2, u), hx = (u - sf.x + 1.) / 1.8, head = exp(-hx * hx) * step(.05, sf.x) * step(sf.x, L - .05);
+        float lit = smoothstep(sf.x + .4, sf.x - 3.2, u), hx = (u - sf.x + 1.) / 1.8, head = exp(-hx * hx) * smoothstep(.05, 1.6, sf.x) * (1. - smoothstep(L - 1.6, L - .05, sf.x));
         float trail = .38 + .62 * exp(-max(sf.x - u, 0.) / 11.);   // a bright running head, a gentler warm trail behind it
         f = max(f, exp(-d * d / (sf.w * sf.w)) * (lit * trail + 1.1 * head) * sf.z); }
       c += uFlowC * f * exp(-max(P.y, 0.) / 1.25) * (N.y > .5 ? 1. : .6);
@@ -174,7 +174,7 @@ export async function build(W, H, B) {
   const std = (hex, tex = 'plain', o = {}) => patch(new THREE.MeshStandardMaterial({ color: hex, roughness: .95, metalness: 0, ...o }), tex);
 
   // ---------------------------------------------------------------- light: the moon (cheated per shot to keep the faces lit) + sky
-  const sky = K.sky(film, { top: col('#14222f', .62), mid: col('#1e3040', .72), horizon: col('#34505e', .9), stars: .5 });
+  const sky = K.sky(film, { top: col('#02040a', .5), mid: col('#070f1c', .62), horizon: col('#13202f', .82), stars: 0 });   // owner 2026-12-04: a darker, clear night (stars: our own layer)
   const hemi = new THREE.HemisphereLight(col('#4e6a80'), col('#22282c'), .82); S.add(hemi);
   const MOON = V(.45, .75, .48).normalize();
   const moonL = new THREE.DirectionalLight(col('#8ab2d0'), 1.5); moonL.castShadow = true; moonL.shadow.mapSize.set(4096, 4096);
@@ -529,6 +529,9 @@ export async function build(W, H, B) {
     // 7c blind check (t 16.8 → 61): the open wide sleeve end read as a hollow hexagon ring round a tiny hand. Here the forearm is
     // a closed, rounder sleeve (14 sides, capped at the wrist) and the hand a little fuller — a cuff with a hand, never a ring.
     { const U = g.userData, s = U.s; for (const A of U.arms) { A.fo.geometry.dispose(); A.fo.geometry = new THREE.CylinderGeometry(.07 * s, .058 * s, U.lb, 14, 1, false); A.hand.scale.set(1.45, 1.2, .9); } }
+    // r1 blind check (u 15, MAJOR): the dark face sphere and beard read as black vertical holes — the head now takes the cloth's colour
+    // (a rounded, covered head seen in lamplight), and the dark beard wedge is gone. No face is drawn anywhere.
+    { const hm = pm(o.cloth || o.robe); g.userData.neck.traverse(m => { if (!m.isMesh) return; if (m.material === faceM) m.material = hm; if (m.material === hairM) m.visible = false; }); }
     g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
     g.userData.name = name; g.visible = false; S.add(g); const F = { name, g, shots: new Set(o.shots), anim: null, s: g.userData.s }; FIG.push(F); return F; }
   const place = (g, x, z, yaw) => { g.position.set(x, 0, z); g.rotation.set(0, yaw, 0); g.updateMatrix(); g.updateMatrixWorld(true); };
@@ -607,8 +610,10 @@ export async function build(W, H, B) {
     const drink = sine(ss(T.water[2] + .1, T.water[2] + 1.1, t)) * (1 - sine(ss(T.water[2] + 2.6, T.water[2] + 3.6, t)));
     const b = L3(E2T.g, bowlAt(t)); P.pose(E2T.g, { ...id, lean: -.1 - .12 * reach + .06 * drink, head: [-.12 + .42 * drink, 0], hands: [b.clone().add(V(-.12, 0, 0)), b.clone().add(V(.12, 0, 0))], handsW: [w, w] }); };
   // the stranger: one walk up the street to the door and in (no stop — the host steps back to let him in as he arrives)
-  const E3W = mkWalk([[-4.1, E3z - 4.4], [-3.5, E3z - 2.0], [-2.45, E3z - .42], [-1.5, E3z - .06], [-.4, E3z + .02], [.75, E3z + .08]], T.stranger[0] - 3.4, T.stranger[2] + .9, E3S.s, 1.1);
-  E3H.anim = t => { const st = T.stranger, back = ss(st[0] + .6, st[1] - .2, t); place(E3H.g, lerp(-1.2, -.45, back), lerp(E3z, E3z + .62, back), face(-1, -.25 - back * .5)); const id = P.idle(t, .4);
+  // r1 blind check (u 20.1, MAJOR): he slid into the doorpost — now he walks up and stops on the threshold stone, and the host welcomes him
+  // from inside the open doorway (inside the room, clear of the jambs)
+  const E3W = mkWalk([[-4.1, E3z - 4.4], [-3.4, E3z - 2.0], [-2.5, E3z - .45], [-1.86, E3z - .02]], T.stranger[0] - 3.4, T.stranger[1] + .2, E3S.s, 1.1);
+  E3H.anim = t => { const st = T.stranger, back = ss(st[0] + .6, st[1] - .2, t); place(E3H.g, lerp(-.72, -.5, back), lerp(E3z + .05, E3z + .22, back), face(-1, -.3 - back * .3)); const id = P.idle(t, .4);
     const wave = ss(st[0] + .8, st[1], t) * (1 - ss(st[2] - .4, st[2] + .6, t)); P.pose(E3H.g, { ...id, head: [-.05, .2 * back], hands: [null, V(.42, 1.0, -.25)], handsW: [0, wave], abd: [0, .2 * wave] }); };
   E3S.anim = t => { const w = walkPose(E3S, E3W, t); place(E3S.g, w.p.x, w.p.z, w.yaw); P.pose(E3S.g, { ...w.pose, hands: [null, V(.2, .98, -.14)], handsW: [0, 1] }); };
   function L3(g, w) { return toLocal(g, w); }
@@ -668,6 +673,52 @@ export async function build(W, H, B) {
   const HEMI0 = { s: hemi.color.clone(), g: hemi.groundColor.clone() };
   sky.u.sunDir.value.copy(V(0, .32, -1).normalize()); sky.u.sunGlow.value.copy(col('#ffcf8a', 0)); sky.u.sunColor.value.copy(col('#fff1d0', 0)); sky.u.sunOn.value = 1;
   moon.visible = false;   // (no moon in the frame: the moonlight comes from behind us)
+  // ---- the night sky (owner 2026-12-04 「하늘을 더 어둡게 해서 은하수랑 별똥별이 지나가는 예쁜 밤으로」): a soft Milky Way band across the
+  // north, fine stars that twinkle a little, and now and then a shooting star (short, thin, fading; never two at once). A dome that
+  // follows the camera, additive, depth-tested (roofs hide it), drawn over the sky. Pure in t: twinkle = sin(t), meteors from a fixed table.
+  const MWN = V(-.055, -.63, -.69).normalize();      // the band's great circle runs diagonally over the north sky
+  const starU = { uT: { value: 0 }, uMa: { value: V(0, 1, 0) }, uMb: { value: V(0, 1, 0) }, uMp: { value: 0 }, uMk: { value: 0 }, uN: { value: MWN }, uK: { value: 1 }, uGl: { value: new THREE.Vector4(0, 1, 0, 0) } };
+  const starM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, side: THREE.BackSide, uniforms: starU, fog: false,
+    vertexShader: 'varying vec3 vD; void main(){ vD = normalize((modelMatrix * vec4(position, 0.)).xyz); gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.); }',
+    fragmentShader: `varying vec3 vD; uniform float uT, uMp, uMk, uK; uniform vec3 uMa, uMb, uN; uniform vec4 uGl;
+      float h31(vec3 p){ p = fract(p * .1031); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
+      vec3 h33(vec3 p){ return vec3(h31(p), h31(p + 17.1), h31(p + 41.7)); }
+      float vn3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+        return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
+      float fb3(vec3 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++){ s += a * vn3(p); p = p * 2.07 + 3.1; a *= .5; } return s; }
+      float stars(vec3 d, float S, float dens, float pix, float seed){ vec3 q = d * S, c = floor(q); float o = 0.;
+        for (int k = 0; k < 2; k++){ vec3 cc = c + float(k) * vec3(.5); vec3 cq = floor(q + float(k) * .5); float h = h31(cq + seed); if (h > dens) continue;
+          vec3 sp = (cq + .2 + .6 * h33(cq + seed + 7.)) - float(k) * .5; float dist = length(q - sp) / S; float r = max(pix * 1.1, .00025);
+          float tw = .78 + .22 * sin(uT * (1.3 + 2.6 * h33(cq).x) + 40. * h);   // a subtle twinkle
+          o += exp(-dist * dist / (r * r)) * (.35 + .65 * h33(cq + 3.).y) * tw * (pix * 1.1 / r); }
+        return o; }
+      void main(){ vec3 d = normalize(vD); if (d.y < -.02) discard; float pix = length(fwidth(d));
+        float up = smoothstep(.0, .22, d.y);
+        // the Milky Way: a soft band with clumps and a dark dust lane along its middle
+        float b = dot(d, uN), band = exp(-b * b / .028), core = exp(-b * b / .006);
+        float n = fb3(d * 6.), n2 = fb3(d * 17. + 5.), lane = 1. - .55 * exp(-pow((b - .02 + .03 * (n2 - .5)) / .03, 2.)) * smoothstep(.4, .7, n);
+        vec3 mw = vec3(.6, .67, .84) * band * (.3 + .7 * n) * lane * .13 + vec3(.92, .84, .72) * core * smoothstep(.4, .75, n2) * .07;
+        // stars: two layers; more inside the band
+        float st = stars(d, 520., .006 + .03 * band, pix, 1.) * .4 + stars(d, 150., .004 + .008 * band, pix, 9.) * 1.0;
+        vec3 c = mw * up + vec3(.86, .9, 1.) * st * up;
+        // near the risen light the sky is warm and the faint stars give way (the bright ones stay)
+        float g = max(dot(d, uGl.xyz), 0.); c *= 1. - .6 * uGl.w * smoothstep(.93, .995, g);
+        // the shooting star: a thin arc from a to the head, fading to its tail
+        if (uMk > 0.){ vec3 nm = normalize(cross(uMa, uMb)); float off = abs(dot(d, nm)); float A = acos(clamp(dot(uMa, uMb), -1., 1.));
+          vec3 dp = normalize(d - nm * dot(d, nm)); float s = atan(dot(cross(uMa, dp), nm), dot(uMa, dp)) / A;
+          float tail = .42, k = smoothstep(uMp - tail, uMp, s) * step(s, uMp) * step(0., s); float w = max(pix * 1.2, .0003);
+          c += vec3(1., .95, .88) * exp(-off * off / (w * w)) * k * k * uMk * 1.6 * (pix * 1.2 / w); }
+        gl_FragColor = vec4(c * uK, 1.); }` });
+  const starDome = new THREE.Mesh(new THREE.SphereGeometry(1500, 48, 24), starM); starDome.renderOrder = -7; starDome.frustumCulled = false;
+  starDome.onBeforeRender = (r, sc, c) => { starDome.position.setFromMatrixPosition(c.matrixWorld); starDome.updateMatrixWorld(); }; S.add(starDome);
+  // the shooting stars (film s, the shot they cross, start/end in that shot's screen at their start time) — about one every 6–10 s, never two at once
+  const METEORS = [[1026.9, 'a', [-.45, .78], [.2, .55]], [1037.0, 'b', [.5, .9], [-.05, .78]], [1044.0, 'b', [-.3, .93], [.25, .84]], [1052.4, 'c', [.55, .82], [.05, .62]], [1059.6, 'c', [-.6, .88], [-.15, .7]]];
+  const MDUR = .75;
+  function skyNight(t, shot) { starU.uT.value = t; starU.uMk.value = 0;
+    for (const [ts, sh, a, b] of METEORS) { if (sh !== shot || t < ts || t > ts + MDUR) continue; const c0 = camAt(shot, ts);
+      const tmp = new THREE.PerspectiveCamera(c0.f, W / H, .05, 3000); tmp.position.copy(c0.p); tmp.up.set(0, 1, 0); tmp.lookAt(c0.l); tmp.updateMatrixWorld(); tmp.updateProjectionMatrix();
+      const dir = s2 => V(s2[0], s2[1], .5).unproject(tmp).sub(tmp.position).normalize();
+      const u = (t - ts) / MDUR; starU.uMa.value.copy(dir(a)); starU.uMb.value.copy(dir(b)); starU.uMp.value = 1.1 * Math.min(1, u * 1.25); starU.uMk.value = Math.sin(Math.PI * clamp(u)); } }
 
   // ---------------------------------------------------------------- cameras (Hermite through keys in time: velocity is continuous)
   function hermite(keys, t, f) {
@@ -731,7 +782,7 @@ export async function build(W, H, B) {
     sky.u.top.value.copy(SKY0.top); sky.u.mid.value.copy(SKY0.mid); sky.u.horizon.value.copy(SKY0.horizon); sky.u.stars.value = SKY0.stars; sky.u.sunGlow.value.copy(col('#ffcf8a', 0)); sky.u.sunColor.value.copy(col('#fff1d0', 0));
     film.atmos.color.copy(FOG0.c); (film.atmos.colorUp || film.atmos.color).copy(FOG0.u); hemi.color.copy(HEMI0.s); hemi.groundColor.copy(HEMI0.g);
     gateGlowM.color.copy(col('#ffc27a', 0)); for (const lf of GATE.leaves) lf.m.rotation.y = 0; for (const k of ['E1', 'E2', 'E3']) EV[k].leaf.rotation.y = -1.3;
-    setCam(camAt(shot, t));
+    setCam(camAt(shot, t)); starU.uGl.value.set(0, 1, 0, 0); skyNight(t, shot);
     for (const F of FIG) { F.g.visible = F.shots.has(shot); if (F.g.visible && F.anim) F.anim(t); }
     for (const it2 of ITEMS) it2.m.visible = false;
     if (shot === 'a') setupA(t); else if (shot === 'b') setupB(t); else setupC(t);
@@ -775,28 +826,29 @@ export async function build(W, H, B) {
     LB.forEach((F, i) => { const fp = lampOnHand(F, 0, lbLamps[i], 1, L.lb[i]); DYN[i].set(fp.x, fp.y, fp.z, 1.25); });
     // the joined light: each door lamp's light runs to the middle of the lane (near → far), the river runs along it to the far end
     const rz = riverZ(t), fall = 1;
-    river.front = t < T.river[0] ? -1 : clamp(RIVER.z0 - rz, -1, river.L + 3); river.k = (t > T.river[0] ? 6.0 : 0) * fall * (1 - .35 * ss(T.rise[0], T.rise[1], t)); river.w = 1.5;
-    BLAMPS.forEach(b => { const tau = (t - b.t0) / 1.15, s = b.s; s.front = tau <= 0 ? -1 : (s.L + 3) * sine(tau); s.k = tau > 0 ? 4.5 : 0; s.w = .85;
-      const fl = 1 + 1.3 * bump(b.t0 - .2, b.t0 + 1.1, t) + .4 * ss(b.t0, b.t0 + 1, t); core.geometry.attributes.aK.setX(b.i, fl); halo.geometry.attributes.aK.setX(b.i, fl); LAMPS[b.i].boost = fl; });
+    river.front = t < T.river[0] ? -1 : clamp(RIVER.z0 - rz, -1, river.L + 3); river.k = 6.0 * ss(T.river[0], T.river[0] + .9, t) * fall * (1 - .35 * ss(T.rise[0], T.rise[1], t)); river.w = 1.5;
+    BLAMPS.forEach(b => { const tau = (t - b.t0) / 1.15, s = b.s; s.front = tau <= 0 ? -1 : (s.L + 3) * sine(tau); s.k = 4.5 * ss(0, .45, tau); s.w = .85;
+      const fl = 1 + .25 * bump(b.t0 - .2, b.t0 + 1.1, t) + .5 * ss(b.t0, b.t0 + 1, t); core.geometry.attributes.aK.setX(b.i, fl); halo.geometry.attributes.aK.setX(b.i, fl); LAMPS[b.i].boost = fl; });
     // the rise: at the river's far end the gathered light swells and lifts over the roofs like a low sun; a thin trail under it; the lane
     // is lit warm from it; the sky, the haze and the fill warm toward the golden morning (N180 is a village in a golden land)
     const rk = eio((t - T.rise[0]) / (T.rise[1] - T.rise[0])), dawn = sine(ss(T.dawn[0], T.dawn[1], t)), on = ss(T.rise[0] - .6, T.rise[0] + 1.4, t);
     const gp = V(-4.5, lerp(.9, 15.5, rk), RIVER.z1 - 1.5);
     if (on > 0) { sunCore.visible = sunHalo.visible = true; for (const m of [sunCore, sunHalo]) { m.position.copy(gp); m.quaternion.copy(cam.quaternion); }
-      sunCore.scale.setScalar(lerp(1.4, 3.4, rk) * (.6 + .4 * on)); sunHalo.scale.setScalar(lerp(5, 21, rk) * (.6 + .4 * on));
+      sunCore.scale.setScalar(lerp(1.4, 3.0, rk) * (.6 + .4 * on)); sunHalo.scale.setScalar(lerp(5, 13, rk) * (.6 + .4 * on));
       sunCore.material.color.copy(col('#fff2d6', 1.8 * on * (1 + .4 * dawn))); sunHalo.material.color.copy(col('#ffb460', .6 * on * (1 + .5 * dawn)));
       column.visible = true; colM.uniforms.uK.value = on * (1 - .7 * rk); colM.uniforms.uTop.value = gp.y; }
-    setLamp(L.gate, gp, 2.5 * on * (1 + .6 * dawn)); setLamp(L.rest, V(-4.5, .6, rz), 3 * ss(T.river[0], T.river[0] + 1, t) * (1 - .4 * dawn));
+    setLamp(L.gate, gp, .22 * on * (1 + .6 * dawn)); setLamp(L.rest, V(-4.5, .6, rz), 1.1 * ss(T.river[0], T.river[0] + 4.2, t) * (1 + .06 * (RIVER.z0 - rz)));   // (eased in, and stronger as it runs away: no brightness peak then dip)   // (less in-scatter: the night stays clear)
     WU.uRest.value.set(-4.5, .5, RIVER.z1 - 1.5, 3.5 * on * (1 - .5 * rk));
-    WU.uGateD.value.copy(gp).sub(V(-4.5, 0, -50)).normalize(); WU.uGate.value.set(.75 * on * (.35 + .65 * rk), 80, 0, 0);
+    WU.uGateD.value.copy(gp).sub(V(-4.5, 0, -50)).normalize(); WU.uGate.value.set(1.15 * on * (.35 + .65 * rk), 80, 0, 0);
     sky.u.sunDir.value.copy(gp).sub(cam.position).normalize();
-    sky.u.top.value.copy(SKY0.top).lerp(SKY1.top, dawn); sky.u.mid.value.copy(SKY0.mid).lerp(SKY1.mid, dawn); sky.u.horizon.value.copy(SKY0.horizon).lerp(SKY1.horizon, dawn);
-    sky.u.stars.value = SKY0.stars * (1 - dawn); sky.u.sunGlow.value.copy(col('#ffcf8a', .75 * dawn));
-    film.atmos.color.copy(FOG0.c).lerp(FOG1.c, dawn); (film.atmos.colorUp || film.atmos.color).copy(FOG0.u).lerp(FOG1.u, dawn);
-    hemi.color.copy(HEMI0.s).lerp(col('#e8c49a'), dawn); hemi.groundColor.copy(HEMI0.g).lerp(col('#5a4632'), dawn);     gateGlowM.color.copy(col('#ffc27a', 1.2 * dawn));
-    film.look.exposure = look0.exposure * 1.1; film.bloomCfg.strength = .09 + .06 * on;
+    // (owner 2026-12-04) it rises into the starry night: the sky stays night, warm only round the light; the stars stay
+    sky.u.sunGlow.value.copy(col('#ffcf8a', .035 * on * (.4 + .6 * rk)));   // (the sky's sun glow is HDR: .3 turned the whole night beige) starU.uGl.value.set(sky.u.sunDir.value.x, sky.u.sunDir.value.y, sky.u.sunDir.value.z, on);
+    film.atmos.color.copy(FOG0.c).lerp(FOG1.c, .12 * dawn); (film.atmos.colorUp || film.atmos.color).copy(FOG0.u);
+    hemi.color.copy(HEMI0.s).lerp(col('#e8c49a'), .45 * dawn); hemi.groundColor.copy(HEMI0.g).lerp(col('#5a4632'), .45 * dawn);     gateGlowM.color.copy(col('#ffc27a', 0));
+    film.look.exposure = look0.exposure * 1.1; film.bloomCfg.strength = .07;
+    film.look.exposure = look0.exposure * (1.1 + .42 * clamp((t - T.rise0) / (T.end - T.rise0)) + .3 * ss(T.rise0 + 2.3, T.rise0 + 6.4, t) + .08 * ss(T.end - 2.6, T.end, t));   // the light grows to the end (brightness never drops at the climax)   // (a strong bloom washed the whole night sky beige)
     // before the light rises: their backs to us dark against the lamps ahead (little moon from behind), a thinner haze for the river
-    moonL.intensity = .55 * (1 - .4 * dawn); hemi.intensity = .5 + .25 * dawn; film.atmos.density = atm0.density * .62;
+    moonL.intensity = .55 * (1 - .4 * dawn); hemi.intensity = .5 + .25 * dawn; film.atmos.density = atm0.density * .45;
     // motes: a few rising with the light, only inside its trail
     for (let i = 0; i < 30; i++) { const r = MSEED[i], y = .3 + ((r[0] + t * .07 * (1 + r[3])) % 1) * Math.max(gp.y, .5), a = r[1] * 6.283, rr = Math.sqrt(r[2]) * (.4 + y * .05);
       moteSet(i, [-4.5 + Math.cos(a) * rr, y, gp.z + Math.sin(a) * rr, on * .8 * ss(.3, 1.2, y) * (1 - ss(gp.y - 2, gp.y, y))]); }

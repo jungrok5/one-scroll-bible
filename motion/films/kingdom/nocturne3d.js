@@ -67,9 +67,11 @@ export function beats(B) {
   const pc = B.pc || {}, pq = (id, i, d) => (pc[id] && pc[id][i] != null ? pc[id][i] : d);
   const T = { start: B.Q19b, c2: B.N34, c3: B.N36, c4: B.Q20b, c5: B.Q20, end: B.END };
   // C1 (a cut in; the camera already moving)
-  T.pour = [B.Q19b - .2, B.Q19b + 1.6];                   // the door's light swells and pours out
+  T.lit = [B.N33 + (pq('N33', 1, B.N33 + 4.6) - B.N33) - .2, pq('N33', 1, B.N33 + 4.6) + 1.6];   // c0: the lamp is lit inside (second piece)
+  T.dopen = [B.N33c + .3, B.N33c + 2.6];                   // c1: the door swings open
+  T.pour = [B.N33c + .5, B.N33c + 2.6];                   // the door's light swells and pours out
   T.dev = [B.Q19b, B.Q19b + .01];                         // (the old gouache development — gone; kept for the dormant code)
-  T.flowK = [[B.Q19b + .2, 0], [B.Q19b + 1.7, 4.6], [B.Q19b + 3.3, 10.5], [B.Q19c + .2, 17], [B.Q19c + 3.0, 37], [B.Q19c + 5.4, 60], [B.N34 + .4, 80]];
+  T.flowK = [[B.N33c + 1.2, 0], [B.N33c + 2.9, 4.6], [B.Q19b + 1.6, 10.5], [B.Q19c + .2, 17], [B.Q19c + 3.0, 37], [B.Q19c + 5.4, 60], [B.N34 + .4, 80]];
   T.reach = [B.Q19c + 1.7, B.Q19c + 3.6];                 // the light reaches the man in the dark; he lifts his head
   // C2 (N34: three pieces, N35: two)
   const n34b = pq('N34', 1, B.N34 + 2.65), n34c = pq('N34', 2, B.N34 + 5.8), n35b = pq('N35', 1, B.N35 + 3.3);
@@ -78,7 +80,9 @@ export function beats(B) {
   T.give3 = [n34b + .1, n34b + 1.3, n34b + 2.1];         // the old man halves his loaf for the child (light hand to hand)
   T.give4 = [n34b + 1.0, n34b + 2.3, n34b + 3.1];        // Zacchaeus bends to the lame man
   T.lamp = [n34c + .4, n34c + 1.35, n34c + 2.0];         // the servant hands him the lamp
-  T.walk = [n34c + 2.05, n35b + 1.25];                   // into alley B, to the door
+  T.walk = [B.N35 - .3, n35b + 1.15];                    // round 2 (ca): far, one lamp up alley B to the door
+  T.hb1 = [B.N34 + .3, B.N34 + 1.6, B.N34 + 2.6];          // cb: bread, hand A → hand B (reach, meet, back)
+  T.hb2 = [n34c - .6, n34c + .7, n34c + 1.8];             // cb: hand B breaks it and gives half to a small hand C
   T.knock = [n35b + 1.4, n35b + 2.55];                   // three knocks
   T.open = [n35b + 2.75, B.END - .15];                   // the door opens — wide, on warm light (the cut to the golden hillside)
   // C3
@@ -359,7 +363,7 @@ export async function build(W, H, B) {
     const g = []; const add = (a, b, c2, d, e, f) => { const w = b - a, hh = d - c2, dd = f - e; const m = new THREE.Mesh(boxG, roomM); m.scale.set(w, hh, dd); m.position.set((a + b) / 2, (c2 + d) / 2, (e + f) / 2); m.receiveShadow = true; S.add(m); g.push(m); };
     add(x0, x1, -.02, .01, z0, z1); add(x0, x1, hgt, hgt + .05, z0, z1); return g; };
   // --- Zacchaeus's house: the flat-on front (handoff.md), the door centred, a lamp on a table inside, a room on the roof
-  const ZC = '#b4a084';
+  const ZC = '#b4a084', ZLEAF = { m: null };
   { const s = SPECIAL.Z;
     wallWithOpening('z', 0, -1, s.x0, s.x1, s.h, -.32, .32, 1.9, ZC);
     addBox(parts.wall, s.x0, s.x0 + .45, 0, s.h, s.z0, -.45, ZC, .06); addBox(parts.wall, s.x1 - .45, s.x1, 0, s.h, s.z0, -.45, ZC, .06); addBox(parts.wall, s.x0, s.x1, 0, s.h, s.z0, s.z0 + .45, ZC, .06);
@@ -381,7 +385,7 @@ export async function build(W, H, B) {
     for (const [x, z, r, hh] of [[-1.3, -6.9, .22, .7], [-.9, -7.05, .18, .55], [1.6, -6.95, .25, .8]]) { const j = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), roomDark); j.scale.set(1, hh / r / 2, 1); j.position.set(x, hh / 2, z); S.add(j); }
     const shelf = new THREE.Mesh(boxG, roomDark); shelf.scale.set(1.6, .06, .3); shelf.position.set(.1, 1.55, -7.35); S.add(shelf);
     // the open door leaf (inward, hinged at the left jamb)
-    const leaf = new THREE.Mesh(new THREE.BoxGeometry(.64, 1.86, .05), std('#5a4432')); leaf.geometry.translate(.32, .93, 0); leaf.position.set(-.32, 0, -.47); leaf.rotation.y = 1.25; leaf.castShadow = true; S.add(leaf);
+    const leaf = new THREE.Mesh(new THREE.BoxGeometry(.64, 1.86, .05), std('#5a4432')); leaf.geometry.translate(.32, .93, 0); leaf.position.set(-.32, 0, -.47); leaf.rotation.y = 1.25; leaf.castShadow = true; S.add(leaf); ZLEAF.m = leaf;
   }
   // --- the house in alley B whose door Zacchaeus knocks at (door on its west face x = 6.0, at z = −3.5)
   const KNOCK = { x: 6.0, z: -3.5, leaf: null };
@@ -589,18 +593,18 @@ export async function build(W, H, B) {
 
   // ---- C1: the murmurers in the foreground (backs to us; heads turned to each other — Luke 19:7)
   // (dark cloth: in the foreground they read as silhouettes against the moonlit wall and the door's light — never as close 3D dolls)
-  const M1 = person('m1', { h: 1.74, robe: '#1c2226', cloth: '#262a2c', shots: ['c1'] }), M2 = person('m2', { h: 1.7, robe: '#22201e', cloth: '#2a2826', shots: ['c1'] });
-  const M3 = person('m3', { h: 1.76, robe: '#1a2028', cloth: '#2a2a28', shots: ['c1'] }), W1 = person('w1', { h: 1.6, woman: true, robe: '#241e20', cloth: '#2a2624', shots: ['c1'] });
+  const M1 = person('m1', { h: 1.74, robe: '#1c2226', cloth: '#262a2c', shots: ['c0'] }), M2 = person('m2', { h: 1.7, robe: '#22201e', cloth: '#2a2826', shots: ['c0'] });
+  const M3 = person('m3', { h: 1.76, robe: '#1a2028', cloth: '#2a2a28', shots: ['c0'] }), W1 = person('w1', { h: 1.6, woman: true, robe: '#241e20', cloth: '#2a2624', shots: ['c0'] });
   // they stand murmuring (Luke 19:7); as the light pours out they turn away and walk off to the right, still talking (they leave the
   // frame as the camera trucks left — they never come close to the lens)
-  const MW = [[M1, [[-.95, 3.45], [1.2, 3.7], [3.2, 4.1], [6.6, 5.3]], .55, face(.35, -1), -.5], [M2, [[-1.5, 3.85], [.8, 4.05], [3.0, 4.25], [6.9, 5.7]], .95, face(.1, -1), .45],
-    [M3, [[1.02, 3.62], [2.6, 3.9], [4.6, 4.5], [8.0, 5.5]], .25, face(-.25, -1), .45], [W1, [[1.58, 3.98], [3.0, 4.2], [5.2, 5.0], [8.5, 6.0]], .7, face(-.3, -1), -.5]];
+  const MW = [[M1, [[-.62, 3.0], [1.2, 3.7], [3.2, 4.1], [6.6, 5.3]], .55, face(.35, -1), -.5], [M2, [[-.95, 3.4], [.8, 4.05], [3.0, 4.25], [6.9, 5.7]], .95, face(.1, -1), .45],
+    [M3, [[.6, 3.1], [2.6, 3.9], [4.6, 4.5], [8.0, 5.5]], .25, face(-.25, -1), .45], [W1, [[.92, 3.5], [3.0, 4.2], [5.2, 5.0], [8.5, 6.0]], .7, face(-.3, -1), -.5]];
   for (const [F, path, d0, yaw0, hy] of MW) { const Wk = mkWalk(path, T.pour[0] + d0, T.pour[0] + d0 + 6.2, F.s, 1.1); F.ph = d0;
     F.anim = t => { const w = walkPose(F, Wk, t), yw = Wk.at(t).yaw, k = ss(Wk.t0 - .5, Wk.t0 + .5, t); place(F.g, w.p.x, w.p.z, yaw0 + (un(yw, yaw0) - yaw0) * k);
       P.pose(F.g, { ...w.pose, head: [-.03, hy * (1 - .45 * k) + .1 * Math.sin(t * .8 + d0 * 5)] }); }; }
 
   // ---- C2: the household and the poor at Zacchaeus's door; then Zacchaeus with the lamp into alley B
-  const ZA = person('zacchaeus', { h: 1.48, broad: 1.04, robe: '#3a4e68', mantle: '#96683e', cloth: robes.rust, shots: ['c2'] });   // the same man as watercolour-jericho.js / gouache-house.js
+  const ZA = person('zacchaeus', { h: 1.48, broad: 1.04, robe: '#3a4e68', mantle: '#96683e', cloth: robes.rust, shots: ['ca'] });   // the same man as watercolour-jericho.js / gouache-house.js
   { const U = ZA.g.userData, k = 1.12; U.la *= k; U.lb *= k; for (const A of U.arms) { A.up.scale.y = k; A.fo.scale.y = k; A.hand.scale.multiplyScalar(1.12); } }
   const SV = person('servant', { h: 1.7, robe: '#3a3228', cloth: '#4a4034', shots: ['c2'] });
   const OM = person('oldman', { h: 1.66, robe: '#4a4236', cloth: '#3a3632', shots: ['c2'] });
@@ -622,8 +626,8 @@ export async function build(W, H, B) {
   const mid = (a, b, drop) => a.clone().lerp(b, .5).add(V(0, -drop, 0));
   // the turns (unwrapped once, each the short way)
   const zs = 1.48 / 1.75, ZY = {}; ZY.om = face(OMp.x - ZD.x, OMp.z - ZD.z); ZY.lm = un(face(LMp.x - ZD.x, LMp.z - ZD.z), ZY.om); ZY.sv = un(Math.PI, ZY.lm);
-  const ZW = mkWalk([[.12, .62], [.9, 1.0], [2.4, 1.3], [3.9, .7], [4.6, -1.1], [5.25, -3.05], [5.42, -3.45]], T.walk[0], T.walk[1], zs, 1.0);
-  ZY.walk = un(ZW.at(T.walk[0] + .25).yaw, ZY.sv);
+  const ZW = mkWalk([[3.3, 1.05], [3.9, .7], [4.6, -1.1], [5.25, -3.05], [5.42, -3.45]], T.walk[0], T.walk[1], zs, .9);   // (round 2: only the alley, far)
+  ZY.walk = un(ZW.at(T.walk[0] + .25).yaw, ZY.sv); ZY.om = ZY.lm = ZY.sv = ZY.walk;   // (round 2: he only walks — no turns from the giving)
   const OY = { z: face(ZD.x - OMp.x, ZD.z - OMp.z) }; OY.ch = un(face(CHp.x - OMp.x, CHp.z - OMp.z), OY.z);
   const SY = { wm: face(WMp.x - SVp.x, WMp.z - SVp.z) }; SY.z = un(face(ZD.x - SVp.x, ZD.z - SVp.z), SY.wm); SY.half = lerp(SY.wm, SY.z, .7);
   const OMs = 1.66 / 1.75, CHs = 1.12 / 1.75, SVs = 1.7 / 1.75, WMs = 1.6 / 1.75, LMs = 1.7 / 1.75;
@@ -766,12 +770,13 @@ export async function build(W, H, B) {
     let i = 0; while (i < n - 2 && t > keys[i + 1].t) i++;
     const k0 = keys[i], k1 = keys[i + 1], h = k1.t - k0.t, u = (t - k0.t) / h, u2 = u * u, u3 = u2 * u;
     return f(k0).clone().multiplyScalar(2 * u3 - 3 * u2 + 1).addScaledVector(tan(i), (u3 - 2 * u2 + u) * h).addScaledVector(f(k1), -2 * u3 + 3 * u2).addScaledVector(tan(i + 1), (u3 - u2) * h); }
-  const K1 = [   // C1 (10-4): low from the street's left side, the door to the right; tracking after the light into lane A
-    { t: B.Q19b, p: V(-3.7, .7, 6.4), l: V(-1.1, .62, .6), f: 58, go: true },
-    { t: B.Q19b + 2.3, p: V(-3.95, .72, 5.2), l: V(-3.0, .55, -1.2), f: 57 },
-    { t: B.Q19c + .5, p: V(-4.3, .72, 2.4), l: V(-4.5, .52, -9), f: 55 },
-    { t: B.Q19c + 3.6, p: V(-4.5, .66, -2.8), l: V(-4.7, .6, -24), f: 53 },
-    { t: B.N34, p: V(-4.6, .7, -8.6), l: V(-4.9, .75, -30), f: 52 } ];
+  const K1 = [   // c1 (round 2): low on the stones beside the door — it swings open — then after the light along the ground into lane A
+    { t: B.N33c, p: V(1.5, .42, 3.4), l: V(-.1, .7, -.2), f: 48, go: true },
+    { t: B.N33c + 2.6, p: V(.9, .4, 2.9), l: V(-.8, .45, 1.6), f: 50 },
+    { t: B.Q19b + 2.0, p: V(-1.9, .55, 4.2), l: V(-3.9, .45, 0), f: 52 },
+    { t: B.Q19c + .5, p: V(-4.3, .62, 2.4), l: V(-4.5, .5, -9), f: 53 },
+    { t: B.Q19c + 3.6, p: V(-4.5, .64, -2.8), l: V(-4.7, .6, -24), f: 52 },
+    { t: B.N34, p: V(-4.6, .68, -8.6), l: V(-4.9, .75, -30), f: 51 } ];
   const K2 = [   // C2 (10-4): from the square's west side (the old view put the old man in front of Zacchaeus) → pan right and follow him into alley B
     { t: B.N34, p: V(-4.0, 1.3, 5.7), l: V(.35, 1.0, .9), f: 40, go: true },
     { t: B.N34 + 5.2, p: V(-3.6, 1.3, 5.4), l: V(.4, 1.0, .85), f: 40 },
@@ -801,12 +806,104 @@ export async function build(W, H, B) {
     { t: B.N37 + 3.6, p: V(-3.6, 10.0, -28.2), l: V(-5.7, .3, -19.9), f: 50 },
     { t: B.N37 + 5.8, p: V(-4.1, 4.2, -25.6), l: V(-5.68, .45, -20.25), f: 47 },
     { t: B.END, p: V(-4.35, 2.0, -24.7), l: V(-5.62, .52, -20.25), f: 46 } ];
-  const camAt = (shot, t) => { const KS = { c1: K1, c2: K2, c3: K3, c4: K4 }[shot];
+  const K0 = [   // c0 (N33): low behind the murmurers (soft dark shapes), the half-open door and its lamp in focus; a slow push
+    { t: B.N33, p: V(.3, 1.32, 6.6), l: V(.02, .98, 0), f: 40, go: true }, { t: B.N33b, p: V(.18, 1.28, 5.7), l: V(0, .98, 0), f: 40 } ];
+  const KB = [   // cb (N34): an insert at the door — the hands against the door's light (bokeh)
+    { t: B.N34, p: V(.92, 1.22, 2.45), l: V(.12, .9, 1.05), f: 36, go: true }, { t: B.N35, p: V(.8, 1.18, 2.3), l: V(.16, .86, 1.08), f: 36 } ];   // (the hands above the words)
+  const KA = [   // ca (N35): far and high over alley B — one lamp moving through the dark, the knock, the door
+    { t: B.N35, p: V(1.0, 6.4, 11.6), l: V(4.6, .9, -1.6), f: 30, go: true }, { t: B.END, p: V(1.5, 6.0, 10.6), l: V(5.5, 1.0, -3.3), f: 29 } ];
+  const camAt = (shot, t) => { const KS = { c0: K0, c1: K1, c2: K2, c3: K3, c4: K4, cb: KB, ca: KA }[shot];
     return { p: hermite(KS, t, k => k.p), l: hermite(KS, t, k => k.l), f: hermite(KS, t, k => V(k.f, 0, 0)).x }; };
   function setCam(c) { cam.position.copy(c.p); cam.up.set(0, 1, 0); cam.lookAt(c.l); cam.fov = c.f; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
   // the moon sits in the upper left of the opening frame (above the roofline, beside the palm) and stays there in the world
   { setCam(camAt('c1', T.dev[0])); const d = V(-.62, .78, .5).unproject(cam).sub(cam.position).normalize(); moon.position.copy(d.multiplyScalar(1500)); moon.scale.setScalar(60); moon.lookAt(V(0, 1.6, 7)); }
 
+  // ---------------------------------------------------------------- a hand for inserts (10-4 round 2; the same builder is in
+  // gouache-house.js and nocturne3d.js). Robe-sleeve, wrist, a palm with knuckles, four three-joint fingers and a two-joint thumb,
+  // each joint a pivot (curl), so the hand reads as a hand in silhouette (BODY-CHECK: fingers and thumb, no planks, no rings).
+  // Local frame: the wrist at the origin, the fingers along +x, the back of the hand +y, the thumb on +z for a right hand (side 1).
+  function makeHand({ s = 1, skin, sleeve, side = 1, sleeveLen = .55 }) {
+    const g = new THREE.Group(), mk = (geo, m, p = g) => { const o = new THREE.Mesh(geo, m); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+    const palm = mk(K.roundedBox(.092 * s, .03 * s, .082 * s, .012 * s, 2), skin); palm.position.set(.046 * s, 0, 0);
+    mk(new THREE.SphereGeometry(.03 * s, 10, 8), skin).scale.set(1.3, .75, 1.25);   // the heel of the hand / wrist
+    const sl = mk(new THREE.CylinderGeometry(.036 * s, .046 * s, sleeveLen * s, 12, 1, false), sleeve);   // (round 2b: thinner — the fat sleeves read as pipes) sl.rotation.z = Math.PI / 2; sl.position.set(-sleeveLen * s / 2 - .01 * s, .004 * s, 0);
+    const F = [];
+    const LEN = [[.044, .028, .022], [.048, .031, .024], [.046, .029, .023], [.036, .023, .019]], ZS = [.027, .009, -.009, -.026];   // index … little (index on the thumb side)
+    for (let f = 0; f < 4; f++) { let parent = g, x = .09 * s - (f === 3 ? .006 * s : 0); const joints = [];
+      for (let k = 0; k < 3; k++) { const piv = new THREE.Group(); piv.position.set(k ? LEN[f][k - 1] * s : x, 0, k ? 0 : ZS[f] * s * side); parent.add(piv); joints.push(piv);
+        const r = (.0098 - .0012 * k) * s, l = LEN[f][k] * s, c = mk(new THREE.CapsuleGeometry(r, Math.max(.001, l - 2 * r), 3, 7), skin, piv); c.rotation.z = Math.PI / 2; c.position.x = l / 2; parent = piv; }
+      F.push(joints); }
+    const th = []; { let parent = g; const L = [.04, .032];
+      for (let k = 0; k < 2; k++) { const piv = new THREE.Group(); if (!k) { piv.position.set(.022 * s, -.006 * s, .036 * s * side); piv.rotation.y = -.75 * side; } else piv.position.set(L[0] * s, 0, 0); parent.add(piv); th.push(piv);
+        const r = .0115 * s, l = L[k] * s, c = mk(new THREE.CapsuleGeometry(r, l - 2 * r, 3, 7), skin, piv); c.rotation.z = Math.PI / 2; c.position.x = l / 2; parent = piv; } }
+    g.userData = { F, th, side };
+    return g;
+  }
+  // curl 0 = flat … 1 = a loose fist; spread: fingers fanned; thumbIn: the thumb folded toward the palm; cup: the palm hollowed
+  function poseHand(h, { curl = .15, spread = .1, thumbIn = .2, cup = 0, tip = 0 } = {}) {
+    const { F, th, side } = h.userData;
+    F.forEach((j, f) => { const c = curl * (1 + .12 * f); j[0].rotation.set(0, -side * spread * (f - 1.5) * .22, -c * .9 - cup * .3); j[1].rotation.z = -c * 1.1 - tip; j[2].rotation.z = -c * .8 - tip * .6; });
+    th[0].rotation.z = -thumbIn * .6 - cup * .3; th[1].rotation.z = -thumbIn * .7;
+  }
+  // place a hand: wrist at W (world), fingers toward `dir`, the back of the hand toward `back`
+  const _mx = new THREE.Matrix4();
+  function placeHand(h, W, dir, back) {
+    const x = dir.clone().normalize(), z = x.clone().cross(back).normalize(), y = z.clone().cross(x).normalize();
+    _mx.makeBasis(x, y, z); h.quaternion.setFromRotationMatrix(_mx); h.position.copy(W); h.updateMatrixWorld(true);
+  }
+  // where a point of the hand is in the world (e.g. the palm centre, for what the hand holds)
+  const handPoint = (h, lx, ly, lz) => V(lx, ly, lz).applyMatrix4(h.matrixWorld);
+
+  // ================================================================ round 2 inserts and far shots (batch4b.md B)
+  const SKIN = std('#5e3c28'), SKIN2 = std('#6a4630'), SLV = std('#1e2a36'), SLV2 = std('#241e1a'), SLV3 = std('#2a221c');
+  const hA = makeHand({ s: 1.05, skin: SKIN, sleeve: SLV, side: 1, sleeveLen: .7 }), hB = makeHand({ s: 1.0, skin: SKIN2, sleeve: SLV2, side: -1, sleeveLen: .7 }), hC = makeHand({ s: .72, skin: SKIN2, sleeve: SLV3, side: 1, sleeveLen: .6 });   // long, thin, dark: the arms leave the frame
+  for (const h of [hA, hB, hC]) { h.visible = false; S.add(h); }
+  const loaf = new THREE.Mesh(new THREE.SphereGeometry(.075, 20, 12), std('#b0763c')); loaf.scale.set(1, .38, 1); loaf.castShadow = true; loaf.visible = false; S.add(loaf);
+  const half = new THREE.Mesh(new THREE.SphereGeometry(.075, 20, 12, 0, Math.PI), std('#b0763c')); half.scale.set(1, .38, 1); half.castShadow = true; half.visible = false; S.add(half);
+  const M1p = V(.14, 1.08, 1.22), M2p = V(.2, 1.0, 1.32);   // where the two handovers meet (in the door's light)
+  function setupC0(t) {
+    setMoon(-6, -26, 52); film.look.exposure = look0.exposure * 1.35;
+    const lit = ss(T.lit[0], T.lit[1], t); ZLEAF.m.rotation.y = .85;   // the door half open (the lamp shows through it)
+    ROOM.k.value = .3 + 2.4 * lit; setLamp(L.room, ROOM.pos.clone().add(V(0, .1, 0)), .2 + 1.3 * lit); dynFlame(V(0.0, .83, -3.0), .15 + .95 * lit, 1.2, 1.2);
+    doorSpot.intensity = 4 + 30 * lit; setLamp(L.door, V(0, 1.0, .35), .2 + 1.0 * lit); POOL[0].set(0, 0, .2, .3 + .8 * lit); POOLN[0].set(0, 1, 0, 0);
+    film.dofCfg.focus = cam.position.distanceTo(V(0, 1, -.3)); film.dofCfg.aperture = 3.4; film.dofCfg.maxCoc = 30;
+  }
+  function setupCB(t) {
+    setMoon(2, 0, 30); film.look.exposure = look0.exposure * 1.15; ZLEAF.m.rotation.y = 1.25;
+    ROOM.k.value = 3.6; setLamp(L.room, ROOM.pos.clone().add(V(0, .1, 0)), 1.0); dynFlame(V(0, .83, -3.0), 1.2, 1.2, 1.2);
+    doorSpot.intensity = 120; setLamp(L.door, V(0, 1.1, -.2), .6); POOL[0].set(0, 0, .2, 2.0); POOLN[0].set(0, 1, 0, 0); hemi.intensity = .55;
+    // hand A (Zacchaeus' sleeve) from the left with the loaf on the palm; hand B (cupped) from the right takes it; then B tears it and
+    // gives half down to a small hand C rising from below. The bread is on one palm at every moment; at the meet both hands touch it.
+    const a1 = sine((t - T.hb1[0]) / (T.hb1[1] - T.hb1[0])), a2 = sine((t - T.hb1[1]) / (T.hb1[2] - T.hb1[1]));
+    const b1 = sine((t - (T.hb1[0] + .4)) / (T.hb1[1] - T.hb1[0] - .4)), b2 = sine((t - T.hb2[0]) / (T.hb2[1] - T.hb2[0])), b3 = sine((t - T.hb2[1]) / (T.hb2[2] - T.hb2[1]));
+    const c1 = sine((t - (T.hb2[0] + .3)) / (T.hb2[1] - T.hb2[0] - .3)), c2 = sine((t - T.hb2[1] - .3) / 1.4);
+    const up = V(0, 1, 0), down = V(0, -1, 0);
+    // wrists: the palm centre sits .07 forward of the wrist; the loaf rests on it
+    const WA = V(-.42, .96, 1.18).lerp(M1p.clone().add(V(-.085, -.02, 0)), a1 * (1 - a2)).add(V(-.15 * a2, -.05 * a2, 0));
+    const WB = V(.62, 1.0, 1.3).lerp(M1p.clone().add(V(.085, -.02, .02)), b1).lerp(M2p.clone().add(V(.07, .03, -.02)), b2).add(V(.2 * b3, .06 * b3, 0));
+    const WC = V(.2, .62, 1.42).lerp(M2p.clone().add(V(-.02, -.045, .06)), c1).add(V(-.05 * c2, -.15 * c2, .05 * c2));
+    const showA = t > T.hb1[0] - .1 && t < T.hb1[2] + .1, showC = t > T.hb2[0] && t < T.hb2[2] + 1.5;
+    hA.visible = showA; if (showA) { poseHand(hA, { curl: .18, spread: .1, thumbIn: .15, cup: .3 }); placeHand(hA, WA, V(1, .05, -.1), down); }   // palm up (the back of the hand down)
+    hB.visible = true; poseHand(hB, { curl: .2 + .2 * b2, spread: .08, thumbIn: .2, cup: .45 }); placeHand(hB, WB, V(-1, .05 - .3 * b2, -.1), down);
+    hC.visible = showC; if (showC) { poseHand(hC, { curl: .25, spread: .1, thumbIn: .25, cup: .5 }); placeHand(hC, WC, V(.15, .35, -1), V(0, -.35, -.2).add(down).normalize()); }
+    const onA = handPoint(hA, .075, .03, 0), onB = handPoint(hB, .075, .03, 0), onC = handPoint(hC, .055, .025, 0);
+    const passed1 = t >= T.hb1[1], passed2 = t >= T.hb2[1];
+    loaf.visible = true; loaf.position.copy(passed1 ? onB : onA); loaf.rotation.set(0, t * .02, 0);
+    half.visible = passed2; if (passed2) { half.position.copy(onC); loaf.scale.set(.75, .38, 1); } else loaf.scale.set(1, .38, 1);
+    // the warmth on the bread as it passes (light hand to hand): a soft glow at the meeting points
+    DYN[3].set(M1p.x, M1p.y + .08, M1p.z, 1.2 * Math.sin(Math.PI * clamp((t - T.hb1[0]) / (T.hb1[2] - T.hb1[0])))); DYN[4].set(M2p.x, M2p.y + .08, M2p.z, 1.0 * Math.sin(Math.PI * clamp((t - T.hb2[0]) / (T.hb2[2] - T.hb2[0]))));
+    film.dofCfg.focus = cam.position.distanceTo(LP(M1p, M2p, ss(T.hb1[2], T.hb2[0], t))); film.dofCfg.aperture = 3.8; film.dofCfg.maxCoc = 34;
+    moteBeam(0, 30, (r) => { const u = (r[0] + t * .011 * (1 + r[3])) % 1, z = .3 + u * 2.4, sp = .25 + z * .18, x = (r[1] - .5) * 2 * sp, y = .5 + r[2] * 1.3; return [x, y, z, Math.exp(-x * x / (sp * sp * .5)) * .8 * ss(0, .1, u) * (1 - ss(.85, 1, u))]; });
+  }
+  function setupCA(t) {
+    setMoon(2, 0, 30); film.look.exposure = look0.exposure * 1.3; ZLEAF.m.rotation.y = 1.25;
+    { const fp = lampOnHand(ZA, 0, it.zlamp, 1.25, L.hand); DYN[0].set(fp.x, fp.y, fp.z, 2.6); }   // the lamp in his left hand (the only light moving in the alley)
+    const op = ss(T.open[0], T.open[1], t); KNOCK.leaf.rotation.y = knockLeaf(t);
+    knockSpot.intensity = 150 * op; setLamp(L.knock, V(6.1, 1.1, -3.4), 3.8 * op); POOL[1].set(5.85, 0, -3.5, 2.4 * op); POOLN[1].set(-1, 0, 0, 0);
+    film.dofCfg.focus = ZA.g.position.distanceTo(cam.position); film.dofCfg.aperture = 1.2;
+    moteBeam(34, 18, (r) => { const u = (r[0] + t * .015) % 1, x = 5.9 - u * 2.4, sp = .2 + u * .5, z = -3.5 + (r[1] - .5) * 2 * sp, y = .3 + r[2] * 1.5; return [x, y, z, op * .9 * Math.exp(-((z + 3.5) ** 2) / (sp * sp * .6)) * ss(0, .1, u) * (1 - ss(.8, 1, u))]; });
+  }
+  const LP = (a, b, k) => a.clone().lerp(b, k);
   // ---------------------------------------------------------------- the gouache pass (the opening frame) — fixed in the frame
   const FS = (frag, uniforms) => { const m = new THREE.ShaderMaterial({ vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: frag, uniforms, depthTest: false, depthWrite: false });
     const sc = new THREE.Scene(), q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m); q.frustumCulled = false; sc.add(q); return { m, sc, u: m.uniforms }; };
@@ -887,7 +984,8 @@ export async function build(W, H, B) {
     for (const F of FIG) { F.g.visible = F.shots.has(shot); if (F.g.visible && F.anim) F.anim(t); }
     for (const it2 of ITEMS) it2.m.visible = false;
     // shot by shot
-    if (shot === 'c1') setupC1(t); else if (shot === 'c2') setupC2(t); else if (shot === 'c3') setupC3(t); else setupC4(t);
+    for (const h of [hA, hB, hC]) h.visible = false; loaf.visible = half.visible = false; ZLEAF.m.rotation.y = 1.25;
+    if (shot === 'c0') setupC0(t); else if (shot === 'cb') setupCB(t); else if (shot === 'ca') setupCA(t); else if (shot === 'c1') setupC1(t); else if (shot === 'c2') setupC2(t); else if (shot === 'c3') setupC3(t); else setupC4(t);
     // the nearest lit door lamps glow in the fog (rank-faded so a lamp enters and leaves the set at zero)
     if (lampsOn) { camTmp.copy(cam.position); const fwd = V(0, 0, -1).applyQuaternion(cam.quaternion);
       const cand = []; for (let i = 0; i < NL; i++) { const Lm = LAMPS[i], dx = Lm.x - camTmp.x, dy = Lm.y - camTmp.y, dz = Lm.z - camTmp.z, d = Math.hypot(dx, dy, dz); if (dx * fwd.x + dy * fwd.y + dz * fwd.z < -2) continue; cand.push([d, i]); }
@@ -906,7 +1004,7 @@ export async function build(W, H, B) {
     film.dofCfg.focus = lerp(cam.position.distanceTo(V(0, .8, .5)), cam.position.distanceTo(V(-5.7, .7, -20.2)), ss(B.Q19c, B.Q19c + 2.5, t)); film.dofCfg.aperture = 1.6;
     { const rk = ss(T.reach[0] - .3, T.reach[1], t); WU.uRest.value.set(-5.7, .45, -20.2, 1.5 * rk); setLamp(L.rest, V(-5.5, 1.6, -19.9), .45 * rk); }
     // the room's lamp and the door: burning already (the end of 7-2), then pouring out
-    const pour = ss(T.pour[0], T.pour[1], t);
+    const pour = ss(T.pour[0], T.pour[1], t); ZLEAF.m.rotation.y = lerp(.85, 1.25, sine((t - T.dopen[0]) / (T.dopen[1] - T.dopen[0])));
     ROOM.k.value = 2.2 + 1.6 * pour; setLamp(L.room, ROOM.pos.clone().add(V(0, .1, 0)), 1.5 + pour);
     dynFlame(V(0.0, .83, -3.0), 1.0 + .3 * pour, 1.2, 1.2);
     doorSpot.intensity = 24 + 86 * pour; setLamp(L.door, V(0, 1.0, .35), 1.2 + 2.6 * pour);

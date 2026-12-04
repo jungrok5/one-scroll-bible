@@ -11,27 +11,30 @@
 <script src="../../pilot/lib.js"></script>
 <script src="../lib-film.js"></script>
 <script>
-/* 「kingdom」 10-4 B — 4부 삭개오 (round 10 script; these lines were part 7, pilots sample-part7a/7b/7c.html): film 412.5 (N132) → 496.1 (N133).
-   Three modules, clean cuts only (no dissolves — the owner: no ghosting), every visual time from script.json `at` through each module's
-   beats(); only T0/T1 are literal. Captions are laid on here only to see where the film's words sit (sample-part5d.html rule).
-     wj  watercolour-jericho.js  N132 · N32 · L12/Q18   (A1 crane over the crowd → A2 the man in the tree → A3 behind Jesus → A4 the climb down)
-     b1  gouache-house.js        N33     the street at night: murmurers, the guest goes in at the open door, the lamps come up
-     b2                          N33b    inside, side-on: he rises against the lamp (a silhouette)
-     b3                          Q19     mid distance: his hands push the purses across the table; then the big purse
-     b4                          N33c    behind the seated guest (small, right): he lifts his head to the man in the lamplight
-     c1  nocturne3d.js           Q19b · Q19c   the street: the door's light runs out and down the lane to a man sitting in the dark
-     c2                          N34 · N35     the giving at the door; Zacchaeus takes the lamp into the dark alley and knocks; the door opens
-   The next block (496.1, N133) is sample-r10-jerusalem.html — a golden 3D hillside; this block ends on the opened door's warm light.
-   node motion/render.mjs v --page films/kingdom/sample-r10-zacchaeus.html                  (→ motion/out/sample-r10-zacchaeus-v.mp4)
-   node motion/render.mjs v --page films/kingdom/sample-r10-zacchaeus.html --stills 3,12,22   (block seconds = film − 412.5) */
+/* 「kingdom」 10-4 B round 2 (batch4b.md: cinematic, not literal) — 4부 삭개오: film 412.5 (N132) → 496.1 (N133).
+   Round 1 (motion/out/sample-r10-zacchaeus-v-r1.mp4) was too literal (owner #128). Round 2: one image and one light per beat; people are small
+   far silhouettes or hand INSERTS with shallow focus (owner approved: hand inserts, lens flare, shallow focus). Clean cuts only, every one
+   between clearly different compositions. All visual times from script.json `at` through each module's beats(); only T0/T1 are literal.
+     wj   watercolour-jericho.js  N132+N32 one shot: the crowd as shadows sliding over a sunlit wall → tilt up into the backlit sycamore →
+                                  push through the leaves to a small hidden shape · cut · L12/Q18: from inside the leaves down on the road:
+                                  one small figure stops and looks up (backlit), light pours through the branches
+     c0   nocturne3d.js           N33   the dusk street: murmuring heads as soft dark shapes in the foreground; beyond, in a half-open door, a lamp is lit
+     ins  gouache-house.js        N33b → Q19   the insert: a lamp (bokeh), the table; a hand presses as he rises; a hand sweeps the purses into the light
+     c1   nocturne3d.js           N33c → Q19c  the door swings open; the light spills and runs down the street to a man sitting in the dark
+     cb                           N34   insert: bread passed from hand to hand in the warm light of the door
+     ca                           N35   far: one lamp moving through the dark alley; a knock; a door lights up (warm end → sample-r10-jerusalem.html)
+   node motion/render.mjs v --page films/kingdom/sample-r10-zacchaeus.html                  (→ motion/out/sample-r10-zacchaeus-v.mp4) */
 const W = Pilot.W, H = Pilot.H, V = Pilot.ori === 'v', { ss, win, clamp } = Pilot;
 const T0 = 412.5, T1 = 496.1;
 const IDS = ['N132', 'N32', 'L12', 'Q18', 'N33', 'N33b', 'Q19', 'N33c', 'Q19b', 'Q19c', 'N34', 'N35', 'N133'];
 let WJ = null, TJ = null, GH = null, NC = null, B = null, TEXT = [], SCENES = null;
-function scenes() { return [
-  [B.N132, B.N33, 'wj'],
-  [B.N33, B.N33b, 'b1'], [B.N33b, B.Q19, 'b2'], [B.Q19, B.N33c, 'b3'], [B.N33c, B.Q19b, 'b4'],
-  [B.Q19b, B.N34, 'c1'], [B.N34, T1, 'c2'],
+function scenes() { return [   // round 2 (batch4b.md B): light-led; people small and far, or hands in insert
+  [B.N132, B.N33, 'wj'],                                    // N132 · N32 · L12/Q18 (watercolour: two shots inside, a cut at L12)
+  [B.N33, B.N33b, 'c0'],                                    // N33: the dusk street, murmuring shadows (blurred foreground), the lamp lit inside the door
+  [B.N33b, B.N33c, 'ins'],                                  // N33b → Q19: the insert — lamp, table, the hand (gouache)
+  [B.N33c, B.N34, 'c1'],                                    // N33c → Q19b → Q19c: the door swings open, the light runs down the street
+  [B.N34, B.N35, 'cb'],                                     // N34: insert — bread from hand to hand in the door's warm light
+  [B.N35, T1, 'ca'],                                        // N35: one lamp through the dark alley, far; a knock; a door lights up
 ]; }
 // the dark band under the words (sample-veil.html)
 function band(ctx, k = 1) { const y0 = Film.SAFE() - (V ? 190 : 80), g = ctx.createLinearGradient(0, y0, 0, H); g.addColorStop(0, 'rgba(10,8,10,0)'); g.addColorStop(.35, `rgba(10,8,10,${.5 * k})`); g.addColorStop(.7, `rgba(10,8,10,${.62 * k})`); g.addColorStop(1, `rgba(10,8,10,${.66 * k})`); ctx.fillStyle = g; ctx.fillRect(0, y0, W, H - y0); }
@@ -48,7 +51,7 @@ function buildText() {
 function pieceTimes() { const pc = {}; for (const [kind, id, a, b] of TEXT) if (kind === 'sub' || kind === 'quote') pc[id] = Film.pieces(Film.text(id), a, b).map(p => p[1]); return pc; }
 function scene(ctx, t, name) {
   if (name === 'wj') { if (WJ) return WJ.draw(ctx, t, TJ); }
-  else if (name[0] === 'b') { if (GH) return GH.draw(ctx, t, B, name); }
+  else if (name === 'ins' || name[0] === 'b') { if (GH) return GH.draw(ctx, t, B, name); }
   else if (NC) return NC.draw(ctx, t, name);
   ctx.fillStyle = '#2c4152'; ctx.fillRect(0, 0, W, H);
 }

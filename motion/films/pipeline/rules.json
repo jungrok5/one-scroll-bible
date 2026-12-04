@@ -768,6 +768,16 @@
    "rule": "말의 낱말을 그림으로 하나하나 재현하지 않는다. 내레이션이 \"누워 있던\"이라고 해도 누운 몸까지 그릴 필요 없다 — 그 줄의 뜻을 1초에 전하는 결과·흔적(빈 침상, 걸어 나가는 뒷모습)을 보여 준다. 사람 몸을 가까이 그려야 하는 정직한 재현은 코드 그림에서 가장 자주 실패한다. 숏을 줄이는 쪽을 먼저 검토한다.",
    "gate": "manual",
    "source": "관리자 2026-12-04 「kingdom」 장모 방 c7 \"굳이 누워있다고 해서 누운 모습까지 넣을 필요 없잖아 너무 정직한 표현을 하려고 하니 힘들어진 듯\" → 누운 컷 빼고 빈 침상 → 걸어 나감"
+  },
+  {
+   "id": "motion-meter-pilot",
+   "stages": [
+    "picture",
+    "anomaly"
+   ],
+   "rule": "움직이는 인물이 있는 시험본(파일럿)은 관리자에게 보내기 전에 motion-meter를 돌린다: node motion/films/motion-meter.mjs films/<film>/<page>.html. 페이지는 window.__principles = { fps, t0, bodies }로 참여하고, 모듈은 그리는 자리에서 window.__probeFrame에 몸(x, y, h, head, feet, hands, walk, shot, act, layers, cam)을 기록한다(미터가 물을 때만). FAIL(걷는 다리 없이 미끄러짐 · 발 미끄러짐 · 서 있는 발 흔들림 · 이징 없음 · 꺾임 · 순간이동 · 두 자세 겹침 · 화면 가운데서 나타남/사라짐 · 3초 이상 굳음 · 폰에서 안 읽히는 작은 동작)은 고친 뒤 보낸다. 고칠 수 없으면 무엇을 왜 남기는지 보고에 적는다. 무대 · 매력 · 형태는 미터가 재지 않으므로 스틸로 본다.",
+   "gate": "manual",
+   "source": "관리자 2026-12-04 motion-skills 검토 제안 승인 (principle-pass 미터 → motion/films/lib-principles.js · motion-meter.mjs; 삭개오의 \"당구공\" 군중을 관리자가 먼저 잡음)"
   }
  ]
 }

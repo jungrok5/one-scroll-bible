@@ -66,6 +66,9 @@
    Each mode draws for u from -0.8 to its length + 0.8 (dissolves). Closed form: rcScene(ctx, u, mode) depends only on (u, mode).
    No words are drawn. Needs Pilot (lib.js). */
 const RCP = {};
+// motion-meter probe (motion/films/motion-meter.mjs): records what a frame drew for the tracked bodies, only while the meter asks
+// (window.__probeFrame is set by the meter before each seek) — nothing is done in a normal render
+const rcProbe = (b, i, o) => { const f = typeof window !== 'undefined' && window.__probeFrame; if (!f) return; const id = b.jesus ? 'jesus' : b.peter ? 'peter' : i === 1 ? 'd1' : i === 3 ? 'd3' : null; if (id) f[id] = o; };
 
 function rcLayout() {
   const W = Pilot.W, H = Pilot.H, V = Pilot.ori === 'v';
@@ -114,9 +117,11 @@ function rcPerson(P, o) {
   const lx = y => l * (-y), sw = .022 * Math.sin(ph) * walk * f + (o.hemSway || 0), hy = -.045 - .085 * walk + bob, front = back < .5;
   // legs: from the hips under the robe to the feet; the stance leg sweeps back while the other swings forward
   const sl = .36 * Math.sin(ph) * walk, hip = -.36 + bob, LL = .36;
+  const feetA = [];   // the feet as drawn (for the motion meter)
   for (const [s, side] of [[sl, -1], [-sl, 1]]) { const H0 = P(side * .04 + lx(-.36), hip), F = P(side * .04 + lx(-.36) + Math.sin(s) * LL * f * (1 - .6 * back), hip + Math.cos(s) * LL);
     const lift = Math.max(0, Math.sin(ph + (side < 0 ? 0 : Math.PI))) * walk * .03, Fl = [F[0], F[1] - lift * s1];
-    rcLimb(q, H0, Fl, .036 * s1, .03 * s1); q.moveTo(Fl[0] + .05 * s1 * f, Fl[1]); q.ellipse(Fl[0] + .02 * s1 * f, Fl[1], .05 * s1, .022 * s1, 0, 0, 6.283); }
+    feetA.push(Fl); rcLimb(q, H0, Fl, .036 * s1, .03 * s1); q.moveTo(Fl[0] + .05 * s1 * f, Fl[1]); q.ellipse(Fl[0] + .02 * s1 * f, Fl[1], .05 * s1, .022 * s1, 0, 0, 6.283); }
+  q.feet = feetA;
   if (o.profile) return rcProfile(P, o, { q, hd, hf, hr, hc, hb, arm, add, circ, bob, s1 });
   // the robe: square shoulders wider than the hem, nipped at the belt, straight down
   const B = (x, y) => [x + lx(y), y + bob];
@@ -524,6 +529,7 @@ function rcScene(ctx, u, mode = 'confess', O = {}) {   // O (kingdom): rt = real
   for (const it of items) { const [px, py] = sc(it.X, it.Y), h = it.h * z, P = (x, y) => [px + x * h, py + y * h], o = rcLook(it.b, Object.assign({}, it.b.o, { face: it.face, ph: it.ph, walk: it.walk, back: it.back, wind: .01 * Math.sin(rt * 2.1 + it.b.ph0) }), land);
     // a thin rim on the lit side only (관리자 2026-11-14: the wide offset rim read as a white double outline round Jesus and Peter)
     const path = rcPerson(P, o); rcFigure(g, path, P, o, rgb(mix(Pilot.hex(it.b.body).map((c, k) => c * land[k] / 255), [236, 190, 130], it.b.peter ? .45 * glow : .22 * spread)), light, Lt, Math.max(1.1, .011 * h), clamp(rimA * (it.b.peter || it.b.jesus ? .6 : .85)));
+    rcProbe(it.b, it.i, { x: px, y: py, h, head: P(0, -.9), feet: path.feet, hands: (path.joints || []).map(j => j.wr), walk: it.walk, shot: mode, cam: [W / 2 - fx * z, H / 2 - fy * z, z] });
     if (it.b.jesus) RCP.lastJesus = [px, py, h]; }
   g.globalCompositeOperation = 'destination-out'; g.globalAlpha = .12; g.fillStyle = g.createPattern(RCP.grain, 'repeat'); g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
   ctx.drawImage(fl, 0, 0);
@@ -627,6 +633,7 @@ function rcProtest(ctx, u, T, C, rt = u) {   // (kingdom) u = the warped action 
       const tg = Pp(sh[0] + Math.cos(A) * R, sh[1] + Math.sin(A) * R), a = rcIK(Pp(...sh), tg, .18 * sP, .172 * sP, s ? lerp(1, -1, hold) : lerp(-1, -.55, hold));
       const fa = Math.atan2(a.wr[1] - a.el[1], a.wr[0] - a.el[0]), open = -Math.PI / 2 + (s ? -.6 * f : .7 * f) + .1 * pu * live;   // palms toward him: the fingers up and forward (near) / up and out (far)
       return { sh: Pp(...sh), el: a.el, wr: a.wr, hA: open + wrapA(fa + .15 * (s ? -1 : 1) - open) * hold }; });
+    RCP.pHands = arms.map(q => q.wr);
     // a sleeve: the upper arm tapering to the elbow, the forearm to the wrist, the wide cuff hanging under the forearm as it rises
     const sleeve = (p, J) => { const u1 = [J.el[0] - J.sh[0], J.el[1] - J.sh[1]], u2 = [J.wr[0] - J.el[0], J.wr[1] - J.el[1]], n1 = Math.hypot(...u1) || 1, n2 = Math.hypot(...u2) || 1;
       const c1 = [u1[0] / n1, u1[1] / n1], c2 = [u2[0] / n2, u2[1] / n2], up = c => { const n = [c[1], -c[0]]; return n[1] <= 0 ? n : [-n[0], -n[1]]; }, N1 = up(c1), N2 = up(c2), Ne = up([(c1[0] + c2[0]) / 2, (c1[1] + c2[1]) / 2]);
@@ -660,6 +667,9 @@ function rcProtest(ctx, u, T, C, rt = u) {   // (kingdom) u = the warped action 
   g.globalCompositeOperation = 'destination-out'; g.globalAlpha = .1; g.fillStyle = g.createPattern(RCP.grain, 'repeat'); g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
   ctx.drawImage(fl, 0, 0);
   RCP.lastPose = { xJ, xP, gap: (xP - xJ) / hS };
+  { const J = RCP.band.find(b => b.jesus), Pe = RCP.band.find(b => b.peter);
+    rcProbe(J, 0, { x: Pj(0, 0)[0], y: Pj(0, 0)[1], h: sJ, head: Pj(.02, -.9), feet: jesus.feet, hands: [aJ.wr], walk: wJ, shot: 'protest', cam: [ax * (1 - z), ay * (1 - z), z] });
+    if (peterS) rcProbe(Pe, 2, { x: Pp(0, 0)[0], y: Pp(0, 0)[1], h: sP, head: Pp(-.02, -.9), feet: peterS.feet, hands: RCP.pHands, walk: poS.walk, shot: 'protest', cam: [ax * (1 - z), ay * (1 - z), z], act: hold > .05 ? 'grip' : spread > .05 ? 'spread' : null, layers: layers.length }); }
   rcExpose(ctx, T);
   rcFinish(ctx, T, L.band);
   ctx.restore();
@@ -731,7 +741,8 @@ function rcForetell(ctx, u, T, C) {
     g.fillStyle = 'rgba(40,30,60,.28)'; g.beginPath(); g.ellipse(px + .03 * h, py + .02 * h, .26 * h, .045 * h, 0, 0, 6.283); g.fill();   // short shade at the feet, toward us
     const o = rcLook(it.b, Object.assign({}, it.b.o, { face: it.face, back: it.back, ph: it.ph, walk: it.walk, lean: it.lean, wind: .012 * Math.sin(u * 2.3 + it.b.ph0) }), landF);
     const dx = px - sx, dy = py - .8 * h - sy, dl = Math.hypot(dx, dy) || 1;
-    rcFigure(g, rcPerson(P, o), P, o, rgb(Pilot.hex(it.b.body).map((c, k) => c * landF[k] / 255 * (it.b.jesus ? .9 : 1))), light, [dx / dl, dy / dl], Math.max(1.2, .024 * h), rimA);
+    const path = rcPerson(P, o); rcProbe(it.b, it.i, { x: px, y: py, h, head: P(0, -.9), feet: path.feet, hands: (path.joints || []).map(j => j.wr), walk: it.walk, shot: 'foretell', cam: [ax * (1 - z), ay * (1 - z), z] });
+    rcFigure(g, path, P, o, rgb(Pilot.hex(it.b.body).map((c, k) => c * landF[k] / 255 * (it.b.jesus ? .9 : 1))), light, [dx / dl, dy / dl], Math.max(1.2, .024 * h), rimA);
     if (it.b.jesus) RCP.lastJesus = [px, py, h]; }
   g.globalCompositeOperation = 'destination-out'; g.globalAlpha = .1; g.fillStyle = g.createPattern(RCP.grain, 'repeat'); g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
   ctx.drawImage(fl, 0, 0);

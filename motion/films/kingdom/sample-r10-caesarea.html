@@ -47,7 +47,9 @@ function draw(ctx, u) {
 Pilot.run({ W, H, dur: +(T1 - T0).toFixed(2), fonts: ["600 40px 'Noto Serif KR'", "400 40px 'Noto Serif KR'", "400 20px 'Noto Sans KR'"],
   init: async () => { await Film.load(); buildText();
     B = Object.fromEntries(IDS.map(id => [id, Film.lines[id].at])); B.T0 = T0; B.END = T1; B.pc = pieceTimes(); window.__B = B;
-    await buildRoadCaesarea(); READY = true; }, draw });
+    await buildRoadCaesarea(); READY = true;
+    window.__principles = { fps: 30, t0: T0, bodies: ['peter', 'jesus', 'd1', 'd3'] };   // motion-meter opt-in (motion/films/motion-meter.mjs; the module records them)
+  }, draw });
 </script>
 </body>
 </html>

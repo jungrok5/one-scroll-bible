@@ -69,7 +69,7 @@ export async function build(W, H, B) {
   const T = beats(B);
   const film = new Film({
     W, H, dur: 1e4, fov: 68.3, near: .05, far: 3000,
-    atmos: { density: .016, falloff: .085, base: 0, start: 2.5, color: col('#2a3c4c', .62), colorUp: col('#1e2c3a', .5), max: 1600, scatter: 1, anisotropy: .78, phaseMix: .85 },
+    atmos: { density: .016, falloff: .085, base: 0, start: 2.5, color: col('#2a3c4c', .62), colorUp: col('#1e2c3a', .5),  max: 1600, scatter: 1, anisotropy: .78, phaseMix: .85 },
     bloom: { strength: .09, radius: 1.1, tint: col('#ffd6a4') },
     dof: { focus: 7, aperture: 2.2, maxCoc: 16 },
     look: { exposure: 1.78, contrast: 1.0, saturation: 1.04, lift: col('#0b151b'), shadowTint: col('#a6cad2'), highTint: col('#ffe6c4'), vignette: .3, grain: .014, ca: .12 },
@@ -174,7 +174,7 @@ export async function build(W, H, B) {
   const std = (hex, tex = 'plain', o = {}) => patch(new THREE.MeshStandardMaterial({ color: hex, roughness: .95, metalness: 0, ...o }), tex);
 
   // ---------------------------------------------------------------- light: the moon (cheated per shot to keep the faces lit) + sky
-  const sky = K.sky(film, { top: col('#02040a', .5), mid: col('#070f1c', .62), horizon: col('#13202f', .82), stars: 0 });   // owner 2026-12-04: a darker, clear night (stars: our own layer)
+  const sky = K.sky(film, { top: col('#000102', .3), mid: col('#03060d', .5), horizon: col('#0b1626', .8), stars: 0 });   // owner #130: a clear winter night, near-black zenith   // owner 2026-12-04: a darker, clear night (stars: our own layer)
   const hemi = new THREE.HemisphereLight(col('#4e6a80'), col('#22282c'), .82); S.add(hemi);
   const MOON = V(.45, .75, .48).normalize();
   const moonL = new THREE.DirectionalLight(col('#8ab2d0'), 1.5); moonL.castShadow = true; moonL.shadow.mapSize.set(4096, 4096);
@@ -677,21 +677,34 @@ export async function build(W, H, B) {
   // north, fine stars that twinkle a little, and now and then a shooting star (short, thin, fading; never two at once). A dome that
   // follows the camera, additive, depth-tested (roofs hide it), drawn over the sky. Pure in t: twinkle = sin(t), meteors from a fixed table.
   const MWN = V(-.055, -.63, -.69).normalize();      // the band's great circle runs diagonally over the north sky
-  const starU = { uT: { value: 0 }, uMa: { value: V(0, 1, 0) }, uMb: { value: V(0, 1, 0) }, uMp: { value: 0 }, uMk: { value: 0 }, uN: { value: MWN }, uK: { value: 1 }, uGl: { value: new THREE.Vector4(0, 1, 0, 0) } };
+  const starU = { uT: { value: 0 }, uMa: { value: V(0, 1, 0) }, uMb: { value: V(0, 1, 0) }, uMp: { value: 0 }, uMk: { value: 0 }, uN: { value: MWN }, uK: { value: 1 }, uGl: { value: new THREE.Vector4(0, 1, 0, 0) }, uLk: { value: 0 } };
   const starM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, side: THREE.BackSide, uniforms: starU, fog: false,
     vertexShader: 'varying vec3 vD; void main(){ vD = normalize((modelMatrix * vec4(position, 0.)).xyz); gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.); }',
-    fragmentShader: `varying vec3 vD; uniform float uT, uMp, uMk, uK; uniform vec3 uMa, uMb, uN; uniform vec4 uGl;
+    fragmentShader: `varying vec3 vD; uniform float uT, uMp, uMk, uK, uLk; uniform vec3 uMa, uMb, uN; uniform vec4 uGl;
       float h31(vec3 p){ p = fract(p * .1031); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
       vec3 h33(vec3 p){ return vec3(h31(p), h31(p + 17.1), h31(p + 41.7)); }
       float vn3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
         return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
       float fb3(vec3 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++){ s += a * vn3(p); p = p * 2.07 + 3.1; a *= .5; } return s; }
-      float stars(vec3 d, float S, float dens, float pix, float seed){ vec3 q = d * S, c = floor(q); float o = 0.;
-        for (int k = 0; k < 2; k++){ vec3 cc = c + float(k) * vec3(.5); vec3 cq = floor(q + float(k) * .5); float h = h31(cq + seed); if (h > dens) continue;
-          vec3 sp = (cq + .2 + .6 * h33(cq + seed + 7.)) - float(k) * .5; float dist = length(q - sp) / S; float r = max(pix * 1.1, .00025);
-          float tw = .78 + .22 * sin(uT * (1.3 + 2.6 * h33(cq).x) + 40. * h);   // a subtle twinkle
-          o += exp(-dist * dist / (r * r)) * (.35 + .65 * h33(cq + 3.).y) * tw * (pix * 1.1 / r); }
+      // owner #130 「겨울 밤하늘 … 별이 너무 일관되게 퍼져 있어서 단조롭네」: a natural field — magnitudes spread (most tiny and dim, a handful
+      // bright with a soft bloom and a faint 4-point glint), colours (blue-white, white, a few warm orange), clustered by a density field
+      // (the Milky Way, loose groups, empty dark patches), each star its own twinkle (bright ones steady, low ones more)
+      vec3 starL(vec3 d, float S, float dens, float pix, float seed, float magP, float gain, float glint){ vec3 q = d * S; vec3 o = vec3(0.);
+        vec3 t1 = normalize(cross(d, vec3(0., 1., 0.) + vec3(1e-4))), t2 = cross(t1, d);
+        for (int k = 0; k < 2; k++){ vec3 cq = floor(q + float(k) * .5); vec3 hv = h33(cq + seed); if (hv.x > dens) continue;
+          vec3 sp = (cq + .15 + .7 * h33(cq + seed + 7.)) - float(k) * .5; vec3 ov = (q - sp) / S; float dist = length(ov);
+          float m = pow(h31(cq + seed + 3.), magP);                      // magnitude: mostly faint
+          float r = max(pix * (1. + 1.2 * m * glint), .00022);
+          float alt = clamp(normalize(sp).y, 0., 1.);
+          float twA = (.06 + .3 * hv.z) * (1. - .75 * m) * (1. + 1.6 * (1. - smoothstep(.08, .4, alt)));   // bright steadier, low ones more
+          float tw = 1. - twA * (.5 + .5 * sin(uT * (.7 + 3.8 * hv.y) + 61. * hv.z)) * (.6 + .4 * sin(uT * (2.9 + 2.2 * hv.x) + 17. * hv.y));
+          float core = exp(-dist * dist / (r * r)) * (pix * 1.1 / r);
+          float bloom = glint * m * m * exp(-dist * dist / (r * r * 6.)) * .07;
+          float a = abs(dot(ov, t1)), bq = abs(dot(ov, t2)), gl = glint * m * m * m * (exp(-a / (pix * 7.)) * exp(-bq * bq / (pix * pix * .6)) + exp(-bq / (pix * 7.)) * exp(-a * a / (pix * pix * .6))) * .14;
+          float hc = h31(cq + seed + 11.); vec3 cc = hc < .08 ? vec3(1., .74, .5) : hc < .45 ? vec3(.78, .86, 1.) : vec3(1., .98, .95);
+          o += cc * (core * (.15 + .85 * m) * gain + bloom + gl) * tw; }
         return o; }
+      float skyF(vec3 d){ float f = mix(mix(.42, .1, smoothstep(.02, .45, d.y)), .5, uLk); float g = max(dot(d, uGl.xyz), 0.); return mix(f, 1., uGl.w * smoothstep(.93, .996, g)); }
       void main(){ vec3 d = normalize(vD); if (d.y < -.02) discard; float pix = length(fwidth(d));
         float up = smoothstep(.0, .22, d.y);
         // the Milky Way: a soft band with clumps and a dark dust lane along its middle
@@ -699,8 +712,13 @@ export async function build(W, H, B) {
         float n = fb3(d * 6.), n2 = fb3(d * 17. + 5.), lane = 1. - .55 * exp(-pow((b - .02 + .03 * (n2 - .5)) / .03, 2.)) * smoothstep(.4, .7, n);
         vec3 mw = vec3(.6, .67, .84) * band * (.3 + .7 * n) * lane * .13 + vec3(.92, .84, .72) * core * smoothstep(.4, .75, n2) * .07;
         // stars: two layers; more inside the band
-        float st = stars(d, 520., .006 + .03 * band, pix, 1.) * .4 + stars(d, 150., .004 + .008 * band, pix, 9.) * 1.0;
-        vec3 c = mw * up + vec3(.86, .9, 1.) * st * up;
+        // where stars are: the Milky Way, loose groups, and dark empty patches between (a slow density field)
+        float cl = fb3(d * 3.2 + 2.), cl2 = fb3(d * 9. + 11.), field = smoothstep(.36, .72, cl) * (.55 + .9 * smoothstep(.45, .7, cl2)) + 1.4 * band;
+        vec3 st = starL(d, 700., .012 * field, pix, 1., 3., .28, 0.)         // the faint many
+                + starL(d, 220., .012 * (.4 + field), pix, 5., 2.2, .7, .4)    // the middle
+                + starL(d, 64., .006 * (.6 + .6 * field), pix, 9., 1.6, 1.1, 1.); // a handful of bright ones (soft bloom, faint glint)
+        float haze = smoothstep(.04, .3, d.y);   // near the roofline the stars fade into the haze
+        vec3 c = mw * up * .6 + st * haze;
         // near the risen light the sky is warm and the faint stars give way (the bright ones stay)
         float g = max(dot(d, uGl.xyz), 0.); c *= 1. - .6 * uGl.w * smoothstep(.93, .995, g);
         // the shooting star: a thin arc from a to the head, fading to its tail
@@ -708,8 +726,25 @@ export async function build(W, H, B) {
           vec3 dp = normalize(d - nm * dot(d, nm)); float s = atan(dot(cross(uMa, dp), nm), dot(uMa, dp)) / A;
           float tail = .42, k = smoothstep(uMp - tail, uMp, s) * step(s, uMp) * step(0., s); float w = max(pix * 1.2, .0003);
           c += vec3(1., .95, .88) * exp(-off * off / (w * w)) * k * k * uMk * 1.6 * (pix * 1.2 / w); }
-        gl_FragColor = vec4(c * uK, 1.); }` });
+        gl_FragColor = vec4(c * uK / skyF(d), 1.); }` });   // (÷ the sky factor: the stars keep their brightness after the sky is darkened)
   const starDome = new THREE.Mesh(new THREE.SphereGeometry(1500, 48, 24), starM); starDome.renderOrder = -7; starDome.frustumCulled = false;
+  // the sky alone is darkened (owner #130 「겨울 밤하늘 … 아주 깊고 까맣고」) — the grade's lift and the haze set a grey floor over the
+  // whole frame, and lowering them darkened the alley too. So: a cheap mask pass (every surface white, the sky = skyF) is multiplied
+  // over the finished frame; the alley, the doors and the lamps are untouched.
+  const whiteM = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, fog: false });
+  const maskM = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: true, uniforms: { uGl: starU.uGl, uLk: starU.uLk },
+    vertexShader: 'varying vec3 vD; void main(){ vD = normalize((modelMatrix * vec4(position, 0.)).xyz); gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.); }',
+    fragmentShader: `varying vec3 vD; uniform vec4 uGl; uniform float uLk; void main(){ vec3 d = normalize(vD); float f = mix(mix(.42, .1, smoothstep(.02, .45, d.y)), .5, uLk); float g = max(dot(d, uGl.xyz), 0.);
+      f = mix(f, 1., uGl.w * smoothstep(.93, .996, g)); if (d.y < -.02) f = 1.; gl_FragColor = vec4(vec3(f), 1.); }` });
+  const maskScene = new THREE.Scene(), maskDome = new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 16), maskM); maskDome.frustumCulled = false; maskScene.add(maskDome);
+  const maskCv = document.createElement('canvas'); maskCv.width = Math.round(W / 2); maskCv.height = Math.round(H / 2); const mctx = maskCv.getContext('2d');
+  function renderMask() { const hid = [];
+    S.traverse(o => { if (!o.visible || o === S) return; const m = o.material; if (o === sky.mesh || o === starDome || o.isPoints || (m && !Array.isArray(m) && (m.transparent || m.blending === THREE.AdditiveBlending))) { hid.push(o); o.visible = false; } });
+    const oc = R.getClearColor(new THREE.Color()), oa = R.getClearAlpha(), ac = R.autoClear, se = R.shadowMap.enabled;
+    R.shadowMap.enabled = false; R.setRenderTarget(null); R.setClearColor(0xffffff, 1); R.autoClear = true; S.overrideMaterial = whiteM; R.render(S, cam);
+    S.overrideMaterial = null; maskDome.position.copy(cam.position); maskDome.updateMatrixWorld(); R.autoClear = false; R.render(maskScene, cam);
+    R.autoClear = ac; R.setClearColor(oc, oa); R.shadowMap.enabled = se; for (const o of hid) o.visible = true;
+    mctx.clearRect(0, 0, maskCv.width, maskCv.height); mctx.drawImage(film.canvas, 0, 0, maskCv.width, maskCv.height); }
   starDome.onBeforeRender = (r, sc, c) => { starDome.position.setFromMatrixPosition(c.matrixWorld); starDome.updateMatrixWorld(); }; S.add(starDome);
   // the shooting stars (film s, the shot they cross, start/end in that shot's screen at their start time) — about one every 6–10 s, never two at once
   const METEORS = [[1026.9, 'a', [-.45, .78], [.2, .55]], [1037.0, 'b', [.5, .9], [-.05, .78]], [1044.0, 'b', [-.3, .93], [.25, .84]], [1052.4, 'c', [.55, .82], [.05, .62]], [1059.6, 'c', [-.6, .88], [-.15, .7]]];
@@ -782,7 +817,7 @@ export async function build(W, H, B) {
     sky.u.top.value.copy(SKY0.top); sky.u.mid.value.copy(SKY0.mid); sky.u.horizon.value.copy(SKY0.horizon); sky.u.stars.value = SKY0.stars; sky.u.sunGlow.value.copy(col('#ffcf8a', 0)); sky.u.sunColor.value.copy(col('#fff1d0', 0));
     film.atmos.color.copy(FOG0.c); (film.atmos.colorUp || film.atmos.color).copy(FOG0.u); hemi.color.copy(HEMI0.s); hemi.groundColor.copy(HEMI0.g);
     gateGlowM.color.copy(col('#ffc27a', 0)); for (const lf of GATE.leaves) lf.m.rotation.y = 0; for (const k of ['E1', 'E2', 'E3']) EV[k].leaf.rotation.y = -1.3;
-    setCam(camAt(shot, t)); starU.uGl.value.set(0, 1, 0, 0); skyNight(t, shot);
+    setCam(camAt(shot, t)); starU.uGl.value.set(0, 1, 0, 0); starU.uLk.value = 0; skyNight(t, shot);
     for (const F of FIG) { F.g.visible = F.shots.has(shot); if (F.g.visible && F.anim) F.anim(t); }
     for (const it2 of ITEMS) it2.m.visible = false;
     if (shot === 'a') setupA(t); else if (shot === 'b') setupB(t); else setupC(t);
@@ -842,7 +877,8 @@ export async function build(W, H, B) {
     WU.uGateD.value.copy(gp).sub(V(-4.5, 0, -50)).normalize(); WU.uGate.value.set(1.15 * on * (.35 + .65 * rk), 80, 0, 0);
     sky.u.sunDir.value.copy(gp).sub(cam.position).normalize();
     // (owner 2026-12-04) it rises into the starry night: the sky stays night, warm only round the light; the stars stay
-    sky.u.sunGlow.value.copy(col('#ffcf8a', .035 * on * (.4 + .6 * rk)));   // (the sky's sun glow is HDR: .3 turned the whole night beige) starU.uGl.value.set(sky.u.sunDir.value.x, sky.u.sunDir.value.y, sky.u.sunDir.value.z, on);
+    sky.u.sunGlow.value.copy(col('#ffcf8a', .14 * on * (.3 + .7 * rk)));   // warm round the light only (the sky mask keeps the rest of the night black; HDR: .3 alone turned the night beige)
+    starU.uGl.value.set(sky.u.sunDir.value.x, sky.u.sunDir.value.y, sky.u.sunDir.value.z, on); starU.uLk.value = .35 * ss(T.rise0 + 2, T.end, t);   // the night opens a little round the rising light
     film.atmos.color.copy(FOG0.c).lerp(FOG1.c, .12 * dawn); (film.atmos.colorUp || film.atmos.color).copy(FOG0.u);
     hemi.color.copy(HEMI0.s).lerp(col('#e8c49a'), .45 * dawn); hemi.groundColor.copy(HEMI0.g).lerp(col('#5a4632'), .45 * dawn);     gateGlowM.color.copy(col('#ffc27a', 0));
     film.look.exposure = look0.exposure * 1.1; film.bloomCfg.strength = .07;
@@ -857,8 +893,9 @@ export async function build(W, H, B) {
   }
 
   // ---------------------------------------------------------------- draw
-  function frame(t, shot) { setup(shot, t); S.updateMatrixWorld(true); if (!window.__NOREN) film.render(t); }
-  function draw(ctx, t, shot) { frame(t, shot); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(film.canvas, 0, 0, W, H); ctx.restore(); }
+  function frame(t, shot) { setup(shot, t); S.updateMatrixWorld(true); if (!window.__NOREN) { renderMask(); film.render(t); } }
+  function draw(ctx, t, shot) { frame(t, shot); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(film.canvas, 0, 0, W, H);
+    ctx.globalCompositeOperation = 'multiply'; ctx.imageSmoothingEnabled = true; ctx.drawImage(maskCv, 0, 0, W, H); ctx.globalCompositeOperation = 'source-over'; ctx.restore(); }
   // numbers for the motion-continuity table: camera position/direction, emission (lamps lit, flow front, motes)
   function stats(t, shot) { window.__NOREN = true; try { setup(shot, t); } finally { window.__NOREN = false; }
     const fwd = V(0, 0, -1).applyQuaternion(cam.quaternion); let mk = 0; for (let i = 0; i < NM; i++) mk += motes.geometry.attributes.aK.getX(i);

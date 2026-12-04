@@ -72,7 +72,7 @@ export async function build(W, H, B) {
     atmos: { density: .016, falloff: .085, base: 0, start: 2.5, color: col('#2a3c4c', .62), colorUp: col('#1e2c3a', .5),  max: 1600, scatter: 1, anisotropy: .78, phaseMix: .85 },
     bloom: { strength: .09, radius: 1.1, tint: col('#ffd6a4') },
     dof: { focus: 7, aperture: 2.2, maxCoc: 16 },
-    look: { exposure: 1.78, contrast: 1.0, saturation: 1.04, lift: col('#0b151b'), shadowTint: col('#a6cad2'), highTint: col('#ffe6c4'), vignette: .3, grain: .014, ca: .12 },
+    look: { exposure: 1.78, contrast: 1.0, saturation: 1.04, lift: col('#020305'), shadowTint: col('#a6cad2'), highTint: col('#ffe6c4'), vignette: .3, grain: .014, ca: .12 },
   });
   Object.defineProperty(film, 'frame', { get: () => 0, set: () => {} });   // fixed dither and DOF jitter (no per-frame shimmer)
   film.canvas.style.display = 'none';
@@ -85,7 +85,7 @@ export async function build(W, H, B) {
     float fb(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 4; i++){ s += a * vn(p); p = p * 2.03 + 11.7; a *= .5; } return s; }`;
   // the warm light that is not a three.js light: the door lamps (a baked light map on the ground plane), hand lamps, door spills,
   // the flowing light (segments with a running front), the gate's light (a running front down lane A), the light that rests on him
-  const NS = 24, ND = 10, NP = 6;
+  const NS = 24, ND = 18, NP = 6;
   const LM = { x0: -72, z0: -94, w: 144, d: 138, res: .25 };
   const WU = {
     uLM: { value: null }, uLMb: { value: new THREE.Vector4(LM.x0, LM.z0, LM.w, LM.d) }, uLampsOn: { value: 0 },
@@ -96,13 +96,14 @@ export async function build(W, H, B) {
     uGate: { value: new THREE.Vector4(0, 0, 0, 0) },   // x: intensity, y: front z (lit where z < y), z: pocket k (Sp's shade), w: —
     uGateD: { value: V(-.45, .36, -.82).normalize() },
     uRest: { value: new THREE.Vector4(0, 0, 0, 0) },   // xyz, k
+    uPt: { value: new THREE.Vector4(0, 0, 0, 0) },     // owner #132: the gathered light as a real point light (xyz, k), inverse-square
     uPocket: { value: new THREE.Vector4(-5.7, .6, -20.2, 1.3) },
   };
   const WARM_GLSL = `
     uniform sampler2D uLM; uniform vec4 uLMb; uniform float uLampsOn;
     uniform vec4 uDyn[${ND}]; uniform vec4 uPool[${NP}]; uniform vec4 uPoolN[${NP}];
     uniform vec4 uSegA[${NS}]; uniform vec4 uSegF[${NS}];
-    uniform vec3 uWarm, uFlowC, uGateC, uGateD; uniform vec4 uGate, uRest, uPocket;
+    uniform vec3 uWarm, uFlowC, uGateC, uGateD; uniform vec4 uGate, uRest, uPocket, uPt;
     vec3 warmAt(vec3 P, vec3 N){
       vec3 c = vec3(0.);
       // the door lamps (baked)
@@ -130,6 +131,8 @@ export async function build(W, H, B) {
         float pk = 1. - uGate.z * (1. - smoothstep(.6, 1.8, length(P - uPocket.xyz) / uPocket.w));
         float lane = 1. - smoothstep(3.6, 14., abs(P.x + 4.5)), roof = 1. - step(.7, N.y) * smoothstep(2.0, 2.7, P.y), near = .45 + .55 * exp(-max(P.z + 84., 0.) / 55.);   // it flows down lane A only; never on the roofs
         c += uGateC * uGate.x * run * nl * pk * lane * roof * near; }
+      if (uPt.w > 0.){ vec3 d = uPt.xyz - P; float r2 = dot(d, d); float nl = max(dot(N, d * inversesqrt(max(r2, 1e-4))), 0.) * .9 + .1;
+        c += uFlowC * uPt.w * nl / (1. + r2 * 1.1); }
       // the light that rests on the small man
       if (uRest.w > 0.){ vec3 d = uRest.xyz - P; float r2 = dot(d, d); float nl = max(dot(N, normalize(d + vec3(0., 2.5, 0.))), 0.) * .75 + .25;
         c += uFlowC * uRest.w * nl * exp(-r2 / 2.2); }
@@ -491,7 +494,7 @@ export async function build(W, H, B) {
     g.setAttribute('aS', new THREE.BufferAttribute(new Float32Array(n), 1)); const p = new THREE.Points(g, flameMat(core)); p.frustumCulled = false; p.renderOrder = 5; S.add(p); return p; }
   const NL = LAMPS.length, NDY = 24;   // static door lamps; dynamic flames (hand lamps, the room's lamp, gifts' glows)
   const core = points(NL + NDY, true), halo = points(NL + NDY, false);
-  LAMPS.forEach((L, i) => { for (const p of [core, halo]) p.geometry.attributes.position.setXYZ(i, L.x + L.d.n[0] * -.0, L.y + .06, L.z); core.geometry.attributes.aS.setX(i, .085); halo.geometry.attributes.aS.setX(i, 1.25); });
+  LAMPS.forEach((L, i) => { for (const p of [core, halo]) p.geometry.attributes.position.setXYZ(i, L.x + L.d.n[0] * -.0, L.y + .06, L.z); core.geometry.attributes.aS.setX(i, .085); halo.geometry.attributes.aS.setX(i, .6); });
   const setFlame = (i, pos, k, sc = 1, hs = .95) => { for (const p of [core, halo]) p.geometry.attributes.position.setXYZ(i, pos.x, pos.y, pos.z); core.geometry.attributes.aK.setX(i, k); halo.geometry.attributes.aK.setX(i, k);
     core.geometry.attributes.aS.setX(i, .07 * sc); halo.geometry.attributes.aS.setX(i, hs * sc); };
   // motes: a few, only inside the beams (the doorway beam C1–C2, the gate's light C3–C4, the light on him C5)
@@ -704,7 +707,7 @@ export async function build(W, H, B) {
           float hc = h31(cq + seed + 11.); vec3 cc = hc < .08 ? vec3(1., .74, .5) : hc < .45 ? vec3(.78, .86, 1.) : vec3(1., .98, .95);
           o += cc * (core * (.15 + .85 * m) * gain + bloom + gl) * tw; }
         return o; }
-      float skyF(vec3 d){ float f = mix(mix(.42, .1, smoothstep(.02, .45, d.y)), .5, uLk); float g = max(dot(d, uGl.xyz), 0.); return mix(f, 1., uGl.w * smoothstep(.93, .996, g)); }
+      float skyF(vec3 d){ float f = mix(mix(.42, .1, smoothstep(.02, .45, d.y)), .5, uLk); float g = max(dot(d, uGl.xyz), 0.); return mix(f, 1., uGl.w * smoothstep(.975, .999, g)); }
       void main(){ vec3 d = normalize(vD); if (d.y < -.02) discard; float pix = length(fwidth(d));
         float up = smoothstep(.0, .22, d.y);
         // the Milky Way: a soft band with clumps and a dark dust lane along its middle
@@ -742,7 +745,7 @@ export async function build(W, H, B) {
   const maskM = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: true, uniforms: { uGl: starU.uGl, uLk: starU.uLk },
     vertexShader: 'varying vec3 vD; void main(){ vD = normalize((modelMatrix * vec4(position, 0.)).xyz); gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.); }',
     fragmentShader: `varying vec3 vD; uniform vec4 uGl; uniform float uLk; void main(){ vec3 d = normalize(vD); float f = mix(mix(.42, .1, smoothstep(.02, .45, d.y)), .5, uLk); float g = max(dot(d, uGl.xyz), 0.);
-      f = mix(f, 1., uGl.w * smoothstep(.93, .996, g)); if (d.y < -.02) f = 1.; gl_FragColor = vec4(vec3(f), 1.); }` });
+      f = mix(f, 1., uGl.w * smoothstep(.975, .999, g)); if (d.y < -.02) f = 1.; gl_FragColor = vec4(vec3(f), 1.); }` });
   const maskScene = new THREE.Scene(), maskDome = new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 16), maskM); maskDome.frustumCulled = false; maskScene.add(maskDome);
   const maskCv = document.createElement('canvas'); maskCv.width = Math.round(W / 2); maskCv.height = Math.round(H / 2); const mctx = maskCv.getContext('2d');
   function renderMask() { const hid = [];
@@ -803,10 +806,10 @@ export async function build(W, H, B) {
   // ---------------------------------------------------------------- one frame
   const camTmp = V();
   const DYN = WU.uDyn.value, POOL = WU.uPool.value, POOLN = WU.uPoolN.value;
-  function clearWarm() { for (const d of DYN) d.set(0, 0, 0, 0); for (const p of POOL) p.set(0, 0, 0, 0); for (const s of segs) { s.k = 0; s.front = -1; } WU.uGate.value.set(0, 0, 0, 0); WU.uRest.value.set(0, 0, 0, 0); }
+  function clearWarm() { for (const d of DYN) d.set(0, 0, 0, 0); for (const p of POOL) p.set(0, 0, 0, 0); for (const s of segs) { s.k = 0; s.front = -1; } WU.uGate.value.set(0, 0, 0, 0); WU.uRest.value.set(0, 0, 0, 0); WU.uPt.value.set(0, 0, 0, 0); }
   function pushSegs() { for (let i = 0; i < NS; i++) { const s = segs[i]; if (!s) { WU.uSegF.value[i].set(-1, 1, 0, 1); continue; } WU.uSegA.value[i].set(s.ax, s.az, s.bx, s.bz); WU.uSegF.value[i].set(s.front, s.L, s.k, s.w); } }
   const flames = { n: 0 };
-  function dynFlame(pos, k, sc = 1, hs = .95) { const i = NL + flames.n++; if (flames.n > NDY) return; setFlame(i, pos, k, sc, hs); }
+  function dynFlame(pos, k, sc = 1, hs = .55) { const i = NL + flames.n++; if (flames.n > NDY) return; setFlame(i, pos, k, sc, hs); }
   function setLamp(Lp, pos, power) { Lp.pos.copy(pos); Lp.power = power; }
   const lampOnHand = (F, i, itm, k = 1, lp = null, fogP = .7) => { const h = handW(F.g, i); itm.m.visible = true; itm.m.position.copy(h).add(V(0, .035, 0)); itm.m.rotation.set(0, F.g.rotation.y, 0);
     const fp = h.clone().add(V(0, .085, 0)).addScaledVector(V(0, 0, -1).applyAxisAngle(V(0, 1, 0), F.g.rotation.y), .07); dynFlame(fp, k, 1.1, 1.15); if (lp) setLamp(lp, fp, fogP * k); return fp; };
@@ -817,13 +820,13 @@ export async function build(W, H, B) {
     for (let i = 0; i < NG * 4; i++) gk[i] = 0;
     ROOM.k.value = 0; column.visible = false; colM.uniforms.uK.value = 0; sunCore.visible = sunHalo.visible = false; WU.uGateD.value.set(-.45, .36, -.82).normalize(); sky.u.sunDir.value.set(0, .32, -1).normalize();
     for (let i = 0; i < NM; i++) motes.geometry.attributes.aK.setX(i, 0);
-    WU.uLampsOn.value = 1; clayMesh.visible = true;
+    WU.uLampsOn.value = .5; clayMesh.visible = true;   // owner #132: tighter pools round each lamp (the lane no longer lit wall to wall)
     for (let i = 0; i < NL; i++) { const fl = .92 + .08 * Math.sin(t * 6.1 + i * 1.7) * Math.sin(t * 3.3 + i * .9); core.geometry.attributes.aK.setX(i, fl); halo.geometry.attributes.aK.setX(i, fl); LAMPS[i].boost = 1; }
     // windows: a few lit (steady); doors: shut with the lamp lit inside — a warm line round a few of them
     for (const w of WINS) setGlow(1000 + w.i, w.lit ? .55 + .2 * ((w.i * 37) % 7) / 7 : 0);
     for (const d of DOORS) setGlow(d.i, d.lamp ? (((d.i * 53) % 4 === 0) ? .5 : .16) : 0);
     // look + sky (night)
-    Object.assign(film.look, look0); film.atmos.density = atm0.density; film.atmos.falloff = atm0.falloff; film.bloomCfg.strength = .09; moonL.intensity = 1.5; hemi.intensity = .82;
+    Object.assign(film.look, look0); film.atmos.density = atm0.density * .28; film.atmos.falloff = atm0.falloff; film.atmos.scatter = .4; film.bloomCfg.strength = .06; moonL.intensity = .8; hemi.intensity = .34;   // owner #132: clear, cold night air — the lamps light the alley, not a beige haze
     sky.u.top.value.copy(SKY0.top); sky.u.mid.value.copy(SKY0.mid); sky.u.horizon.value.copy(SKY0.horizon); sky.u.stars.value = SKY0.stars; sky.u.sunGlow.value.copy(col('#ffcf8a', 0)); sky.u.sunColor.value.copy(col('#fff1d0', 0));
     film.atmos.color.copy(FOG0.c); (film.atmos.colorUp || film.atmos.color).copy(FOG0.u); hemi.color.copy(HEMI0.s); hemi.groundColor.copy(HEMI0.g);
     gateGlowM.color.copy(col('#ffc27a', 0)); for (const lf of GATE.leaves) lf.m.rotation.y = 0; for (const k of ['E1', 'E2', 'E3']) EV[k].leaf.rotation.y = -1.3;
@@ -842,7 +845,7 @@ export async function build(W, H, B) {
   }
   function setupA(t) {
     setMoon(-4.5, -12, 30);
-    film.look.exposure = look0.exposure * 1.22; hemi.intensity = 1.0;
+    film.look.exposure = look0.exposure * 1.22; hemi.intensity = .42;
     film.dofCfg.focus = cam.position.distanceTo(WK.g.position) ; film.dofCfg.aperture = 1.6;
     // the walker's lamp: its light goes along the walls with him
     const fp = lampOnHand(WK, 0, wkLamp, 1, L.hand); DYN[0].set(fp.x, fp.y, fp.z, 1.6);
@@ -854,7 +857,7 @@ export async function build(W, H, B) {
     setMoon(-4.5, -38, 22);
     // the three doors: rooms lit, the same warm spill before each, a warm light on the people at each door (from the room behind)
     for (const [k, i] of [['E1', 2], ['E2', 3], ['E3', 4]]) { POOL[i].set(-1.4, 0, EV[k].z, 1.9); POOLN[i].set(-1, 0, 0, 0); }
-    DYN[2].set(-.7, 1.45, E1z, 1.7); DYN[3].set(-.7, 1.45, E2z, 1.7); DYN[4].set(-.7, 1.5, E3z, 1.7);
+    DYN[2].set(-.7, 1.45, E1z, 1.2); DYN[3].set(-.7, 1.45, E2z, 1.2); DYN[4].set(-.7, 1.5, E3z, 1.2);
     setLamp(L.door, V(-.9, 1.4, E1z), .4); setLamp(L.room, V(-.9, 1.4, E2z), .4); setLamp(L.knock, V(-.9, 1.4, E3z), .4);
     STRDOOR.leaf.rotation.y = -1.45 * eio((t - (T.stranger[0] - .2)) / 1.6);
     // the bread and the bowl on their paths (the hands reach for them); the stranger's staff in his hand, its foot on the ground
@@ -865,39 +868,46 @@ export async function build(W, H, B) {
     const tgt = V(-1.8, 1.05, lerp(lerp(E1z, E2z, ss(T.bread[2], T.water[0] + .4, t)), E3z, ss(T.water[2] + .4, T.stranger[0] + .6, t)));
     film.dofCfg.focus = cam.position.distanceTo(tgt); film.dofCfg.aperture = 1.9;
   }
+  // the rising lights: sources = the bearers' lamps (world positions this frame) + the nearest door lamps along the lane ahead
+  const ORBS = BLAMPS.slice(0, 9).map(b => b.i);
+  const G0 = V(-4.5, 6.0, -55.5), G1 = V(-4.5, 10.8, -58.5);
+  function orbs(t) { const src = LB.map(F => F.fp || V(-4.5, 1, -50)).concat(ORBS.map(i => V(LAMPS[i].x, LAMPS[i].y + .12, LAMPS[i].z)));
+    const t0 = T.rise[0] - 3.2, list = []; let arrived = 0;
+    src.forEach((p0, i) => { const ts = t0 + .3 * i + (i % 3) * .12, D = 3.4 + .35 * (i % 4), u = (t - ts) / D;
+      if (u <= 0) { list.push({ p: p0, k: 0 }); return; }
+      const e = eio(u), c1 = V(lerp(p0.x, G0.x, .35), p0.y + 2.6 + .4 * (i % 3), lerp(p0.z, G0.z, .3)), q = p0.clone().lerp(c1, e).lerp(c1.clone().lerp(G0, e), e);
+      const arr = ss(.82, 1, u); arrived += arr; list.push({ p: q, k: ss(0, .15, u) * (1 - arr) }); });
+    const share = arrived / src.length, lift = eio((t - (t0 + .3 * src.length + 3.6)) / (T.end - (t0 + .3 * src.length + 3.6)));
+    return { list, gk: share, lift, G: G0.clone().lerp(G1, lift) }; }
   function setupC(t) {
     setMoon(-4.5, -56, 30);
     // the lamp-bearers' lamps
-    LB.forEach((F, i) => { const fp = lampOnHand(F, 0, lbLamps[i], 1, L.lb[i]); DYN[i].set(fp.x, fp.y, fp.z, 1.25); });
+    LB.forEach((F, i) => { const fp = lampOnHand(F, 0, lbLamps[i], 1, L.lb[i]); DYN[i].set(fp.x, fp.y, fp.z, 1.25); F.fp = fp; });
     // the joined light: each door lamp's light runs to the middle of the lane (near → far), the river runs along it to the far end
     const rz = riverZ(t), fall = 1;
-    river.front = t < T.river[0] ? -1 : clamp(RIVER.z0 - rz, -1, river.L + 3); river.k = 6.0 * ss(T.river[0], T.river[0] + .9, t) * fall * (1 - .35 * ss(T.rise[0], T.rise[1], t)); river.w = 1.5;
+    river.front = t < T.river[0] ? -1 : clamp(RIVER.z0 - rz, -1, river.L + 3); river.k = 3.0 * ss(T.river[0], T.river[0] + .9, t) * fall * (1 - .35 * ss(T.rise[0], T.rise[1], t)); river.w = 1.5;
     BLAMPS.forEach(b => { const tau = (t - b.t0) / 1.15, s = b.s; s.front = tau <= 0 ? -1 : (s.L + 3) * sine(tau); s.k = 4.5 * ss(0, .45, tau); s.w = .85;
       const fl = 1 + .25 * bump(b.t0 - .2, b.t0 + 1.1, t) + .5 * ss(b.t0, b.t0 + 1, t); core.geometry.attributes.aK.setX(b.i, fl); halo.geometry.attributes.aK.setX(b.i, fl); LAMPS[b.i].boost = fl; });
-    // the rise: at the river's far end the gathered light swells and lifts over the roofs like a low sun; a thin trail under it; the lane
-    // is lit warm from it; the sky, the haze and the fill warm toward the golden morning (N180 is a village in a golden land)
-    const rk = eio((t - T.rise[0]) / (T.rise[1] - T.rise[0])), dawn = sine(ss(T.dawn[0], T.dawn[1], t)), on = ss(T.rise[0] - .6, T.rise[0] + 1.4, t);
-    const gp = V(-4.5, lerp(.9, 15.5, rk), RIVER.z1 - 1.5);
-    if (on > 0) { sunCore.visible = sunHalo.visible = true; for (const m of [sunCore, sunHalo]) { m.position.copy(gp); m.quaternion.copy(cam.quaternion); }
-      sunCore.scale.setScalar(lerp(1.4, 3.0, rk) * (.6 + .4 * on)); sunHalo.scale.setScalar(lerp(5, 13, rk) * (.6 + .4 * on));
-      sunCore.material.color.copy(col('#fff2d6', 1.8 * on * (1 + .4 * dawn))); sunHalo.material.color.copy(col('#ffb460', .6 * on * (1 + .5 * dawn)));
-      column.visible = true; colM.uniforms.uK.value = on * (1 - .7 * rk); colM.uniforms.uTop.value = gp.y; }
-    setLamp(L.gate, gp, .22 * on * (1 + .6 * dawn)); setLamp(L.rest, V(-4.5, .6, rz), 1.1 * ss(T.river[0], T.river[0] + 4.2, t) * (1 + .06 * (RIVER.z0 - rz)));   // (eased in, and stronger as it runs away: no brightness peak then dip)   // (less in-scatter: the night stays clear)
-    WU.uRest.value.set(-4.5, .5, RIVER.z1 - 1.5, 3.5 * on * (1 - .5 * rk));
-    WU.uGateD.value.copy(gp).sub(V(-4.5, 0, -50)).normalize(); WU.uGate.value.set(1.15 * on * (.35 + .65 * rk), 80, 0, 0);
-    sky.u.sunDir.value.copy(gp).sub(cam.position).normalize();
-    // (owner 2026-12-04) it rises into the starry night: the sky stays night, warm only round the light; the stars stay
-    sky.u.sunGlow.value.copy(col('#ffcf8a', .14 * on * (.3 + .7 * rk)));   // warm round the light only (the sky mask keeps the rest of the night black; HDR: .3 alone turned the night beige)
-    starU.uGl.value.set(sky.u.sunDir.value.x, sky.u.sunDir.value.y, sky.u.sunDir.value.z, on); starU.uLk.value = .35 * ss(T.rise0 + 2, T.end, t);   // the night opens a little round the rising light
-    film.atmos.color.copy(FOG0.c).lerp(FOG1.c, .12 * dawn); (film.atmos.colorUp || film.atmos.color).copy(FOG0.u);
-    hemi.color.copy(HEMI0.s).lerp(col('#e8c49a'), .45 * dawn); hemi.groundColor.copy(HEMI0.g).lerp(col('#5a4632'), .45 * dawn);     gateGlowM.color.copy(col('#ffc27a', 0));
-    film.look.exposure = look0.exposure * 1.1; film.bloomCfg.strength = .07;
-    film.look.exposure = look0.exposure * (1.1 + .42 * clamp((t - T.rise0) / (T.end - T.rise0)) + .3 * ss(T.rise0 + 2.3, T.rise0 + 6.4, t) + .08 * ss(T.end - 2.6, T.end, t));   // the light grows to the end (brightness never drops at the climax)   // (a strong bloom washed the whole night sky beige)
-    // before the light rises: their backs to us dark against the lamps ahead (little moon from behind), a thinner haze for the river
-    moonL.intensity = .55 * (1 - .4 * dawn); hemi.intensity = .5 + .25 * dawn; film.atmos.density = atm0.density * .45;
-    // motes: a few rising with the light, only inside its trail
-    for (let i = 0; i < 30; i++) { const r = MSEED[i], y = .3 + ((r[0] + t * .07 * (1 + r[3])) % 1) * Math.max(gp.y, .5), a = r[1] * 6.283, rr = Math.sqrt(r[2]) * (.4 + y * .05);
-      moteSet(i, [-4.5 + Math.cos(a) * rr, y, gp.z + Math.sin(a) * rr, on * .8 * ss(.3, 1.2, y) * (1 - ss(gp.y - 2, gp.y, y))]); }
+    // the rise (owner #132 「뒤에서 떠오르는 거야? 3D 위치에서 떠오르는 게 아닌 것 같은」): a light leaves each lamp — the four the people hold
+    // and the door lamps along the lane in front of us — at its world position, rises between the walls (depth-tested, its own point
+    // light on the walls and the ground as it passes), and they gather into one light above the alley in front of the far houses; then
+    // it rises into the stars. No beam from behind the far buildings.
+    const ORB = orbs(t), gk = ORB.gk, Gp = ORB.G;
+    ORB.list.forEach((o, i) => { if (o.k <= .001) return; dynFlame(o.p, 1.4 * o.k, 1.5, .5); DYN[4 + i].set(o.p.x, o.p.y, o.p.z, 1.6 * o.k); });
+    if (gk > 0) { sunCore.visible = sunHalo.visible = true; for (const m of [sunCore, sunHalo]) { m.position.copy(Gp); m.quaternion.copy(cam.quaternion); }
+      sunCore.scale.setScalar(.35 + .75 * gk + .5 * ORB.lift); sunHalo.scale.setScalar(.9 + 1.3 * gk + .6 * ORB.lift + .6 * ss(T.end - 3, T.end, t)); sunCore.material.color.copy(col('#fff2d6', 2.6 * gk)); sunHalo.material.color.copy(col('#ffb460', .5 * gk)); }
+    WU.uPt.value.set(Gp.x, Gp.y, Gp.z, (22 + 22 * ORB.lift + 30 * ss(T.end - 3, T.end, t)) * gk);   // inverse-square: the walls near it, not the whole alley   // it grows as it rises (the climax never dims)
+    setLamp(L.gate, Gp, .12 * gk); setLamp(L.rest, V(-4.5, .6, rz), .35 * ss(T.river[0], T.river[0] + 4.2, t));
+    const dawn = gk, on = gk;
+    sky.u.sunDir.value.copy(Gp).sub(cam.position).normalize();
+    sky.u.sunGlow.value.copy(col('#ffcf8a', .05 * gk));
+    starU.uGl.value.set(sky.u.sunDir.value.x, sky.u.sunDir.value.y, sky.u.sunDir.value.z, gk); starU.uLk.value = 0;
+    film.atmos.color.copy(FOG0.c); (film.atmos.colorUp || film.atmos.color).copy(FOG0.u);
+    hemi.color.copy(HEMI0.s); hemi.groundColor.copy(HEMI0.g); gateGlowM.color.copy(col('#ffc27a', 0));
+    film.look.exposure = look0.exposure * (1.1 + .12 * clamp((t - T.rise0) / (T.end - T.rise0)));   // (no big exposure ramp: it washed the whole alley beige — the light itself grows)   // the light grows to the end (never dims at the climax)
+    moonL.intensity = .7; hemi.intensity = .32; film.atmos.density = atm0.density * .28;
+    for (let i = 0; i < 24; i++) { const r = MSEED[i], u = (r[0] + t * .05 * (1 + r[3])) % 1, a = r[1] * 6.283, rr = .3 + r[2] * 1.4;   // a few motes round the gathered light
+      moteSet(i, [Gp.x + Math.cos(a) * rr, Gp.y - 1.2 + u * 2.4, Gp.z + Math.sin(a) * rr, .5 * gk * bump(0, 1, u)]); }
     // focus: on the lamp-bearers, then deeper into the lane as the light rises
     film.dofCfg.focus = lerp(cam.position.distanceTo(V(-4.5, 1.3, -50)), cam.position.distanceTo(V(-4.5, 6, -70)), ss(T.rise[0], T.rise[0] + 4, t)); film.dofCfg.aperture = 1.6;
   }

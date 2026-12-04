@@ -68,7 +68,7 @@ Pilot.run({ W, H, dur: +(T1 - T0).toFixed(2), fonts: ["600 40px 'Noto Serif KR'"
   init: async () => { await Film.load(); buildText();
     for (const id of IDS) if (!Film.lines[id]) throw new Error('script has no line ' + id);
     B = Object.fromEntries(IDS.map(id => [id, Film.lines[id].at])); B.pc = pieceTimes(); B.END = T1; B.N36 = T1;   // nocturne3d's C2 runs to the block's end
-    SCENES = scenes(); window.__B = B; window.__T0 = T0; window.__shotAt = shotAt;
+    SCENES = scenes(); window.__B = B; window.__principles = { fps: 30, t0: T0, bodies: ['jesus', 'c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'zac'] }; window.__T0 = T0; window.__shotAt = shotAt;
     // round 3 (owner #133): the outdoor part in plain 3D (watercolour-jericho.js kept, unused)
     const M = await import('./jericho3d.js'); TJ = M.beats(B); WJ = await M.build(W, H); window.__WJ = WJ; window.__TJ = TJ;
     GH = await (await import('./gouache-house.js')).build(W, H); window.__GH = GH;

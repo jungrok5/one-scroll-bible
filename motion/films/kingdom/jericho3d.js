@@ -328,13 +328,13 @@ const NOPASS = typeof location !== 'undefined' && /[?&]nopass=1/.test(location.s
 export async function build(W, H) {
   const film = new Film({
     W, H, dur: 1e4, fov: 42, near: .05, far: 4000,
-    atmos: { density: .0005, falloff: .02, base: 0, start: 20, color: col('#cfe2ff', .9), colorUp: col('#bcd4ff', .8), max: 2600, scatter: 1, anisotropy: .7, phaseMix: .8 },
+    atmos: { density: .00006, falloff: .02, base: 0, start: 20, color: col('#cfe2ff', .9), colorUp: col('#bcd4ff', .8), max: 2600, scatter: 1, anisotropy: .7, phaseMix: .8 },
     bloom: { strength: .11, radius: 1.0, tint: col('#fff6e6') },
     // volumetric cumulus: lib3d/cine.js's ray-marched cloud slab (the vendored cinematic-3d engine) — 3D noise cumulus high over Jericho,
     // sunlit white tops, self-shadowing inside (light sampled up the column), blue-grey undersides, soft edges; drifts with wind × t
     cloud: { bottom: 150, top: 380, density: .05, scale: .0034, cover: .62, steps: 48, wind: V(.0045, 0, .0016), litTop: col('#ffffff', 2.4), litBottom: col('#a8badc', .85), shadow: col('#6f84b0', .32) },
     dof: { focus: 14, aperture: 2.2, maxCoc: 16 },
-    look: { exposure: 1.0, contrast: 1.18, saturation: 1.32, lift: col('#000000'), shadowTint: col('#d8e4ff'), highTint: col('#fff6e8'), vignette: .14, grain: .01, ca: .08 },
+    look: { exposure: 1.0, contrast: 1.3, saturation: 1.36, lift: col('#000000'), shadowTint: col('#d8e4ff'), highTint: col('#fff6e8'), vignette: .14, grain: .01, ca: .08 },
   });
   Object.defineProperty(film, 'frame', { get: () => 0, set: () => {} });   // fixed dither (no per-frame shimmer)
   film.canvas.style.display = 'none';
@@ -374,7 +374,7 @@ export async function build(W, H) {
     float fb(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 4; i++){ s += a * vn(p); p = p * 2.03 + 11.7; a *= .5; } return s; }`;
 
   // ---------------------------------------------------------------- land: the road of Jericho, dust, the Moab hills in the haze
-  const groundM = new THREE.MeshStandardMaterial({ color: '#e6cc9c', roughness: 1 });
+  const groundM = new THREE.MeshStandardMaterial({ color: '#cfae7e', roughness: 1 });   // (#137: a less milky dust)
   groundM.onBeforeCompile = sh => {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>', '#include <project_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;\n' + hashGLSL)
@@ -547,7 +547,7 @@ export async function build(W, H) {
     const yaw = new Float64Array(N).fill(Math.PI), dist = new Float64Array(N), Pm = new Float32Array(steps * N * 2), Ym = new Float32Array(steps * N), Dm = new Float32Array(steps * N), Vm = new Float32Array(steps * N);
     let minGap = 1e9, minGapT = 0, minJ = 1e9;
     for (let s = 0; s < steps; s++) { const t = t0 + s * dt, J = jPos(t, T), Jb = jPos(t - .2, T), jvx = (J.x - Jb.x) / .2, jvz = (J.z - Jb.z) / .2;
-      const stop = sst((t - T.cslow[0]) / (T.cslow[1] - T.cslow[0])), Sf = 1 - .96 * stop, jStop = sst((t - T.jw[1] + .8) / 1.2);
+      const stop = sst((t - T.cslow[0]) / (T.cslow[1] - T.cslow[0])), Sf = 1 - stop, jStop = sst((t - T.jw[1] + .8) / 1.2);
       const ax = new Float64Array(N), az = new Float64Array(N);
       for (let i = 0; i < N; i++) { const ri = U[i].rad;
         ax[i] = (.12 * (U[i].cx - px[i]) - vx[i]) / .6; az[i] = (U[i].vp * Sf - vz[i]) / .6;   // walk south at one's own pace, drift back to one's lane
@@ -567,6 +567,7 @@ export async function build(W, H) {
         { const dx = px[i] - TR.x, dz = pz[i] - TR.z, d = Math.hypot(dx, dz) || 1e-4, want = ri + .75 + .6; if (d < want + 1.2) { const tc = 1.2, k = clamp((want + 1.2 - d) / 1.2); ax[i] += dx / d * k * 2.2 + (dx > 0 ? .6 : -.6) * k * Math.sign(vz[i]) * 0; az[i] += dz / d * k * .6; } }
         if (px[i] < -2.9) ax[i] += (-2.9 - px[i]) * 6; if (px[i] > 3.95) ax[i] += (3.95 - px[i]) * 6; }
       for (let i = 0; i < N; i++) { vx[i] += ax[i] * dt; vz[i] += az[i] * dt; const sp = Math.hypot(vx[i], vz[i]), mx = U[i].vp * 1.3; if (sp > mx) { vx[i] *= mx / sp; vz[i] *= mx / sp; }
+        if (stop > .5 && sp < .06) { const k = sp < .006 ? 0 : .6; vx[i] *= k; vz[i] *= k; }   // (#137 meter) once the road has stopped, a man stands — no creeping on standing legs   // (#137 meter) once the road has stopped, a man stands — no creeping on standing legs
         px[i] += vx[i] * dt; pz[i] += vz[i] * dt; const sp2 = Math.min(sp, mx); dist[i] += sp2 * dt;
         if (sp2 > .07) { const target = Math.atan2(-vx[i], -vz[i]); let dy = target - yaw[i]; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); yaw[i] += dy * Math.min(1, dt * 5); }
         const o = s * N + i; Pm[o * 2] = px[i]; Pm[o * 2 + 1] = pz[i]; Ym[o] = yaw[i]; Dm[o] = dist[i]; Vm[o] = sp2; } }
@@ -580,10 +581,10 @@ export async function build(W, H) {
       let dy = M.Y[b] - M.Y[a]; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); const yw = M.Y[a] + dy * k;
       g.position.set(x, 0, z); g.rotation.y = yw;
       // the legs walk the distance actually walked (planted feet); standing still eases to the idle stance
-      const w = P.walk(g, dist / U.vp + U.ph * U.Tg, 0, { T: U.Tg, L: U.vp * U.Tg / 2 }), id = P.idle(t, U.ph, { s: U.s }), kw = ss(.04, .32, sp);
-      const feet = w.feet.map((ft, j) => ({ u: lerp(id.feet[j].u, ft.u, kw), lift: ft.lift * kw, pitch: (ft.pitch || 0) * kw }));
+      const w = P.walk(g, dist / U.vp + U.ph * U.Tg, 0, { T: U.Tg, L: U.vp * U.Tg / 2 }), id = P.idle(t, U.ph, { s: U.s }), kw = ss(.015, .14, sp); U.kw = kw;
+      const feet = w.feet.map(ft => ({ u: ft.u, lift: ft.lift * kw, pitch: (ft.pitch || 0) * kw }));   // (standing: the feet stay where the last step put them, a lifted foot only sets down)
       let head = [0, .06 * Math.sin(t * .7 + U.hd * 9)];
-      if (shot === 'A2') { const dx = J.x - x, dz = J.z - z, d = Math.hypot(dx, dz); if (d < 4.5) { const rel = Math.atan2(Math.sin(Math.atan2(-dx, -dz) - yw), Math.cos(Math.atan2(-dx, -dz) - yw)); head = [.05, clamp(rel, -.9, .9) * stop]; } }
+      if (shot === 'A2') { const dx = J.x - x, dz = J.z - z, d = Math.hypot(dx, dz); if (d < 4.5) { const rel = Math.atan2(Math.sin(Math.atan2(-dx, -dz) - yw), Math.cos(Math.atan2(-dx, -dz) - yw)); head = [.05, clamp(rel, -.9, .9) * stop + .3 * stop * (1 - kw) * Math.sin(t * .9 + U.hd * 9)];   /* (#137) standing, they glance about */ } }
       P.pose(g, { ...w, feet, bob: lerp(id.bob, w.bob, kw), lean: lerp(-.01, w.lean, kw), swing: [w.swing[0] * kw, w.swing[1] * kw], head, breath: id.breath }); });
   }
   S.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
@@ -663,14 +664,16 @@ export async function build(W, H) {
   }
   // Jesus (WB): walks in from under the lens toward the north, eases to a stop, turns to the tree and lifts his head (no gesture)
   const JLEN = JP.distanceTo(JP0), JDIR = JP.clone().sub(JP0).normalize(), JGT = { T: 1.15, L: .56 };
-  function jPos(t, T) { const D = T.jw[1] - T.jw[0], acc = .8, e = Math.max(0, t - T.jw[0]), full = D - acc, tau = e < full ? e : full + acc * (1 - Math.pow(1 - clamp((e - full) / acc), 2)) / 2;
+  // (#137 meter) he is already walking in from far down the road before T.jw[0] (same pace and gait; hidden in the crowd), so he never stands frozen
+  const JPRE = 12;
+  function jPos(t, T) { const D = T.jw[1] - T.jw[0], acc = .8, e = Math.max(-JPRE, t - T.jw[0]), full = D - acc, tau = e < full ? e : full + acc * (1 - Math.pow(1 - clamp((e - full) / acc), 2)) / 2;
     return JP0.clone().addScaledVector(JDIR, Math.min(JLEN, tau * JLEN / (full + acc / 2))); }
   function jesusPose(t, T) {
     const s = jesus.userData.s, D = T.jw[1] - T.jw[0], v = JGT.L / (JGT.T / 2), acc = .8;
     // a gait time that runs at full speed, then eases to rest over the last 0.8 s (planted feet: the body moves with walk().dist)
-    const e = Math.max(0, t - T.jw[0]), full = D - acc, tau = e < full ? e : full + acc * (1 - Math.pow(1 - clamp((e - full) / acc), 2)) / 2;
-    const w = P.walk(jesus, T.jw[0] + tau, T.jw[0], JGT), id = P.idle(t, .2, { s }), stop = sst((t - T.jw[1] + .3) / .8);
-    const dist = Math.min(JLEN, w.dist * (JLEN / Math.max(1e-3, v * (full + acc / 2))));
+    const e = Math.max(-JPRE, t - T.jw[0]), full = D - acc, tau = e < full ? e : full + acc * (1 - Math.pow(1 - clamp((e - full) / acc), 2)) / 2;
+    const w = P.walk(jesus, T.jw[0] + tau, T.jw[0] - JPRE, JGT), id = P.idle(t, .2, { s }), stop = sst((t - T.jw[1] + .3) / .8);
+    const dist = Math.min(JLEN, (w.dist - JPRE * v) * (JLEN / Math.max(1e-3, v * (full + acc / 2))));
     jesus.position.copy(JP0).addScaledVector(JDIR, dist);
     const yWalk = face(JDIR.x, JDIR.z), yTree = un(face(SW.x - JP.x, SW.z - JP.z), yWalk), k = sst((t - T.jturn[0]) / (T.jturn[1] - T.jturn[0]));
     jesus.rotation.y = lerp(yWalk, yTree, k);
@@ -703,12 +706,30 @@ export async function build(W, H) {
     void main(){ vec3 c = texture2D(tIn, vUv).rgb; vec2 dv = (vUv - sun) * (1. / 72.) * .92; vec2 uv = vUv; float a = 0., w = 1.;
       for (int i = 0; i < 72; i++){ uv -= dv; if (uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) break; a += occ(uv) * w; w *= .962; }
       a /= 26.; gl_FragColor = vec4(c + vec3(1., .94, .8) * a * k, 1.); }`, { tIn: { value: null }, tDepth: { value: null }, sun: { value: new THREE.Vector2(.5, .5) }, k: { value: 0 } });
+  const shaftP = FS(`#include <packing>
+    varying vec2 vUv; uniform sampler2D tIn, tDepth, tShadow; uniform mat4 projInv, viewInv, shadowM; uniform vec3 camPos, tree, col, ax, bx; uniform float k, maxD;
+    float lit(vec3 p){ vec4 s = shadowM * vec4(p, 1.); s.xyz /= s.w; if (s.x < 0. || s.x > 1. || s.y < 0. || s.y > 1. || s.z > 1.) return 1.; return step(s.z - .0012, unpackRGBAToDepth(texture2D(tShadow, s.xy))); }
+    void main(){ vec3 c = texture2D(tIn, vUv).rgb; float d = texture2D(tDepth, vUv).r;
+      vec4 vp = projInv * vec4(vUv * 2. - 1., d * 2. - 1., 1.); vp /= vp.w; vec3 wp = (viewInv * vp).xyz, rd = normalize(wp - camPos);
+      float L = min(length(wp - camPos), maxD), dt = L / 44., j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453), acc = 0.;
+      for (int i = 0; i < 44; i++){ vec3 p = camPos + rd * ((float(i) + j) * dt);
+        float reg = smoothstep(7.8, 5.2, p.y) * smoothstep(-.2, .5, p.y) * smoothstep(9.5, 5.5, length(p.xz - tree.xz)); if (reg < .01) continue;
+        if (lit(p) < .5) continue;
+        float o = (4. - lit(p + ax) - lit(p - ax) - lit(p + bx) - lit(p - bx)) * .25; acc += reg * o * dt; }
+      vec3 Ls = col * acc * k; gl_FragColor = vec4(1. - (1. - c) * (1. - clamp(Ls, 0., 1.)), 1.); }`, { tIn: { value: null }, tDepth: { value: null }, tShadow: { value: null }, projInv: { value: new THREE.Matrix4() }, viewInv: { value: new THREE.Matrix4() }, shadowM: { value: new THREE.Matrix4() },
+      camPos: { value: V() }, tree: { value: TR.clone() }, col: { value: V(1.0, .96, .86) }, ax: { value: V() }, bx: { value: V() }, k: { value: 0 }, maxD: { value: 34 } });
+  const rtS = new THREE.WebGLRenderTarget(film.w, film.h, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false });
+  let SHAFT_K = 0;
   function renderAll(t, raysK = 0) {
     if (window.__NOREN) return;
     R.setRenderTarget = (tg, ...a) => realSRT(tg === null ? rtA : tg, ...a);
     try { film.render(t); } finally { R.setRenderTarget = realSRT; }
     const sp = cam.position.clone().addScaledVector(SUN, 900).project(cam);
-    raysP.u.tIn.value = rtA.texture; raysP.u.tDepth.value = film.sceneRT.depthTexture; raysP.u.sun.value.set((sp.x + 1) / 2, (sp.y + 1) / 2); raysP.u.k.value = sp.z < 1 ? raysK : 0;
+    if (SHAFT_K > .001 && sunL.shadow.map) { const U = shaftP.u; U.tIn.value = rtA.texture; U.tDepth.value = film.sceneRT.depthTexture; U.tShadow.value = sunL.shadow.map.texture;
+      U.projInv.value.copy(cam.projectionMatrixInverse); U.viewInv.value.copy(cam.matrixWorld); U.shadowM.value.copy(sunL.shadow.matrix); U.camPos.value.copy(cam.position);
+      const a0 = V(0, 1, 0).cross(SUN).normalize(), b0 = SUN.clone().cross(a0).normalize(); U.ax.value.copy(a0).multiplyScalar(.5); U.bx.value.copy(b0).multiplyScalar(.5); U.k.value = SHAFT_K;
+      realSRT(rtS); R.render(shaftP.sc, ocam); raysP.u.tIn.value = rtS.texture; } else raysP.u.tIn.value = rtA.texture;
+    if (false) raysP.u.tIn.value = rtA.texture; raysP.u.tDepth.value = film.sceneRT.depthTexture; raysP.u.sun.value.set((sp.x + 1) / 2, (sp.y + 1) / 2); raysP.u.k.value = sp.z < 1 ? raysK : 0;
     realSRT(null); R.render(raysP.sc, ocam);
   }
 
@@ -732,7 +753,8 @@ export async function build(W, H) {
     // the focus: the wall's shadows → the crown → him (WA); the man in the road (WB)
     const fA = c.pos.distanceTo(V(5.45, 1.2, -11)), fB = c.pos.distanceTo(SW), fk = ss(T.a1[0] + 2.5, T.k1 + 1.5, t);
     film.dofCfg.focus = wa ? lerp(fA, fB, fk) : c.pos.distanceTo(JP.clone().setY(1)); film.dofCfg.aperture = wa ? 2.4 : 1.8;
-    film.look.exposure = .9;
+    film.look.exposure = .88;
+    SHAFT_K = window.__NOSHAFT ? 0 : (wa ? .08 * sst((t - T.k1 + 1.8) / 2.2) : .1);   // (#137) the shafts while he sits in the tree
     renderAll(t, 0);
     return c;
   }
@@ -765,18 +787,37 @@ export async function build(W, H) {
     g.addColorStop(0, 'rgba(255,248,224,1)'); g.addColorStop(.12, 'rgba(255,230,170,.7)'); g.addColorStop(1, 'rgba(255,210,140,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
     x.globalCompositeOperation = 'lighter'; for (const a of [0, Math.PI / 2]) { x.save(); x.translate(64, 64); x.rotate(a + .3); const h = x.createLinearGradient(-64, 0, 64, 0); h.addColorStop(0, 'rgba(255,220,160,0)'); h.addColorStop(.5, 'rgba(255,236,190,.8)'); h.addColorStop(1, 'rgba(255,220,160,0)'); x.fillStyle = h; x.fillRect(-64, -1.5, 128, 3); x.restore(); } return c; })();
   const lpCanvas = document.createElement('canvas'); lpCanvas.width = W; lpCanvas.height = H; const LPA = LPM.LightPass.create(lpCanvas, { preserve: true });
+  // motion-meter opt-in (motion/films/motion-meter.mjs): Jesus and the six people nearest his stop, as drawn (screen px)
+  // measured through one fixed camera beside the road (the shots' own dolly/tilt is a camera move, not body motion; the meter's 2-D cam can't undo a perspective move)
+  const MCAM = new THREE.PerspectiveCamera(100, W / H, .1, 400); MCAM.position.set(30, 9, -20); MCAM.lookAt(1, 0, -20); MCAM.updateMatrixWorld(true);
+  // (WB's camera barely moves — 0.35 m — so it is measured through its own lens)
+  let PCAM = MCAM; const prj = v => { const q = v.clone().project(PCAM); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H]; };
+  const wpos = o => o.getWorldPosition(V());
+  let NEAR6 = null, CAM2 = null, REF = {}, MCAM2 = null;
+  function probeBodies(shot, T) { const f = window.__probeFrame; if (!f) return;
+    // the six people nearest his stop when he stops — from the simulation (the same in every worker)
+    if (!NEAR6) { const M = simulate(T), st = Math.round((T.jw[1] - M.t0) / M.dt) * M.N; NEAR6 = THRONG.map((g, i) => [i, Math.hypot(M.P[(st + i) * 2] - JP.x, M.P[(st + i) * 2 + 1] - JP.z)]).sort((a, b) => a[1] - b[1]).slice(0, 6).map(a => a[0]);
+      NEAR6.forEach((i, k) => { REF['c' + k] = V(M.P[(st + i) * 2], 0, M.P[(st + i) * 2 + 1]); }); REF.jesus = JP; }
+    const rec = (id, g, pc) => { if (!g.visible) return; PCAM = pc; CAM2 = null; const fpx = H / 2 / Math.tan(pc.fov * Math.PI / 360); g.updateMatrixWorld(true); const U = g.userData, gp = prj(g.position), hp = prj(U.neck.localToWorld(V(0, .26 * U.s, .06 * U.s)));
+      const feet = U.legs.map(L => prj(wpos(L.foot))), hands = U.arms.map(A => prj(wpos(A.hand)));
+      f[id] = { x: gp[0], y: gp[1], h: 1.7 * U.s * fpx / g.position.distanceTo(pc.position), head: hp,   /* h: the body's true height at its distance (the high lens foreshortens it) */ feet, hands, shot, layers: 1 }; if (g.userData.kw != null) f[id].walk = g.userData.kw; if (CAM2) f[id].cam = CAM2; };
+    if (!MCAM2) { const c = camAt(T.a2[0] + 2, T); MCAM2 = new THREE.PerspectiveCamera(c.fov, W / H, .1, 400); MCAM2.position.copy(c.pos); MCAM2.lookAt(c.look); MCAM2.updateProjectionMatrix(); MCAM2.updateMatrixWorld(true); }
+    const pc = shot === 'A2' ? MCAM2 : MCAM; PCAM = pc;   // (WB measured through a locked-off copy of its own lens: its 0.35 m drift is a camera move, not body motion)
+    // WB's slow 0.35 m drift as the meter's 2-D camera: the road's ground plane at his stop, translated and scaled
+    const cam2 = id => { if (shot !== 'A2') return null; const R0 = REF[id], o = prj(R0), e = prj(R0.clone().add(V(1, 0, 0))); return [o[0], o[1], Math.hypot(e[0] - o[0], e[1] - o[1]) / 300]; };   // (each body anchored at a fixed ground point beside it: no parallax)
+    rec('jesus', jesus, pc); NEAR6.forEach((i, k) => rec('c' + k, THRONG[i], pc)); }
   function draw(ctx, t, T) {
-    const c = frame(t, T);
+    const c = frame(t, T); probeBodies(c.shot, T);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
     { const sp = cam.position.clone().addScaledVector(SUN, 900).project(cam), fw = V(0, 0, -1).applyQuaternion(cam.quaternion), kS = ss(.05, .4, fw.dot(SUN)), behind = false, sun = kS > 0 ? [(sp.x + 1) / 2, (1 - sp.y) / 2] : [.15, -.8];
       const plan = { sun: behind ? [.1, -.6] : sun, color: [1.0, .97, .9], auto: { amount: (c.shot === 'A1' ? .55 : .0) * kS, threshold: [.62, .92], pale: .45, decay: .965, length: .9 },
-        haze: .025, occlusion: .65, shade: .05, halo: { size: .14, gain: .08 * kS }, grade: { warm: .04, lift: 0, contrast: 1.02, saturation: 1.03, vignette: 0, exposure: 1.0 }, beams: [], pools: [] };
+        haze: 0, occlusion: .65, shade: .08, halo: { size: .14, gain: .08 * kS }, grade: { warm: .04, lift: 0, contrast: 1.02, saturation: 1.03, vignette: 0, exposure: 1.0 }, beams: [], pools: [] };
       if (c.shot === 'A2') { const jq = jesus.position.clone().add(V(0, .9, 0)).project(cam), j = [(jq.x + 1) / 2, (1 - jq.y) / 2];
         // the look-down: three beams from the leaves at the upper left (the sun's side, west), widening to the road; a pool round him
         plan.beams = [{ from: [.04, .02], to: [j[0] + .02, j[1] + .06], width: [.02, .16], gain: .26, soft: .8, shimmer: .12, drift: .2 },
           { from: [.2, -.02], to: [j[0] + .2, j[1] + .02], width: [.015, .11], gain: .18, soft: .8, shimmer: .15, drift: .25 },
           { from: [-.05, .2], to: [j[0] - .14, j[1] + .2], width: [.012, .09], gain: .14, soft: .85, shimmer: .1, drift: .2 }];
-        plan.pools = [{ at: [j[0], j[1] + .04], radius: [.16, .07], gain: .16, soft: .9, warmth: .3 }]; }
+        plan.beams.forEach(bm => bm.gain *= .55); plan.pools = [{ at: [j[0], j[1] + .04], radius: [.14, .06], gain: .1, soft: .9, warmth: .2 }]; }
       LPA.frame = Math.round(t * 30) % 64; LPA.draw(film.canvas, plan, t); ctx.drawImage(lpCanvas, 0, 0, W, H); }
     const sunS = project(c.pos.clone().addScaledVector(SUN, 900)), k = moteK(t, T, c.shot);
     const to = c.shot === 'A1' ? project(zac.position.clone().add(V(0, 1.0 * zs, 0))) : project(jesus.position.clone().add(V(0, 1.2, 0)));
@@ -811,5 +852,5 @@ export async function build(W, H) {
       prev = d; prevF = fw; }
     for (const k of Object.keys(out)) if (typeof out[k] === 'number') out[k] = +out[k].toFixed(3); return out; }
   S.updateMatrixWorld(true);
-  return { film, draw, beats, probe, moteCount, joints, climbCheck, dbg: { crowd, zac, jesus, SW, JP, n1, dH, camAt, climbState, applyBody, TREE, TR, kept, cA } };
+  return { film, draw, beats, probe, moteCount, joints, climbCheck, dbg: { THRONG, near: () => NEAR6, crowd, zac, jesus, SW, JP, n1, dH, camAt, climbState, applyBody, TREE, TR, kept, cA } };
 }

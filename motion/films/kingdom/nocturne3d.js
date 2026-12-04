@@ -111,7 +111,7 @@ export async function build(W, H, B) {
     atmos: { density: .016, falloff: .085, base: 0, start: 2.5, color: col('#2a3c4c', .62), colorUp: col('#1e2c3a', .5), max: 1600, scatter: 1, anisotropy: .78, phaseMix: .85 },
     bloom: { strength: .09, radius: 1.1, tint: col('#ffd6a4') },
     dof: { focus: 7, aperture: 2.2, maxCoc: 16 },
-    look: { exposure: 1.78, contrast: 1.0, saturation: 1.04, lift: col('#0b151b'), shadowTint: col('#a6cad2'), highTint: col('#ffe6c4'), vignette: .3, grain: .014, ca: .12 },
+    look: { exposure: 1.78, contrast: 1.0, saturation: 1.04, lift: col('#020305'), shadowTint: col('#a6cad2'), highTint: col('#ffe6c4'), vignette: .3, grain: .014, ca: .12 },
   });
   Object.defineProperty(film, 'frame', { get: () => 0, set: () => {} });   // fixed dither and DOF jitter (no per-frame shimmer)
   film.canvas.style.display = 'none';
@@ -160,7 +160,7 @@ export async function build(W, H, B) {
       for (int i = 0; i < ${NS}; i++){ vec4 sf = uSegF[i]; if (sf.z <= 0.) continue; vec4 sa = uSegA[i];
         vec2 a = sa.xy, ab = sa.zw - sa.xy; float L = max(sf.y, 1e-3); vec2 dir = ab / L;
         float u = clamp(dot(P.xz - a, dir), -1., L + 1.); float d = length(P.xz - a - dir * clamp(u, 0., L));
-        float lit = smoothstep(sf.x + .4, sf.x - 3.2, u), hx = (u - sf.x + 1.) / 1.8, head = exp(-hx * hx) * step(.05, sf.x) * step(sf.x, L - .05);
+        float lit = smoothstep(sf.x + .4, sf.x - 3.2, u), hx = (u - sf.x + 1.) / 1.8, head = exp(-hx * hx) * smoothstep(0., .8, sf.x) * smoothstep(L + 1.6, L - .2, sf.x);   /* (#137) the head fades in and out at the ends — it used to snap */
         float trail = .38 + .62 * exp(-max(sf.x - u, 0.) / 11.);   // a bright running head, a gentler warm trail behind it
         f = max(f, exp(-d * d / (sf.w * sf.w)) * (lit * trail + 1.1 * head) * sf.z); }
       c += uFlowC * f * exp(-max(P.y, 0.) / 1.25) * (N.y > .5 ? 1. : .6);
@@ -213,7 +213,8 @@ export async function build(W, H, B) {
   const std = (hex, tex = 'plain', o = {}) => patch(new THREE.MeshStandardMaterial({ color: hex, roughness: .95, metalness: 0, ...o }), tex);
 
   // ---------------------------------------------------------------- light: the moon (cheated per shot to keep the faces lit) + sky
-  const sky = K.sky(film, { top: col('#14222f', .62), mid: col('#1e3040', .72), horizon: col('#34505e', .9), stars: .5 });
+  // owner #137: the night of nocturne25.js (Matthew 25, approved) — a clear, near-black winter sky; the stars are a post pass (below)
+  const sky = K.sky(film, { top: col('#000102', .3), mid: col('#03060d', .5), horizon: col('#0b1626', .8), stars: 0 });
   const hemi = new THREE.HemisphereLight(col('#4e6a80'), col('#22282c'), .82); S.add(hemi);
   const MOON = V(.45, .75, .48).normalize();
   const moonL = new THREE.DirectionalLight(col('#8ab2d0'), 1.5); moonL.castShadow = true; moonL.shadow.mapSize.set(4096, 4096);
@@ -826,7 +827,7 @@ export async function build(W, H, B) {
     const g = new THREE.Group(), mk = (geo, m, p = g) => { const o = new THREE.Mesh(geo, m); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
     const palm = mk(K.roundedBox(.092 * s, .03 * s, .082 * s, .012 * s, 2), skin); palm.position.set(.046 * s, 0, 0);
     mk(new THREE.SphereGeometry(.03 * s, 10, 8), skin).scale.set(1.3, .75, 1.25);   // the heel of the hand / wrist
-    const sl = mk(new THREE.CylinderGeometry(.036 * s, .046 * s, sleeveLen * s, 12, 1, false), sleeve);   // (round 2b: thinner — the fat sleeves read as pipes) sl.rotation.z = Math.PI / 2; sl.position.set(-sleeveLen * s / 2 - .01 * s, .004 * s, 0);
+    const sl = mk(new THREE.CylinderGeometry(.036 * s, .046 * s, sleeveLen * s, 12, 1, false), sleeve); sl.rotation.z = Math.PI / 2; sl.position.set(-sleeveLen * s / 2 - .01 * s, .004 * s, 0);   // (round 2b: thinner — the fat sleeves read as pipes)
     const F = [];
     const LEN = [[.044, .028, .022], [.048, .031, .024], [.046, .029, .023], [.036, .023, .019]], ZS = [.027, .009, -.009, -.026];   // index … little (index on the thumb side)
     for (let f = 0; f < 4; f++) { let parent = g, x = .09 * s - (f === 3 ? .006 * s : 0); const joints = [];
@@ -862,16 +863,16 @@ export async function build(W, H, B) {
   const half = new THREE.Mesh(new THREE.SphereGeometry(.075, 20, 12, 0, Math.PI), std('#b0763c')); half.scale.set(1, .38, 1); half.castShadow = true; half.visible = false; S.add(half);
   const M1p = V(.14, 1.08, 1.22), M2p = V(.2, 1.0, 1.32);   // where the two handovers meet (in the door's light)
   function setupC0(t) {
-    setMoon(-6, -26, 52); film.look.exposure = look0.exposure * 1.35;
+    setMoon(-6, -26, 52); film.look.exposure = look0.exposure * 1.08;
     const lit = ss(T.lit[0], T.lit[1], t); ZLEAF.m.rotation.y = .85;   // the door half open (the lamp shows through it)
     ROOM.k.value = .3 + 2.4 * lit; setLamp(L.room, ROOM.pos.clone().add(V(0, .1, 0)), .2 + 1.3 * lit); dynFlame(V(0.0, .83, -3.0), .15 + .95 * lit, 1.2, 1.2);
     doorSpot.intensity = 4 + 30 * lit; setLamp(L.door, V(0, 1.0, .35), .2 + 1.0 * lit); POOL[0].set(0, 0, .2, .3 + .8 * lit); POOLN[0].set(0, 1, 0, 0);
     film.dofCfg.focus = cam.position.distanceTo(V(0, 1, -.3)); film.dofCfg.aperture = 3.4; film.dofCfg.maxCoc = 30;
   }
   function setupCB(t) {
-    setMoon(2, 0, 30); film.look.exposure = look0.exposure * 1.15; ZLEAF.m.rotation.y = 1.25;
+    setMoon(2, 0, 30); film.look.exposure = look0.exposure * 1.05; ZLEAF.m.rotation.y = 1.25;
     ROOM.k.value = 3.6; setLamp(L.room, ROOM.pos.clone().add(V(0, .1, 0)), 1.0); dynFlame(V(0, .83, -3.0), 1.2, 1.2, 1.2);
-    doorSpot.intensity = 120; setLamp(L.door, V(0, 1.1, -.2), .6); POOL[0].set(0, 0, .2, 2.0); POOLN[0].set(0, 1, 0, 0); hemi.intensity = .55;
+    doorSpot.intensity = 120; setLamp(L.door, V(0, 1.1, -.2), .6); POOL[0].set(0, 0, .2, 2.0); POOLN[0].set(0, 1, 0, 0);
     // hand A (Zacchaeus' sleeve) from the left with the loaf on the palm; hand B (cupped) from the right takes it; then B tears it and
     // gives half down to a small hand C rising from below. The bread is on one palm at every moment; at the meet both hands touch it.
     const a1 = sine((t - T.hb1[0]) / (T.hb1[1] - T.hb1[0])), a2 = sine((t - T.hb1[1]) / (T.hb1[2] - T.hb1[1]));
@@ -896,7 +897,7 @@ export async function build(W, H, B) {
     moteBeam(0, 30, (r) => { const u = (r[0] + t * .011 * (1 + r[3])) % 1, z = .3 + u * 2.4, sp = .25 + z * .18, x = (r[1] - .5) * 2 * sp, y = .5 + r[2] * 1.3; return [x, y, z, Math.exp(-x * x / (sp * sp * .5)) * .8 * ss(0, .1, u) * (1 - ss(.85, 1, u))]; });
   }
   function setupCA(t) {
-    setMoon(2, 0, 30); film.look.exposure = look0.exposure * 1.3; ZLEAF.m.rotation.y = 1.25;
+    setMoon(2, 0, 30); film.look.exposure = look0.exposure * 1.08; ZLEAF.m.rotation.y = 1.25;
     { const fp = lampOnHand(ZA, 0, it.zlamp, 1.25, L.hand); DYN[0].set(fp.x, fp.y, fp.z, 2.6); }   // the lamp in his left hand (the only light moving in the alley)
     const op = ss(T.open[0], T.open[1], t); KNOCK.leaf.rotation.y = knockLeaf(t);
     knockSpot.intensity = 150 * op; setLamp(L.knock, V(6.1, 1.1, -3.4), 3.8 * op); POOL[1].set(5.85, 0, -3.5, 2.4 * op); POOLN[1].set(-1, 0, 0, 0);
@@ -951,6 +952,87 @@ export async function build(W, H, B) {
     gouache.u.tIn.value = rtA.texture; gouache.u.uG.value = uG; realSRT(null); R.render(gouache.sc, ocam);
   }
 
+  // ---- the night sky's stars and the sky-darkening mask: copied from nocturne25.js (owner #130/#137), drawn over the finished frame
+  const MWN = V(-.055, -.63, -.69).normalize();      // the band's great circle runs diagonally over the north sky
+  const starU = { uT: { value: 0 }, uMa: { value: V(0, 1, 0) }, uMb: { value: V(0, 1, 0) }, uMp: { value: 0 }, uMk: { value: 0 }, uN: { value: MWN }, uK: { value: 1 }, uGl: { value: new THREE.Vector4(0, 1, 0, 0) }, uLk: { value: 0 } };
+  const starM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, side: THREE.BackSide, uniforms: { ...starU, uMode: { value: 0 } }, fog: false,
+    vertexShader: 'varying vec3 vD; void main(){ vD = normalize((modelMatrix * vec4(position, 0.)).xyz); gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.); }',
+    fragmentShader: `varying vec3 vD; uniform float uT, uMp, uMk, uK, uLk, uMode; uniform vec3 uMa, uMb, uN; uniform vec4 uGl;
+      float h31(vec3 p){ p = fract(p * .1031); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
+      vec3 h33(vec3 p){ return vec3(h31(p), h31(p + 17.1), h31(p + 41.7)); }
+      float vn3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+        return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
+      float fb3(vec3 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++){ s += a * vn3(p); p = p * 2.07 + 3.1; a *= .5; } return s; }
+      // owner #130 「겨울 밤하늘 … 별이 너무 일관되게 퍼져 있어서 단조롭네」: a natural field — magnitudes spread (most tiny and dim, a handful
+      // bright with a soft bloom and a faint 4-point glint), colours (blue-white, white, a few warm orange), clustered by a density field
+      // (the Milky Way, loose groups, empty dark patches), each star its own twinkle (bright ones steady, low ones more)
+      vec3 starL(vec3 d, float S, float dens, float pix, float seed, float magP, float gain, float glint){ vec3 q = d * S; vec3 o = vec3(0.);
+        vec3 t1 = normalize(cross(d, vec3(0., 1., 0.) + vec3(1e-4))), t2 = cross(t1, d);
+        for (int k = 0; k < 2; k++){ vec3 cq = floor(q + float(k) * .5); vec3 hv = h33(cq + seed); if (hv.x > dens) continue;
+          vec3 sp = (cq + .3 + .4 * h33(cq + seed + 7.)) - float(k) * .5; /* kept off the cell edges: a star cut by its cell read as a dash */ vec3 ov = (q - sp) / S; float dist = length(ov);
+          float m = pow(h31(cq + seed + 3.), magP);                      // magnitude: mostly faint
+          float r = max(pix * (1. + 1.2 * m * glint), .00022);
+          float alt = clamp(normalize(sp).y, 0., 1.);
+          float twA = (.06 + .3 * hv.z) * (1. - .75 * m) * (1. + 1.6 * (1. - smoothstep(.08, .4, alt)));   // bright steadier, low ones more
+          float tw = 1. - twA * (.5 + .5 * sin(uT * (.7 + 3.8 * hv.y) + 61. * hv.z)) * (.6 + .4 * sin(uT * (2.9 + 2.2 * hv.x) + 17. * hv.y));
+          float core = exp(-dist * dist / (r * r)) * (pix * 1.1 / r);
+          float bloom = glint * m * m * exp(-dist * dist / (r * r * 6.)) * .07;
+          float a = abs(dot(ov, t1)), bq = abs(dot(ov, t2)), gl = glint * m * m * m * (exp(-a / (pix * 7.)) * exp(-bq * bq / (pix * pix * .6)) + exp(-bq / (pix * 7.)) * exp(-a * a / (pix * pix * .6))) * .14;
+          float hc = h31(cq + seed + 11.); vec3 cc = hc < .08 ? vec3(1., .74, .5) : hc < .45 ? vec3(.78, .86, 1.) : vec3(1., .98, .95);
+          o += cc * (core * (.15 + .85 * m) * gain + bloom + gl) * tw; }
+        return o; }
+      float skyF(vec3 d){ float f = mix(mix(.42, .1, smoothstep(.02, .45, d.y)), .5, uLk); float g = max(dot(d, uGl.xyz), 0.); return mix(f, 1., uGl.w * smoothstep(.975, .999, g)); }
+      void main(){ vec3 d = normalize(vD); if (d.y < -.02) discard; float pix = length(fwidth(d));
+        float up = smoothstep(.0, .22, d.y);
+        // the Milky Way: a soft band with clumps and a dark dust lane along its middle
+        float b = dot(d, uN), band = exp(-b * b / .028), core = exp(-b * b / .006);
+        float n = fb3(d * 6.), n2 = fb3(d * 17. + 5.), lane = 1. - .55 * exp(-pow((b - .02 + .03 * (n2 - .5)) / .03, 2.)) * smoothstep(.4, .7, n);
+        vec3 mw = vec3(.6, .67, .84) * band * (.3 + .7 * n) * lane * .13 + vec3(.92, .84, .72) * core * smoothstep(.4, .75, n2) * .07;
+        // stars: two layers; more inside the band
+        // where stars are: the Milky Way, loose groups, and dark empty patches between (a slow density field)
+        float cl = fb3(d * 3.2 + 2.), cl2 = fb3(d * 9. + 11.), field = smoothstep(.36, .72, cl) * (.55 + .9 * smoothstep(.45, .7, cl2)) + 1.4 * band;
+        vec3 st = starL(d, 420., .03 * field, pix, 1., 3., .28, 0.)          // the faint many
+                + starL(d, 220., .012 * (.4 + field), pix, 5., 2.2, .7, .4)    // the middle
+                + starL(d, 64., .006 * (.6 + .6 * field), pix, 9., 1.6, 1.1, 1.); // a handful of bright ones (soft bloom, faint glint)
+        float haze = smoothstep(.04, .3, d.y);   // near the roofline the stars fade into the haze
+        // owner 「별이 왜 이렇게 흐릿해?」: the stars were blurred by the depth of field (the sky is at infinity) and dimmed by the sky mask.
+        // Mode 0 (inside the 3D render, under DOF/bloom/grade): the Milky Way glow only. Mode 1 (a separate pass, added over the finished
+        // frame, occluded by the roofs through the depth buffer): the stars and the shooting stars, crisp 1–2 px pinpoints, display values.
+        if (uMode < .5){ gl_FragColor = vec4(mw * up * .6 * uK / skyF(d), 1.); return; }
+        vec3 c = st * haze * 3.;
+        // near the risen light the sky is warm and the faint stars give way (the bright ones stay)
+        float g = max(dot(d, uGl.xyz), 0.); c *= 1. - .6 * uGl.w * smoothstep(.93, .995, g);
+        // the shooting star: a thin arc from a to the head, fading to its tail
+        if (uMk > 0.){ vec3 nm = normalize(cross(uMa, uMb)); float off = abs(dot(d, nm)); float A = acos(clamp(dot(uMa, uMb), -1., 1.));
+          vec3 dp = normalize(d - nm * dot(d, nm)); float s = atan(dot(cross(uMa, dp), nm), dot(uMa, dp)) / A;
+          float tail = .42, k = smoothstep(uMp - tail, uMp, s) * step(s, uMp) * step(0., s); float w = max(pix * 1.2, .0003);
+          c += vec3(1., .95, .88) * exp(-off * off / (w * w)) * k * k * uMk * 1.6 * (pix * 1.2 / w); }
+        gl_FragColor = vec4(min(c * uK, vec3(1.4)), 1.); }` });
+  const starDome = null;   // (the in-render Milky Way glow of nocturne25 is not used here)
+  // the sky alone is darkened (owner #130 「겨울 밤하늘 … 아주 깊고 까맣고」) — the grade's lift and the haze set a grey floor over the
+  // whole frame, and lowering them darkened the alley too. So: a cheap mask pass (every surface white, the sky = skyF) is multiplied
+  // over the finished frame; the alley, the doors and the lamps are untouched.
+  const whiteM = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, fog: false });
+  const starM2 = new THREE.ShaderMaterial({ depthWrite: false, depthTest: true, side: THREE.BackSide, uniforms: { ...starU, uMode: { value: 1 } }, vertexShader: starM.vertexShader, fragmentShader: starM.fragmentShader });
+  const starScene = new THREE.Scene(), starDome2 = new THREE.Mesh(new THREE.SphereGeometry(1500, 48, 24), starM2); starDome2.frustumCulled = false; starScene.add(starDome2);
+  const starCv = document.createElement('canvas'); starCv.width = W; starCv.height = H; const sctx = starCv.getContext('2d');
+  const maskM = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: true, uniforms: { uGl: starU.uGl, uLk: starU.uLk },
+    vertexShader: 'varying vec3 vD; void main(){ vD = normalize((modelMatrix * vec4(position, 0.)).xyz); gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.); }',
+    fragmentShader: `varying vec3 vD; uniform vec4 uGl; uniform float uLk; void main(){ vec3 d = normalize(vD); float f = mix(mix(.42, .1, smoothstep(.02, .45, d.y)), .5, uLk); float g = max(dot(d, uGl.xyz), 0.);
+      f = mix(f, 1., uGl.w * smoothstep(.975, .999, g)); if (d.y < -.02) f = 1.; gl_FragColor = vec4(vec3(f), 1.); }` });
+  const maskScene = new THREE.Scene(), maskDome = new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 16), maskM); maskDome.frustumCulled = false; maskScene.add(maskDome);
+  const maskCv = document.createElement('canvas'); maskCv.width = Math.round(W / 2); maskCv.height = Math.round(H / 2); const mctx = maskCv.getContext('2d');
+  function renderMask() { const hid = [];
+    S.traverse(o => { if (!o.visible || o === S) return; const m = o.material; if (o === sky.mesh || o === starDome || o.isPoints || (m && !Array.isArray(m) && (m.transparent || m.blending === THREE.AdditiveBlending))) { hid.push(o); o.visible = false; } });
+    const oc = R.getClearColor(new THREE.Color()), oa = R.getClearAlpha(), ac = R.autoClear, se = R.shadowMap.enabled;
+    R.shadowMap.enabled = false; R.setRenderTarget(null); R.setClearColor(0xffffff, 1); R.autoClear = true; S.overrideMaterial = whiteM; R.render(S, cam);
+    S.overrideMaterial = null; maskDome.position.copy(cam.position); maskDome.updateMatrixWorld(); R.autoClear = false; R.render(maskScene, cam);
+    mctx.clearRect(0, 0, maskCv.width, maskCv.height); mctx.drawImage(film.canvas, 0, 0, maskCv.width, maskCv.height);
+    // the stars: same depth (roofs and walls occlude them), colour cleared to black, drawn sharp at full size
+    R.setClearColor(0x000000, 1); R.clear(true, false, false); starDome2.position.copy(cam.position); starDome2.updateMatrixWorld(); R.render(starScene, cam);
+    sctx.clearRect(0, 0, W, H); sctx.drawImage(film.canvas, 0, 0, W, H);
+    R.autoClear = ac; R.setClearColor(oc, oa); R.shadowMap.enabled = se; for (const o of hid) o.visible = true; }
+
   // ---------------------------------------------------------------- one frame
   const F_C = { c1: ['c1'], c2: ['c2'], c3: ['c3'], c4: ['c4'] };
   let lastShot = null;
@@ -978,7 +1060,7 @@ export async function build(W, H, B) {
     // doors: open lit doors here and there from C3 on (people at home with the lamp lit)
     for (const d of DOORS) setGlow(d.i, lampsOn ? (((d.i * 53) % 9 === 0) ? .55 : 0) + (((d.i * 31) % 10 < 3) ? 1.1 * late : 0) : 0);
     // film look per shot
-    Object.assign(film.look, look0); film.atmos.density = atm0.density; film.atmos.falloff = atm0.falloff; film.bloomCfg.strength = .09; moonL.intensity = 1.5; hemi.intensity = .82;
+    Object.assign(film.look, look0); film.atmos.density = atm0.density * .28; film.atmos.falloff = atm0.falloff; film.atmos.scatter = .4; film.bloomCfg.strength = .06; moonL.intensity = .8; hemi.intensity = .34; moon.visible = false;   // owner #137: nocturne25's night (fog ×.28, in-scatter ×.4)
     const c = camAt(shot, t); setCam(c);
     // people
     for (const F of FIG) { F.g.visible = F.shots.has(shot); if (F.g.visible && F.anim) F.anim(t); }
@@ -988,9 +1070,9 @@ export async function build(W, H, B) {
     if (shot === 'c0') setupC0(t); else if (shot === 'cb') setupCB(t); else if (shot === 'ca') setupCA(t); else if (shot === 'c1') setupC1(t); else if (shot === 'c2') setupC2(t); else if (shot === 'c3') setupC3(t); else setupC4(t);
     // the nearest lit door lamps glow in the fog (rank-faded so a lamp enters and leaves the set at zero)
     if (lampsOn) { camTmp.copy(cam.position); const fwd = V(0, 0, -1).applyQuaternion(cam.quaternion);
-      const cand = []; for (let i = 0; i < NL; i++) { const Lm = LAMPS[i], dx = Lm.x - camTmp.x, dy = Lm.y - camTmp.y, dz = Lm.z - camTmp.z, d = Math.hypot(dx, dy, dz); if (dx * fwd.x + dy * fwd.y + dz * fwd.z < -2) continue; cand.push([d, i]); }
+      const cand = []; for (let i = 0; i < NL; i++) { const Lm = LAMPS[i], dx = Lm.x - camTmp.x, dy = Lm.y - camTmp.y, dz = Lm.z - camTmp.z, d = Math.hypot(dx, dy, dz); const fd = dx * fwd.x + dy * fwd.y + dz * fwd.z; if (fd < -6) continue; cand.push([d, i, ss(-6, -1, fd)]); }   // (#137: a lamp passing behind the lens fades out, it doesn't snap off)
       cand.sort((a, b) => a[0] - b[0]); const dA = cand[6] ? cand[6][0] : 1e9, dB = cand[10] ? cand[10][0] : 1e9;
-      for (let k = 0; k < 10 && k < cand.length; k++) { const [d, i] = cand[k], w = dB > dA ? 1 - ss(dA, dB, d) : 1; setLamp(L.near[k], V(LAMPS[i].x, LAMPS[i].y + .1, LAMPS[i].z), 1.1 * w * lampsOn); } }
+      for (let k = 0; k < 10 && k < cand.length; k++) { const [d, i, wb] = cand[k], w = (dB > dA ? 1 - ss(dA, dB, d) : 1) * wb; setLamp(L.near[k], V(LAMPS[i].x, LAMPS[i].y + .1, LAMPS[i].z), 1.1 * w * lampsOn); } }
     pushSegs();
     for (const a of ['position', 'aK', 'aS']) { core.geometry.attributes[a].needsUpdate = true; halo.geometry.attributes[a].needsUpdate = true; }
     motes.geometry.attributes.position.needsUpdate = true; motes.geometry.attributes.aK.needsUpdate = true; gTex.needsUpdate = true;
@@ -1000,7 +1082,7 @@ export async function build(W, H, B) {
   const moteBeam = (i0, n, f) => { for (let i = 0; i < n; i++) { const r = MSEED[(i0 + i) % NM], q = f(r, i); if (!q) continue; motes.geometry.attributes.position.setXYZ(i0 + i, q[0], q[1], q[2]); motes.geometry.attributes.aK.setX(i0 + i, q[3]); } };
 
   function setupC1(t) {
-    setMoon(-6, -26, 52); film.look.exposure = look0.exposure * 1.5;   // (look-check: Q19c's lane sat at 57/255)
+    setMoon(-6, -26, 52); film.look.exposure = look0.exposure * 1.12;   // (look-check: Q19c's lane sat at 57/255)
     film.dofCfg.focus = lerp(cam.position.distanceTo(V(0, .8, .5)), cam.position.distanceTo(V(-5.7, .7, -20.2)), ss(B.Q19c, B.Q19c + 2.5, t)); film.dofCfg.aperture = 1.6;
     { const rk = ss(T.reach[0] - .3, T.reach[1], t); WU.uRest.value.set(-5.7, .45, -20.2, 1.5 * rk); setLamp(L.rest, V(-5.5, 1.6, -19.9), .45 * rk); }
     // the room's lamp and the door: burning already (the end of 7-2), then pouring out
@@ -1011,7 +1093,7 @@ export async function build(W, H, B) {
     POOL[0].set(0, 0, .2, 1.1 + 1.2 * pour); POOLN[0].set(0, 1, 0, 0);
     // the light runs: out of the door, across the square, down lane A into the far alleys
     const sF = flowS(t), fade = 1 - .35 * ss(B.Q19c + 4, B.N34, t);
-    C1S.forEach((s, i) => { const f = sF - C1S0[i]; s.front = clamp(f, -1, s.L + 4); s.k = (f > 0 ? 1 : 0) * (i < 3 ? 1.35 : 1.15 * (i >= 5 ? .85 : 1)) * fade; s.w = C1W[i]; });
+    C1S.forEach((s, i) => { const f = sF - C1S0[i]; s.front = clamp(f, -1, s.L + 4); s.k = ss(0, 1.2, f) * (i < 3 ? 1.35 : 1.15 * (i >= 5 ? .85 : 1)) * fade; s.w = C1W[i]; });
     // the murmurers' lamp glow: nothing; the lamp on the ledge by the door (Zacchaeus takes it up in C2)
     it.zlamp.m.visible = true; it.zlamp.m.position.copy(LEDGE).add(V(0, -.04, 0)); dynFlame(LEDGE.clone().add(V(0, .06, -.06)), .9, 1.0, 1.1); DYN[0].set(LEDGE.x, LEDGE.y + .05, LEDGE.z + .1, .9);
     // motes in the doorway's beam only
@@ -1101,13 +1183,18 @@ export async function build(W, H, B) {
   // ---------------------------------------------------------------- draw
   function frame(t, shot) {
     setup(shot, t);
-    S.updateMatrixWorld(true);
+    S.updateMatrixWorld(true); starU.uT.value = t; starU.uMk.value = 0;
+    if (!window.__NOREN) renderMask();
     const uG = 0;   // (10-4: no gouache development — a clean cut from gouache-house.js)
     renderAll(t, uG);
   }
+  // walk = the gait amount walkPose uses (he walks straight away from the lens: the feet's sideways spread can't show it)
+  function probeZA(shot, t) { const f = window.__probeFrame; if (!f || shot !== 'ca') return; const walk = Math.min(ss(ZW.t0 - .45, ZW.t0 + .1, t), 1 - ss(ZW.t1 + .1, ZW.t1 + 1.2, t));; const g = ZA.g; g.updateMatrixWorld(true); const U = g.userData, p = v => { const q = v.clone().project(cam); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H]; };
+    const gp = p(g.position), hp = p(g.position.clone().add(V(0, 1.6 * U.s, 0))); f.zac = { x: gp[0], y: gp[1], h: Math.abs(gp[1] - hp[1]), head: hp, feet: U.legs.map(L => p(L.foot.getWorldPosition(V()))), hands: U.arms.map(A => p(A.hand.getWorldPosition(V()))), walk, shot, layers: 1 }; }
   function draw(ctx, t, shot) {
-    frame(t, shot);
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(film.canvas, 0, 0, W, H); ctx.restore();
+    frame(t, shot); probeZA(shot, t);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(film.canvas, 0, 0, W, H);
+    if (shot !== 'cb') { ctx.globalCompositeOperation = 'multiply'; ctx.imageSmoothingEnabled = true; ctx.drawImage(maskCv, 0, 0, W, H); ctx.globalCompositeOperation = 'lighter'; ctx.imageSmoothingEnabled = false; ctx.drawImage(starCv, 0, 0, W, H); ctx.imageSmoothingEnabled = true; ctx.globalCompositeOperation = 'source-over'; } ctx.restore();
     if (shot === 'c4') {   // out: the light on him blooms warm gold (the next block — the gold illuminated world — takes it)
       const bk = ss(T.bloom[0], T.bloom[1], t); if (bk > 0) { const p = V(-5.7, .7, -20.2).project(cam), x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H;
         ctx.save(); ctx.globalCompositeOperation = 'screen'; const r = lerp(H * .12, H * .95, bk), g = ctx.createRadialGradient(x, y, 0, x, y, r);
@@ -1124,5 +1211,5 @@ export async function build(W, H, B) {
       for (const A of U.arms) { q.push(dir(A.up), dir(A.fo)); } for (const Lg of U.legs) { q.push(dir(Lg.thigh), dir(Lg.shin)); }
       q.push(F.g.quaternion.toArray(), U.upper.quaternion.toArray(), U.neck.quaternion.toArray()); out[F.name] = q; } return out; }
   S.updateMatrixWorld(true);
-  return { film, draw, frame, stats, joints, T, camAt, info: { houses: HOUSES.length, doors: DOORS.length, lamps: LAMPS.length, wins: WINS.length } };
+  return { film, draw, frame, stats, joints, T, camAt, dbg: { L, C1S, POOL, DYN },  info: { houses: HOUSES.length, doors: DOORS.length, lamps: LAMPS.length, wins: WINS.length } };
 }

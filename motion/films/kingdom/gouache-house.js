@@ -360,7 +360,7 @@ export async function build(W, H) {
     const g = new THREE.Group(), mk = (geo, m, p = g) => { const o = new THREE.Mesh(geo, m); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
     const palm = mk(K.roundedBox(.092 * s, .03 * s, .082 * s, .012 * s, 2), skin); palm.position.set(.046 * s, 0, 0);
     mk(new THREE.SphereGeometry(.03 * s, 10, 8), skin).scale.set(1.3, .75, 1.25);   // the heel of the hand / wrist
-    const sl = mk(new THREE.CylinderGeometry(.036 * s, .046 * s, sleeveLen * s, 12, 1, false), sleeve);   // (round 2b: thinner — the fat sleeves read as pipes) sl.rotation.z = Math.PI / 2; sl.position.set(-sleeveLen * s / 2 - .01 * s, .004 * s, 0);
+    const sl = mk(new THREE.CylinderGeometry(.036 * s, .046 * s, sleeveLen * s, 12, 1, false), sleeve); sl.rotation.z = Math.PI / 2; sl.position.set(-sleeveLen * s / 2 - .01 * s, .004 * s, 0);   // (round 2b: thinner — the fat sleeves read as pipes)
     const F = [];
     const LEN = [[.044, .028, .022], [.048, .031, .024], [.046, .029, .023], [.036, .023, .019]], ZS = [.027, .009, -.009, -.026];   // index … little (index on the thumb side)
     for (let f = 0; f < 4; f++) { let parent = g, x = .09 * s - (f === 3 ? .006 * s : 0); const joints = [];
@@ -433,7 +433,7 @@ export async function build(W, H) {
     iLamp.intensity = (1.1 + .5 * gl) * fl; iLampF.power = .26 * fl;
     bounce.intensity = .8; bounce.position.set(.25, 1.5, -.95); spill.intensity = 0; moon.intensity = .3; hemi.intensity = .22; hemi.color.copy(col('#7a6050')); hemi.groundColor.copy(col('#2a1c14'));   // a soft warm fill from the near side (the room's bounce)
     doorCool.intensity = 0; zKey.intensity = 0; gRim.intensity = 0;
-    const fu = film.fogU; fu.uFogDensity.value = .02; fu.uFogColor.value.copy(col('#3a2a20', .55)); fu.uFogColorUp.value.copy(col('#3a2a20', .55)); film.atmos.density = fu.uFogDensity.value;
+    const fu = film.fogU; fu.uFogDensity.value = .003; fu.uFogColor.value.copy(col('#3a2a20', .55)); fu.uFogColorUp.value.copy(col('#3a2a20', .55)); film.atmos.density = fu.uFogDensity.value;
     // purses + coins (the room's own purse meshes, re-placed)
     PURSES.forEach((p, i) => { const a = iPurse(i, t), sc = p.sc; p.g.visible = true; p.g.position.set(a.x, TY + a.lie * .049 * sc, a.z);
       p.g.rotation.set(-Math.PI / 2 * a.lie, a.lie ? IMOUTH[i] : (i - 1.5) * .45, 0, 'YXZ'); });
@@ -453,11 +453,11 @@ export async function build(W, H) {
     moteGeo.attributes.position.needsUpdate = true; moteGeo.attributes.aS.needsUpdate = true;
     // the camera: low over the table edge, the lamp a bokeh low in frame; a slow drift in and left; focus racks hand → purses
     const u = sst2((t - T.ins[0]) / (T.ins[1] - T.ins[0]));
-    const p = V(lerp(.12, .05, u), lerp(1.95, 1.86, u), lerp(-.72, -.82, u)), l = V(lerp(.03, -.01, u), .72, lerp(-1.4, -1.5, u));   // steep: the hand and purses in the picture area above the words   // oblique, from above the near edge: a slow drift in
+    const p = V(lerp(.32, .24, u), lerp(1.24, 1.2, u), lerp(-.62, -.7, u)), l = V(lerp(.02, -.02, u), .74, lerp(-1.72, -1.8, u));   // (#137: oblique — the hand shows beyond a soft sleeve)   // steep: the hand and purses in the picture area above the words   // oblique, from above the near edge: a slow drift in
     lookAt(p, l); cam.fov = 44; cam.near = .02; cam.updateProjectionMatrix();
     const fk = ss(T.ip1[0] - 2.6, T.ip1[0] - .6, t);   // the focus racks from the near edge (the press) to the purses
-    film.dofCfg.focus = lerp(p.distanceTo(V(.16, TY, -1.25)), p.distanceTo(V(0, TY + .04, -1.75)), fk); film.dofCfg.aperture = 2.6; film.dofCfg.maxCoc = 30;
-    film.look.exposure = 1.3; film.bloomCfg.strength = .07; pass2.u.bk.value = .7; pass1.u.ks.value = pxk * .6; pass1.u.ramp.value = .5; pass2.u.ground.value.set(.2, .13, .09);
+    film.dofCfg.focus = lerp(p.distanceTo(V(.16, TY, -1.25)), p.distanceTo(V(0, TY + .04, -1.75)), fk); film.dofCfg.aperture = 3.4; film.dofCfg.maxCoc = 34;
+    film.look.exposure = 1.25; film.look.contrast = 1.12; film.look.lift.set(0, 0, 0); film.bloomCfg.strength = .07; pass2.u.bk.value = .7; pass1.u.ks.value = pxk * .6; pass1.u.ramp.value = .5; pass2.u.ground.value.set(.2, .13, .09);
     return { p, l };
   }
   const sst2 = x => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); };
@@ -526,10 +526,10 @@ export async function build(W, H) {
       gl_FragColor = vec4(clamp(c, 0., 1.), 1.);
     }`, { tB: { value: null }, tBloom: { value: null }, px: { value: new THREE.Vector2(1 / film.w, 1 / film.h) }, sc: { value: pxk }, bk: { value: .9 }, chalk: { value: 1 }, ground: { value: V(.16, .14, .12) } });
   const realSRT = R.setRenderTarget.bind(R);
-  function renderAll() {
+  function renderAll(raw = false) {
     R.setRenderTarget = (tg, ...a) => realSRT(tg === null ? rtA : tg, ...a);
     try { film.render(film.time); } finally { R.setRenderTarget = realSRT; }
-    if (NOPASS) { film.copyLinear(rtA.texture, null); return; }
+    if (NOPASS || raw) { film.copyLinear(rtA.texture, null); return; }   // owner #137: the insert in plain 3D (like Matthew 25), no gouache
     pass1.u.tIn.value = rtA.texture; realSRT(rtB); R.render(pass1.sc, ocam);
     pass2.u.tB.value = rtB.texture; pass2.u.tBloom.value = film.finishPass.u.tBloom.value; realSRT(null); R.render(pass2.sc, ocam);
   }
@@ -706,7 +706,7 @@ export async function build(W, H) {
   }
   function draw(ctx, t, B, shot = 'b1') {
     if (!T) T = beats(B);
-    setState(t, shot); renderAll();
+    setState(t, shot); renderAll(shot === 'ins');
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(film.canvas, 0, 0, W, H); ctx.restore();
   }
   // ---------------------------------------------------------------- checks (no GPU work): joint-angle changes per frame, camera speed per 0.25 s

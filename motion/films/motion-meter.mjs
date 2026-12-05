@@ -10,7 +10,7 @@
 //   pop        a body appears or vanishes in the middle of the frame, inside a shot
 //   frozen     a visible body that does not move at all for 3 s or more
 //   reach      an action (grip, reach, spread arms …) whose hand travel is too small to read on a phone, and its anticipation
-//   node motion/films/motion-meter.mjs films/kingdom/<page>.html [--from s --to s] [--fps 30] [--workers 4] [--ori v|h] [--json out.json] [--strict]
+//   node motion/films/motion-meter.mjs films/kingdom/<page>.html [--from s --to s] [--fps 30] [--workers 4] [--ori v|h] [--json out.json] [--strict] [--dump <body id>]
 //   (--from/--to are block seconds, as render.mjs; the report prints film times when the page gives t0)
 //
 // HOW A PAGE OPTS IN (cheap: nothing runs unless the meter asks)
@@ -50,7 +50,7 @@ const THRESH = {
   glideWalk: .12,   // gait amount below this while moving = no steps
   slide: .45,       // the contact (slower) foot moves at more than this share of the root's speed while walking = sliding
   run: .3,          // s: shortest glide / slide run reported
-  planted: 1.5,     // px drift of a standing figure's feet
+  planted: 1.5,     // px drift of a standing figure's feet (stands ≥ 0.7 s, the 0.2 s landing/lift-off at each end excluded)
   teleport: .2,     // body heights in one 60 fps frame
   frozen: 3,        // s with < 1 px of motion anywhere on a visible body
   reachFrame: .03,  // hand travel ≥ 3 % of the frame height …
@@ -93,6 +93,7 @@ const frames = chunks.flat().sort((a, b) => a.i - b.i);
 // camera out: every point back to the world (ground) when the page gives cam; the screen size is kept for readability (reach)
 for (const f of frames) for (const s of Object.values(f.b)) { s.sh = s.h; s.shands = s.hands; s.sx = s.x; s.sy = s.y; if (!s.cam) continue; const [ox, oy, z] = s.cam, w = p => p && [(p[0] - ox) / z, (p[1] - oy) / z];
   [s.x, s.y] = w([s.x, s.y]); s.h /= z; s.head = w(s.head); s.feet = s.feet && s.feet.map(w); s.hands = s.hands && s.hands.map(w); }
+if (opt('dump', null)) { const id = opt('dump'); writeFileSync(join(out, 'motion-meter', 'dump-' + id + '.json'), JSON.stringify(frames.map(f => [f.i, f.b[id] || null]))); }   // --dump <id>: the raw track of one body (after the camera is taken out)
 const ids = [...new Set(frames.flatMap(f => Object.keys(f.b)))].filter(id => !info.P.bodies || info.P.bodies.includes(id));
 const tF = i => +(t0 + from + i / fps).toFixed(2), span = (a, b) => `${tF(a)}–${tF(b)}`;
 const d2 = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
@@ -120,7 +121,8 @@ for (const id of ids) {
       const fsp = (k, j) => k ? d2(F[k].feet[j], F[k - 1].feet[j]) * fps / hm : 0;
       for (const [a, b] of runs(N, k => k > 0 && moving(k) && gait(k) >= THRESH.glideWalk && Math.min(fsp(k, 0), fsp(k, 1)) > THRESH.slide * sp[k], THRESH.run)) { fails.slide.push(span(F[a].i, F[b].i)); slideS += (b - a + 1) / fps; }
       // planted: standing ≥ 0.3 s, the feet stay put
-      for (const [a, b] of runs(N, standing, .3)) { let m = 0; for (let k = a; k <= b; k++) for (let j = 0; j < 2; j++) m = Math.max(m, d2(F[k].feet[j], F[a].feet[j])); if (m > worstPlant) worstPlant = m; if (m > THRESH.planted) fails.planted.push(`${span(F[a].i, F[b].i)} (${m.toFixed(1)} px)`); } }
+      // (the first and last 0.2 s of a stand are the landing and the lift-off of the last/next step — not drift)
+      for (const [a0, b0] of runs(N, standing, .7)) { const a = a0 + Math.round(.2 * fps), b = b0 - Math.round(.2 * fps); let m = 0; for (let k = a; k <= b; k++) for (let j = 0; j < 2; j++) m = Math.max(m, d2(F[k].feet[j], F[a].feet[j])); if (m > worstPlant) worstPlant = m; if (m > THRESH.planted) fails.planted.push(`${span(F[a].i, F[b].i)} (${m.toFixed(1)} px)`); } }
     // teleport (per 60 fps frame)
     sp.forEach((v, k) => { const j = v / fps * (fps / 60); if (j > worstTele) worstTele = j; if (j > THRESH.teleport) fails.teleport.push(`${tF(F[k].i)} (${j.toFixed(2)} h)`); });
     // pose blend

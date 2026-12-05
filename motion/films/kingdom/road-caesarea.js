@@ -116,9 +116,9 @@ function rcPerson(P, o) {
   const s1 = Math.hypot(P(1, 0)[0] - P(0, 0)[0], P(1, 0)[1] - P(0, 0)[1]), bob = -.014 * Math.abs(Math.sin(ph)) * walk;
   const lx = y => l * (-y), sw = .022 * Math.sin(ph) * walk * f + (o.hemSway || 0), hy = -.045 - .085 * walk + bob, front = back < .5;
   // legs: from the hips under the robe to the feet; the stance leg sweeps back while the other swings forward
-  const sl = .36 * Math.sin(ph) * walk, hip = -.36 + bob, LL = .36;
+  const sl = .36 * Math.sin(ph) * (o.stride != null ? o.stride : walk), hip = -.36 + bob, LL = .36;   // (kingdom #141) stride: a stopped man keeps his last stride
   const feetA = [];   // the feet as drawn (for the motion meter)
-  for (const [s, side] of [[sl, -1], [-sl, 1]]) { const H0 = P(side * .04 + lx(-.36), hip), F = P(side * .04 + lx(-.36) + Math.sin(s) * LL * f * (1 - .6 * back), hip + Math.cos(s) * LL);
+  for (const [s, side] of [[sl, -1], [-sl, 1]]) { const H0 = P(side * .04 + lx(-.36), hip), F = P(side * .04 + Math.sin(s) * LL * (o.legF != null ? o.legF : f) * (1 - .6 * (o.legB != null ? o.legB : back)), hip + Math.cos(s) * LL);   // (kingdom #141) the feet stay under the ankles whatever the lean
     const lift = Math.max(0, Math.sin(ph + (side < 0 ? 0 : Math.PI))) * walk * .03, Fl = [F[0], F[1] - lift * s1];
     feetA.push(Fl); rcLimb(q, H0, Fl, .036 * s1, .03 * s1); q.moveTo(Fl[0] + .05 * s1 * f, Fl[1]); q.ellipse(Fl[0] + .02 * s1 * f, Fl[1], .05 * s1, .022 * s1, 0, 0, 6.283); }
   q.feet = feetA;
@@ -490,10 +490,12 @@ function rcScene(ctx, u, mode = 'confess', O = {}) {   // O (kingdom): rt = real
       // (kingdom) during the quote some of the band take half a step in toward Peter, each on his own beat, legs stepping
       const st = O.settle && O.settle[i]; if (st) { const k = ss(st[0], st[0] + 1.5, rt); a += RCP.hl * st[1] * k; walk = Math.max(walk, Math.sin(Math.PI * k) * .75); ph = b.ph0 + (a / (RCP.hl * .55)) * Math.PI; } }
     else { const rest = RCP.aLead - b.back * .94 + RCP.hl * 1.6; if (b.peter) { a = RCP.aLead - RCP.hl * 3; ph = b.ph0; walk = 0; }   // the band has walked on; Peter stays a few steps behind the last of them
-      else { a = rest + RCP.hl * .6 + vel * .95 * (u + .8); walk = 1; ph = b.ph0 + (a / (RCP.hl * .55)) * Math.PI; } }
+      else { const a0 = rest + RCP.hl * .6 + vel * .95 * (u + .8), aMax = RCP.rl[RCP.rl.length - 1] - RCP.hl * (.4 + .45 * b.back / RCP.hl), k = RCP.hl * .9;   // (kingdom #141) the last 2–3 steps ease out before the road's end (no dead stop)
+        a = aMax - k * Math.log1p(Math.exp((aMax - a0) / k)); walk = 1 / (1 + Math.exp(-(aMax - a0) / k)); ph = b.ph0 + (a / (RCP.hl * .55)) * Math.PI; } }
     const { p, n } = at(a), hw = RCP.wd(p[1]) / 2, side = b.peter && mode !== 'confess' ? -.1 : b.peter ? lerp(b.side, -.1, peterStep) : b.side;
     const lat = side * Math.max(hw * 1.6, RCP.hl * 1.6), X = p[0] + n[0] * lat, Y = p[1] + n[1] * lat;
-    return { b, i, X, Y, h: RCP.hs(Y), walk, face, ph, back }; }).sort((a, b) => a.Y - b.Y);
+    const life = 1 - ss(0, .5, walk) * (1 - 0), lean = (b.o.lean || 0) + life * .05 * Math.sin(rt * 1.75 + b.ph0), headX = life * .02 * Math.sin(rt * 1.75 + b.ph0 + .6);   // (kingdom #141) alive at rest: breath sway, weight shift, small head turns
+    return { b, i, X, Y, h: RCP.hs(Y), walk, face, ph, back, lean, headX, stride: mode === 'alone' && !b.peter ? 1 : null }; }).sort((a, b) => a.Y - b.Y);
   if (mode === 'confess' && O.settle) { const P1 = items.find(it => it.b.peter);   // … and turn toward him (their backs still to us)
     if (P1) for (const it of items) { const st = O.settle[it.i]; if (!st) continue; const k = ss(st[0] + .3, st[0] + 1.8, rt); it.face = lerp(it.face, Math.sign(P1.X - it.X) || 1, k); it.back = lerp(it.back, .62, k); } }
   // Peter's step into the warmest light (confess) — under the shadows, so a shadow stays with its man while the light grows (7차: the
@@ -526,10 +528,10 @@ function rcScene(ctx, u, mode = 'confess', O = {}) {   // O (kingdom): rt = real
   // the figures, on their own layer (grained like pastel), nearest last
   const fl = RCP.fl, g = fl.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H);
   const rimA = 1 - .55 * ss(.6, .95, T), land = C('land');
-  for (const it of items) { const [px, py] = sc(it.X, it.Y), h = it.h * z, P = (x, y) => [px + x * h, py + y * h], o = rcLook(it.b, Object.assign({}, it.b.o, { face: it.face, ph: it.ph, walk: it.walk, back: it.back, wind: .01 * Math.sin(rt * 2.1 + it.b.ph0) }), land);
+  for (const it of items) { const [px, py] = sc(it.X, it.Y), h = it.h * z, P = (x, y) => [px + x * h, py + y * h], o = rcLook(it.b, Object.assign({}, it.b.o, { face: it.face, ph: it.ph, walk: it.walk, back: it.back, wind: .01 * Math.sin(rt * 2.1 + it.b.ph0), lean: it.lean, headX: it.headX, stride: it.stride }), land);
     // a thin rim on the lit side only (관리자 2026-11-14: the wide offset rim read as a white double outline round Jesus and Peter)
     const path = rcPerson(P, o); rcFigure(g, path, P, o, rgb(mix(Pilot.hex(it.b.body).map((c, k) => c * land[k] / 255), [236, 190, 130], it.b.peter ? .45 * glow : .22 * spread)), light, Lt, Math.max(1.1, .011 * h), clamp(rimA * (it.b.peter || it.b.jesus ? .6 : .85)));
-    rcProbe(it.b, it.i, { x: px, y: py, h, head: P(0, -.9), feet: path.feet, hands: (path.joints || []).map(j => j.wr), walk: it.walk, shot: mode, cam: [W / 2 - fx * z, H / 2 - fy * z, z] });
+    rcProbe(it.b, it.i, { x: px, y: py, h, head: P(it.lean * .9 + .012 * it.face + it.headX, -.9), feet: path.feet, hands: (path.joints || []).map(j => j.wr), walk: it.walk, shot: mode, cam: [W / 2 - fx * z, H / 2 - fy * z, z] });
     if (it.b.jesus) RCP.lastJesus = [px, py, h]; }
   g.globalCompositeOperation = 'destination-out'; g.globalAlpha = .12; g.fillStyle = g.createPattern(RCP.grain, 'repeat'); g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
   ctx.drawImage(fl, 0, 0);
@@ -596,7 +598,7 @@ function rcProtest(ctx, u, T, C, rt = u) {   // (kingdom) u = the warped action 
   const Pj = (x, y) => S(xJ + x * hS, fy + y * hS), Pp = (x, y) => S(xP + x * hP, fyP + y * hP), loc = ([cx, cy]) => [((cx - ax) / z + ax - xP) / hP, ((cy - ay) / z + ay - fyP) / hP];
   const sJ = hS * z, sP = hP * z;
   // Jesus: from the side, hooded; his near arm hangs and swings; once Peter takes hold, his forearm is drawn out a little toward him
-  const jo = { w: RC_JESUS.w, profile: true, hood: true, face: 1, ph: phJ, walk: wJ, lean: .008 * wJ, hem: 1.03, wind: .01 * Math.sin(rt * 2.1), headK: .72, armShade: .45 };   // (kingdom 10-4 fix) adult head size; the sleeve a clear shade darker so the arm reads
+  const jo = { w: RC_JESUS.w, profile: true, hood: true, face: 1, ph: phJ, walk: wJ, lean: .008 * wJ, hem: 1.03, wind: .01 * Math.sin(rt * 2.1), headK: .72, armShade: .45, stride: 1 };   // (kingdom #141) stride 1: he stops on his last step, feet planted   // (kingdom 10-4 fix) adult head size; the sleeve a clear shade darker so the arm reads
   const jesus = rcPerson(Pj, jo), shJ = Pj(.008 * wJ * .8 * 1.05, -.765);
   const tgJ = Pj(lerp(.17 + .06 * Math.sin(phJ + Math.PI) * wJ, .33 + .012 * tug, hold), lerp(-.47, -.52 - .006 * tug, hold)), aJ = rcIK(shJ, tgJ, .18 * sJ, .172 * sJ, 1);
   { const p = new Path2D(); rcLimb(p, shJ, aJ.el, .05 * sJ, .046 * sJ); rcLimb(p, aJ.el, aJ.wr, .046 * sJ, .038 * sJ); jesus.addPath(p); jesus.arm.addPath(p);
@@ -620,16 +622,18 @@ function rcProtest(ctx, u, T, C, rt = u) {   // (kingdom) u = the warped action 
   // wide sleeves hanging from the forearms, palms open toward him — pumping a little as he pleads (never still); then (u 2.1–) his near
   // hand on Jesus's forearm and his far hand on his arm at the elbow, as before
   const k1 = ss(1.0, 1.06, u), k2 = ss(1.05, 1.15, u), peterF = null; if (peterF) rcLook({ hc: RC_PETER.hc, band: RC_PETER.band, hairCol: RC_PETER.hair }, poF, land);
-  let peterS = null, farS = null; const poS = { w: RC_PETER.w, profile: true, face: -1, beard: true, hem: 1, headK: .72, ph: lerp(Math.PI / 2 + Math.PI * step, phP, run), walk: Math.max(lerp(.42 * spread, .8, Math.sin(Math.PI * step)), (.75 + .4 * Math.min(1, PQ.pace)) * run), wind: .01 * Math.sin(rt * 2.3 + 2) };
+  let peterS = null, farS = null; const poS = { w: RC_PETER.w, profile: true, face: -1, beard: true, hem: 1, headK: .72, stride: .9, ph: phP + Math.PI * step, walk: Math.max(.8 * Math.sin(Math.PI * step), (.75 + .4 * Math.min(1, PQ.pace)) * run), wind: .01 * Math.sin(rt * 2.3 + 2) };
   { const f = -1, live = ss(1.3, 1.75, u) * (1 - hold), pu = Math.sin(rt * 5.2), pu2 = Math.sin(rt * 2.5 + .8);   // the pleading pulse
-    const l = -(.055 * spread + .036 * live * (.5 + .5 * pu) + .06 * hold + .015 * tug + .045 * run); poS.lean = l;
+    // (kingdom #141) anticipation: a small draw-back of the arms and a lean away just before each move; follow-through: a little past, then settle
+    const bmp = (a0, w) => { const k = clamp((u - a0) / w); return Math.sin(Math.PI * k) ** 2; }, ant1 = bmp(.88, .24), ov1 = bmp(1.45, .32) * (1 - hold), ant2 = bmp(1.9, .17), ov2 = bmp(2.68, .3);
+    const l = -(.055 * spread + .036 * live * (.5 + .5 * pu) + .06 * hold + .015 * tug + .045 * run - .03 * ant1 - .025 * ant2 + .02 * ov1 + .02 * ov2); poS.lean = l;
     const bob = -.014 * Math.abs(Math.sin(poS.ph)) * poS.walk, shL = [[.012 * f + l * .755 * 1.05, -.755 + bob], [-.035 * f + l * .775 * 1.05, -.775 + bob]];   // near, far shoulder (local)
     const gripL = [[toWr[0] + .01, toWr[1] - .004], toSh], wrapA = a => Math.atan2(Math.sin(a), Math.cos(a));
     const arms = [0, 1].map(s => { const sh = shL[s], gp = gripL[s], gA = Math.atan2(gp[1] - sh[1], gp[0] - sh[0]), gR = Math.min(.35, Math.hypot(gp[0] - sh[0], gp[1] - sh[1]));
       // polar targets round the shoulder: hanging (down) → spread (near: forward toward him a little above the shoulder; far: back, higher) →
       // the grip (the far arm swings down and forward, its elbow bend easing through straight so it never flips)
       const aW = s ? -.12 - .1 * pu2 * live : Math.PI - .02 + .11 * pu * live, aG = gA + 2 * Math.PI * (gA < 0);   // wrists about shoulder high, the arms out
-      const A = lerp(lerp(Math.PI / 2 + (s ? -1 : 1) * .35 * Math.sin(phP) * run, aW, spread), aG, hold), R = lerp(lerp(.33, .335 - .01 * pu * live, spread), gR, hold);
+      const A = lerp(lerp(Math.PI / 2 + (s ? -1 : 1) * .35 * Math.sin(phP) * run, aW, spread), aG, hold) + (s ? 1 : -1) * (.32 * ant1 + .2 * ant2) + (s ? -1 : 1) * .12 * ov1, R = lerp(lerp(.33, .335 - .01 * pu * live, spread), gR, hold) - .07 * ant2;
       const tg = Pp(sh[0] + Math.cos(A) * R, sh[1] + Math.sin(A) * R), a = rcIK(Pp(...sh), tg, .18 * sP, .172 * sP, s ? lerp(1, -1, hold) : lerp(-1, -.55, hold));
       const fa = Math.atan2(a.wr[1] - a.el[1], a.wr[0] - a.el[0]), open = -Math.PI / 2 + (s ? -.6 * f : .7 * f) + .1 * pu * live;   // palms toward him: the fingers up and forward (near) / up and out (far)
       return { sh: Pp(...sh), el: a.el, wr: a.wr, hA: open + wrapA(fa + .15 * (s ? -1 : 1) - open) * hold }; });
@@ -725,21 +729,22 @@ function rcForetell(ctx, u, T, C) {
   // between him and them clearly widens; from u 5.4 (film 64.5) Peter breaks out and hurries after him, plainly gaining on the band and on him)
   const STOP = { 3: [3.0, 4.5], 4: [3.2, 4.6], 7: [1.4, 2.6], 10: [4.6, 5.9] }, bumpI = (a, b, t) => rcSsI(a, a + .4, t) - rcSsI(b, b + .4, t);
   const items = RCP.band.map((b, i) => { const fr = k => (b.ph0 * k) % 1;
-    let D, X, walk, back = 1, face, lean = (b.o.lean || 0) * .6, ph;
+    let D, X, walk, back = 1, face, lean = (b.o.lean || 0) * .6, ph, stride = null, legF = null, legB = null;
     if (b.jesus) { D = 11 + 1.1 * (u - u0); X = rx(D) - .04; walk = 1; face = .35; lean = .004; ph = b.ph0 + 5.5 * D; }
-    else { const [l0, db] = RC_FILE[i], vg = .22, om = 6.283 * (.12 + .07 * fr(3.7)), phi = b.ph0 * 2, st = STOP[i], hs = st ? 0 : (.36 + .14 * fr(5.3)) * (b.peter ? 1 - ss(4.6, 5.4, u) : 1);
+    // (kingdom #141) a man who stops keeps his last stride (feet planted); his sway pauses while he stands; Peter walks on steadily
+    else { const [l0, db] = RC_FILE[i], vg = .22, om = 6.283 * (.12 + .07 * fr(3.7)), phi = b.ph0 * 2, st = STOP[i], hs = st ? 0 : (b.peter ? .1 * (1 - ss(4.6, 5.4, u)) : .36 + .14 * fr(5.3));   // (kingdom #141) Peter steady
       const bump = st ? ss(st[0], st[0] + .4, u) - ss(st[1], st[1] + .4, u) : 0, sf = (1 + hs * Math.sin(om * u + phi)) * (1 - bump);   // this man's pace now (1 = the band's)
       D = 6 - db + vg * (u - u0) - vg * hs / om * (Math.cos(om * u + phi) - Math.cos(om * u0 + phi)) - (st ? vg * (bumpI(st[0], st[1], u) - bumpI(st[0], st[1], u0)) : 0);
-      walk = clamp(st ? 1 - bump : .45 + .55 * sf); ph = b.ph0 + 24 * D; X = rx(D) + l0 + .05 * Math.sin(.45 * u + b.ph0);
-      face = .3 * Math.sin(u * .6 + b.ph0); back = .9 + .1 * Math.sin(u * .5 + b.ph0);
-      if (st) { face = lerp(face, i % 2 ? -1 : 1, bump); back = lerp(back, .45, bump); }   // stopped, he looks aside (the two in the first ranks at each other)
+      walk = clamp(st ? 1 - bump : .45 + .55 * sf); stride = st ? 1 : null; ph = b.ph0 + 24 * D; X = rx(D) + l0 + .05 * Math.sin(.45 * (st ? u - (bumpI(st[0], st[1], u) - bumpI(st[0], st[1], u0)) : u) + b.ph0);   // (kingdom #141) the sway pauses while he stands
+      const uE = st ? u - (bumpI(st[0], st[1], u) - bumpI(st[0], st[1], u0)) : u; face = .3 * Math.sin(uE * .6 + b.ph0); back = .9 + .1 * Math.sin(uE * .5 + b.ph0);
+      if (st) { legF = face; legB = back; face = lerp(face, i % 2 ? -1 : 1, bump); back = lerp(back, .45, bump); }   // his legs keep their stance while he turns to look   // stopped, he looks aside (the two in the first ranks at each other)
       if (b.peter) { const k = ss(5.4, 6.6, u), ex = 2.4 * rcSsI(5.4, 6.0, u); D += ex; ph += 7 * ex; X = rx(D) + lerp(l0, .1, k); walk = Math.max(walk, ss(5.2, 5.7, u)); lean = lerp(lean, .03, k); back = 1; face = lerp(face, .2, k); } }
-    const [x, y, h] = F.at(X, D); return { b, i, x, y, h, D, walk, back, face, lean, ph }; }).sort((a, b) => b.D - a.D);
+    const [x, y, h] = F.at(X, D); return { b, i, x, y, h, D, walk, back, face, lean, ph, stride, legF, legB }; }).sort((a, b) => b.D - a.D);
   const fl = RCP.fl, g = fl.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H);
   const rimA = clamp(.95 - .4 * ss(.5, .9, T));
   for (const it of items) { const [px, py] = S(it.x, it.y), h = it.h * z, P = (x, y) => [px + x * h, py + y * h];
     g.fillStyle = 'rgba(40,30,60,.28)'; g.beginPath(); g.ellipse(px + .03 * h, py + .02 * h, .26 * h, .045 * h, 0, 0, 6.283); g.fill();   // short shade at the feet, toward us
-    const o = rcLook(it.b, Object.assign({}, it.b.o, { face: it.face, back: it.back, ph: it.ph, walk: it.walk, lean: it.lean, wind: .012 * Math.sin(u * 2.3 + it.b.ph0) }), landF);
+    const o = rcLook(it.b, Object.assign({}, it.b.o, { face: it.face, back: it.back, ph: it.ph, walk: it.walk, lean: it.lean, wind: .012 * Math.sin(u * 2.3 + it.b.ph0), stride: it.stride, legF: it.legF, legB: it.legB }), landF);
     const dx = px - sx, dy = py - .8 * h - sy, dl = Math.hypot(dx, dy) || 1;
     const path = rcPerson(P, o); rcProbe(it.b, it.i, { x: px, y: py, h, head: P(0, -.9), feet: path.feet, hands: (path.joints || []).map(j => j.wr), walk: it.walk, shot: 'foretell', cam: [ax * (1 - z), ay * (1 - z), z] });
     rcFigure(g, path, P, o, rgb(Pilot.hex(it.b.body).map((c, k) => c * landF[k] / 255 * (it.b.jesus ? .9 : 1))), light, [dx / dl, dy / dl], Math.max(1.2, .024 * h), rimA);

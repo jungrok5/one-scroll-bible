@@ -1,0 +1,105 @@
+{
+ "film": "kingdom",
+ "dur": 180,
+ "made": "2026-12-05T15:10",
+ "cover": 1,
+ "need": 0,
+ "actions": [
+  {
+   "t": 2,
+   "len": 1.4,
+   "kind": "code",
+   "what": "galilee3d.js:860 OV.flare = ss(2.0, 3.4, t) * (1 - .45 * ss(4.5, 8, t)) + .25 * Math.ex",
+   "covered": false,
+   "sfx": []
+  },
+  {
+   "t": 4.5,
+   "len": 3.5,
+   "kind": "code",
+   "what": "galilee3d.js:860 OV.flare = ss(2.0, 3.4, t) * (1 - .45 * ss(4.5, 8, t)) + .25 * Math.ex",
+   "covered": false,
+   "sfx": []
+  },
+  {
+   "t": 14.2,
+   "len": 1.2,
+   "kind": "code",
+   "what": "film.html:144 const fr = clamp((t - 14.4) / 2.6), gk = ss(14.2, 15.4, t);",
+   "covered": false,
+   "sfx": []
+  },
+  {
+   "t": 14.4,
+   "len": 2.6,
+   "kind": "code",
+   "what": "film.html:144 const fr = clamp((t - 14.4) / 2.6), gk = ss(14.2, 15.4, t);",
+   "covered": false,
+   "sfx": []
+  },
+  {
+   "t": 110.3,
+   "len": 3.2,
+   "kind": "code",
+   "what": "valley-oil.js:498 beamsA.forEach((b, i) => { const k = ss(110.3, 113.5, t) * (1 - ss(T.d",
+   "covered": false,
+   "sfx": []
+  },
+  {
+   "t": 110.5,
+   "len": 3,
+   "kind": "code",
+   "what": "valley3d.js:406 ruleBeams.forEach((b, i) => { b.k = ss(110.5, 113.5, t) * (1 - ss(T.da",
+   "covered": false,
+   "sfx": []
+  },
+  {
+   "t": 114.5,
+   "len": 3,
+   "kind": "code",
+   "what": "valley-oil.js:496 discK = 1 - ss(114.5, 117.5, t);",
+   "covered": false,
+   "sfx": []
+  },
+  {
+   "t": 116.5,
+   "len": 4.5,
+   "kind": "code",
+   "what": "valley-oil.js:495 cover = lerp(lerp(0.8, 0.42, ss(116.5, 121, t)), 1.0, ss(T.dark[0] - 0",
+   "covered": false,
+   "sfx": []
+  },
+  {
+   "t": 118.5,
+   "len": 3,
+   "kind": "code",
+   "what": "valley-oil.js:499 const mk = ss(118.5, 121.5, t) * (1 - ss(T.dark[0] + 0.5, T.dark[0] + ",
+   "covered": false,
+   "sfx": []
+  },
+  {
+   "t": 119,
+   "len": 3,
+   "kind": "code",
+   "what": "valley3d.js:407 meadowBeam.k = ss(119, 122, t) * (1 - ss(T.dark[0] + .6, T.dark[0] + 2",
+   "covered": false,
+   "sfx": []
+  },
+  {
+   "t": 119.5,
+   "len": 3.5,
+   "kind": "code",
+   "what": "valley-oil.js:497 gaps.push([-46, -222, 70, 1 - ss(119.5, 123, t)]);   // the gap the ey",
+   "covered": false,
+   "sfx": []
+  },
+  {
+   "t": 140,
+   "len": 2.4,
+   "kind": "code",
+   "what": "glass-window.js:391 const fovAt = t => t < 180 ? lerp(FOV, 16, ss(140.0, 142.4, t)) : lerp",
+   "covered": false,
+   "sfx": []
+  }
+ ]
+}

@@ -147,6 +147,2744 @@
    "why": "",
    "node": "",
    "sessions": []
+  },
+  {
+   "use": "toolu_01VtCpwugVENxhQWYAyzaZFy",
+   "time": "2026-12-05T15:09:35.154Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "예수님이 가장 많이 하신 말은 무엇이었을까요?",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "fbtZEG1FiGqg6ADV8lWk",
+   "sessions": [
+    "Tckxn4mj95ou6RprWDtL"
+   ],
+   "name": "N01"
+  },
+  {
+   "use": "toolu_01CFmjZgcbwf61G53dCr6uKo",
+   "time": "2026-12-05T15:09:36.768Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "네 복음서에 여든 번 넘게 돌아오는 한 낱말이 있습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "allPAdF9jknqUPbyO7Cg",
+   "sessions": [
+    "fd4xBboNMziXAFJzfa4q"
+   ],
+   "name": "N03"
+  },
+  {
+   "use": "toolu_01VZFG7yV1yA35ULK1oyXp5s",
+   "time": "2026-12-05T15:09:38.371Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "때가 찼고 하나님의 나라가 가까이 왔으니 회개하고 복음을 믿으라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "UDrG2v7x4e5XSDpgco4C",
+   "sessions": [
+    "RfMqllhDBRRhzyR9k6w4"
+   ],
+   "name": "Q1"
+  },
+  {
+   "use": "toolu_01SZco3gPAFfJgTJyAmUAsDQ",
+   "time": "2026-12-05T15:09:39.956Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "예수님이 가장 많이 전하신 소식, 하나님 나라입니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "Q1ddILAVrvsSMnF6fpYs",
+   "sessions": [
+    "dJ74uSztdE06se3rCsmu"
+   ],
+   "name": "N09"
+  },
+  {
+   "use": "toolu_01F6UCaNGDXQvswahU35LcDz",
+   "time": "2026-12-05T15:09:41.454Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "'천국'과 '하나님 나라'는 같은 뜻입니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "oUHUHfNDgM6UnXPMsoaR",
+   "sessions": [
+    "DFYNMeJMT5Yukz0RaQhc"
+   ],
+   "name": "N07"
+  },
+  {
+   "use": "toolu_01TmjkRnZRKvML4qqRK8tSz3",
+   "time": "2026-12-05T15:09:43.064Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "천국이라 하면 죽어서 가는 곳만 떠올리기 쉽습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "Fs2K76X3InE4Its3weUK",
+   "sessions": [
+    "RvPe6BvLbOCJ28xuIi60"
+   ],
+   "name": "N09c"
+  },
+  {
+   "use": "toolu_01QErDnby4WFj42TCHcwgucE",
+   "time": "2026-12-05T15:09:44.621Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "하나님 나라는, 하나님이 왕으로 다스리시는 것입니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "xiNE7QggnzqPkvW8FhYZ",
+   "sessions": [
+    "DyEGNdYvZJodQJCw6KOT"
+   ],
+   "name": "N09d"
+  },
+  {
+   "use": "toolu_01S1mFNSV5DW3gv7VZSmTq2w",
+   "time": "2026-12-05T15:09:46.010Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "주기도문으로 늘 '나라가 임하시오며' 하고 구하는, 바로 그 나라입니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "J35gBIR2d2MmbqflX4OV",
+   "sessions": [
+    "xqxrgcUO5zX8dLBfWGWW"
+   ],
+   "name": "N100"
+  },
+  {
+   "use": "toolu_016kgnJoaQPaAvqX1xDeVptq",
+   "time": "2026-12-05T15:10:06.238Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그런데 이 말을 삼 년 동안 가장 가까이에서 들은 사람도, 십자가 앞에서까지 잘못 알아들었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "LAr03aUdcs3LNShJlVyU",
+   "sessions": [
+    "Yn0C6RbZtXob7tQivv6V"
+   ],
+   "name": "N101"
+  },
+  {
+   "use": "toolu_01Cop9GgEk1NUHyHPuEwUWCo",
+   "time": "2026-12-05T15:10:07.743Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "갈릴리의 어부, 베드로입니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "VXGt7qCAPtYkwaFxuJY4",
+   "sessions": [
+    "GoGBz5zSicrYv0UEWUo4"
+   ],
+   "name": "N102"
+  },
+  {
+   "use": "toolu_01EEoskFZHa8ArGLoHQieYrh",
+   "time": "2026-12-05T15:10:09.328Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "어느 날, 베드로는 밤새 그물을 내렸지만 한 마리도 잡지 못했습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "Q23lwvX6JWMS1oeXB5y5",
+   "sessions": [
+    "GbpVZrjZoUErw6b9TUkr"
+   ],
+   "name": "N103"
+  },
+  {
+   "use": "toolu_012KxYYFfRLb9G7GTr2Qjp1E",
+   "time": "2026-12-05T15:10:10.959Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "예수님이 그에게, 깊은 데로 가서 그물을 내리라고 하셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "dE7YIrESfC2t6nbCuuVZ",
+   "sessions": [
+    "ugbjCuMhabxW1hWeIbad"
+   ],
+   "name": "N104"
+  },
+  {
+   "use": "toolu_01GQkB5GNewhkfCaSHKKHoXv",
+   "time": "2026-12-05T15:10:12.482Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그물이 찢어질 만큼 고기가 올라왔습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "ZPKjGhCJJTAXojoRgYmz",
+   "sessions": [
+    "kOqBtGLR2aJm6MYsbdte"
+   ],
+   "name": "N105"
+  },
+  {
+   "use": "toolu_01SxaFVm2WCJu7eSsZNMWBrC",
+   "time": "2026-12-05T15:10:14.139Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그런데 베드로는 그 고기를 붙들지 않았습니다. 그분의 무릎 아래 엎드렸습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "XfJOcTGKl22GycxmJQyL",
+   "sessions": [
+    "2fxNc8UPiPmujBJ91O8h"
+   ],
+   "name": "N106"
+  },
+  {
+   "use": "toolu_01AQwgHiWJ9HdoCm6DvkpM3o",
+   "time": "2026-12-05T15:10:15.680Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "주여 나를 떠나소서 나는 죄인이로소이다",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "u2FSh07IA5wM4K92Ems5",
+   "sessions": [
+    "1e0dM6zjRd0m6FDY2DGX"
+   ],
+   "name": "Q101"
+  },
+  {
+   "use": "toolu_01JgSrhiUXWKNKM1DawCCzNm",
+   "time": "2026-12-05T15:10:17.252Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "예수님은 떠나지 않으셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "fnPKapJblwTeU1Lbpd4H",
+   "sessions": [
+    "ZhvMz8POdJslIbu4fumg"
+   ],
+   "name": "N107"
+  },
+  {
+   "use": "toolu_01UWPTaKyxrafwSDibMsWRwR",
+   "time": "2026-12-05T15:10:18.727Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "무서워하지 말라 이제 후로는 네가 사람을 취하리라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "9cSxFMohk9ciQPFXeE5X",
+   "sessions": [
+    "idrvALoTEgT3EYRwJo7m"
+   ],
+   "name": "Q102"
+  },
+  {
+   "use": "toolu_017hEtexN4Le7HZAQx7jcSvn",
+   "time": "2026-12-05T15:10:20.130Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "베드로는 모든 것을 버려 두고, 그분을 따라나섰습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "kdupZRrp432kEMnndWMp",
+   "sessions": [
+    "aktNy2nxAHdMYsjCaY2z"
+   ],
+   "name": "N108"
+  },
+  {
+   "use": "toolu_01MJGXZYqGwkugJfAs6yyugk",
+   "time": "2026-12-05T15:10:39.685Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "'하나님 나라가 가까이 왔다'는 말이 왜 기쁜 소식이었을까요? 세상의 왕은 처음부터 하나님이십니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "zgWp19PfSlJaN01xyw2O",
+   "sessions": [
+    "bcSRvpF2krUKZyv7GVa6"
+   ],
+   "name": "N40"
+  },
+  {
+   "use": "toolu_01JE9b6eZb2t9X4eZ9aUQyP3",
+   "time": "2026-12-05T15:10:41.332Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그런데 처음 사람은 하나님처럼 되려고, 그 왕의 말씀을 거역했습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "vDmdtiPg5qgDy5uNlCrF",
+   "sessions": [
+    "irKICA10gTxJKcx5PgA9"
+   ],
+   "name": "N41"
+  },
+  {
+   "use": "toolu_01Q9c3yBGugqgpxce515kokF",
+   "time": "2026-12-05T15:10:43.024Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그날부터 세상은 아파졌습니다. 병과 죽음, 미움과 눈물.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "bjunE9KvTEZ5FLW0jRc8",
+   "sessions": [
+    "3rNh5wCWRgmxMlUteUdr"
+   ],
+   "name": "N42"
+  },
+  {
+   "use": "toolu_01HwLGjzDPLfXZqwCa9Ako8e",
+   "time": "2026-12-05T15:10:44.930Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그래서 '하나님 나라가 가까이 왔다'는 말은, 사람이 밀어낸 그 왕이 다시 다스리시려고 친히 오셨다는 소식이었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "TUSCGWh3VZ6pGcaVQAAO",
+   "sessions": [
+    "gd8ibpIaxxKsqDzLYV3m"
+   ],
+   "name": "N43"
+  },
+  {
+   "use": "toolu_01U17oAn6Q9vVZ2qgR44ySzT",
+   "time": "2026-12-05T15:10:46.520Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "하나님의 아들 예수님이, 바로 그 왕으로 오신 것입니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "FxJQiUcu4esBm5Dk21w2",
+   "sessions": [
+    "h2QFPWxXpcedI0iLd4GQ"
+   ],
+   "name": "N43b"
+  },
+  {
+   "use": "toolu_012Ft5NupHWPjXRf5XYD7Lfw",
+   "time": "2026-12-05T15:10:48.078Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "왕이 오신 곳에서는 무슨 일이 일어났을까요?",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "mPWPDD271GGcUd3HD0R6",
+   "sessions": [
+    "NwJch8MLBUdE8enEqi8W"
+   ],
+   "name": "N44"
+  },
+  {
+   "use": "toolu_016iCRvYEByPc5YtATJmnqHe",
+   "time": "2026-12-05T15:10:49.779Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "베드로의 집에서는, 열병으로 누워 있던 장모가 일어나 예수님 일행을 섬겼습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "emMWYls34chcOy3rRyQQ",
+   "sessions": [
+    "HSnFCPC8gts9lmG3lzyF"
+   ],
+   "name": "N111"
+  },
+  {
+   "use": "toolu_01YKTCD34V1eQ52WGrtB73kd",
+   "time": "2026-12-05T15:10:51.733Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "맹인이 보며 못 걷는 사람이 걸으며 나병환자가 깨끗함을 받으며 귀먹은 사람이 들으며 죽은 자가 살아나며 가난한 자에게 복음이 전파된다",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "wvlsTaKlKTE8frZSYB24",
+   "sessions": [
+    "yyLEapWjGI6NyNUQTuvG"
+   ],
+   "name": "Q41"
+  },
+  {
+   "use": "toolu_018K3ZvW35CbjS5c9XBzerBc",
+   "time": "2026-12-05T15:10:53.432Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "네 사람이 지붕을 뜯고 달아 내린 병자에게, 예수님은 병보다 먼저 이렇게 말씀하셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "tcJL9BXfUhsGRdx2C3vX",
+   "sessions": [
+    "EpYYCrZ4xztxb52MtPgM"
+   ],
+   "name": "N45"
+  },
+  {
+   "use": "toolu_012SVUsNocFeZ8APghqDmPvg",
+   "time": "2026-12-05T15:10:54.728Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "작은 자야 네 죄 사함을 받았느니라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "hSzzoxq3UPhocaP6chH9",
+   "sessions": [
+    "yoOOWLp6xuij9MGJfu3F"
+   ],
+   "name": "Q42"
+  },
+  {
+   "use": "toolu_01Ni6X7kyHau1LAYm28Meopd",
+   "time": "2026-12-05T15:11:14.860Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "밀려나 있던 사람들이 그분과 한 식탁에 앉았습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "kN9MK10amDEruM5JpVxI",
+   "sessions": [
+    "8JUZhTgr2EN0WAZ2vIhA"
+   ],
+   "name": "N46"
+  },
+  {
+   "use": "toolu_01NshHg5WxZoKZhx2uth6kUx",
+   "time": "2026-12-05T15:11:16.133Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "이 사람이 죄인을 영접하고 음식을 같이 먹는다",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "XnqO5LjSjySgWptCU3A2",
+   "sessions": [
+    "ePIFXjnrocTO918wLdd3"
+   ],
+   "name": "Q43"
+  },
+  {
+   "use": "toolu_01McrX8QDVxwDrqB2CdXYyZH",
+   "time": "2026-12-05T15:11:17.784Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "흉보려고 한 말이, 그 나라가 어떤 나라인지 가장 잘 보여 주었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "LY4rDTyLkU1ov4KnQdRL",
+   "sessions": [
+    "yoOciPZtY7JjbZzILKyB"
+   ],
+   "name": "N46b"
+  },
+  {
+   "use": "toolu_012geaYVqV3A55mHPznpk549",
+   "time": "2026-12-05T15:11:19.434Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "왕이 다스리시는 곳에서, 세상이 원래대로 돌아가기 시작한 것입니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "TscIfGqa3M1R5SKEIkhm",
+   "sessions": [
+    "JCKyT44w9GMqjfCuIoEN"
+   ],
+   "name": "N47"
+  },
+  {
+   "use": "toolu_014wRpsvjm5Xg7yJryF2tbav",
+   "time": "2026-12-05T15:11:21.054Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "왕이 오셨다는 소식에, 베드로의 가슴도 뛰었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "mLWhfVfy5nJqlZZrjjX2",
+   "sessions": [
+    "91zDydaEx7xm49CRWhtj"
+   ],
+   "name": "N10"
+  },
+  {
+   "use": "toolu_01ADBzdL1cwNhE5G6zB18TF5",
+   "time": "2026-12-05T15:11:22.912Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "로마 군대가 땅을 밟고 있던 때, 많은 사람들이 기다린 것은 로마를 몰아낼 왕이었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "5Xo9tZZMuON2Cx59r4XJ",
+   "sessions": [
+    "DadaH1RnPLsbIYn4tPz4"
+   ],
+   "name": "N11"
+  },
+  {
+   "use": "toolu_016BpPy2PZ4MHqHRAgWysoG3",
+   "time": "2026-12-05T15:11:24.534Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "보리떡 다섯 개와 물고기 두 마리로 오천 명이 배불리 먹던 날,",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "JjLSc4rOyUGxFZ91Z2vS",
+   "sessions": [
+    "zYatLF0Wt0lOmxiF0sKv"
+   ],
+   "name": "N12"
+  },
+  {
+   "use": "toolu_01MhFFRYGgDhdmWmtPRoVk4j",
+   "time": "2026-12-05T15:11:26.192Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "사람들은 기다리던 그분이 왔다며 술렁였습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "stFGbhlIukvxnmcuaPa8",
+   "sessions": [
+    "z2A9FemXfwyKSknOFl6t"
+   ],
+   "name": "N12c"
+  },
+  {
+   "use": "toolu_01TYuRtSBaxiUdJYr2sx4WeL",
+   "time": "2026-12-05T15:11:27.831Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "억지로 임금으로 삼으려 하자, 예수님은 혼자 산으로 떠나셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "wCFHrz9S38F2p7DOUQfX",
+   "sessions": [
+    "0WZcVE9FxORefP7oL8P6"
+   ],
+   "name": "N119"
+  },
+  {
+   "use": "toolu_01KGdhZh9HVcdoReZsCvi9fV",
+   "time": "2026-12-05T15:11:29.239Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "어느 날 예수님이 제자들에게 물으셨습니다. '너희는 나를 누구라 하느냐.'",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "uZ8mzxkGC5dAOc0lTSyl",
+   "sessions": [
+    "9MOhSJMTs6cG2j97C5D2"
+   ],
+   "name": "N120"
+  },
+  {
+   "use": "toolu_0144S86PUVM8ZA88QMqU8eHD",
+   "time": "2026-12-05T15:11:47.979Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "베드로가 대답했습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "oMTv1sf22vitCyWxuZ1R",
+   "sessions": [
+    "x8DcJuAZEdQ2eGsnCJfx"
+   ],
+   "name": "N121"
+  },
+  {
+   "use": "toolu_013YCPG546QdLTPWfMfLzuR1",
+   "time": "2026-12-05T15:11:49.530Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "주는 그리스도시요 살아 계신 하나님의 아들이시니이다",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "mDncJxBSww5EYWW04yGE",
+   "sessions": [
+    "rVr7Ip658xFzWC4JiqMd"
+   ],
+   "name": "Q105"
+  },
+  {
+   "use": "toolu_01NHKUZVnmSTh3qFZLSYNvp5",
+   "time": "2026-12-05T15:11:51.232Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그리스도는 '기름 부음 받은 자', 하나님이 보내 주기로 약속하신 그 왕을 가리킵니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "OMdKWICWnAXMlYCIV0S2",
+   "sessions": [
+    "5bk9TQmmDqkvoqY0uNyi"
+   ],
+   "name": "N121b"
+  },
+  {
+   "use": "toolu_01VW8USnZtJ3HsDwVGLWh8MV",
+   "time": "2026-12-05T15:11:53.078Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "맞는 고백이었습니다. 그런데 예수님이 예루살렘에서 고난을 받고 죽임을 당하고 다시 살아나야 한다고 말씀하시자,",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "Nrb21SrDoct2POFHHn4o",
+   "sessions": [
+    "D99FuIm5UNkNFw58xbK4"
+   ],
+   "name": "N122"
+  },
+  {
+   "use": "toolu_01RedsaP8iXmoKgS7N9diPtx",
+   "time": "2026-12-05T15:11:54.661Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "베드로는 예수님을 붙들고 항변했습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "HaazhxOeN9x3FhBLj82L",
+   "sessions": [
+    "OH2F38ucpu2DCNVa8YWy"
+   ],
+   "name": "N123"
+  },
+  {
+   "use": "toolu_014HMhoX2RtfHpqAjWwZdg2K",
+   "time": "2026-12-05T15:11:56.191Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "주여 그리 마옵소서 이 일이 결코 주께 미치지 아니하리이다",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "TB8TwLgmheK30xbOjuMd",
+   "sessions": [
+    "R18mndLjgdi419CshPEF"
+   ],
+   "name": "Q106"
+  },
+  {
+   "use": "toolu_01ArdfS5ziaXJFFQNDb4bv7b",
+   "time": "2026-12-05T15:11:57.735Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "베드로가 기다린 왕은, 죽는 왕이 아니었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "aDr8KQhKWhG7iLTq8hhp",
+   "sessions": [
+    "ntJe1QUbim7FMWlcVEKj"
+   ],
+   "name": "N124"
+  },
+  {
+   "use": "toolu_01DcnEmDRFN7jP6THxuZ6FuX",
+   "time": "2026-12-05T15:11:59.542Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "베드로와 함께 그물을 버린 야고보와 요한은 영광의 자리, 오른편과 왼편에 앉게 해 달라고 구했습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "hK9L61inN0VIKDD5EUIn",
+   "sessions": [
+    "fZvjMo9vkambJas3PbFF"
+   ],
+   "name": "N126"
+  },
+  {
+   "use": "toolu_01CFfhWUCHh4W79CpT4dgqvR",
+   "time": "2026-12-05T15:12:01.233Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "예수님은 자신을 사람의 아들, '인자'라 부르시며, 왜 오셨는지 말씀하셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "aUCPD8cnMFCNXDvkNngK",
+   "sessions": [
+    "L9S7BVnY5Z0cy4NMMkvK"
+   ],
+   "name": "N22d"
+  },
+  {
+   "use": "toolu_013PRCcfXFmS6fpuJbjdCmCr",
+   "time": "2026-12-05T15:12:02.833Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고 자기 목숨을 많은 사람의 대속물로 주려 함이니라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "zq8XWqeNYvQtwRM21VYJ",
+   "sessions": [
+    "KiO90OL60FVoC4lAK7PM"
+   ],
+   "name": "Q11"
+  },
+  {
+   "use": "toolu_01GG7rj9dPqmnpfB1y6GGrDb",
+   "time": "2026-12-05T15:12:21.818Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "대속물, 많은 사람의 죗값을 대신 치르는 몸값입니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "Ky6dy6DfmXiTJ12tVX2w",
+   "sessions": [
+    "rin0p7cVdO34BCYTYILJ"
+   ],
+   "name": "N22e"
+  },
+  {
+   "use": "toolu_01RUuW7uWw1Ho193U2cia1d5",
+   "time": "2026-12-05T15:12:23.480Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그러면 예수님이 꿈꾸신 나라는, 어떤 나라였을까요?",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "YLgeGAwCqZt22t56hY5s",
+   "sessions": [
+    "f5SqCzsyNko13AcTWDLK"
+   ],
+   "name": "N130"
+  },
+  {
+   "use": "toolu_017A7JeniWZRWjkxEoeywqCw",
+   "time": "2026-12-05T15:12:25.167Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "천국은 마치 사람이 자기 밭에 갖다 심은 겨자씨 한 알 같으니",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "0k7fVpXDtE4e7Q7kzViV",
+   "sessions": [
+    "LKRALA2CdhAnWgVCEJYR"
+   ],
+   "name": "Q7"
+  },
+  {
+   "use": "toolu_0113AQWXjaTfgiLWq8YGyQ8D",
+   "time": "2026-12-05T15:12:27.024Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "가장 작은 씨가 자라 새들이 깃드는 나무가 되듯, 그 나라는 예수님과 갈릴리 어부 몇 사람으로 시작되었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "oj2qwCwjsN57n1oQBepW",
+   "sessions": [
+    "Q5EuYqT1uv63EhkSFlvU"
+   ],
+   "name": "N131"
+  },
+  {
+   "use": "toolu_01Vjh7fTywEVkRJEv6ESH3NB",
+   "time": "2026-12-05T15:12:28.768Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그러면 그 나라에는 누가 들어갈까요? 사람들이 아이들을 데려오자 제자들이 꾸짖었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "FZoFDlW1zld5gcld1FR0",
+   "sessions": [
+    "YHrSQ69oR1PU7IzBe5Nw"
+   ],
+   "name": "N20"
+  },
+  {
+   "use": "toolu_01Dr8dRhUvE9NJb9uF7a7rBG",
+   "time": "2026-12-05T15:12:30.265Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그것을 보신 예수님은 노하셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "McYgGedvmfHTFSn8xM4s",
+   "sessions": [
+    "dgHmoaPPhhocHlXTFZCj"
+   ],
+   "name": "N20b"
+  },
+  {
+   "use": "toolu_017cSd273hFZQabTKbLBSD9G",
+   "time": "2026-12-05T15:12:32.017Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "누구든지 하나님의 나라를 어린 아이와 같이 받들지 않는 자는 결단코 그 곳에 들어가지 못하리라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "mJtg3xF3RPzBiOY98I0E",
+   "sessions": [
+    "oz37MXMhtMfF6UJdXXCd"
+   ],
+   "name": "Q10"
+  },
+  {
+   "use": "toolu_018bCxndzrpoPFBjgcs1djLy",
+   "time": "2026-12-05T15:12:33.670Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "힘으로 얻는 나라가 아니라, 빈손으로 받는 나라입니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "GGDPlE5attLjnmPoGwKb",
+   "sessions": [
+    "OHsnA1Mkg7QoMTU3x0VD"
+   ],
+   "name": "N21"
+  },
+  {
+   "use": "toolu_01LjqqU7rRGggnQ375pmGAjN",
+   "time": "2026-12-05T15:12:35.314Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "여리고에서는, 모두가 손가락질하던 한 사람을 찾아가셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "4MkYRYuLbpqStTX3vMKx",
+   "sessions": [
+    "YumxyAdaeDPAqpXFmATD"
+   ],
+   "name": "N132"
+  },
+  {
+   "use": "toolu_01LdSckGMNhT77FnMq7gMLnV",
+   "time": "2026-12-05T15:12:36.973Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "삭개오라는 세리장이었습니다. 로마를 위해 세금을 걷는 부자였고, 사람들은 그를 죄인이라 불렀습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "lMjTEab3ae3HnVPkQ7kO",
+   "sessions": [
+    "VbRRVigBMb67x1HMYNbo"
+   ],
+   "name": "N32"
+  },
+  {
+   "use": "toolu_011abFwMNMH3KqAJD7YE4q2t",
+   "time": "2026-12-05T15:12:55.542Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "삭개오야 속히 내려오라 내가 오늘 네 집에 유하여야 하겠다",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "NW3BqozOJ575boo0WkH9",
+   "sessions": [
+    "5cjhUU8vy9tu2gTgI6ZR"
+   ],
+   "name": "Q18"
+  },
+  {
+   "use": "toolu_01RWcPjGucSM5FQi6HnSG7Pa",
+   "time": "2026-12-05T15:12:57.387Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "사람들은 죄인의 집에 들어갔다며 수군거렸지만, 삭개오는 기뻐하며 그 왕을 모셔 들였습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "le35GxNfw3hsKWIun3pZ",
+   "sessions": [
+    "KEyGiXLpbyECQcByY8so"
+   ],
+   "name": "N33"
+  },
+  {
+   "use": "toolu_01N7oX1kjqJzp8tWereGDwUq",
+   "time": "2026-12-05T15:12:58.986Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그리고 삭개오가 일어나 말했습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "Ol1cRZytK1trkkQcK6dH",
+   "sessions": [
+    "5jdsj0oDkxLjRiXYSmKT"
+   ],
+   "name": "N33b"
+  },
+  {
+   "use": "toolu_01C3YWXYjjXnSVo1pE9ZZUbr",
+   "time": "2026-12-05T15:13:00.941Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "주여 보시옵소서 내 소유의 절반을 가난한 자들에게 주겠사오며 만일 누구의 것을 속여 빼앗은 일이 있으면 네 갑절이나 갚겠나이다",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "wAiBBhQwj0xV7ZXw7UBy",
+   "sessions": [
+    "vxeFxHNvNMyIztPIeKAH"
+   ],
+   "name": "Q19"
+  },
+  {
+   "use": "toolu_019F8Gw6Dafc6LqdWfpdoiSG",
+   "time": "2026-12-05T15:13:02.465Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "예수님이 말씀하셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "xixaiZT59JhKuZJca6Mk",
+   "sessions": [
+    "ypytH1OqNPwB46Fyf1EF"
+   ],
+   "name": "N33c"
+  },
+  {
+   "use": "toolu_014eYvmqDfq54rsb8mqd2wXP",
+   "time": "2026-12-05T15:13:03.885Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "오늘 구원이 이 집에 이르렀으니",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "r08ywq2qBEfFqzLDAZLk",
+   "sessions": [
+    "nJ9L9z3ytZPjWEjymtsa"
+   ],
+   "name": "Q19b"
+  },
+  {
+   "use": "toolu_01JxF6FFyTtm5wk4L67ULurs",
+   "time": "2026-12-05T15:13:05.486Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "인자가 온 것은 잃어버린 자를 찾아 구원하려 함이니라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "z950wDwDHwakxypU6IZX",
+   "sessions": [
+    "YGMYfmVQBc1WTtchbyu8"
+   ],
+   "name": "Q19c"
+  },
+  {
+   "use": "toolu_01Ttzf2fiMbRmmgyNC2KNzkQ",
+   "time": "2026-12-05T15:13:07.241Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "아무도 시키지 않았습니다. 착해져서 왕을 만난 것이 아니라, 왕을 만나서 달라진 것입니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "Oi7YZ7sz437Y9bOu4RJo",
+   "sessions": [
+    "kOH4adZyvcSUgipbkQbh"
+   ],
+   "name": "N34"
+  },
+  {
+   "use": "toolu_01PgbiB22n6jUAqux9YXY5p6",
+   "time": "2026-12-05T15:13:08.989Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "왕이 먼저 찾아와 받아 주셨기에, 이제 그도 다른 사람을 찾아가게 된 것입니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "NoAvB1aHFG5Ju4zAUhgd",
+   "sessions": [
+    "sirtMVdwdzPciQcBsTtg"
+   ],
+   "name": "N35"
+  },
+  {
+   "use": "toolu_016Fo1RCzgUF3ubKwtFtM3Ss",
+   "time": "2026-12-05T15:13:10.454Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그리고 마침내 예루살렘이 보이는 길. 사람들이 왕이 오신다고 환호하던 그때,",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "v5Uns2GDxHCJ1ed7pYTe",
+   "sessions": [
+    "pfF7t7ZydFxD9LTJr971"
+   ],
+   "name": "N133"
+  },
+  {
+   "use": "toolu_013ZHu8MYcPar21uyXxb5XuB",
+   "time": "2026-12-05T15:13:27.293Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그런데 예수님은, 그 성을 보며 우셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "MkByS8N0r7ptYXmHArF0",
+   "sessions": [
+    "1swm5f5XR1AANvYlxoma"
+   ],
+   "name": "N134"
+  },
+  {
+   "use": "toolu_01XZEDiC4jqKxzsRkXWc4dtt",
+   "time": "2026-12-05T15:13:29.042Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "너도 오늘 평화에 관한 일을 알았더라면 좋을 뻔하였거니와 지금 네 눈에 숨겨졌도다",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "8CuLIcz3fMy755uw0abS",
+   "sessions": [
+    "DXM5dBYsYV4i5eikQTPV"
+   ],
+   "name": "Q108"
+  },
+  {
+   "use": "toolu_01MMLsd7KL9JbcqNRXAF8TiC",
+   "time": "2026-12-05T15:13:30.742Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "돌 하나도 돌 위에 남기지 아니하리니 이는 네가 보살핌 받는 날을 알지 못함을 인함이니라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "xXDQHCuFbRumkwwywlhx",
+   "sessions": [
+    "vTdSD5PTBKmUh6HEnLDG"
+   ],
+   "name": "Q108b"
+  },
+  {
+   "use": "toolu_012bcbfWuhdoJJgURFhbeuz9",
+   "time": "2026-12-05T15:13:32.439Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "평화를 주러 친히 찾아오신 왕을, 그 성은 알아보지 못했습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "tHTHHyfSh0tB1v3hxyv3",
+   "sessions": [
+    "AxHlxDRnO7C5EBRQutwv"
+   ],
+   "name": "N135b"
+  },
+  {
+   "use": "toolu_01HmuKBqEdR36DLco8KJqDm4",
+   "time": "2026-12-05T15:13:34.191Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "예수님이 꿈꾸신 나라는, 삭개오처럼 잃어버린 사람들이 하나님께 돌아오는 나라였습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "8EqEcUWlpxOGHCiTTX5h",
+   "sessions": [
+    "MXq3P0koO6XVK9d9fikV"
+   ],
+   "name": "N136"
+  },
+  {
+   "use": "toolu_01G8eV6yfn8HWpM7yAFNQbHt",
+   "time": "2026-12-05T15:13:35.743Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그 꿈을 이루시려고, 그분은 그 성으로 들어가셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "IGOe38YgZovbgocctZyA",
+   "sessions": [
+    "cZOYyjns1kcMrh0Mak75"
+   ],
+   "name": "N137"
+  },
+  {
+   "use": "toolu_01AU54JtYmHnvi4hxa7qHR6V",
+   "time": "2026-12-05T15:13:37.290Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "마지막 밤, 베드로는 예수님께 다짐했습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "Xs0ENoM3KKtjUozkyP60",
+   "sessions": [
+    "KnSLVo2RrEaHkB8KG1om"
+   ],
+   "name": "N140"
+  },
+  {
+   "use": "toolu_015vWk9nvUEGaPag1K799ahW",
+   "time": "2026-12-05T15:13:38.847Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "주여 내가 주와 함께 옥에도, 죽는 데에도 가기를 각오하였나이다",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "M6mhyYJkWiki3aWcqr7r",
+   "sessions": [
+    "bFML5ZgU9B4tZU0nswkF"
+   ],
+   "name": "Q109"
+  },
+  {
+   "use": "toolu_01Rdxj8859QxhwB1QSuVrEbS",
+   "time": "2026-12-05T15:13:40.589Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "예수님은 말씀하셨습니다. 오늘 닭이 울기 전에, 네가 세 번 나를 모른다고 할 것이라고.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "sKmPio2ZXIlKjCgcu3uP",
+   "sessions": [
+    "T0FakEVN7YKcDbKCLWun"
+   ],
+   "name": "N141"
+  },
+  {
+   "use": "toolu_01EFZYrnW3Xr6htnEpR5enKV",
+   "time": "2026-12-05T15:13:42.041Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그날 밤, 무리가 칼과 몽둥이를 들고 예수님을 잡으러 왔습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "gF60QwGQo8kDd4u53Epw",
+   "sessions": [
+    "SZ3L52ZP9eiPZ6tIHQes"
+   ],
+   "name": "N142"
+  },
+  {
+   "use": "toolu_01FAWu6w9u4qeUgCcpNM3fch",
+   "time": "2026-12-05T15:13:59.378Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "베드로는 칼을 뽑아, 대제사장의 종의 귀를 베었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "36P97BpiWWA9fjT0cbOC",
+   "sessions": [
+    "kroLT7lFUMtTxnPf1TCS"
+   ],
+   "name": "N143"
+  },
+  {
+   "use": "toolu_01P2rWrPXvRWHC6a5xDEv8Ap",
+   "time": "2026-12-05T15:14:00.999Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그는 아직도, 칼로 세우는 나라를 생각하고 있었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "RqvH5Q2e2Ai9zgMNpmwH",
+   "sessions": [
+    "q9jx3aAbRCr8tXY7uu9k"
+   ],
+   "name": "N144"
+  },
+  {
+   "use": "toolu_01Jrps9gTVRqcVZ1xaLgYqws",
+   "time": "2026-12-05T15:14:02.722Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "예수님은 칼을 칼집에 꽂으라 하시고, 그 귀를 만져 낫게 하신 뒤 끌려가셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "Kpufsazd5H5WiBBRIIgq",
+   "sessions": [
+    "CZ4BBjkcIXuPuQdETjfK"
+   ],
+   "name": "N145"
+  },
+  {
+   "use": "toolu_013UPc89ryYPjramjpfY2K4A",
+   "time": "2026-12-05T15:14:04.425Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "베드로는 멀찍이 따라가, 대제사장의 집 뜰 숯불 곁에서 몸을 녹였습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "L7IHRSkx40eWuO5lSg7Z",
+   "sessions": [
+    "IJwlgFusBGgcH9B6oSru"
+   ],
+   "name": "N146"
+  },
+  {
+   "use": "toolu_015a3fWX2FmNv85vorX5JiP8",
+   "time": "2026-12-05T15:14:06.120Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "한 여종이 그를 알아보자, 베드로는 말했습니다. '내가 그를 알지 못하노라.'",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "hTeNFYYtb4bAqV2nVnyA",
+   "sessions": [
+    "UVkmO907z2RIrCePUXqT"
+   ],
+   "name": "N147"
+  },
+  {
+   "use": "toolu_01Ku7RKfeuqvVwCe6ynbQjWw",
+   "time": "2026-12-05T15:14:07.619Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "두 번, 그리고 세 번.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "pJyCD2vXovij2mvD9cmy",
+   "sessions": [
+    "xzYIGH2iKPSAHOpoZvgn"
+   ],
+   "name": "N148"
+  },
+  {
+   "use": "toolu_01CWX9kTt522bc3Q4kBKjJwF",
+   "time": "2026-12-05T15:14:09.220Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "세 번째 말이 끝나기도 전에, 닭이 울었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "egjLxOHfq2aau3BegPZM",
+   "sessions": [
+    "vF5zAxQTHAL38glXeXKR"
+   ],
+   "name": "N149"
+  },
+  {
+   "use": "toolu_0133dCA1uo7xgUUGzLYMKxrp",
+   "time": "2026-12-05T15:14:10.819Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "주께서 돌이켜 베드로를 보시니",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "e6Mn20CnEeCJ2ESJPsy0",
+   "sessions": [
+    "udyncDDCPo7b6rCETJbQ"
+   ],
+   "name": "Q114"
+  },
+  {
+   "use": "toolu_01VJ8bKV7bpwyxp73pPxw6Ew",
+   "time": "2026-12-05T15:14:12.385Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "밖에 나가서 심히 통곡하니라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "DedpDb0IggKWVljfnw9v",
+   "sessions": [
+    "LOqdapUW3ScBs8LlB35H"
+   ],
+   "name": "Q115"
+  },
+  {
+   "use": "toolu_01PwVtZ9FSXZKo7VL9LDrVXD",
+   "time": "2026-12-05T15:14:13.828Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "날이 밝자, 예수님은 총독 빌라도 앞에 서셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "2MEPybNB18KnCnR3CRQR",
+   "sessions": [
+    "uik5TYknYa4QvCiXW1lK"
+   ],
+   "name": "N14"
+  },
+  {
+   "use": "toolu_019eyR1Kjc9joMvHnTZP2eLh",
+   "time": "2026-12-05T15:14:32.852Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "내 나라는 이 세상에 속한 것이 아니니라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "K0qigks3McMyuBGw52sL",
+   "sessions": [
+    "Vnff6F897djEI45KGpb8"
+   ],
+   "name": "Q5"
+  },
+  {
+   "use": "toolu_01G4azo4B7BKuJ2C46bw7KkQ",
+   "time": "2026-12-05T15:14:34.472Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "몇 시간 전 베드로가 뽑았던 그 칼로는, 세울 수 없는 나라였습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "dfawx7TT14uXpzD7873c",
+   "sessions": [
+    "DGf0prjjbRArYbszFbVn"
+   ],
+   "name": "N14b"
+  },
+  {
+   "use": "toolu_01Vt7QdTFS6HjE5Dcey9E4wJ",
+   "time": "2026-12-05T15:14:36.028Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "섬기러 오신 왕은 십자가에 달리셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "1qdWq1gTjmI33fUUK02f",
+   "sessions": [
+    "rfncmqBh4IpC6uRZEwqg"
+   ],
+   "name": "N23c"
+  },
+  {
+   "use": "toolu_01RLqQRDRgxN2ijQvqYx2odA",
+   "time": "2026-12-05T15:14:37.602Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "십자가 위 죄패에는 '유대인의 왕'이라 쓰여 있었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "VQ5C6QCImn5dFxNaFuKR",
+   "sessions": [
+    "nKaeIEqI6oU9Duo0nJzu"
+   ],
+   "name": "N151"
+  },
+  {
+   "use": "toolu_01D4tU5TiqUDZgYC1YyU2sNp",
+   "time": "2026-12-05T15:14:39.253Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "죄목으로 써 붙인 그 패가, 사실은 맞는 말이었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "YTqEB8lQNAC3CpjheLfq",
+   "sessions": [
+    "T8vUqpGsWVz9SW8iBkGI"
+   ],
+   "name": "N24"
+  },
+  {
+   "use": "toolu_0116gu6kV3B4Jn6tPySS5gjs",
+   "time": "2026-12-05T15:14:40.953Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "강도 둘을 예수와 함께 십자가에 못 박으니 하나는 그의 우편에, 하나는 좌편에 있더라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "2CuMXSDibclQNz0X1T7b",
+   "sessions": [
+    "1VJiTkJUBAkhCqNC4fDJ"
+   ],
+   "name": "Q131"
+  },
+  {
+   "use": "toolu_01M2DSiiWTnnds6AuS4oZdKn",
+   "time": "2026-12-05T15:14:42.551Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "제자들이 구했던 오른편과 왼편, 그곳에는 십자가가 서 있었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "IoiynpP9lDzDzvxRJv0u",
+   "sessions": [
+    "uTnnXgsXn2ahSkulVdz1"
+   ],
+   "name": "N24c"
+  },
+  {
+   "use": "toolu_01217gfoems2o3FyHGYVjuGs",
+   "time": "2026-12-05T15:14:44.102Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "함께 죽겠다던 그 곁에, 베드로는 없었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "vboLZRWyKYb5LOPNpBaA",
+   "sessions": [
+    "EoxDWmAdf3jXgTW4T3Pd"
+   ],
+   "name": "N150"
+  },
+  {
+   "use": "toolu_01VrYPRzdv84sg9ACmtWuRr6",
+   "time": "2026-12-05T15:14:45.852Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "두 강도는 처음엔 다 예수님을 욕했습니다. 그런데 그 가운데 한 사람이 달라졌습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "EkvlpCTYHIcwuC8796gp",
+   "sessions": [
+    "gzhRBcTRDJQrbQ1Bcx7E"
+   ],
+   "name": "N25"
+  },
+  {
+   "use": "toolu_01VA91aGNPBkRd37242y3JGB",
+   "time": "2026-12-05T15:14:47.253Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그는 다른 강도를 꾸짖으며, 자기 죄를 그대로 인정했습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "8PMJdRb7lzqfup2GxyIk",
+   "sessions": [
+    "dxL4PeWoyXKI3Qk9e6kL"
+   ],
+   "name": "N25d"
+  },
+  {
+   "use": "toolu_017FFFzT4TSehvvcoPN2cTdz",
+   "time": "2026-12-05T15:15:09.575Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "착한 일을 할 시간도, 갚을 것도 없었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "Af6heH66VaFLvAtDciKc",
+   "sessions": [
+    "AHLWA4DWuSLXwuiZbDrq"
+   ],
+   "name": "N25b"
+  },
+  {
+   "use": "toolu_01WbYpyXnGJXqJscTUw9JBYp",
+   "time": "2026-12-05T15:15:11.196Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "예수여 당신의 나라에 임하실 때에 나를 기억하소서",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "IvS6ruoUJ0CqIzRD6q8X",
+   "sessions": [
+    "xTm0c0Am6NHMlAqwjqLc"
+   ],
+   "name": "Q13"
+  },
+  {
+   "use": "toolu_01YMstNsuf5Zm9qxvrXvyh3L",
+   "time": "2026-12-05T15:15:12.750Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "오늘 네가 나와 함께 낙원에 있으리라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "mv3dgm4EfcWNIYhZnyHE",
+   "sessions": [
+    "OvvXIvfNtWmha4LRt8gC"
+   ],
+   "name": "Q14"
+  },
+  {
+   "use": "toolu_01G5DcFbqAqquHVprJtoWkXE",
+   "time": "2026-12-05T15:15:14.323Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "빈손으로, 그 나라에 들어갔습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "V53kKkFQvfXWg0NyhYHl",
+   "sessions": [
+    "OIsJ6rxuhdbLa0EuLzwE"
+   ],
+   "name": "N25c"
+  },
+  {
+   "use": "toolu_019NiLihXM4KSjoFH5xZfJN3",
+   "time": "2026-12-05T15:15:15.873Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "이에 성소 휘장이 위로부터 아래까지 찢어져 둘이 되니라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "bcLfWqYX1sOgf797s5gM",
+   "sessions": [
+    "975ZGkXNEmrypraUITs0"
+   ],
+   "name": "Q14a"
+  },
+  {
+   "use": "toolu_01B77m4UVVNisx1zJNfwxiqK",
+   "time": "2026-12-05T15:15:17.659Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "성전 안쪽, 대제사장만 일 년에 한 번 들어가던 지성소. 하나님과 사람 사이를 가로막던 그 휘장이었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "xGEX5AvKHBy6a3oP8e3W",
+   "sessions": [
+    "pqF7HYIJR2uGkwH5LR1G"
+   ],
+   "name": "N25f"
+  },
+  {
+   "use": "toolu_01JXH4einCzpNivgDH5G71GV",
+   "time": "2026-12-05T15:15:19.365Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "이제 예수님을 믿는 사람은 누구든지, 그분의 피를 힘입어 하나님 앞에 나아갈 수 있습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "Yj5hZETM8qvvzI5MVg6G",
+   "sessions": [
+    "fdZMrhRC5ewwjA3FxUUL"
+   ],
+   "name": "N25g"
+  },
+  {
+   "use": "toolu_01Y8RiPYUui4kmXrAtFCPzvN",
+   "time": "2026-12-05T15:15:21.011Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "우리 죄로 닫혀 있던 그 나라의 문을, 왕이 자기 목숨으로 여셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "Hy83VvtYon7u282fca20",
+   "sessions": [
+    "VV2T7sNqPvn4GBaKNyo3"
+   ],
+   "name": "N26"
+  },
+  {
+   "use": "toolu_01Ay38tHwePFCLf9WmWDcutY",
+   "time": "2026-12-05T15:15:22.765Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "우리 죗값을 대신 치르셔서, 하나님을 밀어냈던 우리가 다시 그 왕께 돌아갈 수 있도록.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "s94xT5DnPI4lPsiMGUd8",
+   "sessions": [
+    "WcdCsFShEppcrJ2zsLXP"
+   ],
+   "name": "N26b"
+  },
+  {
+   "use": "toolu_01WUuBgpe54ffbYttySzAkzY",
+   "time": "2026-12-05T15:15:24.222Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "십자가에서 죽으신 지 사흘 만에, 그 왕은 죽음을 이기고 다시 살아나셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "7cR9h2BfOFSBkKs9JHVK",
+   "sessions": [
+    "nUMC2VysvwZgUKEVGGle"
+   ],
+   "name": "N27"
+  },
+  {
+   "use": "toolu_01M3CGt9rx5MhnmTkL8FMpdJ",
+   "time": "2026-12-05T15:15:45.100Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "가서 그의 제자들과 베드로에게 이르기를 예수께서 너희보다 먼저 갈릴리로 가시나니 전에 너희에게 말씀하신 대로 너희가 거기서 뵈오리라 하라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "y2rBmmEonExzoVIpL2id",
+   "sessions": [
+    "QZcPqGzQLEoHcMRNVKSH"
+   ],
+   "name": "Q130"
+  },
+  {
+   "use": "toolu_01SchNiGVWB5goED1QHxzrD7",
+   "time": "2026-12-05T15:15:46.700Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "제자들과, 베드로. 세 번 부인한 그 사람의 이름이 따로 불렸습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "aKd2znI80RkoSWQT7nPr",
+   "sessions": [
+    "gwBvUtHRFWtmysafX33z"
+   ],
+   "name": "N159"
+  },
+  {
+   "use": "toolu_01Rer1kci7ABdBgXPUztbMyd",
+   "time": "2026-12-05T15:15:48.553Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "살아나신 예수님을 뵌 뒤, 그 말씀대로 갈릴리로 돌아간 베드로는, 다시 그물을 들었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "dzivOytgUjNjGqUGNViQ",
+   "sessions": [
+    "JKNWpmcIVdE6UGmYpEw8"
+   ],
+   "name": "N160"
+  },
+  {
+   "use": "toolu_01GvRxPh1zQpjvYh7oHniriZ",
+   "time": "2026-12-05T15:15:50.053Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그날 밤도, 한 마리도 잡지 못했습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "JLlrMmlGowS3xoAmGnb0",
+   "sessions": [
+    "suSVBoK1x0jqrBJSDNZM"
+   ],
+   "name": "N161"
+  },
+  {
+   "use": "toolu_0139cZccM3aTqK2fNwNoWume",
+   "time": "2026-12-05T15:15:51.801Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "날이 새어 갈 때, 바닷가에 선 누군가가 그물을 배 오른편에 던지라고 했습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "lZf0VfieZuq8uCwvfSck",
+   "sessions": [
+    "qLe527sOLvcit29Z7JhC"
+   ],
+   "name": "N162"
+  },
+  {
+   "use": "toolu_013e3KZoQXCoyGTC6tiS7EVq",
+   "time": "2026-12-05T15:15:53.455Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그물을 들 수 없을 만큼 고기가 올라왔습니다. 처음 부르시던 그날처럼.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "achMPfmvFqkyjqsJEdOa",
+   "sessions": [
+    "GVEA3mtgutWULijyWjVQ"
+   ],
+   "name": "N163"
+  },
+  {
+   "use": "toolu_01ERe4VrXZrf5RG825QycS8U",
+   "time": "2026-12-05T15:15:55.150Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그런데 이번에는, 뭍으로 끌어 올릴 때까지 그물이 찢어지지 않았습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "bHUbDTgj7xZ2lavZkfcD",
+   "sessions": [
+    "qhuwbJK62CgcMgEqpeBZ"
+   ],
+   "name": "N163b"
+  },
+  {
+   "use": "toolu_01VYnNAxz3dQeEyv2fdiiA1N",
+   "time": "2026-12-05T15:15:56.959Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "'주님이시라'는 말을 듣자, 베드로는 겉옷을 두르고 바다로 뛰어들었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "B5v6n5XifGyWdiiXXqh0",
+   "sessions": [
+    "nYT78quOjBw1botzKYft"
+   ],
+   "name": "N164"
+  },
+  {
+   "use": "toolu_012eHitwN5hco9Ra1fu21FAn",
+   "time": "2026-12-05T15:15:58.534Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "육지에 올라보니 숯불이 있는데 그 위에 생선이 놓였고 떡도 있더라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "mm4U9bypAXbTMVKGTLPt",
+   "sessions": [
+    "9B1PWZx9bi1P00SpkK9b"
+   ],
+   "name": "Q117"
+  },
+  {
+   "use": "toolu_01DgsdNhzP1GdPhV2hZjegvk",
+   "time": "2026-12-05T15:16:00.098Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "'숯불', 원어로 이 낱말은 신약 성경에 딱 두 번 나옵니다. 베드로가 예수님을 부인하던 밤의 그 불, 그리고 이 아침.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "fDpZW1ydwzaKdTIEM6lF",
+   "sessions": [
+    "PaiAhoKLH6E30tPxDecn"
+   ],
+   "name": "N165"
+  },
+  {
+   "use": "toolu_01VLJYUQ6Dqyj2xzq2sFKP3D",
+   "time": "2026-12-05T15:16:41.599Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "세 번 부인한 사람에게, 예수님은 그의 본래 이름 시몬을 부르시며 세 번 물으셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "BQ9YAQLxUuHJzpUgfah0",
+   "sessions": [
+    "2kvvek5FX0EyOwZVVNPb"
+   ],
+   "name": "N166"
+  },
+  {
+   "use": "toolu_01B1dHXhACBLYY2GtvW82hEm",
+   "time": "2026-12-05T15:16:43.004Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "요한의 아들 시몬아 네가 나를 사랑하느냐",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "PdAiimUGZDcey7If2c4R",
+   "sessions": [
+    "apV3Gjrx40EOie2wZAzY"
+   ],
+   "name": "Q118"
+  },
+  {
+   "use": "toolu_01KQWkA9d7ZQYrmFG1LesJLC",
+   "time": "2026-12-05T15:16:44.622Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "주님 모든 것을 아시오매 내가 주님을 사랑하는 줄을 주님께서 아시나이다",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "xyb6OGgft5SaJxnDKhYd",
+   "sessions": [
+    "UDjY928kiiZB3v2C8vl6"
+   ],
+   "name": "Q119"
+  },
+  {
+   "use": "toolu_01MPkTz2NKz41U3oVQpxmSDA",
+   "time": "2026-12-05T15:16:46.078Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "내 양을 먹이라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "0ks11h4asBMl44YMAzWK",
+   "sessions": [
+    "9GVoSnrsVEuQv6HD4gFb"
+   ],
+   "name": "Q120"
+  },
+  {
+   "use": "toolu_01FDYQeht9kvt5Z74oyoiPMn",
+   "time": "2026-12-05T15:16:47.697Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "꾸짖지 않으셨습니다. 그 일을, 다시 맡기셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "tfLmHSNB5oBeZEx6YLtb",
+   "sessions": [
+    "236blle5mtruPMt7wvUn"
+   ],
+   "name": "N168"
+  },
+  {
+   "use": "toolu_0112L2cTLRcWQSXYFwjJY82w",
+   "time": "2026-12-05T15:16:49.309Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그런데 하늘로 오르시기 직전, 제자들이 물었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "3F8l1fxP1za1j1DhD8YZ",
+   "sessions": [
+    "NU08H8Sh08vIzBVipW5U"
+   ],
+   "name": "N15c"
+  },
+  {
+   "use": "toolu_01NVRtvtEqyTyQAuZsXoeDeW",
+   "time": "2026-12-05T15:16:50.850Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "주께서 이스라엘 나라를 회복하심이 이 때니이까",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "okj6jwwZPwfT0tPH5nNI",
+   "sessions": [
+    "NSz0sTUfOqGf3VS6CcTA"
+   ],
+   "name": "Q6"
+  },
+  {
+   "use": "toolu_01DxAvgTuxZRhcDPb6V7x9cX",
+   "time": "2026-12-05T15:16:52.475Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그때까지도, 눈에 보이게 다시 서는 이스라엘 나라를 기다린 것입니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "cuoj8ESslWewSFUUHcxG",
+   "sessions": [
+    "6OdLti3hLdjxG6RgSNUq"
+   ],
+   "name": "N15d"
+  },
+  {
+   "use": "toolu_01XfUz9fcivk4ck1YSjxy2Ck",
+   "time": "2026-12-05T15:16:54.276Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "예수님은 그때를 알려 주시는 대신, 성령을 약속하시고 할 일을 맡기셨습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "0ZaTipwb2hnKQY1Uhw82",
+   "sessions": [
+    "3QooBRXk3XGw2Tv47eYI"
+   ],
+   "name": "N28c"
+  },
+  {
+   "use": "toolu_01E46vwmct6YMiFcjeEdVncr",
+   "time": "2026-12-05T15:16:55.833Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "오직 성령이 너희에게 임하시면 너희가 권능을 받고 예루살렘과 온 유대와 사마리아와 땅 끝까지 이르러 내 증인이 되리라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "PETAlUfvXFI5LG9AiC0X",
+   "sessions": [
+    "IqrBI0Mqy9iqZr0wVh1a"
+   ],
+   "name": "Q6a"
+  },
+  {
+   "use": "toolu_019b9UuZ8gYSLvbUthqmiVHV",
+   "time": "2026-12-05T15:17:19.518Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "약속하신 대로 성령이 오신 날, 여종 앞에서 떨던 그 베드로가 일어나 예수님을 전했습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "jDDZ4UYHQRHjZbsgD6iw",
+   "sessions": [
+    "OnuKTOukdSzdERL4OlkA"
+   ],
+   "name": "N170"
+  },
+  {
+   "use": "toolu_01Ej2MZNxTdDvjSQe57yDpuZ",
+   "time": "2026-12-05T15:17:21.260Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그날, 삼천 명이 세례를 받았습니다. 사람을 취하리라던 그 말씀대로.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "g0Yal1NSsLCUhDkH8fwg",
+   "sessions": [
+    "9F6zXDY5KhUhkegjrOjE"
+   ],
+   "name": "N172"
+  },
+  {
+   "use": "toolu_01T3jJWHVAiQZsQinE6SUYwE",
+   "time": "2026-12-05T15:17:23.009Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "믿는 사람들은 누가 시키지 않아도, 서로의 필요를 따라 자기 것을 나누었습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "LWQVTOlW1b3s6rhu6LOP",
+   "sessions": [
+    "kpWJhINSjFSJPs5UY0e2"
+   ],
+   "name": "N173"
+  },
+  {
+   "use": "toolu_01Dk7YmwuBPaTjayMRqFshLf",
+   "time": "2026-12-05T15:17:24.821Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "숯불 앞에서 '내 양을 먹이라'는 말씀을 들은 그 어부는, 훗날 편지에 이렇게 썼습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "JONlf7rK4KjxNgCxwRNB",
+   "sessions": [
+    "ODbGEYT6vwNi5ISdwWUr"
+   ],
+   "name": "N174"
+  },
+  {
+   "use": "toolu_017BenofHvyriqS7soEso9Es",
+   "time": "2026-12-05T15:17:26.373Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "너희 중에 있는 하나님의 양 무리를 치되",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "NmhJSbtMS5YHykdPwr1T",
+   "sessions": [
+    "ln0FST47p2t9GIpO3rcR"
+   ],
+   "name": "Q140"
+  },
+  {
+   "use": "toolu_01HaSd3o67SPd5y1xhGfxLtc",
+   "time": "2026-12-05T15:17:28.066Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그 나라는 지금도, 겨자씨처럼 자라고 있습니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "eETGqBnNBbHnjdCQjuwx",
+   "sessions": [
+    "4uB2I5E4BxqLxSjXTkkq"
+   ],
+   "name": "N28b"
+  },
+  {
+   "use": "toolu_017M5wuiw1MwbqduiEi9rBA3",
+   "time": "2026-12-05T15:17:29.607Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그리고 예수님이 다시 오시는 그날, 그 나라는 다 이루어집니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "zBc8Of2EdOTSlOx03NOb",
+   "sessions": [
+    "3Mv3K7Q58riYmiCKa5I8"
+   ],
+   "name": "N29"
+  },
+  {
+   "use": "toolu_01FD5BU5rrE2G82jNuurkiiN",
+   "time": "2026-12-05T15:17:31.024Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그날 왕은 그 나라 사람들에게 이렇게 말씀하실 것입니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "yu0MllekSVDQUW7tyvmW",
+   "sessions": [
+    "NFhra7Cx2OInUrHh7DWQ"
+   ],
+   "name": "N36"
+  },
+  {
+   "use": "toolu_014n1CWsyBf1grQXfUTMF91p",
+   "time": "2026-12-05T15:17:48.952Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "내가 진실로 너희에게 이르노니 너희가 여기 내 형제 중에 지극히 작은 자 하나에게 한 것이 곧 내게 한 것이니라",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "sMbv6ndLdD1rKdQ5IHOd",
+   "sessions": [
+    "r12wl3G3u0pRt9tNaI3D"
+   ],
+   "name": "Q20"
+  },
+  {
+   "use": "toolu_01VgwvJ2aZtHMzgo4nJst4Tz",
+   "time": "2026-12-05T15:17:51.056Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "모든 눈물을 그 눈에서 닦아 주시니 다시는 사망이 없고 애통하는 것이나 곡하는 것이나 아픈 것이 다시 있지 아니하리니",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "xfMDMMEVCXEMkjaSaQFh",
+   "sessions": [
+    "JdbiUbh3XiY7r9QGBV2E"
+   ],
+   "name": "Q21"
+  },
+  {
+   "use": "toolu_01JjReGnpHNgdvBpgbXWbaCv",
+   "time": "2026-12-05T15:17:52.631Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그날까지, 베드로처럼 잘못 알아듣고 넘어져 우는 사람을, 왕은 다시 찾아와 돌아오라 부르십니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "nQgE807cSxCWBDb2Zu2k",
+   "sessions": [
+    "xCpRoxR5t0VIN4BGc89o"
+   ],
+   "name": "N180"
+  },
+  {
+   "use": "toolu_015nL8JyhYWPB8JLeDvGbe9z",
+   "time": "2026-12-05T15:17:54.499Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "그 부르심에 붙들려 내 삶의 왕좌에서 내려와 예수님을 왕으로 믿고 따르는 자리, 그 나라는 지금 거기에 임합니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "KJp3HVLKjMyn0BfView7",
+   "sessions": [
+    "loNrbkGUJRSWQxNEYLCG"
+   ],
+   "name": "N29d"
+  },
+  {
+   "use": "toolu_013fVozt26yNXtSttTPEwkfK",
+   "time": "2026-12-05T15:17:56.189Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "왕이 먼저 우리를 찾아오셨기에, 우리도 곁의 작은 사람 하나를 찾아갑니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "VVaBfSz8ETPHo02ZMElk",
+   "sessions": [
+    "h9vulvOBMDpTyZh3XXsr"
+   ],
+   "name": "N29e"
+  },
+  {
+   "use": "toolu_0176tx9oDq2XFmS2pRr4Aq9j",
+   "time": "2026-12-05T15:17:57.677Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "이제 그 나라의 증인으로 나갈 차례는, 우리입니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "YTPCpbne2vv16yK0fOrm",
+   "sessions": [
+    "OwKDtSUXjflBStykK9Ll"
+   ],
+   "name": "N181"
+  },
+  {
+   "use": "toolu_01ExFLDFhHK8zEiV36PaPnnx",
+   "time": "2026-12-05T15:17:59.564Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "주기도문의 '나라가 임하시오며'는, '하나님, 온 세상과 제 삶을 왕으로 다스려 주십시오' 하는 기도입니다.",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "evlpvyqEkzcgaBuFi7eP",
+   "sessions": [
+    "VDnB2C7tV5fbDx1myoFr"
+   ],
+   "name": "N30"
+  },
+  {
+   "use": "toolu_01267ug8m5GgBdVUeDvhHYGE",
+   "time": "2026-12-05T15:19:18.326Z",
+   "flow": "pnEHnEcId7Oh2foqeAEu",
+   "tool": "creative_generate_speech",
+   "model": "eleven_v4",
+   "label": "",
+   "prompt": "나라가 임하시오며 뜻이 하늘에서 이루어진 것 같이 땅에서도 이루어지이다",
+   "params": {
+    "voice_id": "HYALOqtTLlRjxo4uBKeg",
+    "generations_count": 1
+   },
+   "why": "",
+   "node": "xWJsdrtIXRoeKe7JdP2g",
+   "sessions": [
+    "davppiGg3mJwhqqneMls"
+   ],
+   "name": "Q2"
   }
- ]
+ ],
+ "title": "「kingdom」",
+ "about": "한국어 해설 144줄(2026-12-06, flow pnEHnEcId7Oh2foqeAEu, eleven_v4, 목소리 HYALOqtTLlRjxo4uBKeg, 줄당 한 테이크 — name = voice/<name>.mp3, takes.json · sessions-ko.json). 주제곡 시안은 flow 49AGBDyTF1OLCfNNQnnd(sound/theme/)."
 }

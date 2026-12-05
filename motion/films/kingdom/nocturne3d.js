@@ -1035,7 +1035,8 @@ export async function build(W, H, B) {
   // after DOF, bloom and grade, hidden behind roofs by depth. [film s, shot, from, to] — the ends in that shot's screen (NDC, up = +1) at the
   // start time, so each one is fixed in the sky. Two over c1's open sky, one over the alley's roofline late in c2 (its first half sees almost
   // no sky); gouache-house.js has two in b1 — across the block about one every 5–15 s, never two at once.
-  const METEORS = [[B.Q19b + 2.6, 'c1', [-.88, .9], [-.3, .66]], [B.Q19b + 8.3, 'c1', [.3, .93], [-.38, .76]], [B.N35 + 3.3, 'c2', [.92, .93], [.22, .82]]];
+  // 2026-12-05 owner 「별똥별 너무 많아 — 마태도 1개만 있잖아」: only one for the whole block — c1 on 「오늘 구원이 이 집에 이르렀으니」.
+  const METEORS = [[B.Q19b + 2.6, 'c1', [-.88, .9], [-.3, .66]]];
   const MDUR = .75, mCam = new THREE.PerspectiveCamera(40, W / H, .05, 3000);
   function skyNight(t, shot) {
     for (const [ts, sh, a, b] of METEORS) { if (sh !== shot || t < ts || t > ts + MDUR) continue; const c0 = camAt(sh, ts);

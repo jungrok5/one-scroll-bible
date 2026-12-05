@@ -741,7 +741,8 @@ export async function build(W, H) {
   // added after DOF, bloom and grade, hidden behind roofs by depth. [seconds after the shot's start, shot, from, to] — the ends in that shot's
   // screen (NDC, up = +1) at the start time, so each one is fixed in the sky; only the open sky over b1's roofline (b2–b4 see no sky).
   // nocturne3d.js carries on in c1–c2; across the block never two at once.
-  const METEORS = [[2.1, 'b1', [.65, .95], [0, .79]], [6.9, 'b1', [-.25, .97], [.42, .87]]], MDUR = .75, mCam = new THREE.PerspectiveCamera(40, W / H, .05, 3000);
+  // 2026-12-05 owner 「별똥별 너무 많아 — 마태도 1개만 있잖아」: one shooting star for the whole block, in c1 (nocturne3d.js); none here.
+  const METEORS = [], MDUR = .75, mCam = new THREE.PerspectiveCamera(40, W / H, .05, 3000);
   function skyNight(t, shot) {
     for (const [dt, sh, a, b] of METEORS) { const ts = T[sh] + dt; if (sh !== shot || t < ts || t > ts + MDUR) continue; const c0 = CAM[sh](ts);
       mCam.fov = c0.fov; mCam.position.copy(c0.p); mCam.up.set(0, 1, 0); mCam.lookAt(c0.l); mCam.updateMatrixWorld(); mCam.updateProjectionMatrix();

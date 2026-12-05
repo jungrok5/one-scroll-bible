@@ -2484,6 +2484,15 @@
    "round": 7,
    "applied": "마태 25 10-4 확정 — c7068d65 판 (nocturne25.js · sample-r10-matt25.html)",
    "applied_at": "2026-12-05 13:46 KST"
+  },
+  {
+   "at": "2026-12-05 14:18 KST",
+   "who": "관리자",
+   "said": "별똥별 너무 많아 마태도 1개만 있잖아 그렇게 해줘 (렌더는 안 줘도 됨)",
+   "status": "applied",
+   "round": 7,
+   "applied": "별똥별 5개 → 1개 (c1, u≈57.9)",
+   "applied_at": "2026-12-05 14:19 KST"
   }
  ],
  "process_changes": [

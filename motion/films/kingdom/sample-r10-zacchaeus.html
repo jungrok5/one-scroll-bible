@@ -30,11 +30,8 @@ const IDS = ['N132', 'N32', 'L12', 'Q18', 'N33', 'N33b', 'Q19', 'N33c', 'Q19b', 
 let WJ = null, TJ = null, GH = null, NC = null, B = null, TEXT = [], SCENES = null;
 function scenes() { return [   // round 2 (batch4b.md B): light-led; people small and far, or hands in insert
   [B.N132, B.N33, 'wj'],                                    // N132 · N32 · L12/Q18 (watercolour: two shots inside, a cut at L12)
-  [B.N33, B.N33b, 'c0'],                                    // N33: the dusk street, murmuring shadows (blurred foreground), the lamp lit inside the door
-  [B.N33b, B.N33c, 'ins'],                                  // N33b → Q19: the insert — lamp, table, the hand (gouache)
-  [B.N33c, B.N34, 'c1'],                                    // N33c → Q19b → Q19c: the door swings open, the light runs down the street
-  [B.N34, B.N35, 'cb'],                                     // N34: insert — bread from hand to hand in the door's warm light
-  [B.N35, T1, 'ca'],                                        // N35: one lamp through the dark alley, far; a knock; a door lights up
+  [B.N33, B.N33b, 'b1'], [B.N33b, B.Q19, 'b2'], [B.Q19, B.N33c, 'b3'], [B.N33c, B.Q19b, 'b4'],   // (#138: round 1's shots, in plain 3D) b1 dusk street, the welcome · b2 he rises by the lamp · b3 the purses pushed out · b4 through the door
+  [B.Q19b, B.N34, 'c1'], [B.N34, T1, 'c2'],                 // c1 the light runs down the night street to the man in the dark · c2 the square, bread and coins hand to hand, the lamp into the alley, the knock
 ]; }
 // the dark band under the words (sample-veil.html)
 function band(ctx, k = 1) { const y0 = Film.SAFE() - (V ? 190 : 80), g = ctx.createLinearGradient(0, y0, 0, H); g.addColorStop(0, 'rgba(10,8,10,0)'); g.addColorStop(.35, `rgba(10,8,10,${.5 * k})`); g.addColorStop(.7, `rgba(10,8,10,${.62 * k})`); g.addColorStop(1, `rgba(10,8,10,${.66 * k})`); ctx.fillStyle = g; ctx.fillRect(0, y0, W, H - y0); }
@@ -68,7 +65,7 @@ Pilot.run({ W, H, dur: +(T1 - T0).toFixed(2), fonts: ["600 40px 'Noto Serif KR'"
   init: async () => { await Film.load(); buildText();
     for (const id of IDS) if (!Film.lines[id]) throw new Error('script has no line ' + id);
     B = Object.fromEntries(IDS.map(id => [id, Film.lines[id].at])); B.pc = pieceTimes(); B.END = T1; B.N36 = T1;   // nocturne3d's C2 runs to the block's end
-    SCENES = scenes(); window.__B = B; window.__principles = { fps: 30, t0: T0, bodies: ['jesus', 'c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'zac'] }; window.__T0 = T0; window.__shotAt = shotAt;
+    SCENES = scenes(); window.__B = B; window.__principles = { fps: 30, t0: T0, bodies: ['jesus', 'c0', 'c1', 'c2', 'c3', 'c4', 'c5', 'gzac', 'guest', 'mur0', 'mur1', 'mur2', 'zac'] }; window.__T0 = T0; window.__shotAt = shotAt;
     // round 3 (owner #133): the outdoor part in plain 3D (watercolour-jericho.js kept, unused)
     const M = await import('./jericho3d.js'); TJ = M.beats(B); WJ = await M.build(W, H); window.__WJ = WJ; window.__TJ = TJ;
     GH = await (await import('./gouache-house.js')).build(W, H); window.__GH = GH;

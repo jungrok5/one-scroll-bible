@@ -69,9 +69,9 @@ export function beats(B) {
   // C1 (a cut in; the camera already moving)
   T.lit = [B.N33 + (pq('N33', 1, B.N33 + 4.6) - B.N33) - .2, pq('N33', 1, B.N33 + 4.6) + 1.6];   // c0: the lamp is lit inside (second piece)
   T.dopen = [B.N33c + .3, B.N33c + 2.6];                   // c1: the door swings open
-  T.pour = [B.N33c + .5, B.N33c + 2.6];                   // the door's light swells and pours out
+  T.pour = [B.Q19b - .2, B.Q19b + 1.6];                   // the door's light swells and pours out (#138: round 1's c1)
   T.dev = [B.Q19b, B.Q19b + .01];                         // (the old gouache development — gone; kept for the dormant code)
-  T.flowK = [[B.N33c + 1.2, 0], [B.N33c + 2.9, 4.6], [B.Q19b + 1.6, 10.5], [B.Q19c + .2, 17], [B.Q19c + 3.0, 37], [B.Q19c + 5.4, 60], [B.N34 + .4, 80]];
+  T.flowK = [[B.Q19b + .2, 0], [B.Q19b + 1.7, 4.6], [B.Q19b + 3.3, 10.5], [B.Q19c + .2, 17], [B.Q19c + 3.0, 37], [B.Q19c + 5.4, 60], [B.N34 + .4, 80]];
   T.reach = [B.Q19c + 1.7, B.Q19c + 3.6];                 // the light reaches the man in the dark; he lifts his head
   // C2 (N34: three pieces, N35: two)
   const n34b = pq('N34', 1, B.N34 + 2.65), n34c = pq('N34', 2, B.N34 + 5.8), n35b = pq('N35', 1, B.N35 + 3.3);
@@ -80,7 +80,7 @@ export function beats(B) {
   T.give3 = [n34b + .1, n34b + 1.3, n34b + 2.1];         // the old man halves his loaf for the child (light hand to hand)
   T.give4 = [n34b + 1.0, n34b + 2.3, n34b + 3.1];        // Zacchaeus bends to the lame man
   T.lamp = [n34c + .4, n34c + 1.35, n34c + 2.0];         // the servant hands him the lamp
-  T.walk = [B.N35 - .3, n35b + 1.15];                    // round 2 (ca): far, one lamp up alley B to the door
+  T.walk = [n34c + 2.05, n35b + 1.25];                   // into alley B, to the door (#138: round 1's c2)
   T.hb1 = [B.N34 + .3, B.N34 + 1.6, B.N34 + 2.6];          // cb: bread, hand A → hand B (reach, meet, back)
   T.hb2 = [n34c - .6, n34c + .7, n34c + 1.8];             // cb: hand B breaks it and gives half to a small hand C
   T.knock = [n35b + 1.4, n35b + 2.55];                   // three knocks
@@ -594,18 +594,18 @@ export async function build(W, H, B) {
 
   // ---- C1: the murmurers in the foreground (backs to us; heads turned to each other — Luke 19:7)
   // (dark cloth: in the foreground they read as silhouettes against the moonlit wall and the door's light — never as close 3D dolls)
-  const M1 = person('m1', { h: 1.74, robe: '#1c2226', cloth: '#262a2c', shots: ['c0'] }), M2 = person('m2', { h: 1.7, robe: '#22201e', cloth: '#2a2826', shots: ['c0'] });
-  const M3 = person('m3', { h: 1.76, robe: '#1a2028', cloth: '#2a2a28', shots: ['c0'] }), W1 = person('w1', { h: 1.6, woman: true, robe: '#241e20', cloth: '#2a2624', shots: ['c0'] });
+  const M1 = person('m1', { h: 1.74, robe: '#1c2226', cloth: '#262a2c', shots: ['c1'] }), M2 = person('m2', { h: 1.7, robe: '#22201e', cloth: '#2a2826', shots: ['c1'] });
+  const M3 = person('m3', { h: 1.76, robe: '#1a2028', cloth: '#2a2a28', shots: ['c1'] }), W1 = person('w1', { h: 1.6, woman: true, robe: '#241e20', cloth: '#2a2624', shots: ['c1'] });
   // they stand murmuring (Luke 19:7); as the light pours out they turn away and walk off to the right, still talking (they leave the
   // frame as the camera trucks left — they never come close to the lens)
-  const MW = [[M1, [[-.62, 3.0], [1.2, 3.7], [3.2, 4.1], [6.6, 5.3]], .55, face(.35, -1), -.5], [M2, [[-.95, 3.4], [.8, 4.05], [3.0, 4.25], [6.9, 5.7]], .95, face(.1, -1), .45],
-    [M3, [[.6, 3.1], [2.6, 3.9], [4.6, 4.5], [8.0, 5.5]], .25, face(-.25, -1), .45], [W1, [[.92, 3.5], [3.0, 4.2], [5.2, 5.0], [8.5, 6.0]], .7, face(-.3, -1), -.5]];
+  const MW = [[M1, [[-.95, 3.45], [1.2, 3.7], [3.2, 4.1], [6.6, 5.3]], .55, face(.35, -1), -.5], [M2, [[-1.5, 3.85], [.8, 4.05], [3.0, 4.25], [6.9, 5.7]], .95, face(.1, -1), .45],
+    [M3, [[1.02, 3.62], [2.6, 3.9], [4.6, 4.5], [8.0, 5.5]], .25, face(-.25, -1), .45], [W1, [[1.58, 3.98], [3.0, 4.2], [5.2, 5.0], [8.5, 6.0]], .7, face(-.3, -1), -.5]];
   for (const [F, path, d0, yaw0, hy] of MW) { const Wk = mkWalk(path, T.pour[0] + d0, T.pour[0] + d0 + 6.2, F.s, 1.1); F.ph = d0;
     F.anim = t => { const w = walkPose(F, Wk, t), yw = Wk.at(t).yaw, k = ss(Wk.t0 - .5, Wk.t0 + .5, t); place(F.g, w.p.x, w.p.z, yaw0 + (un(yw, yaw0) - yaw0) * k);
       P.pose(F.g, { ...w.pose, head: [-.03, hy * (1 - .45 * k) + .1 * Math.sin(t * .8 + d0 * 5)] }); }; }
 
   // ---- C2: the household and the poor at Zacchaeus's door; then Zacchaeus with the lamp into alley B
-  const ZA = person('zacchaeus', { h: 1.48, broad: 1.04, robe: '#3a4e68', mantle: '#96683e', cloth: robes.rust, shots: ['ca'] });   // the same man as watercolour-jericho.js / gouache-house.js
+  const ZA = person('zacchaeus', { h: 1.48, broad: 1.04, robe: '#3a4e68', mantle: '#96683e', cloth: robes.rust, shots: ['c2'] });   // the same man as watercolour-jericho.js / gouache-house.js
   { const U = ZA.g.userData, k = 1.12; U.la *= k; U.lb *= k; for (const A of U.arms) { A.up.scale.y = k; A.fo.scale.y = k; A.hand.scale.multiplyScalar(1.12); } }
   const SV = person('servant', { h: 1.7, robe: '#3a3228', cloth: '#4a4034', shots: ['c2'] });
   const OM = person('oldman', { h: 1.66, robe: '#4a4236', cloth: '#3a3632', shots: ['c2'] });
@@ -627,8 +627,8 @@ export async function build(W, H, B) {
   const mid = (a, b, drop) => a.clone().lerp(b, .5).add(V(0, -drop, 0));
   // the turns (unwrapped once, each the short way)
   const zs = 1.48 / 1.75, ZY = {}; ZY.om = face(OMp.x - ZD.x, OMp.z - ZD.z); ZY.lm = un(face(LMp.x - ZD.x, LMp.z - ZD.z), ZY.om); ZY.sv = un(Math.PI, ZY.lm);
-  const ZW = mkWalk([[3.3, 1.05], [3.9, .7], [4.6, -1.1], [5.25, -3.05], [5.42, -3.45]], T.walk[0], T.walk[1], zs, .9);   // (round 2: only the alley, far)
-  ZY.walk = un(ZW.at(T.walk[0] + .25).yaw, ZY.sv); ZY.om = ZY.lm = ZY.sv = ZY.walk;   // (round 2: he only walks — no turns from the giving)
+  const ZW = mkWalk([[.12, .62], [.9, 1.0], [2.4, 1.3], [3.9, .7], [4.6, -1.1], [5.25, -3.05], [5.42, -3.45]], T.walk[0], T.walk[1], zs, 1.0);
+  ZY.walk = un(ZW.at(T.walk[0] + .25).yaw, ZY.sv);
   const OY = { z: face(ZD.x - OMp.x, ZD.z - OMp.z) }; OY.ch = un(face(CHp.x - OMp.x, CHp.z - OMp.z), OY.z);
   const SY = { wm: face(WMp.x - SVp.x, WMp.z - SVp.z) }; SY.z = un(face(ZD.x - SVp.x, ZD.z - SVp.z), SY.wm); SY.half = lerp(SY.wm, SY.z, .7);
   const OMs = 1.66 / 1.75, CHs = 1.12 / 1.75, SVs = 1.7 / 1.75, WMs = 1.6 / 1.75, LMs = 1.7 / 1.75;
@@ -771,13 +771,12 @@ export async function build(W, H, B) {
     let i = 0; while (i < n - 2 && t > keys[i + 1].t) i++;
     const k0 = keys[i], k1 = keys[i + 1], h = k1.t - k0.t, u = (t - k0.t) / h, u2 = u * u, u3 = u2 * u;
     return f(k0).clone().multiplyScalar(2 * u3 - 3 * u2 + 1).addScaledVector(tan(i), (u3 - 2 * u2 + u) * h).addScaledVector(f(k1), -2 * u3 + 3 * u2).addScaledVector(tan(i + 1), (u3 - u2) * h); }
-  const K1 = [   // c1 (round 2): low on the stones beside the door — it swings open — then after the light along the ground into lane A
-    { t: B.N33c, p: V(1.5, .42, 3.4), l: V(-.1, .7, -.2), f: 48, go: true },
-    { t: B.N33c + 2.6, p: V(.9, .4, 2.9), l: V(-.8, .45, 1.6), f: 50 },
-    { t: B.Q19b + 2.0, p: V(-1.9, .55, 4.2), l: V(-3.9, .45, 0), f: 52 },
-    { t: B.Q19c + .5, p: V(-4.3, .62, 2.4), l: V(-4.5, .5, -9), f: 53 },
-    { t: B.Q19c + 3.6, p: V(-4.5, .64, -2.8), l: V(-4.7, .6, -24), f: 52 },
-    { t: B.N34, p: V(-4.6, .68, -8.6), l: V(-4.9, .75, -30), f: 51 } ];
+  const K1 = [   // C1 (10-4 round 1, back by #138): low from the street's left side, the door to the right; tracking after the light into lane A
+    { t: B.Q19b, p: V(-3.7, .7, 6.4), l: V(-1.1, .62, .6), f: 58, go: true },
+    { t: B.Q19b + 2.3, p: V(-3.95, .72, 5.2), l: V(-3.0, .55, -1.2), f: 57 },
+    { t: B.Q19c + .5, p: V(-4.3, .72, 2.4), l: V(-4.5, .52, -9), f: 55 },
+    { t: B.Q19c + 3.6, p: V(-4.5, .66, -2.8), l: V(-4.7, .6, -24), f: 53 },
+    { t: B.N34, p: V(-4.6, .7, -8.6), l: V(-4.9, .75, -30), f: 52 } ];
   const K2 = [   // C2 (10-4): from the square's west side (the old view put the old man in front of Zacchaeus) → pan right and follow him into alley B
     { t: B.N34, p: V(-4.0, 1.3, 5.7), l: V(.35, 1.0, .9), f: 40, go: true },
     { t: B.N34 + 5.2, p: V(-3.6, 1.3, 5.4), l: V(.4, 1.0, .85), f: 40 },
@@ -1101,7 +1100,7 @@ export async function build(W, H, B) {
       const inB = Math.exp(-x * x / (sp * sp * .5)); return [x, y, z, inB * .7 * pour * ss(T.dev[1] - 1.2, T.dev[1], t) * ss(0, .1, u) * (1 - ss(.85, 1, u)) * (1 - ss(B.Q19c - 1, B.Q19c + 2, t))]; });
   }
   function setupC2(t) {
-    setMoon(2, 0, 30); film.look.exposure = look0.exposure * 1.08;
+    setMoon(2, 0, 30); film.look.exposure = look0.exposure * .82;   // (#138: the square at night — the walls were washed pale)
     // focus on the giving, then on him with the lamp
     const zd = ZA.g.position.distanceTo(cam.position); film.dofCfg.focus = lerp(cam.position.distanceTo(V(0, 1, 1.1)), zd, ss(T.walk[0] - .3, T.walk[0] + 1.5, t)); film.dofCfg.aperture = 2.4;
     ROOM.k.value = 3.6; setLamp(L.room, ROOM.pos.clone().add(V(0, .1, 0)), 1.0); dynFlame(V(0, .83, -3.0), 1.2, 1.2, 1.2);
@@ -1188,8 +1187,10 @@ export async function build(W, H, B) {
     const uG = 0;   // (10-4: no gouache development — a clean cut from gouache-house.js)
     renderAll(t, uG);
   }
+  // measured through one fixed high camera over the square and alley B (c2's camera pans to follow him: a camera move, not his motion)
+  const MCZ = new THREE.PerspectiveCamera(60, W / H, .1, 400); MCZ.position.set(2.8, 9, 10); MCZ.lookAt(2.8, 0, -1.2); MCZ.updateProjectionMatrix(); MCZ.updateMatrixWorld(true);
   // walk = the gait amount walkPose uses (he walks straight away from the lens: the feet's sideways spread can't show it)
-  function probeZA(shot, t) { const f = window.__probeFrame; if (!f || shot !== 'ca') return; const walk = Math.min(ss(ZW.t0 - .45, ZW.t0 + .1, t), 1 - ss(ZW.t1 + .1, ZW.t1 + 1.2, t));; const g = ZA.g; g.updateMatrixWorld(true); const U = g.userData, p = v => { const q = v.clone().project(cam); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H]; };
+  function probeZA(shot, t) { const f = window.__probeFrame; if (!f || shot !== 'c2') return; const walk = Math.min(ss(ZW.t0 - .45, ZW.t0 + .1, t), 1 - ss(ZW.t1 + .1, ZW.t1 + 1.2, t));; const g = ZA.g; g.updateMatrixWorld(true); const U = g.userData, p = v => { const q = v.clone().project(MCZ); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H]; };
     const gp = p(g.position), hp = p(g.position.clone().add(V(0, 1.6 * U.s, 0))); f.zac = { x: gp[0], y: gp[1], h: Math.abs(gp[1] - hp[1]), head: hp, feet: U.legs.map(L => p(L.foot.getWorldPosition(V()))), hands: U.arms.map(A => p(A.hand.getWorldPosition(V()))), walk, shot, layers: 1 }; }
   function draw(ctx, t, shot) {
     frame(t, shot); probeZA(shot, t);

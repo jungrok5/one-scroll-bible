@@ -482,7 +482,16 @@ export async function build(W, H) {
   // the forearm sleeves of robeMan are open tubes — end-on they read as hollow rings (part7c-pilot2): close them
   const closeSleeves = g => { const U = g.userData; for (const A of U.arms) { A.fo.geometry.dispose(); A.fo.geometry = new THREE.CylinderGeometry(.085 * U.s, .06 * U.s, U.lb, 10, 1, false); } };
   // a tied head cloth reads as a man's when its cord is dark (a band across the head), not a hood
-  const adult = o => { const g = P.robeMan({ face: faceM, head: 'cloth', ...o }); const w = o.wear || 'cloth'; P.headwear(g, w, { mat: o.cloth, dark: hairM });
+  // (#141) seen from above a head cloth read as a flat disc: a domed crown set back (the face's edge shows in front), a dark tie band,
+  // the cloth falling over the back of the head onto the shoulders (a shade darker), and the shoulders in the robe's colour
+  const AGAL = K.std('#17120e', { roughness: .8 }), DARKC = new Map();
+  const darkOf = m => { const k = m.color.getHexString(); if (!DARKC.has(k)) DARKC.set(k, rimify(K.std('#' + m.color.clone().multiplyScalar(.74).getHexString(), { roughness: .95, side: THREE.DoubleSide }))); return DARKC.get(k); };
+  function readTop(g, cl, robeM) { const U = g.userData, s = U.s, n = U.neck, cap = n.children[1];
+    cap.scale.set(1, 1.22, 1.0); cap.position.z += .042 * s;
+    const band = new THREE.Mesh(new THREE.TorusGeometry(.125 * s, .024 * s, 8, 28), AGAL); band.rotation.x = Math.PI / 2; band.position.set(0, .215 * s, .042 * s); band.castShadow = true; n.add(band);
+    const fall = new THREE.Mesh(new THREE.CylinderGeometry(.135 * s, .3 * s, .38 * s, 22, 1, true, -.6 * Math.PI, 1.2 * Math.PI), darkOf(cl)); fall.position.set(0, .02 * s, .06 * s); fall.castShadow = fall.receiveShadow = true; n.add(fall);
+    const mant = U.shoulders.children[0]; if (mant && robeM) mant.material = robeM; }
+  const adult = o => { const g = P.robeMan({ face: faceM, head: 'cloth', ...o }); const w = o.wear || 'cloth'; P.headwear(g, w, { mat: o.cloth, dark: hairM }); if (w === 'cloth' && o.top) readTop(g, o.cloth, o.mat);
     if (w === 'cloth') g.userData.neck.children[2].material = cordM; g.userData.man = true; closeSleeves(g); return g; };
   const woman = o => { const g = P.robeMan({ face: faceM, head: 'veil', ...o }); closeSleeves(g); return g; };
   const child = o => { const g = P.robeMan({ face: faceM, child: true, head: o.girl ? 'veil' : 'cloth', ...o }); if (!o.girl) { P.headwear(g, 'bare', { dark: hairM }); const n = g.userData.neck; n.remove(n.children[n.children.length - 1]); } closeSleeves(g); return g; };
@@ -536,7 +545,7 @@ export async function build(W, H) {
       if (pts.some(p => Math.hypot(p[0] - x, (p[1] - z) * .8) < .95) || Math.hypot(x - JP0.x, z - JP0.z) < 2.2) continue; pts.push([x, z]); }
     pts.forEach(([x, z]) => { const r = RN(), m = robesC[(RN() * robesC.length) | 0], cl = clothC[(RN() * clothC.length) | 0]; let g, kid = false;
       if (r < .07) { g = child({ h: 1.0 + RN() * .25, mat: m, cloth: cl, girl: RN() < .4 }); kid = true; } else if (r < .2) g = woman({ h: 1.55 + RN() * .1, mat: m, cloth: cl });
-      else g = adult({ h: 1.64 + RN() * .18, mat: m, cloth: cl, broad: 1.02 + RN() * .1, wear: RN() < .15 ? 'bare' : 'cloth' });
+      else g = adult({ h: 1.64 + RN() * .18, mat: m, cloth: cl, broad: 1.02 + RN() * .1, wear: RN() < .15 ? 'bare' : 'cloth', top: true });
       Object.assign(g.userData, { cx: x, z0: z, Tg: 1.0 + RN() * .26, ph: RN(), hd: RN(), vp: .88 + RN() * .2, rad: kid ? .2 : .26 }); g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S.add(g); THRONG.push(g); }); }
   // the simulation: run once (deterministic), 1/30 s steps; looked up by t (every frame a pure function of t, every worker the same)
   const SIM = { P: null };
@@ -715,10 +724,16 @@ export async function build(W, H) {
       for (int i = 0; i < 44; i++){ vec3 p = camPos + rd * ((float(i) + j) * dt);
         float reg = smoothstep(7.8, 5.2, p.y) * smoothstep(-.2, .5, p.y) * smoothstep(9.5, 5.5, length(p.xz - tree.xz)); if (reg < .01) continue;
         if (lit(p) < .5) continue;
-        float o = (4. - lit(p + ax) - lit(p - ax) - lit(p + bx) - lit(p - bx)) * .25; acc += reg * o * dt; }
-      vec3 Ls = col * acc * k; gl_FragColor = vec4(1. - (1. - c) * (1. - clamp(Ls, 0., 1.)), 1.); }`, { tIn: { value: null }, tDepth: { value: null }, tShadow: { value: null }, projInv: { value: new THREE.Matrix4() }, viewInv: { value: new THREE.Matrix4() }, shadowM: { value: new THREE.Matrix4() },
+        float o = (8. - lit(p + ax) - lit(p - ax) - lit(p + bx) - lit(p - bx) - lit(p + 1.8 * ax) - lit(p - 1.8 * ax) - lit(p + 1.8 * bx) - lit(p - 1.8 * bx)) * .125; acc += reg * smoothstep(.45, .95, o) * dt; }   /* (#141: only real gaps — the air between stays clear) */
+      gl_FragColor = vec4(acc * k, 0., 0., 1.); }`,   /* (#141) the light only, at half size — blurred, then added (no speckle) */ { tIn: { value: null }, tDepth: { value: null }, tShadow: { value: null }, projInv: { value: new THREE.Matrix4() }, viewInv: { value: new THREE.Matrix4() }, shadowM: { value: new THREE.Matrix4() },
       camPos: { value: V() }, tree: { value: TR.clone() }, col: { value: V(1.0, .96, .86) }, ax: { value: V() }, bx: { value: V() }, k: { value: 0 }, maxD: { value: 34 } });
   const rtS = new THREE.WebGLRenderTarget(film.w, film.h, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false });
+  const rtH = new THREE.WebGLRenderTarget(film.w >> 1, film.h >> 1, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false }), rtH2 = rtH.clone();
+  const blurP = FS(`varying vec2 vUv; uniform sampler2D tIn; uniform vec2 dir;
+    void main(){ float s = texture2D(tIn, vUv).r * .2270; vec2 o1 = dir * 1.3846, o2 = dir * 3.2308;
+      s += (texture2D(tIn, vUv + o1).r + texture2D(tIn, vUv - o1).r) * .3162 + (texture2D(tIn, vUv + o2).r + texture2D(tIn, vUv - o2).r) * .0703; gl_FragColor = vec4(s, 0., 0., 1.); }`, { tIn: { value: null }, dir: { value: new THREE.Vector2() } });
+  const compP = FS(`varying vec2 vUv; uniform sampler2D tIn, tS; uniform vec3 col;
+    void main(){ vec3 c = texture2D(tIn, vUv).rgb; vec3 Ls = col * texture2D(tS, vUv).r; gl_FragColor = vec4(1. - (1. - c) * (1. - clamp(Ls, 0., 1.)), 1.); }`, { tIn: { value: null }, tS: { value: null }, col: { value: V(1.0, .96, .86) } });
   let SHAFT_K = 0;
   function renderAll(t, raysK = 0) {
     if (window.__NOREN) return;
@@ -728,7 +743,10 @@ export async function build(W, H) {
     if (SHAFT_K > .001 && sunL.shadow.map) { const U = shaftP.u; U.tIn.value = rtA.texture; U.tDepth.value = film.sceneRT.depthTexture; U.tShadow.value = sunL.shadow.map.texture;
       U.projInv.value.copy(cam.projectionMatrixInverse); U.viewInv.value.copy(cam.matrixWorld); U.shadowM.value.copy(sunL.shadow.matrix); U.camPos.value.copy(cam.position);
       const a0 = V(0, 1, 0).cross(SUN).normalize(), b0 = SUN.clone().cross(a0).normalize(); U.ax.value.copy(a0).multiplyScalar(.5); U.bx.value.copy(b0).multiplyScalar(.5); U.k.value = SHAFT_K;
-      realSRT(rtS); R.render(shaftP.sc, ocam); raysP.u.tIn.value = rtS.texture; } else raysP.u.tIn.value = rtA.texture;
+      realSRT(rtH); R.render(shaftP.sc, ocam);
+      for (let pass = 0; pass < 2; pass++) { blurP.u.tIn.value = rtH.texture; blurP.u.dir.value.set(1.6 / rtH.width, 0); realSRT(rtH2); R.render(blurP.sc, ocam);
+        blurP.u.tIn.value = rtH2.texture; blurP.u.dir.value.set(0, 1.6 / rtH.height); realSRT(rtH); R.render(blurP.sc, ocam); }
+      compP.u.tIn.value = rtA.texture; compP.u.tS.value = rtH.texture; realSRT(rtS); R.render(compP.sc, ocam); raysP.u.tIn.value = rtS.texture; } else raysP.u.tIn.value = rtA.texture;
     if (false) raysP.u.tIn.value = rtA.texture; raysP.u.tDepth.value = film.sceneRT.depthTexture; raysP.u.sun.value.set((sp.x + 1) / 2, (sp.y + 1) / 2); raysP.u.k.value = sp.z < 1 ? raysK : 0;
     realSRT(null); R.render(raysP.sc, ocam);
   }
@@ -754,7 +772,7 @@ export async function build(W, H) {
     const fA = c.pos.distanceTo(V(5.45, 1.2, -11)), fB = c.pos.distanceTo(SW), fk = ss(T.a1[0] + 2.5, T.k1 + 1.5, t);
     film.dofCfg.focus = wa ? lerp(fA, fB, fk) : c.pos.distanceTo(JP.clone().setY(1)); film.dofCfg.aperture = wa ? 2.4 : 1.8;
     film.look.exposure = .88;
-    SHAFT_K = window.__NOSHAFT ? 0 : (wa ? .08 * sst((t - T.k1 + 1.8) / 2.2) : .1);   // (#137) the shafts while he sits in the tree
+    SHAFT_K = window.__NOSHAFT ? 0 : (wa ? .5 * sst((t - T.k1 + 1.8) / 2.2) : .16);   // (#141: the low-angle shafts read in a second)   // (#137) the shafts while he sits in the tree
     renderAll(t, 0);
     return c;
   }

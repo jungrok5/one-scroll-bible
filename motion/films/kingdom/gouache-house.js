@@ -117,10 +117,10 @@ export function beats(B) {
 export async function build(W, H) {
   const film = new Film({
     W, H, dur: 1e4, fov: 44, near: .02, far: 400,
-    atmos: { density: .006, falloff: .05, base: 0, start: 3, color: col('#2a4054', .55), colorUp: col('#2e465a', .55), max: 400, scatter: 1, anisotropy: .6, phaseMix: .6 },
+    atmos: { density: .0017, falloff: .05, base: 0, start: 3, color: col('#0c1620', .55), colorUp: col('#08101a', .5), max: 400, scatter: .4, anisotropy: .6, phaseMix: .6 },   // (#138: Matthew 25's night — fog ×.28, in-scatter ×.4)
     bloom: { strength: .085, radius: 1.1, tint: col('#ffd9a8') },
     dof: { focus: 8, aperture: 2, maxCoc: 14 },
-    look: { exposure: 1.25, contrast: 1.0, saturation: 1.0, lift: col('#18242e'), shadowTint: col('#dfe8f0'), highTint: col('#fff0d8'), vignette: .3, grain: 0, ca: .12 },
+    look: { exposure: 1.25, contrast: 1.0, saturation: 1.0, lift: col('#020305'), shadowTint: col('#a6cad2'), highTint: col('#ffe6c4'), vignette: .3, grain: .014, ca: .12 },
   });
   Object.defineProperty(film, 'frame', { get: () => 0, set: () => {} });   // fixed dither (no per-frame shimmer)
   film.canvas.style.display = 'none';
@@ -133,7 +133,9 @@ export async function build(W, H) {
   // ---------------------------------------------------------------- materials
   // mud plaster / earth / wood with large painterly patches (after roof-table-3d.js surfM) — the gouache pass turns them into
   // flat patches of two or three values, which is what a gouache wall is
-  const surfM = (base, key, o = {}, big = .8) => { const m = new THREE.MeshStandardMaterial({ color: base, roughness: .95, ...o });
+  // (#140: plain materials — the painterly patches are gone; the function keeps its name so the builders below are unchanged)
+  const surfM = (base, key, o = {}, big = .8) => new THREE.MeshStandardMaterial({ color: base, roughness: .95, ...o });
+  const surfM_old = (base, key, o = {}, big = .8) => { const m = new THREE.MeshStandardMaterial({ color: base, roughness: .95, ...o });
     m.onBeforeCompile = sh => {
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;').replace('#include <project_vertex>', '#include <project_vertex>\nvWP = (modelMatrix * vec4(transformed, 1.)).xyz; vWN = normalize(mat3(modelMatrix) * objectNormal);');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; varying vec3 vWN;\n' + hashGLSL)
@@ -143,7 +145,7 @@ export async function build(W, H) {
             diffuseColor.rgb *= mix(.8, 1.12, big) * (1. - st * .14) * (1. - low * .16); }`); };
     m.customProgramCacheKey = () => 'gh-surf-' + key; return m; };
   const M = {
-    wall: surfM('#8e9aa0', 'wall'), wall2: surfM('#7c8890', 'wall2'), wallFar: surfM('#5e6c78', 'wallF'), earth: surfM('#6e6a62', 'earth', {}, .5),
+    wall: surfM('#8e9aa0', 'wall'), wall2: surfM('#7c8890', 'wall2'), wallFar: surfM('#5e6c78', 'wallF'), earth: surfM('#4a443c', 'earth', {}, .5),
     room: surfM('#a07c5a', 'room'), floor: surfM('#6a5038', 'floor', {}, 1.2), wood: surfM('#4a3220', 'wood'), woodL: surfM('#6a4a2c', 'woodL'),
     beam: surfM('#2e2016', 'beam'), dark: K.std('#1a1410', { roughness: 1 }),
   };
@@ -152,7 +154,7 @@ export async function build(W, H) {
   // ---------------------------------------------------------------- the sky: night teal with a sliver of moon (upper left)
   const MOON = V(-.42, .5, -.76).normalize();
   const skyM = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { lo: { value: col('#3e5c74') }, mid: { value: col('#33506a') }, hi: { value: col('#2a4460') }, moon: { value: MOON }, mk: { value: 1 } },
+    uniforms: { lo: { value: col('#0b1626', .8) }, mid: { value: col('#03060d', .5) }, hi: { value: col('#000102', .3) }, moon: { value: MOON }, mk: { value: 0 } },   // (#138: Matthew 25's winter sky)
     vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: `varying vec3 vD; uniform vec3 lo, mid, hi, moon; uniform float mk;
       void main(){ vec3 d = normalize(vD); float y = d.y;
@@ -211,7 +213,7 @@ export async function build(W, H) {
     // the low table, cushions round it, a niche with jars, a chest, a hanging cloth
     box(.86, .06, 1.12, TC.x, TY - .03, TC.z, M.woodL, RM, 0);   // (a plain box: roundedBox grows by its bevel and the top would sit 1.5 cm high)
     for (const [x, z] of [[-.37, -.5], [.37, -.5], [-.37, .5], [.37, .5]]) box(.07, TY - .06, .07, TC.x + x, (TY - .06) / 2, TC.z + z, M.wood, RM, .01);
-    for (const [sx, z] of [[-.3, -.9], [.1, -2.8]]) { box(.46, .07, .4, sx, .43, z, M.woodL, RM, .01); for (const [x, dz] of [[-.18, -.14], [.18, -.14], [-.18, .14], [.18, .14]]) box(.05, .4, .05, sx + x, .2, z + dz, M.wood, RM, .005); }   // two stools
+    for (const [sx, z] of [[-.3, -.9], [.25, -2.8]]) { box(.46, .07, .4, sx, .43, z, M.woodL, RM, .01); for (const [x, dz] of [[-.18, -.14], [.18, -.14], [-.18, .14], [.18, .14]]) box(.05, .4, .05, sx + x, .2, z + dz, M.wood, RM, .005); }   // two stools
     for (const [x, z, c] of [[-1.9, -3.6, '#4e5a4a'], [1.6, -3.9, '#5a4a36']]) box(.62, .1, .5, x, .05, z, K.std(c, { roughness: 1 }), RM, .04);
     box(1.2, .9, .35, -1.6, 1.25, -5.1, M.beam, RM, .02);
     for (let i = 0; i < 3; i++) { const j = new THREE.Mesh(new THREE.SphereGeometry(.16, 12, 10), surfM('#7a5a40', 'jr')); j.scale.set(1, 1.3, 1); j.position.set(-2 + i * .38, 1.0, -5.0); j.castShadow = j.receiveShadow = true; RM.add(j); }
@@ -529,7 +531,7 @@ export async function build(W, H) {
   function renderAll(raw = false) {
     R.setRenderTarget = (tg, ...a) => realSRT(tg === null ? rtA : tg, ...a);
     try { film.render(film.time); } finally { R.setRenderTarget = realSRT; }
-    if (NOPASS || raw) { film.copyLinear(rtA.texture, null); return; }   // owner #137: the insert in plain 3D (like Matthew 25), no gouache
+    if (true) { film.copyLinear(rtA.texture, null); return; }   // (#140: no gouache anywhere — plain 3D; the old passes below are not run)   // owner #137: the insert in plain 3D (like Matthew 25), no gouache
     pass1.u.tIn.value = rtA.texture; realSRT(rtB); R.render(pass1.sc, ocam);
     pass2.u.tB.value = rtB.texture; pass2.u.tBloom.value = film.finishPass.u.tBloom.value; realSRT(null); R.render(pass2.sc, ocam);
   }
@@ -554,7 +556,7 @@ export async function build(W, H) {
   // the small man at the door: faces the street and beckons, opens his right arm to the door, then follows him in on a curve
   // (a tight turn in three steps: the path starts in the direction he faces, so heading = path tangent from the first step)
   const zA = arc([V(1.22, 0, .42), V(1.05, 0, .84), V(.55, 0, .95), V(.14, 0, .5), V(.03, 0, -.2), V(-.3, 0, -.95), V(-1.2, 0, -1.4)]);
-  const ZV = { T: 1.0, L: .36 }, ZD = .9;   // a small man's shorter, quicker step; 0.9 s to get going
+  const ZV = { T: 1.0, L: .36 }, ZD = 1.4;   // a small man's shorter, quicker step; 0.9 s to get going
   function zacStreet(t) {
     const g = zac, s = g.userData.s, st = along(zA, 0);
     const X = [T.welcome[0], T.welcome[0] + .9], beckW = ss(T.beck[0], T.beck[0] + .6, t) * (1 - ss(X[0], X[1], t)), welW = ss(X[0], X[1], t) * (1 - ss(T.welcome[1] - .6, T.welcome[1], t));
@@ -564,6 +566,7 @@ export async function build(W, H) {
     const hw = clamp(beckW + welW), hand = hB.clone().multiplyScalar(beckW).add(hW.clone().multiplyScalar(welW)).divideScalar(Math.max(1e-4, beckW + welW));
     const idl = P.idle(t, .62, { s });
     let pose, pos = st.p, ry = st.ry;
+    idl.feet = [{ u: .09 * s, lift: 0 }, { u: -.07 * s, lift: 0 }];   // (#138 meter: standing, the feet stay put)
     if (t < T.zWalk) pose = { ...idl, lean: -.03 - .05 * beckW, head: [.08 + .04 * beckW, -.1 * welW] };
     else { const tau = easeIn(t, T.zWalk, ZD), w = P.walk(g, tau, T.zWalk, ZV), a = along(zA, w.dist), kf = ss(T.zWalk, T.zWalk + .55, t);
       // the first step: the feet go from his standing stance to the gait's (eased, while the gait itself is still slow)
@@ -584,11 +587,11 @@ export async function build(W, H) {
         hands[1] = V(.07 * s, .9 * s + hy - .07 * s, hz - .12 * s); hw[1] = .75 + .25 * w; }
       if (i === 3) { const k = ss(T.turnLook[0], T.turnLook[0] + 1.4, t) * (1 - ss(T.turnLook[1] + 1.2, T.turnLook[1] + 3, t)), rel = wrap(face(-g.position.x, -g.position.z) - g.rotation.y);
         head = [lerp(head[0], -.02, k), lerp(head[1], clamp(rel * .72, -1, 1), k)]; twist = lerp(twist, rel * .25, k); }
-      g.rotation.y = g.userData.base + .08 * Math.sin(t * .3 + ph * 4);
-      P.pose(g, { ...id, lean, twist, head, hands, handsW: hw }); });
+      g.rotation.y = g.userData.base; twist += .08 * Math.sin(t * .3 + ph * 4);   // (#138 meter: the sway in the body, the feet stay put)
+      P.pose(g, { ...id, feet: [{ u: .09 * s, lift: 0 }, { u: -.07 * s, lift: 0 }], lean, twist, head, hands, handsW: hw }); });
   }
   // B2–B4: he sits on his stool across the table from the guest, rises (B2), pushes the purses (B3), stands in the lamplight (B4)
-  const ZST = V(.1, 0, -2.8), ZB = V(.25, 0, -2.6), GT = V(-.3, 0, -.9);   // off one axis: from the door the guest never hides him   // his stool, where he stands at the table, the guest's stool
+  const ZST = V(.25, 0, -2.8), ZB = V(.25, 0, -2.6),   /* (#138 meter: the stool in line with where he stands — he rises straight up and forward, no sideways slide) */ GT = V(-.3, 0, -.9);   // off one axis: from the door the guest never hides him   // his stool, where he stands at the table, the guest's stool
   const toL = (g, w) => { g.updateMatrix(); return w.clone().applyMatrix4(g.matrix.clone().invert()); };
   function zacRoom(t, shot) {
     const g = zac, s = g.userData.s; g.visible = true;
@@ -598,7 +601,8 @@ export async function build(W, H) {
     const sit = P.rockSit(.47, s, { tuck: .1, lean: -.06 }), kf = sine(k / .3), kh = sine((k - .3) / .45), ku = sine((k - .75) / .25);
     const root = ZST.clone().lerp(ZB, sine((k - .25) / .6));
     g.position.copy(root); g.rotation.y = Math.PI;   // facing +z: toward the guest and the door
-    const feet = [{ u: lerp(lerp(.4 * s, .2 * s, kf), .07 * s, kh), lift: 0, x: -.02 * s }, { u: lerp(lerp(.32 * s, .14 * s, kf), -.05 * s, kh), lift: 0, x: .02 * s }];
+    // (#138 meter) the feet are tucked under him from the start and stay where they are on the floor while the body rises forward over them
+    const eR = sine((k - .25) / .6) * ZB.distanceTo(ZST), feet = [{ u: .2 * s - eR, lift: 0, x: -.02 * s }, { u: .14 * s - eR, lift: 0, x: .02 * s }];
     const bob = lerp(sit.bob, -.03 * s, kh) + .03 * s * ku, lean = -.06 - .46 * kf * (1 - ku) + .02 * ku;
     const push = toL(g, V(-.06, TY + .02, -2.38)), pw = sine(k / .25) * (1 - sine((k - .62) / .25));
     let P2 = { ...id, feet, bob, lean, side: 0, twist: 0, breath: P.breath(t, .62), head: [lerp(-.25, .05, ku), 0], hands: [null, push], handsW: [0, pw] };
@@ -648,6 +652,88 @@ export async function build(W, H) {
     const w = sine((t - T.in1[0]) / (T.in1[1] - T.in1[0])) * (1 - sine((t - T.push2[1] + .1) / 1.2));
     return { pts, w, on: w > 0 };
   }
+  // ---- the night sky's stars and the sky-darkening mask (#138: the same code as nocturne3d.js, from nocturne25.js), over the finished frame
+  const sky = { mesh: skyMesh };
+  const MWN = V(-.055, -.63, -.69).normalize();      // the band's great circle runs diagonally over the north sky
+  const starU = { uT: { value: 0 }, uMa: { value: V(0, 1, 0) }, uMb: { value: V(0, 1, 0) }, uMp: { value: 0 }, uMk: { value: 0 }, uN: { value: MWN }, uK: { value: 1 }, uGl: { value: new THREE.Vector4(0, 1, 0, 0) }, uLk: { value: 0 } };
+  const starM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: true, blending: THREE.AdditiveBlending, side: THREE.BackSide, uniforms: { ...starU, uMode: { value: 0 } }, fog: false,
+    vertexShader: 'varying vec3 vD; void main(){ vD = normalize((modelMatrix * vec4(position, 0.)).xyz); gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.); }',
+    fragmentShader: `varying vec3 vD; uniform float uT, uMp, uMk, uK, uLk, uMode; uniform vec3 uMa, uMb, uN; uniform vec4 uGl;
+      float h31(vec3 p){ p = fract(p * .1031); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
+      vec3 h33(vec3 p){ return vec3(h31(p), h31(p + 17.1), h31(p + 41.7)); }
+      float vn3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+        return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
+      float fb3(vec3 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++){ s += a * vn3(p); p = p * 2.07 + 3.1; a *= .5; } return s; }
+      // owner #130 「겨울 밤하늘 … 별이 너무 일관되게 퍼져 있어서 단조롭네」: a natural field — magnitudes spread (most tiny and dim, a handful
+      // bright with a soft bloom and a faint 4-point glint), colours (blue-white, white, a few warm orange), clustered by a density field
+      // (the Milky Way, loose groups, empty dark patches), each star its own twinkle (bright ones steady, low ones more)
+      vec3 starL(vec3 d, float S, float dens, float pix, float seed, float magP, float gain, float glint){ vec3 q = d * S; vec3 o = vec3(0.);
+        vec3 t1 = normalize(cross(d, vec3(0., 1., 0.) + vec3(1e-4))), t2 = cross(t1, d);
+        for (int k = 0; k < 2; k++){ vec3 cq = floor(q + float(k) * .5); vec3 hv = h33(cq + seed); if (hv.x > dens) continue;
+          vec3 sp = (cq + .3 + .4 * h33(cq + seed + 7.)) - float(k) * .5; /* kept off the cell edges: a star cut by its cell read as a dash */ vec3 ov = (q - sp) / S; float dist = length(ov);
+          float m = pow(h31(cq + seed + 3.), magP);                      // magnitude: mostly faint
+          float r = max(pix * (1. + 1.2 * m * glint), .00022);
+          float alt = clamp(normalize(sp).y, 0., 1.);
+          float twA = (.06 + .3 * hv.z) * (1. - .75 * m) * (1. + 1.6 * (1. - smoothstep(.08, .4, alt)));   // bright steadier, low ones more
+          float tw = 1. - twA * (.5 + .5 * sin(uT * (.7 + 3.8 * hv.y) + 61. * hv.z)) * (.6 + .4 * sin(uT * (2.9 + 2.2 * hv.x) + 17. * hv.y));
+          float core = exp(-dist * dist / (r * r)) * (pix * 1.1 / r);
+          float bloom = glint * m * m * exp(-dist * dist / (r * r * 6.)) * .07;
+          float a = abs(dot(ov, t1)), bq = abs(dot(ov, t2)), gl = glint * m * m * m * (exp(-a / (pix * 7.)) * exp(-bq * bq / (pix * pix * .6)) + exp(-bq / (pix * 7.)) * exp(-a * a / (pix * pix * .6))) * .14;
+          float hc = h31(cq + seed + 11.); vec3 cc = hc < .08 ? vec3(1., .74, .5) : hc < .45 ? vec3(.78, .86, 1.) : vec3(1., .98, .95);
+          o += cc * (core * (.15 + .85 * m) * gain + bloom + gl) * tw; }
+        return o; }
+      float skyF(vec3 d){ float f = mix(mix(.42, .1, smoothstep(.02, .45, d.y)), .5, uLk); float g = max(dot(d, uGl.xyz), 0.); return mix(f, 1., uGl.w * smoothstep(.975, .999, g)); }
+      void main(){ vec3 d = normalize(vD); if (d.y < -.02) discard; float pix = length(fwidth(d));
+        float up = smoothstep(.0, .22, d.y);
+        // the Milky Way: a soft band with clumps and a dark dust lane along its middle
+        float b = dot(d, uN), band = exp(-b * b / .028), core = exp(-b * b / .006);
+        float n = fb3(d * 6.), n2 = fb3(d * 17. + 5.), lane = 1. - .55 * exp(-pow((b - .02 + .03 * (n2 - .5)) / .03, 2.)) * smoothstep(.4, .7, n);
+        vec3 mw = vec3(.6, .67, .84) * band * (.3 + .7 * n) * lane * .13 + vec3(.92, .84, .72) * core * smoothstep(.4, .75, n2) * .07;
+        // stars: two layers; more inside the band
+        // where stars are: the Milky Way, loose groups, and dark empty patches between (a slow density field)
+        float cl = fb3(d * 3.2 + 2.), cl2 = fb3(d * 9. + 11.), field = smoothstep(.36, .72, cl) * (.55 + .9 * smoothstep(.45, .7, cl2)) + 1.4 * band;
+        vec3 st = starL(d, 420., .03 * field, pix, 1., 3., .28, 0.)          // the faint many
+                + starL(d, 220., .012 * (.4 + field), pix, 5., 2.2, .7, .4)    // the middle
+                + starL(d, 64., .006 * (.6 + .6 * field), pix, 9., 1.6, 1.1, 1.); // a handful of bright ones (soft bloom, faint glint)
+        float haze = smoothstep(.04, .3, d.y);   // near the roofline the stars fade into the haze
+        // owner 「별이 왜 이렇게 흐릿해?」: the stars were blurred by the depth of field (the sky is at infinity) and dimmed by the sky mask.
+        // Mode 0 (inside the 3D render, under DOF/bloom/grade): the Milky Way glow only. Mode 1 (a separate pass, added over the finished
+        // frame, occluded by the roofs through the depth buffer): the stars and the shooting stars, crisp 1–2 px pinpoints, display values.
+        if (uMode < .5){ gl_FragColor = vec4(mw * up * .6 * uK / skyF(d), 1.); return; }
+        vec3 c = st * haze * 3.;
+        // near the risen light the sky is warm and the faint stars give way (the bright ones stay)
+        float g = max(dot(d, uGl.xyz), 0.); c *= 1. - .6 * uGl.w * smoothstep(.93, .995, g);
+        // the shooting star: a thin arc from a to the head, fading to its tail
+        if (uMk > 0.){ vec3 nm = normalize(cross(uMa, uMb)); float off = abs(dot(d, nm)); float A = acos(clamp(dot(uMa, uMb), -1., 1.));
+          vec3 dp = normalize(d - nm * dot(d, nm)); float s = atan(dot(cross(uMa, dp), nm), dot(uMa, dp)) / A;
+          float tail = .42, k = smoothstep(uMp - tail, uMp, s) * step(s, uMp) * step(0., s); float w = max(pix * 1.2, .0003);
+          c += vec3(1., .95, .88) * exp(-off * off / (w * w)) * k * k * uMk * 1.6 * (pix * 1.2 / w); }
+        gl_FragColor = vec4(min(c * uK, vec3(1.4)), 1.); }` });
+  const starDome = null;   // (the in-render Milky Way glow of nocturne25 is not used here)
+  // the sky alone is darkened (owner #130 「겨울 밤하늘 … 아주 깊고 까맣고」) — the grade's lift and the haze set a grey floor over the
+  // whole frame, and lowering them darkened the alley too. So: a cheap mask pass (every surface white, the sky = skyF) is multiplied
+  // over the finished frame; the alley, the doors and the lamps are untouched.
+  const whiteM = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, fog: false });
+  const starM2 = new THREE.ShaderMaterial({ depthWrite: false, depthTest: true, side: THREE.BackSide, uniforms: { ...starU, uMode: { value: 1 } }, vertexShader: starM.vertexShader, fragmentShader: starM.fragmentShader });
+  const starScene = new THREE.Scene(), starDome2 = new THREE.Mesh(new THREE.SphereGeometry(1500, 48, 24), starM2); starDome2.frustumCulled = false; starScene.add(starDome2);
+  const starCv = document.createElement('canvas'); starCv.width = W; starCv.height = H; const sctx = starCv.getContext('2d');
+  const maskM = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: true, uniforms: { uGl: starU.uGl, uLk: starU.uLk },
+    vertexShader: 'varying vec3 vD; void main(){ vD = normalize((modelMatrix * vec4(position, 0.)).xyz); gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.); }',
+    fragmentShader: `varying vec3 vD; uniform vec4 uGl; uniform float uLk; void main(){ vec3 d = normalize(vD); float f = mix(mix(.42, .1, smoothstep(.02, .45, d.y)), .5, uLk); float g = max(dot(d, uGl.xyz), 0.);
+      f = mix(f, 1., uGl.w * smoothstep(.975, .999, g)); if (d.y < -.02) f = 1.; gl_FragColor = vec4(vec3(f), 1.); }` });
+  const maskScene = new THREE.Scene(), maskDome = new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 16), maskM); maskDome.frustumCulled = false; maskScene.add(maskDome);
+  const maskCv = document.createElement('canvas'); maskCv.width = Math.round(W / 2); maskCv.height = Math.round(H / 2); const mctx = maskCv.getContext('2d');
+  function renderMask() { const hid = [];
+    S.traverse(o => { if (!o.visible || o === S) return; const m = o.material; if (o === sky.mesh || o === starDome || o.isPoints || (m && !Array.isArray(m) && (m.transparent || m.blending === THREE.AdditiveBlending))) { hid.push(o); o.visible = false; } });
+    const oc = R.getClearColor(new THREE.Color()), oa = R.getClearAlpha(), ac = R.autoClear, se = R.shadowMap.enabled;
+    R.shadowMap.enabled = false; R.setRenderTarget(null); R.setClearColor(0xffffff, 1); R.autoClear = true; S.overrideMaterial = whiteM; R.render(S, cam);
+    S.overrideMaterial = null; maskDome.position.copy(cam.position); maskDome.updateMatrixWorld(); R.autoClear = false; R.render(maskScene, cam);
+    mctx.clearRect(0, 0, maskCv.width, maskCv.height); mctx.drawImage(film.canvas, 0, 0, maskCv.width, maskCv.height);
+    // the stars: same depth (roofs and walls occlude them), colour cleared to black, drawn sharp at full size
+    R.setClearColor(0x000000, 1); R.clear(true, false, false); starDome2.position.copy(cam.position); starDome2.updateMatrixWorld(); R.render(starScene, cam);
+    sctx.clearRect(0, 0, W, H); sctx.drawImage(film.canvas, 0, 0, W, H);
+    R.autoClear = ac; R.setClearColor(oc, oa); R.shadowMap.enabled = se; for (const o of hid) o.visible = true; }
+
   // ---------------------------------------------------------------- the shots
   function setLights(t, shot) {
     // room: the lamps are up (all shots after b1); street: the camera is outside under the moon (b1, b4 — b4 looks in through the door)
@@ -660,14 +746,14 @@ export async function build(W, H) {
     nicheGl.power = (room ? .25 : .4 * up) * fl; nicheF.visible = room || up > .02;
     bounce.intensity = shot === 'b3' ? .3 + .15 * gl : shot === 'b2' ? .35 : room ? .55 + .2 * gl : lerp(.15, .6, up);   // (B2/B3: low fill — he is a rim-lit silhouette against the lamp)
     spill.intensity = street ? lerp(1.4, 7, up) * fl : 0;
-    moon.intensity = street ? 1.35 : .5; hemi.intensity = street ? .62 : .25; hemi.color.copy(col(street ? '#5d7d96' : '#7a6050')); hemi.groundColor.copy(col(street ? '#202a30' : '#2a1c14'));   // (1.9 turned the guest's oatmeal robe white under the chalky lights)
+    moon.intensity = street ? .8 : .3; hemi.intensity = street ? .34 : .16; hemi.color.copy(col(street ? '#5d7d96' : '#7a6050')); hemi.groundColor.copy(col(street ? '#0c1014' : '#140e0a'));   // (#138: Matthew 25's night)   // (1.9 turned the guest's oatmeal robe white under the chalky lights)
     doorCool.intensity = shot === 'b2' ? 1.2 : 0; doorCool.angle = .6; doorCool.target.position.set(0, 1.0, -2.6);   // the night through the door rims him from the front-left (cool on warm)
     gRim.intensity = shot === 'b4' ? 7 : 0;
     zKey.intensity = shot === 'b2' ? 2.4 : shot === 'b3' ? 1.8 : shot === 'b4' ? 1.8 + 1.6 * ss(T.look[0], T.end, t) : 0;
-    const fu = film.fogU; fu.uFogDensity.value = street ? .006 : .012; fu.uFogColor.value.copy(col(street ? '#2a4054' : '#3a2a20', .55)); fu.uFogColorUp.value.copy(col(street ? '#2e465a' : '#3a2a20', .55));
+    const fu = film.fogU; fu.uFogDensity.value = street ? .0017 : .0034; fu.uFogColor.value.copy(col(street ? '#0c1620' : '#1e140e', .55)); fu.uFogColorUp.value.copy(col(street ? '#08101a' : '#1e140e', .55));
     film.atmos.density = fu.uFogDensity.value;
-    skyM.uniforms.mk.value = 1;
-    moteM.uniforms.uK.value = room && shot !== 'b4' ? .6 + .6 * gl : 0;
+    skyM.uniforms.mk.value = 0;
+    moteM.uniforms.uK.value = room && shot !== 'b4' ? .25 + .25 * gl : 0;   // (#138: fewer, fainter — at night they read as stars)
     // the motes: drifting slowly round the flame, fading out at the edge of its pool
     for (let i = 0; i < MOTES; i++) { const [x, y, z, ph, sz] = MOTE0[i], a = t * .11 + ph, rr = Math.hypot(x, z);
       moteP[i * 3] = LAMP.x + .1 + x * Math.cos(t * .05) + .05 * Math.sin(a); moteP[i * 3 + 1] = TY + .05 + ((y + t * .025 * sz) % .9); moteP[i * 3 + 2] = LAMP.z + z + .05 * Math.cos(a * 1.3);
@@ -676,7 +762,7 @@ export async function build(W, H) {
   }
   const CAM = {
     b1: t => { const u = prog((t - T.b1) / (T.b2 + .6 - T.b1));
-      return { p: V(lerp(.32, .06, u), lerp(1.52, 1.6, u), lerp(13.6, 8.6, u)), l: V(lerp(.08, .02, u), lerp(1.36, 1.3, u), 0), fov: lerp(45, 43, u), focus: lerp(13, 8.6, u), ap: 1.4 }; },
+      return { p: V(lerp(.32, .06, u), lerp(1.52, 1.6, u), lerp(13.6, 8.6, u)), l: V(lerp(-.85, -.66, u), lerp(1.36, 1.3, u), 0), fov: lerp(45, 43, u),   /* (#138: the door right of centre — the guest never central) */ focus: lerp(13, 8.6, u), ap: 1.4 }; },
     b2: t => { const u = prog((t - T.b2) / (T.b3 - T.b2));   // low, behind-left of him (3.2 m): he rises against the lamp (pedestal up with him)
       return { p: V(lerp(2.8, 2.74, u), lerp(.82, 1.06, u), lerp(-4.05, -3.98, u)), l: V(.05, lerp(.8, 1.02, u), -2.65), fov: 44, focus: 2.95, ap: 2.0 }; },   // (the guest stays ≥ 18° outside the frame: never his front)
     b3: t => { const u = prog((t - T.b3) / (T.b4 - T.b3));   // side-on at mid distance (2.2 → 1.9 m): his hands push the purses toward the guest (out of frame left)
@@ -699,15 +785,29 @@ export async function build(W, H) {
     setLights(t, shot);
     const c = CAM[shot](t); lookAt(c.p, c.l); cam.fov = c.fov; cam.near = shot === 'b1' || shot === 'b4' ? .1 : .02; cam.updateProjectionMatrix();
     film.dofCfg.focus = c.focus; film.dofCfg.aperture = c.ap; film.dofCfg.maxCoc = 14;
-    film.look.exposure = shot === 'b3' ? 1.95 : shot === 'b4' ? 1.8 : inside ? 1.85 : 1.55;   // (look-check: the block sat at 72/255)
+    film.look.exposure = shot === 'b3' ? 2.35 : shot === 'b4' ? 1.95 : inside ? 2.3 : 2.0;   // (#138: plain 3D night — b1–b3 sat at 20–24/255)
     film.bloomCfg.strength = shot === 'b3' ? .06 : shot === 'b4' ? .05 : .085; pass2.u.bk.value = shot === 'b3' ? .6 : .9; pass1.u.ks.value = pxk;   // (these two sat inside a trailing comment before 10-4)
     pass1.u.ramp.value = shot === 'b1' || shot === 'b4' ? .58 : .5; pass2.u.ground.value.set(inside ? .2 : .1, inside ? .13 : .14, inside ? .09 : .17);
     return c;
   }
+  // motion-meter opt-in (motion/films/motion-meter.mjs): Zacchaeus, the guest and the murmurers, through a locked-off copy of each
+  // shot's own camera (its slow push is a camera move, not body motion)
+  const MC = {}; const wpos = o => o.getWorldPosition(V());
+  function probeBodies(t, shot) { const f = window.__probeFrame; if (!f || !CAM[shot]) return;
+    if (!MC[shot]) { const c = CAM[shot]({ b1: T.b1, b2: T.b2, b3: T.b3, b4: T.b4 }[shot] + .05), m = new THREE.PerspectiveCamera(c.fov, W / H, .02, 400); m.position.copy(c.p); m.lookAt(c.l); m.updateProjectionMatrix(); m.updateMatrixWorld(true); MC[shot] = m; }
+    const mc = MC[shot], pr = v => { const q = v.clone().project(mc); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H]; }, fpx = H / 2 / Math.tan(mc.fov * Math.PI / 360);
+    const rec = (id, b) => { if (!b.visible) return; if (shot !== 'b1') { const q = b.position.clone().add(V(0, .9, 0)).project(cam); if (Math.abs(q.x) > 1.05 || Math.abs(q.y) > 1.05 || q.z > 1) return; } b.updateMatrixWorld(true); const U = b.userData, gp = pr(b.position);
+      f[id] = { x: gp[0], y: gp[1], h: 1.7 * U.s * fpx / b.position.distanceTo(mc.position), head: pr(U.neck.localToWorld(V(0, .26 * U.s, .06 * U.s))), feet: U.legs.map(L => pr(wpos(L.foot))), hands: U.arms.map(A => pr(wpos(A.hand))), shot, layers: 1 }; };
+    rec('gzac', zac); rec('guest', guestW.visible ? guestW : guestS); MUR.slice(0, 3).forEach((b, i) => rec('mur' + i, b)); }
   function draw(ctx, t, B, shot = 'b1') {
     if (!T) T = beats(B);
-    setState(t, shot); renderAll(shot === 'ins');
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(film.canvas, 0, 0, W, H); ctx.restore();
+    starDome2.scale.setScalar(.24); maskDome.scale.setScalar(.24);   // (this film's far plane is 400 m: the 1500 m domes shrunk inside it)
+    setState(t, shot); S.updateMatrixWorld(true); probeBodies(t, shot); starU.uT.value = t; starU.uMk.value = 0;
+    if (!window.__NOREN) renderMask();
+    renderAll(true);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(film.canvas, 0, 0, W, H);
+    ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(maskCv, 0, 0, W, H); ctx.globalCompositeOperation = 'lighter'; ctx.imageSmoothingEnabled = false; ctx.drawImage(starCv, 0, 0, W, H); ctx.imageSmoothingEnabled = true; ctx.globalCompositeOperation = 'source-over';
+    ctx.restore();
   }
   // ---------------------------------------------------------------- checks (no GPU work): joint-angle changes per frame, camera speed per 0.25 s
   const people = { zac, guestW, guestS, m0: MUR[0], m1: MUR[1], m2: MUR[2], m3: MUR[3], m4: MUR[4] };

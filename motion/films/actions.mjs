@@ -1,6 +1,6 @@
 // The action sheet SOUND.md asks for ("동작표부터"): everything that starts moving or appears on screen, with its start and length,
 // read from the RUNNING film page and from the render — then which of them have no effect at that moment.
-//   node motion/films/actions.mjs <film> [--json] [--no-video] [--static] [--ori h|v] [--video <mp4>] [--flash 0.25]
+//   node motion/films/actions.mjs <film> [--json] [--no-video] [--static] [--ori h|v] [--video <mp4>] [--flash 0.25] [--spot-max 2.5] [--spot-cap 12] [--must-gap 4]
 //        → motion/films/<film>/sound/actions.json + a table (per part, per minute)
 // How (관리자 #166 "영상의 구조를 읽어서 효과음 잘 나오게 — 앞으로 만들 영상을 위해서도"): film.html is opened in headless Chromium as
 // render.mjs opens it (?render=1&o=<ori>; ori = h for review.json format 'long', else v), setup runs, and the film's own runtime
@@ -14,21 +14,26 @@
 //   beat   — every named beat of the beat tables a block hands its modules (TBR.crow, TBJ.fly, RT6.lampOn …), mapped through CLIPS:
 //            candidates, listed so nothing is missed (no effect required)
 //   module — a scene module may declare its actions (the convention for every new module, SOUND.md 만드는 방법 1):
-//              export function actions(B) { return [{ t, len, kind: 'act'|'line'|'light'|'gold', what }] }
+//              export function actions(B) { return [{ t, len, kind: 'act'|'line'|'light'|'gold'|'move'|'cut', what, as?, priority? }] }
 //            B = what the block passes to the module's draw (a beats/line-times object or a scene name such as 'bread'); actions.mjs
 //            calls it once for each such candidate of the block (under the block's script — withOld/withScript as drawBlock does),
 //            so return [] for a B that is not yours. Times are in the module's own clock (the block time the draw receives);
 //            { film: true } marks film seconds. actions.mjs maps them through CLIPS (a block shown twice → listed twice).
+//            as: 'spot'|'bed' and priority: 'must'|'nice' override the general rule below (mark the few hits the story turns on 'must').
+//            A classic script puts the same function on its global object (window.__X = { …, actions }).
 //   code   — films without CLIPS only: clamp((t - a) / d) and ss(a, b, t) in film.html and the film's *.js (film-time numbers)
 //   flash  — big picture changes measured in the render (ffmpeg scene score ≥ --flash): long films the newest landscape render
 //            (motion/out/<film>-h-narr.mp4 or motion/out/review/<film>-*-h-720s.mp4), others motion/out/<film>-v-narr.mp4;
 //            a flash within 0.4 s of a known cut/join is that join (dropped). A render older than film.html/script.json is flagged.
 //   manual — sound/actions-manual.json { actions: [{ t | expr, block?, len?, kind, what }] }: what cannot be read. `expr` is evaluated
 //            in the running page (a number or [a, b], e.g. "TBR.crow" or "TBR.draw") and `block` maps it through CLIPS — so a hand
-//            entry still follows every retime (use it for a module you may not edit, as 「kingdom」 bw-rooster-p1.js).
+//            entry still follows every retime. { actions: "<expr>", block } takes a module's actions() list whole — for a module drawn
+//            on its own clock (「kingdom」 lamp-scroll-end 'end': u 0 = SC6[3][0], so "__LampScrollEnd.actions('end', SC6[3][0])").
 //   --static: no browser (the old regex reading; also the fallback when Playwright is missing).
+// spot / bed / priority — see 'spot or bed' below: a spot is one effect at a moment, a bed a long span an ambience layer carries;
+// when spots run above --spot-cap a minute, each spot is 'must' or 'nice' (musts at least --must-gap s apart, by weight).
 // Covered = an effect (cues.json sfx) starts within ±0.5 s (music cue starts count for scene joins). The sound gate (stages.mjs actions)
-// reads actions.json: share of the need_kinds covered ≥ targets.json sound.action_cover_min.
+// reads actions.json: share covered of the musts (cover_of 'must') — or, with no ranking, of the need_kinds — ≥ targets.json sound.action_cover_min.
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { spawnSync, execSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -38,8 +43,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, '..', '..'), OUT = join(HERE, '..', 'out'), args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i > -1 ? args[i + 1] : d; };
 const asJson = args.includes('--json'), noVideo = args.includes('--no-video'), staticOnly = args.includes('--static');
-const film = args.find((a, i) => !a.startsWith('--') && !['--ori', '--video', '--flash'].includes(args[i - 1]));
-if (!film) { console.error('usage: actions.mjs <film> [--json] [--no-video] [--static] [--ori h|v] [--video <mp4>] [--flash 0.25]'); process.exit(1); }
+const film = args.find((a, i) => !a.startsWith('--') && !['--ori', '--video', '--flash', '--spot-max', '--spot-cap', '--must-gap'].includes(args[i - 1]));
+if (!film) { console.error('usage: actions.mjs <film> [--json] [--no-video] [--static] [--ori h|v] [--video <mp4>] [--flash 0.25] [--spot-max 2.5] [--spot-cap 12] [--must-gap 4]'); process.exit(1); }
 const D = join(HERE, film), S = join(D, 'sound'), J = f => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return null; } };
 const cues = J(join(S, 'cues.json')) || { sfx: [], music: [] }, html = readFileSync(join(D, 'film.html'), 'utf8');
 const script = J(join(D, 'script.json')), review = J(join(D, 'review.json')) || {}, manual = J(join(S, 'actions-manual.json')) || {};
@@ -57,7 +62,8 @@ async function collect(MAN) {
   const F = window.Film || {}, LINES = F.lines || {}, isLine = k => !!LINES[k] || /^[A-Z]{1,2}\d{1,3}[a-z]?$/.test(k);   // a line id (also an older script's, and a caption piece like N106b)
   const dur = window.DURATION, TEXT = G('TEXT'), CLIPS = G('CLIPS'), SCENES = G('SCENES'), BL = G('BL'), MODS = G('MODS');
   const txt = id => { try { return String(F.text ? F.text(id) : (LINES[id] || {}).text || '').replace(/\s*\/\s*/g, ' ').slice(0, 28); } catch { return ''; } };
-  const push = (t, len, kind, what, src) => { if (t == null || !isFinite(t)) return; out.push({ t: R(t), len: R(Math.max(0, len || 0)), kind, what, src }); };
+  const push = (t, len, kind, what, src, ex) => { if (t == null || !isFinite(t)) return; const o = { t: R(t), len: R(Math.max(0, len || 0)), kind, what, src };
+    if (ex) for (const k of ['as', 'priority', 'cont']) if (ex[k]) o[k] = ex[k]; out.push(o); };
   const isNum = v => typeof v === 'number' && isFinite(v), isPair = v => Array.isArray(v) && v.length === 2 && isNum(v[0]) && isNum(v[1]) && v[1] >= v[0];
 
   // --- the edit: film ← block time (CLIPS), and the joins
@@ -65,12 +71,13 @@ async function collect(MAN) {
     .map(c => ({ blk: c[0], an: c[1], o: c[2] || {}, f0: c[1][0][0], f1: c[1][c[1].length - 1][0], b0: c[1][0][1], b1: c[1][c[1].length - 1][1] })).sort((x, y) => x.f0 - y.f0) : [];
   // block seconds → film seconds, once per clip that shows that block second. A span [a, b] is clipped to each clip it overlaps (an action
   // already under way when the clip starts is listed from the clip's first frame; one shown twice is listed twice)
+  // → [film t, len, cont]: cont = the action began before this clip (the rest of a running action — a bed, never a new moment)
   const toFilm = (blk, a0, b = a0) => { const r = [];
     for (const c of C) { if (c.blk !== blk) continue; const an = c.an; let a = a0;
       if (b > a + 1e-6) { const lo = Math.min(c.b0, c.b1), hi = Math.max(c.b0, c.b1), s0 = Math.max(a, lo); if (s0 > Math.min(b, hi) - .05) continue; a = s0; }
       for (let i = 0; i < an.length - 1; i++) { const [f0, b0] = an[i], [f1, b1] = an[i + 1]; if (b1 <= b0) continue;
         if (a >= b0 - 1e-6 && (a < b1 || (i === an.length - 2 && a <= b1 + 1e-6))) { const m = x => { for (let j = 0; j < an.length - 1; j++) { const [g0, c0] = an[j], [g1, c1] = an[j + 1]; if (c1 > c0 && x <= c1 + 1e-6) return g0 + (g1 - g0) * (Math.max(x, c0) - c0) / (c1 - c0); } return c.f1; };
-          const t = f0 + (f1 - f0) * (a - b0) / (b1 - b0); r.push([t, Math.max(0, Math.min(m(b), c.f1) - t)]); break; } } }
+          const t = f0 + (f1 - f0) * (a - b0) / (b1 - b0); r.push([t, Math.max(0, Math.min(m(b), c.f1) - t), a > a0 + 1e-3]); break; } } }
     return r; };
   if (C.length) {
     let prev = C[0];
@@ -142,7 +149,8 @@ async function collect(MAN) {
           rows.slice(1).forEach((r, i) => { for (const [t, len] of toFilm(name, r[0])) push(t, r[0] < pb - .01 ? Math.min(pb - r[0], 3) : 0, r[0] < pb - .01 ? 'scene' : 'cut', `${name} ${rows[i][2]} → ${r[2]} (${id})`, 'block'); pb = Math.max(pb, r[1]); }); continue; }
         if (Array.isArray(v) || v === window || v.nodeType) continue;
         const keys = Object.keys(v); if (!keys.length || keys.length > 400) continue;
-        if (keys.every(k => isLine(k) || /^(pc|END|T0|E1|cuts)$/.test(k))) { objs.push([id, v, 'lines']); flat(name, id, v, seenB, stems); continue; }   // line times: only the modules know their beats
+        // line times (a few settings beside them allowed, as B1W.craneUp): only the modules know their beats
+        if (keys.filter(k => isLine(k) || /^(pc|END|T0|E1|cuts)$/.test(k)).length >= .8 * keys.length) { objs.push([id, v, 'lines']); flat(name, id, v, seenB, stems); continue; }
         if (!keys.some(k => isNum(v[k]) || isPair(v[k]))) continue;
         objs.push([id, v, 'beats']); flat(name, id, v, seenB, stems); }
       // each module: its beats(B) from line times, then its own actions(B) if it declares them
@@ -159,18 +167,24 @@ async function collect(MAN) {
           if (r && r.err) { warn.push(`${name}: ${stem} actions() threw: ${r.err.slice(0, 120)}`); continue; }
           for (const x of (Array.isArray(r) ? r : [])) { if (!x || !isNum(x.t)) continue; const key = `${R(x.t)}|${x.what}`; if (got.has(key)) continue; got.add(key);
             const what = `${stem}: ${x.what || ''}`;
-            if (x.film) push(x.t, x.len || 0, x.kind || 'act', what, 'module');
-            else for (const [t, len] of toFilm(name, x.t, x.t + (x.len || 0))) push(t, x.len ? len : 0, x.kind || 'act', `${name} ${what}`, 'module'); } } }
+            if (x.film) push(x.t, x.len || 0, x.kind || 'act', what, 'module', x);
+            else for (const [t, len, cont] of toFilm(name, x.t, x.t + (x.len || 0))) push(t, x.len ? len : 0, x.kind || 'act', `${name} ${what}`, 'module', { ...x, cont }); } } }
     }
   }
 
   // --- the hand sheet: { t | expr, block?, len?, kind, what } — expr read in this page, block mapped through CLIPS
   for (const x of MAN || []) { let v = x.t, len = x.len;
+    if (x.actions) { let L; try { L = (0, eval)(x.actions); } catch (e) { warn.push(`manual actions "${x.actions}": ${e}`); continue; }
+      if (!Array.isArray(L) || !L.length) { warn.push(`manual actions "${x.actions}": no actions`); continue; }
+      const lab = (x.actions.match(/^[\w$.]+?(?=\.actions)/) || [''])[0].replace(/^(window\.)?__/, '');
+      for (const y of L) { if (!y || !isNum(y.t)) continue; const m = x.block ? toFilm(x.block, y.t, y.t + (y.len || 0)) : [[y.t, y.len || 0]];
+        for (const [t, l, cont] of m) push(t, y.len ? l : 0, y.kind || 'act', `${x.block ? x.block + ' ' : ''}${lab}: ${y.what || ''}`, 'module', { ...y, cont }); }
+      continue; }
     if (x.expr) { try { v = (0, eval)(x.expr); } catch (e) { warn.push(`manual "${x.expr}": ${e}`); continue; } }
     if (isPair(v)) { if (len == null) len = v[1] - v[0]; v = v[0]; } else if (Array.isArray(v) && isNum(v[0])) v = v[0];
     if (!isNum(v)) { warn.push(`manual "${x.expr || x.t}": not a time`); continue; }
-    if (x.block) { const m = toFilm(x.block, v, v + (len || 0)); if (!m.length) warn.push(`manual "${x.expr || x.t}": block ${x.block} ${R(v)} is not shown`); for (const [t, l] of m) push(t, len ? l : 0, x.kind || 'act', x.what || x.expr || '', 'manual'); }
-    else push(v, len || 0, x.kind || 'act', x.what || x.expr || '', 'manual'); }
+    if (x.block) { const m = toFilm(x.block, v, v + (len || 0)); if (!m.length) warn.push(`manual "${x.expr || x.t}": block ${x.block} ${R(v)} is not shown`); for (const [t, l, cont] of m) push(t, len ? l : 0, x.kind || 'act', x.what || x.expr || '', 'manual', { ...x, cont }); }
+    else push(v, len || 0, x.kind || 'act', x.what || x.expr || '', 'manual', x); }
 
   return { dur, clips: C.length, scenes: Array.isArray(SCENES) ? SCENES.length : 0, text: Array.isArray(TEXT) ? TEXT.length : 0, actions: out, warn };
 }
@@ -250,23 +264,48 @@ const acts = inFilm.filter((x, i, L) => !L.slice(Math.max(0, i - 40), i).some(y 
    ((x.kind === 'scene' || x.kind === 'cut') && (y.kind === 'scene' || y.kind === 'cut') && x.src !== y.src))));
 const sfx = (cues.sfx || []).map(q => q.at), mus = (cues.music || []).map(q => q.at);
 for (const x of acts) { const near = sfx.filter(a => Math.abs(a - x.t) <= .5); x.covered = near.length > 0 || (x.kind === 'scene' && mus.some(a => Math.abs(a - x.t) <= 1)); x.sfx = (cues.sfx || []).filter(q => Math.abs(q.at - x.t) <= .5).map(q => q.id); }
-const need = acts.filter(x => NEED.includes(x.kind)), cover = need.length ? +(need.filter(x => x.covered).length / need.length).toFixed(2) : 1;
+// spot or bed (관리자 #166 · 「그리스도」 #50/#51 "효과음이 너무 많고 날카로워 피곤하다", rule sound-soft-warm):
+//   spot = ONE effect at a moment, synced to it: every cut, flash, gold word, link, drawn line, title and end card, and any act/light no longer
+//          than SPOT_MAX s (a strike, a door, a lamp catching, a sob) — these are what the ear counts;
+//   bed  = a long span carried by an ambience/texture layer, not by its own hit: an act or light longer than SPOT_MAX (light spreading, a cloud
+//          shadow, fish flopping for 15 s, a long haul) and every camera move. A module or hand entry may say { as: 'spot' | 'bed' } itself.
+// priority (only spots): when the film's spots run above SPOT_CAP a minute (the first film ≈ 10 effects/min), not every spot gets its own
+//   effect: 'must' ones are all made, 'nice' ones only where the mix stays calm. must = picked in order of weight (words and drawn lines,
+//   then short acts, then light, then cuts, then measured flashes; a shorter one first) as long as no other must lies within MUST_GAP s;
+//   an entry's own { priority: 'must' | 'nice' } is kept (a module marks the few hits the story turns on — the rooster's crow). Under the
+//   cap every spot is must. The sound gate then counts the musts (with no priorities: the need kinds, as before).
+const SPOT_KINDS = ['cut', 'flash', 'gold', 'link', 'line', 'title', 'end'], SPOT_MAX = +opt('spot-max', 2.5), SPOT_CAP = +opt('spot-cap', 12), MUST_GAP = +opt('must-gap', 4);
+for (const x of acts) { if (x.kind === 'move' || (x.cont && x.kind !== 'cut')) x.as = 'bed'; else if (NEED.includes(x.kind)) x.as ||= SPOT_KINDS.includes(x.kind) || x.len <= SPOT_MAX ? 'spot' : 'bed'; else delete x.as;
+  if (x.as !== 'spot') delete x.priority; }
+const spots = acts.filter(x => x.as === 'spot'), WEIGHT = { gold: 0, line: 0, title: 0, end: 0, link: 0, act: 1, light: 2, cut: 3, flash: 4 };
+const ranked = spots.length / (dur / 60) > SPOT_CAP;
+if (!ranked) for (const x of spots) x.priority = 'must';
+else { const must = spots.filter(x => x.priority === 'must').map(x => x.t);
+  for (const x of spots.filter(x => !x.priority).sort((a, b) => WEIGHT[a.kind] - WEIGHT[b.kind] || a.len - b.len || a.t - b.t)) {
+    if (must.some(t => Math.abs(t - x.t) < MUST_GAP)) x.priority = 'nice'; else { x.priority = 'must'; must.push(x.t); } } }
+const need = acts.filter(x => NEED.includes(x.kind)), musts = spots.filter(x => x.priority === 'must'), beds = acts.filter(x => x.as === 'bed');
+// what the sound gate counts: the musts when spots are ranked, else every need kind (the old meaning)
+const req = ranked ? musts : need, cover = req.length ? +(req.filter(x => x.covered).length / req.length).toFixed(2) : 1;
 // per part (script.json `part` of the last line at or before t)
 const PL = (script?.lines || []).filter(l => l.part != null && typeof l.at === 'number').sort((a, b) => a.at - b.at);
 const partOf = t => { let p = null; for (const l of PL) { if (l.at <= t + .01) p = l.part; else break; } return p ?? (PL[0]?.part ?? null); };
 const parts = {};
-if (PL.length) for (const x of acts) { x.part = partOf(x.t); const p = parts[x.part] ||= { from: null, to: null, need: 0, all: 0, kinds: {} }; if (x.kind !== 'sub') { p.all++; p.kinds[x.kind] = (p.kinds[x.kind] || 0) + 1; } if (NEED.includes(x.kind)) p.need++; }
-for (const [p, v] of Object.entries(parts)) { const ls = PL.filter(l => String(l.part) === String(p)); v.from = ls[0].at; const nx = PL.find(l => l.at > ls[ls.length - 1].at && String(l.part) !== String(p)); v.to = nx ? nx.at : dur; v.per_min = +(v.need / ((v.to - v.from) / 60)).toFixed(1); }
+if (PL.length) for (const x of acts) { x.part = partOf(x.t); const p = parts[x.part] ||= { from: null, to: null, need: 0, spot: 0, must: 0, bed: 0, all: 0, kinds: {} }; if (x.kind !== 'sub') { p.all++; p.kinds[x.kind] = (p.kinds[x.kind] || 0) + 1; }
+  if (NEED.includes(x.kind)) p.need++; if (x.as === 'spot') p.spot++; if (x.as === 'bed') p.bed++; if (x.priority === 'must') p.must++; }
+for (const [p, v] of Object.entries(parts)) { const ls = PL.filter(l => String(l.part) === String(p)); v.from = ls[0].at; const nx = PL.find(l => l.at > ls[ls.length - 1].at && String(l.part) !== String(p)); v.to = nx ? nx.at : dur;
+  const m = (v.to - v.from) / 60; v.per_min = +(v.need / m).toFixed(1); v.spot_per_min = +(v.spot / m).toFixed(1); v.must_per_min = +(v.must / m).toFixed(1); }
 const kinds = {}; for (const x of acts) kinds[x.kind] = (kinds[x.kind] || 0) + 1;
 const srcFiles = ['film.html', 'script.json', 'sound/cues.json', 'sound/actions-manual.json', ...readdirSync(D).filter(f => f.endsWith('.js'))].filter(f => existsSync(join(D, f))).map(f => `motion/films/${film}/${f}`).concat(video ? [video.file] : []);
-const outFile = { film, dur, ori: ORI, read: P ? 'page' : 'static', made: new Date().toISOString().slice(0, 16), cover, need: need.length, need_kinds: NEED,
-  per_min: { need: +(need.length / (dur / 60)).toFixed(1), all: +(acts.filter(x => x.kind !== 'sub').length / (dur / 60)).toFixed(1) }, kinds, parts, video, sources: srcFiles, warn: warns, actions: acts };
+const pm = n => +(n / (dur / 60)).toFixed(1);
+const outFile = { film, dur, ori: ORI, read: P ? 'page' : 'static', made: new Date().toISOString().slice(0, 16), cover, cover_of: ranked ? 'must' : 'need', need: need.length, need_kinds: NEED,
+  spot: spots.length, must: musts.length, bed: beds.length, ranked, spot_rule: { spot_kinds: SPOT_KINDS, spot_max: SPOT_MAX, spot_cap: SPOT_CAP, must_gap: MUST_GAP },
+  per_min: { need: pm(need.length), spot: pm(spots.length), must: pm(musts.length), all: pm(acts.filter(x => x.kind !== 'sub').length) }, kinds, parts, video, sources: srcFiles, warn: warns, actions: acts };
 writeFileSync(join(S, 'actions.json'), JSON.stringify(outFile, null, 1) + '\n');
-if (asJson) { console.log(JSON.stringify({ cover, need: need.length, per_min: outFile.per_min, kinds, uncovered: need.filter(x => !x.covered) })); process.exit(0); }
+if (asJson) { console.log(JSON.stringify({ cover, cover_of: outFile.cover_of, need: need.length, spot: spots.length, must: musts.length, per_min: outFile.per_min, kinds, uncovered: req.filter(x => !x.covered) })); process.exit(0); }
 const K = k => kinds[k] || 0;
 console.log(`「${film}」 ${Math.round(dur)}초 · ${P ? `실행 중인 페이지에서 읽음(${ORI}${P.clips ? `, 편집 조각 ${P.clips}` : ''})` : '정적 읽기'} → sound/actions.json`);
 console.log(`동작 ${acts.length}개 — 글자 ${K('sub') + K('quote') + K('title') + K('chapter')} · 금빛 말 ${K('gold')} · 선 ${K('line')} · 말씀 잇기 ${K('link')} · 끝 화면 ${K('end')} · 장면 이음 ${K('scene')} · 컷 ${K('cut')} · 큰 변화 ${K('flash')} · 움직임·사건 ${K('act')} · 빛 ${K('light')} · 카메라 움직임 ${K('move')} · 박자(후보) ${K('beat')} · 코드 ${K('code')}`);
-console.log(`소리가 꼭 있어야 하는 동작(${NEED.join('·')}) ${need.length}개 = 분당 ${outFile.per_min.need} (첫 영상 효과음 분당 10.2) · 효과음 있음 ${Math.round(cover * 100)}%`);
-if (Object.keys(parts).length) console.log('부별: ' + Object.entries(parts).map(([p, v]) => `${p}부 ${v.need}(${v.per_min}/분)`).join(' · '));
+console.log(`효과음 자리(${NEED.join('·')}) ${need.length}개 = 분당 ${outFile.per_min.need} → 한 번에 맞추는 spot ${spots.length}개(분당 ${outFile.per_min.spot}) · 바탕 소리로 받는 bed ${beds.length}개` + (ranked ? ` · spot이 분당 ${SPOT_CAP}을 넘어 꼭(must) ${musts.length}개 = 분당 ${outFile.per_min.must}, 나머지는 여유(nice)` : '') + ` (첫 영상 효과음 분당 10.2) · 효과음 있음 ${Math.round(cover * 100)}%(${outFile.cover_of})`);
+if (Object.keys(parts).length) console.log('부별 spot/분 · must/분: ' + Object.entries(parts).map(([p, v]) => `${p}부 ${v.spot_per_min} · ${v.must_per_min}`).join(' | '));
 for (const w of warns) console.log('! ' + w);
-for (const x of acts) if (x.kind !== 'sub') console.log(`${!NEED.includes(x.kind) || x.covered ? '  ' : '✗ '}${String(x.t).padStart(7)}s ${String(x.len).padStart(5)}s  ${x.kind.padEnd(7)} ${x.what}${x.sfx.length ? '  ← ' + x.sfx.join(',') : ''}`);
+for (const x of acts) if (x.kind !== 'sub') console.log(`${!req.includes(x) || x.covered ? '  ' : '✗ '}${String(x.t).padStart(7)}s ${String(x.len).padStart(5)}s  ${x.kind.padEnd(7)} ${(x.as ? x.as + (x.priority === 'must' ? '!' : x.priority === 'nice' ? '~' : '') : '').padEnd(5)} ${x.what}${x.sfx.length ? '  ← ' + x.sfx.join(',') : ''}`);

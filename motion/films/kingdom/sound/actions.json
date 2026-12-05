@@ -3,9 +3,10 @@
  "dur": 1191,
  "ori": "h",
  "read": "page",
- "made": "2026-12-05T17:32",
+ "made": "2026-12-05T17:54",
  "cover": 0,
- "need": 525,
+ "cover_of": "must",
+ "need": 537,
  "need_kinds": [
   "gold",
   "link",
@@ -17,50 +18,78 @@
   "light",
   "title"
  ],
+ "spot": 364,
+ "must": 132,
+ "bed": 241,
+ "ranked": true,
+ "spot_rule": {
+  "spot_kinds": [
+   "cut",
+   "flash",
+   "gold",
+   "link",
+   "line",
+   "title",
+   "end"
+  ],
+  "spot_max": 2.5,
+  "spot_cap": 12,
+  "must_gap": 4
+ },
  "per_min": {
-  "need": 26.4,
-  "all": 53.9
+  "need": 27.1,
+  "spot": 18.3,
+  "must": 6.6,
+  "all": 56.6
  },
  "kinds": {
-  "beat": 417,
+  "beat": 437,
+  "move": 68,
+  "light": 121,
   "sub": 132,
-  "cut": 48,
+  "act": 297,
+  "cut": 54,
   "quote": 37,
   "gold": 37,
   "title": 1,
   "line": 16,
-  "light": 112,
-  "act": 294,
-  "move": 56,
-  "scene": 28,
+  "scene": 37,
   "chapter": 7,
-  "flash": 16,
+  "flash": 10,
   "end": 1
  },
  "parts": {
   "1": {
    "from": 0.3,
    "to": 132,
-   "need": 31,
-   "all": 54,
+   "need": 41,
+   "spot": 24,
+   "must": 11,
+   "bed": 25,
+   "all": 90,
    "kinds": {
-    "beat": 11,
+    "beat": 31,
+    "move": 8,
+    "light": 13,
+    "act": 19,
     "cut": 4,
     "quote": 3,
     "gold": 3,
     "title": 1,
     "line": 1,
-    "light": 4,
-    "act": 18,
-    "move": 2,
     "scene": 7
    },
-   "per_min": 14.1
+   "per_min": 18.7,
+   "spot_per_min": 10.9,
+   "must_per_min": 5
   },
   "2": {
    "from": 132,
    "to": 247.9,
    "need": 58,
+   "spot": 36,
+   "must": 12,
+   "bed": 27,
    "all": 118,
    "kinds": {
     "cut": 6,
@@ -73,12 +102,17 @@
     "quote": 3,
     "gold": 3
    },
-   "per_min": 30
+   "per_min": 30,
+   "spot_per_min": 18.6,
+   "must_per_min": 6.2
   },
   "3": {
    "from": 247.9,
    "to": 379.1,
    "need": 68,
+   "spot": 47,
+   "must": 19,
+   "bed": 28,
    "all": 114,
    "kinds": {
     "cut": 4,
@@ -92,12 +126,17 @@
     "quote": 3,
     "gold": 3
    },
-   "per_min": 31.1
+   "per_min": 31.1,
+   "spot_per_min": 21.5,
+   "must_per_min": 8.7
   },
   "4": {
    "from": 379.1,
    "to": 577.6,
    "need": 121,
+   "spot": 85,
+   "must": 26,
+   "bed": 48,
    "all": 254,
    "kinds": {
     "cut": 14,
@@ -111,29 +150,41 @@
     "gold": 8,
     "flash": 1
    },
-   "per_min": 36.6
+   "per_min": 36.6,
+   "spot_per_min": 25.7,
+   "must_per_min": 7.9
   },
   "5": {
    "from": 577.6,
    "to": 690.7,
-   "need": 51,
-   "all": 111,
+   "need": 52,
+   "spot": 48,
+   "must": 14,
+   "bed": 7,
+   "all": 116,
    "kinds": {
-    "cut": 1,
+    "cut": 7,
     "chapter": 1,
     "quote": 3,
-    "act": 32,
     "beat": 56,
+    "act": 33,
     "gold": 3,
-    "flash": 11,
-    "light": 4
+    "flash": 5,
+    "light": 4,
+    "move": 3,
+    "scene": 1
    },
-   "per_min": 27.1
+   "per_min": 27.6,
+   "spot_per_min": 25.5,
+   "must_per_min": 7.4
   },
   "6": {
    "from": 690.7,
    "to": 846.3,
    "need": 51,
+   "spot": 28,
+   "must": 14,
+   "bed": 30,
    "all": 139,
    "kinds": {
     "cut": 5,
@@ -147,13 +198,18 @@
     "scene": 4,
     "line": 5
    },
-   "per_min": 19.7
+   "per_min": 19.7,
+   "spot_per_min": 10.8,
+   "must_per_min": 5.4
   },
   "7": {
    "from": 846.3,
    "to": 990.9,
    "need": 40,
-   "all": 66,
+   "spot": 22,
+   "must": 12,
+   "bed": 21,
+   "all": 74,
    "kinds": {
     "cut": 3,
     "chapter": 1,
@@ -163,21 +219,26 @@
     "gold": 6,
     "beat": 8,
     "act": 19,
-    "scene": 8
+    "scene": 16
    },
-   "per_min": 16.6
+   "per_min": 16.6,
+   "spot_per_min": 9.1,
+   "must_per_min": 5
   },
   "8": {
    "from": 990.9,
    "to": 1191,
-   "need": 105,
-   "all": 214,
+   "need": 106,
+   "spot": 74,
+   "must": 24,
+   "bed": 55,
+   "all": 218,
    "kinds": {
     "cut": 11,
     "chapter": 1,
     "beat": 77,
-    "move": 20,
-    "act": 49,
+    "move": 23,
+    "act": 50,
     "quote": 6,
     "gold": 6,
     "light": 32,
@@ -186,7 +247,9 @@
     "flash": 1,
     "end": 1
    },
-   "per_min": 31.5
+   "per_min": 31.8,
+   "spot_per_min": 22.2,
+   "must_per_min": 7.2
   }
  },
  "video": {
@@ -269,6 +332,28 @@
    "part": 1
   },
   {
+   "t": 0,
+   "len": 8,
+   "kind": "move",
+   "what": "P1 galilee3d: S1: the FPV glide low over the misted water toward the sun rising behind the hill (one 8 s move, easing out)",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
+   "part": 1
+  },
+  {
+   "t": 0,
+   "len": 8,
+   "kind": "light",
+   "what": "P1 galilee3d: S1: the sun's disc clears the far ridge; the haze turns amber",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
+   "part": 1
+  },
+  {
    "t": 0.3,
    "len": 4.95,
    "kind": "sub",
@@ -299,6 +384,18 @@
    "part": 1
   },
   {
+   "t": 2.7,
+   "len": 1.6,
+   "kind": "act",
+   "what": "P1 galilee3d: S1: a flock lifts off the water as we pass (wingbeats, water dripping off), each on his own delay",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "must",
+   "part": 1
+  },
+  {
    "t": 5.5,
    "len": 5.85,
    "kind": "sub",
@@ -319,6 +416,17 @@
    "part": 1
   },
   {
+   "t": 7.4,
+   "len": 3.6,
+   "kind": "move",
+   "what": "P1 galilee3d: S2: a slow 50° arc behind him on the crest, the crowd on the slope below",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
+   "part": 1
+  },
+  {
    "t": 11,
    "len": 0,
    "kind": "cut",
@@ -326,6 +434,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 1
   },
   {
@@ -336,6 +446,18 @@
    "src": "beat",
    "covered": false,
    "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 11,
+   "len": 5.47,
+   "kind": "light",
+   "what": "P1 galilee3d: S3: the morning light crosses the lake and climbs onto the crowd (a warm front)",
+   "src": "module",
+   "cont": true,
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
    "part": 1
   },
   {
@@ -366,6 +488,19 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
+   "part": 1
+  },
+  {
+   "t": 17.02,
+   "len": 7.29,
+   "kind": "move",
+   "what": "P1 galilee3d: S4: a slow push in low over the water behind the boat; the boat rocks",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
    "part": 1
   },
   {
@@ -409,6 +544,17 @@
    "part": 1
   },
   {
+   "t": 24.58,
+   "len": 3.92,
+   "kind": "light",
+   "what": "P1 galilee3d: S5: marks of the same word light one by one on the scroll (a soft rise, a small flare, a held glow)",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
+   "part": 1
+  },
+  {
    "t": 28.5,
    "len": 0,
    "kind": "cut",
@@ -416,6 +562,51 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
+   "part": 1
+  },
+  {
+   "t": 28.5,
+   "len": 0.1,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.marks — S5 the marks light on the scroll",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 28.5,
+   "len": 0.1,
+   "kind": "light",
+   "what": "P1W galilee3d: S5: marks of the same word light one by one on the scroll (a soft rise, a small flare, a held glow)",
+   "src": "module",
+   "cont": true,
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
+   "part": 1
+  },
+  {
+   "t": 29,
+   "len": 12,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.crane — S5 crane up 6 s (「kingdom」 film.html B1W: 12 s — #166 W1, the music window)",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 29,
+   "len": 12,
+   "kind": "move",
+   "what": "P1W galilee3d: S5: the crane up from the scroll into the sky (log altitude, ease-in-out; 12 s)",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
    "part": 1
   },
   {
@@ -424,6 +615,18 @@
    "kind": "title",
    "what": "title T1 «하나님 나라»",
    "src": "text",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "nice",
+   "part": 1
+  },
+  {
+   "t": 31,
+   "len": 0,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.t1",
+   "src": "beat",
    "covered": false,
    "sfx": [],
    "part": 1
@@ -436,6 +639,39 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
+   "part": 1
+  },
+  {
+   "t": 36.1,
+   "len": 0,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.n09b",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 36.4,
+   "len": 2.9,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.dim — S5 the cloud comes, the light sinks",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 36.4,
+   "len": 2.9,
+   "kind": "light",
+   "what": "P1W galilee3d: S5: a cloud comes over and the light sinks",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
    "part": 1
   },
   {
@@ -444,6 +680,16 @@
    "kind": "sub",
    "what": "sub N07 «'천국'과 '하나님 나라'는 같은 뜻입니다.»",
    "src": "text",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 42.1,
+   "len": 0,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.n09",
+   "src": "beat",
    "covered": false,
    "sfx": [],
    "part": 1
@@ -459,6 +705,109 @@
    "part": 1
   },
   {
+   "t": 46.4,
+   "len": 0,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.n09c",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 46.55,
+   "len": 2.45,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.tilt — S5 a small tilt up to the far light (a tear in the cloud, low in the sky)",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 46.55,
+   "len": 2.45,
+   "kind": "move",
+   "what": "P1W galilee3d: S5: a small tilt up to a far point of light (a tear in the cloud)",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
+   "part": 1
+  },
+  {
+   "t": 46.9,
+   "len": 6.1,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.point — round 3: the tear brightens, then opens wide at N09d",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 46.9,
+   "len": 6.1,
+   "kind": "light",
+   "what": "P1W galilee3d: S5: the tear in the cloud brightens, then opens wide",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
+   "part": 1
+  },
+  {
+   "t": 50.1,
+   "len": 0,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.sfrom",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 50.2,
+   "len": 1.8,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.stear",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 50.3,
+   "len": 2.1,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.stilt",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 50.4,
+   "len": 5.8,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.down — round 3: one calm descent and push, ≈ 5.8 s, eased in and out",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 50.4,
+   "len": 5.8,
+   "kind": "move",
+   "what": "P1W galilee3d: S5: one calm descent and push following the light down",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
+   "part": 1
+  },
+  {
    "t": 52.1,
    "len": 5.65,
    "kind": "sub",
@@ -469,6 +818,100 @@
    "part": 1
   },
   {
+   "t": 52.1,
+   "len": 0,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.n09d",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 52.15,
+   "len": 2.35,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.beam — broad shafts through the tear",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 52.15,
+   "len": 2.35,
+   "kind": "light",
+   "what": "P1W galilee3d: S5: broad shafts of light break through the tear onto a lakeside village",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "must",
+   "part": 1
+  },
+  {
+   "t": 52.2,
+   "len": 3.6,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.spush",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 52.25,
+   "len": 3.25,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.ssweep",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 52.3,
+   "len": 3.7,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.pool — the light sweeps over the land in a wave (feathered front)",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 52.3,
+   "len": 3.7,
+   "kind": "light",
+   "what": "P1W galilee3d: S5: the light sweeps over the village, the fields and the lake in a wave",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
+   "part": 1
+  },
+  {
+   "t": 52.7,
+   "len": 4.4,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.clear",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
+   "t": 52.7,
+   "len": 4.4,
+   "kind": "light",
+   "what": "P1W galilee3d: S5: everything stands in the sun (the cloud clears)",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
+   "part": 1
+  },
+  {
    "t": 58,
    "len": 0,
    "kind": "cut",
@@ -476,6 +919,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 1
   },
   {
@@ -499,6 +944,16 @@
    "part": 1
   },
   {
+   "t": 58,
+   "len": 0,
+   "kind": "beat",
+   "what": "P1W galilee3d.beats.n06",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 1
+  },
+  {
    "t": 58.3,
    "len": 6.7,
    "kind": "light",
@@ -506,6 +961,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 1
   },
   {
@@ -516,6 +972,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 1
   },
   {
@@ -526,6 +984,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 1
   },
   {
@@ -536,6 +996,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 1
   },
   {
@@ -546,6 +1008,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 1
   },
   {
@@ -566,6 +1030,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 1
   },
   {
@@ -576,6 +1041,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 1
   },
   {
@@ -616,6 +1082,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 1
   },
   {
@@ -626,6 +1093,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 1
   },
   {
@@ -656,6 +1124,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 1
   },
   {
@@ -666,6 +1136,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 1
   },
   {
@@ -696,6 +1167,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 1
   },
   {
@@ -716,6 +1188,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 1
   },
   {
@@ -736,6 +1210,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 1
   },
   {
@@ -756,6 +1232,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 1
   },
   {
@@ -766,6 +1244,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 1
   },
   {
@@ -776,6 +1256,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 1
   },
   {
@@ -786,6 +1268,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 1
   },
   {
@@ -816,6 +1300,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 1
   },
   {
@@ -826,6 +1311,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 1
   },
   {
@@ -836,6 +1323,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 1
   },
   {
@@ -846,6 +1335,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 1
   },
   {
@@ -876,6 +1366,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 1
   },
   {
@@ -916,6 +1408,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 1
   },
   {
@@ -926,6 +1420,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 1
   },
   {
@@ -946,6 +1442,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 1
   },
   {
@@ -966,6 +1463,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 1
   },
   {
@@ -976,6 +1474,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 2
   },
   {
@@ -1036,6 +1536,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1056,6 +1557,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1076,6 +1578,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1096,6 +1599,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 2
   },
   {
@@ -1106,6 +1611,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1116,6 +1622,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1126,6 +1633,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1146,6 +1654,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1176,6 +1686,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1214,8 +1726,10 @@
    "kind": "move",
    "what": "P2 glass-shatter3: the camera descends from under the sun pane down to the man in the glass (K2)",
    "src": "module",
+   "cont": true,
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1224,8 +1738,10 @@
    "kind": "act",
    "what": "P2 glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame, from the sun pane outward (glass reversing off the stone)",
    "src": "module",
+   "cont": true,
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1234,8 +1750,10 @@
    "kind": "light",
    "what": "P2 glass-shatter3: each pane relights as it seats again, its cracks glowing as gold seams (kintsugi)",
    "src": "module",
+   "cont": true,
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1244,8 +1762,10 @@
    "kind": "light",
    "what": "P2 glass-shatter3: the coloured light floods back over the nave floor",
    "src": "module",
+   "cont": true,
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1256,6 +1776,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 2
   },
   {
@@ -1266,6 +1788,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1286,6 +1810,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 2
   },
   {
@@ -1296,6 +1822,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1314,8 +1842,10 @@
    "kind": "act",
    "what": "P2 heal-village: the King walks up the dusty village road (sandalled steps on dust), small, from behind",
    "src": "module",
+   "cont": true,
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1324,8 +1854,10 @@
    "kind": "move",
    "what": "P2 heal-village: a child tugs at a seated man's sleeve; the camera rises slowly, high and wide",
    "src": "module",
+   "cont": true,
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1346,6 +1878,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1366,6 +1899,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 2
   },
   {
@@ -1376,6 +1911,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1436,6 +1973,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1446,6 +1985,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1496,6 +2037,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 2
   },
   {
@@ -1506,6 +2049,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1526,6 +2070,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1536,6 +2082,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1564,8 +2112,10 @@
    "kind": "act",
    "what": "P2 heal-village: the blind man gets up (the eye-line rises)",
    "src": "module",
+   "cont": true,
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1586,6 +2136,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 2
   },
   {
@@ -1606,6 +2158,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1626,6 +2180,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1646,6 +2202,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1656,6 +2214,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1676,6 +2236,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1686,6 +2248,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1706,6 +2270,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1726,6 +2292,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 2
   },
   {
@@ -1746,6 +2314,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1776,6 +2346,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1786,6 +2358,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1796,6 +2370,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1816,6 +2391,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 2
   },
   {
@@ -1866,6 +2443,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1916,6 +2494,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1936,6 +2516,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -1956,6 +2537,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -1986,6 +2569,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 2
   },
   {
@@ -1996,6 +2581,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -2006,6 +2593,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 2
   },
   {
@@ -2046,6 +2635,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -2056,6 +2646,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -2066,6 +2657,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -2076,6 +2668,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -2106,6 +2699,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -2146,6 +2741,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 2
   },
   {
@@ -2166,6 +2763,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 2
   },
   {
@@ -2196,6 +2795,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -2216,6 +2816,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -2226,6 +2827,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -2274,8 +2876,10 @@
    "kind": "light",
    "what": "P2 glass-shatter3: the coloured light floods back over the nave floor",
    "src": "module",
+   "cont": true,
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -2286,6 +2890,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 2
   },
   {
@@ -2296,6 +2901,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -2334,8 +2941,10 @@
    "kind": "act",
    "what": "P3A crowd-evening3d: the Roman spear column marches along the road in step (hobnailed boots, armour, spears) in the heat shimmer",
    "src": "module",
+   "cont": true,
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -2376,6 +2985,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -2396,6 +3006,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -2436,6 +3047,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -2456,6 +3069,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -2466,6 +3080,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -2486,6 +3102,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -2496,6 +3114,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -2526,6 +3146,8 @@
    "src": "flash",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -2536,6 +3158,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -2556,6 +3180,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -2566,6 +3192,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -2586,6 +3214,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -2596,6 +3225,8 @@
    "src": "flash",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -2636,6 +3267,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -2666,6 +3298,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -2676,6 +3310,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -2704,8 +3340,10 @@
    "kind": "act",
    "what": "P3A crowd-evening3d: he steps away from them (solemn steps)",
    "src": "module",
+   "cont": true,
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -2726,6 +3364,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -2746,6 +3385,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -2756,6 +3396,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -2776,6 +3417,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -2796,6 +3438,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -2816,6 +3460,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -2846,6 +3491,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -2856,6 +3503,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -2866,6 +3515,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -2886,6 +3537,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -2896,6 +3548,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -2916,6 +3570,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -2926,6 +3582,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -2956,6 +3614,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -2966,6 +3626,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -2976,6 +3638,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -2986,6 +3650,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -2996,6 +3662,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -3006,6 +3674,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -3016,6 +3686,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -3026,6 +3698,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -3046,6 +3719,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -3066,6 +3740,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -3076,6 +3751,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -3086,6 +3762,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -3096,6 +3774,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -3106,6 +3786,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -3116,6 +3798,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -3126,6 +3810,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -3146,6 +3831,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -3156,6 +3843,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -3166,6 +3855,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -3176,6 +3867,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -3186,6 +3879,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -3196,6 +3890,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -3216,6 +3912,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -3226,6 +3924,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -3236,6 +3936,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -3256,6 +3957,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -3266,6 +3968,8 @@
    "src": "flash",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -3276,6 +3980,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -3286,6 +3992,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -3314,8 +4022,10 @@
    "kind": "act",
    "what": "WOOD woodcut-road: he walks up the near road, slowing to a stop (solemn steps)",
    "src": "module",
+   "cont": true,
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -3324,8 +4034,10 @@
    "kind": "act",
    "what": "WOOD woodcut-road: two hooded men hurry up the road behind him, one at each side (quick steps)",
    "src": "module",
+   "cont": true,
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -3356,6 +4068,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -3376,6 +4090,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -3396,6 +4112,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -3416,6 +4134,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -3446,6 +4165,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -3466,6 +4186,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -3506,6 +4228,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -3516,6 +4240,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -3526,6 +4251,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -3546,6 +4272,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 3
   },
   {
@@ -3556,6 +4283,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
@@ -3576,6 +4305,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 3
   },
   {
@@ -3596,6 +4327,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -3636,6 +4369,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -3676,6 +4410,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -3716,6 +4452,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -3726,6 +4463,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -3746,6 +4485,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -3766,6 +4507,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -3786,6 +4529,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -3806,6 +4551,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -3816,6 +4563,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -3846,6 +4595,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -3866,6 +4616,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -3896,6 +4648,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -3936,6 +4690,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -3966,6 +4722,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -3986,6 +4744,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -3996,6 +4756,8 @@
    "src": "block",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4026,6 +4788,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4046,6 +4809,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -4066,6 +4831,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4076,6 +4843,8 @@
    "src": "block",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4086,6 +4855,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4106,6 +4877,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4126,6 +4898,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4136,6 +4909,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -4146,6 +4921,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4186,6 +4963,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -4206,6 +4985,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4236,6 +5016,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -4256,6 +5038,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4276,6 +5060,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4296,6 +5081,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4326,6 +5112,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4346,6 +5134,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -4366,6 +5156,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4376,6 +5168,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4406,6 +5200,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4416,6 +5211,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4426,6 +5222,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4456,6 +5254,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4476,6 +5275,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -4496,6 +5297,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4526,6 +5328,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4546,6 +5350,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4576,6 +5381,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4586,6 +5393,8 @@
    "src": "flash",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4616,6 +5425,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4626,6 +5436,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -4646,6 +5458,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4666,6 +5480,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4706,6 +5522,8 @@
    "src": "block",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4726,6 +5544,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4736,6 +5555,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4746,6 +5566,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4766,6 +5587,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -4786,6 +5609,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4816,6 +5641,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4846,6 +5672,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -4866,6 +5694,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4886,6 +5716,8 @@
    "src": "block",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4936,6 +5768,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -4966,6 +5799,8 @@
    "src": "block",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -4986,6 +5821,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5006,6 +5843,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -5016,6 +5854,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -5046,6 +5886,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -5066,6 +5907,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -5096,6 +5938,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -5146,6 +5990,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -5186,6 +6031,8 @@
    "src": "block",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5206,6 +6053,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5226,6 +6075,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5236,6 +6087,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -5266,6 +6118,8 @@
    "src": "block",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5276,6 +6130,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5286,6 +6142,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -5296,6 +6153,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -5306,6 +6164,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -5316,6 +6175,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -5326,6 +6187,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5346,6 +6209,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -5356,6 +6221,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5376,6 +6243,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5396,6 +6265,8 @@
    "src": "block",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5416,6 +6287,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -5446,6 +6318,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -5466,6 +6340,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5486,6 +6362,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5506,6 +6384,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5536,6 +6416,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -5546,6 +6428,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -5566,6 +6449,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -5576,6 +6460,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -5606,6 +6491,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -5616,6 +6503,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5626,6 +6515,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5646,6 +6537,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5656,6 +6549,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5686,6 +6581,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5726,6 +6623,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -5736,6 +6634,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -5746,6 +6645,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -5786,6 +6687,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5796,6 +6699,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5816,6 +6721,8 @@
    "src": "block",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5826,6 +6733,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -5866,6 +6774,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -5906,6 +6816,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -5916,6 +6828,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -5926,6 +6840,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -5956,6 +6871,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -5976,6 +6893,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -6006,6 +6924,8 @@
    "src": "block",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -6016,6 +6936,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -6026,6 +6947,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -6056,6 +6978,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -6066,6 +6989,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -6086,6 +7010,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -6126,6 +7051,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -6136,6 +7062,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -6146,6 +7074,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -6166,6 +7095,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -6176,6 +7107,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -6186,6 +7119,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -6196,6 +7130,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -6206,6 +7142,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -6216,6 +7154,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -6226,6 +7166,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -6236,6 +7178,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -6246,6 +7189,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 4
   },
   {
@@ -6266,6 +7211,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -6276,6 +7222,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 4
   },
   {
@@ -6296,6 +7244,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 4
   },
   {
@@ -6336,6 +7285,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 5
   },
   {
@@ -6381,9 +7332,9 @@
   {
    "t": 585.7,
    "len": 2.6,
-   "kind": "act",
-   "what": "bw-rooster-p1 R1: Peter rises at the supper table (bench, robe)",
-   "src": "manual",
+   "kind": "beat",
+   "what": "ROOST TBR.rise",
+   "src": "beat",
    "covered": false,
    "sfx": [],
    "part": 5
@@ -6391,11 +7342,12 @@
   {
    "t": 585.7,
    "len": 2.6,
-   "kind": "beat",
-   "what": "ROOST TBR.rise",
-   "src": "beat",
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: R1: Peter rises at the supper table (bench, robe)",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 5
   },
   {
@@ -6406,16 +7358,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
-   "part": 5
-  },
-  {
-   "t": 587.5,
-   "len": 2.6,
-   "kind": "act",
-   "what": "bw-rooster-p1 R1: his hand closes into a fist on the table",
-   "src": "manual",
-   "covered": false,
-   "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 5
   },
   {
@@ -6426,6 +7370,17 @@
    "src": "beat",
    "covered": false,
    "sfx": [],
+   "part": 5
+  },
+  {
+   "t": 587.5,
+   "len": 2.6,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: R1: his hand closes into a fist on the table",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
    "part": 5
   },
   {
@@ -6476,6 +7431,8 @@
    "src": "flash",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 5
   },
   {
@@ -6496,16 +7453,8 @@
    "src": "flash",
    "covered": false,
    "sfx": [],
-   "part": 5
-  },
-  {
-   "t": 608.25,
-   "len": 1.25,
-   "kind": "act",
-   "what": "bw-rooster-p1 garden: Peter draws the sword (blade out of the sheath)",
-   "src": "manual",
-   "covered": false,
-   "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -6519,13 +7468,15 @@
    "part": 5
   },
   {
-   "t": 609.3,
-   "len": 1.36,
+   "t": 608.25,
+   "len": 1.25,
    "kind": "act",
-   "what": "bw-rooster-p1 garden: the sword raised",
-   "src": "manual",
+   "what": "ROOST bw-rooster-p1: garden: Peter draws the sword (blade out of the sheath)",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -6539,13 +7490,15 @@
    "part": 5
   },
   {
-   "t": 610.72,
-   "len": 0.44,
+   "t": 609.3,
+   "len": 1.36,
    "kind": "act",
-   "what": "bw-rooster-p1 garden: the blow — the servant's ear (blade through air, a cry cut short)",
-   "src": "manual",
+   "what": "ROOST bw-rooster-p1: garden: the sword raised",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -6559,13 +7512,15 @@
    "part": 5
   },
   {
-   "t": 610.94,
-   "len": 0,
-   "kind": "light",
-   "what": "bw-rooster-p1 garden: the blade flashes",
-   "src": "manual",
+   "t": 610.72,
+   "len": 0.44,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: garden: the blow — the servant's ear (blade through air, a cry cut short)",
+   "src": "module",
+   "priority": "must",
    "covered": false,
    "sfx": [],
+   "as": "spot",
    "part": 5
   },
   {
@@ -6576,6 +7531,18 @@
    "src": "beat",
    "covered": false,
    "sfx": [],
+   "part": 5
+  },
+  {
+   "t": 610.94,
+   "len": 0.3,
+   "kind": "light",
+   "what": "ROOST bw-rooster-p1: garden: the blade flashes",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -6601,16 +7568,6 @@
   {
    "t": 620.2,
    "len": 3.32,
-   "kind": "act",
-   "what": "bw-rooster-p1 garden: the sword is lowered",
-   "src": "manual",
-   "covered": false,
-   "sfx": [],
-   "part": 5
-  },
-  {
-   "t": 620.2,
-   "len": 3.32,
    "kind": "beat",
    "what": "ROOST TBR.lower",
    "src": "beat",
@@ -6619,13 +7576,14 @@
    "part": 5
   },
   {
-   "t": 623.12,
-   "len": 1.92,
+   "t": 620.2,
+   "len": 3.32,
    "kind": "act",
-   "what": "bw-rooster-p1 garden: Jesus reaches to the wounded ear",
-   "src": "manual",
+   "what": "ROOST bw-rooster-p1: garden: the sword is lowered",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 5
   },
   {
@@ -6639,13 +7597,15 @@
    "part": 5
   },
   {
-   "t": 625.04,
-   "len": 0.6,
-   "kind": "light",
-   "what": "bw-rooster-p1 garden: his touch heals (a soft swell where the hand rests)",
-   "src": "manual",
+   "t": 623.12,
+   "len": 1.92,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: garden: Jesus reaches to the wounded ear",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 5
   },
   {
@@ -6656,6 +7616,18 @@
    "src": "beat",
    "covered": false,
    "sfx": [],
+   "part": 5
+  },
+  {
+   "t": 625.04,
+   "len": 0.6,
+   "kind": "light",
+   "what": "ROOST bw-rooster-p1: garden: his touch heals (a soft swell where the hand rests)",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -6676,6 +7648,8 @@
    "src": "flash",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -6696,16 +7670,8 @@
    "src": "flash",
    "covered": false,
    "sfx": [],
-   "part": 5
-  },
-  {
-   "t": 635.1,
-   "len": 1.2,
-   "kind": "act",
-   "what": "bw-rooster-p1 courtyard: the servant girl comes to the fire",
-   "src": "manual",
-   "covered": false,
-   "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 5
   },
   {
@@ -6716,6 +7682,18 @@
    "src": "beat",
    "covered": false,
    "sfx": [],
+   "part": 5
+  },
+  {
+   "t": 635.1,
+   "len": 1.2,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: courtyard: the servant girl comes to the fire",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 5
   },
   {
@@ -6731,16 +7709,6 @@
   {
    "t": 635.95,
    "len": 1.25,
-   "kind": "act",
-   "what": "bw-rooster-p1 courtyard: she points at Peter",
-   "src": "manual",
-   "covered": false,
-   "sfx": [],
-   "part": 5
-  },
-  {
-   "t": 635.95,
-   "len": 1.25,
    "kind": "beat",
    "what": "ROOST TBR.point",
    "src": "beat",
@@ -6749,13 +7717,15 @@
    "part": 5
   },
   {
-   "t": 639.55,
-   "len": 1,
+   "t": 635.95,
+   "len": 1.25,
    "kind": "act",
-   "what": "bw-rooster-p1 courtyard: Peter turns away (the first denial)",
-   "src": "manual",
+   "what": "ROOST bw-rooster-p1: courtyard: she points at Peter",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -6769,21 +7739,23 @@
    "part": 5
   },
   {
+   "t": 639.55,
+   "len": 1,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: courtyard: Peter turns away (the first denial)",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "nice",
+   "part": 5
+  },
+  {
    "t": 642.9,
    "len": 2.25,
    "kind": "sub",
    "what": "sub N148 «두 번, 그리고 세 번.»",
    "src": "text",
-   "covered": false,
-   "sfx": [],
-   "part": 5
-  },
-  {
-   "t": 642.95,
-   "len": 0.6,
-   "kind": "act",
-   "what": "bw-rooster-p1 S1: on 「두 번」 a shadow on the wall turns",
-   "src": "manual",
    "covered": false,
    "sfx": [],
    "part": 5
@@ -6799,21 +7771,23 @@
    "part": 5
   },
   {
+   "t": 642.95,
+   "len": 0.6,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: S1: on 「두 번」 a shadow on the wall turns",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "must",
+   "part": 5
+  },
+  {
    "t": 643.5,
    "len": 0,
    "kind": "beat",
    "what": "ROOST TBR.jArch — the bound man passes the middle of the cloister arch in S1",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
-   "part": 5
-  },
-  {
-   "t": 644.2,
-   "len": 0.6,
-   "kind": "act",
-   "what": "bw-rooster-p1 S1: on 「세 번」 a shadow turns, Peter's shadow shakes its head once",
-   "src": "manual",
    "covered": false,
    "sfx": [],
    "part": 5
@@ -6826,6 +7800,18 @@
    "src": "beat",
    "covered": false,
    "sfx": [],
+   "part": 5
+  },
+  {
+   "t": 644.2,
+   "len": 0.6,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: S1: on 「세 번」 a shadow turns, Peter's shadow shakes its head once",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -6846,16 +7832,8 @@
    "src": "flash",
    "covered": false,
    "sfx": [],
-   "part": 5
-  },
-  {
-   "t": 648.22,
-   "len": 1.5,
-   "kind": "act",
-   "what": "bw-rooster-p1: the rooster crows — then smash to silence (Kurosawa 「란」)",
-   "src": "manual",
-   "covered": false,
-   "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -6866,6 +7844,18 @@
    "src": "beat",
    "covered": false,
    "sfx": [],
+   "part": 5
+  },
+  {
+   "t": 648.22,
+   "len": 1.5,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: the rooster crows — the yard cut to silence in one frame (Kurosawa 「란」); one distant rooster, stone reverb",
+   "src": "module",
+   "priority": "must",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
    "part": 5
   },
   {
@@ -6880,22 +7870,14 @@
   },
   {
    "t": 650.2,
-   "len": 0.3,
-   "kind": "flash",
-   "what": "big change in the render (scene score ≥ 0.25)",
-   "src": "flash",
+   "len": 0,
+   "kind": "cut",
+   "what": "ROOST bw-rooster-p1: cut to S3a: over Peter's right shoulder",
+   "src": "module",
    "covered": false,
    "sfx": [],
-   "part": 5
-  },
-  {
-   "t": 650.4,
-   "len": 0.8,
-   "kind": "act",
-   "what": "bw-rooster-p1 S3a: Peter's head lifts (over the shoulder)",
-   "src": "manual",
-   "covered": false,
-   "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -6919,6 +7901,18 @@
    "part": 5
   },
   {
+   "t": 650.4,
+   "len": 0.8,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: S3a: Peter's head lifts (over the shoulder)",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "nice",
+   "part": 5
+  },
+  {
    "t": 650.6,
    "len": 10.6,
    "kind": "quote",
@@ -6936,6 +7930,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -6946,6 +7942,17 @@
    "src": "beat",
    "covered": false,
    "sfx": [],
+   "part": 5
+  },
+  {
+   "t": 651,
+   "len": 1.2,
+   "kind": "move",
+   "what": "ROOST bw-rooster-p1: S3a: rack focus Peter → the arch",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
    "part": 5
   },
   {
@@ -6960,22 +7967,37 @@
   },
   {
    "t": 652.4,
-   "len": 0.3,
-   "kind": "flash",
-   "what": "big change in the render (scene score ≥ 0.25)",
-   "src": "flash",
+   "len": 0,
+   "kind": "cut",
+   "what": "ROOST bw-rooster-p1: cut to S3b: telephoto through the arch",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
-   "t": 653,
-   "len": 0.8,
+   "t": 652.4,
+   "len": 0.6,
    "kind": "act",
-   "what": "bw-rooster-p1 S3b: through the arch He alone stops (two steps on stone, the chains)",
-   "src": "manual",
+   "what": "ROOST bw-rooster-p1: S3b: three men walk under the arch (three pairs of sandals on stone)",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
+   "part": 5
+  },
+  {
+   "t": 652.4,
+   "len": 9.2,
+   "kind": "move",
+   "what": "ROOST bw-rooster-p1: S3b–S3d: one unbroken dolly in on Him (2 %/s); from S3d the dark closes round Him",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
    "part": 5
   },
   {
@@ -6989,21 +8011,23 @@
    "part": 5
   },
   {
+   "t": 653,
+   "len": 0.8,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: S3b: He alone stops (one pair of sandals stops, the other two take two more steps; the chains)",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "nice",
+   "part": 5
+  },
+  {
    "t": 653.4,
    "len": 1.2,
    "kind": "beat",
    "what": "ROOST TBR.turnSh",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
-   "part": 5
-  },
-  {
-   "t": 653.6,
-   "len": 0.6,
-   "kind": "act",
-   "what": "bw-rooster-p1 S3b: the front guard pulls; He does not move",
-   "src": "manual",
    "covered": false,
    "sfx": [],
    "part": 5
@@ -7019,6 +8043,18 @@
    "part": 5
   },
   {
+   "t": 653.6,
+   "len": 0.6,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: S3b: the front guard pulls; He does not move",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "nice",
+   "part": 5
+  },
+  {
    "t": 653.8,
    "len": 0,
    "kind": "beat",
@@ -7031,9 +8067,9 @@
   {
    "t": 654,
    "len": 1.4,
-   "kind": "act",
-   "what": "bw-rooster-p1 S3b: He turns and looks at Peter (shoulders, then head)",
-   "src": "manual",
+   "kind": "beat",
+   "what": "ROOST TBR.turnHd",
+   "src": "beat",
    "covered": false,
    "sfx": [],
    "part": 5
@@ -7041,11 +8077,13 @@
   {
    "t": 654,
    "len": 1.4,
-   "kind": "beat",
-   "what": "ROOST TBR.turnHd",
-   "src": "beat",
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: S3b: He turns and looks at Peter (shoulders, then head)",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -7070,22 +8108,24 @@
   },
   {
    "t": 656.2,
-   "len": 1.2,
-   "kind": "act",
-   "what": "bw-rooster-p1 S3b: the guards lower their torches and go out (torch flutter, steps)",
-   "src": "manual",
-   "covered": false,
-   "sfx": [],
-   "part": 5
-  },
-  {
-   "t": 656.2,
    "len": 0,
    "kind": "beat",
    "what": "ROOST TBR.exitR",
    "src": "beat",
    "covered": false,
    "sfx": [],
+   "part": 5
+  },
+  {
+   "t": 656.2,
+   "len": 1.2,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: S3b: the guards lower their torches and go out (torch flutter, steps)",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -7130,22 +8170,14 @@
   },
   {
    "t": 661.6,
-   "len": 0.3,
-   "kind": "flash",
-   "what": "big change in the render (scene score ≥ 0.25)",
-   "src": "flash",
+   "len": 0,
+   "kind": "cut",
+   "what": "ROOST bw-rooster-p1: cut to S3e: Peter's head close (J-cut: his sharp intake of breath just before)",
+   "src": "module",
    "covered": false,
    "sfx": [],
-   "part": 5
-  },
-  {
-   "t": 661.75,
-   "len": 0.8,
-   "kind": "act",
-   "what": "bw-rooster-p1 S3e: Peter flinches",
-   "src": "manual",
-   "covered": false,
-   "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -7159,6 +8191,18 @@
    "part": 5
   },
   {
+   "t": 661.75,
+   "len": 0.8,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: S3e: Peter flinches",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "must",
+   "part": 5
+  },
+  {
    "t": 662.4,
    "len": 0,
    "kind": "beat",
@@ -7169,11 +8213,11 @@
    "part": 5
   },
   {
-   "t": 665.2,
-   "len": 1,
-   "kind": "light",
-   "what": "bw-rooster-p1 S3g: the colour dies out of the whole frame; the fire falls",
-   "src": "manual",
+   "t": 662.4,
+   "len": 0.35,
+   "kind": "scene",
+   "what": "ROOST bw-rooster-p1: S3f: dissolve into the memory of the upper room (the last full orange)",
+   "src": "module",
    "covered": false,
    "sfx": [],
    "part": 5
@@ -7200,22 +8244,26 @@
   },
   {
    "t": 665.2,
-   "len": 0.3,
-   "kind": "flash",
-   "what": "big change in the render (scene score ≥ 0.25)",
-   "src": "flash",
+   "len": 0,
+   "kind": "cut",
+   "what": "ROOST bw-rooster-p1: hard cut out of the memory to S3g",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
-   "t": 665.4,
-   "len": 1.1,
-   "kind": "act",
-   "what": "bw-rooster-p1 S3g: his head sinks",
-   "src": "manual",
+   "t": 665.2,
+   "len": 1,
+   "kind": "light",
+   "what": "ROOST bw-rooster-p1: S3g: the colour dies out of the whole frame; the fire falls",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -7229,23 +8277,27 @@
    "part": 5
   },
   {
-   "t": 666.6,
-   "len": 0.3,
-   "kind": "flash",
-   "what": "big change in the render (scene score ≥ 0.25)",
-   "src": "flash",
+   "t": 665.4,
+   "len": 1.1,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: S3g: his head sinks",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
-   "t": 666.8,
-   "len": 0.8,
-   "kind": "act",
-   "what": "bw-rooster-p1 S4: Peter's shadow rises from the row",
-   "src": "manual",
+   "t": 666.6,
+   "len": 0,
+   "kind": "cut",
+   "what": "ROOST bw-rooster-p1: cut to S4: S1's frame, grey",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -7269,6 +8321,18 @@
    "part": 5
   },
   {
+   "t": 666.8,
+   "len": 0.8,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: S4: Peter's shadow rises from the row",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "nice",
+   "part": 5
+  },
+  {
    "t": 667.2,
    "len": 1.15,
    "kind": "gold",
@@ -7276,16 +8340,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
-   "part": 5
-  },
-  {
-   "t": 667.6,
-   "len": 1.6,
-   "kind": "act",
-   "what": "bw-rooster-p1 S4: he walks out to the left on two heavy steps",
-   "src": "manual",
-   "covered": false,
-   "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 5
   },
   {
@@ -7299,13 +8355,15 @@
    "part": 5
   },
   {
-   "t": 669.2,
-   "len": 1,
+   "t": 667.6,
+   "len": 1.6,
    "kind": "act",
-   "what": "bw-rooster-p1 S4: a wooden gate creaks open off screen left (the module header's cue table)",
-   "src": "manual",
+   "what": "ROOST bw-rooster-p1: S4: he walks out to the left on two heavy steps",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -7319,13 +8377,15 @@
    "part": 5
   },
   {
-   "t": 669.6,
-   "len": 1.4,
+   "t": 669.2,
+   "len": 1,
    "kind": "act",
-   "what": "bw-rooster-p1 S5 alley: he slides the last part down the wall to his knees (cloth on stone; header cue table 633.0–634.4)",
-   "src": "manual",
+   "what": "ROOST bw-rooster-p1: S4: a wooden gate creaks open off screen left",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -7340,12 +8400,37 @@
   },
   {
    "t": 669.6,
-   "len": 0.3,
-   "kind": "flash",
-   "what": "big change in the render (scene score ≥ 0.25)",
-   "src": "flash",
+   "len": 0,
+   "kind": "cut",
+   "what": "ROOST bw-rooster-p1: cut to S5: the alley",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
+   "part": 5
+  },
+  {
+   "t": 669.6,
+   "len": 1.4,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: S5 alley: he slides the last part down the wall to his knees (cloth on stone; no impact)",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "nice",
+   "part": 5
+  },
+  {
+   "t": 669.6,
+   "len": 20.4,
+   "kind": "move",
+   "what": "ROOST bw-rooster-p1: S5 alley: one slow dolly in to the end, ease-in-out",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
    "part": 5
   },
   {
@@ -7370,16 +8455,6 @@
   },
   {
    "t": 672.8,
-   "len": 1.25,
-   "kind": "act",
-   "what": "bw-rooster-p1 S5 alley: a sob (catch of breath, then the collapse)",
-   "src": "manual",
-   "covered": false,
-   "sfx": [],
-   "part": 5
-  },
-  {
-   "t": 672.8,
    "len": 0,
    "kind": "beat",
    "what": "ROOST TBR.sobs[0]",
@@ -7389,13 +8464,15 @@
    "part": 5
   },
   {
-   "t": 674.5,
-   "len": 0.5,
+   "t": 672.8,
+   "len": 1.25,
    "kind": "act",
-   "what": "bw-rooster-p1 S5 alley: a small sob",
-   "src": "manual",
+   "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 1 of 6",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -7409,13 +8486,15 @@
    "part": 5
   },
   {
-   "t": 676,
-   "len": 1.45,
+   "t": 674.5,
+   "len": 0.5,
    "kind": "act",
-   "what": "bw-rooster-p1 S5 alley: the deepest sob",
-   "src": "manual",
+   "what": "ROOST bw-rooster-p1: S5 alley: a small sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 2 of 6",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -7429,13 +8508,15 @@
    "part": 5
   },
   {
-   "t": 677.4,
-   "len": 1.2,
+   "t": 676,
+   "len": 1.45,
    "kind": "act",
-   "what": "bw-rooster-p1 S5 alley: he sinks onto his heels against the wall",
-   "src": "manual",
+   "what": "ROOST bw-rooster-p1: S5 alley: the deepest sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 3 of 6",
+   "src": "module",
+   "priority": "must",
    "covered": false,
    "sfx": [],
+   "as": "spot",
    "part": 5
   },
   {
@@ -7449,13 +8530,15 @@
    "part": 5
   },
   {
-   "t": 679.4,
-   "len": 1.22,
+   "t": 677.4,
+   "len": 1.2,
    "kind": "act",
-   "what": "bw-rooster-p1 S5 alley: a sob",
-   "src": "manual",
+   "what": "ROOST bw-rooster-p1: S5 alley: he sinks onto his heels against the wall",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -7469,13 +8552,15 @@
    "part": 5
   },
   {
-   "t": 681.2,
-   "len": 1.1,
+   "t": 679.4,
+   "len": 1.22,
    "kind": "act",
-   "what": "bw-rooster-p1 S5 alley: a small sob",
-   "src": "manual",
+   "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 4 of 6",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -7489,13 +8574,15 @@
    "part": 5
   },
   {
-   "t": 683,
-   "len": 1,
+   "t": 681.2,
+   "len": 1.1,
    "kind": "act",
-   "what": "bw-rooster-p1 S5 alley: the last sob",
-   "src": "manual",
+   "what": "ROOST bw-rooster-p1: S5 alley: a small sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 5 of 6",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -7509,13 +8596,15 @@
    "part": 5
   },
   {
-   "t": 683.1,
-   "len": 0.5,
-   "kind": "light",
-   "what": "bw-rooster-p1 S5 alley: the cold wedge of dawn stops above his head",
-   "src": "manual",
+   "t": 683,
+   "len": 1,
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: S5 alley: a small sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 6 of 6",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 5
   },
   {
@@ -7526,6 +8615,18 @@
    "src": "beat",
    "covered": false,
    "sfx": [],
+   "part": 5
+  },
+  {
+   "t": 683.1,
+   "len": 0.5,
+   "kind": "light",
+   "what": "ROOST bw-rooster-p1: S5 alley: the cold wedge of dawn stops above his head",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 5
   },
   {
@@ -7541,9 +8642,9 @@
   {
    "t": 690,
    "len": 0.7,
-   "kind": "act",
-   "what": "bw-rooster-p1: the alley goes to black",
-   "src": "manual",
+   "kind": "beat",
+   "what": "ROOST TBR.black",
+   "src": "beat",
    "covered": false,
    "sfx": [],
    "part": 5
@@ -7551,9 +8652,10 @@
   {
    "t": 690,
    "len": 0.7,
-   "kind": "beat",
-   "what": "ROOST TBR.black",
-   "src": "beat",
+   "kind": "act",
+   "what": "ROOST bw-rooster-p1: the alley goes to black (room tone carries it)",
+   "src": "module",
+   "as": "bed",
    "covered": false,
    "sfx": [],
    "part": 5
@@ -7566,6 +8668,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 6
   },
   {
@@ -7606,6 +8710,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 6
   },
   {
@@ -7626,6 +8732,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 6
   },
   {
@@ -7646,6 +8754,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -7686,6 +8795,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -7696,6 +8806,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 6
   },
   {
@@ -7716,6 +8828,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -7726,6 +8839,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 6
   },
   {
@@ -7736,6 +8851,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -7766,6 +8882,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 6
   },
   {
@@ -7786,6 +8904,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 6
   },
   {
@@ -7796,6 +8916,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 6
   },
   {
@@ -7816,6 +8938,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 6
   },
   {
@@ -7836,6 +8960,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 6
   },
   {
@@ -7866,6 +8992,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -7926,6 +9053,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 6
   },
   {
@@ -7966,6 +9095,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8006,6 +9136,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8036,6 +9167,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8046,6 +9178,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 6
   },
   {
@@ -8056,6 +9190,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8086,6 +9221,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 6
   },
   {
@@ -8106,6 +9243,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 6
   },
   {
@@ -8166,6 +9305,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 6
   },
   {
@@ -8196,6 +9337,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 6
   },
   {
@@ -8216,6 +9359,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8246,6 +9390,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 6
   },
   {
@@ -8286,6 +9432,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 6
   },
   {
@@ -8306,6 +9454,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 6
   },
   {
@@ -8316,6 +9466,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 6
   },
   {
@@ -8346,6 +9498,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8386,6 +9539,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8406,6 +9560,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8476,6 +9631,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8536,6 +9692,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8546,6 +9703,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 6
   },
   {
@@ -8586,6 +9745,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 6
   },
   {
@@ -8606,6 +9767,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8616,6 +9778,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 6
   },
   {
@@ -8656,6 +9820,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 6
   },
   {
@@ -8676,6 +9842,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 6
   },
   {
@@ -8706,6 +9874,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 6
   },
   {
@@ -8726,6 +9896,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8756,6 +9927,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8786,6 +9958,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8796,6 +9969,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8836,6 +10010,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 6
   },
   {
@@ -8866,6 +10042,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8876,6 +10053,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8896,6 +10074,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8936,6 +10115,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8946,6 +10126,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -8966,6 +10147,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 6
   },
   {
@@ -8996,6 +10179,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -9016,6 +10200,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -9056,6 +10241,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -9076,6 +10262,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -9116,6 +10303,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 6
   },
   {
@@ -9136,6 +10324,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 7
   },
   {
@@ -9156,6 +10346,8 @@
    "src": "manual",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 7
   },
   {
@@ -9176,6 +10368,8 @@
    "src": "manual",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 7
   },
   {
@@ -9186,6 +10380,7 @@
    "src": "manual",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9196,6 +10391,7 @@
    "src": "manual",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9226,6 +10422,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 7
   },
   {
@@ -9236,6 +10434,8 @@
    "src": "manual",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 7
   },
   {
@@ -9246,6 +10446,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 7
   },
   {
@@ -9286,6 +10488,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9306,6 +10509,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9326,6 +10530,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 7
   },
   {
@@ -9346,6 +10552,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 7
   },
   {
@@ -9366,6 +10574,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 7
   },
   {
@@ -9386,6 +10596,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9396,6 +10607,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9403,6 +10615,16 @@
    "len": 0.9,
    "kind": "scene",
    "what": "LAKE2 shot b1 → b2 (TB_L2.shots)",
+   "src": "block",
+   "covered": false,
+   "sfx": [],
+   "part": 7
+  },
+  {
+   "t": 887.25,
+   "len": 0.9,
+   "kind": "scene",
+   "what": "LAKE2 shot b1 → b2 (lake-peter3d-b.beats.shots)",
    "src": "block",
    "covered": false,
    "sfx": [],
@@ -9426,6 +10648,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9436,6 +10659,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9443,6 +10667,16 @@
    "len": 0.9,
    "kind": "scene",
    "what": "LAKE2 shot b2 → b3 (TB_L2.shots)",
+   "src": "block",
+   "covered": false,
+   "sfx": [],
+   "part": 7
+  },
+  {
+   "t": 891.55,
+   "len": 0.9,
+   "kind": "scene",
+   "what": "LAKE2 shot b2 → b3 (lake-peter3d-b.beats.shots)",
    "src": "block",
    "covered": false,
    "sfx": [],
@@ -9466,6 +10700,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9473,6 +10708,16 @@
    "len": 0.9,
    "kind": "scene",
    "what": "LAKE2 shot b3 → uwB (TB_L2.shots)",
+   "src": "block",
+   "covered": false,
+   "sfx": [],
+   "part": 7
+  },
+  {
+   "t": 899.45,
+   "len": 0.9,
+   "kind": "scene",
+   "what": "LAKE2 shot b3 → uwB (lake-peter3d-b.beats.shots)",
    "src": "block",
    "covered": false,
    "sfx": [],
@@ -9496,6 +10741,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9506,6 +10752,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 7
   },
   {
@@ -9520,12 +10768,24 @@
   },
   {
    "t": 906.96,
+   "len": 0.28,
+   "kind": "scene",
+   "what": "LAKE2 shot uwB → hB (lake-peter3d-b.beats.shots)",
+   "src": "block",
+   "covered": false,
+   "sfx": [],
+   "part": 7
+  },
+  {
+   "t": 906.96,
    "len": 0.64,
    "kind": "act",
    "what": "LAKE2 lake-peter3d-b: the boat heels hard as the full net takes its weight (hull creak, water against the side)",
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 7
   },
   {
@@ -9546,6 +10806,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9556,6 +10817,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9566,6 +10828,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 7
   },
   {
@@ -9576,6 +10840,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 7
   },
   {
@@ -9586,6 +10852,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 7
   },
   {
@@ -9599,6 +10867,16 @@
    "part": 7
   },
   {
+   "t": 914.15,
+   "len": 0.9,
+   "kind": "scene",
+   "what": "LAKE2 shot hB → b5 (lake-peter3d-b.beats.shots)",
+   "src": "block",
+   "covered": false,
+   "sfx": [],
+   "part": 7
+  },
+  {
    "t": 914.25,
    "len": 0.8,
    "kind": "act",
@@ -9606,6 +10884,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 7
   },
   {
@@ -9626,6 +10906,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 7
   },
   {
@@ -9636,6 +10918,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 7
   },
   {
@@ -9646,6 +10930,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9653,6 +10938,16 @@
    "len": 0.9,
    "kind": "scene",
    "what": "LAKE2 shot b5 → b6 (TB_L2.shots)",
+   "src": "block",
+   "covered": false,
+   "sfx": [],
+   "part": 7
+  },
+  {
+   "t": 921.75,
+   "len": 0.9,
+   "kind": "scene",
+   "what": "LAKE2 shot b5 → b6 (lake-peter3d-b.beats.shots)",
    "src": "block",
    "covered": false,
    "sfx": [],
@@ -9676,6 +10971,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9696,6 +10992,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 7
   },
   {
@@ -9736,6 +11034,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9759,6 +11058,16 @@
    "part": 7
   },
   {
+   "t": 940.55,
+   "len": 0.9,
+   "kind": "scene",
+   "what": "LAKE2 shot b6 → b7 (lake-peter3d-b.beats.shots)",
+   "src": "block",
+   "covered": false,
+   "sfx": [],
+   "part": 7
+  },
+  {
    "t": 941,
    "len": 8.35,
    "kind": "sub",
@@ -9776,6 +11085,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9796,6 +11106,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 7
   },
   {
@@ -9806,6 +11118,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9816,6 +11129,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9846,6 +11160,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 7
   },
   {
@@ -9856,6 +11172,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9876,6 +11193,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 7
   },
   {
@@ -9890,12 +11209,23 @@
   },
   {
    "t": 966.65,
+   "len": 0.9,
+   "kind": "scene",
+   "what": "LAKE2 shot b7 → b8 (lake-peter3d-b.beats.shots)",
+   "src": "block",
+   "covered": false,
+   "sfx": [],
+   "part": 7
+  },
+  {
+   "t": 966.65,
    "len": 24.25,
    "kind": "move",
    "what": "LAKE2 lake-peter3d-b: the camera pulls back and rises over the two small figures side by side on the shore — an even pull 14.6 → 25 m, 1.15 → 3.4 m high, that never settles (ending(), #166 W4: the music window)",
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9916,6 +11246,7 @@
    "src": "manual",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 7
   },
   {
@@ -9946,6 +11277,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 7
   },
   {
@@ -9956,6 +11289,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -9996,6 +11331,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10026,6 +11362,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -10046,6 +11384,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10086,6 +11426,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10096,6 +11438,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -10116,6 +11460,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10156,6 +11502,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10196,6 +11543,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10206,6 +11554,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10226,6 +11576,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -10276,6 +11628,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10296,6 +11649,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10316,6 +11671,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -10336,6 +11693,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10346,6 +11705,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10366,6 +11726,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10386,6 +11747,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10406,6 +11768,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10426,6 +11790,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10456,6 +11821,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10466,6 +11833,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -10486,6 +11855,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10506,6 +11876,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10516,6 +11888,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10526,6 +11899,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10536,6 +11910,8 @@
    "src": "block",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10556,6 +11932,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -10566,6 +11944,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10576,6 +11956,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10586,6 +11967,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10596,6 +11978,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10606,6 +11990,8 @@
    "src": "block",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -10626,6 +12012,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10666,6 +12054,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10676,6 +12065,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10706,6 +12096,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -10716,6 +12108,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10726,6 +12119,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10756,6 +12151,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10776,6 +12173,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10796,6 +12194,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10816,6 +12216,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -10846,6 +12248,8 @@
    "src": "block",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10856,6 +12260,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10886,6 +12291,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10906,6 +12312,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -10916,6 +12324,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10926,6 +12335,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10946,6 +12357,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -10956,6 +12368,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10966,6 +12380,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10976,6 +12392,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -10986,6 +12404,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -10996,6 +12416,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11006,6 +12428,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11026,6 +12450,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -11046,6 +12472,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11056,6 +12484,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11066,16 +12496,19 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
    "t": 1063.5,
    "len": 2.8,
    "kind": "move",
-   "what": "lamp-scroll-end.js penScene: the camera eases back from the written line to the window (PEN_CUT → 9.6)",
-   "src": "manual",
+   "what": "PEN __LampScrollEnd: penScene: the camera eases back from the written line to the window (the far lake) — CAM_PEN",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11086,6 +12519,8 @@
    "src": "flash",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11112,10 +12547,12 @@
    "t": 1066,
    "len": 0.9,
    "kind": "line",
-   "what": "lamp-scroll-end.js penScene: the written line wakes to gold right → left (a burst where it starts)",
-   "src": "manual",
+   "what": "PEN __LampScrollEnd: penScene: the written line wakes to gold right → left (a burst where it starts, 9.3–9.6)",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -11126,16 +12563,31 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
+   "part": 8
+  },
+  {
+   "t": 1066.3,
+   "len": 2.9,
+   "kind": "move",
+   "what": "PEN __LampScrollEnd: penScene: the camera settles on, slower (CAM_PEN 9.6 → 13)",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
    "t": 1066.9,
    "len": 2.2,
    "kind": "light",
-   "what": "lamp-scroll-end.js penScene: the line's light swells over the frame",
-   "src": "manual",
+   "what": "PEN __LampScrollEnd: penScene: the line's light swells over the frame",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11146,6 +12598,7 @@
    "src": "manual",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11156,6 +12609,30 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "part": 8
+  },
+  {
+   "t": 1068,
+   "len": 3.2,
+   "kind": "move",
+   "what": "HILL galilee3d: S2: a slow 50° arc behind him on the crest, the crowd on the slope below",
+   "src": "module",
+   "cont": true,
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
+   "part": 8
+  },
+  {
+   "t": 1068,
+   "len": 1.1,
+   "kind": "act",
+   "what": "HILL galilee3d: S2: heads in the crowd rise toward him in a ripple, each on his own delay",
+   "src": "module",
+   "cont": true,
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11176,6 +12653,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -11204,8 +12683,10 @@
    "kind": "light",
    "what": "P6A olivet3d: the light relays city to city across the night earth (a swell of lines and lights, peak 4–5 s in)",
    "src": "module",
+   "cont": true,
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11214,8 +12695,10 @@
    "kind": "act",
    "what": "P6A olivet3d: the globe turns east from over Jerusalem to over Korea",
    "src": "module",
+   "cont": true,
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11226,6 +12709,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11246,6 +12731,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11256,6 +12742,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11266,6 +12754,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -11276,6 +12766,8 @@
    "src": "clip",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11316,6 +12808,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11336,6 +12829,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11346,6 +12841,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11356,6 +12852,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -11376,6 +12874,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11386,6 +12886,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11426,6 +12928,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11436,6 +12940,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11446,6 +12952,8 @@
    "src": "block",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11466,6 +12974,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11496,6 +13005,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11516,6 +13026,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11526,6 +13037,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -11546,6 +13059,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11566,6 +13080,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11596,6 +13112,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11606,6 +13124,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11626,6 +13145,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11644,8 +13164,10 @@
    "kind": "move",
    "what": "P6B illum-world: the camera pushes in slowly on the miniature",
    "src": "module",
+   "cont": true,
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11676,6 +13198,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -11696,6 +13220,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11716,6 +13242,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11726,6 +13253,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11766,6 +13294,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11776,6 +13305,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11796,6 +13326,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11806,6 +13337,8 @@
    "src": "block",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11836,6 +13369,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11846,6 +13380,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11886,6 +13421,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -11896,6 +13433,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11906,6 +13445,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11916,6 +13457,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -11926,6 +13469,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -11956,6 +13501,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -11976,6 +13522,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -12016,6 +13564,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -12036,6 +13585,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -12046,6 +13596,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -12076,6 +13627,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -12096,6 +13648,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -12136,6 +13689,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -12156,6 +13710,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -12166,6 +13722,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
@@ -12176,6 +13734,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -12196,6 +13755,7 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "bed",
    "part": 8
   },
   {
@@ -12206,6 +13766,8 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -12226,6 +13788,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -12246,6 +13810,8 @@
    "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   },
   {
@@ -12259,6 +13825,17 @@
    "part": 8
   },
   {
+   "t": 1170.2,
+   "len": 20.8,
+   "kind": "move",
+   "what": "P6B LampScrollEnd: endScene: a slow drift down and in over the open scroll (CAM_END, 21 s, never standing still)",
+   "src": "module",
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
+   "part": 8
+  },
+  {
    "t": 1171.1,
    "len": 1,
    "kind": "line",
@@ -12266,16 +13843,20 @@
    "src": "text",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "must",
    "part": 8
   },
   {
    "t": 1172.4,
    "len": 1.4,
    "kind": "act",
-   "what": "lamp-scroll-end.js endScene: a gust bends the lamp flame over the scroll",
-   "src": "manual",
+   "what": "P6B LampScrollEnd: endScene: one small breath of air bends the lamp flame over the scroll, and it rights itself",
+   "src": "module",
    "covered": false,
    "sfx": [],
+   "as": "spot",
+   "priority": "nice",
    "part": 8
   }
  ]

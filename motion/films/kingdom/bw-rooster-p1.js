@@ -112,6 +112,59 @@ export function beats(B) {
   return T;
 }
 
+// The action sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1): every time from beats() (block seconds; the page adds OFFR through
+// CLIPS). B = the beats table the block draws with (TBR) or the line times beats() takes. The cue table in the header says what is heard.
+export function actions(B) {
+  const T = B && Array.isArray(B.sobs) && typeof B.crow === 'number' ? B : B && typeof B.Q115 === 'number' && typeof B.C13 === 'number' ? beats(B) : null;
+  if (!T) return [];
+  const sp = (x, len) => Array.isArray(x) ? { t: x[0], len: x[x.length - 1] - x[0] } : { t: x, len: len ?? 0 };
+  const e = T.Q115;
+  return [
+    { ...sp(T.rise), kind: 'act', what: 'R1: Peter rises at the supper table (bench, robe)' },
+    { ...sp(T.fist), kind: 'act', what: 'R1: his hand closes into a fist on the table' },
+    { ...sp(T.draw), kind: 'act', what: 'garden: Peter draws the sword (blade out of the sheath)' },
+    { ...sp(T.raise), kind: 'act', what: 'garden: the sword raised' },
+    { ...sp(T.strike), kind: 'act', priority: 'must', what: "garden: the blow — the servant's ear (blade through air, a cry cut short)" },
+    { ...sp(T.flash, .3), kind: 'light', what: 'garden: the blade flashes' },
+    { ...sp(T.lower), kind: 'act', what: 'garden: the sword is lowered' },
+    { ...sp(T.reach), kind: 'act', what: 'garden: Jesus reaches to the wounded ear' },
+    { ...sp(T.touch, .6), kind: 'light', what: 'garden: his touch heals (a soft swell where the hand rests)' },
+    { ...sp(T.enter), kind: 'act', what: 'courtyard: the servant girl comes to the fire' },
+    { ...sp(T.point), kind: 'act', what: 'courtyard: she points at Peter' },
+    { ...sp(T.away), kind: 'act', what: 'courtyard: Peter turns away (the first denial)' },
+    { ...sp(T.two, .6), kind: 'act', what: 'S1: on 「두 번」 a shadow on the wall turns' },
+    { ...sp(T.three, .6), kind: 'act', what: "S1: on 「세 번」 a shadow turns, Peter's shadow shakes its head once" },
+    { ...sp(T.crow, 1.5), kind: 'act', priority: 'must', what: 'the rooster crows — the yard cut to silence in one frame (Kurosawa 「란」); one distant rooster, stone reverb' },
+    { t: T.s2, len: 0, kind: 'cut', what: "cut to S3a: over Peter's right shoulder" },
+    { ...sp(T.lift), kind: 'act', what: "S3a: Peter's head lifts (over the shoulder)" },
+    { ...sp(T.rack), kind: 'move', what: 'S3a: rack focus Peter → the arch' },
+    { t: T.s3b, len: 0, kind: 'cut', what: 'cut to S3b: telephoto through the arch' },
+    { t: T.s3b, len: T.stop - T.s3b, kind: 'act', what: 'S3b: three men walk under the arch (three pairs of sandals on stone)' },
+    { ...sp(T.stop, .8), kind: 'act', what: 'S3b: He alone stops (one pair of sandals stops, the other two take two more steps; the chains)' },
+    { ...sp(T.pull, .6), kind: 'act', what: 'S3b: the front guard pulls; He does not move' },
+    { ...sp(T.turnHd), kind: 'act', what: 'S3b: He turns and looks at Peter (shoulders, then head)' },
+    { ...sp(T.exitR, 1.2), kind: 'act', what: 'S3b: the guards lower their torches and go out (torch flutter, steps)' },
+    { t: T.s3b, len: T.s3e - T.s3b, kind: 'move', what: 'S3b–S3d: one unbroken dolly in on Him (2 %/s); from S3d the dark closes round Him' },
+    { t: T.s3e, len: 0, kind: 'cut', what: "cut to S3e: Peter's head close (J-cut: his sharp intake of breath just before)" },
+    { ...sp(T.flinch, .8), kind: 'act', what: 'S3e: Peter flinches' },
+    { t: T.s3f, len: .35, kind: 'scene', what: 'S3f: dissolve into the memory of the upper room (the last full orange)' },
+    { t: T.s3g, len: 0, kind: 'cut', what: 'hard cut out of the memory to S3g' },
+    { ...sp(T.drain), kind: 'light', what: 'S3g: the colour dies out of the whole frame; the fire falls' },
+    { ...sp(T.sink), kind: 'act', what: 'S3g: his head sinks' },
+    { t: e, len: 0, kind: 'cut', what: "cut to S4: S1's frame, grey" },
+    { ...sp(T.up4), kind: 'act', what: "S4: Peter's shadow rises from the row" },
+    { ...sp(T.go4), kind: 'act', what: 'S4: he walks out to the left on two heavy steps' },
+    { ...sp(T.gate, 1.0), kind: 'act', what: 'S4: a wooden gate creaks open off screen left' },
+    { t: T.s5, len: 0, kind: 'cut', what: 'cut to S5: the alley' },
+    { t: T.s5, len: 1.4, kind: 'act', what: 'S5 alley: he slides the last part down the wall to his knees (cloth on stone; no impact)' },
+    { t: T.s5, len: T.black[0] - T.s5, kind: 'move', what: 'S5 alley: one slow dolly in to the end, ease-in-out' },
+    ...T.sobs.map(([t, amp, c, d], i) => ({ t, len: c + d, kind: 'act', ...(amp === Math.max(...T.sobs.map(x => x[1])) ? { priority: 'must' } : {}), what: `S5 alley: ${amp >= 20 ? 'the deepest sob' : amp >= 14 ? 'a sob' : 'a small sob'} (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — ${i + 1} of ${T.sobs.length}` })),
+    { ...sp(T.deeper), kind: 'act', what: 'S5 alley: he sinks onto his heels against the wall' },
+    { ...sp(T.lightStop, .5), kind: 'light', what: 'S5 alley: the cold wedge of dawn stops above his head' },
+    { ...sp(T.black), kind: 'act', as: 'bed', what: 'the alley goes to black (room tone carries it)' },
+  ].filter(x => typeof x.t === 'number' && x.t === x.t && T.start - 1 <= x.t && x.t <= T.end + 1);
+}
+
 const NOISE = `float hh(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
   float vn(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2. * f); return mix(mix(hh(i), hh(i + vec2(1, 0)), u.x), mix(hh(i + vec2(0, 1)), hh(i + vec2(1, 1)), u.x), u.y); }
   float fb(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++){ s += a * vn(p); p = p * 2.03 + 11.7; a *= .5; } return s; }`;

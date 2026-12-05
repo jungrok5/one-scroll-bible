@@ -123,6 +123,38 @@ export function beats(B) {
   return T;
 }
 
+// The action sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1): what moves or appears, in FILM seconds of this module's B
+// (the page maps them through CLIPS: shots it does not show are dropped). Every time from beats(B) — nothing re-typed.
+export function actions(B) {
+  if (!B || typeof B !== 'object' || ![B.N01, B.T1, B.N09d, B.N08].every(x => typeof x === 'number')) return [];
+  const T = beats(B), sp = ([a, b]) => ({ t: a, len: b - a });
+  return [
+    { ...sp(T.fly), kind: 'move', what: 'S1: the FPV glide low over the misted water toward the sun rising behind the hill (one 8 s move, easing out)' },
+    { ...sp(T.sunrise), kind: 'light', what: 'S1: the sun\'s disc clears the far ridge; the haze turns amber' },
+    { t: T.birds, len: 1.6, kind: 'act', what: 'S1: a flock lifts off the water as we pass (wingbeats, water dripping off), each on his own delay' },
+    { t: T.shots[1][0], len: T.shots[1][1] - T.shots[1][0], kind: 'move', what: 'S2: a slow 50° arc behind him on the crest, the crowd on the slope below' },
+    { ...sp(T.arm), kind: 'act', what: 'S2: he lifts his hand and speaks (robe sleeve)' },
+    { t: T.heads, len: 2.4, kind: 'act', what: 'S2: heads in the crowd rise toward him in a ripple, each on his own delay' },
+    { ...sp(T.front), kind: 'light', what: 'S3: the morning light crosses the lake and climbs onto the crowd (a warm front)' },
+    { t: T.shots[3][0], len: T.shots[3][1] - T.shots[3][0], kind: 'move', what: 'S4: a slow push in low over the water behind the boat; the boat rocks' },
+    { ...sp(T.marks), kind: 'light', what: 'S5: marks of the same word light one by one on the scroll (a soft rise, a small flare, a held glow)' },
+    { ...sp(T.crane), kind: 'move', what: `S5: the crane up from the scroll into the sky (log altitude, ease-in-out; ${(T.crane[1] - T.crane[0]).toFixed(0)} s)` },
+    { ...sp(T.dim), kind: 'light', what: 'S5: a cloud comes over and the light sinks' },
+    { ...sp(T.tilt), kind: 'move', what: 'S5: a small tilt up to a far point of light (a tear in the cloud)' },
+    { ...sp(T.point), kind: 'light', what: 'S5: the tear in the cloud brightens, then opens wide' },
+    { ...sp(T.beam), kind: 'light', what: 'S5: broad shafts of light break through the tear onto a lakeside village' },
+    { ...sp(T.down), kind: 'move', what: 'S5: one calm descent and push following the light down' },
+    { ...sp(T.pool), kind: 'light', what: 'S5: the light sweeps over the village, the fields and the lake in a wave' },
+    { ...sp(T.clear), kind: 'light', what: 'S5: everything stands in the sun (the cloud clears)' },
+    { t: T.walk0 - .2, len: 1.3, kind: 'act', what: 'S6: the hand at his sleeve lets go' },
+    { ...sp(T.turn), kind: 'act', what: 'S6: he turns from the people to the road' },
+    { t: T.walk0, len: 3.0, kind: 'act', what: 'S6: he walks on, unhurried (planted steps on the road); the nearest few follow a few steps and stop' },
+    { ...sp(T.craneC), kind: 'move', what: 'S6: the crane up over the north-shore village' },
+    ...T.beacons.map((b, i) => ({ t: b, len: 1.9, kind: 'light', what: `S6: a village along the shore lights its hearths (kindle: 1.2 s across + .7 s each) (${i + 1} of ${T.beacons.length})` })),
+    { ...sp(T.panC), kind: 'move', what: 'S6: the slow turn and tilt up to the sun' },
+  ];
+}
+
 export async function build(W, H) {
   const vert = H > W, FOV = vert ? 46 : 32;
   const film = new Film({

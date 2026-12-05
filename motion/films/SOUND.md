@@ -51,12 +51,26 @@
      - **t:** 모듈 자기 시계(블록 시각)로 적는다. `{ film: true }`를 붙이면 영화 초로 읽는다.
      - **kind:** act · line · light · gold · move(카메라) 가운데 하나다. 시각은 **코드의 상수·박자에서 계산하고 지어내지 않는다.**
      - **어디서 계산하나:** build() 안의 상수를 베껴 오면 몰래 어긋난다. 상수를 모듈 맨 위로 올려 두 곳이 같이 쓰게 한다.
-   - **손 항목:** `sound/actions-manual.json`에 적는다. 모듈을 고칠 수 없거나 그림이 film.html 안에 있을 때 쓴다.
+     - **덧붙일 수 있는 값:** `as: 'spot'|'bed'`, `priority: 'must'|'nice'`. 이야기가 걸린 몇 개의 순간에만 must를 붙인다(닭 울음, 칼이 내려치는 순간, 가장 깊은 흐느낌).
+   - **손 항목:** `sound/actions-manual.json`에 적는다. 그림이 film.html 안에 있을 때 쓴다.
      - **형식:** `{ t | expr, block?, len?, kind, what }`.
-     - **expr:** 페이지에서 계산된다(`"TBR.crow"`, `"[TP5D - .3, TP5D + 1.7]"`). block을 주면 CLIPS로 옮긴다. 그래서 다시 맞춰도 따라간다.
-   - **효과음이 필요한 종류(need):** gold · link · flash · cut · end · act · line · light · title.
-   - **적기만 하는 것:** sub · quote · chapter · scene(음악 큐가 덮음) · beat · move(카메라 움직임은 앰비언스·음악으로 받는다).
-   - **출력:** `sound/actions.json`. 부별 개수와 분당 개수가 함께 나온다. 소리 관문(`stages.mjs` actions)은 이 파일로 need 종류의 덮인 비율을 잰다.
+     - **expr:** 페이지에서 계산된다(`"[TP5D - .3, TP5D + 1.7]"`). block을 주면 CLIPS로 옮긴다. 그래서 다시 맞춰도 따라간다.
+     - **자기 시계로 그려지는 모듈:** `{ actions: "<식>", block }`으로 그 모듈의 actions()를 통째로 부른다.
+       예: lamp-scroll-end 'end'는 u 0이 SC6[3][0]이라 `"__LampScrollEnd.actions('end', SC6[3][0])"`로 부른다.
+   - **효과음 자리(need):** gold · link · flash · cut · end · act · line · light · title.
+   - **적기만 하는 것:** sub · quote · chapter · scene(음악 큐가 덮음) · beat.
+   - **spot과 bed (관리자 #166, 「그리스도」 #50·#51 "효과음이 많고 날카로우면 피곤하다", 규칙 sound-soft-warm):**
+     - **spot:** 한 순간에 효과음 하나를 맞춘다. 컷, 큰 변화, 금빛 글자, 그어지는 선, 제목, 끝 화면, 그리고 2.5초 이하의 act·light(내려치기, 문, 등불이 붙음, 흐느낌)다. 귀가 세는 것은 이것이다.
+     - **bed:** 긴 구간을 바탕 소리(앰비언스·질감) 층이 받는다. 2.5초보다 긴 act·light(빛이 번짐, 구름 그림자, 긴 글라이드, 15초 동안 펄떡이는 물고기)와 모든 카메라 움직임(move)이다.
+       앞 클립에서 이미 시작된 동작이 편집으로 이어 보이는 것도 bed다.
+     - **우선순위:** spot이 분당 12를 넘으면 must와 nice로 나눈다.
+       - **must는 모두 만든다.** 무게 순서(글자·선 → 짧은 act → light → 컷 → 큰 변화, 같으면 짧은 것)로 고르되, 다른 must와 4초 안에 겹치지 않게 고른다.
+       - **nice는 섞임이 차분할 때만 넣는다.**
+       - **목표:** must에 nice를 조금 더해 첫 영상의 분당 약 10이 되게 한다.
+       - 12 이하이면 spot이 모두 must다. 조절 옵션은 `--spot-max 2.5 --spot-cap 12 --must-gap 4`다.
+   - **출력:** `sound/actions.json`.
+     - 부별 개수와 분당 개수(spot/분, must/분)가 함께 나온다. 줄마다 spot!(must), spot~(nice), bed가 표시된다.
+     - 소리 관문(`stages.mjs` actions)은 must를 매긴 표(`cover_of: "must"`)면 must가 덮인 비율을, 아니면 예전처럼 need 종류가 덮인 비율을 잰다.
 2. **효과음 프롬프트는 그 재료로, 그 길이로 쓴다.** `duration_seconds`를 화면 동작 길이와 같게 둔다. 선이 6.4초면 6.4초다.
    빛으로 그린 선은 "a fine gold pen nib drawing one long line on thick paper: soft continuous scratch … a faint glassy shimmer on top"로 쓴다.
    첫 영상의 사각사각에 빛을 얹은 소리다. 「메시아」의 금빛 실 E1a–e가 이렇게 만든 것이다.

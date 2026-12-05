@@ -140,9 +140,10 @@ const G = {
     // inputs: what actions.mjs says it read (film.html, script.json, every scene module, cues, the hand sheet, the render) — older sheets: the old three
     const src = A.sources ? A.sources.map(x => join(ROOT, x)) : [join(c.d, 'film.html'), join(c.d, 'sound', 'cues.json'), join(OUT, `${c.film}-v-narr.mp4`)], why = [];
     if (src.some(x => mt(x) > mt(f))) why.push('동작표가 그림·cues보다 오래됐다 — actions.mjs 다시');
-    const need = A.need_kinds || ['gold', 'link', 'flash', 'end', 'act'];
-    if (A.cover < T.sound.action_cover_min) why.push(`소리가 꼭 있어야 하는 동작 중 효과음 ${Math.round(A.cover * 100)}% < ${T.sound.action_cover_min * 100}% — ` + A.actions.filter(x => need.includes(x.kind) && !x.covered).slice(0, 8).map(x => `${x.t}s ${x.kind}`).join(' '));
-    return why.length ? { ok: false, why } : { ok: true, why: [], info: { cover: A.cover, need: A.need } }; },
+    // what must be made: the 'must' spots when the sheet ranks them (cover_of 'must', #166), else every need kind (older sheets)
+    const need = A.need_kinds || ['gold', 'link', 'flash', 'end', 'act'], req = A.cover_of === 'must' ? (x => x.priority === 'must') : (x => need.includes(x.kind));
+    if (A.cover < T.sound.action_cover_min) why.push(`${A.cover_of === 'must' ? '꼭(must) 맞출 효과음 자리' : '소리가 꼭 있어야 하는 동작'} 중 효과음 ${Math.round(A.cover * 100)}% < ${T.sound.action_cover_min * 100}% — ` + A.actions.filter(x => req(x) && !x.covered).slice(0, 8).map(x => `${x.t}s ${x.kind}`).join(' '));
+    return why.length ? { ok: false, why } : { ok: true, why: [], info: { cover: A.cover, need: A.need, ...(A.cover_of === 'must' ? { must: A.must, per_min: A.per_min } : {}) } }; },
   // the render matches the shot list (shots-sheet.py → look → review.json shots_check)
   shotsheet: c => { const why = [], stamp = J(join(OUT, `${c.film}-v-narr.mp4.src.json`)), M = J(join(OUT, 'shots', c.film, 'manifest.json')), sc = c.review.shots_check;
     if (!M) return fail(`장면표 시트 없음 — py motion/films/shots-sheet.py ${c.film}`);

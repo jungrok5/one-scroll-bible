@@ -551,7 +551,24 @@
     if (which === 'end') endScene(ctx, u); else if (which === 'pen') penScene(ctx, u); else if (which === 'psalm') psalmShutter(ctx, u); else isaiah(ctx, u);
     ctx.restore(); }
 
-  window.__LampScrollEnd = { build, scene, S, penSrc };
+  // The action sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1), from the constants above. 'pen' is drawn in its block's own time
+  // (BL.PEN: u = block time). 'end' runs on u = 0 at its scene's start, so it answers only with `at` (where u 0 sits in block time):
+  // the hand sheet asks for it as { "actions": "__LampScrollEnd.actions('end', SC6[3][0])", "block": "P6B" }.
+  function actions(which, at) {
+    if (which === 'pen') return [
+      { t: PEN_CUT, len: 9.6 - PEN_CUT, kind: 'move', what: "penScene: the camera eases back from the written line to the window (the far lake) — CAM_PEN" },
+      { t: 9.6, len: 13 - 9.6, kind: 'move', what: 'penScene: the camera settles on, slower (CAM_PEN 9.6 → 13)' },
+      { t: 9.3, len: .9, kind: 'line', what: 'penScene: the written line wakes to gold right → left (a burst where it starts, 9.3–9.6)' },
+      { t: 10.2, len: 2.2, kind: 'light', what: "penScene: the line's light swells over the frame" },
+    ];
+    if (which === 'end' && typeof at === 'number') return [
+      { t: at, len: CAM_END[1][0], kind: 'move', what: `endScene: a slow drift down and in over the open scroll (CAM_END, ${CAM_END[1][0]} s, never standing still)` },
+      { t: at + 2.2, len: 1.4, kind: 'act', what: 'endScene: one small breath of air bends the lamp flame over the scroll, and it rights itself' },
+    ];
+    return [];
+  }
+
+  window.__LampScrollEnd = { build, scene, S, penSrc, actions };
 })();
 
 function buildScrollEnd() { return window.__LampScrollEnd.build(); }

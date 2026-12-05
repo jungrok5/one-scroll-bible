@@ -774,7 +774,7 @@ export async function build(W, H, TR) {
 
   // ---------------------------------------------------------------- the module's frame
   function draw(ctx, t, B) {
-    if (!T) { T = beats(B); BB = B; TR.beats(B); }
+    if (!T) { T = beats(B); BB = B; TR.beats(B); if (LANDT && TR.hold) TR.hold(toTree(view(T.dev[0] - 1e-3)), T.dev[0], T.dev[1] + 2.2); }   // #160: the 3D path starts in the landscape cloth view
     ctx.save();
     if (t < T.dev[0]) { const v = view(t); const sil = TR.G(t) > 0 || TR.T() && t > TR.T().birds[0] - .1 ? TR.sil(t, toTree(v)) : null; firstPlay(ctx, t, v, sil); }
     else if (t < T.dev[1]) develop(ctx, t);

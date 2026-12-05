@@ -1038,7 +1038,8 @@ export async function build(W, H, B) {
   // start time, so each one is fixed in the sky. Two over c1's open sky, one over the alley's roofline late in c2 (its first half sees almost
   // no sky); gouache-house.js has two in b1 — across the block about one every 5–15 s, never two at once.
   // 2026-12-05 owner 「별똥별 너무 많아 — 마태도 1개만 있잖아」: only one for the whole block — c1 on 「오늘 구원이 이 집에 이르렀으니」.
-  const METEORS = [[B.Q19b + 2.6, 'c1', [-.88, .9], [-.3, .66]]];
+  // 2026-12-05 owner #158 「오른쪽에서 왼쪽으로만, 한두 번만」: every meteor in the film falls right → left (from.x > to.x); this one flipped.
+  const METEORS = [[B.Q19b + 2.6, 'c1', [-.3, .9], [-.88, .66]]];
   const MDUR = .75, mCam = new THREE.PerspectiveCamera(40, W / H, .05, 3000);
   function skyNight(t, shot) {
     for (const [ts, sh, a, b] of METEORS) { if (sh !== shot || t < ts || t > ts + MDUR) continue; const c0 = camAt(sh, ts);

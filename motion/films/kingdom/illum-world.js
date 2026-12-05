@@ -139,6 +139,47 @@ export function buildIllum(W, H, paint, B) {
     for (let y = 0; y < h2; y++) for (let px = 0; px < w2; px++) { const gr = fbm(px * .004 + y * .0004, y * .06, 3), n = fbm(px * .03, y * .03, 2), k = (y * w2 + px) * 4, v = 44 + gr * 30 + n * 9;
       d.data[k] = v * 1.25; d.data[k + 1] = v * .85; d.data[k + 2] = v * .55; d.data[k + 3] = 255; }
     const t = canvas(w2, h2); t.getContext('2d').putImageData(d, 0, 0); x.imageSmoothingEnabled = true; x.drawImage(t, 0, 0, W, H); return c; })();
+  // ---------------------------------------------------------------- the book (#159, 관리자 2026-12-05 「필사본, 즉 책으로 안 읽혀 — 책 전체가
+  // 보이고 저 장면으로 줌해서 진행하면」): the page is the right-hand page (recto) of a bound codex lying open — a written left page
+  // (verso), the gutter where the two pages curve down into the spine, the stacked page edges, the leather cover under them, a ribbon.
+  // Drawn in D units like the page; the opening shows the whole book, then the push goes in to the page as before.
+  const SPX = PAGE.x, VER = { x: PAGE.x - PAGE.w, y: PAGE.y, w: PAGE.w, h: PAGE.h }, BX0 = VER.x - 90, BY0 = PAGE.y - 70, BW = PAGE.w * 2 + 180, BH = PAGE.h + 170, RSB = .62;
+  const bookC = canvas(Math.ceil(BW * RSB), Math.ceil(BH * RSB)), gutC = canvas(Math.ceil(300 * RSB), Math.ceil(BH * RSB));
+  { const g = bookC.getContext('2d'), r = rng(31); g.setTransform(RSB, 0, 0, RSB, -BX0 * RSB, -BY0 * RSB);
+    // the cover (dark leather, a little wider and longer than the page block) and its shadow on the desk
+    const x0 = VER.x - 30, y0 = PAGE.y - 26, x1 = PAGE.x + PAGE.w + 30, y1 = PAGE.y + PAGE.h + 34;
+    g.save(); g.shadowColor = 'rgba(0,0,0,.75)'; g.shadowBlur = 70; g.shadowOffsetY = 26; g.fillStyle = '#3b2314'; g.beginPath(); g.roundRect(x0, y0, x1 - x0, y1 - y0, 18); g.fill(); g.restore();
+    g.strokeStyle = 'rgba(120,80,46,.7)'; g.lineWidth = 5; g.beginPath(); g.roundRect(x0 + 4, y0 + 4, x1 - x0 - 8, y1 - y0 - 8, 15); g.stroke();
+    // the stacked page edges (the block's thickness at the outer sides and the foot)
+    for (let k = 9; k >= 1; k--) { g.fillStyle = k % 2 ? '#c9b083' : '#a88d63';
+      g.beginPath(); g.moveTo(VER.x - k * 2.2, PAGE.y + k * 1.2); g.lineTo(SPX, PAGE.y + k * 1.6); g.lineTo(PAGE.x + PAGE.w + k * 2.2, PAGE.y + k * 1.2); g.lineTo(PAGE.x + PAGE.w + k * 2.2, PAGE.y + PAGE.h + k * 2.6); g.lineTo(SPX, PAGE.y + PAGE.h + k * 1.4); g.lineTo(VER.x - k * 2.2, PAGE.y + PAGE.h + k * 2.6); g.closePath(); g.fill(); }
+    // the verso: vellum, a ruled text block written in the same broad-nib hand (strokes only — no letter), a decorated block and rubrics
+    g.save(); g.beginPath(); g.rect(VER.x, VER.y, VER.w, VER.h); g.clip(); g.fillStyle = g.createPattern(vel, 'repeat'); g.fillRect(VER.x, VER.y, VER.w, VER.h);
+    { const e = g.createRadialGradient(VER.x + VER.w / 2, VER.y + VER.h / 2, VER.w * .35, VER.x + VER.w / 2, VER.y + VER.h / 2, VER.h * .72); e.addColorStop(0, 'rgba(120,80,40,0)'); e.addColorStop(1, 'rgba(110,72,36,.38)'); g.fillStyle = e; g.fillRect(VER.x, VER.y, VER.w, VER.h); }
+    const na = .64, nc = Math.cos(na), ns = Math.sin(na), nib = (ax, ay, bx, by, w, col) => { const ox = nc * w / 2, oy = -ns * w / 2; g.fillStyle = col; g.beginPath(); g.moveTo(ax - ox, ay - oy); g.lineTo(ax + ox, ay + oy); g.lineTo(bx + ox, by + oy); g.lineTo(bx - ox, by - oy); g.closePath(); g.fill(); };
+    const curve = (pts, w, col) => { for (let i = 0; i + 1 < pts.length; i++) nib(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], w, col); };
+    const tx0 = VER.x + 150, tx1 = VER.x + VER.w - 190;
+    for (let row = 0, y0 = 214; y0 < VER.y + VER.h - 150; row++, y0 += 44) { let x = row < 3 ? tx0 + 120 : tx0; const xe = row % 11 === 10 ? tx0 + (tx1 - tx0) * .55 : tx1;
+      while (x < xe - 30) { const rub = row % 11 === 0 && x < tx0 + 420, n = 2 + (r() * 6 | 0), base = y0 + Math.sin(x * .013 + row) * 1.4;
+        for (let k = 0; k < n && x < xe - 14; k++) { const a = .82 * (k === 0 ? 1 : .86 + r() * .14), col = rub ? `rgba(176,48,26,${a})` : `rgba(40,24,14,${a})`, xh = 15 + r() * 2, kind = r();
+          if (kind < .5) { curve([[x, base - xh], [x + .6, base - xh * .5], [x, base - 2], [x + 3.4, base + .6]], 4.4, col); x += 7.6; }
+          else if (kind < .66) { const r2 = 4.6; curve([[x + r2, base - xh], [x, base - xh * .55], [x + .4, base - 3], [x + r2 + .6, base], [x + r2 * 2, base - xh * .5], [x + r2 * 1.6, base - xh + 1], [x + r2, base - xh]], 3.6, col); x += r2 * 2 + 4; }
+          else if (kind < .8) { curve([[x, base - xh - 10], [x + .4, base - xh * .4], [x + 3, base + .4]], 4.4, col); x += 8.2; }
+          else if (kind < .88) { curve([[x, base - xh], [x, base + 7], [x - 3, base + 9]], 4.2, col); x += 7.4; }
+          else { curve([[x, base - xh * .6], [x + 3, base - xh], [x + 6, base - xh * .6], [x + 3, base]], 3.4, col); x += 9.5; } }
+        x += 10 + r() * 9; } }
+    { const x0b = tx0, y0b = 176, sb = 104; I.fillInk(g, I.rectP(x0b, y0b, sb, sb), LAP, 2.2); I.fillInk(g, I.rectP(x0b + 12, y0b + 12, sb - 24, sb - 24), VERM, 1.6); const rg = new Path2D(); rg.arc(x0b + sb / 2, y0b + sb / 2, 22, 0, 6.28); I.gold(g, rg, { lw: 1.4 }); }
+    // its own bar border down the outer (left) edge, as the recto's
+    I.fillInk(g, I.rectP(VER.x + 34, VER.y + 34, 30, VER.h - 68), LAP, 2); I.gold(g, I.rectP(VER.x + 44, VER.y + 44, 10, VER.h - 88), { lw: 1.2 });
+    // the gutter: the page curves down into the spine
+    const gv = g.createLinearGradient(SPX - 170, 0, SPX, 0); gv.addColorStop(0, 'rgba(70,40,16,0)'); gv.addColorStop(.7, 'rgba(70,40,16,.22)'); gv.addColorStop(1, 'rgba(40,22,8,.62)'); g.fillStyle = gv; g.fillRect(SPX - 170, VER.y, 170, VER.h);
+    g.restore();
+    // the ribbon out of the spine over the foot
+    g.fillStyle = '#9c2a1c'; g.beginPath(); g.moveTo(SPX - 14, PAGE.y + PAGE.h - 260); g.quadraticCurveTo(SPX - 40, PAGE.y + PAGE.h + 40, SPX - 80, PAGE.y + PAGE.h + 150); g.lineTo(SPX - 58, PAGE.y + PAGE.h + 158); g.quadraticCurveTo(SPX - 20, PAGE.y + PAGE.h + 40, SPX + 8, PAGE.y + PAGE.h - 260); g.closePath(); g.fill();
+    // the headbands at the spine
+    for (const y of [PAGE.y - 10, PAGE.y + PAGE.h + 6]) { g.fillStyle = '#7a3a20'; g.beginPath(); g.ellipse(SPX, y, 22, 9, 0, 0, 6.28); g.fill(); } }
+  { const g = gutC.getContext('2d'); g.setTransform(RSB, 0, 0, RSB, -SPX * RSB, -BY0 * RSB);   // the recto's side of the gutter (drawn over the page)
+    const gr = g.createLinearGradient(SPX, 0, SPX + 170, 0); gr.addColorStop(0, 'rgba(40,22,8,.6)'); gr.addColorStop(.3, 'rgba(70,40,16,.22)'); gr.addColorStop(1, 'rgba(70,40,16,0)'); g.fillStyle = gr; g.fillRect(SPX, PAGE.y, 170, PAGE.h); }
   // ---------------------------------------------------------------- frame
   const O = canvas(W, H), og = O.getContext('2d');
   const zoomAt = t => { const k = clamp((t - T.push[0]) / (T.push[1] - T.push[0])), a = .18, v = 1 / (1 - a), e = k < a ? v * k * k / (2 * a) : k > 1 - a ? 1 - v * (1 - k) * (1 - k) / (2 * a) : v * (k - a / 2);
@@ -151,9 +192,17 @@ export function buildIllum(W, H, paint, B) {
   const LAND = W > H, SL1 = .82, FOPEN = 2.3 * W / (ARCH.w * SL1);
   const sOfL = t => { if (!LAND) return sOf(t); if (t < T.open[0]) { const e = Math.log(zoomAt(t) / .64) / Math.log(1 / .64); return .64 * Math.pow(SL1 / .64, e); }
     return SL1 * Math.pow(FOPEN, eio(clamp((t - T.open[0]) / (T.open[1] - T.open[0])))); };
-  const xf = (g, s) => { if (!LAND) g.translate(540, C0[1] - DY); else g.translate(W / 2, H / 2 - 37 * s); g.scale(s, s); g.translate(-C0[0], -C0[1]); };   // D → screen (zoom 1: y − DY)
+  // #159 the opening on the whole book: held while the candle comes up, then the push goes from the book to the page (the page's own
+  // push already running underneath), done before the gold is laid round the frame. Only on the first entry (N29); later entries b = 0.
+  const BOOK = { go: [B.N29 + .7, B.N29 + 3.3], s: LAND ? .47 : .335, c: [SPX, 960], a: LAND ? [W / 2, H / 2 - 44] : [540, 820] };
+  const bookK = t => t > B.N29 + 6 ? 0 : 1 - eio(clamp((t - BOOK.go[0]) / (BOOK.go[1] - BOOK.go[0])));
+  let bK = 0;
+  const xf = (g, s) => { const a0 = LAND ? [W / 2, H / 2 - 37 * s] : [540, C0[1] - DY];
+    if (bK <= 0) { g.translate(a0[0], a0[1]); g.scale(s, s); g.translate(-C0[0], -C0[1]); return; }   // D → screen (zoom 1: y − DY)
+    const se = Math.exp(lerp(Math.log(s), Math.log(BOOK.s), bK)); g.translate(lerp(a0[0], BOOK.a[0], bK), lerp(a0[1], BOOK.a[1], bK)); g.scale(se, se); g.translate(-lerp(C0[0], BOOK.c[0], bK), -lerp(C0[1], BOOK.c[1], bK)); };
   function lightK(t) { return .08 + .92 * ss(T.light[0], T.light[1], t); }
   function draw(ctx, t, draw3D) {
+    bK = bookK(t);
     const s = sOfL(t), dev = ss(T.dev[0], T.dev[1], t), open = clamp((t - T.open[0]) / (T.open[1] - T.open[0])), lk = lightK(t), fl = 1 + .035 * Math.sin(t * 6.1) * Math.sin(t * 2.3 + 1) + .02 * Math.sin(t * 13.7);
     const glint = t >= T.glint[0] && t <= T.glint[1] ? (t - T.glint[0]) / (T.glint[1] - T.glint[0]) : -1;
     if (dev > 0 && draw3D) draw3D(ctx); else { ctx.fillStyle = '#060403'; ctx.fillRect(0, 0, W, H); }
@@ -163,7 +212,7 @@ export function buildIllum(W, H, paint, B) {
     const oa = 1 - ss(.35, 1, open); if (oa > 0) {
       og.setTransform(1, 0, 0, 1, 0, 0); og.globalAlpha = 1; og.globalCompositeOperation = 'source-over'; og.clearRect(0, 0, W, H);
       og.drawImage(desk, 0, 0);   // (always: the page grows over it — dropping it when the frame starts to open made a pop)
-      og.save(); xf(og, s); og.drawImage(pageC, PX0, PY0, PCW / RS, PCH / RS);
+      og.save(); xf(og, s); og.drawImage(bookC, BX0, BY0, BW, BH); og.drawImage(pageC, PX0, PY0, PCW / RS, PCH / RS); og.drawImage(gutC, SPX, BY0, 300, BH);
       // the band: bole, then the gold laid round it from the top-left corner both ways (a bright head where it is being laid)
       const lay = eio(clamp((t - T.lay[0]) / (T.lay[1] - T.lay[0])));
       og.drawImage(boleC, PX0, PY0, PCW / RS, PCH / RS);

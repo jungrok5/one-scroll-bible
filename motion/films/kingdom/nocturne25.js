@@ -765,7 +765,9 @@ export async function build(W, H, B) {
   // the shooting stars (film s, the shot they cross, start/end in that shot's screen at their start time) — about one every 6–10 s, never two at once
   // (10-5: from each shot's start, no longer literal film seconds — the times moved with the script; B's two meteors now 2.9 and 6.3 s in,
   //  C's 4.7 and 10.5 s in, still about one every 6–10 s, never two at once)
-  const METEORS = [[T.a0 + 3.3, 'a', [-.45, .78], [.2, .55]], [T.b0 + 2.9, 'b', [.5, .9], [-.05, .78]], [T.b0 + 6.3, 'b', [-.3, .93], [.25, .84]], [T.c0 + 4.7, 'c', [.55, .82], [.05, .62]], [T.c0 + 10.5, 'c', [-.6, .88], [-.15, .7]]];
+  // 2026-12-05 owner #158 「별똥별이 오른쪽→왼쪽, 왼쪽→오른쪽 섞여 이상해 — 오른쪽에서 왼쪽으로만, 한두 번만」: five → one, right → left
+  // (the film's only other one is nocturne3d.js c1, also right → left). Kept B's first (it already fell right → left).
+  const METEORS = [[T.b0 + 2.9, 'b', [.5, .9], [-.05, .78]]];
   const MDUR = .75;
   function skyNight(t, shot) { starU.uT.value = t; starU.uMk.value = 0;
     for (const [ts, sh, a, b] of METEORS) { if (sh !== shot || t < ts || t > ts + MDUR) continue; const c0 = camAt(shot, ts);

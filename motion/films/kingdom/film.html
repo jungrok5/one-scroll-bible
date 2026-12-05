@@ -333,9 +333,9 @@ function buildClips() {
     S1('P3A', A('N119'), EG(277.7), A('N120')),                       // N119: alone up the hill (Doré engraving)
     id('CAES', A('N120'), A('N126')),                                 // N120–N124 (sample-r10-caesarea)
     id('WOOD', A('N126'), A('C12')),                                  // N126 N22d L7a Q11 N22e: the woodcut road on the current times (B from script.json)
-    // 4부 — 예수님이 꿈꾸신 나라: wall → tent → seed → tree, re-fit on W4 (film time). Landscape cuts over the develop (its cloth view
-    // is the portrait framing: a jump in 16:9) straight to the tree; portrait keeps the develop.
-    ...(LAND ? [id('P4A', A('C12'), B4W.N18), ['P4A', [[B4W.N18, B4W.N18 + 1.5], [A('N20'), A('N20') + 1.5]]]] : [id('P4A', A('C12'), A('N20'))]),
+    // 4부 — 예수님이 꿈꾸신 나라: wall → tent → seed → tree, re-fit on W4 (film time). Both orientations play the develop (#160: the
+    // landscape cloth of #154 now lands on the 3D tree's cloth plane, so the cut over it is gone — one timeline for part 4)
+    id('P4A', A('C12'), A('N20')),
     // N20 N20b L6 Q10 → N21: the children → the open hands, one clip through the module's own S2→S3 cut (at N21); N20b–N21 at 1.22.
     ['PASTEL', [[A('N20'), OT('N20')], [A('N20b'), EG(400.0)], [A('N21'), OT('N21')], [A('N132'), EG(424.1)]]],
     id('ZAC', A('N132'), A('N133')),                                  // N132–N35 (sample-r10-zacchaeus)

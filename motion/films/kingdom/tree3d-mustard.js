@@ -207,7 +207,8 @@ export async function build(W, H) {
   const CLOTH = { pos: V(0, 2.1, 40) };
   const F_PX = (H / 2) / Math.tan(FOV / 2 * Math.PI / 180);
   // the lamp's hot spot on the cloth (puppet-tent.js LAMP) is where the sun stands: world px (540, 640)
-  const SUN0 = V(0, (H / 2 - 640) / F_PX, -1).normalize();
+  // (#160: in content px of the 1920-high cloth — landscape had (H/2 − 640) < 0, a sun below the horizon: no sun disc, no long shadow)
+  const SUN0 = V(0, (960 - 640) * (H / 1920) / F_PX, -1).normalize();
   const sunDir = SUN0.clone();
 
   // ---------------------------------------------------------------- light
@@ -511,9 +512,17 @@ export async function build(W, H) {
     const v = view || { s: 1, ax: W / 2, ay: H / 2, cx: W / 2, cy: H / 2 };
     cam.setViewOffset(W, H, v.ax - v.cx / v.s, v.ay - v.cy / v.s, W / v.s, H / v.s); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   }
+  // #160 (2026-12-05, landscape): the shadow play is framed bigger in 16:9 (puppet-tent land(): K = H/1300, not H/1920), so the 3D path
+  // starts inside that same view (a view offset) and lets it go to the plain path over HOLD.t — the tree stays put through the develop
+  // and the camera then draws back into the 3D world. Portrait: no hold (its cloth view is the path's start).
+  let HOLD = null;
   function setPath(t) {
     const u = camU(t), P = herm(KP, u * LEN), Tg = herm(KT, u * LEN);
-    cam.clearViewOffset(); cam.position.copy(P); cam.up.set(0, 1, 0); cam.lookAt(Tg); cam.fov = FOV; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.clearViewOffset(); cam.position.copy(P); cam.up.set(0, 1, 0); cam.lookAt(Tg); cam.fov = FOV;
+    const hk = HOLD ? ss(HOLD.t[0], HOLD.t[1], t) : 1;
+    if (hk < 1) { const v = HOLD.v, e = hk * hk * (3 - 2 * hk), sc = Math.exp(lerp(Math.log(v.s), 0, e)), ax = lerp(v.ax, W / 2, e), ay = lerp(v.ay, H / 2, e), cx = lerp(v.cx, W / 2, e), cy = lerp(v.cy, H / 2, e);
+      cam.setViewOffset(W, H, ax - cx / sc, ay - cy / sc, W / sc, H / sc); }
+    cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     camTgtDist = P.distanceTo(Tg); return u;
   }
   let camTgtDist = 40;
@@ -573,7 +582,7 @@ export async function build(W, H) {
     return { s: Math.hypot(Bp[0] - A[0], Bp[1] - A[1]) / 779, ax: 540, ay: 1079, cx: A[0], cy: A[1] }; }
 
   return {
-    film, lit, sil, project, clothView, beats: B => { T = beats(B); SIG = null; rankLamps(); return T; }, G: t => (T ? growth(T, t) : 0), T: () => T,
+    film, lit, sil, project, clothView, hold: (v, t0, t1) => { HOLD = v ? { v, t: [t0, t1] } : null; }, beats: B => { T = beats(B); SIG = null; rankLamps(); return T; }, G: t => (T ? growth(T, t) : 0), T: () => T,
     perch: perch.map(p => p.p.clone()), seed: V(0, 0, 0), sunPx: [540, 640], camU, trunkTip, forkS, sunL,
     firstAt: t => { setPath(t); return LMP.filter(l => l.first).map(l => { const q = l.p.clone().project(cam); return { rank: l.rank, on: +lampOn(l, t).toFixed(2), x: Math.round((q.x + 1) / 2 * W), y: Math.round((1 - q.y) / 2 * H), d: +l.p.distanceTo(cam.position).toFixed(1), occ: blocked(l.p) }; }); },
     firstPicked: () => [firstPicked, pickDbg],

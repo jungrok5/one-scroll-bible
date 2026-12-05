@@ -47,11 +47,34 @@ function compare(name, mark, all) {   // this film vs every earlier film at the 
   return lines;
 }
 
+// 7일 → 28일 성장 (관리자 2026-12-05 승인, 분석 2026-12-03 `vertical-week1-horizontal-tail`): the vertical cut is done after week 1 while
+// the landscape keeps growing for weeks — so the post-analysis shows how much each slot grew from day 7 to day 28, against earlier films.
+const pct = (a, b) => a > 0 && b != null ? Math.round((b - a) / a * 100) : null;
+function growthOf(name) {   // { ko: { h: {views, subs, avgPct}, v: … }, gl: {…} } or null until both marks are in
+  const P = J(reviewOf(name))?.post; if (!P?.d7 || !P?.d28) return null;
+  const g = side => Object.fromEntries(['h', 'v'].filter(k => P.d7[side]?.[k]?.views != null && P.d28[side]?.[k]?.views != null).map(k => { const a = P.d7[side][k], b = P.d28[side][k];
+    return [k, { views: pct(a.views, b.views), v7: a.views, v28: b.views, subs: (b.subs ?? 0) - (a.subs ?? 0), avgPct: a.avgPct != null && b.avgPct != null ? +(b.avgPct - a.avgPct).toFixed(1) : null }]; }));
+  return { ko: g('ko'), gl: P.d7.gl && P.d28.gl ? g('gl') : null };
+}
+const SLOT = { h: '가로', v: '세로' };
+function growthLines(name, all) {
+  const G = growthOf(name); if (!G) return [];
+  const one = x => `${x.v7} → ${x.v28}회 (${x.views == null ? '-' : (x.views >= 0 ? '+' : '') + x.views + '%'}) · 구독 +${x.subs} 더 · 평균 ${x.avgPct == null ? '-' : (x.avgPct >= 0 ? '+' : '') + x.avgPct + '%p'}`;
+  const lines = ['  7일 → 28일 성장'];
+  for (const [k, x] of Object.entries(G.ko)) lines.push(`    ${SLOT[k]} ${one(x)}`);
+  if (G.gl) for (const [k, x] of Object.entries(G.gl)) lines.push(`    국제 ${SLOT[k]} ${one(x)}`);
+  const me = all.find(x => x.name === name);   // the same growth of every earlier film, landscape first
+  for (const f of all.filter(f => f.name !== name && f.pub < me.pub)) { const o = growthOf(f.name); if (!o) continue;
+    const s = ['h', 'v'].filter(k => o.ko[k]).map(k => `${SLOT[k]} ${o.ko[k].views >= 0 ? '+' : ''}${o.ko[k].views}%`).join(' · '); if (s) lines.push(`    vs 「${f.name}」 ${s}`); }
+  return lines;
+}
+
 export async function post(args) {
   const [sub, ...rest] = args, all = films();
   if (sub === 'show') { const [name, m = '7'] = rest, P = J(reviewOf(name))?.post?.['d' + m]; if (!P) { console.log(`${name} d${m} 없음`); return; }
     console.log(`「${name}」 ${m}일 (${P.from} … ${P.to}, 모은 날 ${P.at})`); for (const [k, x] of Object.entries(P.ko || {})) console.log(row(k, x));
-    if (P.gl) { console.log(' 국제판'); for (const [k, x] of Object.entries(P.gl)) console.log(row(k, x)); } compare(name, m, all).forEach(l => console.log(l)); return; }
+    if (P.gl) { console.log(' 국제판'); for (const [k, x] of Object.entries(P.gl)) console.log(row(k, x)); } compare(name, m, all).forEach(l => console.log(l));
+    if (m === '28') growthLines(name, all).forEach(l => console.log(l)); return; }
   const run = sub === 'run';
   if (run && !process.env.YT_REFRESH_TOKEN) { console.log('YT_* 없음 — 사용자 환경 변수를 불러온 뒤'); process.exit(1); }
   console.log(`사후 분석 (7일·28일, 자료는 ${LAG}일 늦게 들어옴) — 오늘 ${today}`);
@@ -68,7 +91,9 @@ export async function post(args) {
       cells.push(`${m}일 방금 모음`);
       console.log(`\n「${f.name}」 ${m}일 (${f.pub} … ${to})`); for (const [kk, x] of Object.entries(rec.ko)) console.log(row(kk, x));
       if (rec.gl) { console.log(' 국제판'); for (const [kk, x] of Object.entries(rec.gl)) console.log(row(kk, x)); }
-      compare(f.name, m, all).forEach(l => console.log(l)); }
-    console.log(`  ${f.name.padEnd(12)} 공개 ${f.pub}${f.gl ? ` (국제 ${f.gl.pub})` : ''} — ${cells.join(' · ')}`);
+      compare(f.name, m, all).forEach(l => console.log(l));
+      if (m === 28) growthLines(f.name, all).forEach(l => console.log(l)); }
+    const G = growthOf(f.name), gs = G ? ' · 7→28일 ' + ['h', 'v'].filter(k => G.ko[k]).map(k => `${SLOT[k]} ${G.ko[k].views >= 0 ? '+' : ''}${G.ko[k].views}%`).join(' ') : '';
+    console.log(`  ${f.name.padEnd(12)} 공개 ${f.pub}${f.gl ? ` (국제 ${f.gl.pub})` : ''} — ${cells.join(' · ')}${gs}`);
   }
 }

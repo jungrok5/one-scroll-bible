@@ -1,0 +1,30 @@
+{
+ "_about": "「kingdom」 주제곡 비교 시안 — Suno 무료 플랜(v6-mini), 2026-12-06 관리자 #164 \"1-5 해도 돼\". 비상업 전용: 영상에 쓰지 않는다(rules.json music-licence). 고르면 유료 구독 중에 다시 만든다.",
+ "plan": "Free",
+ "model": "v6-mini",
+ "calls": [
+  {
+   "idempotency_key": "kingdom-theme-cello-20261206-b",
+   "title": "그 나라 — 베드로의 주제 (첼로)",
+   "duration": 180,
+   "instrumental": true,
+   "style": "cinematic film score main theme, instrumental, no drums, no synths, solo cello lead melody, warm string orchestra, slow 60 bpm, D minor rising to F major, one simple memorable six-note melody that returns and grows, humble fisherman at dawn on a lake, tender, hopeful, one emotional swell then quiet resolve, acoustic orchestral, warm hall reverb",
+   "clips": [
+    { "label": "S1", "id": "84820535-9b11-4a08-88ba-48467c2aba64", "url": "https://suno.com/song/84820535-9b11-4a08-88ba-48467c2aba64", "sec": 179.84 },
+    { "label": "S2", "id": "1ada3218-c80d-44c7-a9a6-a3cf070e6c5a", "url": "https://suno.com/song/1ada3218-c80d-44c7-a9a6-a3cf070e6c5a", "sec": 179.56 }
+   ]
+  },
+  {
+   "idempotency_key": "kingdom-theme-piano-ney-20261206-c",
+   "title": "그 나라 — 베드로의 주제 (피아노·피리·현)",
+   "duration": 180,
+   "instrumental": true,
+   "style": "emotional film soundtrack main theme, instrumental, no drums, no synths, felt piano opens alone, then breathy wooden ney flute and solo cello share one simple memorable six-note melody, ancient Near Eastern modal color, warm strings swell once, slow 64 bpm, D minor toward F major, intimate, longing then hopeful, ends quietly on solo piano, acoustic, warm hall",
+   "clips": [
+    { "label": "S3", "id": "7d20f092-c510-49ae-8886-5a8b6984297d", "url": "https://suno.com/song/7d20f092-c510-49ae-8886-5a8b6984297d", "sec": 179.84 },
+    { "label": "S4", "id": "6057c235-c6c9-460d-8422-cdbc7abf59e7", "url": "https://suno.com/song/6057c235-c6c9-460d-8422-cdbc7abf59e7", "sec": 179.56 }
+   ]
+  }
+ ],
+ "notes": "첫 시도(negative_style 포함)는 무료 플랜에 없는 기능이라 거절됨(크레딧 안 씀). 비교 대상: ElevenLabs 시안 PT-A-cello.mp3(24초, 선택됨)."
+}

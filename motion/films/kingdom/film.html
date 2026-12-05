@@ -256,7 +256,7 @@ BL.BREAD = { mods: ['lroom'], draw(ctx, u) { const M = I('lroom'); if (M) M.draw
 BL.PEN = { mods: ['lroom'], draw(ctx, u) { const M = I('lroom'), cut = window.__LampScrollEnd ? window.__LampScrollEnd.penSrc().cut : 6.8;
   if (u < cut) { if (M) M.draw(ctx, u, 'pen'); else todo(ctx, u); } else window.__LampScrollEnd.scene(ctx, u, 'pen'); return { k: .85 }; } };
 BL.JER = { mods: ['jer'], draw(ctx, t) { t = Math.min(t, A('C13') - .001); const M = I('jer'); if (M) M.draw(ctx, t, TBJ); else todo(ctx, t); return { k: TBJ && t < TBJ.cuts[1] ? 1.3 : 1, rgb: '12,8,10' }; } };
-BL.ROOST = { mods: ['roost'], draw(ctx, t) { const tb = Math.min(t - OFFR, A('C14') - OFFR - .001), M = I('roost'); if (M) M.draw(ctx, tb, TBR); else todo(ctx, t); return { k: 1, rgb: '6,6,6' }; } };
+BL.ROOST = { mods: ['roost'], draw(ctx, t) { const tb = Math.min(t, A('C14') - OFFR - .001), M = I('roost'); if (M) M.draw(ctx, tb, TBR); else todo(ctx, t); return { k: 1, rgb: '6,6,6' }; } };
 const SHW = {};   // short-scenes windows in film seconds
 BL.SHORTS = { mods: ['shorts'], draw(ctx, t) { const name = Object.keys(SHW).find(n => t >= SHW[n][0] - .5 && t < SHW[n][1] + .5) || 'room', [a, b] = SHW[name], tt = clamp(t, a, b - .001), M = I('shorts');
   if (!M) { todo(ctx, t); return { k: 1 }; } M.draw(ctx, name, tt, TBS); return { k: name === 'alley' ? 1.4 : 1 - (M.endFade ? M.endFade(name, tt, TBS) : 0) }; } };
@@ -515,8 +515,8 @@ async function setup() {
     const unhold = at => at - Film.script.lines.filter(l => l.hold && l.at < at - .01).reduce((s, l) => s + l.hold, 0) - (at > 515.3 ? cur('C13') - 541.2 : 0), sloc = at => loc(unhold(at));
     OFFR = cur('C13') - sloc(cur('C13'));
     const IDS = ['C13', 'N140', 'L103', 'Q109', 'N141', 'N142', 'N143', 'N144', 'N145', 'N146', 'N147', 'N148', 'N149', 'L105', 'Q114', 'Q115', 'C14'];
-    for (const id of IDS) if (Math.abs(cur(id) - sloc(cur(id)) - OFFR) > .01) console.warn('rooster: block time is not film −', OFFR, 'at', id);
-    const B = Object.fromEntries(IDS.map(id => [id, sloc(cur(id))])), nextAt = { N143: B.N144, N145: B.N146, N147: B.N148, N149: B.L105 };
+    // #165: the holds are in script.json now, so block time = film − OFFR for every line (sloc's 614.01 / 618.71 thresholds put Q114 and Q115, .2 s later in 10d, past their holds: +11.3 / +11.4 s twice)
+    const B = Object.fromEntries(IDS.map(id => [id, cur(id) - OFFR])), nextAt = { N143: B.N144, N145: B.N146, N147: B.N148, N149: B.L105 };
     B.pc = {}; for (const id of ['N143', 'N145', 'N147', 'N149']) B.pc[id] = Film.pieces(Film.text(id), B[id], nextAt[id] - .25).map(q => q[1]);
     TBR = MOD.beats(B); }
   { const MOD = await imp('./short-scenes.js'), spoken = l => (l.kind === 'narr' || l.kind === 'quote') && l.voice !== null, Vs = Film.script.lines.filter(spoken).sort((a, b) => a.at - b.at), next = id => Vs.find(x => x.at > cur(id) + .01);

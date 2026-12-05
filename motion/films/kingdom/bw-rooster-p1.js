@@ -101,8 +101,8 @@ export function beats(B) {
   T.s5 = e + 3.0; T.hit = e + 3.6; T.knelt = e + 5.4; T.deeper = [e + 10.8, e + 12.0]; T.lightStop = e + 16.5; T.slow = e + 17.0;
   // sobs: [time, amplitude px, catch of breath s, collapse s] — events, never a sine
   T.sobs = [[e + 6.2, 18, .35, .9], [e + 7.9, 6, .18, .32], [e + 9.4, 22, .35, 1.1], [e + 12.8, 14, .32, .9], [e + 14.6, 8, .3, .8], [e + 16.4, 5, .3, .7]];
-  T.label105 = [B.L105, q + 10.6];
-  T.textWin = { Q114: [q + 4.8, q + 10.6, .5, .4], Q115: [e + .2, e + 8.8, .8, 1.0] };
+  T.label105 = [B.L105, q + 10.6];   // #165: Q114's words come on its line (it is read there), over S3a's rack to the arch, and stay through the turn
+  T.textWin = { Q114: [q, q + 10.6, .5, .4], Q115: [e + .2, e + 8.8, .8, 1.0] };
   T.black = [B.C14 - .7, B.C14];
   return T;
 }

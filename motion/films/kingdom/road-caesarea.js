@@ -124,7 +124,8 @@ function rcPerson(P, o) {
   q.feet = feetA;
   if (o.profile) return rcProfile(P, o, { q, hd, hf, hr, hc, hb, arm, add, circ, bob, s1 });
   // the robe: square shoulders wider than the hem, nipped at the belt, straight down
-  const B = (x, y) => [x + lx(y), y + bob];
+  // (kingdom #143) breath: the chest, shoulders and head rise a little; the hips and feet stay
+  const br = o.breath || 0, B = (x, y) => [x + lx(y), y + bob - br * Math.min(1, Math.max(0, (-y - .45) / .38))];
   add([[sw, hy + .01], [-.168 * w * hem + sw, hy], B(-.162 * w + sw * .5, -.26), B(-.145 * w, -.5), B(-.162 * w, -.62), B(-.178 * w, -.715), B(-.182 * w, -.752), B(-.165 * w, -.788), B(-.115 * w, -.808), B(-.05, -.83),
     B(.05, -.83), B(.115 * w, -.808), B(.165 * w, -.788), B(.182 * w, -.752), B(.178 * w, -.715), B(.162 * w, -.62), B(.145 * w, -.5), B(.162 * w + sw * .5, -.26), [.168 * w * hem + sw, hy]]);
   add([B(-.15 * w, -.54), B(.15 * w, -.54), B(.152 * w, -.497), B(-.152 * w, -.497)], hb);                       // the belt
@@ -135,7 +136,7 @@ function rcPerson(P, o) {
   // a log and a lump)
   const hands = [], joints = [];
   if (!o.noArms) for (const side of [-1, 1]) { const sh = P(...B(side * .148 * w, -.745)), sx = Math.sin(ph) * walk * side * .014;
-    const rc = o.reach && o.reach[side < 0 ? 0 : 1], tg = rc ? P(...rc) : staff && side === 1 ? P(...B(.205 * w, -.56)) : P(...B(side * (.18 * w) + sx, -.405));   // reach: a hand's target
+    const rc = o.reach && o.reach[side < 0 ? 0 : 1], tg = rc ? P(...rc) : staff && side === 1 ? P(...B(.205 * w, -.56)) : P(...B(side * (.18 * w) + sx, -.405 - .8 * br));   // reach: a hand's target (#143: the hanging hand rises with the breath)
     const a = rcIK(sh, tg, .18 * s1, .172 * s1, o.bend ? o.bend[side < 0 ? 0 : 1] : -side);
     if (o.handT) { const dx = a.wr[0] - a.el[0], dy = a.wr[1] - a.el[1], d = Math.hypot(dx, dy) || 1, c = [dx / d, dy / d], pn = [-c[1], c[0]], Q = (t, y) => [a.wr[0] + c[0] * t * s1 + pn[0] * y * s1, a.wr[1] + c[1] * t * s1 + pn[1] * y * s1];
       const E = (k, wd) => [a.el[0] + pn[0] * k * wd * s1, a.el[1] + pn[1] * k * wd * s1];
@@ -150,8 +151,8 @@ function rcPerson(P, o) {
   if (staff) { const hx = hands[1][0], st = [[hx + .012 * s1, P(0, -.02)[1]], [hx + .012 * s1 + l * .2 * s1, P(0, -1.06 + bob)[1]], [hx - .012 * s1 + l * .2 * s1, P(0, -1.06 + bob)[1]], [hx - .012 * s1, P(0, -.02)[1]]];
     q.moveTo(...st[0]); st.slice(1).forEach(p => q.lineTo(...p)); q.closePath(); }
   // the head: neck, then the face (on the side he looks to), short hair or the head cloth, the band, the beard
-  const hx = lx(-.9) + .012 * f + (o.headX || 0), hy0 = -.9 + bob, fcx = hx + .026 * f;   // headX: the head shifted a little (seen from behind: a slight turn)
-  add([[hx - .034, hy0 + .045], [hx + .034, hy0 + .045], [hx + .036, -.815 + bob], [hx - .036, -.815 + bob]], hd);   // the neck
+  const hx = lx(-.9) + .012 * f + (o.headX || 0), hy0 = -.9 + bob - (o.breath || 0), fcx = hx + .026 * f;   // headX: the head shifted a little (seen from behind: a slight turn)
+  add([[hx - .034, hy0 + .045], [hx + .034, hy0 + .045], [hx + .036, -.815 + bob - (o.breath || 0)], [hx - .036, -.815 + bob - (o.breath || 0)]], hd);   // the neck
   if (hair) for (const sd of [-1, 1]) if (!front || sd * f < .3) add(circ(hx + sd * .06, hy0 + .01, .014, .022, 8), hd);   // ears (short hair)
   if (front) { add(circ(fcx, hy0 + .006, .052, .064), hf); if (!noFace && Math.abs(f) > .55) add([[fcx + .044 * f, hy0 - .008], [fcx + .068 * f, hy0 + .016], [fcx + .046 * f, hy0 + .03]], hf); }
   else add(circ(hx, hy0, .058, .066), hd);
@@ -164,8 +165,8 @@ function rcPerson(P, o) {
     const t = wind;
     if (front && (o.faceOpen || !noFace)) add([[hx - .082, hy0 - .01], [hx - .08, hy0 - .05], [hx - .045, hy0 - .08], [hx, hy0 - .088], [hx + .045, hy0 - .08], [hx + .08, hy0 - .05], [hx + .082, hy0 - .01], [fcx + .045, hy0 - .032], [fcx - .045, hy0 - .032]], hc);   // faceOpen: the crown stops at the brow (near views: the face shows)
     else add(circ(hx - .01 * f * (1 - back), hy0 - .014, .076, .07), hc);
-    if (front) for (const sd of [-1, 1]) add([[hx + sd * .08, hy0 - .03], [fcx + sd * .043, hy0 - .032], [fcx + sd * .048, hy0 + .07], [fcx + sd * .062, -.792 + bob], [hx + sd * .122 + t, -.786 + bob], [hx + sd * .098, hy0 + .03]], hc);
-    else add([[hx - .08, hy0 - .03], [hx + .08, hy0 - .03], [hx + .1, hy0 + .04], [hx + .124 + t, -.784 + bob], [hx - .124 + t, -.784 + bob], [hx - .1, hy0 + .04]], hc);
+    if (front) for (const sd of [-1, 1]) add([[hx + sd * .08, hy0 - .03], [fcx + sd * .043, hy0 - .032], [fcx + sd * .048, hy0 + .07], [fcx + sd * .062, -.792 + bob - br], [hx + sd * .122 + t, -.786 + bob - br], [hx + sd * .098, hy0 + .03]], hc);
+    else add([[hx - .08, hy0 - .03], [hx + .08, hy0 - .03], [hx + .1, hy0 + .04], [hx + .124 + t, -.784 + bob - br], [hx - .124 + t, -.784 + bob - br], [hx - .1, hy0 + .04]], hc);
     add([[hx - .079, hy0 - .066], [hx, hy0 - .08], [hx + .079, hy0 - .066], [hx + .081, hy0 - .05], [hx, hy0 - .063], [hx - .081, hy0 - .05]], hb); }
   if (front && beard && !noFace) add([[fcx - .05, hy0 + .004], [fcx - .046, hy0 + .058], [fcx + .02 * f, hy0 + .102], [fcx + .046, hy0 + .058], [fcx + .05, hy0 + .004], [fcx + .024, hy0 + .032], [fcx - .024, hy0 + .032]], hr);
   Object.assign(q, { hd, hf, hr, hc, hb, arm, noFace, joints }); return q;   // joints: each arm's shoulder, elbow, wrist on the canvas (left, right)
@@ -494,8 +495,15 @@ function rcScene(ctx, u, mode = 'confess', O = {}) {   // O (kingdom): rt = real
         a = aMax - k * Math.log1p(Math.exp((aMax - a0) / k)); walk = 1 / (1 + Math.exp(-(aMax - a0) / k)); ph = b.ph0 + (a / (RCP.hl * .55)) * Math.PI; } }
     const { p, n } = at(a), hw = RCP.wd(p[1]) / 2, side = b.peter && mode !== 'confess' ? -.1 : b.peter ? lerp(b.side, -.1, peterStep) : b.side;
     const lat = side * Math.max(hw * 1.6, RCP.hl * 1.6), X = p[0] + n[0] * lat, Y = p[1] + n[1] * lat;
-    const life = 1 - ss(0, .5, walk) * (1 - 0), lean = (b.o.lean || 0) + life * .05 * Math.sin(rt * 1.75 + b.ph0), headX = life * .02 * Math.sin(rt * 1.75 + b.ph0 + .6);   // (kingdom #141) alive at rest: breath sway, weight shift, small head turns
-    return { b, i, X, Y, h: RCP.hs(Y), walk, face, ph, back, lean, headX, stride: mode === 'alone' && !b.peter ? 1 : null }; }).sort((a, b) => a.Y - b.Y);
+    // (kingdom #141 → #143 관리자 "초반에 사람들이 너무 좌우로 움직인다") alive at rest without rocking: a slow small breath (chest and
+    // shoulders rise, ~4.4 s), ONE slow weight shift per man (a quarter of the old sway, over ~3.5 s, then he stays), and two slow head
+    // turns (each out, a hold, back); no continuous side-to-side oscillation. In confess the few moves sit where the camera is wide
+    // (u 4.5–12 and 19.5–26: there a breath alone is under a pixel); in the close-up between, the breath shows. alone is a 5 s shot.
+    const life = 1 - ss(0, .5, walk), sg = i % 2 ? 1 : -1, al = mode === 'alone', j = (i * 7) % 5;
+    const th = al ? .4 + (i * 1.3) % 1.2 : 4.5 + .55 * j, tb = al ? 2.4 : 5.5, tw = al ? 1.2 + (i * .9) % 1.4 : 6.6 + .35 * j, th2 = al ? 3.2 : 19.5 + .5 * j, tb2 = al ? 9 : 4.6;
+    const breath = life * .007 * Math.sin(rt * 1.43 + b.ph0 * 2.3), lean = (b.o.lean || 0) + life * .0125 * sg * ss(tw, tw + 3.5, rt);
+    const headX = life * (.011 * -sg * (ss(th, th + 2, rt) - ss(th + tb, th + tb + 2, rt)) + .009 * sg * (ss(th2, th2 + 2, rt) - ss(th2 + tb2, th2 + tb2 + 2, rt)));
+    return { b, i, X, Y, h: RCP.hs(Y), walk, face, ph, back, lean, headX, breath, stride: mode === 'alone' && !b.peter ? 1 : null }; }).sort((a, b) => a.Y - b.Y);
   if (mode === 'confess' && O.settle) { const P1 = items.find(it => it.b.peter);   // … and turn toward him (their backs still to us)
     if (P1) for (const it of items) { const st = O.settle[it.i]; if (!st) continue; const k = ss(st[0] + .3, st[0] + 1.8, rt); it.face = lerp(it.face, Math.sign(P1.X - it.X) || 1, k); it.back = lerp(it.back, .62, k); } }
   // Peter's step into the warmest light (confess) — under the shadows, so a shadow stays with its man while the light grows (7차: the
@@ -528,10 +536,10 @@ function rcScene(ctx, u, mode = 'confess', O = {}) {   // O (kingdom): rt = real
   // the figures, on their own layer (grained like pastel), nearest last
   const fl = RCP.fl, g = fl.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H);
   const rimA = 1 - .55 * ss(.6, .95, T), land = C('land');
-  for (const it of items) { const [px, py] = sc(it.X, it.Y), h = it.h * z, P = (x, y) => [px + x * h, py + y * h], o = rcLook(it.b, Object.assign({}, it.b.o, { face: it.face, ph: it.ph, walk: it.walk, back: it.back, wind: .01 * Math.sin(rt * 2.1 + it.b.ph0), lean: it.lean, headX: it.headX, stride: it.stride }), land);
+  for (const it of items) { const [px, py] = sc(it.X, it.Y), h = it.h * z, P = (x, y) => [px + x * h, py + y * h], o = rcLook(it.b, Object.assign({}, it.b.o, { face: it.face, ph: it.ph, walk: it.walk, back: it.back, wind: .01 * Math.sin(rt * 2.1 + it.b.ph0), lean: it.lean, headX: it.headX, breath: it.breath, stride: it.stride }), land);
     // a thin rim on the lit side only (관리자 2026-11-14: the wide offset rim read as a white double outline round Jesus and Peter)
     const path = rcPerson(P, o); rcFigure(g, path, P, o, rgb(mix(Pilot.hex(it.b.body).map((c, k) => c * land[k] / 255), [236, 190, 130], it.b.peter ? .45 * glow : .22 * spread)), light, Lt, Math.max(1.1, .011 * h), clamp(rimA * (it.b.peter || it.b.jesus ? .6 : .85)));
-    rcProbe(it.b, it.i, { x: px, y: py, h, head: P(it.lean * .9 + .012 * it.face + it.headX, -.9), feet: path.feet, hands: (path.joints || []).map(j => j.wr), walk: it.walk, shot: mode, cam: [W / 2 - fx * z, H / 2 - fy * z, z] });
+    rcProbe(it.b, it.i, { x: px, y: py, h, head: P(it.lean * .9 + .012 * it.face + it.headX, -.9 - it.breath), feet: path.feet, hands: (path.joints || []).map(j => j.wr), walk: it.walk, shot: mode, cam: [W / 2 - fx * z, H / 2 - fy * z, z] });
     if (it.b.jesus) RCP.lastJesus = [px, py, h]; }
   g.globalCompositeOperation = 'destination-out'; g.globalAlpha = .12; g.fillStyle = g.createPattern(RCP.grain, 'repeat'); g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
   ctx.drawImage(fl, 0, 0);

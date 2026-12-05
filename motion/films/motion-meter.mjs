@@ -52,7 +52,7 @@ const THRESH = {
   run: .3,          // s: shortest glide / slide run reported
   planted: 1.5,     // px drift of a standing figure's feet (stands ≥ 0.7 s, the 0.2 s landing/lift-off at each end excluded)
   teleport: .2,     // body heights in one 60 fps frame
-  frozen: 3,        // s with < 1 px of motion anywhere on a visible body
+  frozen: 3,        // s with < 1 px of motion anywhere on a visible body (screen px at the current zoom, the camera's own move taken out)
   reachFrame: .03,  // hand travel ≥ 3 % of the frame height …
   reachBody: .25,   // … and ≥ 0.25 body heights, or the action is too small to read on a phone
   edge: .04,        // a body entering/leaving within 4 % of the frame edge is not a pop
@@ -93,7 +93,7 @@ const frames = chunks.flat().sort((a, b) => a.i - b.i);
 // camera out: every point back to the world (ground) when the page gives cam; the screen size is kept for readability (reach)
 for (const f of frames) for (const s of Object.values(f.b)) { s.sh = s.h; s.shands = s.hands; s.sx = s.x; s.sy = s.y; if (!s.cam) continue; const [ox, oy, z] = s.cam, w = p => p && [(p[0] - ox) / z, (p[1] - oy) / z];
   [s.x, s.y] = w([s.x, s.y]); s.h /= z; s.head = w(s.head); s.feet = s.feet && s.feet.map(w); s.hands = s.hands && s.hands.map(w); }
-if (opt('dump', null)) { const id = opt('dump'); writeFileSync(join(out, 'motion-meter', 'dump-' + id + '.json'), JSON.stringify(frames.map(f => [f.i, f.b[id] || null]))); }   // --dump <id>: the raw track of one body (after the camera is taken out)
+if (opt('dump', null)) for (const id of String(opt('dump')).split(',')) writeFileSync(join(out, 'motion-meter', 'dump-' + id + '.json'), JSON.stringify(frames.map(f => [f.i, f.b[id] || null])));   // --dump <id>[,<id>…]: the raw track of each body (after the camera is taken out)
 const ids = [...new Set(frames.flatMap(f => Object.keys(f.b)))].filter(id => !info.P.bodies || info.P.bodies.includes(id));
 const tF = i => +(t0 + from + i / fps).toFixed(2), span = (a, b) => `${tF(a)}–${tF(b)}`;
 const d2 = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
@@ -128,7 +128,7 @@ for (const id of ids) {
     // pose blend
     for (const [a, b] of runs(N, k => (F[k].layers || 1) > 1, 0)) fails.blend.push(span(F[a].i, F[b].i));
     // frozen
-    for (const [a, b] of runs(N, k => { const j0 = Math.max(0, k - Math.round(fps * THRESH.frozen) + 1); if (k - j0 + 1 < fps * THRESH.frozen) return false; let m = 0; const pts = s => [[s.x, s.y], s.head, ...(s.hands || []), ...(s.feet || [])].filter(Boolean); const p0 = pts(F[j0]); for (let j = j0; j <= k; j++) pts(F[j]).forEach((p, q) => { if (p0[q]) m = Math.max(m, d2(p, p0[q])); }); return m < 1; }, 0)) fails.frozen.push(span(F[Math.max(0, a - Math.round(fps * THRESH.frozen) + 1)].i, F[b].i));
+    for (const [a, b] of runs(N, k => { const j0 = Math.max(0, k - Math.round(fps * THRESH.frozen) + 1); if (k - j0 + 1 < fps * THRESH.frozen) return false; let m = 0; const pts = s => [[s.x, s.y], s.head, ...(s.hands || []), ...(s.feet || [])].filter(Boolean); const p0 = pts(F[j0]); for (let j = j0; j <= k; j++) pts(F[j]).forEach((p, q) => { if (p0[q]) m = Math.max(m, d2(p, p0[q]) * (F[j].cam ? F[j].cam[2] : 1)); }); return m < 1; }, 0)) fails.frozen.push(span(F[Math.max(0, a - Math.round(fps * THRESH.frozen) + 1)].i, F[b].i));
     // ease / arcs on the root and the head (lib-principles audit, impacts excused nowhere)
     { const pts = { root: F.map(s => [s.x, s.y]) }; if (F.every(s => s.head)) pts.head = F.map(s => s.head);
       if (N > 3) { const r = audit({ fps, scale: hm, points: pts, root: 'root' }), e = r.results.find(x => x.id === 'ease'), c = r.results.find(x => x.id === 'arcs');

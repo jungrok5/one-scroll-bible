@@ -240,7 +240,6 @@ export function beats(B) {
   const T = { start: B.N132, end: B.N33 };
   T.a1 = [B.N132, B.L12]; T.a2 = [B.L12, B.N33];        // (round 2) WA · WB
   T.k1 = B.N32;                                       // WA: the tilt up ends / the push through the leaves begins (one continuous move)
-  T.glint = [n32[1] + .3, n32[1] + 2.4];              // 「로마를 위해 세금을 걷는 부자였고」: a glint at his belt
   T.shrink = [n32[2] + .7, n32[2] + 2.6];             // 「죄인이라」: he draws back into the leaves
   T.peek = [n32[0] + .9, n32[0] + 3.1];
   T.shaft = [n32[0] + 1.4, n32[1] + 1.0];
@@ -523,8 +522,20 @@ export async function build(W, H) {
   jesus.userData.neck.children[0].material = K.std('#140c08', { roughness: 1 });
   // Zacchaeus: a small man (1.48 m), a rust-red head cloth (the one colour accent), a deep blue-grey robe, an ochre-brown mantle —
   // the same man in gouache-house.js and nocturne3d.js
-  const rust = K.std('#5a2414', { roughness: .95, side: THREE.DoubleSide });   // (#134 fix: his own colours, deep — a small dark figure in the leaf shade, not a lit toy)
-  const zac = P.robeMan({ h: 1.48, mat: K.std('#1c2532', { roughness: .95, side: THREE.DoubleSide }), cloth: K.std('#3e2c1c', { roughness: .95, side: THREE.DoubleSide }), face: faceM, head: 'cloth', broad: 1.04 });
+  // (owner 2026-12-05 「삭개오가 너무 시커매」: in the leaf shade he read as a black blob) — his cloth in the night shots' hues (the same rust
+  // head cloth #8a3b24 as gouache-house.js / nocturne3d.js; robe and mantle a shade deeper there for the leaf shade — the first, brighter try
+  // read as a lit toy), and LIT, not the frame brightened: the bounce of the sunlit dusty road from below (warm, strongest on the faces
+  // turned to the ground), and a sun rim on the edges
+  // (stronger where the sun is behind him). Only his cloth takes it; the face stays a dark, featureless shape.
+  const ZL = { uSunV: LU.uSunV, uBounce: { value: col('#ffd2a0', .7) }, uSky: { value: col('#bcd6ff', .0) }, uRimZ: { value: col('#ffe2b4', 1.0) } };
+  const zacLit = m => { m.onBeforeCompile = sh => { Object.assign(sh.uniforms, ZL);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uSunV, uBounce, uSky, uRimZ;').replace('#include <opaque_fragment>', `{ vec3 nW = normalize((vec4(normal, 0.) * viewMatrix).xyz);
+        float dn = .5 - .5 * nW.y; vec3 vd = normalize(vViewPosition); float fr = pow(1. - abs(dot(normal, vd)), 3.);
+        float sl = max(dot(normal, uSunV), 0.), bk = max(dot(-vd, uSunV), 0.);
+        outgoingLight += diffuseColor.rgb * (uBounce * (.04 + .96 * dn * dn) + uSky * (1. - dn)) + diffuseColor.rgb * uRimZ * fr * (.15 + .9 * sl + 1.2 * pow(bk, 2.)) * 1.6; }
+      #include <opaque_fragment>`); }; m.customProgramCacheKey = () => 'wj-zac'; return m; };
+  const rust = zacLit(K.std('#8a3b24', { roughness: .95, side: THREE.DoubleSide }));   // (#134 had him deep and dark; 2026-12-05: lit, his colours read)
+  const zac = P.robeMan({ h: 1.48, mat: zacLit(K.std('#2a3240', { roughness: .95, side: THREE.DoubleSide })), cloth: zacLit(K.std('#5a3e27', { roughness: .95, side: THREE.DoubleSide })), face: faceM, head: 'cloth', broad: 1.04 });
   P.headwear(zac, 'cloth', { dark: hairM });
   { const n = zac.userData.neck.children; n[1].material = rust; n[3].material = rust; n[2].material = cordM; const bd = n[n.length - 1]; bd.scale.multiplyScalar(.72); bd.position.y -= .01; }
   closeSleeves(zac);
@@ -801,9 +812,6 @@ export async function build(W, H) {
   const moteK = (t, T, shot) => shot === 'A1' ? .25 + .35 * ss(T.shaft[0], T.shaft[1], t) : .6 + .25 * eio((t - T.pour[0]) / (T.pour[1] - T.pour[0]));
   const shaftK = (t, T, shot) => shot === 'A1' ? .28 * ss(T.shaft[0], T.shaft[1], t) * (1 - .6 * ss(T.shrink[0], T.shrink[1], t)) : .35 + .25 * eio((t - T.pour[0]) / (T.pour[1] - T.pour[0]));
 
-  const star = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const g = x.createRadialGradient(64, 64, 0, 64, 64, 60);
-    g.addColorStop(0, 'rgba(255,248,224,1)'); g.addColorStop(.12, 'rgba(255,230,170,.7)'); g.addColorStop(1, 'rgba(255,210,140,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
-    x.globalCompositeOperation = 'lighter'; for (const a of [0, Math.PI / 2]) { x.save(); x.translate(64, 64); x.rotate(a + .3); const h = x.createLinearGradient(-64, 0, 64, 0); h.addColorStop(0, 'rgba(255,220,160,0)'); h.addColorStop(.5, 'rgba(255,236,190,.8)'); h.addColorStop(1, 'rgba(255,220,160,0)'); x.fillStyle = h; x.fillRect(-64, -1.5, 128, 3); x.restore(); } return c; })();
   const lpCanvas = document.createElement('canvas'); lpCanvas.width = W; lpCanvas.height = H; const LPA = LPM.LightPass.create(lpCanvas, { preserve: true });
   // motion-meter opt-in (motion/films/motion-meter.mjs): Jesus and the six people nearest his stop, as drawn (screen px)
   // measured through one fixed camera beside the road (the shots' own dolly/tilt is a camera move, not body motion; the meter's 2-D cam can't undo a perspective move)
@@ -841,9 +849,7 @@ export async function build(W, H) {
     const to = c.shot === 'A1' ? project(zac.position.clone().add(V(0, 1.0 * zs, 0))) : project(jesus.position.clone().add(V(0, 1.2, 0)));
     const sk = c.shot === 'A1' ? shaftK(t, T, c.shot) * ss(T.k1 - 1, T.k1 + 1, t) : shaftK(t, T, c.shot);
     if (c.shot === 'A2') shaft(ctx, sunS, to, W * .5, sk * .55, 1.25); motes(ctx, t, sunS, to, W * .5, k * .6);
-    // the glint at his belt on 「부자」 (a small flare; the coins of his purse catch the sun)
-    if (c.shot === 'A1') { const g = Math.sin(Math.PI * clamp((t - T.glint[0]) / (T.glint[1] - T.glint[0]))); if (g > .01) { const p = project(zac.position.clone().add(V(0, .62 * zs, 0)));
-      const sz = H * .05 * (.6 + .4 * g); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = .85 * g; ctx.drawImage(star, p[0] - sz / 2, p[1] - sz / 2, sz, sz); } }
+    // (#144) the money glint at his belt on 「부자」 is gone — the leaf glints, the motes and the shafts' shimmer stay
     ctx.restore();
   }
 

@@ -103,7 +103,7 @@ export function beats(B) {
   T.spill1 = [B.Q19 + 2.4, B.Q19 + 7.4];              // coins slide out of the tipped purse (until the second half: no still stretch)
   T.back1 = [B.Q19 + 4.6, T.q19b - .2];               // the hands go back to the big purse by his side
   T.push2 = [T.q19b + .1, T.q19b + 3.8];              // and push it across after the rest
-  T.spill2 = [T.q19b + 2.6, T.q19b + 6.0];            // it tips: more coins
+  T.spill2 = [T.q19b + 2.6, T.q19b + 6.0];            // (2026-12-05: it no longer tips — unused by the room's table; kept for the old insert)
   T.glow = [B.Q19 + .3, B.Q19b];                      // the lamp's pool spreads (one smooth rise over B3–B4)
   // B4
   T.look = [B.N33c + .2, B.N33c + 2.2];               // the guest raises his head
@@ -251,6 +251,9 @@ export async function build(W, H) {
   const hemi = new THREE.HemisphereLight(col('#5d7d96'), col('#202a30'), .9); S.add(hemi);
   // the night through the door, seen from inside (a cool fill that rims the small man from behind)
   const doorCool = new THREE.SpotLight(col('#7d9ab4'), 0, 8, .7, .6, 1.2); doorCool.position.set(0, 1.3, .9); doorCool.target.position.set(0, .8, -2.2); S.add(doorCool, doorCool.target);
+  // (owner 2026-12-05 「삭개오가 너무 시커매」) B2/B3: the lamplight thrown back by the plaster wall on the lens side — a soft warm fill on his near
+  // side, so his robe, mantle and head cloth read (no shadow of its own: a bounce off a broad wall); falls off before the far wall
+  const zFill = new THREE.PointLight(col('#e0a46c'), 0, 2.6, 2); zFill.position.set(1.45, 1.45, -2.5); S.add(zFill);
 
   // ---------------------------------------------------------------- the purses, the coins, the tally board
   const leather = ['#6e4628', '#4e301c', '#7a3a22', '#5e3e24'].map((c, i) => surfM(c, 'lea' + i, { roughness: .7 }, 9));
@@ -434,7 +437,7 @@ export async function build(W, H) {
     ilampG.visible = true; const fl = 1 + .03 * Math.sin(t * 2.1) + .015 * Math.sin(t * 3.3 + 1), gl = ss(T.ins[0], T.ins[1], t);
     iLamp.intensity = (1.1 + .5 * gl) * fl; iLampF.power = .26 * fl;
     bounce.intensity = .8; bounce.position.set(.25, 1.5, -.95); spill.intensity = 0; moon.intensity = .3; hemi.intensity = .22; hemi.color.copy(col('#7a6050')); hemi.groundColor.copy(col('#2a1c14'));   // a soft warm fill from the near side (the room's bounce)
-    doorCool.intensity = 0; zKey.intensity = 0; gRim.intensity = 0;
+    doorCool.intensity = 0; zKey.intensity = 0; gRim.intensity = 0; zFill.intensity = 0;
     const fu = film.fogU; fu.uFogDensity.value = .003; fu.uFogColor.value.copy(col('#3a2a20', .55)); fu.uFogColorUp.value.copy(col('#3a2a20', .55)); film.atmos.density = fu.uFogDensity.value;
     // purses + coins (the room's own purse meshes, re-placed)
     PURSES.forEach((p, i) => { const a = iPurse(i, t), sc = p.sc; p.g.visible = true; p.g.position.set(a.x, TY + a.lie * .049 * sc, a.z);
@@ -626,8 +629,9 @@ export async function build(W, H) {
   function purseAt(i, t) {
     const p = PURSES[i], k1 = pushK(t), k2 = push2K(t), lag = i === 1 ? .9 : 1;
     const dz = i < 3 ? k1 * lag : k2;
-    const tip = i === 2 ? ss(T.push1[0] + .6, T.push1[0] + 1.8, t) : i === 3 ? ss(T.push2[1] - .9, T.push2[1] + .1, t) : 0;
-    const lie = i === 3 ? tip : p.lie ? 1 : 0;
+    // (owner 2026-12-05 「두번째 큰 주머니 넘어지지않게」) the big purse never tips: it slides upright under his hands like the others and stays on the table top
+    const tip = i === 2 ? ss(T.push1[0] + .6, T.push1[0] + 1.8, t) : 0;
+    const lie = p.lie ? 1 : 0;
     return { x: p.x, z: p.z + dz, lie, tip };
   }
   function table(t) {
@@ -637,7 +641,7 @@ export async function build(W, H) {
     board.visible = false;
     // coins: each slides out of its purse's mouth at its own time (spread smoothly over the spill), decelerating to rest — in front, on the lit wood
     for (const c of COINS) { const si = c.grp ? 3 : 2, win = c.grp ? T.spill2 : T.spill1, ts = lerp(win[0], win[1], c.u), tau = t - ts;
-      if (tau <= 0) { c.m.visible = false; continue; }
+      if (tau <= 0 || c.grp) { c.m.visible = false; continue; }   // (the big purse stays upright and closed: its coins no longer pour)
       const a = purseAt(si, ts), sc = PURSES[si].sc, my = MOUTH[si], mx = a.x - Math.sin(my) * .13 * sc + .012 * Math.sin(c.ur * 40), mz = a.z - Math.cos(my) * .13 * sc;
       const s = c.d * (1 - Math.exp(-tau / .8)), ca = my + c.ang * .85, dx = -Math.sin(ca), dz = -Math.cos(ca);
       c.m.visible = true; c.m.position.set(mx + dx * s, TY + .0021 + c.tilt * .005, mz + dz * s);
@@ -733,6 +737,16 @@ export async function build(W, H) {
     R.setClearColor(0x000000, 1); R.clear(true, false, false); starDome2.position.copy(cam.position); starDome2.updateMatrixWorld(); R.render(starScene, cam);
     sctx.clearRect(0, 0, W, H); sctx.drawImage(film.canvas, 0, 0, W, H);
     R.autoClear = ac; R.setClearColor(oc, oa); R.shadowMap.enabled = se; for (const o of hid) o.visible = true; }
+  // the shooting stars (owner 2026-12-05 「별똥별 지나가는거 보이먄 좋겠어」; nocturne25.js's way, copied): thin and quick, in the star layer that is
+  // added after DOF, bloom and grade, hidden behind roofs by depth. [seconds after the shot's start, shot, from, to] — the ends in that shot's
+  // screen (NDC, up = +1) at the start time, so each one is fixed in the sky; only the open sky over b1's roofline (b2–b4 see no sky).
+  // nocturne3d.js carries on in c1–c2; across the block never two at once.
+  const METEORS = [[2.1, 'b1', [.65, .95], [0, .79]], [6.9, 'b1', [-.25, .97], [.42, .87]]], MDUR = .75, mCam = new THREE.PerspectiveCamera(40, W / H, .05, 3000);
+  function skyNight(t, shot) {
+    for (const [dt, sh, a, b] of METEORS) { const ts = T[sh] + dt; if (sh !== shot || t < ts || t > ts + MDUR) continue; const c0 = CAM[sh](ts);
+      mCam.fov = c0.fov; mCam.position.copy(c0.p); mCam.up.set(0, 1, 0); mCam.lookAt(c0.l); mCam.updateMatrixWorld(); mCam.updateProjectionMatrix();
+      const dir = s2 => V(s2[0], s2[1], .5).unproject(mCam).sub(mCam.position).normalize();
+      const u = (t - ts) / MDUR; starU.uMa.value.copy(dir(a)); starU.uMb.value.copy(dir(b)); starU.uMp.value = 1.1 * Math.min(1, u * 1.25); starU.uMk.value = Math.sin(Math.PI * clamp(u)); } }
 
   // ---------------------------------------------------------------- the shots
   function setLights(t, shot) {
@@ -747,7 +761,8 @@ export async function build(W, H) {
     bounce.intensity = shot === 'b3' ? .3 + .15 * gl : shot === 'b2' ? .35 : room ? .55 + .2 * gl : lerp(.15, .6, up);   // (B2/B3: low fill — he is a rim-lit silhouette against the lamp)
     spill.intensity = street ? lerp(1.4, 7, up) * fl : 0;
     moon.intensity = street ? .8 : .3; hemi.intensity = street ? .34 : .16; hemi.color.copy(col(street ? '#5d7d96' : '#7a6050')); hemi.groundColor.copy(col(street ? '#0c1014' : '#140e0a'));   // (#138: Matthew 25's night)   // (1.9 turned the guest's oatmeal robe white under the chalky lights)
-    doorCool.intensity = shot === 'b2' ? 1.2 : 0; doorCool.angle = .6; doorCool.target.position.set(0, 1.0, -2.6);   // the night through the door rims him from the front-left (cool on warm)
+    doorCool.intensity = shot === 'b2' ? 1.2 : shot === 'b3' ? .9 : 0; doorCool.angle = .6; doorCool.target.position.set(0, 1.0, -2.6);   // the night through the door rims him from the front-left (cool on warm)
+    zFill.intensity = (shot === 'b3' ? 1.15 : shot === 'b2' ? .6 : 0) * fl;   // (2026-12-05) his near side lit by the wall's bounce: not a black cut-out
     gRim.intensity = shot === 'b4' ? 7 : 0;
     zKey.intensity = shot === 'b2' ? 2.4 : shot === 'b3' ? 1.8 : shot === 'b4' ? 1.8 + 1.6 * ss(T.look[0], T.end, t) : 0;
     const fu = film.fogU; fu.uFogDensity.value = street ? .0017 : .0034; fu.uFogColor.value.copy(col(street ? '#0c1620' : '#1e140e', .55)); fu.uFogColorUp.value.copy(col(street ? '#08101a' : '#1e140e', .55));
@@ -802,7 +817,7 @@ export async function build(W, H) {
   function draw(ctx, t, B, shot = 'b1') {
     if (!T) T = beats(B);
     starDome2.scale.setScalar(.24); maskDome.scale.setScalar(.24);   // (this film's far plane is 400 m: the 1500 m domes shrunk inside it)
-    setState(t, shot); S.updateMatrixWorld(true); probeBodies(t, shot); starU.uT.value = t; starU.uMk.value = 0;
+    setState(t, shot); S.updateMatrixWorld(true); probeBodies(t, shot); starU.uT.value = t; starU.uMk.value = 0; skyNight(t, shot);
     if (!window.__NOREN) renderMask();
     renderAll(true);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(film.canvas, 0, 0, W, H);
@@ -826,7 +841,7 @@ export async function build(W, H) {
     // camera per 0.25 s: speed (m/s) and turn rate (deg/s) by central differences inside the shot; coins leaving per 0.25 s; motes lit
     for (let t = t0 + .125; t < t1; t += .25) { const shot = shotAt(t), a = CAM[shot](t - .05), b = CAM[shot](t + .05);
       const sp = a.p.distanceTo(b.p) / .1, da = a.l.clone().sub(a.p).normalize(), db = b.l.clone().sub(b.p).normalize(), tr = Math.acos(clamp(da.dot(db), -1, 1)) * 57.3 / .1;
-      const coins = COINS.filter(c => { const win = c.grp ? T.spill2 : T.spill1, ts = lerp(win[0], win[1], c.u); return ts >= t - .125 && ts < t + .125; }).length;
+      const coins = COINS.filter(c => { if (c.grp) return false; const ts = lerp(T.spill1[0], T.spill1[1], c.u); return ts >= t - .125 && ts < t + .125; }).length;
       cams.push({ t: +t.toFixed(3), shot, speed: +sp.toFixed(4), turn: +tr.toFixed(3), coinsPerS: coins * 4, motes: shot === 'b1' ? 0 : MOTES }); }
     return { joints: Object.fromEntries(Object.entries(maxd).map(([k, [m, t, j]]) => [k, { deg: +(m * 57.3).toFixed(2), t: +t.toFixed(3), j }])), cam: cams };
   }

@@ -1031,6 +1031,17 @@ export async function build(W, H, B) {
     R.setClearColor(0x000000, 1); R.clear(true, false, false); starDome2.position.copy(cam.position); starDome2.updateMatrixWorld(); R.render(starScene, cam);
     sctx.clearRect(0, 0, W, H); sctx.drawImage(film.canvas, 0, 0, W, H);
     R.autoClear = ac; R.setClearColor(oc, oa); R.shadowMap.enabled = se; for (const o of hid) o.visible = true; }
+  // the shooting stars (owner 2026-12-05 「별똥별 지나가는거 보이먄 좋겠어」; nocturne25.js's way, copied): thin and quick, in the star layer added
+  // after DOF, bloom and grade, hidden behind roofs by depth. [film s, shot, from, to] — the ends in that shot's screen (NDC, up = +1) at the
+  // start time, so each one is fixed in the sky. Two over c1's open sky, one over the alley's roofline late in c2 (its first half sees almost
+  // no sky); gouache-house.js has two in b1 — across the block about one every 5–15 s, never two at once.
+  const METEORS = [[B.Q19b + 2.6, 'c1', [-.88, .9], [-.3, .66]], [B.Q19b + 8.3, 'c1', [.3, .93], [-.38, .76]], [B.N35 + 3.3, 'c2', [.92, .93], [.22, .82]]];
+  const MDUR = .75, mCam = new THREE.PerspectiveCamera(40, W / H, .05, 3000);
+  function skyNight(t, shot) {
+    for (const [ts, sh, a, b] of METEORS) { if (sh !== shot || t < ts || t > ts + MDUR) continue; const c0 = camAt(sh, ts);
+      mCam.fov = c0.f; mCam.position.copy(c0.p); mCam.up.set(0, 1, 0); mCam.lookAt(c0.l); mCam.updateMatrixWorld(); mCam.updateProjectionMatrix();
+      const dir = s2 => V(s2[0], s2[1], .5).unproject(mCam).sub(mCam.position).normalize();
+      const u = (t - ts) / MDUR; starU.uMa.value.copy(dir(a)); starU.uMb.value.copy(dir(b)); starU.uMp.value = 1.1 * Math.min(1, u * 1.25); starU.uMk.value = Math.sin(Math.PI * clamp(u)); } }
 
   // ---------------------------------------------------------------- one frame
   const F_C = { c1: ['c1'], c2: ['c2'], c3: ['c3'], c4: ['c4'] };
@@ -1182,7 +1193,7 @@ export async function build(W, H, B) {
   // ---------------------------------------------------------------- draw
   function frame(t, shot) {
     setup(shot, t);
-    S.updateMatrixWorld(true); starU.uT.value = t; starU.uMk.value = 0;
+    S.updateMatrixWorld(true); starU.uT.value = t; starU.uMk.value = 0; skyNight(t, shot);
     if (!window.__NOREN) renderMask();
     const uG = 0;   // (10-4: no gouache development — a clean cut from gouache-house.js)
     renderAll(t, uG);

@@ -19,6 +19,8 @@
    자막은 본 영상이 얹는 자리를 보려고 시안에서만 얹음.
    node motion/render.mjs v --page films/kingdom/sample-r10-matt25.html   (→ motion/out/sample-r10-matt25-v.mp4) */
 const W = Pilot.W, H = Pilot.H, V = Pilot.ori === 'v', { ss } = Pilot;
+// (10-5 이어 붙이기 2단계, 관리자 #152: Q20b and N36c are no longer script lines, so this page — confirmed on the script before — no
+//  longer loads as is; the film draws Matthew 25 from film.html, which passes nocturne25.js synthetic Q20b/N36c slots inside N36.)
 const T0 = 1023.6, T1 = 1062.1;
 const IDS = ['N36', 'L13', 'Q20b', 'N36c', 'Q20'];
 let NC = null, B = null, TEXT = [];

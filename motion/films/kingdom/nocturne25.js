@@ -43,6 +43,9 @@ const bump = (a, b, x) => Math.sin(Math.PI * clamp((x - a) / (b - a)));
 const Q = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
 
 // ---------------------------------------------------------------- the one table: every visual time from the line times
+// 10-5 이어 붙이기 2단계 (관리자 #152/#153): Q20b and N36c are no longer script lines. Their doors (bread · a bowl of water · a stranger let
+// in) now play inside the N36 shot: film.html passes B.Q20b = N36 + 0.1 and B.N36c = Q20 − 0.3 (with their piece times), so shot B runs
+// N36 → Q20 and shot C (the lamp-bearers, the lights joining and rising) from just before Q20. Shot A is no longer used in the film.
 export function beats(B) {
   const pc = B.pc || {}, pq = (id, i, d) => (pc[id] && pc[id][i] != null ? pc[id][i] : d);
   const T = { a0: B.N36, b0: B.Q20b, c0: B.N36c, rise0: B.Q20, end: B.END };
@@ -760,7 +763,9 @@ export async function build(W, H, B) {
     R.autoClear = ac; R.setClearColor(oc, oa); R.shadowMap.enabled = se; for (const o of hid) o.visible = true; }
   starDome.onBeforeRender = (r, sc, c) => { starDome.position.setFromMatrixPosition(c.matrixWorld); starDome.updateMatrixWorld(); }; S.add(starDome);
   // the shooting stars (film s, the shot they cross, start/end in that shot's screen at their start time) — about one every 6–10 s, never two at once
-  const METEORS = [[1026.9, 'a', [-.45, .78], [.2, .55]], [1037.0, 'b', [.5, .9], [-.05, .78]], [1044.0, 'b', [-.3, .93], [.25, .84]], [1052.4, 'c', [.55, .82], [.05, .62]], [1059.6, 'c', [-.6, .88], [-.15, .7]]];
+  // (10-5: from each shot's start, no longer literal film seconds — the times moved with the script; B's two meteors now 2.9 and 6.3 s in,
+  //  C's 4.7 and 10.5 s in, still about one every 6–10 s, never two at once)
+  const METEORS = [[T.a0 + 3.3, 'a', [-.45, .78], [.2, .55]], [T.b0 + 2.9, 'b', [.5, .9], [-.05, .78]], [T.b0 + 6.3, 'b', [-.3, .93], [.25, .84]], [T.c0 + 4.7, 'c', [.55, .82], [.05, .62]], [T.c0 + 10.5, 'c', [-.6, .88], [-.15, .7]]];
   const MDUR = .75;
   function skyNight(t, shot) { starU.uT.value = t; starU.uMk.value = 0;
     for (const [ts, sh, a, b] of METEORS) { if (sh !== shot || t < ts || t > ts + MDUR) continue; const c0 = camAt(shot, ts);

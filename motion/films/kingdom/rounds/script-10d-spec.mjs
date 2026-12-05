@@ -65,6 +65,8 @@ const want = [...Object.keys(TEXT), ...Object.keys(SCREEN), ...Object.keys(SILEN
 const miss = want.filter(id => !seen.has(id)); if (miss.length) throw new Error('없는 id: ' + miss);
 const ids = rest.map(l => l.id), dup = ids.filter((x, i) => ids.indexOf(x) !== i); if (dup.length) throw new Error('같은 id: ' + dup);
 // 새 줄의 at은 앞 줄 + 0.1(임시) — script-retime이 다시 매긴다
-let prev = 0; for (const l of rest) { if (l.at == null) l.at = +(prev + .1).toFixed(1); prev = l.at; }
+// (moved lines too: script-retime sorts by `at`, so a moved line that keeps its old `at` would go back to its old place — 10-5 run 1
+//  put L14·Q21 before N36 again; every `at` is now made non-decreasing in the new order)
+let prev = 0; for (const l of rest) { if (l.at == null || l.at < prev) l.at = +(prev + .1).toFixed(1); prev = l.at; }
 writeFileSync(OUT, JSON.stringify({ ...s, lines: rest }, null, 1) + (raw.endsWith('\n') ? '\n' : ''));
 console.log('줄 ' + s.lines.length + ' → ' + rest.length + ' · 8부 끝: ' + rest.slice(rest.findIndex(l => l.id === 'N29')).map(l => l.id).join(' '));

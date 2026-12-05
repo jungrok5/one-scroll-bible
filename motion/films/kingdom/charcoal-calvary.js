@@ -267,10 +267,17 @@ export async function build(W, H) {
   // ================================================================ round 2: the close framings (b), (c), (e)
   // Their cameras: base frame px (the wide frame's coordinates, so the same crosses, ridge and pose) → screen, by scale k about
   // base point P landing on screen point S. One slow move each.
+  // The base points were authored in portrait px (x 540 = the middle cross, y 902.4 = the crest). xb/yb carry them relative to the
+  // crosses and the crest, so landscape (crest H*.56, gap 210*SC) frames the same thing; in portrait both are x*SC / y*SC exactly.
+  // (kingdom join 2026-12-05: with the raw numbers the landscape truck (c) looked at empty hill left of the crosses — Q131 showed no
+  //  crosses — and (e) put the middle cross big at the right edge; (e) now keeps the middle cross and its bar out of frame, and the
+//  landscape truck lands with the middle cross right of centre (.73W → .58W), never in the middle of the frame.)
+  const LANDC = W > H, xb = x => CR[1].x + (x - 540) * (CR[1].x - CR[0].x) / 150, yb = y => crest - (902.4 - y) * SC;
   function shotCam(t, id) {
-    if (id === 'b') { const e = sine((t - T.ab[0]) / (T.bc[1] - T.ab[0])); return { k: lerp(2.3, 2.55, e), P: [CR[1].x, 809 * SC], S: [W / 2, H * .42], k0: 2.3, shift: 0 }; }
-    if (id === 'c') { const e = sine((t - T.bc[0]) / (T.cd[1] - T.bc[0])), cx = lerp(420, 560, e) * SC; return { k: 2.6, P: [cx, 830 * SC], S: [W / 2, H * .4], k0: 2.6, shift: (cx - 420 * SC) * 2.6 }; }
-    const e = sine((t - T.de[0]) / (T.ef[1] - T.de[0])); return { k: lerp(4.5, 4.95, e), P: [CR[0].x, 837 * SC], S: [W * .62, H * .43], k0: 4.5, shift: 0 };
+    if (id === 'b') { const e = sine((t - T.ab[0]) / (T.bc[1] - T.ab[0])); return { k: lerp(2.3, 2.55, e), P: [CR[1].x, yb(809)], S: [W / 2, H * .42], k0: 2.3, shift: 0 }; }
+    if (id === 'c') { const e = sine((t - T.bc[0]) / (T.cd[1] - T.bc[0])), cx = xb(lerp(420, 560, e)); return { k: 2.6, P: [cx, yb(830)], S: [LANDC ? W * .6 : W / 2, H * .4], k0: 2.6, shift: (cx - xb(420)) * 2.6 }; }
+    const e = sine((t - T.de[0]) / (T.ef[1] - T.de[0])), k = lerp(4.5, 4.95, e), sx = LANDC ? Math.max(W * .62, W - (CR[1].x - CR[0].x - 52 * SC) * k) : W * .62;
+    return { k, P: [CR[0].x, yb(837)], S: [sx, H * .43], k0: 4.5, shift: 0 };
   }
   // fixed marks of the close framings, all in base px (fixed in the world: they move only with the camera → no flicker)
   const RID = []; for (let xx = 60; xx <= W - 60; xx += 3 * SC) RID.push([xx, Pp.ridgeY(xx)]);

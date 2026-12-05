@@ -416,7 +416,10 @@ export async function build(W, H, opt = {}) {
   // a soft bloom: the bright parts, blurred at quarter size, screened back
   function bloom(g, k, thr = 'brightness(.55) contrast(2.6)') { blx.setTransform(1, 0, 0, 1, 0, 0); blx.filter = `${thr} blur(7px)`; blx.clearRect(0, 0, bl.width, bl.height); blx.drawImage(off, 0, 0, bl.width, bl.height); blx.filter = 'none';
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'screen'; g.globalAlpha = k; g.imageSmoothingEnabled = true; g.drawImage(bl, 0, 0, VW, VH); g.restore(); }
-  function present(ctx) { const sc = Math.max(W / VW, H / VH), dw = VW * sc, dh = VH * sc; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(off, (W - dw) / 2, (H - dh) * (H > W ? .5 : .36), dw, dh); ctx.restore(); }
+  // landscape guard (10-5 이어 붙이기, 관리자 #153): the landscape crop of the portrait frame sat at .36 of the overhang, which cut Peter at the
+  // bottom of the alley and put N159 on his head; the alley alone crops lower (.53: his head at about a third, his body to the frame's foot).
+  // Portrait (H > W) is unchanged.
+  function present(ctx, scene) { const sc = Math.max(W / VW, H / VH), dw = VW * sc, dh = VH * sc; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(off, (W - dw) / 2, (H - dh) * (H > W ? .5 : scene === 'alley' ? .53 : .36), dw, dh); ctx.restore(); }
 
   // ============================================================== ROOM — test R-A (council 2026-11-28, test-brief.md §C): the door, then the hand and the rise in shadow
   // Shot 1 (r0 → p2, N111's first piece): the dark stone room from floor height (lens .5 m), 35° off the door's axis, the door on the left third.
@@ -1021,7 +1024,7 @@ export async function build(W, H, opt = {}) {
   function draw(ctx, scene, t, T) {
     if (scene === 'road') { roadFrame(ctx, t, T); return; }
     if (scene === 'room') roomFrame(t, T); else if (scene === 'alley') alleyFrame(t, T); else if (scene === 'ref') { o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.drawImage(refC, 0, 0); o.restore(); }
-    present(ctx); }
+    present(ctx, scene); }
   // measurement for the report: every .25 s camera speed (px/s on screen at the focus) and zoom rate (%/s), emission; joints per frame
   function measure(T, dt = 1 / 30) { const rows = [], J = {}; let mx = { v: 0, t: 0, who: '' };
     const sp = (f, t, w) => { const a = f(t, T), b = f(Math.min(t + dt, w[1] - 1e-3), T); return [+(Math.hypot(b[0] - a[0], b[1] - a[1]) * a[2] / dt).toFixed(1), +(Math.abs(Math.log(b[2] / a[2])) / dt * 100).toFixed(2)]; };

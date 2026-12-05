@@ -219,9 +219,15 @@ export async function build(W, H, TR) {
   const mixView = (A, Bv, k) => ({ s: Math.exp(lerp(Math.log(A.s), Math.log(Bv.s), k)), ax: lerp(A.ax, Bv.ax, k), ay: lerp(A.ay, Bv.ay, k), cx: lerp(A.cx, Bv.cx, k), cy: lerp(A.cy, Bv.cy, k) });
   const Mof = v => new DOMMatrix().translate(v.cx, v.cy).scale(v.s).translate(-v.ax, -v.ay);
   // close in (s ≥ 1) the frame stays on the cloth: its edges never come into view (blended in near s = 1, no jump)
-  const inCloth = v => { const w = ss(.95, 1.06, v.s); if (w <= 0) return v; const ax = clamp(v.ax, v.cx / v.s, CW - (W - v.cx) / v.s), ay = Math.max(v.ay, v.cy / v.s);
+  const inCloth = v => { const w = ss(.95, 1.06, v.s); if (w <= 0) return v; const ax = clamp(v.ax, v.cx / v.s, CW - (1080 - v.cx) / v.s), ay = Math.max(v.ay, v.cy / v.s);
     return { ...v, ax: lerp(v.ax, ax, w), ay: lerp(v.ay, ay, w) }; };
-  function view(t) {
+  // landscape guard (10-5 이어 붙이기, 관리자 #153 가로 본편): the play was framed for 1080×1920. In a wider frame the same view is
+  // scaled by W/1080 about its anchor and centred, so the cloth fills the width (the band around the anchor shows, as a landscape
+  // crop of the portrait frame); the tree's cloth camera takes the same view (TR.sil/TR.project), so the shadow tree stays locked.
+  // Portrait: LS = 1, unchanged.
+  const LS = W > H ? W / 1080 : 1, land = v => LS === 1 ? v : { s: v.s * LS, ax: v.ax, ay: v.ay, cx: W / 2 + (v.cx - 540) * LS, cy: H / 2 };
+  function view(t) { return land(view0(t)); }
+  function view0(t) {
     if (t < T.q9in[0] - .01) {   // the first play: theatre → cloth → the hand → the seed → back as the tree grows
       const sow = { s: 1.1, ax: 600, ay: 900, cx: 540, cy: 840 }, seed = { s: 1.95, ax: 540, ay: 1079, cx: 540, cy: 890 };
       let v = mixView(VW.theatre, VW.cloth, eio((t - T.ease[0]) / (T.ease[1] - T.ease[0])));

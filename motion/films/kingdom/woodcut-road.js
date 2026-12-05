@@ -66,8 +66,11 @@ export async function build(W, H) {
   let T = null, PLATE = null;
   const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   // the ridge (plate units = final frame units at the top of the block)
-  const ridgeY = x => { const i = clamp(Math.floor(x / 30), 0, RIDGE.length - 2), k = clamp((x - RIDGE[i][0]) / 30); const a = RIDGE[i][1], b = RIDGE[i + 1][1]; return lerp(a, b, k * k * (3 - 2 * k)) + 2.2 * Math.sin(x * .05) * 0; };
-  const CX = 540, FOOT = 1390;                         // the road meets the hill's foot here
+  // landscape guard (10-5 이어 붙이기, 관리자 #153 가로 본편): the plate was drawn for 1080 wide; in a wider frame every x of the
+  // composition moves by OX so the road, the sun and the ridge sit at the frame centre (portrait: OX = 0, unchanged)
+  const OX = W > H ? (W - 1080) / 2 : 0;
+  const ridgeY = x => { x -= OX; const i = clamp(Math.floor(x / 30), 0, RIDGE.length - 2), k = clamp((x - RIDGE[i][0]) / 30); const a = RIDGE[i][1], b = RIDGE[i + 1][1]; return lerp(a, b, k * k * (3 - 2 * k)) + 2.2 * Math.sin(x * .05) * 0; };
+  const CX = 540 + OX, FOOT = 1390;                         // the road meets the hill's foot here
   // the road: a centre line from the foot of the hill down to the bottom of the block, widening toward us (perspective)
   const roadX = y => CX + 70 * Math.sin((y - FOOT) / 520) * ss(FOOT, FOOT + 400, y) - 40 * Math.sin((y - FOOT) / 1300) + 30 * ss(2600, 3840, y) * Math.sin(y / 300);
   const roadW = y => lerp(19, 470, Math.pow(clamp((y - FOOT) / (HP - FOOT)), 1.25));
@@ -95,12 +98,12 @@ export async function build(W, H) {
         pl.cut(L, 3.2, { kind: 'k', t0: T.crest[0], dur: T.crest[1] - T.crest[0], chip: .12 }); pl.cut(R, 3.2, { kind: 'k', t0: T.crest[0] + .05, dur: T.crest[1] - T.crest[0], chip: .12 }); }
       // the sky: rays from behind the crest (just right of the middle — where He will stand), wide near it; a bright band low over the
       // crest (the charcoal's pale mist band); carved outward from the crest
-      const SX = 560, SY = 905;
+      const SX = 560 + OX, SY = 905;
       { const lines = [], n = 170, rj = P.rng(5512); for (let i = 0; i < n; i++) { const a = Math.PI + .02 + (Math.PI - .04) * (i + .5 + (rj() - .5) * 1.6) / n, r0 = 18 + rj() * 220, r1 = 300 + rj() * 1300, bend = (rj() - .5) * .00022, L = [];
           for (let r = r0; r < r1; r += 22) { const aa = a + bend * r; L.push([SX + Math.cos(aa) * r, SY + Math.sin(aa) * r]); } lines.push(L); }   // round 3: each ray its own angle, start, length and a slight curve
         pl.hatch(lines, { keep: (x, y) => !below(x, y) && y < SY + 4, kind: 'v', len: [20, 150], gap: [10, 110], thr: .15, wmin: 1.5, wmax: 10, gamma: 1.15, dur: .32,
           tone: (x, y) => { const d = Math.hypot(x - SX, (y - SY) * 1.25), band = Math.exp(-Math.max(0, ridgeY(x) - y) / 140); return clamp((Math.exp(-d / 430) * .9 + band * .62) * (.25 + 1.1 * P.fbm(x * .0045 + 2, y * .008))); },   // patchy, like a knife working the block
-          t0: (x, y, r) => T.sky[0] + Math.hypot(x - SX, y - SY) / 520 + r() * .3 + (y < 500 && Math.abs(x - 540) < 340 ? 1.3 : 0) }); }   // clear of the chapter title until it goes
+          t0: (x, y, r) => T.sky[0] + Math.hypot(x - SX, y - SY) / 520 + r() * .3 + (y < 500 && Math.abs(x - 540 - OX) < 340 ? 1.3 : 0) }); }   // clear of the chapter title until it goes
       // the glare band just over the crest: long horizontal U-cuts (so He reads dark against it), carved with the sky's first rays
       for (let k = 0; k < 9; k++) { const y = 870 - k * 13, x0 = 30 + 60 * hash(k), x1 = W - 30 - 60 * hash(k + 9); pl.cut([[x0, y + 3 * Math.sin(k)], [x1, y]], 7 - k * .55, { kind: 'u', chip: .06, t0: T.sky[0] + .2 + k * .12, dur: .9 }); }
       // the hill: mostly black wood (Kollwitz's mass); a broken rim of short knife cuts down its flanks, and a few contour cuts near the crest
@@ -219,7 +222,7 @@ export async function build(W, H) {
     if (t >= T.up[0]) { cy = lerp(bot, 1080, u1); z = lerp(1.05, 1.55, u1); }              // crane up to the hill, closing in on the path
     if (t >= T.out[0]) { cy = lerp(1080, 975, o1); z = lerp(1.55, 1.07, o1); }             // dolly out 5 s
     if (t >= T.out[1]) { const k = clamp((t - T.out[1]) / (T.end - T.out[1])), e = k * (2 - k); cy = lerp(975, 960, e); z = lerp(1.07, 1.0, e); }   // keeps widening (slowing) into the match frame
-    return { x: 540 + (roadX(cy) - 540) * .3 * ss(1500, 2200, cy), y: cy, z: Math.max(1, z) };   // exactly 540 at the match frame
+    return { x: 540 + OX + (roadX(cy) - 540 - OX) * .3 * ss(1500, 2200, cy), y: cy, z: Math.max(1, z) };   // exactly 540 at the match frame
   }
 
   // ---------------------------------------------------------------- the frame

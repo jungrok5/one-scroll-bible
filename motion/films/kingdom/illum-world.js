@@ -144,10 +144,14 @@ export function buildIllum(W, H, paint, B) {
   const zoomAt = t => { const k = clamp((t - T.push[0]) / (T.push[1] - T.push[0])), a = .18, v = 1 / (1 - a), e = k < a ? v * k * k / (2 * a) : k > 1 - a ? 1 - v * (1 - k) * (1 - k) / (2 * a) : v * (k - a / 2);
     return .64 * Math.pow(1 / .64, e); };   // log zoom: even apparent speed, eased ends
   const sOf = t => { if (t < T.open[0]) return zoomAt(t); const k = eio((t - T.open[0]) / (T.open[1] - T.open[0])); return Math.pow(2.3, k); };
-  const xf = (g, s) => { g.translate(540, C0[1] - DY); g.scale(s, s); g.translate(-C0[0], -C0[1]); };   // D → screen (zoom 1: y − DY)
+  // landscape guard (10-5 이어 붙이기, 관리자 #153 가로 본편): the page was framed for 1080×1920 — in a wider frame it was centred at
+  // x 540 and its top was cut. There it is scaled by H/1920 and centred (the whole page on the desk, candlelight round it), and the
+  // frame opens 3.2× further so the arch still passes the screen edges (sOfL). Portrait: LF = 1, unchanged.
+  const LF = W > H ? H / 1920 : 1, sOfL = t => LF === 1 ? sOf(t) : sOf(t) * LF * Math.pow(3.2, t < T.open[0] ? 0 : eio(clamp((t - T.open[0]) / (T.open[1] - T.open[0]))));
+  const xf = (g, s) => { if (LF === 1) g.translate(540, C0[1] - DY); else g.translate(W / 2, H / 2 - 37 * s); g.scale(s, s); g.translate(-C0[0], -C0[1]); };   // D → screen (zoom 1: y − DY)
   function lightK(t) { return .08 + .92 * ss(T.light[0], T.light[1], t); }
   function draw(ctx, t, draw3D) {
-    const s = sOf(t), dev = ss(T.dev[0], T.dev[1], t), open = clamp((t - T.open[0]) / (T.open[1] - T.open[0])), lk = lightK(t), fl = 1 + .035 * Math.sin(t * 6.1) * Math.sin(t * 2.3 + 1) + .02 * Math.sin(t * 13.7);
+    const s = sOfL(t), dev = ss(T.dev[0], T.dev[1], t), open = clamp((t - T.open[0]) / (T.open[1] - T.open[0])), lk = lightK(t), fl = 1 + .035 * Math.sin(t * 6.1) * Math.sin(t * 2.3 + 1) + .02 * Math.sin(t * 13.7);
     const glint = t >= T.glint[0] && t <= T.glint[1] ? (t - T.glint[0]) / (T.glint[1] - T.glint[0]) : -1;
     if (dev > 0 && draw3D) draw3D(ctx); else { ctx.fillStyle = '#060403'; ctx.fillRect(0, 0, W, H); }
     // the miniature (under the page; while the develop runs it dissolves into the world behind it)

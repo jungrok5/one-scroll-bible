@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>예수님이 가장 많이 하신 말은? — 하나님 나라</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@300;400;600;700&display=swap">
+<script type="importmap">{ "imports": { "three": "../lib3d/three.module.min.js" } }</script>
+</head>
+<body>
+<script src="../../pilot/lib.js"></script>
+<script src="../lib-film.js"></script>
+<script src="kit-oilpaint.js"></script>
+<script src="kit-puppet.js"></script>
+<script src="kit-woodcut-road.js"></script>
+<script src="kit-charcoal.js"></script>
+<script src="charcoal-cross.js"></script>
+<script src="kit-fresco.js"></script>
+<script src="tomb-christ.js"></script>
+<script src="kit-illuminated.js"></script>
+<script src="kit-lamplit.js"></script>
+<script src="lamp-scroll-end.js"></script>
+<script src="road-caesarea.js"></script>
+<script>
+/* 「kingdom」 — 예수님이 가장 많이 하신 말은? — 하나님 나라 (script.json dur 1130 s). 10-5 이어 붙이기 — 1단계(인벤토리 · 페이지 · 스틸),
+   2단계(관리자 #153 "싹 네 의견대로": 10d 원고 반영 · 편집표 앵커를 줄 id로 · 다시 맞춤(warp) · 빈 샷 · 가로 재구성).
+   One page, one timeline: every film second is drawn by the confirmed sample page that owns it, its pictures untouched.
+   - BLOCKS = the confirmed pages' picture code (each page's own scene table, dissolves and caption band), drawn at the page's own time.
+     The older pages (part1–part6b) were confirmed on rounds/script-7.json (= 0e3b56d6, dur 765): their line times (B, B.pc, …) are
+     computed from that script exactly as each page did, so every module draws the frames that were approved. The r10 pages were
+     confirmed on the current script.json and run on film time as they are.
+   - Re-fit (2단계): a block whose old line times no longer fit the narration is drawn at FILM time on a warped copy of the old script
+     (warpOld: every old line time mapped through a few anchors old → film; withScript swaps it in for modules that read window.Film):
+     each move keeps its own length, only its start follows the new lines — instead of speeding the clip up or slowing it down.
+     Used for part 1's sky (galilee, a second instance), the tent and the mustard tree, Calvary (the thieves) and the veil.
+   - CLIPS = the edit: film seconds ← block seconds (piecewise linear; slope 1 wherever possible). Every anchor is a line id ± offset
+     (A('N130', +1.3)), so a retime of script.json moves the edit with it. Overlapping clips dissolve through an
+     offscreen frame (as christ/film.html); otherwise the join is a cut. Every retime/slope ≠ 1 is listed in
+     rounds/r10-pilot/join-inventory.md for the owner.
+   - TEXT = captions/quotes/labels/chapters from the CURRENT script.json with the sample pages' rules (each line from its `at` to the next
+     voiced line; a label rides with its quote; the clamp at each chapter), drawn with lib-film exactly as the pages do.
+   - Modules load lazily (window.__prepare(t), awaited by render.mjs before every frame/still) and an LRU keeps the live WebGL contexts
+     under the browser's per-page limit (contexts of the least recently used modules are released, the module is rebuilt when needed).
+   Every frame is a function of t only (the renderer's 4 workers each take a contiguous chunk).
+   node motion/render.mjs h --page films/kingdom/film.html --stills 10,250     (landscape = the main film, 관리자 2026-12-05)
+   node motion/render.mjs v --page films/kingdom/film.html --stills 10,250 */
+const { clamp, lerp, ss, eo, eio, win, canvas } = Pilot;
+const W = Pilot.W, H = Pilot.H, V = Pilot.ori === 'v', LAND = W > H, DUR = 1130;   // DUR = script.json dur (checked at setup)
+const hasF = n => typeof window[n] === 'function';
+
+// ---------------------------------------------------------------- the old script (rounds/script-7.json) for the older pages
+let OLD = null, OLDL = null, CURS = null, CURL = null;
+const getJSON = p => new Promise((ok, no) => { const x = new XMLHttpRequest(); x.open('GET', p); x.onload = () => { try { ok(JSON.parse(x.responseText)); } catch (e) { no(e); } }; x.onerror = no; x.send(); });
+// charcoal-calvary.js piece() and prayer-room.js beatsPart1() read window.Film: while an older block draws, Film sees the old script
+function withOld(fn) { const l = Film.lines, s = Film.script; Film.lines = OLDL; Film.script = OLD; try { return fn(); } finally { Film.lines = l; Film.script = s; } }
+const OB = ids => Object.fromEntries(ids.map(id => { if (!OLDL[id]) throw new Error('old script has no ' + id); return [id, OLDL[id].at]; }));
+// an older page's caption windows on the old script (its buildText: to the next voiced line, clamped to the page's T1)
+function oldText(T0, T1) {
+  const L = OLD.lines, spoken = l => (l.kind === 'narr' || l.kind === 'quote') && l.voice !== null, V2 = L.filter(spoken).sort((a, b) => a.at - b.at), next = l => V2.find(x => x.at > l.at + .01), o = {};
+  for (const l of L) { if (l.at < T0 - .01 || l.at >= T1 || !spoken(l)) continue; const n = next(l); o[l.id] = [l.at, Math.min((n?.at ?? T1) - (l.kind === 'quote' ? .1 : .25), T1 - .25)]; }
+  return o;
+}
+const opieces = (id, a, b) => Film.pieces(OLDL[id].text, a, b);
+const oldPC = (T0, T1) => { const w = oldText(T0, T1), pc = {}; for (const [id, [a, b]] of Object.entries(w)) pc[id] = opieces(id, a, b).map(p => p[1]); return pc; };
+// the current script's caption window of a line (sample pages' rule) and its piece times
+const cur = id => { if (!Film.lines[id]) throw new Error('script has no line ' + id); return Film.lines[id].at; };
+const A = (id, d = 0) => cur(id) + d;   // an edit anchor: line id ± s
+// a warped copy of the old script (see the header): anchors [[old s, film s], …] piecewise linear (slope 1 outside them), over = {id: film s}
+// for lines placed by hand, extra = lines added so a caption window (and so a piece time) ends where the current narration's does
+function warpOld(an, over = {}, extra = []) {
+  const n = an.length, f = x => { if (x <= an[0][0]) return x - an[0][0] + an[0][1]; for (let i = 0; i < n - 1; i++) if (x <= an[i + 1][0]) return an[i][1] + (an[i + 1][1] - an[i][1]) * (x - an[i][0]) / (an[i + 1][0] - an[i][0]); return x - an[n - 1][0] + an[n - 1][1]; };
+  const lines = OLD.lines.map(l => ({ ...l, at: over[l.id] != null ? over[l.id] : f(l.at) })).concat(extra.map(l => ({ kind: 'narr', ...l }))).sort((a, b) => a.at - b.at);
+  const L = {}; for (const l of lines) L[l.id] = l; return { S: { ...OLD, lines }, L, f };
+}
+function withScript(w, fn) { const l = Film.lines, s = Film.script; Film.lines = w.L; Film.script = w.S; try { return fn(); } finally { Film.lines = l; Film.script = s; } }
+const WB = (w, ids) => Object.fromEntries(ids.map(id => { if (!w.L[id]) throw new Error('warped script has no ' + id); return [id, w.L[id].at]; }));
+function wText(w, T0, T1) { const L = w.S.lines, spoken = l => (l.kind === 'narr' || l.kind === 'quote') && l.voice !== null, V2 = L.filter(spoken).sort((a, b) => a.at - b.at), next = l => V2.find(x => x.at > l.at + .01), o = {};
+  for (const l of L) { if (l.at < T0 - .01 || l.at >= T1 || !spoken(l)) continue; const n = next(l); o[l.id] = [l.at, Math.min((n?.at ?? T1) - (l.kind === 'quote' ? .1 : .25), T1 - .25)]; }
+  return o; }
+const wPC = (w, T0, T1) => { const o = wText(w, T0, T1), pc = {}; for (const [id, [a, b]] of Object.entries(o)) pc[id] = Film.pieces(w.L[id].text, a, b).map(p => p[1]); return pc; };
+
+// ---------------------------------------------------------------- shared drawing helpers (from the sample pages)
+let AUX = null, AUXX = null, XL = null, XLX = null;
+function band(ctx, k = 1, rgb = '10,8,10') { if (k <= 0) return; const y0 = Film.SAFE() - (V ? 190 : 80), g = ctx.createLinearGradient(0, y0, 0, H); g.addColorStop(0, `rgba(${rgb},0)`); g.addColorStop(.35, `rgba(${rgb},${.5 * k})`); g.addColorStop(.7, `rgba(${rgb},${.62 * k})`); g.addColorStop(1, `rgba(${rgb},${.66 * k})`); ctx.fillStyle = g; ctx.fillRect(0, y0, W, H - y0); }
+// a picture not there yet (a GAP in the edit, or a module still loading): a slow warm dark with a drifting light, never black (christ/film.html todo)
+function todo(ctx, t) { const g = ctx.createRadialGradient(W * (.5 + .1 * Math.sin(t * .3)), H * .35, 0, W * .5, H * .35, Math.max(W, H) * .8);
+  g.addColorStop(0, 'rgb(70,52,34)'); g.addColorStop(1, 'rgb(10,8,8)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+// a dissolve inside a block (the sample pages' draw(): the later scene over the earlier one through an offscreen frame)
+function overlay(ctx, k, fn) { if (!AUX) { AUX = canvas(W, H); AUXX = AUX.getContext('2d'); }
+  AUXX.setTransform(1, 0, 0, 1, 0, 0); AUXX.globalAlpha = 1; AUXX.globalCompositeOperation = 'source-over'; AUXX.save(); fn(AUXX); AUXX.restore();
+  ctx.save(); ctx.globalAlpha = k; ctx.drawImage(AUX, 0, 0); ctx.restore(); }
+
+// the prayer room in landscape (관리자 #153, 1단계 스틸: a big grey wall and one small figure read empty in 16:9): the same push-in at the
+// start (N100) and at the end (N30–E1) so the first and last compositions stay a matched pair — 1.18× toward the man and the window light,
+// keeping the window's edge at left and the dark floor for the captions. Portrait is unchanged.
+const ROOMZ = 1.18, ROOMF = [.45, .5];
+let RZ = null, RZX = null;
+function roomZ(ctx, fn) { if (!LAND) return fn(ctx); if (!RZ) { RZ = canvas(W, H); RZX = RZ.getContext('2d'); }
+  RZX.setTransform(1, 0, 0, 1, 0, 0); RZX.globalAlpha = 1; RZX.globalCompositeOperation = 'source-over'; RZX.fillStyle = '#000'; RZX.fillRect(0, 0, W, H); RZX.save(); fn(RZX); RZX.restore();
+  const sw = W / ROOMZ, sh = H / ROOMZ, sx = ROOMF[0] * W * (1 - 1 / ROOMZ), sy = ROOMF[1] * H * (1 - 1 / ROOMZ);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(RZ, sx, sy, sw, sh, 0, 0, W, H); ctx.restore(); }
+
+// ---------------------------------------------------------------- modules: lazy, with an LRU over WebGL contexts
+const MAXGL = 12;   // Chrome allows ~16 live WebGL contexts per page; jericho3d / tree3d make two each
+let OWNER = null;
+{ const gc = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (type, ...a) { const c = gc.call(this, type, ...a); if (c && OWNER && /webgl/i.test(type) && !this.__glOwner) { this.__glOwner = OWNER.key; OWNER.gl.push(c); } return c; }; }
+const MODS = {};
+let CLOCK = 0;
+function mod(key, load, deps = []) { MODS[key] = { key, load, deps, inst: null, ready: null, gl: [], used: 0, ms: 0 }; }
+async function ensure(key) {
+  const m = MODS[key]; m.used = ++CLOCK;
+  for (const d of m.deps) await ensure(d);
+  if (m.inst) return m.inst;
+  if (!m.ready) m.ready = (async () => { const t0 = performance.now(), prev = OWNER; OWNER = m;
+    try { m.inst = await m.load(); } catch (e) { console.warn('module not built', key, e); m.inst = { failed: true, err: String(e) }; } finally { OWNER = prev; }
+    m.ms = performance.now() - t0; LOADLOG.push([key, Math.round(m.ms), m.gl.length]); return m.inst; })();
+  return m.ready;
+}
+const LOADLOG = [];
+const liveGL = () => Object.values(MODS).reduce((s, m) => s + (m.inst ? m.gl.length : 0), 0);
+function evict(keep) {
+  const need = new Set(); const add = k => { if (need.has(k)) return; need.add(k); MODS[k].deps.forEach(add); }; keep.forEach(add);
+  const cand = Object.values(MODS).filter(m => m.inst && m.gl.length && !need.has(m.key) && !m.pin).sort((a, b) => a.used - b.used);
+  while (liveGL() > MAXGL && cand.length) { const m = cand.shift();
+    for (const g of m.gl) { try { const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) {} }
+    m.gl = []; m.inst = null; m.ready = null; LOADLOG.push([m.key, 'evicted']); }
+}
+const I = key => { const m = MODS[key]; if (!m || !m.inst || m.inst.failed) return null; m.used = ++CLOCK; return m.inst; };
+
+// ---------------------------------------------------------------- the blocks (one per confirmed page; t = that page's own time)
+const BL = {};
+let B1, RB1, B1W, B2, B3A, B3B, B4W, SC4W, W4, B5, BWD, W5, B5CW, B6A, B6B, RT6, TP5D = 0, TEND = 646, TB_L1, TB_L2, BCAES, BZAC, ZSC, TJ, TBJ, TBR, OFFR = 14.0, TBS, TBP, B25, S25;
+
+// part 1 (sample-part1.html, old 0–110): galilee 0–66.8 · room 66.8–90.3 (match cut) — only these two are used here
+BL.P1 = { old: true, mods: ['gal', 'room1'], draw(ctx, t) { const name = t < 66.8 ? 'galilee' : 'room';
+  if (name === 'galilee') { const G = I('gal'); if (G) G.draw(ctx, t, B1); else todo(ctx, t); }
+  else { const R = I('room1'); if (R) roomZ(ctx, c => R.draw(c, t, RB1)); else todo(ctx, t); }
+  return { k: name === 'galilee' ? 1 : .8 }; } };
+// part 1's sky on the current lines (re-fit, 2단계): a second galilee instance whose beats come from B1W (T1 → the sky → N09c), drawn at
+// film time — the crane, the cloud and the tilt keep their own lengths (1단계 played old 46.0–55.2 at 2.7× here)
+BL.P1W = { mods: ['galw'], draw(ctx, t) { const G = I('galw'); if (G) G.draw(ctx, t, B1W); else todo(ctx, t); return { k: 1 }; } };
+// N173 → the hillside (Q140, new shot): the hill of part 1's S2 (old 14.6–18, never shown in this film), the lamp's gold running over the
+// crowd on it — the flock of 벧전 5:2 is the people (a warm front from the left, then a warm grade that stays)
+BL.HILL = { old: true, mods: ['gal'], draw(ctx, t) { const G = I('gal'); if (!G) { todo(ctx, t); return { k: 1 }; } G.draw(ctx, t, B1);
+  const fr = clamp((t - 14.4) / 2.6), gk = ss(14.2, 15.4, t);
+  if (gk > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; const x = lerp(-.3, 1.3, eio(fr)) * W, g = ctx.createLinearGradient(x - W * .45, 0, x + W * .1, 0);
+    g.addColorStop(0, `rgba(255,214,140,${.16 * gk})`); g.addColorStop(.8, `rgba(255,222,160,${.34 * gk * (1 - fr * .5)})`); g.addColorStop(1, 'rgba(255,222,160,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = `rgba(255,196,110,${.35 * gk})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  return { k: 1 }; } };
+// part 2 (sample-part2.html, old 110–237.6): glass · village · room · glass
+const SC2 = [[110.0, 142.8, 'glass'], [142.3, 170.2, 'village'], [169.9, 216.5, 'room'], [215.3, 237.6, 'glass']];
+function scene2(ctx, t, name) { const M = I({ glass: 'glass', village: 'village', room: 'roof' }[name]); if (M) return M.draw(ctx, t, B2); todo(ctx, t); }
+BL.P2 = { old: true, mods: ['glass', 'village', 'roof'], draw(ctx, t) { const on = SC2.filter(([a, b]) => t >= a && t < b); if (!on.length) on.push(t < 110 ? SC2[0] : SC2[3]);
+  ctx.save(); scene2(ctx, t, on[0][2]); ctx.restore();
+  if (on.length > 1) { const [a, b, name] = on[1], k = name === 'glass' || on[0][2] === 'glass' ? ss(a, on[0][1], t) : ss(a, b, t); overlay(ctx, k, c => scene2(c, t, name)); }
+  const BK = { glass: .9, village: 1, room: .72 }, last = on[on.length - 1], bk = on.length > 1 ? lerp(BK[on[0][2]], BK[last[2]], ss(last[0], last[1], t)) : BK[on[0][2]];
+  const G = I('glass'); return { k: bk * (1 - (G && G.whiteK ? G.whiteK(t) : 0)) }; } };
+// part 3a (sample-part3a.html, old 237.6–288.3): one 3D world (column, baskets, field, mountain) + the Doré engraving over the mountain
+BL.P3A = { old: true, mods: ['crowd'], draw(ctx, t) { const M = I('crowd'); if (!M) { todo(ctx, t); return { k: 1 }; }
+  const CE = M.CE, ENG = M.ENG; ctx.save(); CE.draw(ctx, t); ctx.restore();
+  let ek = 0; const Tb = CE.beats(); ek = ss(Tb.etch[0] - .05, Tb.etch[0] + .05, t); if (ek > 0) { const m = CE.marks(); ENG.draw(ctx, 1, { t, t0: Tb.etch[0], xs: m.xs, hy: m.hy }); }
+  return { k: 1 - .35 * ek }; } };
+// part 3b (sample-part3b.html, old 288.3–317.1): the praetorium at dawn
+BL.P3B = { old: true, mods: ['praet'], draw(ctx, t) { const M = I('praet'); if (M) { ctx.save(); M.draw(ctx, t, B3B); ctx.restore(); } else todo(ctx, t); return { k: .42 }; } };
+// part 4a (sample-part4a.html): wall → tent (the one page dissolve) → develop → tree, re-fit (2단계) on W4: the page's scene table and
+// every module beat from the warped lines, drawn at film time (1단계: 1.43× through the tent, 1.79× through the seed and the tree)
+const BK4 = { wall: .85, tent: 1, develop: .9, tree: .8 };
+function scene4(ctx, t, name) { const M = I('tent'); if (name === 'wall') { if (M) return M.WALL.draw(ctx, t, B4W); return todo(ctx, t); } if (M) return M.PT.draw(ctx, t, B4W); todo(ctx, t); }
+BL.P4A = { w: () => W4, mods: ['tent'], draw(ctx, t) { const SC4 = SC4W, on = SC4.filter(([a, b]) => t >= a && t < b); if (!on.length) on.push(SC4[SC4.length - 1]);
+  ctx.save(); scene4(ctx, t, on[0][2]); ctx.restore();
+  if (on.length > 1 && on[0][2] === 'wall') { const [a, , name] = on[1], k = ss(a, on[0][1], t); overlay(ctx, k, c => scene4(c, t, name)); }
+  const last = on[on.length - 1]; return { k: on.length > 1 ? lerp(BK4[on[0][2]], BK4[last[2]], ss(last[0], on[0][1], t)) : BK4[on[0][2]] }; } };
+// part 5a (sample-part5a.html, old 390.7–434.7): the pastel children
+BL.PASTEL = { old: true, mods: ['pastel'], draw(ctx, t) { const M = I('pastel'); if (M) { ctx.save(); M.draw(ctx, t, B5); ctx.restore(); } else todo(ctx, t); return { k: .9 }; } };
+// part 5a's woodcut (old 434.7–482.8) on a B made from the CURRENT times (the module's own retime path: every beat comes from B)
+BL.WOOD = { mods: ['wood'], draw(ctx, t) { const M = I('wood'); if (M) { ctx.save(); M.draw(ctx, t, BWD); ctx.restore(); } else todo(ctx, t); return { k: .55 }; } };
+// part 5c (sample-part5c.html): charcoal Calvary, re-fit (2단계) on W5 — N152's slot (the side crosses come back) carries Q131 (막 15:27),
+// the thief's look and bow follow N25/N25d (1단계: 1.4×); the veil on the same lines (1단계: its last 13.5 s at 0.71)
+BL.P5C = { w: () => W5, mods: ['calv'], draw(ctx, t) { const M = I('calv'); if (M) M.draw(ctx, t, B5CW); else todo(ctx, t); return { k: 1 }; } };
+BL.VEIL = { w: () => W5, mods: ['veil'], draw(ctx, t) { const M = I('veil'); if (M) M.draw(ctx, t, B5CW, { prev: charcoalCross.prev(B5CW) }); else todo(ctx, t); return { k: 1 }; } };
+// part 5d (sample-part5d.html, old 620.5–632.4): the empty tomb from inside, block time 620.5 + (film − C15), slope 1 to the alley (TEND).
+// 2단계 (관리자 #153 "빈 무덤에 진짜 움직임"; 1단계 was 19 s at slope 0.13): after the pour the push goes on, slowly, toward and into
+// the opening (zx 1 → 1.6 by the cut, one eased move that never rests), the dawn beyond the door keeps growing into it, the linen on
+// the bench catches the light (a warm glint that swells), and the door's light fills the frame only in the last two seconds.
+const ZX = t => (1 + .08 * clamp((t - 620.5) / 11.4)) * (1 + .5 * (p => p * p * (3 - 2 * p))(clamp((t - 627.6) / (TEND - 627.6))));
+function doorRect(TD, t) { const [d0, d1] = TD.tb.door, k = eio(clamp((t - 620.5) / 11.9)), z = (1 + .055 * k) * ZX(t), dcx = (d0[0] + d1[0]) / 2, dcy = (d0[1] + d1[1]) / 2;
+  const dx = lerp(8, -6, k), dy = lerp(4, -2, k), S = (x, y) => [z * (x - dcx) + dcx + dx, z * (y - dcy) + dcy + dy];
+  const a = S(Math.min(d0[0], d1[0]), Math.min(d0[1], d1[1])), b = S(Math.max(d0[0], d1[0]), Math.max(d0[1], d1[1])); return { r: [a[0], a[1], b[0], b[1]], S }; }
+function tomb(ctx, t, TD) { const TP = TP5D, E = TEND;
+  const rise = .32 * ss(620.6, 622.4, t) + .2 * clamp((t - 622.4) / (TP - 622.4)) + .48 * ss(TP - .3, TP + 1.7, t), grow = ss(TP + 1.8, 632.4, t), k = eio(clamp((t - 620.5) / 11.9));
+  tombChrist(ctx, 0, 'tomb', { rise, grow, pour: t - TP, k, zx: ZX(t) });
+  { const lf = 1 - ss(TP, TP + 2, t); if (lf > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(78,84,104,${.32 * lf})`; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
+  const D = doorRect(TD, t), R = D.r;
+  const mk = eio(clamp((t - 620.5) / 1.3)), up = ss(620.5, 621.9, t);
+  if (up < 1) { ctx.fillStyle = `rgba(6,4,3,${.5 * (1 - up)})`; ctx.fillRect(0, 0, W, H); }
+  if (mk < 1) { const vr = [W * .3, H * .155, W * .7, H * .69], q = vr.map((v, i) => lerp(v, R[i], mk)), a = (1 - mk) * (1 - mk * .3);
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.filter = `blur(${(10 + 22 * mk).toFixed(0)}px)`;
+    ctx.fillStyle = `rgba(255,246,222,${.95 * a})`; ctx.fillRect(q[0], q[1], q[2] - q[0], q[3] - q[1]);
+    ctx.fillStyle = `rgba(255,236,200,${.45 * a})`; ctx.fillRect(q[0] - W * .05, q[1] - H * .025, q[2] - q[0] + W * .1, q[3] - q[1] + H * .05); ctx.restore(); }
+  const cx = (R[0] + R[2]) / 2, cy = (R[1] + R[3]) / 2, dh = R[3] - R[1];
+  // the dawn grows into the opening (from 631.5 to the cut), breathing a little
+  { const dk = ss(631.0, E - .5, t) * (1 + .04 * Math.sin(t * 1.3)); if (dk > 0) { const rr = dh * (.9 + .9 * dk), g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rr);
+      g.addColorStop(0, `rgba(255,236,200,${.42 * dk})`); g.addColorStop(.5, `rgba(255,214,160,${.2 * dk})`); g.addColorStop(1, 'rgba(255,200,140,0)');
+      ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = g; ctx.fillRect(cx - rr, cy - rr, 2 * rr, 2 * rr); ctx.restore(); } }
+  // the linen on the bench catches the light: a slow warm glint that travels along it and swells
+  { const L = TD.tb.linen, lk = ss(629.5, 634, t) * (1 - .3 * ss(E - 3, E - 1, t)); if (L && lk > 0) { const [lx, ly] = D.S(L[0], L[1]), z = (1 + .055 * k) * ZX(t), sw = Math.sin((t - 629.5) * .45);
+      ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.translate(lx + sw * 26 * z, ly); ctx.scale(2.4, 1); const rr = 70 * z, g = ctx.createRadialGradient(0, 0, 0, 0, 0, rr);
+      g.addColorStop(0, `rgba(255,240,214,${.32 * lk})`); g.addColorStop(.45, `rgba(255,224,180,${.14 * lk})`); g.addColorStop(1, 'rgba(255,214,170,0)'); ctx.fillStyle = g; ctx.fillRect(-rr, -rr, 2 * rr, 2 * rr); ctx.restore(); } }
+  const fill = ss(E - 2.2, E - .3, t); if (fill > 0) { const rr = dh * (.75 + .6 * fill), g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rr);
+    g.addColorStop(0, `rgba(255,242,216,${.95 * fill})`); g.addColorStop(.5, `rgba(255,228,184,${.6 * fill})`); g.addColorStop(1, 'rgba(255,214,160,0)'); ctx.fillStyle = g; ctx.fillRect(cx - rr, cy - rr, 2 * rr, 2 * rr); }
+}
+BL.P5D = { old: true, mods: ['tomb'], draw(ctx, t) { const TD = I('tomb'); if (TD) { ctx.save(); tomb(ctx, t, TD); ctx.restore(); } else todo(ctx, t); return { k: 1 }; } };
+// part 6a (sample-part6a.html, old 655.4–700.3): the Mount of Olives → crane up → the night earth
+BL.P6A = { old: true, mods: ['olivet'], draw(ctx, t) { const M = I('olivet'); if (M) { ctx.save(); M.draw(ctx, t, B6A); ctx.restore(); } else todo(ctx, t); return { k: 1 }; } };
+// part 6b (sample-part6b.html, old 700.3–765): illuminated page → gold world → the prayer room → the lamp and scroll (end card)
+const SC6 = [[700.3, 717.7, 'illum'], [717.7, 737.95, 'world'], [737.2, 760.6, 'room'], [759.6, 765.0, 'end']];
+function world6(ctx, t, GW) { GW.draw(ctx, t);
+  const gk = ss(GW.T.glow[0], GW.T.e + .4, t); if (gk > 0) { const [x, y] = GW.windowScreen(t); ctx.save(); ctx.globalCompositeOperation = 'screen';
+    ctx.translate(x, y); ctx.scale(.4, 1); const R = lerp(140, 520, gk), g = ctx.createRadialGradient(0, 0, 0, 0, 0, R); g.addColorStop(0, `rgba(255,236,196,${.85 * gk})`); g.addColorStop(.4, `rgba(255,214,150,${.4 * gk})`); g.addColorStop(1, 'rgba(255,200,130,0)'); ctx.fillStyle = g; ctx.fillRect(-R, -R, 2 * R, 2 * R); ctx.restore(); } }
+function scene6(ctx, t, name) { const G = I('gw');
+  if (name === 'illum') { if (G) return G.IW.draw(ctx, t, c => G.GW.draw(c, t)); return todo(ctx, t); }
+  if (name === 'world') { if (G) return world6(ctx, t, G.GW); return todo(ctx, t); }
+  if (name === 'room') { const R = I('room6'); if (R) return roomZ(ctx, c => R.draw(c, t, RT6)); return todo(ctx, t); }
+  if (name === 'end') { if (I('scroll')) return scrollEnd(ctx, t - 759.6); return todo(ctx, t); } }
+BL.P6B = { old: true, mods: ['gw', 'room6', 'scroll'], draw(ctx, t) { const on = SC6.filter(([a, b]) => t >= a && t < b); if (!on.length) on.push(SC6[SC6.length - 1]);
+  ctx.save(); scene6(ctx, t, on[0][2]); ctx.restore();
+  if (on.length > 1) { const [a, , name] = on[1], k = ss(a, on[0][1], t); overlay(ctx, k, c => scene6(c, t, name)); }
+  { const rw = ss(737.2, 737.95, t) * (1 - ss(759.6, 760.6, t)); if (rw > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(255,234,204,${.08 * rw})`; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
+  const BK = { illum: .9, world: 1, room: .75, end: 0 }, last = on[on.length - 1], bk0 = on.length > 1 ? lerp(BK[on[0][2]], BK[last[2]], ss(last[0], on[0][1], t)) : BK[on[0][2]];
+  return { k: bk0 * (1 - ss(B6B.E1, B6B.E1 + 1.5, t)) }; } };
+
+// r10 pages (current script, film time)
+BL.LAKE1 = { mods: ['lake'], draw(ctx, t) { const M = I('lake'); if (M) M.draw(ctx, t, TB_L1); else todo(ctx, t); return { k: 1 }; } };
+// part 7's lake: Q119 (Peter's answer) rides b7's own head-lift and sunrise at N167; after N168, the unread Q132 (눅 22:32): the lamp of
+// that night lies over the two on the shore for a moment (a cool night wash and one small warm flame, then gone before C5)
+BL.LAKE2 = { mods: ['lake'], draw(ctx, t) { const M = I('lake'); if (M) M.draw(ctx, t, TB_L2); else todo(ctx, t);
+  const a = A('L110') - .5, b = A('C5'), k = ss(a, a + 1.1, t) * (1 - ss(b - 1.0, b - .15, t)); if (k > 0) {
+    ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(${lerp(255, 92, k) | 0},${lerp(255, 104, k) | 0},${lerp(255, 158, k) | 0},1)`; ctx.globalAlpha = .7; ctx.fillRect(0, 0, W, H); ctx.restore();
+    // the lamp of that night between the two figures at chest height (not in the sky: at .44W/.4H it read as a second sun)
+    const x = W * (V ? .245 : .392), y = H * (V ? .585 : .55), fl = 1 + .06 * Math.sin(t * 9.3) + .04 * Math.sin(t * 23.1), r = Math.min(W, H) * .3;
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; let g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,200,120,${.42 * k * fl})`); g.addColorStop(.3, `rgba(255,170,90,${.16 * k})`); g.addColorStop(1, 'rgba(255,150,70,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); const fh = Math.min(W, H) * .028 * fl; g = ctx.createRadialGradient(x, y - fh * .4, 0, x, y - fh * .4, fh * 1.6); g.addColorStop(0, `rgba(255,248,226,${.9 * k})`); g.addColorStop(.4, `rgba(255,196,110,${.55 * k})`); g.addColorStop(1, 'rgba(255,150,60,0)');
+    ctx.fillStyle = g; ctx.fillRect(x - fh * 2, y - fh * 2.4, fh * 4, fh * 4); ctx.restore(); }
+  return { k: 1 }; } };
+BL.CAES = { mods: ['caes'], draw(ctx, t) { t = Math.min(t, A('N126') - .001); if (I('caes')) { ctx.save(); roadCaesarea(ctx, t, BCAES); ctx.restore(); } else todo(ctx, t); return { k: .42 }; } };
+BL.ZAC = { mods: ['zac'], draw(ctx, t) { t = Math.min(t, A('N133') - .001); const M = I('zac'); if (!M) { todo(ctx, t); return { k: 1 }; }
+  const name = (ZSC.find(([a, b]) => t >= a && t < b) || ZSC[ZSC.length - 1])[2]; ctx.save();
+  if (name === 'wj') M.WJ.draw(ctx, t, TJ); else if (name[0] === 'b') M.GH.draw(ctx, t, BZAC, name); else M.NC.draw(ctx, t, name);
+  ctx.restore(); return { k: 1 }; } };
+// N173 (new shot, 2단계): lamp-scroll-end.js 'bread' — under the same lamp a flat loaf already broken, one hand gives its half into another's
+// open palm (u = film − N173). (nocturne3d's unused bread close-up 'cb' was tried first: its hands read as a mannequin's — not used.)
+BL.BREAD = { mods: ['scroll'], draw(ctx, u) { if (I('scroll')) window.__LampScrollEnd.scene(ctx, u, 'bread'); else todo(ctx, u); return { k: .85 }; } };
+// N174 · L15 · Q140 (new shot, 2단계): lamp-scroll-end.js 'pen' — the old hand writing under the lamp, the far lake in the window, the
+// line waking to gold and its light swelling (u = film − (N174 − 0.6))
+BL.PEN = { mods: ['scroll'], draw(ctx, u) { if (I('scroll')) window.__LampScrollEnd.scene(ctx, u, 'pen'); else todo(ctx, u); return { k: .85 }; } };
+BL.JER = { mods: ['jer'], draw(ctx, t) { t = Math.min(t, A('C13') - .001); const M = I('jer'); if (M) M.draw(ctx, t, TBJ); else todo(ctx, t); return { k: TBJ && t < TBJ.cuts[1] ? 1.3 : 1, rgb: '12,8,10' }; } };
+BL.ROOST = { mods: ['roost'], draw(ctx, t) { const tb = Math.min(t - OFFR, A('C14') - OFFR - .001), M = I('roost'); if (M) M.draw(ctx, tb, TBR); else todo(ctx, t); return { k: 1, rgb: '6,6,6' }; } };
+const SHW = {};   // short-scenes windows in film seconds
+BL.SHORTS = { mods: ['shorts'], draw(ctx, t) { const name = Object.keys(SHW).find(n => t >= SHW[n][0] - .5 && t < SHW[n][1] + .5) || 'room', [a, b] = SHW[name], tt = clamp(t, a, b - .001), M = I('shorts');
+  if (!M) { todo(ctx, t); return { k: 1 }; } M.draw(ctx, name, tt, TBS); return { k: name === 'alley' ? 1.4 : 1 - (M.endFade ? M.endFade(name, tt, TBS) : 0) }; } };
+BL.PENT = { mods: ['pent'], draw(ctx, t) { const M = I('pent'); if (M) M.draw(ctx, t, TBP); else todo(ctx, t); return { k: 1 }; } };
+BL.M25 = { mods: ['m25'], draw(ctx, t) { const M = I('m25'), on = S25.find(([a, b]) => t >= a && t < b) || S25[S25.length - 1]; if (M) M.draw(ctx, t, on[2]); else todo(ctx, t); return { k: 1 }; } };
+BL.GAP = { mods: [], draw(ctx, t) { todo(ctx, t); return { k: 1 }; } };
+
+// ---------------------------------------------------------------- module loaders
+const imp = p => import(p);
+mod('gal', async () => (await imp('./galilee3d.js')).build(W, H));
+mod('galw', async () => (await imp('./galilee3d.js')).build(W, H));   // (its own instance: the module keeps the first B it is drawn with)
+mod('room1', async () => { const R = await imp('./prayer-room.js'), r = await R.build(W, H, { people: 1 }); RB1 = withOld(() => R.beatsPart1(B1)); return r; });
+mod('glass', async () => (await imp('./glass-shatter3.js')).build(W, H));
+mod('village', async () => (await imp('./heal-village.js')).build(W, H));
+mod('roof', async () => (await imp('./roof-table-3d.js')).build(W, H));
+mod('crowd', async () => { const CE = await (await imp('./crowd-evening3d.js')).build(W, H, B3A), ENG = (await imp('./mountain-dore.js')).makeEngraver(W, H); return { CE, ENG }; });
+mod('praet', async () => (await imp('./rembrandt-praetorium.js')).build(W, H));
+mod('tent', async () => { const WALL = await (await imp('./dawn-wall3d.js')).build(W, H), TR = await (await imp('./tree3d-mustard.js')).build(W, H), PT = await (await imp('./puppet-tent.js')).build(W, H, TR); return { WALL, TR, PT }; });
+mod('pastel', async () => (await imp('./pastel-children.js')).build(W, H));
+mod('wood', async () => (await imp('./woodcut-road.js')).build(W, H));
+let CC_DONE = false;
+mod('ccross', async () => { if (!CC_DONE) { buildCharcoalCross(); CC_DONE = true; } return {}; });
+mod('calv', async () => (await imp('./charcoal-calvary.js')).build(W, H), ['ccross']);
+mod('veil', async () => (await imp('./veil-temple.js')).build(W, H), ['ccross']);
+mod('tomb', async () => buildTombChrist());
+mod('olivet', async () => (await imp('./olivet3d.js')).build(W, H, B6A));
+mod('gw', async () => { const GW = await (await imp('./gold-world3d.js')).build(W, H, B6B), IW = (await imp('./illum-world.js')).buildIllum(W, H, GW.paint, B6B); return { GW, IW }; });
+mod('room6', async () => (await imp('./prayer-room.js')).build(W, H, { people: 1, lamp: true }));
+mod('scroll', async () => { buildScrollEnd(); return {}; });
+mod('lake', async () => (await imp('./lake-peter3d-b.js')).build(W, H));
+mod('caes', async () => { await buildRoadCaesarea(); return {}; });
+mod('zac', async () => { const WJ = await (await imp('./jericho3d.js')).build(W, H), GH = await (await imp('./gouache-house.js')).build(W, H), NC = await (await imp('./nocturne3d.js')).build(W, H, BZAC); return { WJ, GH, NC }; });
+mod('jer', async () => (await imp('./jerusalem-weep3d.js')).build(W, H));
+mod('roost', async () => (await imp('./bw-rooster-p1.js')).build(W, H));
+mod('shorts', async () => {
+  const P5IDS = ['C13', 'N140', 'L103', 'Q109', 'N141', 'N142', 'N143', 'N144', 'N145', 'N146', 'N147', 'N148', 'N149', 'L105', 'Q114', 'Q115', 'C14'];
+  const P5B = Object.fromEntries(P5IDS.map(id => [id, cur(id)])), nx = { N143: P5B.N144, N145: P5B.N146, N147: P5B.N148, N149: P5B.L105 }; P5B.pc = {};
+  for (const id of ['N143', 'N145', 'N147', 'N149']) P5B.pc[id] = Film.pieces(Film.text(id), P5B[id], nx[id] - .25).map(q => q[1]);
+  return (await imp('./short-scenes.js')).build(W, H, { P5B }); });
+mod('pent', async () => (await imp('./pentecost3d.js')).build(W, H));
+mod('m25', async () => (await imp('./nocturne25.js')).build(W, H, B25));
+// classic-script modules keep their state in globals: built once, never released
+for (const k of ['ccross', 'tomb', 'scroll', 'caes']) MODS[k].pin = true;
+
+// ---------------------------------------------------------------- the edit: film seconds ← block seconds
+// [block, [[film, block], …], opts?] piecewise linear between anchors. Film anchors are line ids ± s (A()); block anchors of the older
+// pages are their own old-script seconds (that script never changes). Overlapping film ranges dissolve (the later over the earlier;
+// opts.glow = a warm bloom at that point of the frame at the middle of the dissolve: a light-to-light hand-off); touching ranges cut.
+let CLIPS = [];
+function buildClips() {
+  const id = (blk, a, b, o) => [blk, [[a, a], [b, b]], o];          // identity: film time = block time
+  const S1 = (blk, f0, b0, f1, o) => [blk, [[f0, b0], [f1, b0 + f1 - f0]], o];   // slope 1 from (f0, b0) to f1
+  const OT = id => OLDL[id].at;                                       // an old-script time
+  const EG = OTW => OTW;                                              // (readability: a literal old second)
+  CLIPS = [
+    // 1부 — 갈릴리 새벽 (sample-part1): cuts inside one world; the title (T1) comes before N07, so the scroll shot (old N07) is not used
+    S1('P1', 0, 0, A('L1', -.4)),                                     // N01 N03: FPV low glide → the hill (old S1–S2)
+    S1('P1', A('L1', -.4), OT('Q1') + .6, A('T1', -.7)),              // L1 Q1 N09: the morning light crosses the lake to the crowd → the boat (old S3–S4)
+    id('P1W', A('T1', -.7), A('N100')),                               // T1 N07 N09c N09d: the crane, the title, the sky — re-fit on B1W (no 2.7×)
+    S1('P1', A('N100'), OT('N06'), A('N101')),                        // N100: the room, the Lord's Prayer (old N06: the match cut)
+    id('LAKE1', A('N101'), A('C10')),                                 // N101–N108: the lake (sample-r10-lake1b)
+    // 2부 — 왕이 오신 곳 (sample-part2). N40 is longer now (a question): the window whole is held from earlier (old 114.7), N41 on old N41
+    ['P2', [[A('C10'), OT('N41') - (A('N41') - A('C10'))], [A('N42'), OT('N42')], [A('N43', 1.2), EG(142.55)]]],   // C10 N40 N41 N42: whole → turns → breaks → white (N42→white 1.15)
+    ['P2', [[A('N43', .9), EG(216.5)], [A('N44'), EG(229.3)]]],      // N43 N43b: the rewind, gold seams (slope .78) ⚑
+    S1('P2', A('N44'), OT('N44'), A('N111')),                         // N44: the King on the road (village)
+    id('SHORTS', A('N111'), A('L41')),                                // N111: Peter's house (short-scenes room)
+    S1('P2', A('L41'), OT('L41') + .1, A('N46')),                     // L41 Q41 N45 L42 Q42: the healings → white → the roof opened
+    S1('P2', A('N46'), OT('N46'), A('N47', 1.3)),                     // N46 L42b Q43 N46b: the tax collector's table
+    // N47: light to light → the window; the slow pull-out (old 232.5 → 237.6) runs under the caption so it never sits on the King (#153)
+    ['P2', [[A('N47', .1), EG(232.5)], [A('C11'), EG(237.6)]]],
+    // 3부 — 베드로가 기다린 왕
+    S1('P3A', A('C11'), EG(238.9), A('N119')),                        // C11 N10 N11 N12 N12c: the legion → the crowd → baskets → the field
+    S1('P3A', A('N119'), EG(277.7), A('N120')),                       // N119: alone up the hill (Doré engraving)
+    id('CAES', A('N120'), A('N126')),                                 // N120–N124 (sample-r10-caesarea)
+    id('WOOD', A('N126'), A('C12')),                                  // N126 N22d L7a Q11 N22e: the woodcut road on the current times (B from script.json)
+    // 4부 — 예수님이 꿈꾸신 나라: wall → tent → seed → tree, re-fit on W4 (film time). Landscape cuts over the develop (its cloth view
+    // is the portrait framing: a jump in 16:9) straight to the tree; portrait keeps the develop.
+    ...(LAND ? [id('P4A', A('C12'), B4W.N18), ['P4A', [[B4W.N18, B4W.N18 + 1.5], [A('N20'), A('N20') + 1.5]]]] : [id('P4A', A('C12'), A('N20'))]),
+    // N20 N20b L6 Q10 → N21: the children → the open hands, one clip through the module's own S2→S3 cut (at N21); N20b–N21 at 1.22.
+    ['PASTEL', [[A('N20'), OT('N20')], [A('N20b'), EG(400.0)], [A('N21'), OT('N21')], [A('N132'), EG(424.1)]]],
+    id('ZAC', A('N132'), A('N133')),                                  // N132–N35 (sample-r10-zacchaeus)
+    id('JER', A('N133'), A('C13')),                                   // N133–N137 (sample-r10-jerusalem)
+    // 5부 — 닭 울음 (sample-r10-rooster-p1; block time = film − OFFR)
+    ['ROOST', [[A('C13'), A('C13') - OFFR], [A('C14'), A('C14') - OFFR]]],
+    // 6부 — 십자가 위의 왕
+    ['P3B', [[A('C14'), OT('N14')], [A('Q5'), OT('Q5')], [A('N14b'), OT('N14b')], [A('N23c'), EG(313.5)]]],   // C14 N14 L5 Q5 N14b: the praetorium
+    id('P5C', A('N23c'), A('N150')),                                  // N23c N151 N24 (N152) Q131 N24c: wide → long lens → the side crosses (Q131) → dolly zoom
+    id('SHORTS', A('N150'), A('N25')),                                // N150: the empty road (short-scenes road)
+    id('P5C', A('N25'), A('N25c')),                                   // N25 N25d N25b L8c Q13 Q14: the thief, the pull back, the shaft
+    id('VEIL', A('N25c'), A('C15')),                                  // N25c … N26b: the veil (re-fit, no slow tail)
+    // 7부 — 다시 부르신 아침
+    ['P5D', [[A('C15'), 620.5], [A('N159'), 620.5 + A('N159') - A('C15')]]],   // C15 N27 L108 Q130: the empty tomb, slope 1, the push into the door
+    id('SHORTS', A('N159'), A('N160')),                               // N159: the alley (short-scenes alley, landscape crop lowered)
+    id('LAKE2', A('N160'), A('C5')),                                  // N160–N168 · L111 Q119 · L110 Q132 (sample-r10-lake2b + the lamp of that night)
+    // 8부 — 땅 끝까지
+    ['P6A', [[A('C5'), EG(655.4)], [A('Q6'), OT('Q6')], [A('N15d'), OT('N15d')], [A('N28c'), OT('N28c')], [A('Q6a'), OT('Q6a')], [A('N170'), EG(694.4)]]],   // C5 N15c Q6 N15d N28c Q6a
+    id('PENT', A('N170'), A('N173')),                                 // N170 N172 (sample-r10-pentecost)
+    // N173 → N174 → Q140: one new shot — bread hand to hand under the lamps → (light to light) the old hand writing by the lamp, the lake
+    // in the window → the line wakes to gold, its light swells → the hillside crowd in that light
+    ['BREAD', [[A('N173'), 0], [A('N174', .6), A('N174', .6) - A('N173')]]],
+    ['PEN', [[A('N174', -.6), 0], [A('Q140', 3.4), A('Q140', 3.4) - A('N174', -.6)]], { glow: [.6, .32] }],   // (years later, the same lamp: light to light)
+    S1('HILL', A('Q140', 2.2), 14.4, A('N28b'), { glow: [.5, .45] }),
+    ['P6A', [[A('N28b'), EG(694.4)], [A('N29'), EG(699.6)]]],        // N28b: the night earth
+    S1('P6B', A('N29'), EG(700.3), A('N36')),                        // N29: the illuminated page (그날) — the gold runs round its border
+    id('M25', A('N36'), A('L14', .9)),                                // N36 (the three doors) L13 Q20 (the lights join and rise) — sample-r10-matt25, re-staged
+    // L14 Q21: the rising light of Matthew 25 hands over to the page again (light to light), the page develops into the gold world;
+    // N180 N29d at 0.57 as before; N29e N181: the village lights go on, window by window, the camera glides down to one window (old
+    // 725–737.95 at 0.54) and its light carries into the prayer room (N30) → the lamp and scroll, the end card
+    ['P6B', [[A('L14', -.8), EG(707.0)], [A('N180'), EG(719.5)], [A('N29d'), EG(725.0)], [A('N30'), EG(737.95)], [A('Q2'), EG(747.8)], [A('E1'), OT('E1')], [DUR, EG(763.1)]], { glow: [.5, .3] }],
+  ];
+}
+const mapT = (an, t) => { for (let i = 0; i < an.length - 1; i++) { const [f0, o0] = an[i], [f1, o1] = an[i + 1]; if (t <= f1 || i === an.length - 2) return o0 + (o1 - o0) * clamp((t - f0) / (f1 - f0)); } return an[0][1]; };
+const clipsAt = t => CLIPS.filter(c => t >= c[1][0][0] && t < c[1][c[1].length - 1][0]);
+
+// ---------------------------------------------------------------- text (current script.json; the sample pages' rules)
+let TEXT = [];
+let ROO = [0, 0];   // part 5 (C13 → C14): the rooster block's own caption timing (TB.textWin, label105)
+function buildText(TBR) {
+  ROO = [cur('C13'), cur('C14')];
+  const L = Film.script.lines, spoken = l => (l.kind === 'narr' || l.kind === 'quote') && l.voice !== null;
+  const V2 = L.filter(spoken).sort((a, b) => a.at - b.at), next = l => V2.find(x => x.at > l.at + .01);
+  // each sample page clamps its captions to its own end: here, at every chapter, the end card and the short-scenes room window (L41)
+  const BOUNDS = L.filter(l => /^C\d+$/.test(l.id) || l.id === 'E1').map(l => l.at).concat([cur('L41'), DUR]).sort((a, b) => a - b), bnd = at => BOUNDS.find(x => x > at + .01) ?? DUR;
+  for (const l of L) {
+    if (l.at >= ROO[0] - .01 && l.at < ROO[1] - .01) {   // part 5 (sample-r10-rooster-p1.html buildText, its block times + OFFR)
+      if (l.id === 'C13') { TEXT.push(['chapterR', l.id, l.at, (next(l)?.at ?? l.at + 3) - .3]); continue; }
+      if (l.kind === 'label') { const q = V2.find(x => x.at >= l.at - .01), qn = q && next(q); TEXT.push(['label', l.id, l.id === 'L105' ? TBR.label105[0] + OFFR : l.at, l.id === 'L105' ? TBR.label105[1] + OFFR : (qn ? qn.at : ROO[1]) - .2]); continue; }
+      if (!spoken(l)) continue;
+      const n = next(l), b = Math.min((n ? n.at : ROO[1]) - (l.kind === 'quote' ? .1 : .25), ROO[1] - .25), W2 = TBR.textWin[l.id];
+      TEXT.push([l.kind === 'quote' ? 'quote' : 'sub', l.id, W2 ? W2[0] + OFFR : l.at, W2 ? W2[1] + OFFR : b, W2 ? W2[2] : null, W2 ? W2[3] : null]); continue; }
+    if (l.id === 'T1') { TEXT.push(['title', l.id, l.at, cur('N09c') - .45]); continue; }   // part 1: the title holds over the next line, leaves before the real question
+    if (l.id === 'E1') { TEXT.push(['end', l.id, l.at, DUR + 2]); continue; }               // part 6b: the end card never fades out
+    if (/^C\d+$/.test(l.id)) { TEXT.push(['chapter', l.id, l.at, (next(l)?.at ?? l.at + 3) - .3]); continue; }
+    if (l.kind === 'label') { const q = V2.find(x => x.at >= l.at - .01); let qn = q && next(q);
+      if (l.id === 'L102') while (qn && qn.kind === 'quote') qn = next(qn);   // sample-r10-jerusalem: the label stays over Q108 and Q108b
+      TEXT.push(['label', l.id, l.at, Math.min(qn?.at ?? DUR, bnd(l.at)) - .2]); continue; }
+    if (!spoken(l)) continue;
+    const n = next(l), b = Math.min((n?.at ?? DUR) - (l.kind === 'quote' ? .1 : .25), bnd(l.at) - .25);
+    TEXT.push([l.kind === 'quote' ? 'quote' : 'sub', l.id, l.at, b]); }
+  // Q132 (눅 22:32) is on screen only (voice null, 관리자 #152): it comes with its label L110 and holds to just before C5 (the retime gave
+  // it 2.6 s from its own at — too short to read); N168's caption leaves before it
+  { const a = cur('L110'), b = cur('C5'), n = TEXT.find(x => x[1] === 'N168'); if (n) n[3] = Math.min(n[3], a - .1); TEXT.push(['quote', 'Q132', a + .25, b - .1]); }
+}
+// Q19c (눅 19:10) answers Q11 (막 10:45, 3부): "인자가 온 것은" is drawn where Q11 drew it — the same place, face, size and light (#152).
+// Its block is laid out as usual, then shifted so that its first words fall exactly on Q11's (portrait: piece by piece, so piece 1 of each).
+function quoteHead(ctx, id) { const size = V ? 58 : 54, txt0 = Film.text(id), txt = V ? txt0.split(/\s*\/\s*/)[0] : txt0;
+  ctx.save(); ctx.font = Film.font(size, 600); const lines = Film.wrapEven(ctx, txt, V ? Film.vw() : W * .7), lw = ctx.measureText(lines[0]).width; ctx.restore();
+  const lh = size * 1.55, y0 = Film.subBottom() + 40 - 50 - (lines.length - 1) * lh, x = Film.cx(); return [x - lw / 2, y0]; }
+function echoQuote(ctx, id, t, a, b, o) { const [x1, y1] = quoteHead(ctx, 'Q11'), [x2, y2] = quoteHead(ctx, id), first = !V || t < Film.pieces(Film.text(id), a, b)[0][2] + .1;
+  ctx.save(); if (first) ctx.translate(x1 - x2, y1 - y2); Film.quote(ctx, id, t, a, b, o); ctx.restore(); }
+// part 1's title (sample-part1.html)
+function title(ctx, id, t, a, b) { const ta = win(t, a + .6, b, 1.4, .9); if (ta <= 0 || Film.clean) return; const sz = 112, ty = V ? H * .345 : H * .3;
+  { ctx.save(); ctx.translate(W / 2, ty - sz * .34); ctx.scale(3.2, 1); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, sz * 1.25); g.addColorStop(0, `rgba(40,24,10,${.2 * ta})`); g.addColorStop(.55, `rgba(40,24,10,${.1 * ta})`); g.addColorStop(1, 'rgba(40,24,10,0)'); ctx.fillStyle = g; ctx.fillRect(-sz * 1.3, -sz * 1.3, sz * 2.6, sz * 2.6); ctx.restore(); }
+  const rise = (1 - eo(clamp((t - a - .6) / 2.2))) * 14;
+  Pilot.text(ctx, Film.text(id), W / 2, ty + rise, { size: sz, weight: 600, color: '#f1d18a', alpha: ta, shadow: 'rgba(60,34,10,.75)', shadowBlur: 34, ls: 12 });
+  const lw = (V ? 400 : 480) * eo(clamp((t - a - 1.1) / 1.8)); ctx.fillStyle = `rgba(241,209,138,${ta * .85})`; ctx.fillRect(W / 2 - lw / 2, ty + (V ? 56 : 58), lw, 2); }
+// the chapter titles (sample-part2.html chapter(); part 5's in sample-r10-rooster-p1.html's grey)
+function chapter(ctx, id, t, a, b, color = '#f3ece0') { const k = win(t, a, b, .7, .7); if (k <= 0 || Film.clean) return;
+  Pilot.text(ctx, Film.text(id), W / 2, V ? H * .205 : H * .2, { size: V ? 54 : 50, weight: 600, color, alpha: k, ls: 8, shadow: 'rgba(0,0,0,.85)', shadowBlur: 18 }); }
+// the end card (sample-part6b.html endCard)
+function endCard(ctx, t, a, b) {
+  const k = win(t, a + .3, b, 1.1, .8); if (k <= 0 || Film.clean) return; const [kick, ...refs] = Film.text('E1').split(/\s*·\s*/), size = V ? 54 : 44, lh = size * 1.48, y0 = V ? H * .16 : H * .18;
+  const yb = y0 + size * 1.5 + refs.length * lh, cy = (y0 - size * .8 + yb) / 2, rh = (yb - y0 + size * 2.6) / 2;
+  ctx.save(); ctx.translate(W / 2, cy); ctx.scale((V ? W * .44 : W * .26) / rh, 1); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rh);
+  g.addColorStop(0, `rgba(12,8,4,${.66 * k})`); g.addColorStop(.6, `rgba(12,8,4,${.46 * k})`); g.addColorStop(1, 'rgba(12,8,4,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rh, 0, 6.2832); ctx.fill(); ctx.restore();
+  const o = { weight: 600, font: "'Noto Serif KR',serif" };
+  Pilot.text(ctx, kick, W / 2, y0, { ...o, size: V ? 40 : 34, color: '#f4d993', alpha: k, shadow: 'rgba(0,0,0,.95)', shadowBlur: 6, ls: 6 });
+  Pilot.text(ctx, kick, W / 2, y0, { ...o, size: V ? 40 : 34, color: '#f4d993', alpha: k * .97, shadow: 'rgba(0,0,0,.85)', shadowBlur: 16, ls: 6 });
+  refs.forEach((r, i) => Pilot.text(ctx, r, W / 2, y0 + size * 1.5 + i * lh, { ...o, size, color: '#f3ece0', alpha: k * ss(a + .6 + i * .3, a + 1.3 + i * .3, t), shadow: 'rgba(0,0,0,.85)', shadowBlur: 22 }));
+  const yl = yb - size * .35, lw = (V ? 360 : 440) * eo(clamp((t - a - 2.4) / 1.0)); ctx.fillStyle = `rgba(244,217,147,${k * .85})`; ctx.fillRect(W / 2 - lw / 2, yl, lw, 2); }
+
+// ---------------------------------------------------------------- one frame
+function drawBlock(ctx, clip, t) { const blk = BL[clip[0]], tb = mapT(clip[1], t); let r;
+  const prev = OWNER; OWNER = MODS[blk.mods[0]] || null;   // a module that makes its GL context on its first frame is still counted
+  try { r = blk.w ? withScript(blk.w(), () => blk.draw(ctx, tb)) : blk.old ? withOld(() => blk.draw(ctx, tb)) : blk.draw(ctx, tb); } finally { OWNER = prev; }
+  return r || { k: 1 }; }
+function draw(ctx, t) {
+  const act = clipsAt(t); if (!act.length) act.push(CLIPS[CLIPS.length - 1]);
+  let bk = 1, rgb = '10,8,10';
+  act.forEach((c, j) => {
+    if (j === 0) { ctx.save(); const r = drawBlock(ctx, c, t); ctx.restore(); bk = r.k; rgb = r.rgb || rgb; return; }
+    if (!XL) { XL = canvas(W, H); XLX = XL.getContext('2d'); }
+    const L = XLX; L.setTransform(1, 0, 0, 1, 0, 0); L.globalAlpha = 1; L.globalCompositeOperation = 'source-over'; L.fillStyle = '#000'; L.fillRect(0, 0, W, H); L.save(); const r = drawBlock(L, c, t); L.restore();
+    const a = c[1][0][0], pb = act[j - 1][1][act[j - 1][1].length - 1][0], k = eio(clamp((t - a) / Math.max(.2, pb - a)));
+    ctx.save(); ctx.globalAlpha = k; ctx.drawImage(XL, 0, 0); ctx.restore(); bk = lerp(bk, r.k, k); if (k > .5) rgb = r.rgb || '10,8,10';
+    if (c[2] && c[2].glow) { const g = Math.sin(Math.PI * k), [gx, gy] = c[2].glow, x = gx * W, y = gy * H, R = Math.max(W, H) * (.35 + .35 * g), gr = ctx.createRadialGradient(x, y, 0, x, y, R);   // light to light
+      gr.addColorStop(0, `rgba(255,230,180,${.55 * g})`); gr.addColorStop(.45, `rgba(255,206,140,${.22 * g})`); gr.addColorStop(1, 'rgba(255,190,120,0)'); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); ctx.restore(); } });
+  band(ctx, bk, rgb);
+  for (const [kind, id, a, b, fi, fo] of TEXT) { if (t < a - .1 || t > b + .1) continue;
+    if (kind === 'sub') Film.sub(ctx, id, t, a, b); else if (kind === 'label') Film.label(ctx, id, t, a, b); else if (kind === 'title') title(ctx, id, t, a, b);
+    else if (kind === 'chapter') chapter(ctx, id, t, a, b); else if (kind === 'chapterR') chapter(ctx, id, t, a, b, '#efefef'); else if (kind === 'end') endCard(ctx, t, a, b);
+    else { const o = { bottom: Film.subBottom() + 40, hl: Film.lines[id].hl, hlk: ss(a + .4, a + 1.6, t), ...(fi ? { fi } : {}), ...(fo ? { fo } : {}) }; if (id === 'Q19c') echoQuote(ctx, id, t, a, b, o); else Film.quote(ctx, id, t, a, b, o); } }
+}
+// load what the frame at t needs (render.mjs awaits this before every seek), then release the least recently used GL modules
+window.__prepare = async t => { const keys = [...new Set(clipsAt(Math.max(0, Math.min(DUR - 1e-3, t))).flatMap(c => BL[c[0]].mods))];
+  for (const k of keys) await ensure(k); if (liveGL() > MAXGL) evict(keys); };
+window.__stats = () => ({ gl: liveGL(), loads: LOADLOG, heap: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null });
+
+// ---------------------------------------------------------------- line times for every block (once, at load)
+async function setup() {
+  if (Film.script.dur !== DUR) console.warn('script.json dur is', Film.script.dur, '— film.html DUR is', DUR);
+  OLD = await getJSON('rounds/script-7.json'); OLDL = {}; for (const l of OLD.lines) OLDL[l.id] = { ...l };
+  // part 1 (sample-part1.html): B = its IDS, END = C2a
+  B1 = OB(['N01', 'N03', 'N04', 'L1', 'Q1', 'N05', 'N07', 'T1', 'N09', 'N09b', 'N09c', 'N09d', 'N06', 'L2', 'Q2', 'N06b', 'N08', 'L3', 'Q3', 'C2a']); B1.END = B1.C2a;
+  // part 1's sky re-fit: up to the title the old shots move with T1, the room and after with N100 (both as 1단계); between them the
+  // cloud (old N09b) comes 2.9 s before N09c and N09/N09c/N09d sit on the current lines
+  { const d1 = cur('T1') - B1.T1, d2 = cur('N100') - B1.N06; B1W = {};
+    for (const [k, v] of Object.entries(B1)) B1W[k] = v + (v <= B1.T1 + .01 ? d1 : d2);
+    Object.assign(B1W, { N09: cur('N07'), N09b: cur('N09c') - 2.9, N09c: cur('N09c'), N09d: cur('N09d'), N06: cur('N100') }); }
+  B2 = OB(['C2a', 'N40', 'L40', 'Q40', 'N41', 'N42', 'N43', 'N44', 'L41', 'Q41', 'N45', 'L42', 'Q42', 'N45b', 'N46', 'L42b', 'Q43', 'N46b', 'N46c', 'L43', 'Q44', 'N47', 'C2']);
+  // part 3a: B.Q4b = the second piece of Q4 on its caption window
+  B3A = OB(['C2', 'N10', 'N11', 'N12', 'N12c', 'L4', 'Q4', 'N13', 'N14']); B3A.END = B3A.N14;
+  { const [a, b] = oldText(237.6, 288.3).Q4, p = opieces('Q4', a, b); B3A.Q4b = p[1] ? p[1][1] : a + (b - a) * .6; }
+  B3B = OB(['N14', 'L5', 'Q5', 'N14b']); B3B.END = 317.1; B3B.pc = oldPC(288.3, 317.1);
+  // part 4a re-fit (W4): C3 → C12, N16 → N130, the iris into the tent 2.6 s after N130, Q7 on Q7, Q8 (the growth) on N131, N18 (the
+  // develop) 3 s before N20 — the hand, the seed and the tree keep their own move lengths, only the starts follow the lines
+  W4 = warpOld([[317.1, cur('C12')], [320.6, cur('N130')], [326.5, cur('N130') + 2.6], [333.0, cur('Q7')], [340.1, cur('N131')], [352.2, cur('N20') - 3.0]]);
+  B4W = WB(W4, ['C3', 'N16', 'N17', 'Q7', 'Q8', 'N18', 'N18b', 'Q9', 'N19', 'N20']); B4W.pc = wPC(W4, B4W.C3, B4W.N20);
+  SC4W = [[B4W.C3, B4W.N17 + .8, 'wall'], [B4W.N17, B4W.N18, 'tent'], [B4W.N18, B4W.N18 + 1.5, 'develop'], [B4W.N18 + 1.5, B4W.Q9, 'tree'], [B4W.Q9, B4W.N20 + 30, 'tent']];
+  B5 = OB(['N20', 'N20b', 'L6', 'Q10', 'N21', 'N21b', 'C4', 'N22', 'N22c', 'L7a', 'Q10a', 'N22d', 'Q11', 'N22e']); B5.END = 482.8; B5.pc = oldPC(390.7, 482.8);
+  // the woodcut on the current times: N126 (the two ask for the seats) stands where old N22c stood; their pointing on its second piece
+  { const n126 = Film.pieces(Film.text('N126'), cur('N126'), cur('N22d') - .25), q11 = Film.pieces(Film.text('Q11'), cur('Q11'), cur('N22e') - .1), N22c = cur('N126') - 1.0, Q10a = n126[1][1] - .2;
+    BWD = { N22c, N22: N22c - 5.8, C4: N22c - 9.3, Q10a, N22d: cur('N22d'), Q11: cur('Q11'), END: cur('C12'), pc: { Q10a: [Q10a, Q10a + 1.7], Q11: q11.map(p => p[1]) } }; }
+  // Calvary + the veil re-fit (W5): every old line on its current line; old N24b (the side crosses come back) on N152's silent slot so
+  // Q131 (막 15:27, the old Q12a's verse) gets them; the thief's bow 1.8 s after N25d; N25 1.1 s early (the cut from the road lands after
+  // the smudge dissolve, as 1단계); N25e (now silent) 5.2 s before Q14a so the veil's descent still has ~5 s; C5 (old part title) on C15.
+  // xN150: N150's narration ends N24c's caption window (the dolly zoom lands before the road).
+  W5 = warpOld([[482.8, cur('N23c')], [488.3, cur('N151')], [493.8, cur('N24')], [499.5, cur('N152')], [504.3, cur('Q131')], [513.6, cur('N24c')], [520.4, cur('N25') - 1.1],
+    [528.3, cur('N25d')], [550.4, cur('N25b')], [555.2, cur('Q13')], [561.6, cur('Q14')], [566.8, cur('N25c')], [570.9, cur('Q14a') - 5.2], [577.6, cur('Q14a')], [584.5, cur('N25f')],
+    [594.9, cur('N25g')], [603.9, cur('N26')], [610.9, cur('N26b')], [620.5, cur('C15')]],
+    { L8: cur('N151') - .2, L8c: cur('N25d') + 1.6, Q13a: cur('N25d') + 1.8, L8d: cur('Q14a') - .2, C5: cur('C15') }, [{ id: 'xN150', at: cur('N150'), text: Film.text('N150') }]);
+  B5CW = WB(W5, ['N23c', 'L8', 'Q12b', 'N24', 'N24b', 'Q12a', 'N24c', 'N25', 'N25d', 'L8c', 'Q13a', 'N25b', 'Q13', 'Q14', 'N25c', 'N25e', 'L8d', 'Q14a', 'N25f', 'N25g', 'N26', 'N26b', 'C5']);
+  // part 5d: block time 620.5 at C15, slope 1; TP = the second piece of N27 on the CURRENT narration (the sun pours in), TEND = the cut
+  { const q = Film.pieces(Film.text('N27'), cur('N27'), cur('L108') - .25); TP5D = 620.5 + (q.length > 1 ? q[1][1] : cur('N27') + 3.6) - cur('C15'); TEND = 620.5 + cur('N159') - cur('C15'); }
+  B6A = OB(['N15c', 'Q6', 'N15d', 'N28c', 'Q6a', 'N28b', 'N29']); { const [a, b] = oldText(655.4, 700.3).Q6a; B6A.cuts = opieces('Q6a', a, b).slice(1).map(p => p[1]); }
+  B6B = OB(['N29', 'L10', 'Q16', 'N29c', 'N29d', 'N30', 'L11', 'Q17', 'E1']); { const B = B6B, T1 = OLD.dur;
+    RT6 = { start: B.N30, end: T1, cross: [B.N30 - 1.6, B.N30 + 8.6], reach: [B.Q17 - 2.8, B.Q17 + .6], widen: [B.Q17 + 3.0, B.Q17 + 16.0], pieces: [], join: [0, 0],
+      bow: [B.Q17 + .2, B.Q17 + 2.4], lift: [1e9, 1e9 + 1], dolly: [1e9, 1e9 + 1], dollyIn: [B.Q17 + .1, B.Q17 + 4.1], zIn: 1.12, clouds: [B.N30 - 2.0, B.E1 + .5], dusk: [B.E1, B.E1 + 1.5], lampOn: B.E1 + .25 }; }
+  // r10 pages (current script)
+  const CB = ids => Object.fromEntries(ids.map(id => [id, cur(id)]));
+  { const M = await imp('./lake-peter3d-b.js');
+    const b1 = CB(['N101', 'N102', 'N103', 'N104', 'N105', 'N106', 'L100', 'Q101', 'N107', 'Q102', 'N108', 'C10']); b1.N106b = Film.pieces(Film.text('N106'), b1.N106, b1.L100 - .2)[1][1]; TB_L1 = M.beats(b1);
+    // (N167 is silent now: it stays as b7's time for Peter's head lifting — Q119, his answer, is read there)
+    const b2 = CB(['N160', 'N161', 'N162', 'N163', 'N163b', 'N164', 'L106', 'Q117', 'L109', 'N165', 'N166', 'Q118', 'N167', 'Q120', 'N168', 'C5']); b2.N165b = Film.pieces(Film.text('N165'), b2.N165, b2.N166 - .25)[1][1]; TB_L2 = M.beats(b2); }
+  { BCAES = CB(['N120', 'N121', 'L101', 'Q105', 'N121b', 'N122', 'N123', 'Q106', 'N124']); BCAES.T0 = cur('N120'); BCAES.END = cur('N126'); BCAES.pc = curPC(cur('N120'), cur('N126')); }
+  { BZAC = CB(['N132', 'N32', 'L12', 'Q18', 'N33', 'N33b', 'Q19', 'N33c', 'Q19b', 'Q19c', 'N34', 'N35', 'N133']); BZAC.pc = curPC(cur('N132'), cur('N133')); BZAC.END = cur('N133'); BZAC.N36 = cur('N133');
+    ZSC = [[BZAC.N132, BZAC.N33, 'wj'], [BZAC.N33, BZAC.N33b, 'b1'], [BZAC.N33b, BZAC.Q19, 'b2'], [BZAC.Q19, BZAC.N33c, 'b3'], [BZAC.N33c, BZAC.Q19b, 'b4'], [BZAC.Q19b, BZAC.N34, 'c1'], [BZAC.N34, BZAC.END, 'c2']];
+    TJ = (await imp('./jericho3d.js')).beats(BZAC); }
+  { const B = CB(['N133', 'N134', 'L102', 'Q108', 'Q108b', 'N135b', 'N136', 'N137', 'C13']), nextAt = { N133: B.N134, N134: B.L102, Q108: B.Q108b, Q108b: B.N135b, N135b: B.N136, N136: B.N137, N137: B.C13 };
+    B.pc = {}; for (const id of Object.keys(nextAt)) B.pc[id] = Film.pieces(Film.text(id), B[id], nextAt[id] - (id.startsWith('Q') ? .1 : .25)).map(q => q[1]);
+    TBJ = (await imp('./jerusalem-weep3d.js')).beats(B); }
+  { const MOD = await imp('./bw-rooster-p1.js'), { Q114: H1, Q115: H2 } = MOD.HOLDS;
+    // sample-r10-rooster-p1.html's own time mapping (sloc): with the holds now in script.json it is film − (C13.at − 541.2)
+    const loc = at => at <= 614.01 ? at : at <= 618.71 ? at + H1 : at + H1 + H2;
+    const unhold = at => at - Film.script.lines.filter(l => l.hold && l.at < at - .01).reduce((s, l) => s + l.hold, 0) - (at > 515.3 ? cur('C13') - 541.2 : 0), sloc = at => loc(unhold(at));
+    OFFR = cur('C13') - sloc(cur('C13'));
+    const IDS = ['C13', 'N140', 'L103', 'Q109', 'N141', 'N142', 'N143', 'N144', 'N145', 'N146', 'N147', 'N148', 'N149', 'L105', 'Q114', 'Q115', 'C14'];
+    for (const id of IDS) if (Math.abs(cur(id) - sloc(cur(id)) - OFFR) > .01) console.warn('rooster: block time is not film −', OFFR, 'at', id);
+    const B = Object.fromEntries(IDS.map(id => [id, sloc(cur(id))])), nextAt = { N143: B.N144, N145: B.N146, N147: B.N148, N149: B.L105 };
+    B.pc = {}; for (const id of ['N143', 'N145', 'N147', 'N149']) B.pc[id] = Film.pieces(Film.text(id), B[id], nextAt[id] - .25).map(q => q[1]);
+    TBR = MOD.beats(B); }
+  { const MOD = await imp('./short-scenes.js'), spoken = l => (l.kind === 'narr' || l.kind === 'quote') && l.voice !== null, Vs = Film.script.lines.filter(spoken).sort((a, b) => a.at - b.at), next = id => Vs.find(x => x.at > cur(id) + .01);
+    const B = Object.fromEntries(MOD.IDS.map(id => [id, cur(id)])); B.pc = {};
+    for (const id of ['N111', 'N150', 'N159']) B.pc[id] = Film.pieces(Film.text(id), cur(id), next(id).at - .25).map(q => q[1]);
+    for (const [name, [a0, a1]] of Object.entries(MOD.WINDOWS)) SHW[name] = [cur(a0), cur(a1)];
+    TBS = MOD.beats(B); }
+  { const M = await imp('./pentecost3d.js'), B = CB(['N170', 'N172', 'N173']); B.N170b = Film.pieces(Film.text('N170'), B.N170, B.N172 - .25)[1][1]; B.N172b = Film.pieces(Film.text('N172'), B.N172, B.N173 - .25)[1][1]; TBP = M.beats(B); }
+  // Matthew 25 re-staged (#152: Q20b and N36c are gone): the three doors (bread · water · the stranger) play inside N36 — B.Q20b just after
+  // N36, B.N36c just before Q20 (the lamp-bearers turn to each other on Q20's "곧 내게 한 것이니라") — then the lights join and rise
+  { const B = { N36: cur('N36') - 1.0, L13: cur('L13'), Q20b: cur('N36') + .1, N36c: cur('Q20') - .3, Q20: cur('Q20'), END: cur('L14') + .9 };
+    B.pc = { Q20b: [B.Q20b, B.Q20b + 5.6], N36c: [B.N36c, B.N36c + 1.6], Q20: Film.pieces(Film.text('Q20'), B.Q20, cur('L14') - .1).map(q => q[1]), N36: [B.N36] };
+    B25 = B; S25 = [[cur('N36') - 1, B.N36c, 'b'], [B.N36c, B.END + 1, 'c']]; }
+  buildClips(); buildText(TBR);
+  window.__CLIPS = CLIPS; window.__TEXT = TEXT; window.__BWD = BWD; window.__TP5D = TP5D; window.__W = { B1W, B4W, B5CW, B25, TEND };
+}
+// the current script's caption windows inside an r10 page (its buildText, clamped to its T1) → piece times (pieceTimes())
+function curPC(T0, T1) { const L = Film.script.lines, spoken = l => (l.kind === 'narr' || l.kind === 'quote') && l.voice !== null, V2 = L.filter(spoken).sort((a, b) => a.at - b.at), next = l => V2.find(x => x.at > l.at + .01), pc = {};
+  for (const l of L) { if (l.at < T0 - .01 || l.at >= T1 || !spoken(l)) continue; const n = next(l), b = Math.min((n?.at ?? T1) - (l.kind === 'quote' ? .1 : .25), T1 - .25); pc[l.id] = Film.pieces(Film.text(l.id), l.at, b).map(p => p[1]); }
+  return pc; }
+
+Pilot.run({ W, H, dur: DUR, fonts: ["600 40px 'Noto Serif KR'", "400 40px 'Noto Serif KR'", "400 20px 'Noto Sans KR'"],
+  init: async () => { await Film.load(); CURS = Film.script; CURL = Film.lines; await setup(); }, draw });
+</script>
+</body>
+</html>

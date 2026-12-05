@@ -37,6 +37,8 @@
 //   C2 N34–N35    cut: the square from the right, mid distance: the household gives — bread to an old man, coins to a woman, the old man
 //                 halves his loaf for a child, bread to a lame man; a small warm glow on each gift, hand to hand. Zacchaeus takes the
 //                 lamp from the ledge and walks into the dark alley B; the camera pans and follows; he knocks; the door opens on a crack.
+//   (10-5 이어 붙이기 2단계: C3–C5 are not drawn in the film — Matthew 25 is nocturne25.js — and Q20a/Q20b/N36c are no longer script lines;
+//    their beats below are kept only so this module still builds. Only C1, C2 and the bread close-up cb (N173, film.html) are used.)
 //   C3 N36–Q20a   dissolve (time): lane A at night, a small lamp burning at every door, a slow dolly between them; on Q20a the gate at
 //                 the far end opens and warm light spreads down the lane toward us.
 //   C4 Q20b–N36c  cut: the street of doors in the same warm light — a slow diagonal truck past three doors (bread · a bowl of water ·

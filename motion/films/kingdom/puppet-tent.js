@@ -160,7 +160,12 @@ function armTo(F, i, th, r = 70) { const sh = shoulderOf(F, i), s = F.s; F.hands
 function fieldTop(x) { return 1078 + 2.6 * Math.sin(x * .011 + .4) + 1.6 * Math.sin(x * .029 + 1.3) + 1.2 * Math.sin(x * .061); }
 
 export async function build(W, H, TR) {
-  P.init({ world: [1080, 1300], vignette: { cy: .4, inner: .28, outer: .62, stops: [[0, '#fff'], [.62, '#ecd6ba'], [1, '#7a4c28']] } });
+  // landscape (관리자 #154 — the first film's way, each orientation composed on purpose): the cloth is carved wider (DXL each side:
+  // more field, more hills, the stage wider), and the play is framed at K = H/1300 — the cloth's full height in the frame, the tree and
+  // the people the frame-filling size they have in portrait — never the portrait frame scaled 1.78× (that cropped the tree to a trunk).
+  // Content coordinates stay the portrait ones (x 0..1080 = the old cloth); the wider cloth runs −DXL..1080+DXL. Portrait unchanged.
+  const LANDT = W > H, DXL = LANDT ? 640 : 0, KL = LANDT ? H / 1300 : 1;
+  P.init({ world: [1080 + 2 * DXL, 1300], vignette: { cy: .4, inner: .28, outer: .62, stops: [[0, '#fff'], [.62, '#ecd6ba'], [1, '#7a4c28']] } });
   const CW = 1080, CH = 1300;
   let T = null, BB = null;
   const LAMP = { x: 540, y: 640 };                            // the hot spot = where the 3D sun stands (tree3d-mustard SUN0)
@@ -175,17 +180,19 @@ export async function build(W, H, TR) {
 
   // ---------------------------------------------------------------- set pieces (carved once)
   // the field: soil with furrows cut as half-lit slits (thinned leather), clods on the top edge
-  const field = P.carve({ box: [-20, 1060, 1100, 1310], res: 1.5, dye: '#2c190b', seed: 3, cutAlpha: .4, rim: 0, outline: 1.6,
-    shape: g => { g.moveTo(-20, 1310); for (let x = -20; x <= 1100; x += 6) g.lineTo(x, fieldTop(x)); g.lineTo(1100, 1310); g.closePath(); },
-    detail: g => { P.cutLine(g, 1.6, q => { for (const [y, a, ph] of [[1108, 4, 0], [1140, 5, 1.7], [1178, 6, .6], [1222, 7, 2.4], [1272, 8, 1.1]]) { q.moveTo(-10, y); for (let x = -10; x <= 1090; x += 10) q.lineTo(x, y + a * Math.sin(x * .006 + ph) + 1.2 * Math.sin(x * .05)); } });
-      P.dots(g, Array.from({ length: 70 }, (_, i) => [8 + i * 15.4, 1124 + 3 * Math.sin(i * 1.7)]), 1.3);
-      P.dots(g, Array.from({ length: 56 }, (_, i) => [14 + i * 19.3, 1196 + 4 * Math.sin(i * 2.3)]), 1.6); } });
+  const FX0 = -20 - DXL, FX1 = 1100 + DXL, n15 = Math.round(DXL / 15.4), n19 = Math.round(DXL / 19.3);
+  const field = P.carve({ box: [FX0, 1060, FX1, 1310], res: 1.5, dye: '#2c190b', seed: 3, cutAlpha: .4, rim: 0, outline: 1.6,
+    shape: g => { g.moveTo(FX0, 1310); for (let x = FX0; x <= FX1; x += 6) g.lineTo(x, fieldTop(x)); g.lineTo(FX1, 1310); g.closePath(); },
+    detail: g => { P.cutLine(g, 1.6, q => { for (const [y, a, ph] of [[1108, 4, 0], [1140, 5, 1.7], [1178, 6, .6], [1222, 7, 2.4], [1272, 8, 1.1]]) { q.moveTo(FX0 + 10, y); for (let x = FX0 + 10; x <= FX1 - 10; x += 10) q.lineTo(x, y + a * Math.sin(x * .006 + ph) + 1.2 * Math.sin(x * .05)); } });
+      P.dots(g, Array.from({ length: 70 + 2 * n15 }, (_, i) => [8 + (i - n15) * 15.4, 1124 + 3 * Math.sin((i - n15) * 1.7)]), 1.3);
+      P.dots(g, Array.from({ length: 56 + 2 * n19 }, (_, i) => [14 + (i - n19) * 19.3, 1196 + 4 * Math.sin((i - n19) * 2.3)]), 1.6); } });
   // far hills: a flat held off the cloth (soft, paler) — the layered flats of a toy theatre
-  const hills = P.silhouette([-40, 930, 1120, 1100], .5, g => { g.beginPath(); g.moveTo(-40, 1100); for (let x = -40; x <= 1120; x += 10) g.lineTo(x, 1010 - 38 * Math.sin(x * .004 + .8) - 16 * Math.sin(x * .013 + 2) - 26 * Math.exp(-(((x - 820) / 120) ** 2))); g.lineTo(1120, 1100); g.closePath(); g.fill(); });
+  const HX0 = -40 - DXL, HX1 = 1120 + DXL;
+  const hills = P.silhouette([HX0, 930, HX1, 1100], .5, g => { g.beginPath(); g.moveTo(HX0, 1100); for (let x = HX0; x <= HX1; x += 10) g.lineTo(x, 1010 - 38 * Math.sin(x * .004 + .8) - 16 * Math.sin(x * .013 + 2) - 26 * Math.exp(-(((x - 820) / 120) ** 2)) - (LANDT ? 30 * Math.exp(-(((x + 330) / 170) ** 2)) + 18 * Math.exp(-(((x - 1450) / 140) ** 2)) : 0)); g.lineTo(HX1, 1100); g.closePath(); g.fill(); });
   // grass tufts on the edge of the field near the seed — the shoot outgrows them
   const tuft = (seed, h) => P.carve({ box: [-34, -h - 6, 34, 6], res: 3, dye: '#24150a', seed, rim: 0, outline: 1.2,
     shape: g => { const r = rng(seed); g.moveTo(-30, 4); for (let i = 0; i < 9; i++) { const x = -26 + i * 6.5, hh = h * (.45 + r() * .55), lean = (r() - .5) * 16; g.lineTo(x - 2, 0); g.quadraticCurveTo(x + lean * .4, -hh * .6, x + lean, -hh); g.quadraticCurveTo(x + lean * .3 + 2, -hh * .5, x + 3, 0); } g.lineTo(30, 4); g.closePath(); } });
-  const TUFTS = [[452, 34, 11], [492, 26, 12], [598, 30, 13], [640, 38, 14], [356, 28, 15], [728, 32, 16], [205, 30, 17], [905, 34, 18]].map(([x, h, sd]) => ({ x, p: tuft(sd, h) }));
+  const TUFTS = [[452, 34, 11], [492, 26, 12], [598, 30, 13], [640, 38, 14], [356, 28, 15], [728, 32, 16], [205, 30, 17], [905, 34, 18], ...(LANDT ? [[-90, 30, 19], [-380, 26, 20], [1180, 32, 21], [1460, 28, 22]] : [])].map(([x, h, sd]) => ({ x, p: tuft(sd, h) }));
   // the house at the left edge: flat roof with a parapet, a door (bare cloth = the light inside), a lattice window
   const house = P.carve({ box: [-40, 720, 214, 1090], res: 2, dye: '#2b1a0d', seed: 21, outline: 1.8,
     shape: g => { g.moveTo(-40, 1084); g.lineTo(-40, 752); g.lineTo(-14, 752); g.lineTo(-14, 738); g.lineTo(172, 738); g.lineTo(172, 752); g.lineTo(196, 752); g.lineTo(196, 1084); g.closePath(); },
@@ -219,13 +226,20 @@ export async function build(W, H, TR) {
   const mixView = (A, Bv, k) => ({ s: Math.exp(lerp(Math.log(A.s), Math.log(Bv.s), k)), ax: lerp(A.ax, Bv.ax, k), ay: lerp(A.ay, Bv.ay, k), cx: lerp(A.cx, Bv.cx, k), cy: lerp(A.cy, Bv.cy, k) });
   const Mof = v => new DOMMatrix().translate(v.cx, v.cy).scale(v.s).translate(-v.ax, -v.ay);
   // close in (s ≥ 1) the frame stays on the cloth: its edges never come into view (blended in near s = 1, no jump)
-  const inCloth = v => { const w = ss(.95, 1.06, v.s); if (w <= 0) return v; const ax = clamp(v.ax, v.cx / v.s, CW - (1080 - v.cx) / v.s), ay = Math.max(v.ay, v.cy / v.s);
+  const inCloth = v => { const w = ss(.95, 1.06, v.s); if (w <= 0 || LANDT) return v; const ax = clamp(v.ax, v.cx / v.s, CW - (1080 - v.cx) / v.s), ay = Math.max(v.ay, v.cy / v.s);
     return { ...v, ax: lerp(v.ax, ax, w), ay: lerp(v.ay, ay, w) }; };
   // landscape guard (10-5 이어 붙이기, 관리자 #153 가로 본편): the play was framed for 1080×1920. In a wider frame the same view is
   // scaled by W/1080 about its anchor and centred, so the cloth fills the width (the band around the anchor shows, as a landscape
   // crop of the portrait frame); the tree's cloth camera takes the same view (TR.sil/TR.project), so the shadow tree stays locked.
   // Portrait: LS = 1, unchanged.
-  const LS = W > H ? W / 1080 : 1, land = v => LS === 1 ? v : { s: v.s * LS, ax: v.ax, ay: v.ay, cx: W / 2 + (v.cx - 540) * LS, cy: H / 2 };
+  // (#154) landscape: scale K = H/1300 about the same anchor, the anchor at the frame's middle height; close in (s·K ≥ 1) the window is
+  // kept on the wider cloth (−DXL..1080+DXL) and below its top, as inCloth does in portrait
+  const land = v => { if (!LANDT) return v; const s = v.s * KL, cx = W / 2 + (v.cx - 540) * KL, cy = H / 2, w = ss(.95, 1.06, v.s);
+    let ax = v.ax, ay = v.ay; if (w > 0) { ax = lerp(ax, clamp(ax, -DXL + cx / s, 1080 + DXL - (W - cx) / s), w); ay = lerp(ay, Math.max(ay, cy / s), w); }
+    return { s, ax, ay, cx, cy }; };
+  // the tree (tree3d-mustard) measures its cloth from the frame's centre in px of its own height (F_PX ∝ H): content (540, 960) is its
+  // (W/2, H/2) and one content unit is H/1920 of its units — so the view is carried over with s / r
+  const RT = H / 1920, toTree = v => v && LANDT ? { s: v.s / RT, ax: W / 2 + (v.ax - 540) * RT, ay: H / 2 + (v.ay - 960) * RT, cx: v.cx, cy: v.cy } : v;
   function view(t) { return land(view0(t)); }
   function view0(t) {
     if (t < T.q9in[0] - .01) {   // the first play: theatre → cloth → the hand → the seed → back as the tree grows
@@ -557,7 +571,7 @@ export async function build(W, H, TR) {
   // the toy theatre round the cloth (visible when the camera stands back): tent cloth in the dark, a gilt frame, the footlights
   const FOOT = [100, 245, 390, 540, 690, 835, 980];
   function theatre(ctx, M, t, I, fk = 1) {
-    const p0 = M.transformPoint(new DOMPoint(0, 0)), p1 = M.transformPoint(new DOMPoint(CW, CH)), k = M.a;
+    const p0 = M.transformPoint(new DOMPoint(-DXL, 0)), p1 = M.transformPoint(new DOMPoint(CW + DXL, CH)), k = M.a;
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over';
     // the dark of the tent round the frame: deep brown, folds of goat-hair cloth lit faintly by the lamp
     ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.rect(p0.x, p0.y, p1.x - p0.x, p1.y - p0.y); ctx.fillStyle = '#0d0805'; ctx.fill('evenodd');
@@ -574,7 +588,7 @@ export async function build(W, H, TR) {
     // the ledge in front with clay oil lamps (footlights): small live flames, their warmth on the ledge and the cloth's foot
     const ly = p1.y + bw * .1;
     ctx.fillStyle = '#1a0b05'; ctx.fillRect(p0.x - bw * 1.4, ly, p1.x - p0.x + bw * 2.8, 26 * k);
-    if (fk > .001) for (const [i, fx] of FOOT.entries()) { const x = p0.x + fx * k, fl = .85 + .15 * noise(t * 6 + i * 3.1, i) + .05 * Math.sin(t * 13 + i * 2);
+    if (fk > .001) for (const [i, fx] of (DXL ? Array.from({ length: 15 }, (_, j) => 80 + j * (CW + 2 * DXL - 160) / 14) : FOOT).entries()) { const x = p0.x + fx * k, fl = .85 + .15 * noise(t * 6 + i * 3.1, i) + .05 * Math.sin(t * 13 + i * 2);
       glow(ctx, x + 18 * k, ly - 22 * k, 150 * k * fl, .5 * I * fk);
       ctx.fillStyle = '#2d170a'; ctx.beginPath(); ctx.ellipse(x, ly + 3 * k, 26 * k, 11 * k, 0, 0, Math.PI); ctx.fill(); ctx.beginPath(); ctx.ellipse(x, ly + 2 * k, 26 * k, 5 * k, 0, 0, TAU); ctx.fill();
       ctx.beginPath(); ctx.moveTo(x + 14 * k, ly - 2 * k); ctx.quadraticCurveTo(x + 24 * k, ly - 6 * k, x + 30 * k, ly - 4 * k); ctx.lineTo(x + 26 * k, ly + 4 * k); ctx.closePath(); ctx.fill();
@@ -624,7 +638,7 @@ export async function build(W, H, TR) {
     if (o.hand) o.hand(g, M);
     // light: lamp × cloth × T, the warm bloom; then the accent glows (seed, gold) on top; the theatre; the grade
     const lamp = { I: lampI, color: P.warm(o.warm ?? .3), x: LAMP.x, y: LAMP.y, R: 1600, lobe: 480, hot: 165, base: .045, gain: .96, wobble: [6, 5] };
-    const lit = P.lamp(ctx, t, M, lamp);
+    const lit = P.lamp(ctx, t, DXL ? M.translate(-DXL, 0) : M, DXL ? { ...lamp, x: lamp.x + DXL } : lamp);   // (the kit's cloth starts at world 0 = content −DXL)
     if (lit) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(P.Tc, 0, 0); ctx.globalCompositeOperation = 'source-over'; P.bloom(ctx, .55); }
     if (o.glows) o.glows(ctx, M);
     theatre(ctx, M, t, lampI, 1 - ss(.86, .99, v.s));   // always: the frame and the ledge come into view as the camera stands back (no pop)
@@ -661,7 +675,7 @@ export async function build(W, H, TR) {
     const w0 = 3.6 + 2.6 * e5, w1 = 2.2 + 1.0 * e5; let top = pts[N];
     // the young tree's leader (3D) — when its tip stands above the seedling, the leaves go with it
     const G = TR.G(t); let ride = 0;
-    if (G > 0) { const v = view(t), tp = TR.project(TR.trunkTip(G), v), Mi = M.inverse(), q = Mi.transformPoint(new DOMPoint(tp[0], tp[1]));
+    if (G > 0) { const v = view(t), tp = TR.project(TR.trunkTip(G), toTree(v)), Mi = M.inverse(), q = Mi.transformPoint(new DOMPoint(tp[0], tp[1]));
       ride = ss(TR.forkS * .26, TR.forkS * .42, G); top = [lerp(top[0], q.x, ride), lerp(top[1], q.y, ride), lerp(top[2], -Math.PI / 2 + .04 * Math.sin(t * 1.1), ride)]; }
     const lf = 1 - ss(TR.forkS * .55, TR.forkS * .95, G);   // the leaves give way as the tree forks into limbs
     g.save(); g.setTransform(M); g.globalCompositeOperation = 'multiply'; g.globalAlpha = 1 - ss(TR.forkS * .2, TR.forkS * .4, G); g.fillStyle = '#24150a';
@@ -762,7 +776,7 @@ export async function build(W, H, TR) {
   function draw(ctx, t, B) {
     if (!T) { T = beats(B); BB = B; TR.beats(B); }
     ctx.save();
-    if (t < T.dev[0]) { const v = view(t); const sil = TR.G(t) > 0 || TR.T() && t > TR.T().birds[0] - .1 ? TR.sil(t, v) : null; firstPlay(ctx, t, v, sil); }
+    if (t < T.dev[0]) { const v = view(t); const sil = TR.G(t) > 0 || TR.T() && t > TR.T().birds[0] - .1 ? TR.sil(t, toTree(v)) : null; firstPlay(ctx, t, v, sil); }
     else if (t < T.dev[1]) develop(ctx, t);
     else if (t < T.q9in[0]) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(TR.lit(t, null), 0, 0, W, H); }
     else {

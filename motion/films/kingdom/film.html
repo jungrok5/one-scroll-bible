@@ -90,15 +90,13 @@ function overlay(ctx, k, fn) { if (!AUX) { AUX = canvas(W, H); AUXX = AUX.getCon
   AUXX.setTransform(1, 0, 0, 1, 0, 0); AUXX.globalAlpha = 1; AUXX.globalCompositeOperation = 'source-over'; AUXX.save(); fn(AUXX); AUXX.restore();
   ctx.save(); ctx.globalAlpha = k; ctx.drawImage(AUX, 0, 0); ctx.restore(); }
 
-// the prayer room in landscape (관리자 #153, 1단계 스틸: a big grey wall and one small figure read empty in 16:9): the same push-in at the
-// start (N100) and at the end (N30–E1) so the first and last compositions stay a matched pair — 1.18× toward the man and the window light,
-// keeping the window's edge at left and the dark floor for the captions. Portrait is unchanged.
-const ROOMZ = 1.18, ROOMF = [.45, .5];
-let RZ = null, RZX = null;
-function roomZ(ctx, fn) { if (!LAND) return fn(ctx); if (!RZ) { RZ = canvas(W, H); RZX = RZ.getContext('2d'); }
-  RZX.setTransform(1, 0, 0, 1, 0, 0); RZX.globalAlpha = 1; RZX.globalCompositeOperation = 'source-over'; RZX.fillStyle = '#000'; RZX.fillRect(0, 0, W, H); RZX.save(); fn(RZX); RZX.restore();
-  const sw = W / ROOMZ, sh = H / ROOMZ, sx = ROOMF[0] * W * (1 - 1 / ROOMZ), sy = ROOMF[1] * H * (1 - 1 / ROOMZ);
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(RZ, sx, sy, sw, sh, 0, 0, W, H); ctx.restore(); }
+// the prayer room in landscape (관리자 #154 — the first film's way, not the portrait frame scaled): the room is built in its portrait
+// geometry (1080×1920) and painted ROOMEX wider each side (prayer-room.js opts.wide: more left wall, the right wall); the 16:9 frame
+// is a window of it at ROOMK — the man, the window light and the scroll as large as the frame allows, nothing stretched (2단계 1.18×
+// zoom of the stretched room retired)
+const ROOMK = .85, ROOMOY = 283, ROOMEX = 600;
+function roomZ(ctx, fn) { if (!LAND) return fn(ctx);
+  ctx.save(); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); ctx.translate(W / 2, 0); ctx.scale(ROOMK, ROOMK); ctx.translate(-540, -ROOMOY); fn(ctx); ctx.restore(); }
 
 // ---------------------------------------------------------------- modules: lazy, with an LRU over WebGL contexts
 const MAXGL = 12;   // Chrome allows ~16 live WebGL contexts per page; jericho3d / tree3d make two each
@@ -267,7 +265,7 @@ BL.GAP = { mods: [], draw(ctx, t) { todo(ctx, t); return { k: 1 }; } };
 const imp = p => import(p);
 mod('gal', async () => (await imp('./galilee3d.js')).build(W, H));
 mod('galw', async () => (await imp('./galilee3d.js')).build(W, H));   // (its own instance: the module keeps the first B it is drawn with)
-mod('room1', async () => { const R = await imp('./prayer-room.js'), r = await R.build(W, H, { people: 1 }); RB1 = withOld(() => R.beatsPart1(B1)); return r; });
+mod('room1', async () => { const R = await imp('./prayer-room.js'), r = await (LAND ? R.build(1080, 1920, { people: 1, wide: ROOMEX }) : R.build(W, H, { people: 1 })); RB1 = withOld(() => R.beatsPart1(B1)); return r; });
 mod('glass', async () => (await imp('./glass-shatter3.js')).build(W, H));
 mod('village', async () => (await imp('./heal-village.js')).build(W, H));
 mod('roof', async () => (await imp('./roof-table-3d.js')).build(W, H));
@@ -283,7 +281,7 @@ mod('veil', async () => (await imp('./veil-temple.js')).build(W, H), ['ccross'])
 mod('tomb', async () => buildTombChrist());
 mod('olivet', async () => (await imp('./olivet3d.js')).build(W, H, B6A));
 mod('gw', async () => { const GW = await (await imp('./gold-world3d.js')).build(W, H, B6B), IW = (await imp('./illum-world.js')).buildIllum(W, H, GW.paint, B6B); return { GW, IW }; });
-mod('room6', async () => (await imp('./prayer-room.js')).build(W, H, { people: 1, lamp: true }));
+mod('room6', async () => { const R = await imp('./prayer-room.js'); return LAND ? R.build(1080, 1920, { people: 1, lamp: true, wide: ROOMEX }) : R.build(W, H, { people: 1, lamp: true }); });
 mod('scroll', async () => { buildScrollEnd(); return {}; });
 mod('lake', async () => (await imp('./lake-peter3d-b.js')).build(W, H));
 mod('caes', async () => { await buildRoadCaesarea(); return {}; });

@@ -568,7 +568,8 @@ export async function build(W, H) {
   // points, so the 2D cloth layers stay locked to the developing 3D picture (screen = c + (p − a)·s)
   const clothPt = (X, Y) => V((X - W / 2) / F_PX * CLOTH.pos.z, CLOTH.pos.y - (Y - H / 2) / F_PX * CLOTH.pos.z, 0);
   let _t = 0;
-  function clothView(t) { _t = t; const A = project(clothPt(540, 1079), null), Bp = project(clothPt(540, 300), null);
+  // (content (540, y) of the tent's cloth = (W/2, H/2 + (y − 960)·H/1920) here — identical in portrait; landscape, 관리자 #154)
+  function clothView(t) { _t = t; const r = W > H ? H / 1920 : 1, A = project(clothPt(W / 2, H / 2 + 119 * r), null), Bp = project(clothPt(W / 2, H / 2 - 660 * r), null);
     return { s: Math.hypot(Bp[0] - A[0], Bp[1] - A[1]) / 779, ax: 540, ay: 1079, cx: A[0], cy: A[1] }; }
 
   return {

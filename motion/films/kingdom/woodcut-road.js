@@ -62,7 +62,10 @@ export function beats(B) {
 }
 
 export async function build(W, H) {
-  const P = PL(), Wc = WC(), HP = 2 * H, INK = Wc.INK, PAPER = Wc.PAPER;
+  // landscape (관리자 #154, the first film's way — each orientation composed on purpose): the block keeps the portrait block's height
+  // (3840) and its world is carved wider (1920), so the road, the people and the hill are the same size as in portrait and the 16:9
+  // window shows more of the block's sides. (With HP = 2 × 1080 the road ended above the frame and the people were off the block.)
+  const P = PL(), Wc = WC(), HP = W > H ? 3840 : 2 * H, INK = Wc.INK, PAPER = Wc.PAPER;
   let T = null, PLATE = null;
   const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   // the ridge (plate units = final frame units at the top of the block)

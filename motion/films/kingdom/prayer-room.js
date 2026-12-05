@@ -36,9 +36,13 @@ export function beatsPart1(B) {
 
 export async function build(W, H, opts = {}) {
   const OIL = window.OIL, people = opts.people ?? 1, V = H > W;
+  // opts.wide = EX (관리자 #154, landscape composed the first film's way): the room keeps its portrait geometry (build at 1080×1920) and
+  // is painted EX px wider on each side — more left wall, the right wall that portrait never shows — so the caller can frame a 16:9
+  // window of it at a sensible scale (film.html). Nothing in the room is stretched. Portrait / no opts.wide: EX = 0, unchanged.
+  const EX = opts.wide || 0;
   const S = 1.3, M = .05;                                     // plate px per frame px; margin (fraction of the frame) round the frame
-  const PW = Math.round(W * (1 + 2 * M) * S), PH = Math.round(H * (1 + 2 * M) * S);
-  const OX = M * W, OY = M * H;                               // frame px → plate px: (x + OX) * S
+  const OX = M * W + EX, OY = M * H;                          // frame px → plate px: (x + OX) * S
+  const PW = Math.round((W + 2 * OX) * S), PH = Math.round(H * (1 + 2 * M) * S);
   const css = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
   const mk = () => { const c = P.canvas(PW, PH), g = c.getContext('2d'); g.setTransform(S, 0, 0, S, OX * S, OY * S); return [c, g]; };
   // ---------------------------------------------------------------- the room's geometry (frame px at z = 1)
@@ -75,6 +79,10 @@ export async function build(W, H, opts = {}) {
     // the left wall (receding), with the window: a deep reveal, the bright morning beyond
     g.fillStyle = lit ? '#9c8e74' : '#857a66'; g.beginPath(); g.moveTo(-OX, -OY); g.lineTo(BW.x0, BW.y0); g.lineTo(BW.x0, BW.y1); g.lineTo(-OX, H * 1.2); g.closePath(); g.fill();
     { const gr = g.createLinearGradient(-OX, 0, BW.x0, 0); gr.addColorStop(0, 'rgba(30,22,16,.55)'); gr.addColorStop(1, 'rgba(30,22,16,0)'); g.fillStyle = gr; g.fill(); }
+    if (EX) {   // (wide only) the right wall, receding toward us like the left one, in shade
+      const xr = W + OX;   // (down past the floor's edge, like the left wall: the floor is laid over it — no gap along the join)
+      g.fillStyle = lit ? '#8a8069' : '#746b59'; g.beginPath(); g.moveTo(xr, -OY); g.lineTo(BW.x1, BW.y0); g.lineTo(BW.x1, BW.y1); g.lineTo(xr, H * 1.2); g.closePath(); g.fill();
+      const gr = g.createLinearGradient(xr, 0, BW.x1, 0); gr.addColorStop(0, 'rgba(30,22,16,.6)'); gr.addColorStop(1, 'rgba(30,22,16,.12)'); g.fillStyle = gr; g.fill(); }
     // the reveal (thickness of the wall) and the opening
     g.fillStyle = lit ? '#c6b392' : '#a89a80'; g.beginPath(); g.moveTo(WIN[1][0], WIN[1][1]); g.lineTo(WIN[1][0] + W * .03, WIN[1][1] + H * .006); g.lineTo(WIN[2][0] + W * .03, WIN[2][1] - H * .004); g.lineTo(WIN[2][0], WIN[2][1]); g.fill();
     { const gr = g.createLinearGradient(0, WIN[0][1], 0, WIN[3][1]); gr.addColorStop(0, '#f6efe0'); gr.addColorStop(.55, '#f4e2bc'); gr.addColorStop(.8, '#d9c8a0'); gr.addColorStop(1, '#bfae8a');
@@ -196,7 +204,7 @@ export async function build(W, H, opts = {}) {
   }
 
   // ---------------------------------------------------------------- the light, frame by frame
-  const QW = W >> 2, QH = H >> 2, maskC = P.canvas(QW, QH), mg = maskC.getContext('2d'), layC = P.canvas(W, H), lg = layC.getContext('2d');
+  const LW = W + 2 * EX, QW = LW >> 2, QH = H >> 2, maskC = P.canvas(QW, QH), mg = maskC.getContext('2d'), layC = P.canvas(LW, H), lg = layC.getContext('2d');   // (wide: EX more each side)
   // the sun patch on the floor at "time" s (0..1 slides it from the wall toward the man) and width w (0..1)
   function patch(s, w) { const u0 = 0, u1 = lerp(.38, .62, s) + w * .3, v0 = lerp(.04, .12, s) - w * .03, dv = lerp(.12, .16, s) + w * .22, sk = lerp(.1, .16, s) + w * .08;
     return [[u0, v0], [u0, v0 + dv], [u1, v0 + dv + sk], [u1, v0 + sk]].map(([u, v]) => floorXY(u, v)); }
@@ -218,9 +226,9 @@ export async function build(W, H, opts = {}) {
     // 1. the room in its base light, the men (dim)
     ctx.save(); view(ctx, DIM); SPR.forEach((sp, i) => drawMan(ctx, i, sp.dim, t, T, zoomer)); ctx.restore();
     // 2. the lit room and lit men, through the patch's soft mask (and a broad warm wash once the light widens)
-    lg.setTransform(1, 0, 0, 1, 0, 0); lg.globalCompositeOperation = 'source-over'; lg.globalAlpha = 1; lg.clearRect(0, 0, W, H);
+    lg.setTransform(1, 0, 0, 1, 0, 0); lg.globalCompositeOperation = 'source-over'; lg.globalAlpha = 1; lg.clearRect(0, 0, LW, H); lg.setTransform(1, 0, 0, 1, EX, 0);
     view(lg, LIT); SPR.forEach((sp, i) => drawMan(lg, i, sp.lit, t, T, zoomer));
-    mg.setTransform(1, 0, 0, 1, 0, 0); mg.clearRect(0, 0, QW, QH); mg.save(); mg.scale(QW / W, QH / H); zoomer(mg);
+    mg.setTransform(1, 0, 0, 1, 0, 0); mg.clearRect(0, 0, QW, QH); mg.save(); mg.scale(QW / LW, QH / H); mg.translate(EX, 0); zoomer(mg);
     mg.filter = `blur(${(9 + 6 * w).toFixed(1)}px)`; mg.fillStyle = `rgba(255,255,255,${bright})`; const pp = patch(s, w);
     mg.beginPath(); pp.forEach(([x, y], i) => i ? mg.lineTo(x, y) : mg.moveTo(x, y)); mg.closePath(); mg.fill();
     // leaves outside the window: soft shadows drifting through the patch (the light is alive while the camera is still)
@@ -235,8 +243,8 @@ export async function build(W, H, opts = {}) {
     mg.filter = 'blur(14px)'; mg.fillStyle = `rgba(255,255,255,${.35 * bright + .4 * w})`; mg.beginPath(); mg.ellipse(W * .7, H * .44, W * (.12 + .14 * w), H * (.05 + .05 * w), 0, 0, 6.283); mg.fill();
     mg.filter = 'none'; mg.fillStyle = `rgba(255,255,255,${.25 * w})`; mg.fillRect(-W, -H, 3 * W, 3 * H);   // the broad wash as it widens
     mg.restore();
-    lg.globalCompositeOperation = 'destination-in'; lg.imageSmoothingEnabled = true; lg.drawImage(maskC, 0, 0, W, H); lg.globalCompositeOperation = 'source-over';
-    ctx.drawImage(layC, 0, 0);
+    lg.setTransform(1, 0, 0, 1, 0, 0); lg.globalCompositeOperation = 'destination-in'; lg.imageSmoothingEnabled = true; lg.drawImage(maskC, 0, 0, LW, H); lg.globalCompositeOperation = 'source-over';
+    ctx.drawImage(layC, -EX, 0);
     // 3. the air in the beam: a soft shaft and a few motes inside it (screen)
     ctx.save(); zoomer(ctx); ctx.globalCompositeOperation = 'screen';
     { const bp = beamPoly(pp), gr = ctx.createLinearGradient(WIN[1][0], WIN[1][1], pp[2][0], pp[2][1]); gr.addColorStop(0, `rgba(255,236,200,${.3 * bright})`); gr.addColorStop(1, `rgba(255,236,200,${.08 * bright})`);
@@ -249,7 +257,7 @@ export async function build(W, H, opts = {}) {
     // 4. the marks on the scroll: each piece of the prayer lights its group; thin gold lines join them; at the end all are joined
     drawMarks(ctx, t, zoomer);
     // 5. a soft vignette (the painting's edge in shade)
-    { const vg = ctx.createRadialGradient(W * .5, H * .42, H * .25, W * .5, H * .5, H * .78); vg.addColorStop(0, 'rgba(14,10,6,0)'); vg.addColorStop(1, 'rgba(14,10,6,.42)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H); }
+    { const vg = ctx.createRadialGradient(W * .5, H * .42, H * .25, W * .5, H * .5, H * .78); vg.addColorStop(0, 'rgba(14,10,6,0)'); vg.addColorStop(1, 'rgba(14,10,6,.42)'); ctx.fillStyle = vg; ctx.fillRect(-EX, 0, W + 2 * EX, H); }
     // 6. (the ending only: opts.lamp / T.dusk) the clay lamp by the scroll; the window's light narrows down to it as evening comes
     if (T.clouds) drawClouds(ctx, t, zoomer, pp);
     if (LAMP) drawLamp(ctx, t, zoomer);

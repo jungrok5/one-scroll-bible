@@ -212,7 +212,11 @@ const G = {
       if (!existsSync(hv)) why.push(`가로판(TV) motion/out/${c.film}-h-narr.mp4 없음`);
       else { if (!hs || hs.hash !== srcHash(c)) why.push('가로판 렌더가 지금 그림 코드가 아니다 — film.mjs run ' + c.film + ' picture');
         const qh = node([join(FILMS, 'frame-qa.mjs'), hv, '--film', c.film, '--json']), FH = JSON.parse((qh.stdout || '{}').trim().split('\n').pop() || '{}');
-        if (FH.frames) { for (const q of FH.flickers || []) why.push(`가로판 깜빡임 ${q.scene}: 프레임의 ${(q.rate * 100).toFixed(0)}% (가로 ${q.x}·세로 ${q.y})`); if (FH.black > TF.black_max) why.push(`가로판 검은 프레임 ${FH.black}장 — ${FH.blackAt.join(' ')}s`); if (FH.frozen.length > TF.frozen_max) why.push(`가로판 얼어붙은 구간 ${FH.frozen.map(([a, b]) => a + '–' + b + 's').join(' ')}`); j.frames_h = { black: FH.black, frozen: FH.frozen.length, held: FH.held }; } } }
+        if (FH.frames) { for (const q of FH.flickers || []) why.push(`가로판 깜빡임 ${q.scene}: 프레임의 ${(q.rate * 100).toFixed(0)}% (가로 ${q.x}·세로 ${q.y})`); if (FH.black > TF.black_max) why.push(`가로판 검은 프레임 ${FH.black}장 — ${FH.blackAt.join(' ')}s`); if (FH.frozen.length > TF.frozen_max) why.push(`가로판 얼어붙은 구간 ${FH.frozen.map(([a, b]) => a + '–' + b + 's').join(' ')}`); j.frames_h = { black: FH.black, frozen: FH.frozen.length, held: FH.held }; }
+        // both orientations composed (rules.json both-orientations, 관리자 2026-12-05 #154): no portrait picture pillarboxed in the landscape cut
+        const lh = node([join(FILMS, 'look-check.mjs'), hv, '--json', '--fps', '.5']), JH = JSON.parse((lh.stdout || '[]').trim().split('\n').pop() || '[]')[0];
+        if (JH?.sides) { const sp = ([a, z]) => a + '–' + (z + 1) + 's'; j.sides_h = JH.sides;
+          if (JH.sides.pillar.length) why.push(`가로판 필러박스(좌우 검은 띠, 가운데만 그림) ${JH.sides.pillar.map(sp).join(' ')} — 장면을 가로로 다시 구도 잡는다(both-orientations)`); } } }
     return why.length ? { ok: false, why, info: j } : { ok: true, why: [], info: j }; },
   // the picture scored scene by scene (.claude/workflows/film-look-review.js) — for this render, not an older one
   lookreview: c => { const why = [], TL = T.look_review;

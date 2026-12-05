@@ -1,6 +1,6 @@
 # 2. 원고 · 장면표 · 장면마다 화풍 · 메시지 점검 — {film}
 본보기: 「침묵의 400년」(`motion/films/silence400/script.json`, 640음절·2:59) — `node motion/films/script-stats.mjs silence400`와 나란히 놓고 쓴다.
-참고로 읽기: canvas-film `references/MESSAGE.md`(12문항)·`STYLE-INDEX.md`, 바로 앞 영상의 `review.json`(쓴 화풍은 꼭 맞을 때만 다시).
+참고로 읽기: canvas-film `references/MESSAGE.md`(12문항)·`STYLE-INDEX.md`, 관리자가 후보로 둔 화풍 `motion/films/pipeline/LOOK-CANDIDATES.md`, 바로 앞 영상의 `review.json`(쓴 화풍은 꼭 맞을 때만 다시).
 
 순서 (이 순서를 바꾸지 않는다):
 1. **뼈대** — `review.json` `story_spine` 여섯 칸(question · stakes · person · reversal · payoff · surprise)을 먼저 문장으로. 아직 줄 id는 비워 둔다.

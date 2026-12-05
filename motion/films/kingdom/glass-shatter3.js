@@ -505,10 +505,35 @@ export async function build(W, H) {
   const toPath = (pts, P) => { pts.forEach((p, i) => i ? P.lineTo(p[0], p[1]) : P.moveTo(p[0], p[1])); P.closePath(); return P; };
   const ring = (oOut, oIn, z0, z1, mat) => { const s = toPath(lancetPts(oOut), new THREE.Shape()); s.holes.push(toPath(lancetPts(oIn).reverse(), new THREE.Path()));
     const g = new THREE.ExtrudeGeometry(s, { depth: z1 - z0, bevelEnabled: false, curveSegments: 4 }); const m = new THREE.Mesh(g, mat); m.position.z = z0; S.add(m); return m; };
+  // #157 (2026-12-05, landscape only): two small dark aisle lancets either side, a soft glow and nothing more — the centre stays the one picture
+  const SIDE = vert ? [] : [-1, 1].map(sx => ({ cx: sx * 8.9, w: 1.9, y0: 4.6, ys: 9.4 }));
+  const sidePts = ({ cx, w, y0, ys }, o = 0, n = 14) => { const hw = w / 2 + o, R = w + o, th = Math.acos((R - hw) / R), pts = [[cx - hw, y0 - o], [cx + hw, y0 - o], [cx + hw, ys]];
+    for (let i = 1; i <= n; i++) { const a = th * i / n; pts.push([cx + hw - R + R * Math.cos(a), ys + R * Math.sin(a)]); }
+    for (let i = n - 1; i >= 0; i--) { const a = Math.PI - th * i / n; pts.push([cx - hw + R + R * Math.cos(a), ys + R * Math.sin(a)]); }
+    return pts; };
   // the end wall (its face at the ledge front) with the window hole, and stepped orders of the jamb back to the glass
   { const s = new THREE.Shape(); s.moveTo(-14, 0); s.lineTo(14, 0); s.lineTo(14, 34); s.lineTo(-14, 34); s.closePath(); s.holes.push(toPath(lancetPts(1.2).reverse(), new THREE.Path()));
+    for (const sw of SIDE) s.holes.push(toPath(sidePts(sw, .12).reverse(), new THREE.Path()));
     const g = new THREE.ExtrudeGeometry(s, { depth: 1.2, bevelEnabled: false, curveSegments: 4 }); const m = new THREE.Mesh(g, M.wall); m.position.z = LEDGE - 1.2; S.add(m); }
   ring(1.2, .8, LEDGE - .7, LEDGE, M.wall); ring(.8, .4, LEDGE - 1.1, LEDGE - .35, M.pier); ring(.4, -.02, WZ - .5, LEDGE - .7, M.wall);
+  const sideU = { uK: { value: .5 } };
+  for (const sw of SIDE) {   // a plain frame ring, grisaille quarries set back in the wall, a dim amber glow (weaker and paler than any pane of the centre)
+    const s = toPath(sidePts(sw, .3), new THREE.Shape()); s.holes.push(toPath(sidePts(sw, .02).reverse(), new THREE.Path()));
+    const fr = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: .25, bevelEnabled: false, curveSegments: 4 }), M.pier); fr.position.z = LEDGE; S.add(fr);
+    const m = new THREE.ShaderMaterial({ uniforms: sideU,
+      vertexShader: 'varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      fragmentShader: `varying vec2 vP; uniform float uK;
+        float hs(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        void main(){ vec2 q = vec2(vP.x - (${sw.cx.toFixed(2)}), vP.y - ${sw.y0.toFixed(2)});
+          vec2 d = vec2(q.x + q.y, q.y - q.x) / .34; vec2 cell = floor(d), f = fract(d);   // diamond quarries
+          float lead = 1. - smoothstep(.04, .1, min(min(f.x, 1. - f.x), min(f.y, 1. - f.y)));
+          float h = hs(cell), up = smoothstep(-.5, 6.5, q.y);
+          vec3 c = mix(vec3(.55, .45, .32), vec3(.42, .44, .47), step(.72, h)) * (.75 + .5 * h) * (.55 + .45 * up);
+          c *= 1. - smoothstep(.55, .85, abs(q.x) / ${(sw.w / 2).toFixed(2)}) * .35;   // darker toward the jambs
+          gl_FragColor = vec4(c * (1. - lead) * uK + vec3(.004) * lead, 1.); }` });
+    const g = new THREE.Mesh(new THREE.ShapeGeometry(toPath(sidePts(sw, .02), new THREE.Shape()), 6), m); g.position.z = LEDGE - .7; S.add(g);
+    const sill = new THREE.Mesh(new THREE.BoxGeometry(sw.w + .5, .16, .55), M.pier); sill.position.set(sw.cx, sw.y0 - .2, LEDGE - .05); S.add(sill);
+    sw.lamp = film.lamp(V(sw.cx, sw.ys, LEDGE + .8), '#ffd6a6', { power: 0, size: 1.6, fog: .6 }); }
   { const lw = new THREE.Mesh(new THREE.BoxGeometry(8.6, SILL - 1.2, 1.1), M.wall); lw.position.set(0, (SILL - 1.2) / 2, LEDGE - .55); S.add(lw); }   // the wall under the sill is solid
   for (const sx of [-1, 1]) for (const [o, z] of [[1.0, LEDGE - .25], [.6, LEDGE - .6], [.2, LEDGE - .95]]) { const h = YSP - (SILL - o); const c = new THREE.Mesh(new THREE.CylinderGeometry(.11, .12, h, 12), M.pier); c.position.set(sx * (3 + o), SILL - o + h / 2, z); S.add(c);
     const cap = new THREE.Mesh(new THREE.BoxGeometry(.34, .26, .34), M.pier); cap.position.set(sx * (3 + o), YSP + .1, z); S.add(cap); }
@@ -661,6 +686,7 @@ export async function build(W, H) {
     sunLamp.power = (blk2 ? 5 * (1 - alive) + 2 : (1 - alive) * sun * (30 + 400 * sunHot));
     winL.intensity = 26 * glow / 3.4 * (.04 + .96 * alive);
     halo.power = 120 * glow / 3.4 * (.03 + .97 * alive);
+    { const sk = .3 + .7 * alive; sideU.uK.value = .32 * sk; for (const sw of SIDE) sw.lamp.power = 9 * sk; }   // #157: the side lancets follow the centre, always far below it
     hemi.intensity = lerp(.8, .3, alive); hemi.color.copy(col('#46557a').lerp(col('#4c5670'), alive));
     Lk.saturation = lerp(.8, 1.04, alive); Lk.exposure = 1.42 + .35 * (1 - alive);
     if (!blk2) Lk.exposure *= lerp(1, 3.5, ss(T.white[0], T.white[1] + .2, t));

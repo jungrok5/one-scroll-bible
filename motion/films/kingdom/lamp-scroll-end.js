@@ -8,8 +8,9 @@
    10-5 이어 붙이기 2단계(관리자 #153, 2026-12-05) adds a second mode — 'pen' (N174 · L15 · Q140, a new shot): an old hand writes one
    line of a letter under the same lamp (the column below it still empty), the night window shows a far lake instead of the hill; on
    Q140 the new line wakes to gold (the original's key-line light) and its light swells to fill the frame (the page then dissolves to
-   the hillside). And 'bread' (N173): before it, in the same lamplight, a flat loaf already broken — one hand gives its half into another's
-   open palm. 'end' is untouched. The hands are backlit shapes (the lamp's rim on their far edges); no face, no whole person.
+   the hillside). #155–#156 (관리자 2026-12-05): the hand close-ups ('bread', and the writing hand of 'pen') are gone — the bread and the
+   writing are seen whole in lamp-room3d.js; 'pen' here starts at the cut (PEN_CUT) with the line written and the pen laid down.
+   'end' is untouched.
    Needs kit-lamplit.js (window.Lamplit). Original header follows. */
 /* lamp-scrolls.js — 「그리스도」 등잔 아래 두루마리 (kits/lamplit — 「침묵의 400년」의 화풍)
    밤의 방. 창 아래 낮은 탁자에 두루마리 한 권이 놓이고, 그 너머 흙 등잔 하나가 유일한 빛이다. 카메라는 실제 공간 속에
@@ -507,104 +508,33 @@
     finish(ctx, u, f[0], f[1] + 200, lampI);
   }
 
-  // 'pen' (N174 → Q140): u 0 = film N174 − 0.6. 0.8–7.8 the old hand writes the line right → left (a pause between words), 7.8–8.8 it
-  // lifts away; the camera rises from the hand to the window (the lake comes into focus 3.6–6.4); 9.3–10.2 the line wakes to gold;
-  // 10.2–12.4 its light swells over the frame (the page dissolves to the hillside under it).
-  const CAM_PEN = V ? [[0, { x: 270, z: -240, h: 380, p: 36, cy: .4, f: 1200 }], [4.5, { x: 330, z: -500, h: 490, p: 29, cy: .39, f: 1220 }], [9, { x: 380, z: -800, h: 570, p: 17, cy: .385, f: 1250 }], [13, { x: 370, z: -760, h: 560, p: 19, cy: .39, f: 1270 }]]
-                    : [[0, { x: 240, z: -270, h: 360, p: 33, cy: .42, f: 1150 }], [4.5, { x: 230, z: -540, h: 480, p: 27, cy: .41, f: 1150 }], [9, { x: 240, z: -930, h: 570, p: 16, cy: .4, f: 1150 }], [13, { x: 230, z: -880, h: 550, p: 18, cy: .4, f: 1180 }]];
-  const penInk = u => { const k = clamp((u - .8) / 7.0); return clamp(k + .012 * Math.sin(k * 40)); };   // monotone enough: the head pauses a little between words
-  // ---- hands (2단계): a shaped hand, never a log and a lump — palm, four tapering fingers in three joints, the thumb on its own side,
-  // the wrist into a sleeve. Local units = mm, the wrist at 0, +x toward the fingers, +y the back of the hand (the side the lamp rims).
-  // Backlit by the lamp: the whole shape is first laid in the rim colour a little toward the light, then the dark hand over it, so a thin
-  // warm edge stays on the lamp side. P = { o: [x, y] wrist on screen, ax: [ux, uy] unit +x on screen, s: px per mm, flip: ±1 (mirror y),
-  // fingers: [[bx, by, ang, curl, len, w]…], thumb: [bx, by, ang, curl, len, w], palm: [[x, y]…], arm: length of forearm shown (mm), rim, a }
-  function fingerPts(f) { const [bx, by, ang, curl, len] = f, L = [.46, .31, .23], pts = [[bx, by]]; let x = bx, y = by, a = ang;
-    for (let i = 0; i < 3; i++) { a += curl * (i ? 1 : .6); x += Math.cos(a) * len * L[i]; y += Math.sin(a) * len * L[i]; pts.push([x, y]); } return pts; }
-  function handShape(c, P, ink) {
-    const fl = P.flip || 1;
-    const arm = P.arm || 260; c.beginPath(); c.moveTo(4, 24 * fl); c.quadraticCurveTo(-arm * .4, 32 * fl, -arm, 44 * fl); c.lineTo(-arm, -46 * fl); c.quadraticCurveTo(-arm * .4, -34 * fl, 4, -26 * fl); c.closePath(); c.fillStyle = ink.arm; c.fill();
-    if (arm > 90) { c.beginPath(); c.moveTo(-70, 36 * fl); c.quadraticCurveTo(-arm * .5, 50 * fl, -arm, 64 * fl); c.lineTo(-arm, -66 * fl); c.quadraticCurveTo(-arm * .5, -52 * fl, -70, -40 * fl); c.quadraticCurveTo(-60, 0, -70, 36 * fl); c.fillStyle = ink.sleeve; c.fill(); }
-    c.beginPath(); const pm = P.palm; c.moveTo((pm[0][0] + pm[1][0]) / 2, (pm[0][1] + pm[1][1]) / 2 * fl);
-    for (let i = 1; i <= pm.length; i++) { const p = pm[i % pm.length], q = pm[(i + 1) % pm.length]; c.quadraticCurveTo(p[0], p[1] * fl, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2 * fl); } c.closePath(); c.fillStyle = ink.skin; c.fill();
-    c.lineCap = 'round'; c.lineJoin = 'round';
-    const limb = (f, col) => { const p = fingerPts(f), w = f[5]; for (let i = 0; i < 3; i++) { c.strokeStyle = col; c.lineWidth = w * (1 - i * .12); c.beginPath(); c.moveTo(p[i][0], p[i][1] * fl); c.lineTo(p[i + 1][0], p[i + 1][1] * fl); c.stroke(); } };
-    limb(P.thumb, ink.thumb);
-    P.fingers.forEach((f, i) => limb(f, i < P.fingers.length - 2 ? ink.far : ink.skin));
-  }
-  function drawHand(ctx, P, lampI) { if ((P.a ?? 1) <= 0) return; ctx.save(); ctx.globalAlpha = P.a ?? 1;
-    const [ux, uy] = P.ax; ctx.translate(P.o[0], P.o[1]); ctx.transform(ux * P.s, uy * P.s, -uy * P.s, ux * P.s, 0, 0);
-    const rim = P.rim ?? [0, 2.4 * (P.flip || 1)], r = clamp(lampI / 1.8);
-    ctx.save(); ctx.translate(rim[0], rim[1]); handShape(ctx, P, { arm: rgb([96, 60, 36].map(v => v * r)), sleeve: rgb([70, 46, 30].map(v => v * r)), skin: rgb([255, 172, 96].map(v => v * r)), thumb: rgb([230, 150, 84].map(v => v * r)), far: rgb([200, 130, 74].map(v => v * r)) }); ctx.restore();
-    handShape(ctx, P, { arm: 'rgb(40,27,19)', sleeve: 'rgb(22,16,13)', skin: 'rgb(62,41,28)', thumb: 'rgb(50,33,22)', far: 'rgb(38,25,18)' });
-    if (P.creases) { const fl = P.flip || 1; ctx.strokeStyle = 'rgba(18,10,6,.55)'; ctx.lineWidth = 1.1; ctx.lineCap = 'round'; for (const [x, y, l] of P.creases) { ctx.beginPath(); ctx.moveTo(x, y * fl); ctx.quadraticCurveTo(x + 3, (y - l * .5) * fl, x - 1, (y - l) * fl); ctx.stroke(); } }
+  // 'pen' (N174 → Q140): u 0 = film N174 − 0.6. #156 (관리자 2026-12-05 "손으로 글쓰는거 팔목 잘린 부분 다 보여서 이상하더라"): the
+  // writing is now seen whole in lamp-room3d.js 'pen' (the old man from behind at his desk) up to PEN_CUT; this close-up begins at the
+  // cut with the line already written and the reed pen lying on the sheet below its right end (where he laid it: PEN_REST) — no hand.
+  // PEN_CUT–9.3 the camera eases back from the line to the window (the lake); 9.3–10.2 the line wakes to gold; 10.2–12.4 its light
+  // swells over the frame (the page then dissolves to the hillside under it).
+  const PEN_CUT = 6.8, PEN_REST = { X: 490, Z: 190 }, PEN_DIR = [.55, -.83];   // the laid pen: nib at REST, the reed toward +X (right) and away (+Z)
+  const CAM_PEN = V ? [[PEN_CUT, { x: 330, z: -470, h: 500, p: 29, cy: .39, f: 1220 }], [9.6, { x: 380, z: -800, h: 570, p: 17, cy: .385, f: 1250 }], [13, { x: 370, z: -760, h: 560, p: 19, cy: .39, f: 1270 }]]
+                    : [[PEN_CUT, { x: 235, z: -520, h: 470, p: 28, cy: .41, f: 1150 }], [9.6, { x: 240, z: -930, h: 570, p: 16, cy: .4, f: 1150 }], [13, { x: 230, z: -880, h: 550, p: 18, cy: .4, f: 1180 }]];
+  function laidPen(ctx, lampI) {   // the reed lying on the sheet, a soft contact shadow under it, the lamp's glint along its top
+    const L = 200, a = [PEN_REST.X, PEN_REST.Z], b = [PEN_REST.X + PEN_DIR[0] * L, PEN_REST.Z - PEN_DIR[1] * L];
+    const p0 = proj(a[0], 3, a[1]), p1 = proj(b[0], 4, b[1]), s0 = proj(a[0] + 6, 0, a[1] - 5), s1 = proj(b[0] + 6, 0, b[1] - 5), sc = cam.f / p0[2];
+    ctx.save(); ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(30,18,8,.45)'; ctx.lineWidth = Math.max(2, 9 * sc); ctx.filter = 'blur(2px)'; ctx.beginPath(); ctx.moveTo(s0[0], s0[1]); ctx.lineTo(s1[0], s1[1]); ctx.stroke(); ctx.filter = 'none';
+    ctx.strokeStyle = 'rgb(72,50,28)'; ctx.lineWidth = Math.max(1.5, 4.5 * sc); ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+    ctx.strokeStyle = 'rgb(28,18,10)'; ctx.lineWidth = Math.max(1.5, 3.4 * sc); ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(lerp(p0[0], p1[0], .07), lerp(p0[1], p1[1], .07)); ctx.stroke();   // the inked nib
+    ctx.strokeStyle = `rgba(255,200,130,${.45 * lampI / 1.8})`; ctx.lineWidth = Math.max(1, 1.3 * sc); ctx.beginPath(); ctx.moveTo(lerp(p0[0], p1[0], .15), lerp(p0[1], p1[1], .15) - 1.4 * sc); ctx.lineTo(p1[0], p1[1] - 1.4 * sc); ctx.stroke();
     ctx.restore(); }
-  // a screen frame for a hand: wrist and grip as 3D points; +x from the wrist to the grip (that length = len mm); flip keeps the back of the hand up
-  function handFrame(w3, g3, len) { const w = proj(...w3), g = proj(...g3), dx = g[0] - w[0], dy = g[1] - w[1], d = Math.hypot(dx, dy) || 1, ax = [dx / d, dy / d];
-    return { o: [w[0], w[1]], ax, s: d / len, flip: ax[0] > 0 ? -1 : 1 }; }
-  const PALM_W = [[0, 24], [42, 30], [80, 26], [98, 12], [96, -6], [84, -22], [56, -30], [22, -30], [0, -26]];
-  // the writing hand (old, a reed pen between thumb and index, the curled fingers resting on the sheet)
-  function writingHand(ctx, u, G, lampI) {
-    const lift = ss(7.8, 8.8, u); if (lift >= 1) return; const w = penInk(u), X = G.X1 - (G.X1 - G.X0) * w, Zr = G.Z - GS * (.5 + .35 * Math.sin(u * 17.3) * Math.sin(u * 5.1));
-    const up = 70 * lift + 6 * Math.max(0, Math.sin(u * 2.3)) * (1 - lift), back = -160 * lift;
-    const tip3 = [X, 1 + up, Zr + back], top3 = [X + 70, 160 + up, Zr - 60 + back], grip3 = [X + 12, 26 + up, Zr - 10 + back], wr3 = [X + 120, 40 + up, Zr - 100 + back];
-    const tip = proj(...tip3), top = proj(...top3), sc = cam.f / proj(...grip3)[2];
-    { const sp = proj(X + 70, 0, Zr - 120 + back); ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .5 * (1 - lift) * (1 - .6 * ss(0, 70, up)); ctx.translate(sp[0], sp[1]); ctx.scale(1, .45);
-      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 130 * sc); g.addColorStop(0, 'rgb(40,30,24)'); g.addColorStop(1, 'rgb(255,255,255)'); ctx.fillStyle = g; ctx.fillRect(-130 * sc, -130 * sc, 260 * sc, 260 * sc); ctx.restore(); }
-    const F = handFrame(wr3, grip3, 128);
-    // the wrist→grip line runs mostly into depth, so d/len shrank the whole hand to a toy (first render): keep it a little over its true
-    // size at the grip's depth and slide the wrist back along the same line so the fingers still close on the pen
-    { const g = proj(...grip3), s = Math.max(F.s, 1.2 * sc); F.s = s; F.o = [g[0] - F.ax[0] * 128 * s, g[1] - F.ax[1] * 128 * s]; }
-    ctx.save(); ctx.globalAlpha = 1 - lift; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgb(70,50,28)'; ctx.lineWidth = Math.max(1.5, 4.5 * sc); ctx.beginPath(); ctx.moveTo(tip[0], tip[1]); ctx.lineTo(top[0], top[1]); ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,200,130,' + (.5 * lampI / 1.8) + ')'; ctx.lineWidth = Math.max(1, 1.4 * sc); ctx.beginPath(); ctx.moveTo(lerp(tip[0], top[0], .3), lerp(tip[1], top[1], .3) - 1.2 * sc); ctx.lineTo(top[0], top[1] - 1.2 * sc); ctx.stroke(); ctx.restore();
-    const f2 = Math.sin(u * 17.3) * .04;
-    drawHand(ctx, { ...F, a: 1 - lift, arm: 640, palm: PALM_W,   // (arm 640: the sleeve runs out of frame — a shorter one ended in mid-air)
-      fingers: [[86, -14, -.28, .9, 62, 14], [90, -4, -.18, .75, 70, 15], [96, 4, -.12 + f2, .16, 66, 15.5], [98, 12, -.02 + f2, .12, 62, 15]],
-      thumb: [58, -18, .05 - f2, .12, 74, 17], creases: [[52, 22, 14], [64, 22, 13], [76, 19, 12], [30, 18, 16]] }, lampI);
-  }
-  // bread passed hand to hand under the lamp (N173): a flat round loaf already broken; the right hand gives its half into the left's open palm
-  const BREAD = { x: 330, y: 120, z: 560 };
-  function loaf(ctx, cx, cy, s, ang, half, lampI, tear = 1) {
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang); const R = 95 * s, e = .42, th = 22 * s, r = clamp(lampI / 1.8);
-    const edge = dy => { for (let i = 0; i <= 10; i++) { const k = i / 10; ctx.lineTo(-R * .08 + Math.sin(k * 23) * R * .05 * tear, lerp(R * e, -R * e, k) + dy); } };
-    const path = dy => { ctx.beginPath(); if (half) { ctx.ellipse(0, dy, R, R * e, 0, -Math.PI / 2, Math.PI / 2, true); edge(dy); ctx.closePath(); } else ctx.ellipse(0, dy, R, R * e, 0, 0, 6.283); };
-    path(th * .5); ctx.fillStyle = rgb([60, 34, 18].map(v => v * (.5 + .5 * r))); ctx.fill();
-    path(0); const g = ctx.createLinearGradient(0, -R * e, 0, R * e); g.addColorStop(0, rgb([214, 150, 82].map(v => v * (.45 + .55 * r)))); g.addColorStop(1, rgb([120, 72, 36].map(v => v * (.45 + .55 * r)))); ctx.fillStyle = g; ctx.fill();
-    const rr = rng(5); for (let i = 0; i < 14; i++) { const a = rr() * 6.283, d = Math.sqrt(rr()) * .8, x = Math.cos(a) * R * d, y = Math.sin(a) * R * e * d; if (half && x > -R * .05) continue; ctx.fillStyle = 'rgba(70,36,14,.35)'; ctx.beginPath(); ctx.ellipse(x, y, 7 * s, 3.5 * s, 0, 0, 6.283); ctx.fill(); }
-    if (half) { ctx.strokeStyle = rgb([236, 210, 170].map(v => v * (.4 + .6 * r))); ctx.lineWidth = 3 * s; ctx.beginPath(); ctx.moveTo(-R * .08, R * e); edge(0); ctx.stroke(); }
-    ctx.restore(); }
-  const CAM_BREAD = V ? [[0, { x: 300, z: 60, h: 330, p: 12, cy: .44, f: 1200 }], [8.6, { x: 360, z: 160, h: 300, p: 9, cy: .44, f: 1250 }]]
-                      : [[0, { x: 280, z: -40, h: 330, p: 12, cy: .46, f: 1150 }], [8.6, { x: 360, z: 120, h: 300, p: 9, cy: .46, f: 1190 }]];
-  function breadScene(ctx, u) {   // u 0 = film N173
-    const k = clamp(u / 8.6), c0 = CAM_BREAD[0][1], c1 = CAM_BREAD[1][1], e = eio(k), cc = {}; for (const p in c0) cc[p] = lerp(c0[p], c1[p], e); setCam(conv(cc));
-    const lampI = 1.76 * flick(u + 7), amb = .62;
-    drawWall(ctx, lampI, amb); drawWindow(ctx, u, lampI, .3, 0, S.lake); drawTable(ctx, lampI, amb, -2000, -1999); drawJar(ctx, lampI); drawLamp(ctx, u, 1, 0, lampI);
-    const f = flame(ctx, u + 7, 1, 0); smoke(ctx, u + 7, f, .7); bloom(ctx, f, 1, lampI);
-    const mv = eio(clamp((u - .6) / 2.4)), rel = ss(3.0, 3.5, u), back = eio(clamp((u - 3.6) / 2.2)), take = eio(clamp((u - 4.0) / 2.6));
-    const gx = lerp(470, 345, mv) + 260 * back, gy = BREAD.y + 30 - 10 * mv + 40 * back, gz = BREAD.z - 30;
-    const px = lerp(150, 230, ss(.2, 1.8, u)) - 120 * take, py = BREAD.y - 6 + 8 * ss(2.2, 2.9, u) - 30 * take, pz = BREAD.z - 20 - 60 * take;
-    { const p = proj(BREAD.x + 150, 0, BREAD.z + 60), sc = cam.f / p[2]; loaf(ctx, p[0], p[1] - 10 * sc, sc, Math.PI + .2, 1, lampI); }   // the other half on the table by the lamp
-    { const F = handFrame([px - 120, py - 20, pz - 40], [px, py, pz], 100); drawHand(ctx, { ...F, flip: -F.flip, arm: 300, palm: PALM_W,   // the receiver: palm up
-        fingers: [[84, -16, -.3, -.12, 58, 14], [90, -6, -.14, -.1, 70, 15], [96, 4, -.02, -.1, 76, 15.5], [98, 13, .1, -.08, 70, 15]], thumb: [56, 22, .9, -.2, 62, 17] }, lampI); }
-    { const hx = lerp(gx - 40, px + 10, rel), hy = lerp(gy - 18, py + 14, rel), hz = lerp(gz, pz, rel), p = proj(hx, hy, hz), sc = cam.f / p[2];   // the half: in the giver's fingers, then on the palm
-      loaf(ctx, p[0], p[1], sc, lerp(.15, -.05, rel), 1, lampI); }
-    { const F = handFrame([gx + 110, gy + 30, gz + 30], [gx, gy, gz], 100), op = rel; drawHand(ctx, { ...F, arm: 300, palm: PALM_W, a: 1 - ss(5.4, 6.2, u),   // the giver: fingers over the edge, opening on the release
-        fingers: [[84, -16, -.5, lerp(.7, .25, op), 56, 14], [90, -6, -.4, lerp(.6, .2, op), 66, 15], [96, 4, -.35, lerp(.55, .18, op), 72, 15.5], [98, 13, -.3, lerp(.5, .15, op), 66, 15]],
-        thumb: [56, -20, -.2, lerp(.1, -.1, op), 64, 17], creases: [[52, 22, 12], [66, 21, 12]] }, lampI); }
-    finish(ctx, u, f[0], f[1] + 200, lampI);
-  }
   function penScene(ctx, u) {
-    setCam(camAt(CAM_PEN, u));
+    u = Math.max(u, PEN_CUT); setCam(camAt(CAM_PEN, u));
     const xl = V ? 70 : -330, xr = V ? 740 : 780, G = S.goldP;
-    const gust = ss(5.2, 5.6, u) * (1 - ss(5.9, 6.6, u)), lampI = (1.76 - .2 * gust) * flick(u + 4), amb = .62, focus = ss(3.6, 6.4, u);
-    const ink = penInk(u), lit = ss(9.3, 10.2, u), P = { G, ink, reveal: clamp((u - 9.3) / .9), lit, pulse: Math.exp(-Math.max(0, u - 10.2) * .8), warm: ss(8.9, 9.4, u) };
-    drawWall(ctx, lampI, amb); drawWindow(ctx, u, lampI, focus, 0, S.lake);
+    const lampI = 1.76 * flick(u + 4), amb = .62, lit = ss(9.3, 10.2, u), P = { G, ink: 1, reveal: clamp((u - 9.3) / .9), lit, pulse: Math.exp(-Math.max(0, u - 10.2) * .8), warm: ss(8.9, 9.4, u) };
+    drawWall(ctx, lampI, amb); drawWindow(ctx, u, lampI, 1, 0, S.lake);
     drawTable(ctx, lampI, amb, xl, xr); drawJar(ctx, lampI);
-    drawLamp(ctx, u, 1, gust, lampI);
-    drawSheet(ctx, S.pen, xl, xr, lampI, amb, gust, [P]);
-    { const wh = proj(G.X1 - (G.X1 - G.X0) * ink, 1, G.Z - GS * .5), wk = ss(.8, 1.2, u) * (1 - ss(7.6, 8.4, u)); if (wk > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter';   // the wet ink at the pen's head catches the flame
-      Lamplit.glow(ctx, wh[0], wh[1], 18 * cam.f / wh[2], [255, 210, 150], .25 * wk); ctx.restore(); } }
-    writingHand(ctx, u, G, lampI);
-    const f = flame(ctx, u + 4, 1, gust); smoke(ctx, u + 4, f, .8 - .5 * gust);
+    drawLamp(ctx, u, 1, 0, lampI);
+    drawSheet(ctx, S.pen, xl, xr, lampI, amb, 0, [P]);
+    laidPen(ctx, lampI);
+    const f = flame(ctx, u + 4, 1, 0); smoke(ctx, u + 4, f, .8);
     bloom(ctx, f, 1, lampI);
     // the line wakes (as psalm's key lines: a burst where it starts), then its light swells over the frame
     if (lit > 0) { const p = proj((G.X0 + G.X1) / 2, 6, G.Z), sc = cam.f / p[2], burst = Math.exp(-Math.max(0, u - 9.6) * 1.6) * ss(9.3, 9.6, u), sw = ss(10.2, 12.4, u);
@@ -612,14 +542,16 @@
       if (sw > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; Lamplit.glow(ctx, p[0], p[1], Math.max(W, H) * (.4 + .9 * sw), [255, 222, 160], .75 * sw * sw); ctx.restore(); } }
     finish(ctx, u, f[0], f[1] + 200, lampI);
   }
+  // what lamp-room3d.js 'pen' needs to show the same page, line and lake (the wide shot before the cut)
+  const penSrc = () => { if (!S.isa) build(); const G = S.goldP; return { lake: S.lake.sky, sheet: S.pen.cv, ink: { cv: G.ink, x0: G.x0, y0: G.y0, xr: G.xr, len: G.len, yt: G.yt, gs: GS * TS }, cut: PEN_CUT }; };
 
   function scene(ctx, u, which) {
     if (!S.isa) build();
     ctx.save(); ctx.fillStyle = '#050403'; ctx.fillRect(0, 0, W, H);
-    if (which === 'end') endScene(ctx, u); else if (which === 'pen') penScene(ctx, u); else if (which === 'bread') breadScene(ctx, u); else if (which === 'psalm') psalmShutter(ctx, u); else isaiah(ctx, u);
+    if (which === 'end') endScene(ctx, u); else if (which === 'pen') penScene(ctx, u); else if (which === 'psalm') psalmShutter(ctx, u); else isaiah(ctx, u);
     ctx.restore(); }
 
-  window.__LampScrollEnd = { build, scene, S };
+  window.__LampScrollEnd = { build, scene, S, penSrc };
 })();
 
 function buildScrollEnd() { return window.__LampScrollEnd.build(); }

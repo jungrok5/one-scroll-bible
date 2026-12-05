@@ -246,12 +246,15 @@ BL.ZAC = { mods: ['zac'], draw(ctx, t) { t = Math.min(t, A('N133') - .001); cons
   const name = (ZSC.find(([a, b]) => t >= a && t < b) || ZSC[ZSC.length - 1])[2]; ctx.save();
   if (name === 'wj') M.WJ.draw(ctx, t, TJ); else if (name[0] === 'b') M.GH.draw(ctx, t, BZAC, name); else M.NC.draw(ctx, t, name);
   ctx.restore(); return { k: 1 }; } };
-// N173 (new shot, 2단계): lamp-scroll-end.js 'bread' — under the same lamp a flat loaf already broken, one hand gives its half into another's
-// open palm (u = film − N173). (nocturne3d's unused bread close-up 'cb' was tried first: its hands read as a mannequin's — not used.)
-BL.BREAD = { mods: ['scroll'], draw(ctx, u) { if (I('scroll')) window.__LampScrollEnd.scene(ctx, u, 'bread'); else todo(ctx, u); return { k: .85 }; } };
-// N174 · L15 · Q140 (new shot, 2단계): lamp-scroll-end.js 'pen' — the old hand writing under the lamp, the far lake in the window, the
-// line waking to gold and its light swelling (u = film − (N174 − 0.6))
-BL.PEN = { mods: ['scroll'], draw(ctx, u) { if (I('scroll')) window.__LampScrollEnd.scene(ctx, u, 'pen'); else todo(ctx, u); return { k: .85 }; } };
+// N173 (관리자 #155, 2026-12-05 — the hand close-up read as flat gloves): lamp-room3d.js 'bread' — one lamp on a low table at night, six
+// seated round it (the near two backlit shapes); the man across tears a flat loaf and hands half to the man at the end, a cup goes across
+// on the right (u = film − N173)
+BL.BREAD = { mods: ['lroom'], draw(ctx, u) { const M = I('lroom'); if (M) M.draw(ctx, u, 'bread'); else todo(ctx, u); return { k: .85 }; } };
+// N174 · L15 · Q140 (관리자 #156 — the writing hand's cut wrist): lamp-room3d.js 'pen' — the old man from behind at his desk under the lamp,
+// the lake in the window, writing the line and laying the pen down; at PEN_CUT a cut to lamp-scroll-end.js 'pen' — the written line close,
+// the camera easing back, the line waking to gold and its light swelling (u = film − (N174 − 0.6))
+BL.PEN = { mods: ['lroom'], draw(ctx, u) { const M = I('lroom'), cut = window.__LampScrollEnd ? window.__LampScrollEnd.penSrc().cut : 6.8;
+  if (u < cut) { if (M) M.draw(ctx, u, 'pen'); else todo(ctx, u); } else window.__LampScrollEnd.scene(ctx, u, 'pen'); return { k: .85 }; } };
 BL.JER = { mods: ['jer'], draw(ctx, t) { t = Math.min(t, A('C13') - .001); const M = I('jer'); if (M) M.draw(ctx, t, TBJ); else todo(ctx, t); return { k: TBJ && t < TBJ.cuts[1] ? 1.3 : 1, rgb: '12,8,10' }; } };
 BL.ROOST = { mods: ['roost'], draw(ctx, t) { const tb = Math.min(t - OFFR, A('C14') - OFFR - .001), M = I('roost'); if (M) M.draw(ctx, tb, TBR); else todo(ctx, t); return { k: 1, rgb: '6,6,6' }; } };
 const SHW = {};   // short-scenes windows in film seconds
@@ -283,6 +286,7 @@ mod('olivet', async () => (await imp('./olivet3d.js')).build(W, H, B6A));
 mod('gw', async () => { const GW = await (await imp('./gold-world3d.js')).build(W, H, B6B), IW = (await imp('./illum-world.js')).buildIllum(W, H, GW.paint, B6B); return { GW, IW }; });
 mod('room6', async () => { const R = await imp('./prayer-room.js'); return LAND ? R.build(1080, 1920, { people: 1, lamp: true, wide: ROOMEX }) : R.build(W, H, { people: 1, lamp: true }); });
 mod('scroll', async () => { buildScrollEnd(); return {}; });
+mod('lroom', async () => (await imp('./lamp-room3d.js')).build(W, H, window.__LampScrollEnd.penSrc()), ['scroll']);
 mod('lake', async () => (await imp('./lake-peter3d-b.js')).build(W, H));
 mod('caes', async () => { await buildRoadCaesarea(); return {}; });
 mod('zac', async () => { const WJ = await (await imp('./jericho3d.js')).build(W, H), GH = await (await imp('./gouache-house.js')).build(W, H), NC = await (await imp('./nocturne3d.js')).build(W, H, BZAC); return { WJ, GH, NC }; });
@@ -351,8 +355,8 @@ function buildClips() {
     // 8부 — 땅 끝까지
     ['P6A', [[A('C5'), EG(655.4)], [A('Q6'), OT('Q6')], [A('N15d'), OT('N15d')], [A('N28c'), OT('N28c')], [A('Q6a'), OT('Q6a')], [A('N170'), EG(694.4)]]],   // C5 N15c Q6 N15d N28c Q6a
     id('PENT', A('N170'), A('N173')),                                 // N170 N172 (sample-r10-pentecost)
-    // N173 → N174 → Q140: one new shot — bread hand to hand under the lamps → (light to light) the old hand writing by the lamp, the lake
-    // in the window → the line wakes to gold, its light swells → the hillside crowd in that light
+    // N173 → N174 → Q140 (#155 · #156): the lamplit table, bread torn and handed on → (light to light) the old man writing at his desk by
+    // the lamp, the lake in the window → (cut) the written line close, it wakes to gold, its light swells → the hillside crowd in that light
     ['BREAD', [[A('N173'), 0], [A('N174', .6), A('N174', .6) - A('N173')]]],
     ['PEN', [[A('N174', -.6), 0], [A('Q140', 3.4), A('Q140', 3.4) - A('N174', -.6)]], { glow: [.6, .32] }],   // (years later, the same lamp: light to light)
     S1('HILL', A('Q140', 2.2), 14.4, A('N28b'), { glow: [.5, .45] }),

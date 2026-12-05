@@ -29,6 +29,18 @@ export function beats(B) {
   return { start: B.C3, rise: [B.N16 + .2, B.N16 + 4.4], part: [B.N16 + 3.0, B.N17 + .8], end: B.N17 + .8 };
 }
 
+// The wall's actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1), in the block's clock (B = the page's B4W).
+// From beats(B) as draw() reads them (the camera's pedestal + tilt over rise, the cloud break and its god rays over part). The garrison's
+// breathing, the standards in the wind and the wheeling birds run the whole shot (ambience: not listed).
+export function actions(B) {
+  if (!B || typeof B !== 'object' || ![B.C3, B.N16, B.N17].every(v => typeof v === 'number')) return [];
+  const T = beats(B);
+  return [
+    { t: T.rise[0], len: Math.min(T.rise[1], T.end) - T.rise[0], kind: 'act', what: 'the camera pedestals up the great stone wall and tilts past the legionaries on the parapet to the sky (one slow move)' },
+    { t: T.part[0], len: T.part[1] - T.part[0], kind: 'light', what: 'the clouds part on a light; rays break through the gap' },
+  ];
+}
+
 export async function build(W, H) {
   const FOV = 46;
   const film = new Film({

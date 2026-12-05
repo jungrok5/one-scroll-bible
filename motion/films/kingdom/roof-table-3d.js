@@ -45,6 +45,38 @@ export function beats(B) {
   return T;
 }
 
+// The two rooms' actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1), in the block's own clock (B = the line
+// times the page hands draw; the old script's seconds). Times from beats(B) as roof() / table() read them; the inline numbers are
+// theirs: the landing settle 1.4 s, the ropes drawn up down1 + .6 → + 3.2, the loaf lifted bread1 → + 1, the point .9 s, and the three
+// in the doorway walking in with P.walk from S0 = (−3.4 − .5i, z0 − .9 − .2i) to (x0, z0) of whis[] in n = round(D / .5) steps of
+// TS 1.15 / 2, arriving at tA = whisper0 − .4 + .5i, leaving at leave + .35i (table()).
+const WHIS0 = [[-1.2, -4.45], [-.55, -4.7], [.05, -4.4]];   // whis[] in build() (x0, z0)
+export function actions(B) {
+  if (!B || typeof B !== 'object' || ![B.N45, B.Q42, B.N45b, B.N46, B.Q43, B.N46b, B.Q44].every(v => typeof v === 'number')) return [];
+  const T = beats(B), A = (t, t1, kind, what) => ({ t, len: Math.max(0, t1 - t), kind, what });
+  const arr = WHIS0.map(([x0, z0], i) => { const D = Math.hypot(x0 - (-3.4 - i * .5), z0 - (z0 - .9 - i * .2)), n = Math.max(3, Math.round(D / .5)), tA = T.whisper0 - .4 + i * .5; return [tA - n * 1.15 / 2, tA]; });
+  const in0 = Math.min(...arr.map(a => a[0])), in1 = Math.max(...arr.map(a => a[1]));
+  return [
+    // ROOF (N45 · Q42 · N45b)
+    A(T.down0, T.down1, 'act', 'four men at the torn roof pay out the ropes hand over hand; the stretcher comes down slowly through the light (rope creak, wood)'),
+    A(T.down1, T.down1 + 1.4, 'act', 'the stretcher touches down on the earth floor and settles'),
+    A(T.down1 + .6, T.down1 + 3.2, 'act', 'the ropes are drawn up out of the room'),
+    A(T.rest - .3, T.rest + 1.6, 'light', 'the shaft of light settles on the man and breathes'),
+    A(T.rest + .4, T.rest + 2.4, 'act', 'the man on the stretcher turns his head toward the King'),
+    A(T.warm0, T.warm1, 'light', 'the light warms'),
+    // TABLE (N46 · Q43 · N46b · N46c)
+    A(T.shut0, T.shut1, 'act', 'a wooden shutter swings open (hinge)'),
+    A(T.shut0, T.shut1, 'light', "the window's hard shaft crosses the table"),
+    A(T.bread[0] - .8, T.bread[1] + 1, 'act', 'the King reaches for the loaf and hands it across the table; the man across takes it in both hands and lifts it'),
+    A(in0, in1, 'act', 'three men walk into the bright doorway, one after another (footsteps), and stop'),
+    A(T.whisper0 - .3, T.whisper0 + .6, 'act', 'the three lean together and whisper'),
+    A(T.point, T.point + .9, 'act', 'one of them points at the table'),
+    A(T.leave, T.door1, 'act', 'they turn and walk off (footsteps going away)'),
+    A(T.door0, T.door1, 'act', 'the door swings to (wood, latch)'),
+    A(T.door0, T.door1, 'light', "the doorway's light narrows and goes; only the table's light remains"),
+  ];
+}
+
 export async function build(W, H) {
   const film = new Film({
     W, H, dur: 1e4, fov: 50, near: .05, far: 200,

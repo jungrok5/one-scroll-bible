@@ -57,6 +57,26 @@ export function beats(B) {
   return T;
 }
 
+// The shot's actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1): every time from beats(B) above, the table
+// frame() reads (B = the page's line times, t = its own seconds). The chin / head-turn spans are frame()'s own (chin, away — keep in step).
+export function actions(B) {
+  if (!B || B.N14 == null || B.L5 == null || B.Q5 == null || B.N14b == null || B.END == null) return [];
+  const T = beats(B), sp = ([a, b]) => ({ t: a, len: b - a });
+  return [
+    { ...sp(T.lean), kind: 'act', what: 'the governor leans forward toward the bound man; his huge shadow looms up the wall (robe, chair creak)' },
+    { ...sp(T.hand), kind: 'act', what: "the governor's hand lifts to his side (its shadow on the wall)" },
+    { ...sp(T.rack), kind: 'act', what: "rack focus: the seat's shadow on the wall → the rope round the bound hands" },
+    { ...sp(T.dawn), kind: 'light', what: 'the sun clears the hills: the shaft through the high window warms blue → gold and swings down onto the bound man' },
+    { ...sp(T.back), kind: 'act', what: 'the governor sits back; his shadow shrinks down the wall' },
+    { t: T.back[1] - .4, len: 2.2, kind: 'act', what: "the governor's hand goes to his chin" },
+    { t: T.back[1], len: 4.5, kind: 'act', what: 'the governor turns his head away' },
+    { ...sp(T.sink), kind: 'light', what: 'the brazier sinks to embers (the seat shadow fades)' },
+    { ...sp(T.spear), kind: 'light', what: "「칼과 군대로」: the torch by the soldiers gutters out; the spears' shadows soften and go" },
+    { t: T.tilt[0] - 2.5, len: 2.2, kind: 'act', what: "the governor's hand leaves his chin, his head comes back" },
+    { ...sp(T.settle), kind: 'light', what: 'the dawn settles on the bound man; the room round him sinks to warm dark' },
+  ];
+}
+
 export async function build(W, H) {
   const FOV = 52;
   const film = new Film({

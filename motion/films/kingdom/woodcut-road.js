@@ -61,6 +61,35 @@ export function beats(B) {
   return T;
 }
 
+// The block's actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1), in film seconds (B = the page's BWD).
+// Times from beats(B) as draw() reads them; the inline numbers are drawPeople()'s own: the second of the two hurries .25 s after the
+// first and lowers .3 s after, his walk-on eases in over 1.4 s, the man climbs from man[0] to the end (1.5 s stride), and the many are
+// N = 22 figures cut at many[0] + i·(many[1] − many[0]) / 22, each over .7 s. (The block starts at N126: the crest, the sky and the
+// road down are cut before it, so the sheet drops those.)
+export function actions(B) {
+  if (!B || typeof B !== 'object' || ![B.C4, B.N22, B.N22c, B.Q10a, B.N22d, B.Q11, B.END].every(v => typeof v === 'number')) return [];
+  const T = beats(B), A = (t, t1, kind, what) => ({ t, len: Math.max(0, t1 - t), kind, what }), N = 22, dm = (T.many[1] - T.many[0]) / N;
+  return [
+    A(T.crest[0], T.crest[1], 'line', 'the knife cuts its first line along the crest of the hill (gouge in wood)'),
+    A(T.sky[0], T.sky[1], 'line', 'the sky is cut ray by ray out from behind the crest'),
+    A(T.road[0], T.road[1], 'line', 'the knife runs down the road ahead of the camera, light opening behind it'),
+    A(T.down[0], T.down[1], 'act', 'the camera cranes down the block'),
+    A(Math.max(T.walk, T.down[0]), T.stop, 'act', 'he walks up the near road, slowing to a stop (solemn steps)'),
+    A(T.come[0], T.come[1] + .25, 'act', 'two hooded men hurry up the road behind him, one at each side (quick steps)'),
+    A(T.low[0], T.low[1] + .3, 'act', 'the two lower themselves, kneeling and bowing'),
+    A(T.pR[0], T.pR[1], 'act', 'the one on his right reaches out to the place at his right hand'),
+    A(T.pL[0], T.pL[1], 'act', 'the other reaches out to the place at his left'),
+    A(T.on, T.up[1], 'act', 'he walks on up the road, leaving them kneeling'),
+    A(T.up[0], T.up[1], 'act', 'the camera cranes up the block to the hill, closing in on the path'),
+    A(T.path[0], T.path[1], 'line', 'the knife cuts the path up the hill, switchback by switchback'),
+    A(T.man[0], T.man[1], 'line', 'a small man is cut into the path (halo first, then the black)'),
+    A(T.man[0], T.end, 'act', 'he climbs the path, slowing near the top (slow steps)'),
+    A(T.out[0], T.out[1], 'act', 'the camera dollies out 5 s, then keeps widening slowly into the next shot\'s frame'),
+    A(T.many[0], T.many[1] + .7, 'line', `the many are cut one by one into the path and the road behind him (${N} figures, one every ${dm.toFixed(2)} s, each cut over .7 s)`),
+    A(T.man[0], T.end, 'light', 'the gold light behind the crest warms through the cuts as he climbs'),
+  ];
+}
+
 export async function build(W, H) {
   // landscape (관리자 #154, the first film's way — each orientation composed on purpose): the block keeps the portrait block's height
   // (3840) and its world is carved wider (1920), so the road, the people and the hill are the same size as in portrait and the 16:9

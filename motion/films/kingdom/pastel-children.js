@@ -55,6 +55,44 @@ export function beats(B) {
   return T;
 }
 
+// The children's actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1), in the block's own clock (B = the page's
+// B5, the old script's seconds). Times from beats(B) as frame() reads them; the inline numbers are build()'s own: the families stop at
+// block + stopDelay (.9 … 3.0, famTau); the four disciples walk in from D[] (from → to) at block + [0, .35, .15, .55] with the ease
+// 0.5 / cruise / 0.9 of disciples(), spread their arms tStop − .3 → + .8, lower them from lower + .45 i over 1.3 s and step aside;
+// the children start their runs at run + [0 … 1.4] (gather(); each run ≥ .5 + 1.2 s); S3's slow push over cut2 → end; and
+// blessBeats() (copied below: keep in step).
+const DISC = [[-2.6, -10.6, -4.2, -9.6], [-1.2, -11.3, -3.8, -12.8], [1.2, -10.8, 4.0, -9.9], [2.8, -11.6, 4.3, -13.0]];   // D[]: to x, z ← from x0, z0
+export function actions(B) {
+  if (!B || typeof B !== 'object' || ![B.N20, B.N20b, B.Q10, B.N21, B.N21b, B.C4].every(v => typeof v === 'number')) return [];
+  const T = beats(B), A = (t, t1, kind, what) => ({ t, len: Math.max(0, t1 - t), kind, what });
+  const stops = DISC.map(([x, z, x0, z0], i) => { const n = Math.max(2, Math.round(Math.hypot(x - x0, z - z0) / .5)), total = n * 1.05 / 2;
+    return T.block + [0, .35, .15, .55][i] + .5 + Math.max(0, total - .25 - .45) + .9; });
+  const Bb = { out: [T.n21b - .55, T.n21b + .85], take: [T.n21b + 1.0, T.n21b + 2.4], bless: [T.fill[0] + .3, T.fill[0] + 2.0], lean: T.fill[0] + .5,
+    low: [T.fill[0] + 2.6, T.fill[0] + 4.2], hug: [T.n21bB - .7, T.n21bB + 1.5], bloom: [T.n21bB - .3, T.end] };   // blessBeats()
+  return [
+    // S1 road
+    A(T.start, T.block + 3.0, 'act', 'families walk up the village road into the low sun: children running ahead, two boys racing, an old man with a staff (many small footsteps)'),
+    A(T.block, Math.max(...stops), 'act', 'four men step into the road from the sides, one after another (footsteps)'),
+    A(Math.min(...stops) - .3, Math.max(...stops) + .8, 'act', 'the four spread their arms against the sun, barring the way (sleeves)'),
+    A(T.block + .9, T.block + 3.0, 'act', 'the families slow and stop, one after another'),
+    // S2 gather
+    A(T.turn[0], T.turn[1], 'act', 'he turns toward them in the road (two small steps)'),
+    A(T.bloom[0], T.bloom[1], 'light', 'the low sun blooms behind his back'),
+    A(T.kneel[0], T.kneel[1], 'act', 'he kneels down to their height'),
+    A(T.lower, T.lower + 3 * .45 + 2.2, 'act', 'the blocking arms come down one after another; the men step aside'),
+    A(T.run, T.run + 1.4 + 1.7, 'act', 'the children run past the men to him and gather round him (quick light steps, staggered)'),
+    // S3 hands (the bless scene)
+    A(T.cut2, T.cut2 + 2, 'light', 'warm light pools round the two'),
+    A(Bb.out[0], Bb.out[1], 'act', 'the girl holds out her two empty hands, palms up'),
+    A(Bb.take[0], Bb.take[1], 'act', 'he takes her hands in his'),
+    A(Bb.bless[0], Bb.bless[1], 'act', 'he lays one hand on her head; she settles back half a step'),
+    A(Bb.lean, Bb.lean + 5 * .45 + 1.6, 'act', 'the other children lean in, one after another'),
+    A(Bb.low[0], Bb.low[1], 'act', 'her hands come down, still in his'),
+    A(Bb.hug[0], Bb.hug[1], 'act', 'she steps in and is gathered into his arms'),
+    A(Bb.bloom[0], Bb.bloom[1], 'light', 'the last sun blooms round them'),
+  ];
+}
+
 const NOPASS = typeof location !== 'undefined' && /[?&]nopass=1/.test(location.search);   // debug: the 3D frame without the pastel pass
 export async function build(W, H) {
   const FOV = 44;

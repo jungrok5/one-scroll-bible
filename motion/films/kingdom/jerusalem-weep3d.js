@@ -83,6 +83,44 @@ export function beats(B) {
   return T;
 }
 
+// ---- the sound sheet (motion/films/actions.mjs, SOUND.md): every on-screen action in the draw's clock (film s). B = the beats table
+// draw() is handed (film.html: TBJ = beats(B)); [] for anything else. Times from the beats above (inline constants copied from the draw
+// code, marked); each kept to the shot that shows it: JA [t0, n134b) · JB [n134b, sw) · JC [sw, end) (shotOf / T.cuts).
+export function actions(B) {
+  if (!B || !Array.isArray(B.crane) || typeof B.door0 !== 'number' || typeof B.sw !== 'number' || !Array.isArray(B.cuts)) return [];
+  const T = B, sp = ([a, b]) => ({ t: a, len: b - a });
+  const WIN = { JA: [T.t0, T.n134b], JB: [T.n134b, T.sw], JAB: [T.t0, T.sw], JC: [T.sw, T.end] };
+  const L = [
+    // JA — the river of shadows; the crane down
+    ['JA', { ...sp(T.crane), kind: 'act', what: 'the camera cranes down from high over the road to ground level along the river of shadows' }],
+    ['JA', { t: T.t0, len: T.n134b - T.t0, kind: 'act', what: "the procession's long shadows of people and palm branches flow down the road toward the city (many feet, palm fronds)" }],
+    ['JA', { t: T.jStop - T.jDec, len: T.jDec, kind: 'act', what: 'one shadow slows over two steps and stops — his — while the others flow on (his last footfalls on the road)' }],
+    ['JAB', { ...sp(T.bow), kind: 'act', what: 'he bows his head slightly (cloth)' }],
+    ['JAB', { t: T.drop - .7, len: 1.65, kind: 'act', what: 'his shoulders rise on a breath and drop once (a sigh)' }],   // same as inh/drop in his pose (drop − .7 … drop + .95) — keep in step
+    // JB — his small back before the golden city; the ruin; the smoke bank; the dolly into it
+    ['JB', { t: T.n134b, len: T.hold - T.n134b, kind: 'act', what: 'the camera pushes in and rises behind his small back toward the golden city' }],   // jbK / craneK
+    ['JB', { t: T.ruin[0], len: 1.6, kind: 'act', what: 'in the same frame the city falls to ruin — the sun goes out, the Temple a heap, the walls broken (a deep collapse, rumble)' }],   // same as f = ss(.1, 1.6, x) in the ruin — keep in step
+    ['JB', { t: T.ruin[0] + .6, len: 4.2, kind: 'act', what: 'three smoke columns spread into a pall over the ash-grey sky (fire roar, distant)' }],   // same as pall = ss(r0 + .6, r0 + 4.8)
+    ['JB', { ...sp(T.ret), kind: 'act', what: 'a bank of smoke rolls in from the left over the burning city' }],
+    ['JB', { ...sp(T.fly), kind: 'act', what: 'the camera dollies past his shoulder into the smoke bank' }],
+    // JC — one camera: the turn to the Mount, the roofs at evening, the gold going, the doors lit, him coming down
+    ['JC', { ...sp(T.turn), kind: 'act', what: 'the smoke clears as the camera turns at roof height to the Mount of Olives' }],
+    ...[1.9, 5.3, 8.7, 12.1].map((d, i) => ['JC', { t: T.sw + .2 + d, len: 3.1, kind: 'act', what: `a woman on a roof takes washing cloth ${i + 1} of 4 down from the line and lays it in her basket (cloth)` }]),   // same as roofPeopleAt's laundry (T0 = sw + .2, per 3.1) — keep in step
+    ['JC', { t: T.n135b + 1.5, len: 5, kind: 'act', what: 'a man walks across his roof holding a small clay lamp before him (steps on plaster)' }],   // same as roofPeopleAt's lamp (tA … tB) — keep in step
+    ['JC', { t: T.n135b + 7.0, len: 1.6, kind: 'act', what: 'he stops and turns round with the lamp' }],   // tC = tB + .5 … tD
+    ['JC', { t: T.n135b + 8.9, len: 5, kind: 'act', what: 'he walks back across the roof with the lamp (steps on plaster)' }],   // tE … tF
+    ['JC', { t: T.sw, len: T.end - T.sw, kind: 'act', what: 'a child runs round and round a rooftop room (light quick bare footsteps; hidden behind it a third of the time)' }],
+    ['JC', { ...sp(T.gold), kind: 'light', what: "the last gold light leaves the Mount as the shade climbs it (the light going out)" }],
+    ...[0, 1, 2, 3].flatMap(n => { const a = T.door0 + n * T.doorDt;   // same as doorsAt (four rooms, ROOMSJ) — keep in step
+      return [['JC', { t: a, len: .9, kind: 'act', what: `door ${n + 1} of 4 swings open on a dark roof room (wood creak)` }],
+        ['JC', { t: a + .45, len: .7, kind: 'light', what: `the lamp inside door ${n + 1} is lit, warm light in the doorway` }]]; }),
+    ['JC', { ...sp(T.walker), kind: 'act', what: 'a man waiting in the dark walks round to a lit door and goes in (steps on plaster)' }],
+    ['JC', { t: T.jWalk, len: T.end - T.jWalk, kind: 'act', what: 'Jesus sets off down the road from the slope, through the gate into the lamp-lit street, while the lens closes in (sandals on stone)' }],
+  ];
+  return L.flatMap(([s, a]) => { const [w0, w1] = WIN[s], t0 = Math.max(a.t, w0), t1 = Math.min(a.t + a.len, w1);
+    return t1 > t0 ? [{ ...a, t: t0, len: t1 - t0 }] : []; });
+}
+
 // ---------------------------------------------------------------- the land: the Mount's west slope, the Kidron, the city's shelf
 // x: north (+) / south (−); z: east (+) / west (−); the camera mostly looks west, toward the city. Metres.
 const RD = [[95, 120], [62, 78], [30, 40], [11.5, 6], [11, -36], [12, -80], [9, -122], [3, -168], [-10, -214], [-15, -258], [-8, -302], [3, -336], [12, -372], [17, -410], [18, -452]];

@@ -56,6 +56,35 @@ export function beats(B) {
   return T;
 }
 
+// The village's actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1), in the block's own clock (B = the line
+// times the page hands draw; the old script's seconds). Every time from beats(B) as frame3D() reads it; the inline numbers are
+// frame3D()'s own (the crutch's .7 s fall and .22 s bounce, the dust puff at +.66 for 1.3 s, the mourners' delays ≤ .9, the birds' 2.2 s).
+export function actions(B) {
+  if (!B || typeof B !== 'object' || ![B.N43, B.N44, B.Q41, B.N45].every(v => typeof v === 'number')) return [];
+  const T = beats(B), S = T.shots, A = (t, t1, kind, what) => ({ t, len: Math.max(0, t1 - t), kind, what });
+  const ar = T.wash[0] + .35 * (T.wash[1] - T.wash[0]);   // S5: the leper's arms rise from wk .35 (ss(.35, 1, wk))
+  return [
+    A(S[0][0], S[1][1], 'act', 'the King walks up the dusty village road (sandalled steps on dust), small, from behind'),
+    A(S[0][0], S[0][1], 'act', 'the people sitting by the road lift their heads as he passes, one after another'),
+    A(S[1][0], S[1][1], 'act', "a child tugs at a seated man's sleeve; the camera rises slowly, high and wide"),
+    A(T.rack[0], T.rack[1], 'light', "the blind man's blur racks into focus: the road, the sun, the man standing far off in it"),
+    A(T.rise[0], T.rise[1], 'act', 'the blind man gets up (the eye-line rises)'),
+    A(T.straight[0], T.straight[1], 'act', 'the lame man straightens up off his crutch'),
+    A(T.crutch, T.crutch + .92, 'act', 'the wooden crutch tips and falls into the dust (a .7 s fall, a small bounce)'),
+    A(T.crutch + .66, T.crutch + 1.96, 'act', 'a puff of dust where the crutch lands'),
+    A(T.step, S[3][1], 'act', 'his first steps: he walks off (bare feet on dust)'),
+    A(T.wash[0], T.wash[1], 'light', 'a band of light climbs over the leper, washing the spots off his wrappings'),
+    A(ar, T.wash[1], 'act', "the leper's arms rise into the light (cloth wrappings)"),
+    A(T.lift[0], T.lift[1], 'act', 'the deaf man by the wall lifts his head and turns it'),
+    A(T.ear[0], T.ear[1], 'act', 'his hand goes to his ear'),
+    A(T.birds, T.birds + 2.2, 'act', 'a few birds lift off a roof (wingbeats)'),
+    A(T.sit[0], T.sit[1], 'act', 'the young man on the bier sits up, the shroud slipping from him'),
+    A(T.sit[0] + .3, T.sit[0] + 2.2, 'act', 'the mourners round the bier step back, one by one'),
+    A(S[6][0], T.end, 'act', 'crane up over the ring round him; people still coming out of the doors (footsteps)'),
+    A(T.tilt[0], T.end, 'light', 'the camera tilts up to the sun and its light from above fills the frame'),
+  ];
+}
+
 export async function build(W, H) {
   const vert = H > W, FOV = vert ? 46 : 32;
   const film = new Film({

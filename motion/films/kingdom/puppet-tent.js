@@ -85,6 +85,52 @@ export function beats(B) {
   return T;
 }
 
+// The two plays' actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1), in the block's clock (B = the page's
+// B4W). Every time from beats(B) as draw() reads it; the inline numbers are the draw's own: the fingertip's two taps at the peaks of
+// |sin 2πu| over tap (u .25 and .75), the seed's glow fading in over .6 s from handIn[0], the ox's jolt settling over .5 s after the
+// catch (oxAt), the treasure's glint ss(q9in + .6, q9in + 1.8), the pinhole ss(cover[1] − .3, cover[1] + .3). The tree's growth, its
+// birds, the develop and the lamps are tree3d-mustard.js's (it draws them); the dissolves (in, iris, q9in) are scene joins.
+export function actions(B) {
+  if (!B || typeof B !== 'object' || !B.pc || !B.pc.Q7 || !B.pc.Q8 || !B.pc.Q9 || !B.pc.N19 || ![B.N17, B.Q7, B.Q8, B.N18, B.Q9, B.N19, B.N20].every(v => typeof v === 'number')) return [];
+  const T = beats(B), A = (t, t1, kind, what) => ({ t, len: Math.max(0, t1 - t), kind, what }), tp = T.tap[1] - T.tap[0];
+  return [
+    // the first play (N17 · Q7 · Q8): the hand and the seed
+    A(T.handIn[0], T.handIn[1], 'act', 'a jointed leather hand on its rod comes down over the field holding one tiny seed (leather, rod)'),
+    A(T.handIn[0], T.handIn[0] + .6, 'light', 'the seed between finger and thumb glows gold'),
+    A(T.handDown[0], T.handDown[1], 'act', 'the hand lowers to the soil'),
+    A(T.release[0], T.release[1], 'act', 'the fingers open; the seed drops into the furrow'),
+    A(T.tap[0] + .25 * tp - .15, T.tap[0] + .25 * tp + .15, 'act', 'the fingertip presses the soil over the seed (tap 1)'),
+    A(T.tap[0] + .75 * tp - .15, T.tap[0] + .75 * tp + .15, 'act', 'the fingertip presses the soil again (tap 2)'),
+    A(T.push[0], T.push[1], 'act', 'the camera pushes in on the seed'),
+    A(T.handOff[0], T.handOff[1], 'act', 'the hand lifts off the cloth'),
+    A(T.seed[0], T.seed[1], 'act', 'the seed splits: a hooked shoot rises past the grass, two seed leaves open, the stem curves up'),
+    A(T.surge[0], T.surge[1], 'light', 'the lamp behind the cloth swells: the light breaks through'),
+    // the second play (Q9 · N19): the field and the treasure
+    A(T.q9in[0], T.catch, 'act', 'an ox and a man plough the field (hooves, the share through the soil, leather joints)'),
+    A(T.q9in[0] + .6, T.q9in[0] + 1.8, 'light', 'a faint gold glint under the soil ahead'),
+    A(T.catch, T.catch + .5, 'act', 'the share catches on the buried chest: a jolt (wood on iron)'),
+    A(T.letGo[0], T.letGo[1], 'act', 'he lets go of the handle; his back foot closes up; he looks down'),
+    A(T.step[0], T.step[1], 'act', 'two steps forward past the handle'),
+    A(T.kneel[0], T.kneel[1], 'act', 'he goes down on one knee at the chest'),
+    A(T.merchIn[0], T.merchIn[1], 'act', 'the buyer walks in from beside the house'),
+    A(T.dig[0], T.dig[1], 'act', 'he brushes the soil away; the lump slides aside'),
+    A(T.gold[0], T.gold[1], 'light', 'gold light leaks from the gap of the lid'),
+    A(T.merchTurn[0], T.merchTurn[1], 'act', 'the buyer turns to face the house door (the puppeteer\'s flip)'),
+    A(T.cover[0], T.cover[1], 'act', 'he pushes the soil back over it'),
+    A(T.cover[1] - .3, T.cover[1] + .3, 'light', 'a pinhole of gold stays lit in the leather of the soil'),
+    A(T.rise[0], T.rise[1], 'act', 'he jumps up off his knee, arms lifting for joy'),
+    A(T.flip1[0], T.flip1[1], 'act', 'the puppeteer flips him toward home (a quick leather turn)'),
+    A(T.run[0], T.run[1], 'act', 'he runs home, planted steps'),
+    A(T.out[0], T.out[1], 'act', 'he comes out of the house with everything he has in a bundle and walks to the buyer'),
+    A(T.give[0], T.give[1], 'act', 'the bundle goes into the buyer\'s hands'),
+    A(T.merchOut[0], T.merchOut[1], 'act', 'the buyer goes off left with it on his shoulder'),
+    A(T.detail[0], T.detail[1], 'act', 'the camera pushes in on the gold through the pinhole'),
+    A(T.walkBack[0], T.walkBack[1], 'act', 'the man walks back to stand before his field'),
+    A(T.joy[0], T.joy[1], 'act', 'he stands before the field, arms opening'),
+    A(T.warm[0], T.warm[1], 'light', 'the lamp warms'),
+  ];
+}
+
 // ---------------------------------------------------------------- the jointed figure (after kits/shadowstage, with a fixed bend side)
 const BD = { ANK: 7, SHIN: 46, THIGH: 48, UARM: 38, FARM: 36, SHO: 60, HIP: 97 };
 // 2-bone IK with FIXED bone lengths; sgn picks the side of the middle joint (never flips between frames)

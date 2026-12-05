@@ -38,6 +38,25 @@
 
 1. **동작표부터 만든다.** `film.html`을 보고 화면에서 움직이거나 생기는 것을 모두 적는다. 각각 시작 시각과 길이를 코드에서 읽는다. 예를 들어 `clamp((t - 33.5) / 3.5)`는 33.5초에 시작해 3.5초 동안이다.
    선이 그어짐, 빛이 켜짐·번짐, 글자가 금빛으로 바뀜(`hlAt`), 제목 밑줄, 등불, 카메라가 내려가고 오름, 입자, 문·발걸음 같은 것들이다. 동작마다 효과음을 하나씩 정한다.
+   **표는 손으로 쓰지 않고 `node motion/films/actions.mjs <film>`로 뽑는다**(관리자 #166 "영상의 구조를 읽어서"). 이 도구는 render.mjs처럼
+   `film.html`을 헤드리스 Chromium으로 열고, 실행 중인 페이지의 표를 이름으로 읽는다. 시각은 모두 영화 초다.
+   - **글자:** TEXT 행(말씀·제목·장·끝 카드·링크)을 읽는다. 금빛 글자는 `seek(t)`를 돌려 실제로 켜지는 시각과 길이를 잰다. 제목·끝 카드의 밑줄도 읽는다.
+   - **이음:** CLIPS(영화 ← 블록 시각)에서 겹치면 디졸브(scene), 아니면 컷(cut)이다. 블록 안의 장면표·샷표·`cuts`는 CLIPS로 옮겨 적는다.
+   - **박자(beat):** 블록이 모듈에 넘기는 박자표(TBR.crow, RT6.lampOn …)다. 빠뜨리지 않으려고 적는 후보라 효과음이 꼭 필요하지는 않다.
+   - **번쩍임(flash):** 렌더 영상에서 ffmpeg scene 값으로 잰다. 긴 영상은 가장 새 가로 렌더(`motion/out/review/<film>-*-h-720s.mp4`)를 쓴다.
+     길이가 영화와 다르거나 덜 써진 파일은 건너뛰고 경고만 낸다.
+   - **장면 모듈은 자기 동작을 직접 내놓는다 — 새 모듈마다 지킬 규칙.** 모듈이 `export function actions(B) { return [{ t, len, kind, what }] }`를
+     둔다. 일반 스크립트(classic)라면 전역 객체의 `.actions`에 둔다.
+     - **B:** 블록이 draw에 넘기는 값이다(박자 객체나 'bread' 같은 장면 이름). 자기 B가 아니면 `[]`를 돌려준다.
+     - **t:** 모듈 자기 시계(블록 시각)로 적는다. `{ film: true }`를 붙이면 영화 초로 읽는다.
+     - **kind:** act · line · light · gold · move(카메라) 가운데 하나다. 시각은 **코드의 상수·박자에서 계산하고 지어내지 않는다.**
+     - **어디서 계산하나:** build() 안의 상수를 베껴 오면 몰래 어긋난다. 상수를 모듈 맨 위로 올려 두 곳이 같이 쓰게 한다.
+   - **손 항목:** `sound/actions-manual.json`에 적는다. 모듈을 고칠 수 없거나 그림이 film.html 안에 있을 때 쓴다.
+     - **형식:** `{ t | expr, block?, len?, kind, what }`.
+     - **expr:** 페이지에서 계산된다(`"TBR.crow"`, `"[TP5D - .3, TP5D + 1.7]"`). block을 주면 CLIPS로 옮긴다. 그래서 다시 맞춰도 따라간다.
+   - **효과음이 필요한 종류(need):** gold · link · flash · cut · end · act · line · light · title.
+   - **적기만 하는 것:** sub · quote · chapter · scene(음악 큐가 덮음) · beat · move(카메라 움직임은 앰비언스·음악으로 받는다).
+   - **출력:** `sound/actions.json`. 부별 개수와 분당 개수가 함께 나온다. 소리 관문(`stages.mjs` actions)은 이 파일로 need 종류의 덮인 비율을 잰다.
 2. **효과음 프롬프트는 그 재료로, 그 길이로 쓴다.** `duration_seconds`를 화면 동작 길이와 같게 둔다. 선이 6.4초면 6.4초다.
    빛으로 그린 선은 "a fine gold pen nib drawing one long line on thick paper: soft continuous scratch … a faint glassy shimmer on top"로 쓴다.
    첫 영상의 사각사각에 빛을 얹은 소리다. 「메시아」의 금빛 실 E1a–e가 이렇게 만든 것이다.

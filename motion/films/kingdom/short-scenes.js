@@ -98,6 +98,34 @@ export function beats(B) {
   return T;
 }
 
+// the action sheet (motion/films/actions.mjs; SOUND.md): what moves on screen in the three windows, B = beats(b) (film seconds = block
+// time of SHORTS). ROOM follows the default caster 'd' (c9: roomFrameD / camD / poseC7 / endD in build()); its inline numbers are
+// copied from those functions (named per entry: keep in step). Each window's actions stay inside it.
+export function actions(B) {
+  if (!B || !Array.isArray(B.room) || !Array.isArray(B.road) || !Array.isArray(B.alley) || !Array.isArray(B.gust) || !Array.isArray(B.edge)) return [];
+  const T = B, out = [];
+  const add = (win, t, len, kind, what) => { const a = Math.max(t, win[0]), b = Math.min(t + len, win[1]); if (b < a || (len > 0 && b - a < .05)) return; out.push({ t: a, len: len > 0 ? b - a : 0, kind, what }); };
+  // ROOM — roomFrameD(): shot B (the empty bed) from room[0] to the cut c = p3 − .8 (cutsD); tt = t − room[0]: the sun comes out
+  // swell = sine((tt − 2.3) / 1.8), its wedge reaches the bed with reach = sine((tt − 2.4) / 1.9); shot C: she walks (poseC7: begun
+  // C7.pre = 1.0 s before the cut, .95 m/s, step .55 m → a step every .58 s), the jar on her hip; endD = ss(room[1] − .8, room[1] − .03)
+  { const r0 = T.room[0], c = T.p3 - .8, W1 = T.room;
+    add(W1, r0 + 2.3, 1.8, 'light', 'the sun comes out: the light through the open doorway swells in the dark room (dust lit in the air)');
+    add(W1, r0 + 2.4, 1.9, 'light', 'the wedge of sunlight runs from the door across the floor onto the empty bed');
+    add(W1, c, 0, 'cut', 'room: cut from the empty bed to her walking into the doorway light (an in-module cut, not in a shot table — cutsD)');
+    add(W1, c, T.room[1] - c, 'act', 'she walks toward the door into its light, the clay water jar on her hip (bare feet on beaten earth, a step every ~0.6 s; water moving in the jar)');
+    add(W1, T.room[1] - .8, .77, 'light', 'the doorway light fills the whole frame to white'); }
+  // ROAD — roadFrame(): wind() gusts sin² over T.gust and T.gust2: the grass bends, dust lifts off the road (DU puffs, sheets)
+  add(T.road, T.gust[0], T.gust[1] - T.gust[0], 'act', 'a gust of wind runs down the empty road: the dry grass on its edges bends, dust lifts off it (dry grass hiss, dust)');
+  add(T.road, T.gust2[0], T.gust2[1] - T.gust2[0], 'act', 'a second gust: grass bends again, dust blows across the road in sheets (wind, grass hiss)');
+  // ALLEY — alleyFrame(): the light edge hbN over T.edge (at his head cloth on T.atHead), the colour wk = ss(color[0], color[0] + 2.6),
+  // his head poseAlleyN k = ss(T.lift[0], T.lift[1])
+  add(T.alley, T.edge[0], T.edge[1] - T.edge[0], 'light', 'the edge of the dawn light slides down the alley wall toward Peter crouched against it');
+  add(T.alley, T.color[0], 2.6, 'light', 'warm colour returns with the light: gold on the wall at its edge, then on his head cloth and shoulder');
+  add(T.alley, T.atHead, 0, 'light', 'the light reaches his head cloth');
+  add(T.alley, T.lift[0], T.lift[1] - T.lift[0], 'act', 'Peter lifts his head a little from his forearm on the wall (a breath in, cloth on stone)');
+  return out.sort((a, b) => a.t - b.t);
+}
+
 // ---------------------------------------------------------------- shared GL bits (VS, NOISE: as bw-rooster-p1.js)
 const NOISE = `float hh(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
   float vn(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2. * f); return mix(mix(hh(i), hh(i + vec2(1, 0)), u.x), mix(hh(i + vec2(0, 1)), hh(i + vec2(1, 1)), u.x), u.y); }

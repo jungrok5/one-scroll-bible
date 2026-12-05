@@ -43,6 +43,24 @@ export function beats(B) {
   return T;
 }
 
+// The tree's actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1), in the block's clock (B = the page's B4W;
+// puppet-tent.js draws it: as leather on the cloth to N18, then lit). From beats(B) as growth() / sil() / lit() read them. The seedling
+// itself is puppet-tent.js's.
+export function actions(B) {
+  if (!B || typeof B !== 'object' || !B.pc || !B.pc.Q8 || !B.pc.N18b || ![B.N18, B.Q9].every(v => typeof v === 'number')) return [];
+  const T = beats(B), A = (t, t1, kind, what) => ({ t, len: Math.max(0, t1 - t), kind, what });
+  return [
+    A(T.grow[0], T.grow[1], 'act', 'the leather tree grows out of the seedling, branching out to fill the cloth (slow start, fastest in the middle)'),
+    A(T.birds[0], T.birds[1], 'act', 'shadow birds fly in and settle in its branches (wingbeats)'),
+    A(T.dev[0], T.dev[1], 'light', 'the cloth gives way to the sunlit 3D world round the still-leather tree'),
+    A(T.devS[0], T.devS[1], 'light', 'the develop runs up the trunk and out through every branch to the leaves: the shadow becomes the living tree'),
+    A(T.crane[0], T.crane[1], 'act', 'the camera tilts up and cranes up through the branches (6 s)'),
+    A(T.few[0], T.few[1], 'light', 'a few small lamps light at the fork, one by one'),
+    A(T.dusk[0], T.dusk[1], 'light', 'the sun goes down behind the hills'),
+    A(T.all[0], T.all[1], 'light', 'the lamps run out to every branch, from the trunk outward, until the whole crown is lit'),
+  ];
+}
+
 // growth G(t): 0 = the seed, ~.012 a shoot, 1.3 = full grown (segments are born at s ∈ [0, 1] on the path from the root)
 function growth(T, t) {
   const sp = 0;

@@ -252,6 +252,30 @@ export function beats(B) {
     return T;
 }
 
+// ---- the sound sheet (motion/films/actions.mjs, SOUND.md): every on-screen action in the draw's clock (film s). B = the beats table
+// draw() is handed (film.html: TJ = beats(BZAC)); [] for anything else. Every time comes from the beats above, so a retime moves these too.
+// Shots (camAt): A1 = [a1[0], a2[0]) — the wall, the crane into the crown, the push to him; A2 = [a2[0], a2[1]) — the look-down on the road.
+export function actions(B) {
+  if (!B || !Array.isArray(B.jw) || !Array.isArray(B.a1) || !Array.isArray(B.a2) || !Array.isArray(B.pour)) return [];
+  const T = B, sp = ([a, b]) => ({ t: a, len: b - a }), a2 = T.a2[0];
+  return [
+    // A1 (one continuous camera move: tilt up the wall into the crown → push through the leaves)
+    { t: T.a1[0], len: T.k1 - T.a1[0], kind: 'act', what: 'the camera cranes up from the crowd shadows on the sunlit mud wall into the backlit sycamore crown' },
+    { t: T.a1[0], len: a2 - T.a1[0], kind: 'act', what: 'walkers pass close along the sunlit wall, their shadows sliding over it (sandals on dust)' },
+    { t: T.k1 - 1.8, len: 2.2, kind: 'light', what: 'sun shafts open through the gaps in the canopy' },   // same ramp as SHAFT_K in frame() — keep in step
+    { t: T.k1, len: a2 - T.k1, kind: 'act', what: 'the camera pushes on through the foreground leaves to the small man hidden in the crown (leaves brush past)' },
+    { ...sp(T.peek), kind: 'act', what: 'Zacchaeus leans out from his limb to see (robe on bark, leaves stir)' },
+    { ...sp(T.shaft), kind: 'light', what: 'the sun shafts in the crown strengthen on him, the motes lit' },
+    { ...sp(T.shrink), kind: 'act', what: 'he draws back into the leaves (leaves rustle, robe on bark)' },
+    // A2 (from high in the crown looking down on the road)
+    { t: Math.max(T.jw[0], a2), len: T.jw[1] - Math.max(T.jw[0], a2), kind: 'act', what: 'Jesus walks down the dusty road toward the tree and eases to a stop under the limb (sandals on dust)' },
+    { ...sp(T.cslow), kind: 'act', what: 'the throng round him slows and comes to a halt (many feet shuffle to a stop, the murmur drops)' },
+    { ...sp(T.jturn), kind: 'act', what: 'he turns to the branch (a soft step on dust, robe)' },
+    { ...sp(T.look), kind: 'act', what: 'he lifts his head and chest to the tree — the call' },
+    { ...sp(T.pour), kind: 'light', what: 'the sunlight pours through the branches onto the road round him' },
+  ];
+}
+
 // ---------------------------------------------------------------- the sycamore-fig (after tree3d-mustard.js makeTree, re-shaped)
 // world: the trunk stands at TR. 10-4: it forks low (≈ 1 m) — the SEAT limb he sits on is 1.72 m high at his seat (a short man's
 // climb), the UPPER limb above him carries the crown over his head.

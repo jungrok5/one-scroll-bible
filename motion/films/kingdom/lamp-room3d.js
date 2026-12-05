@@ -23,6 +23,27 @@ const { clamp, lerp, ss } = P;
 const eio = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
 const lv = (a, b, k) => a.clone().lerp(b, k);
 
+// The shot's actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1): the same u seconds as bread(u) / penShot(u)
+// below (B = the shot name the page hands draw). Keep in step with those functions when a timing there changes.
+export function actions(B) {
+  if (B === 'bread') return [
+    { t: 0, len: 8.7, kind: 'act', what: 'the camera trucks slowly along the near side of the lamplit table (one move)' },
+    { t: .5, len: 1.4, kind: 'act', what: 'the man across the table tears the flat loaf in two (dry crust, crumbs)' },
+    { t: 2.0, len: 1.7, kind: 'act', what: 'he hands half the loaf to the man at the end of the table' },
+    { t: 2.6, len: 1.0, kind: 'act', what: 'the clay cup is lifted from the table' },
+    { t: 3.5, len: .5, kind: 'act', what: "the receiver's two hands take the half loaf" },
+    { t: 3.6, len: 1.4, kind: 'act', what: 'the cup is carried across to the woman at the end' },
+    { t: 4.6, len: .4, kind: 'act', what: 'she takes the cup in both hands' },
+  ];
+  if (B === 'pen') return [
+    { t: .5, len: 4.9, kind: 'line', what: 'the old man writes one line right → left with a reed pen (penK: reed on papyrus, small pauses between words)' },
+    { t: 5.4, len: .4, kind: 'act', what: 'the nib lifts from the sheet' },
+    { t: 5.5, len: 1.0, kind: 'act', what: 'he lays the reed pen down on the sheet' },
+    { t: 6.3, len: .9, kind: 'act', what: 'his hand withdraws to his knee; he straightens' },
+  ];
+  return [];
+}
+
 export async function build(W, H, src = {}) {
   const vert = H > W;
   const film = new Film({

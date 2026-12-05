@@ -310,6 +310,42 @@ export function beats(B) {
   return T;
 }
 
+// ---------------------------------------------------------------- the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1)
+// Film seconds after the break at which the tape (sim time) reaches x: the same slow-motion clock as build()'s sigTab / sigma()
+// (SLOW .3: real time to .25 s, down to .3× by .45 s, back to 1× over 1.7 → 2.9 s). Keep in step with sigTab when it changes.
+function tapeToFilm(x) { let s = 0; const N = 240 * 16;
+  for (let k = 0; k <= N; k++) { if (s >= x) return k / 240; const u = k / 240, rt = u < .25 ? 1 : u < 1.7 ? lerp(1, .3, ss(.25, .45, u)) : lerp(.3, 1, ss(1.7, 2.9, u)); s += rt / 240; }
+  return 16 + (x - s); }
+// The window's actions in the old script's seconds (the block's own clock: B = the page's B2). Block 1 is drawn 110 → 142.8, block 2
+// 215.3 → 237.6 (film.html SC2); the camera keys are K1 / K2 in build(). The fall's tape times are buildFall(SEED)'s, measured with
+// node -e "import('./glass-shatter3.js').then(m => { const F = m.buildFall(); … })" (the sim takes ~40 s, so not run here):
+// releases tape .26 → 2.85 s (cells' rel), landing breaks (gen-2 shards born) from 1.20 s, the bulk 2.0 → 5.0 s, the last 6.27 s;
+// settle − rel ≤ 5 s (buildFall's clamp), so the rewind's last pane is home ≤ 5 / T.rate after its start.
+export function actions(B) {
+  if (!B || typeof B !== 'object' || ![B.N41, B.N42, B.N43, B.L43, B.N47, B.C2].every(v => typeof v === 'number')) return [];
+  const T = beats(B), f = x => T.brk + tapeToFilm(x), A = (t, t1, kind, what) => ({ t, len: Math.max(0, t1 - t), kind, what });
+  const tb = B.N47 + 1.6;   // T.back[0] = clamp(figHome + .3, N47 + 1.6, N47 + 3.4) — figHome comes from the data; ≈ the lower bound here
+  return [
+    // block 1 — one continuous camera (K1): in to the man → he turns away → the crack → the fall → wide → up to the sun pane → white
+    A(T.fig[0], T.fig[1], 'act', 'the small man in the glass turns his back on the sun (lead lines shift: a faint creak of lead and glass)'),
+    A(T.crack0[0], T.crack0[1], 'act', 'a star crack opens in the glass at his chest (glass ticking, splitting)'),
+    A(T.brk, f(.26), 'act', 'the crack runs out across the whole window, rays first, then the rings (a sharp spreading glass crack)'),
+    A(f(.26), f(2.85), 'act', 'the panes leave the frame from him outward and fall in slow motion (glass pulling free, tinkling)'),
+    A(T.brk, f(2.5), 'light', 'each coloured pool of light on the stone floor goes out with its pane; the nave goes dark'),
+    A(f(1.20), f(6.27), 'act', 'the panes hit the stone floor and break again: the first at once, the bulk over the next seconds, a last few late (heavy glass shattering on stone)'),
+    A(134.4, 138.8, 'act', 'the camera pulls back and down, wide, as the panes fall (K1)'),
+    A(T.sunOn[0], T.sunOn[1], 'light', 'the round sun pane relights in the empty frame'),
+    A(T.white[0], T.white[1], 'light', "the sun pane's light grows until the frame is white"),
+    // block 2 — the tape rewinds (K2): from close under the sun pane down to the man, then back to the whole mended window
+    A(215.7, 226.6, 'act', 'the camera descends from under the sun pane down to the man in the glass (K2)'),
+    A(T.rew[0], T.rew[1] + 5 / T.rate, 'act', 'the tape rewinds: every fallen pane flies back up into the frame, from the sun pane outward (glass reversing off the stone)'),
+    A(T.rew[0] + .4, T.rew[1] + 5 / T.rate + .8, 'light', 'each pane relights as it seats again, its cracks glowing as gold seams (kintsugi)'),
+    A(T.rew[0] + 2, T.r1 - 4, 'light', 'the coloured light floods back over the nave floor'),
+    A(tb, tb + 2.6, 'act', 'the man in the glass turns back to the sun (lead and glass)'),
+    A(233.2, 237.6, 'act', 'the camera pulls back to the whole mended window (K2)'),
+  ];
+}
+
 // ---------------------------------------------------------------- GLSL
 const GLASS_GLSL = /* glsl */`
   uniform sampler2D tCol, tCrack, tFig; uniform highp usampler2D tCell; uniform highp sampler2D tState;

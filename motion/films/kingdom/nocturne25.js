@@ -68,6 +68,37 @@ export function beats(B) {
   return T;
 }
 
+// ---- the sound sheet (motion/films/actions.mjs, SOUND.md): every on-screen action in the draw's clock (film s). B = the line times
+// build() is handed (film.html: B25); [] for anything else. Times from beats(B) as build computes them (inline constants copied from the
+// draw code, marked); each kept to the shot that shows it — film.html's S25: 'b' B.N36 → N36c, 'c' N36c → END + 1 (shot 'a' is not drawn).
+export function actions(B) {
+  if (!B || typeof B !== 'object' || [B.N36, B.Q20b, B.N36c, B.Q20, B.END].some(x => typeof x !== 'number')) return [];
+  const T = beats(B), sp = ([a, b]) => ({ t: a, len: b - a }), at = g => (g[1] - g[0]).toFixed(1), st = T.stranger, n = 4;   // n: the four lamp-bearers (LB)
+  const WIN = { b: [B.N36, T.c0], c: [T.c0, T.end + 1] };
+  const L = [
+    // b — the street of doors: the diagonal truck south + pan, door by door
+    ['b', { t: T.b0, len: T.c0 - T.b0, kind: 'act', what: 'the camera trucks diagonally down the street of doors, panning from door to door' }],   // camera keys of shot b in build
+    ['b', { t: T.bread[0], len: T.bread[2] - T.bread[0], kind: 'act', what: `at the north door a woman hands a loaf to a poor man (bread lifted, taken ${at(T.bread)} s in, cloth rustle)` }],
+    ['b', { t: T.water[0], len: T.water[2] - T.water[0], kind: 'act', what: `at the middle door a man hands a bowl of water to a thirsty man (water sloshes, it changes hands ${at(T.water)} s in)` }],
+    ['b', { t: T.water[2] + .1, len: 3.5, kind: 'act', what: 'he drinks from the bowl and lowers it (sips, water)' }],   // same as bowlAt / E2T's drink (water[2] + .1 … + 3.6) — keep in step
+    ['b', { t: st[0] - 3.4, len: st[1] + .2 - (st[0] - 3.4), kind: 'act', what: 'a stranger with a staff walks up the street to the south door and stops on the threshold stone (steps, staff taps)' }],   // same as E3W in build
+    ['b', { t: st[0] - .2, len: 1.6, kind: 'act', what: 'the south door swings open (wood creak)' }],   // same as STRDOOR.leaf in setupB
+    ['b', { t: st[0] + .6, len: st[1] - .2 - (st[0] + .6), kind: 'act', what: 'the host steps back inside and gestures the stranger in (sleeve)' }],   // same as E3H's back / wave
+    ['b', { t: T.b0 + 2.9, len: .75, kind: 'act', what: 'a shooting star streaks right → left across the night sky' }],   // same as METEORS / MDUR in build — keep in step
+    // c — low behind the four lamp-bearers; the lights join and rise; the crane and tilt up
+    ['c', { t: T.lbWalk[0], len: T.lbWalk[1] + .12 * (n - 1) - T.lbWalk[0], kind: 'act', what: 'four lamp-bearers walk on down the lane and stop (footsteps on packed earth, lamps swinging)' }],   // same as LBW (i·.18 / i·.12 stagger)
+    ['c', { t: T.turn[0], len: .95 + .16 * (n - 1), kind: 'act', what: 'surprised, they turn to each other — a step round, a jolt, a hand to the chest (scuffs, robes, a breath)' }],   // same as LB anim (t0 = turn[0] + i·.16, .95 s)
+    ['c', { ...sp(T.branch), kind: 'light', what: "each door lamp's light runs out to the middle of the lane, near → far (a soft tick per lamp)" }],
+    ['c', { ...sp(T.river), kind: 'light', what: 'the lights join into one river of light running down the lane to the far end' }],
+    ['c', { t: T.look[0], len: T.look[1] + .2 * (n - 1) - T.look[0], kind: 'act', what: 'they turn back to the light and look up at it (robes)' }],   // same as LB anim (kl, i·.2 stagger)
+    ['c', { ...sp(T.rise), kind: 'light', what: 'the joined light swells and lifts over the roofs like a low sun' }],
+    ['c', { t: T.rise0, len: 8.4, kind: 'act', what: 'the camera cranes up and tilts up to the rising light' }],   // camera keys of shot c (rise0 → rise0 + 8.4) in build
+    ['c', { ...sp(T.dawn), kind: 'light', what: 'the night sky warms slowly toward a golden morning' }],
+  ];
+  return L.flatMap(([s, a]) => { const [w0, w1] = WIN[s], t0 = Math.max(a.t, w0), t1 = Math.min(a.t + a.len, w1);
+    return t1 > t0 ? [{ ...a, t: t0, len: t1 - t0 }] : []; });
+}
+
 export async function build(W, H, B) {
   const T = beats(B);
   const film = new Film({

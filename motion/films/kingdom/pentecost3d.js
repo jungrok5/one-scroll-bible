@@ -94,6 +94,38 @@ export function beats(B) {
   return T;
 }
 
+// the action sheet (motion/films/actions.mjs; SOUND.md): what moves on screen, B = beats(b) (film seconds = block time of PENT).
+// Times are the ones op() / p4() / posePeter() / setBaptism() in build() read; inline numbers copied from them are named per entry (keep in step).
+// Each action stays inside its shot (T.shots: op N170 → cut, p4 cut → N173).
+export function actions(B) {
+  if (!B || !Array.isArray(B.shots) || B.fr0 == null || !Array.isArray(B.sweep) || !Array.isArray(B.rise)) return [];
+  const T = B, out = [], OP = [T.t0, T.cut], P4 = [T.cut, T.end];
+  const add = (win, t, len, kind, what) => { const a = Math.max(t, win[0]), b = Math.min(t + len, win[1]); if (b < a || (len > 0 && b - a < .05)) return; out.push({ t: a, len: len > 0 ? b - a : 0, kind, what }); };
+  // op — the front of light: zF = −72 + 30·(t − fr0), its lamp while u < 2.8 (the lower crowd turns as it passes, poseLower)
+  add(OP, T.fr0, 2.8, 'light', 'a front of warm light runs down the stepped street toward the lens; the people on the steps turn as it passes (a rising gust, cloth flapping)');
+  add(OP, T.t0, T.cut - T.t0, 'act', 'people walk up the stepped street ahead of the lens (many footsteps on stone steps, cloth)');
+  // op — opCam(): the lens speeds up the street (OPV ss(2.8, 6.2, u)) and rises 1.7·ss(2.6, 8.8, u), fov 46 → 35 (eio(u / 7.5))
+  add(OP, T.t0 + 2.6, 6.2, 'act', 'the camera speeds up the street and cranes up over the crowd, narrowing onto small Peter on the steps (one rising move)');
+  // op — frontLamp.power = 8·ss(2.8, 4.0, u) by Peter's platform
+  add(OP, T.t0 + 2.8, 1.2, 'light', 'warm light swells round Peter on the platform above the crowd');
+  // posePeter(): bowK over T.bow, armK over T.arm, fwd over T.fwd, emph = sin(π·…) over T.emph
+  add(OP, T.bow[0], T.bow[1] - T.bow[0], 'act', 'small Peter, bowed, straightens up on the platform (cloth)');
+  add(OP, T.arm[0], T.arm[1] - T.arm[0], 'act', 'he opens both arms to the crowd (sleeves, robe)');
+  add(OP, T.fwd[0], T.fwd[1] - T.fwd[0], 'act', 'his arms go slowly forward toward the people (sleeves)');
+  add(OP, T.emph[0], T.emph[1] - T.emph[0], 'act', 'his arms rise once more, higher, as he speaks on (sleeves)');
+  // op — the second band of light (P3 sweep) from u ≥ 3.5: zE = lerp(−50, 30) over T.sweep
+  add(OP, Math.max(T.sweep[0], T.t0 + 3.5), T.sweep[1] - Math.max(T.sweep[0], T.t0 + 3.5), 'light', 'a second band of light runs from him over the crowd to the lens');
+  // p4 — P4C(): skim at 4.5 m/s, 7 m up, until T.rise[0]; then one smootherstep climb over T.rise (runs past the cut)
+  add(P4, T.cut, T.rise[0] - T.cut, 'act', 'the drone skims low along a street of walkers toward the sun (rush of air, many footsteps and voices passing under)');
+  add(P4, T.rise[0], T.rise[1] - T.rise[0], 'act', 'the camera climbs in one slow smooth rise high over the city and the pool (the rush lifting and thinning into open air)');
+  // p4 — setBaptism(): BAPS [.., t0 after 「그날」, D] copied from build() (keep in step); each goes under at t0 + .28·D, comes up at t0 + .67·D
+  { const BAPS = [[5.95, 2.6], [5.15, 2.75], [4.35, 2.5], [3.45, 2.85], [4.75, 2.45], [3.85, 2.7], [3.1, 2.55], [5.55, 2.9]];
+    const U = BAPS.map(([t0, D]) => [T.c2 + t0 + .28 * D, T.c2 + t0 + .67 * D]).sort((a, b) => a[0] - b[0]);
+    add(P4, U[0][0], U[0][1] - U[0][0], 'act', 'far below in the pool, the first man is laid back under the water and raised (a soft plunge, water streaming, a ring)');
+    add(P4, U[1][0], T.end - U[1][0], 'act', `the other baptisms follow one after another, about every ${((U[U.length - 1][0] - U[0][0]) / (U.length - 1)).toFixed(1)} s (soft plunges and rings far below, the crowd's murmur)`); }
+  return out.sort((a, b) => a.t - b.t);
+}
+
 export async function build(W, H) {
   const vert = H > W, FOV = vert ? 46 : 32;
   const film = new Film({

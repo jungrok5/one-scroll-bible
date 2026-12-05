@@ -114,6 +114,41 @@ export function beats(B) {
     return T;
 }
 
+// ---- the sound sheet (motion/films/actions.mjs, SOUND.md): every on-screen action in the draw's clock (film s). B = the line times
+// draw() is handed (film.html: BZAC); [] for anything else. Times from beats(B) (as draw computes them), each kept to the shot that shows
+// it — film.html's ZSC: b1 N33 → N33b · b2 → Q19 · b3 → N33c · b4 → Q19b (the insert 'ins' and spill2 are not drawn in this film).
+export function actions(B) {
+  if (!B || typeof B !== 'object' || [B.N33, B.N33b, B.Q19, B.N33c, B.Q19b].some(x => typeof x !== 'number')) return [];
+  const T = beats(B), sp = ([a, b]) => ({ t: a, len: b - a });
+  const WIN = { b1: [T.b1, T.b2], b2: [T.b2, T.b3], b3: [T.b3, T.b4], b4: [T.b4, T.end], b34: [T.b3, T.end] };
+  const L = [
+    // b1 — the night street: the dolly in past the murmurers to the door
+    ['b1', { ...sp(T.whisper), kind: 'act', what: 'the murmurers at the low walls lean together and whisper (a hushed mutter, one behind his hand)' }],
+    ['b1', { ...sp(T.turnLook), kind: 'act', what: 'one of the murmurers turns his head to the door (cloth rustle)' }],
+    ['b1', { ...sp(T.beck), kind: 'act', what: 'Zacchaeus at the wall by the door beckons the guest on (sleeve rustle)' }],
+    ['b1', { t: T.b1, len: T.door - T.b1, kind: 'act', what: 'the guest walks up the night street to the open door and over the threshold (sandals on packed earth)' }],
+    ['b1', { ...sp(T.welcome), kind: 'act', what: 'Zacchaeus opens his arm toward the door, welcoming him in' }],
+    ['b1', { ...sp(T.zTurn), kind: 'act', what: 'he turns to the door, stepping' }],
+    ['b1', { t: T.zWalk, len: T.b2 - T.zWalk, kind: 'act', what: 'he follows the guest in (small quick steps on earth, then the threshold)' }],
+    ['b1', { ...sp(T.lampUp), kind: 'light', what: 'the lamps inside come up and their warm light spills out onto the street' }],
+    // b2 — inside, against the lamp
+    ['b2', { ...sp(T.rise), kind: 'act', what: 'Zacchaeus rises from his stool, a hand pushing on the table (stool scrape, robe rustle, a breath)' }],
+    // b3 — side-on at the table
+    ['b3', { ...sp(T.in1), kind: 'act', what: 'his hands come down onto the three leather purses' }],
+    ['b3', { ...sp(T.push1), kind: 'act', what: 'he pushes the three purses across the table toward the guest (leather sliding on wood, coins shifting inside)' }],
+    ['b3', { ...sp(T.spill1), kind: 'act', what: 'coins slide out of the lying purse and spread on the lit wood (coin clinks, sliding to rest)' }],
+    ['b3', { ...sp(T.back1), kind: 'act', what: 'his hands lift back to the big purse by his side' }],
+    ['b3', { t: T.push2[0] + .4, len: T.push2[1] - T.push2[0] - .4, kind: 'act', what: 'he pushes the big purse across after the others (heavy leather dragged on wood, coins inside)' }],   // same as push2K below — keep in step
+    ['b34', { ...sp(T.glow), kind: 'light', what: "the lamp's pool spreads and warms over the table and the room" }],
+    // b4 — from the street through the door
+    ['b4', { t: T.b4 - .2, len: 1.6, kind: 'act', what: 'Zacchaeus, standing in the lamplight, opens his hands before him' }],   // same as zacRoom's b4 hands (sine((t − T.b4 + .2) / 1.6))
+    ['b4', { ...sp(T.look), kind: 'act', what: 'the guest in the doorway lifts his head to him (cloth rustle)' }],
+    ['b4', { t: T.look[0], len: T.end - T.look[0], kind: 'light', what: 'the light on Zacchaeus grows' }],   // same as zKey in setLights
+  ];
+  return L.flatMap(([s, a]) => { const [w0, w1] = WIN[s], t0 = Math.max(a.t, w0), t1 = Math.min(a.t + a.len, w1);
+    return t1 > t0 ? [{ ...a, t: t0, len: t1 - t0 }] : []; });
+}
+
 export async function build(W, H) {
   const film = new Film({
     W, H, dur: 1e4, fov: 44, near: .02, far: 400,

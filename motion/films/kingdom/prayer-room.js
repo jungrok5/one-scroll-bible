@@ -34,6 +34,37 @@ export function beatsPart1(B) {
     widen: [B.N06b + .3, B.N06b + 4.6], dolly: [B.N06b + .4, B.N06b + 4.4], bow: [B.Q2 + .2, B.Q2 + 2.2], lift: [B.N06b + .6, B.N06b + 3.4] };
 }
 
+// The room's actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1), from the same T draw() reads (t = film
+// seconds of the block): part 1 hands draw beatsPart1(B1) — so B here is the line times (→ beatsPart1, as film.html does) or that T
+// itself; the ending hands draw its own T (RT6: dollyIn, clouds, dusk, lampOn). Only what falls inside the room's own window is
+// listed (part 1: the room from N06 to N08; the ending: film.html SC6 'room' 737.2–760.6 — keep in step with that table).
+// Inline spans are draw()'s own (drawMarks / drawClouds / drawLamp — same numbers, keep in step).
+export function actions(B) {
+  if (!B || typeof B !== 'object') return [];
+  let T = null;
+  if (B.N06 != null && B.Q2 != null && B.N06b != null && B.N08 != null && B.L2 != null) T = beatsPart1(B);
+  else if (Array.isArray(B.cross) && Array.isArray(B.reach) && Array.isArray(B.widen)) T = B;
+  if (!T) return [];
+  const end = !!T.dollyIn, win = end ? [737.2, 760.6] : [T.start, T.end], out = [];
+  const add = (a, b, kind, what) => { const t0 = Math.max(a, win[0]), t1 = Math.min(b, win[1]); if (t1 < t0 || (t1 === t0 && b > a)) return; out.push({ t: t0, len: t1 - t0, kind, what }); };
+  add(T.cross[0], T.cross[1], 'light', "the window's sunlight slides across the floor toward the kneeling man");
+  add(T.reach[0], T.reach[1], 'light', 'the light reaches the man and the scroll; a soft pool of light round them');
+  add(T.bow[0], T.bow[1], 'act', 'the kneeling man bows his head a little deeper in prayer');
+  add(T.widen[0], T.widen[1], 'light', 'the light widens over the whole room (a broad warm wash)');
+  if (T.dolly) add(T.dolly[0], T.dolly[1], 'act', 'a slow dolly out as the light widens');
+  if (T.lift) add(T.lift[0], T.lift[1], 'act', 'the man lifts his head toward the light');
+  // drawMarks: piece g's marks light from a + .2 to b − .9 (+ .35 rise), gold lines join them; the groups are joined over T.join
+  (T.pieces || []).forEach(([a, b], g) => add(a + .2, Math.max(a + .2, b - .9) + .35, 'light', `marks on the scroll light one by one as piece ${g + 1} of the prayer is read; thin gold lines join them`));
+  if (T.pieces && T.pieces.length && T.join) for (let gi = 0; gi < 2; gi++) { const a = T.join[0] + (T.join[1] - T.join[0]) * gi * .4; add(a, a + .9, 'line', `a gold line with a bright head joins mark group ${gi + 1} to group ${gi + 2}`); }
+  if (T.dollyIn) add(T.dollyIn[0], T.dollyIn[1], 'act', "a slow dolly in toward the kneeling man's back");
+  // drawClouds: cloud i passes while ph = (t − a)/(b − a)·2 − 0.6 i is in [0, 1]
+  if (T.clouds) { const [a, b] = T.clouds; for (let i = 0; i < 3; i++) add(a + .3 * i * (b - a), a + (1 + .6 * i) / 2 * (b - a), 'act', 'a soft cloud shadow passes across the window\'s light on the floor and the wall'); }
+  if (T.dusk) add(T.dusk[0], T.dusk[1], 'light', 'evening: the window light narrows down to the clay lamp, the room sinks toward night');
+  // drawLamp: on = ss(T.lampOn, T.lampOn + .5)
+  if (T.lampOn != null) add(T.lampOn, T.lampOn + .5, 'light', 'the clay lamp by the scroll is lit: its flame catches');
+  return out;
+}
+
 export async function build(W, H, opts = {}) {
   const OIL = window.OIL, people = opts.people ?? 1, V = H > W;
   // opts.wide = EX (관리자 #154, landscape composed the first film's way): the room keeps its portrait geometry (build at 1080×1920) and

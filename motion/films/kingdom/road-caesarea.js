@@ -806,3 +806,49 @@ function roadCaesarea(ctx, t, B) {
     return rcScene(ctx, u, 'protest', { rt, T: .62 + .12 * ss(-.5, P.len, rt) }); }
   return rcScene(ctx, t - B.N124, 'alone');
 }
+
+// ── the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1) ──────────────────────────────────────────────────────────────
+// roadCaesarea.actions(B) → [{ t, len, kind, what }] in FILM seconds (B = the page's BCAES, the block's clock is film time). Every time
+// is read back through the same clocks roadCaesarea() draws with (rcBeats(B): confess Z.uC over rt, foretell u = −.3 + (t − N122)·F.k,
+// protest P.uP over rt, alone u = t − N124): an action at u of a mode's own clock is placed at the film second where that clock reaches
+// u. The u's are the modes' own: confess — the walk dies out as u reaches ts ≈ 1.1–1.2, he turns ss(.85, 1.7), Peter's step = rt
+// [N121 + .4, + 1.7] (u 3.3 → 4.5), the half-steps settle[i] over 1.5 s; foretell — rcForetell's STOP table (copied below) and Peter
+// out from u 5.2 / 5.4; protest — rcProtest: his stop ss(.75, 1.5), Peter's run to u 1.3, turn ss(1.0, 1.32), arms ss(1.08, 1.5), the
+// pleading from 1.3 until the hold, the step ss(2.05, 2.6), the grip ss(2.1, 2.75), the tug from ss(2.5, 3.1) to P.quiet + 1.6 (rt);
+// alone — the first star ss(1.2, 2.6). Keep in step with those functions when a beat there changes.
+function rcInv(f, y, a, b) {   // the first x in [a, b] where the non-decreasing f reaches y (bisection)
+  if (f(a) >= y) return a; if (f(b) < y) return b;
+  for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (f(m) >= y) b = m; else a = m; } return b; }
+roadCaesarea.actions = function (B) {
+  if (!B || typeof B !== 'object' || !B.pc || !B.pc.N120 || ![B.T0, B.N121, B.Q105, B.N121b, B.N122, B.N123, B.Q106, B.N124, B.END].every(v => typeof v === 'number')) return [];
+  const { Z, P, F } = rcBeats(B), out = [], A = (t, t1, kind, what) => out.push({ t, len: Math.max(0, t1 - t), kind, what });
+  // confess (N120 → N122)
+  const tc = u => B.T0 + rcInv(rt => rcMono(Z.uC, rt), u, 0, Z.te), turn = Z.cam[1][0], q = B.Q105 - B.T0, sp = B.N121b - B.T0;
+  A(B.T0, tc(1.15), 'act', 'the band of thirteen walks up the dusty road (many footsteps), dying out as they stop');
+  A(tc(.85), tc(1.7), 'act', 'Jesus, in front, stops and turns toward them (a robe\'s rustle, far)');
+  A(B.N121 + .4, B.N121 + 2.1, 'act', 'Peter takes two steps forward out of the band (dust)');
+  A(B.T0 + Z.glow[0], B.T0 + Z.glow[1], 'light', 'the warmest sunlight falls on the spot where Peter stands');
+  for (const [i, [a]] of Object.entries(Z.settle).sort((x, y) => x[1][0] - y[1][0])) A(B.T0 + a, B.T0 + a + 1.5, 'act', `a man of the band (${i}) takes a half-step in toward Peter, turning to him`);
+  A(B.T0 + Z.spread[0], B.T0 + Z.spread[1], 'light', 'the gold spreads from where Peter stands over the whole hillside; the low sun and the horizon warm');
+  A(B.T0 + sp, Math.min(B.N122, B.T0 + Z.te + .4), 'act', 'the camera pulls back and rises over the fields');
+  // foretell (N122 → N123)
+  const tf = u => B.N122 + (u + .3) / F.k, STOP = { 3: [3.0, 4.5], 4: [3.2, 4.6], 7: [1.4, 2.6], 10: [4.6, 5.9] };   // rcForetell's STOP (u)
+  A(B.N122, B.N123, 'act', 'seen from behind: Jesus walks steadily on ahead toward the city; the band follows slowly, hesitant (uneven footsteps)');
+  A(tf(.6), tf(4.6), 'light', 'the city comes out of the haze as a silhouette; the light in its gate\'s arch grows');
+  for (const [i, [a, b]] of Object.entries(STOP).sort((x, y) => x[1][0] - y[1][0])) A(tf(a), tf(b + .4), 'act', `a man in the band (${i}) halts, looks aside, and walks on`);
+  A(tf(5.2), B.N123, 'act', 'Peter breaks out of the band and hurries after him (quickening steps)');
+  // protest (N123 → N124)
+  const tp = u => B.N123 + rcInv(rt => rcMono(P.uP, rt), u, 0, P.len);
+  A(B.N123, tp(1.3), 'act', 'Peter hurries past Jesus along the road (hurried steps on dust)');
+  A(tp(.75), tp(1.5), 'act', 'Jesus\' steps slow to a stop');
+  A(tp(1.0), tp(1.32), 'act', 'Peter turns round in the road in front of him (cloth swish)');
+  A(tp(1.08), tp(1.5), 'act', 'Peter flings both arms wide, palms open, barring the way (sleeves)');
+  A(tp(1.3), tp(2.1), 'act', 'Peter pleads, arms open (breath, sleeves)');
+  A(tp(2.05), tp(2.6), 'act', 'Peter steps in to him');
+  A(tp(2.1), tp(2.75), 'act', 'Peter grips his arm (cloth)');
+  A(tp(2.5), B.N123 + P.quiet + 1.6, 'act', 'small pleading tugs at his arm, then stillness');
+  // alone (N124 → N126)
+  A(B.N124, B.END, 'act', 'violet dusk: the band walks on up the road, growing small (fading steps); Peter stands alone');
+  A(B.N124 + 1.2, B.N124 + 2.6, 'light', 'the first star comes out');
+  return out;
+};

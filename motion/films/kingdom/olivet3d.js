@@ -122,6 +122,56 @@ export function beats(B) {
     turn: [d + 2.2, d + 4.9], look4: d + 3.4, pan: [d + 3.9, d + 7.6], widen: [d + 1.0, d + 7.6],
     crane: e + .5, walk: e + 1.4 };
 }
+
+// The shot's actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1): every time from beats(B) above (B = the
+// page's line times, t = its own seconds). Spans that live inline in build() use the same numbers (named at each line — keep in step).
+// Not listed (internal to build(), no line time of their own): when Korea's lines leave (KG0, from the relay's hub chain).
+export function actions(B) {
+  if (!B || B.N15c == null || B.Q6a == null || B.N28b == null || B.N29 == null) return [];
+  const T = beats(B), sp = ([a, b]) => ({ t: a, len: b - a }), L0 = T.c1 + .51;   // L0: build()'s relay start (the twelve, the hub swell B9)
+  return [
+    { ...sp(T.arc), kind: 'act', what: 'the camera arcs slowly round the group through the south, rising, until the city stands far off in the haze' },
+    { ...sp(T.point), kind: 'act', what: "Peter's arm comes up, pointing at the city (mantle)" },
+    { t: T.look1, len: .95, kind: 'act', what: 'heads turn after his arm, one after another' },
+    { ...sp(T.ask), kind: 'act', what: 'a disciple asks with an open hand toward the man in the middle' },
+    { ...sp(T.relax), kind: 'act', what: "Peter's arm eases down a little" },
+    { ...sp(T.push), kind: 'act', what: "the lens closes on the Antonia's banners (slow zoom in)" },
+    { ...sp(T.rackW), kind: 'act', what: 'rack focus out to the city walls' },
+    // banU.uGust: a gust centred on T.gust + 0.8, width 1.1
+    { t: T.gust - .3, len: 2.2, kind: 'act', what: "a gust of wind lifts the Antonia's small red banners (cloth flapping, far off)" },
+    { ...sp(T.again), kind: 'act', what: "Peter's arm points again" },
+    { ...sp(T.rackG), kind: 'act', what: 'rack focus back to the group' },
+    { ...sp(T.lower), kind: 'act', what: "Peter's pointing arm comes down" },
+    { t: T.look3, len: .8, kind: 'act', what: 'they turn to him' },
+    { ...sp(T.open), kind: 'act', what: 'his hand opens toward the far horizon' },
+    // the King's turnSteps run from open[0] to turn[1] (people(): tk = (t − open[0]) / (turn[1] − open[0]))
+    { t: T.open[0], len: T.turn[1] - T.open[0], kind: 'act', what: 'he turns toward the horizon in small planted steps (feet on dry stony ground)' },
+    { ...sp(T.turn), kind: 'act', what: 'one man (his back to us) turns from the walls to the far horizon in steps' },
+    { ...sp(T.widen), kind: 'act', what: 'the lens widens again' },
+    { ...sp(T.pan), kind: 'act', what: 'the camera goes round with him to the horizon (pan)' },
+    { t: T.look4, len: 1.1, kind: 'act', what: 'all heads turn to the horizon' },
+    // terrU.uFeet = ss(T.crane − .3, T.crane + 1.0)
+    { t: T.crane - .3, len: 1.3, kind: 'light', what: 'a pool of light opens at their feet' },
+    // camAt(): the tilt (TT 1.5 s) then one pull-up that eases into a slow drift at T.c1 + 3.4
+    { t: T.crane, len: T.c1 + 3.4 - T.crane, kind: 'act', what: 'the crane: the camera swings up over them and pulls straight up into the sky, to the whole earth' },
+    // WALKERS (4): each from T.walk + i·0.45 turns to his road, then walks (P.walk T 1.12) — the four starts + one stride cycle
+    { t: T.walk, len: 3 * .45 + 1.12, kind: 'act', what: 'four of the men turn to their roads and walk out, one after another (footsteps on dry earth)' },
+    // cloudU.uK = ss(T.crane + 2.0, T.crane + 2.8)
+    { t: T.crane + 2.0, len: .8, kind: 'act', what: 'the camera rises through the thin cloud deck' },
+    // GL.au.uNight = ss(T.c1 − 1.6, T.c1 + 1.0)
+    { t: T.c1 - 1.6, len: 2.6, kind: 'light', what: 'the sun goes under: the whole disc of the earth turns to night' },
+    // the twelve hub lines: gen 1, t0 = L0 + 0.1 i (i < 12), each ≥ 1.1 s on its way (1.1 + 1.6 √(d / 4e6))
+    { t: L0, len: 1.1 + 1.1, kind: 'line', what: 'twelve lines of light leave Jerusalem one by one (0.1 s apart) and arc out over the globe' },
+    // HUB: af = ss(B9, B9 + 1.5), B9 = L0
+    { t: L0, len: 1.5, kind: 'light', what: "Jerusalem's point of light swells to a city-sized light" },
+    // the relay's launch curve RK: from L0, peaking L0 + 4 … L0 + 5.3, still sending at the end (T.g)
+    { t: L0, len: T.g - L0, kind: 'light', what: 'the light relays city to city across the night earth (a swell of lines and lights, peak 4–5 s in)' },
+    // ROTB (the default version b): a = T.c1 + 1.0 … z = T.c2 + 6.4
+    { t: T.c1 + 1.0, len: T.c2 + 6.4 - (T.c1 + 1.0), kind: 'act', what: 'the globe turns east from over Jerusalem to over Korea' },
+    // GL.u.uNM: ss(T.c2 − .9, T.c2 + 1.2)
+    { t: T.c2 - .9, len: 2.1, kind: 'light', what: 'the dawn comes in at the far limb of the earth (a warm gold line)' },
+  ];
+}
 // the sun: heading 145 (from the east-north-east, behind the group as seen from the city — their shadows run down toward the
 // walls' south-east corner); low and golden on the hill, below the horizon while the lamps come on, then the dawn line comes back
 // across the earth from the east as the camera reaches the top of the air

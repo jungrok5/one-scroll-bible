@@ -60,6 +60,43 @@ export function beats(B) {
   return T;
 }
 
+// The world's actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1), in the block's own clock (B = the page's
+// B3A, the old script's seconds). Times from beats(B) as build()'s draw reads them; the inline numbers are the draw's own: the heads'
+// delays ≤ 1.6 s (crowdA dl) + 1.4 s turn, the mother ss(n11 + 2, n11 + 3.4), the hero basket arc's hand-offs at n12 + .25 + 1.25 k
+// (CHAINS[0], up to n12c − 1.2, inside the basket shot; chainAt(): the next hands close tau − .95 → − .08, the last let go + .1 → + .6), the fires ss(q4b + 2.5, n13 + 2.5), his climb from q4b, slowing 1.5 s to the top.
+// Not here: the round-1 basket pairs on the FPV path (T.pass is recomputed in build() from the camera path — beats(B).pass is not it).
+// The engraving's knife is mountain-dore.js's.
+export function actions(B) {
+  if (!B || typeof B !== 'object' || ![B.C2, B.N10, B.N11, B.N12, B.N12c, B.L4, B.Q4, B.Q4b, B.N13, B.END].every(v => typeof v === 'number')) return [];
+  const T = beats(B), A = (t, t1, kind, what) => ({ t, len: Math.max(0, t1 - t), kind, what });
+  const hand = []; for (let k = 0; k < 5; k++) { const tt = T.n12 + .25 + k * 1.25; if (tt > T.n12c - 1.2 || tt >= T.bcut) break;
+    hand.push(A(tt - .95, tt + .6, 'act', `a wicker basket goes from one pair of hands to the next round the seated group (hand-off ${k + 1}, both hands on the rim)`)); }
+  return [
+    // S1 the column → the crowd on the hill
+    A(T.c2, T.n12, 'act', 'the Roman spear column marches along the road in step (hobnailed boots, armour, spears) in the heat shimmer'),
+    A(T.zoom[0], T.zoom[1], 'act', 'the long lens zooms out with a pedestal up, revealing the crowd on the hill above the road'),
+    A(T.turn0, T.turn0 + 3.0, 'act', "the crowd's heads turn after the column, each on his own delay (a ripple)"),
+    A(T.point0, T.point0 + .9, 'act', 'a ripple of pointing down at the soldiers'),
+    A(T.crane[0], T.crane[1], 'act', 'the camera rises slowly over the crowd (crane)'),
+    A(T.n11 + 2.0, T.n11 + 3.4, 'act', 'a mother draws her child in'),
+    A(T.staff[0], T.staff[1], 'act', 'one man lifts his staff'),
+    // S1b the baskets
+    ...hand,
+    // S2 the field
+    A(T.bcut, T.fpv1, 'act', 'the camera glides low and forward over the five thousand sitting on the grass, easing into a slow orbit round him'),
+    A(T.rise[0], T.rise[1], 'act', 'the crowd rises, a ripple out from him (robes, feet on grass, a murmur)'),
+    A(T.surge[0], T.surge[1], 'act', 'they press in toward him, arms up (feet on grass)'),
+    A(T.away, T.q4b, 'act', 'he steps away from them (solemn steps)'),
+    // S3 the mountain
+    A(T.q4b, T.top, 'act', 'he climbs the last of the hill against the low sun, slow and weighted, slowing to the top (steps on stony grass)'),
+    A(T.top, T.top + .6, 'act', 'he reaches the top and stops'),
+    A(T.dolly[0], T.dolly[1], 'act', 'the camera dollies out from him (17 → 47 m)'),
+    A(T.night[0], T.night[1], 'light', 'the sun goes under the horizon; night comes down'),
+    A(T.q4b + 2.5, T.n13 + 2.5, 'light', "the crowd's fires come up in the field below"),
+    A(T.stars[0], T.stars[1], 'light', 'the stars come out'),
+  ];
+}
+
 export async function build(W, H, Bt) {
   const T = beats(Bt);
   const RISE = 2.0, riseK = (U, t) => Math.min(1, Math.max(0, (t - U.tRise) / RISE));   // the stand-up: 2 s, hips forward then up (round 3)

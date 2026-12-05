@@ -10,6 +10,21 @@
 // Nothing in it is random per frame: the lines are fixed in the frame, only the picture under them moves (a slow dolly out).
 //   const ENG = makeEngraver(W, H);  ENG.draw(ctx, k, { t, t0, xs, hy, ink, paper })   ctx already holds the 3D frame
 //   k: 0 → no engraving (nothing done), 1 → the full print. t0: when the cutting began (film seconds).
+import { beats as crowdBeats } from './crowd-evening3d.js';
+
+// The burin's actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1). B = the page's B3A (old seconds); the page
+// starts the cutting at t0 = crowd-evening3d beats(B).etch[0] (film.html BL.P3A). The schedule is draw()'s own: line n starts at
+// (n / nLines)·1.5 + hash(n)·.65 ∈ [0, 2.15) s and runs across in .9 s (all cut by 3.05 s); the crossing lines in the deep shadows at
+// 1.4 + hash·1.2 + .5·y/H ∈ [1.4, 3.1) s, each in .5 s (all cut by 3.6 s). Keep in step with draw() when the schedule changes.
+export function actions(B) {
+  if (!B || typeof B !== 'object' || ![B.C2, B.Q4b, B.N13, B.END].every(v => typeof v === 'number')) return [];
+  const t0 = crowdBeats(B).etch[0];
+  return [
+    { t: t0, len: 3.05, kind: 'line', what: 'a burin cuts the engraving line by line into the night picture, top of the plate first, each line across in .9 s (steel on copper)' },
+    { t: t0 + 1.4, len: 2.2, kind: 'line', what: 'the crossing lines are cut into the deep shadows (finer, quicker strokes)' },
+  ];
+}
+
 export function makeEngraver(W, H) {
   const buf = document.createElement('canvas'); buf.width = W; buf.height = H; const bx = buf.getContext('2d', { willReadFrequently: true });
   const src = document.createElement('canvas'); src.width = W; src.height = H; const sx = src.getContext('2d', { willReadFrequently: true });

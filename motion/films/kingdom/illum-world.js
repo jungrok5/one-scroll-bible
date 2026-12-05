@@ -16,6 +16,23 @@
 //   heritage-blueprint / the first film's 「귀환」 for the 2D → 3D develop.
 // No words: the script rows are stroke rhythm only. Deterministic (seeded); pure in t.
 // API: const IW = buildIllum(W, H, paint, B)  (paint from gold-world3d.js);  IW.draw(ctx, t, draw3D)  draw3D(ctx) draws the 3D frame.
+
+// The page's actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1): the same times as buildIllum()'s T below
+// (B = the page's line times, t = its own seconds) — keep in step with that line when a timing there changes.
+export function actions(B) {
+  if (!B || B.N29 == null || B.L10 == null || B.Q16 == null) return [];
+  const T = { light: [B.N29 + .1, B.N29 + 1.25], lay: [B.N29 + 1.6, B.L10 - .3], glint: [B.Q16 + .05, B.Q16 + 1.55],
+    dev: [B.Q16 + 1.0, B.Q16 + 3.6], open: [B.Q16 + 3.0, B.Q16 + 7.4], push: [B.N29, B.Q16 + 1.0] }, sp = ([a, b]) => ({ t: a, len: b - a });
+  return [
+    { ...sp(T.light), kind: 'light', what: 'a candle comes up over the illuminated page lying in the dark (only its gold caught before)' },
+    { ...sp(T.push), kind: 'act', what: 'the camera pushes in slowly on the miniature' },
+    { ...sp(T.lay), kind: 'line', what: 'gold leaf is laid along the frame round the miniature: a bright head runs round the band' },
+    { ...sp(T.glint), kind: 'light', what: 'a glint sweeps every gold surface at once (burnished gold leaf: the sky, the band, the stars, the ivy)' },
+    { ...sp(T.dev), kind: 'act', what: 'the painted miniature develops into the 3D world it was painted from (paint becoming land)' },
+    { ...sp(T.open), kind: 'act', what: "the page's frame opens out past the screen: the world rises" },
+  ];
+}
+
 export function buildIllum(W, H, paint, B) {
   const P = window.Pilot, I = window.Illum, { clamp, lerp, ss, eio, rng, fbm, canvas } = P;
   if (!I.init.done) { I.init(); I.init.done = true; }

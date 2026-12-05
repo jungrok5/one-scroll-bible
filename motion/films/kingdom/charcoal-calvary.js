@@ -87,6 +87,36 @@ export function beats(B) {
   return T;
 }
 
+// The scene's actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1): every time from beats(B) above, the
+// same table draw() reads (B = the line times the page hands draw, t = film seconds), so a retime moves them too. The shot joins
+// (T.SHOTS smudge dissolves) are not listed here.
+export function actions(B) {
+  if (!B || B.N23c == null || B.Q14 == null || B.N25c == null || !(window.Film && window.Film.script)) return [];
+  const T = beats(B), sp = ([a, b]) => ({ t: a, len: b - a });
+  // the shaft: charcoal-cross.js shaftK — from Q14 + 0.8 (after the 0.8 s stillness) to its landing at the foot of the cross (keep in step)
+  const sh0 = B.Q14 + .8, sh1 = sh0 + Math.max(.5, B.N25c + .6 - sh0);
+  return [
+    { ...sp([T.dark0, T.dark1]), kind: 'act', what: 'the sky darkens: a front of charcoal dark is rubbed down over the hill' },
+    { ...sp([T.red0, T.red1]), kind: 'line', what: 'the one red point is drawn on the title board above the middle cross (red pastel stick on paper)' },
+    { ...sp([T.n24a, T.n24b]), kind: 'act', what: 'all goes darker but the red point; the two side crosses sink into the dark (charcoal rubbed over)' },
+    { ...sp([T.bc[0], T.cd[1]]), kind: 'act', what: 'lateral truck along the hill below the crosses (near slope in parallax)' },
+    { ...sp([T.rev0, T.rev1]), kind: 'act', what: 'the side crosses come back out of the dark (mist lifted with the eraser)' },
+    // closeShot 'c': the right cross's own reveal, ss(T.rev0 + 3, T.rev1 + 4.5) (same numbers as below — keep in step)
+    { t: T.rev0 + 3, len: T.rev1 + 4.5 - (T.rev0 + 3), kind: 'act', what: 'the right-hand cross enters out of the dark as the truck reaches it' },
+    { t: T.rimL, len: T.rimDur, kind: 'line', what: '"우편에": a cold eraser rim drawn along the left side cross' },
+    { t: T.rimR, len: T.rimDur, kind: 'line', what: '"좌편에": a cold eraser rim drawn along the right side cross' },
+    { ...sp([T.gh0, T.gh1]), kind: 'act', what: "the disciples' ghost rubbed in over the side crosses (charcoal smudged with a finger)" },
+    { ...sp([T.ghE0, T.ghE1]), kind: 'act', what: 'the ghost erased top → bottom (eraser on paper)' },
+    { ...sp([T.dz0, T.dz1]), kind: 'act', what: 'the dolly zoom (once in the film): the crosses hold their size, the sky behind swells, the near ground recedes' },
+    { ...sp([T.tilt0, T.tilt1]), kind: 'light', what: '"한 사람이 달라졌습니다": the light leans to one cross, the cloud gap opening over the thief' },
+    { ...sp([T.faint0, T.faint1]), kind: 'light', what: "a very faint light grows above the thief's cross, a rim of light on him" },
+    { ...sp([T.bow0, T.bow1]), kind: 'act', what: 'the penitent thief bows his head (slow, eased)' },
+    { ...sp([T.front0, T.front1]), kind: 'act', what: 'the dark lowers from above over the hill (charcoal front)' },
+    { ...sp([T.q13a, T.q13b]), kind: 'act', what: 'the dark closes in from the sides; only the space between the two crosses stays' },
+    { t: sh0, len: sh1 - sh0, kind: 'light', what: 'one thin shaft of light lifted out of the charcoal comes down from the cloud gap to the foot of the cross' },
+  ];
+}
+
 export async function build(W, H) {
   const Pp = window.charcoalCross.parts(), { SC, L, CR, BOARD } = Pp, crest = L.crest;
   const ZC = [W / 2, crest - 60 * SC], PV = [W / 2, crest], ZD = 1.2, QD = 1.12;

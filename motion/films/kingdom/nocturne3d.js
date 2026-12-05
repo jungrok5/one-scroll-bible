@@ -105,6 +105,41 @@ export function beats(B) {
   return T;
 }
 
+// ---- the sound sheet (motion/films/actions.mjs, SOUND.md): every on-screen action in the draw's clock (film s). B = the line times
+// build() is handed (film.html: BZAC); [] for anything else. Times from beats(B) as build computes them, each kept to the shot that shows
+// it — this film draws only c1 (Q19b → N34) and c2 (N34 → END) (film.html ZSC); C3–C5's beats are dormant here (nocturne25.js).
+export function actions(B) {
+  if (!B || typeof B !== 'object' || [B.Q19b, B.Q19c, B.N34, B.N35, B.END].some(x => typeof x !== 'number')) return [];
+  const T = beats(B), sp = ([a, b]) => ({ t: a, len: b - a }), give = g => ({ t: g[0], len: g[2] - g[0], at: (g[1] - g[0]).toFixed(1) });
+  const WIN = { c1: [T.start, T.c2], c2: [T.c2, T.end] }, fk = T.flowK, kn = T.knock;
+  const g1 = give(T.give1), g2 = give(T.give2), g3 = give(T.give3), g4 = give(T.give4), gl = give(T.lamp);
+  const L = [
+    // c1 — low from the street's side; the light out of the door runs down the street into lane A
+    ['c1', { ...sp(T.pour), kind: 'light', what: "the light of Zacchaeus's door swells and pours out onto the street" }],
+    ['c1', { t: T.start, len: T.c2 - T.start, kind: 'act', what: 'the camera tracks low down the street after the running light into lane A' }],   // K1 in build
+    ['c1', { t: T.pour[0] + .25, len: .7 + 6.2, kind: 'act', what: 'the four murmurers turn away and walk off to the right, still talking (footsteps on packed earth)' }],   // same as MW (d0 .25–.95, 6.2 s walks) in build
+    ['c1', { t: fk[0][0], len: fk[fk.length - 1][0] - fk[0][0], kind: 'light', what: 'the warm light runs down the street and on into the far dark alleys' }],
+    ['c1', { t: B.Q19b + 2.6, len: .75, kind: 'act', what: 'a shooting star streaks right → left across the night sky' }],   // same as METEORS / MDUR in build — keep in step
+    ['c1', { t: T.reach[0] - .3, len: T.reach[1] - T.reach[0] + .3, kind: 'light', what: 'the running light reaches the man sitting in the dark doorway and rests on him' }],   // same as rk in the c1 frame
+    ['c1', { ...sp(T.reach), kind: 'act', what: 'the man in the dark lifts his head (cloth rustle, a breath)' }],
+    // c2 — the square from its west side; then the pan after him into alley B
+    ['c2', { t: T.c2 - .2, len: 7.8, kind: 'act', what: 'two poor people come down lane A to the door (footsteps on packed earth)' }],   // same as AW1/AW2 (c2 − .2 → c2 + 7.6) in build
+    ['c2', { t: g1.t, len: g1.len, kind: 'act', what: `Zacchaeus hands a loaf to the old man (the bread changes hands ${g1.at} s in)` }],
+    ['c2', { t: g2.t, len: g2.len, kind: 'act', what: `the servant puts coins into the woman's palm (coins clink ${g2.at} s in)` }],
+    ['c2', { t: g3.t, len: g3.len, kind: 'act', what: `the old man tears his loaf in half and gives half to the child (crust tears, ${g3.at} s in)` }],
+    ['c2', { t: g4.t, len: g4.len, kind: 'act', what: `Zacchaeus bends to the lame man sitting by the wall and gives him bread (${g4.at} s in)` }],
+    ['c2', { t: gl.t, len: gl.len, kind: 'act', what: `the servant hands him the clay lamp (it changes hands ${gl.at} s in)` }],
+    ['c2', { ...sp(T.walk), kind: 'act', what: 'Zacchaeus walks with the lamp into dark alley B to a door (small quick steps on packed earth)' }],
+    ['c2', { t: T.walk[0] - .2, len: kn[0] - .3 - (T.walk[0] - .2), kind: 'act', what: 'the camera pans right and follows him into the alley' }],   // K2's keys in build
+    ['c2', { t: T.walk[0], len: 3, kind: 'light', what: 'his hand lamp lights the dark alley round him as he goes' }],   // same as DYN[0]'s "away" ramp in the c2 frame
+    ...[0, 1, 2].map(i => ['c2', { t: kn[0] + i * .36, len: .3, kind: 'act', what: `knock ${i + 1} of 3 on the wooden door (knuckles on wood)` }]),   // same as the knock pulse in ZA.anim
+    ['c2', { ...sp(T.open), kind: 'act', what: 'the knocked-at door swings open wide (wood creak)' }],
+    ['c2', { ...sp(T.open), kind: 'light', what: 'warm room light pours out of the opening door' }],
+  ];
+  return L.flatMap(([s, a]) => { const [w0, w1] = WIN[s], t0 = Math.max(a.t, w0), t1 = Math.min(a.t + a.len, w1);
+    return t1 > t0 ? [{ ...a, t: t0, len: t1 - t0 }] : []; });
+}
+
 const NOPASS = Q.has('nopass');
 export async function build(W, H, B) {
   const T = beats(B), vert = H > W;

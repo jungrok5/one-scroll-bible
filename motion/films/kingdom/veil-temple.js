@@ -71,6 +71,43 @@ function makeTau(T) {
   tau.rate = rate; return tau;
 }
 
+// The scene's actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1): every time from beats(B) and the same
+// speed-ramp clock (makeTau) frame3D() uses, t = film seconds. Inline numbers are the draw's own (named where they are used below —
+// keep in step). Not listed: the page turn's join with the charcoal scene is the scene's own first action here (it IS the join).
+export function actions(B) {
+  if (!B || B.N25e == null || B.Q14a == null || B.N25f == null || B.N25g == null || B.N26 == null || B.C5 == null) return [];
+  const T = beats(B), tau = makeTau(T), sp = (a, b) => ({ t: a, len: b - a });
+  // real seconds at which the warped time since the tear (frame3D: tt = tau(t) − tau(T.tear0)) reaches w
+  const tw = w => { const w0 = tau(T.tear0); let t = T.tear0; while (tau(t) - w0 < w && t < T.tear0 + 30) t += 1 / 240; return t; };
+  const dd = T.draw1 - T.draw0, tA = T.enter0 + 4, tB = T.out0 - 2.0;   // tA / tB: frame3D's N25f approach → hold → step in
+  return [
+    { ...sp(T.turn0, T.turn1), kind: 'act', what: 'the charcoal sheet turns over like a page (heavy paper)' },
+    { ...sp(T.draw0, T.draw0 + .86 * dd), kind: 'line', what: 'a pen draws the temple plan in brown iron-gall ink on old paper (walls outlined and hatched)' },
+    // the veil's two red strokes: drawing progress .86 → .99 (strokes in build(), mk(… .86, .97) / (… .9, .99))
+    { ...sp(T.draw0 + .86 * dd, T.draw0 + .99 * dd), kind: 'line', what: 'the one red line — the veil — is drawn last, heavier (red ink)' },
+    { ...sp(T.move0, T.move1), kind: 'act', what: 'the plan stands up and the camera cranes down into the court and travels through the doors to the veil (one long move)' },
+    // riseK: the sanctuary first (rise0 → +1.7), the inner and outer walls, the people last (to rise1 + .3)
+    { ...sp(T.rise0, T.rise1 + .3), kind: 'act', what: 'the ink lines rise into stone walls (the sanctuary first, the courts, the outer walls)' },
+    { ...sp(T.dev0, T.dev1), kind: 'light', what: 'colour develops outward from the sanctuary: ink turns to lit limestone and gold' },
+    // lampsOn = ss(T.rise0 + 1.2, T.move1)
+    { ...sp(T.rise0 + 1.2, T.move1), kind: 'light', what: "the Holy Place's lamps come alight: the lampstand's seven flames, the coals of the incense altar" },
+    { ...sp(T.ramp[0], T.ramp[3]), kind: 'act', what: 'the speed ramp: the world slows to 0.25× while the veil tears, then back to 1×' },
+    // tearFront(tt) = 20.6 − 11 tt (warped): from the rod to the floor (−0.25 m)
+    { ...sp(T.tear0, tw((20.6 + .25) / 11)), kind: 'act', what: 'the veil tears from the top to the bottom (heavy woven linen ripping), the cloth falling open' },
+    // burst = ss(0, 1.4, tt)
+    { ...sp(T.tear0, tw(1.4)), kind: 'light', what: 'warm white-gold light pours through the tear (bloom, haze, dust in it)' },
+    { ...sp(T.enter0, tA), kind: 'act', what: 'the camera glides up to the torn opening and holds on the threshold of the Most Holy Place' },
+    // mhpE's own rise, ss(T.enter0 + 1.5, T.out0)
+    { ...sp(T.enter0 + 1.5, T.out0), kind: 'light', what: 'the Most Holy Place fills with more light (no ark, no figure: light only)' },
+    { ...sp(tB, T.out0), kind: 'act', what: 'a short step in through the tear' },
+    { ...sp(T.out0, T.N26), kind: 'act', what: 'the camera draws back out past the veil and the lamps, through the doors, over the court to the people' },
+    { ...sp(T.flow0, T.flow1), kind: 'light', what: 'the light front runs out of the tear, across the Holy Place, out of the doors to the people in the court' },
+    { ...sp(T.dark0, T.dark1), kind: 'light', what: 'the darkness closes; the light settles into the shape of an open door' },
+    { ...sp(T.N26, T.push1), kind: 'act', what: 'one long slow push toward the door of light' },
+    { ...sp(T.garden0, T.garden1), kind: 'light', what: 'beyond the door the ink-wash garden shows faintly, its point of gold' },
+  ];
+}
+
 // ---------------------------------------------------------------- the temple: one list of pieces = the plan and the 3D
 // World metres: x across (− = left/south), z along the axis (camera comes from +z, the sanctuary door at z = 0, the veil at
 // z = −25), y up. A piece = an axis-aligned block [x0,x1]×[z0,z1] from y0 to y1, its group (rise order), plan drawing order.

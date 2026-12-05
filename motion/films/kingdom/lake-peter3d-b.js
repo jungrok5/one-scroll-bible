@@ -61,6 +61,86 @@ export function beats(B) {
   return T;
 }
 
+// the action sheet (motion/films/actions.mjs; SOUND.md): what moves on screen, in block time (= film time for LAKE1/LAKE2), B = beats(b).
+// Every time is the one the shot functions in build() read — the inline numbers are copied from them (named per entry: keep in step).
+// An action is kept only while its shot is drawn (T.shots rows [name, from, to, a, b]) and clipped to that window.
+export function actions(B) {
+  if (!B || !Array.isArray(B.shots) || (B.kind !== 'A' && B.kind !== 'B')) return [];
+  const T = B, SH = Object.fromEntries(T.shots.map(s => [s[0], s])), out = [];
+  const add = (shot, t, len, kind, what) => { const s = SH[shot]; if (!s || !isFinite(t)) return; const a = Math.max(t, s[1]), b = Math.min(t + len, s[2]);
+    if (b < a || (len > 0 && b - a < .05)) return; out.push({ t: a, len: len > 0 ? b - a : 0, kind, what }); };
+  const own = n => SH[n] ? [SH[n][3], SH[n][4]] : [0, 0];   // the shot's own span (without its dissolves)
+  if (T.kind === 'A') {
+    // a1 — boatWide(): p = key(N101, N103 + .45); Peter in haul() (w = t·2.5: the hands alternate, a pull ≈ every 1.26 s)
+    add('a1', T.N101, T.N103 + .45 - T.N101, 'act', 'the camera dollies in over the dark lake onto the small boat before dawn (40 → 16.5 m, one slow move)');
+    add('a1', own('a1')[0], own('a1')[1] - own('a1')[0], 'act', 'a man at the far side of the boat hauls the net line hand over hand (wet rope, a pull about every 1.3 s)');
+    // a2 — netHaul(t, h = ss(N103 + .1, N104 − .2)): two men haul (poseHauler, per 1.75 s), the empty net rises, water runs off it
+    add('a2', own('a2')[0], own('a2')[1] - own('a2')[0], 'act', 'two men haul the net up over the rail hand over hand (wet rope through hands, wooden rail; a pull about every 0.9 s)');
+    add('a2', T.N103 + .1, T.N104 - .3 - T.N103, 'act', 'the empty net rises out of the lake, water streaming and dripping from its mesh back into the water (trickle, drips)');
+    // a3 — word(): armW = ss(N104 + 1.1, N104 + 2.7), rest = ss(N104 + 4.4, N105 + .4)
+    add('a3', T.N104 + 1.1, 1.6, 'act', 'the seated man (Jesus, back view) stretches his arm out toward the deep water (sleeve, robe)');
+    add('a3', T.N104 + 4.4, T.N105 + .4 - (T.N104 + 4.4), 'act', 'his arm eases down a little and rests (robe)');
+    // uwA — under(t, 'A'): setShoal from N105 + .1, spread 2.6 s + 1.05 s each; F = ss(N105 + .15, N105 + 3.3) (the net bellies, the hull heels)
+    add('uwA', T.N105 + .1, 2.6 + 1.05, 'act', 'under the hull: silver fish pour into the net, it bellies and the hull above heels (muffled underwater rush, many bodies in water)');
+    // tA — netStrain(t, 'A'): heel = ss(−.2, .5, e) from tA0; the rope quivers until tS, then parts (bump peaks .24 s), whips (decay 2.5/s),
+    // its wet end falls (ropeW for 1.15 s), water bursts (life ≤ 1.4 s); the heel swings back (exp(−1.7τ)·cos(3.2τ))
+    add('tA', T.tA0 - .2, .7, 'act', 'the boat heels hard toward the net as the catch drags it down (hull creak, water against the side)');
+    add('tA', T.tA0, T.tS - T.tA0, 'act', 'the rope over the rail strains and quivers under the load (rope creak, taut fibres)');
+    add('tA', T.tS, .3, 'act', 'the rope parts with a snap; the two men jerk back (rope snapping, bodies lurching)');
+    add('tA', T.tS, 1.15, 'act', 'the loose end whips through the air and the wet rope falls into the water (rope whip, slap, splash)');
+    add('tA', T.tS, 1.3, 'act', 'water bursts up where the net was (spray burst falling back)');
+    add('tA', T.tS, 1.8, 'act', 'the boat swings back level and rocks (hull slap on the water, wood creak)');
+    // a5 — fallB(): tf = N106b; kn = 1 − ss(tf − .05, tf + 1.25), bow = ss(tf + .75, tf + 2.25); setLeap from N106, fading to ¼ by N107 + 1;
+    // sunK = ss(Q101 − 1.2, N107 + .8) (the sun climbs 3° → 6°)
+    add('a5', T.N106, T.N107 + 1 - T.N106, 'act', 'silver fish leap and flop all over the boat (wet slaps on wood, splashes)');
+    add('a5', T.N106b - .05, 1.3, 'act', 'Peter drops to his knees on the deck before the seated man (knees on wooden boards, robe)');
+    add('a5', T.N106b + .75, 1.5, 'act', 'he bows forward low to the deck (robe rustle, a breath)');
+    add('a5', T.Q101 - 1.2, T.N107 + .8 - (T.Q101 - 1.2), 'light', 'the sun lifts and spreads gold over the lake and the boat');
+    // a7 — lift(): up = ss(Q102 + .5, Q102 + 2.7)
+    add('a7', T.Q102 + .5, 2.2, 'act', 'kneeling Peter raises his head and straightens a little (robe)');
+    // a8 — follow(): walkers on P.walk (T 1.18 s) from N108 − 2.5; camera k = key(N108 − .45, C10): crane up 2.9 → 3.9 m
+    add('a8', T.N108 - .45, T.C10 - (T.N108 - .45), 'act', 'the camera cranes slowly up over the beach, the boats drawn up and the torn net on the sand');
+    add('a8', own('a8')[0], own('a8')[1] - own('a8')[0], 'act', 'small figures walk away up the beach to the road (footsteps on sand and gravel)');
+  } else {
+    // b1 — boatWide(): p = lerp(.34, 1, key(N160, N161 + .45)); Peter in haul()
+    add('b1', T.N160, T.N161 + .45 - T.N160, 'act', 'night: the camera dollies in on the same small boat (the same move, shorter)');
+    add('b1', own('b1')[0], own('b1')[1] - own('b1')[0], 'act', 'a man at the far side of the boat hauls the net line hand over hand (wet rope, a pull about every 1.3 s)');
+    // b2 — netHaul(t, h = ss(N161 + .05, N162 − .15))
+    add('b2', own('b2')[0], own('b2')[1] - own('b2')[0], 'act', 'two men haul the net up over the rail hand over hand (wet rope through hands, wooden rail; a pull about every 0.9 s)');
+    add('b2', T.N161 + .05, T.N162 - .2 - T.N161, 'act', 'the same empty net rises out of the dark water, water streaming and dripping from it (trickle, drips)');
+    // b3 — far(): setFire(t, .3): the figure on the shore and a speck of fire, through the mist
+    add('b3', own('b3')[0], own('b3')[1] - own('b3')[0], 'light', 'far off on the misty shore a lone figure stands by a speck of fire (a small fire, distant crackle)');
+    // uwB — under(t, 'B'): setShoal from N163 + .1, spread 4.8 s + 1.05 s; drag = ss(N163b − .7, N163b + 2.8), the lake bed rises from N163b − .5
+    add('uwB', T.N163 + .1, 4.8 + 1.05, 'act', 'under the hull: fish pour into the net slowly until it is full and heavy (muffled underwater rush)');
+    add('uwB', T.N163b - .7, 3.5, 'act', 'the full net is pulled toward the shore, the lake bed rising beneath it (muffled drag, the mesh straining)');
+    // hB — netStrain(t, 'B'): heel = ss(−.2, .5, e) from N163b; the rope quivers and holds; the boat is dragged (surge from ss(.3, 1.5, e), period 2.15 s);
+    // spray at the bow strongest at born = 2.15·i (pow2 = ss(.25, 1.5, born)·cos)
+    add('hB', T.N163b - .2, .7, 'act', 'the boat heels hard as the full net takes its weight (hull creak, water against the side)');
+    add('hB', T.N163b, T.N164 - T.N163b, 'act', 'the rope over the rail strains and quivers, and holds (rope creak under load)');
+    add('hB', T.N163b + .3, T.N164 + .14 - (T.N163b + .3), 'act', 'the boat is dragged sideways through the water by the net, its wake growing (bow wash, water rushing along the hull)');
+    for (let i = 1; i < 6; i++) add('hB', T.N163b + 2.15 * i, .9, 'act', `surge ${i}: the boat lurches and spray bursts at the bow (water slap, spray)`);
+    // b5 — run(): t0 = N164; wrap = ss(t0 − .35, t0 + .45); tj = t0 + 1.25 (crouch from tj − .32), lands tl = tj + .58 (burst, life ≤ 1.15 s),
+    // wades from ws = tl + .3, a splash every .71 s while te < L106 + .5
+    { const t0 = T.N164, tj = t0 + 1.25, tl = tj + .58, ws = tl + .3;
+      add('b5', t0 - .35, .8, 'act', 'Peter pulls his cloak round himself on the boat (cloth)');
+      add('b5', tj - .32, tl - (tj - .32), 'act', 'he crouches and jumps from the boat (wood creak, body through the air)');
+      add('b5', tl, 1.15, 'act', 'he lands in the shallows (body into water, big splash)');
+      add('b5', ws, T.L106 + .5 - ws, 'act', 'he wades ashore toward the light, a splash at every stride (≈ every 0.71 s; legs through knee-deep water)'); }
+    // b6 — fireShot(): setFire(t, 1) with fireFood; the courtyard flash T.f0 … T.f1 (in .6 s, out .65 s; drawn only while b6 is on)
+    add('b6', own('b6')[0], own('b6')[1] - own('b6')[0], 'act', 'fish and bread lie on a charcoal fire, sparks rising (charcoal crackle, sizzle)');
+    if (T.f0 != null) add('b6', T.f0, T.f1 - T.f0, 'act', 'the flame match-cuts to the black-and-white night courtyard fire for about two seconds, and back (the denial night: a colder fire)');
+    // b7 — dialog(): g = ss(N166 − 2, Q120 + .5) (dawn → gold), rise = ss(Q120 − 3.2, Q120 + 1.4) (the sun clears the hills),
+    // Peter's head up = ss(N167 − .3, N167 + 3.6), the fire lerp(1.05, .52, ss(N167, N168))
+    add('b7', own('b7')[0], T.Q120 + .5 - own('b7')[0], 'light', 'the dawn grows from blue to gold over the lake behind the two by the fire');
+    add('b7', T.N167 - .3, 3.9, 'act', 'Peter, seated across the fire, lifts his head and straightens (robe)');
+    add('b7', T.N167, T.N168 - T.N167, 'light', 'the charcoal fire sinks to embers (settling coals)');
+    add('b7', T.Q120 - 3.2, 4.6, 'light', 'the sun clears the hills and its light floods the shore');
+    // b8 — ending(): k = (t − (N168 − .45)) / (C5 − N168 + .45): the lens pulls back and up
+    add('b8', T.N168 - .45, T.C5 - (T.N168 - .45), 'act', 'the camera pulls back and rises over the two small figures side by side on the shore — an even pull 14.6 → 25 m, 1.15 → 3.4 m high, that never settles (ending(), #166 W4: the music window)');
+  }
+  return out.sort((a, b) => a.t - b.t);
+}
+
 export async function build(W, H) {
   const vert = H > W, FOV = vert ? 46 : 32;
   const film = new Film({

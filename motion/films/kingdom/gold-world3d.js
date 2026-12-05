@@ -45,6 +45,29 @@ export function beats(B) {
     glow: [e - 1.3, e + .2] };      // that window's light swells (the light-to-light dissolve into the room)
 }
 
+// The world's actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1): every time from beats(B) above (B = the
+// page's line times, t = its own seconds). The villages' lamp times are build()'s ORDER / VT (same numbers below — keep in step).
+// (dev / open are the page's: illum-world.js lists them.)
+export function actions(B) {
+  if (!B || B.Q16 == null || B.N29c == null || B.N29d == null || B.N30 == null) return [];
+  const T = beats(B), sp = ([a, b]) => ({ t: a, len: b - a });
+  // build(): ORDER = [3, 2, 4, 0, 5, 1], VT[vi] = N29c + .4 + k · (vi === 1 ? 1.0 : .95); each village a quick ripple of its windows
+  const ORDER = [3, 2, 4, 0, 5, 1], VT = {}; ORDER.forEach((vi, k) => { VT[vi] = B.N29c + .4 + k * (vi === 1 ? 1.0 : .95); });
+  const WHERE = { 3: 'a far-shore village (left)', 2: 'a far-shore village (right)', 4: 'a village on the lake\'s left shore', 0: 'a near village', 5: 'a village on the lake\'s right shore' };
+  return [
+    { ...sp(T.lift), kind: 'act', what: 'the land swells up out of the page (relief rising, houses and trees growing)' },
+    { ...sp(T.crane), kind: 'act', what: 'the camera cranes up and tilts toward the horizon: the world opens out' },
+    { ...sp(T.gold), kind: 'light', what: 'the gold runs out from the middle of the land to the horizon (gilding spreading)' },
+    { ...sp(T.dusk), kind: 'light', what: 'the sun goes down: the gilding quiets, dusk falls over the land' },
+    { ...sp(T.approach), kind: 'act', what: 'one long glide down over the land to one house\'s window' },
+    ...[3, 2, 4, 0, 5].map(vi => ({ t: VT[vi], len: .95, kind: 'light', what: `${WHERE[vi]} lights its lamps, window after window` })),
+    { t: VT[1], len: T.lamps[1] - VT[1], kind: 'light', what: 'the lamp village lights its windows one by one (the last village)' },
+    // the target window: k = ss(TW.t0, TW.t0 + .7), TW.t0 = T.target
+    { t: T.target, len: .7, kind: 'light', what: 'the window we go to lights ("사람의 삶에")' },
+    { ...sp(T.glow), kind: 'light', what: "that window's light swells (the light-to-light dissolve into the prayer room)" },
+  ];
+}
+
 // ---------------------------------------------------------------- the land (metres; −z is "into the picture", toward the far hills)
 const LAKE = { x: 0, z: -690, rx: 440, rz: 275 };
 const lakeD = (x, z) => { const dx = (x - LAKE.x) / LAKE.rx, dz = (z - LAKE.z) / LAKE.rz, a = Math.atan2(dz, dx); return Math.hypot(dx, dz) * (1 + .05 * Math.sin(a * 3 + 1) + .03 * Math.sin(a * 5 + 2)); };

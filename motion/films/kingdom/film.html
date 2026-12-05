@@ -45,7 +45,7 @@
    node motion/render.mjs h --page films/kingdom/film.html --stills 10,250     (landscape = the main film, 관리자 2026-12-05)
    node motion/render.mjs v --page films/kingdom/film.html --stills 10,250 */
 const { clamp, lerp, ss, eo, eio, win, canvas } = Pilot;
-const W = Pilot.W, H = Pilot.H, V = Pilot.ori === 'v', LAND = W > H, DUR = 1130;   // DUR = script.json dur (checked at setup)
+const W = Pilot.W, H = Pilot.H, V = Pilot.ori === 'v', LAND = W > H, DUR = 1191;   // DUR = script.json dur (checked at setup)
 const hasF = n => typeof window[n] === 'function';
 
 // ---------------------------------------------------------------- the old script (rounds/script-7.json) for the older pages
@@ -236,7 +236,8 @@ BL.LAKE2 = { mods: ['lake'], draw(ctx, t) { const M = I('lake'); if (M) M.draw(c
   const a = A('L110') - .5, b = A('C5'), k = ss(a, a + 1.1, t) * (1 - ss(b - 1.0, b - .15, t)); if (k > 0) {
     ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(${lerp(255, 92, k) | 0},${lerp(255, 104, k) | 0},${lerp(255, 158, k) | 0},1)`; ctx.globalAlpha = .7; ctx.fillRect(0, 0, W, H); ctx.restore();
     // the lamp of that night between the two figures at chest height (not in the sky: at .44W/.4H it read as a second sun)
-    const x = W * (V ? .245 : .392), y = H * (V ? .585 : .55), fl = 1 + .06 * Math.sin(t * 9.3) + .04 * Math.sin(t * 23.1), r = Math.min(W, H) * .3;
+    // (#166 W4: b8's longer pull leaves the two smaller and further right by L110 — re-placed between them)
+    const x = W * (V ? .321 : .417), y = H * (V ? .53 : .535), fl = 1 + .06 * Math.sin(t * 9.3) + .04 * Math.sin(t * 23.1), r = Math.min(W, H) * .3;
     ctx.save(); ctx.globalCompositeOperation = 'screen'; let g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,200,120,${.42 * k * fl})`); g.addColorStop(.3, `rgba(255,170,90,${.16 * k})`); g.addColorStop(1, 'rgba(255,150,70,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); const fh = Math.min(W, H) * .028 * fl; g = ctx.createRadialGradient(x, y - fh * .4, 0, x, y - fh * .4, fh * 1.6); g.addColorStop(0, `rgba(255,248,226,${.9 * k})`); g.addColorStop(.4, `rgba(255,196,110,${.55 * k})`); g.addColorStop(1, 'rgba(255,150,60,0)');
     ctx.fillStyle = g; ctx.fillRect(x - fh * 2, y - fh * 2.4, fh * 4, fh * 4); ctx.restore(); }
@@ -313,10 +314,13 @@ function buildClips() {
   const OT = id => OLDL[id].at;                                       // an old-script time
   const EG = OTW => OTW;                                              // (readability: a literal old second)
   CLIPS = [
-    // 1부 — 갈릴리 새벽 (sample-part1): cuts inside one world; the title (T1) comes before N07, so the scroll shot (old N07) is not used
+    // 1부 — 갈릴리 새벽 (sample-part1): cuts inside one world
+    // #166 W1 (the music window after N09, T1 at 31): the old shots run on at ≈1.1× through the boat into the scroll glide (old N07's shot,
+    // now wordless: the marks light under the music) and hand over to P1W 2.5 s before T1 on the same old second — before the crane, where
+    // both instances are the same picture, so there is no cut; P1W then cranes up 12 s (B1W.craneUp) to the title and the cloud
     S1('P1', 0, 0, A('L1', -.4)),                                     // N01 N03: FPV low glide → the hill (old S1–S2)
-    S1('P1', A('L1', -.4), OT('Q1') + .6, A('T1', -.7)),              // L1 Q1 N09: the morning light crosses the lake to the crowd → the boat (old S3–S4)
-    id('P1W', A('T1', -.7), A('N100')),                               // T1 N07 N09c N09d: the crane, the title, the sky — re-fit on B1W (no 2.7×)
+    ['P1', [[A('L1', -.4), OT('Q1') + .6], [A('T1', -2.5), OT('T1') - 2.5]]],   // L1 Q1 N09 (W1): the morning light → the boat → the scroll glide
+    id('P1W', A('T1', -2.5), A('N100')),                              // (W1) T1 N07 N09c N09d: the crane, the title, the sky — re-fit on B1W
     S1('P1', A('N100'), OT('N06'), A('N101')),                        // N100: the room, the Lord's Prayer (old N06: the match cut)
     id('LAKE1', A('N101'), A('C10')),                                 // N101–N108: the lake (sample-r10-lake1b)
     // 2부 — 왕이 오신 곳 (sample-part2). N40 is longer now (a question): the window whole is held from earlier (old 114.7), N41 on old N41
@@ -366,7 +370,7 @@ function buildClips() {
     // L14 Q21: the rising light of Matthew 25 hands over to the page again (light to light), the page develops into the gold world;
     // N180 N29d at 0.57 as before; N29e N181: the village lights go on, window by window, the camera glides down to one window (old
     // 725–737.95 at 0.54) and its light carries into the prayer room (N30) → the lamp and scroll, the end card
-    ['P6B', [[A('L14', -.8), EG(707.0)], [A('N180'), EG(719.5)], [A('N29d'), EG(725.0)], [A('N30'), EG(737.95)], [A('Q2'), EG(747.8)], [A('E1'), OT('E1')], [DUR, EG(763.1)]], { glow: [.5, .3] }],
+    ['P6B', [[A('L14', -.8), EG(707.0)], [A('N180'), EG(719.5)], [A('N29d'), EG(725.0)], [A('N30'), EG(737.95)], [A('Q2'), EG(747.8)], [A('E1'), OT('E1')], [DUR, OT('E1') + DUR - A('E1')]], { glow: [.5, .3] }],   // #166 W5: E1 → DUR at slope 1 (the end card 22 s, the flame at its own speed)
   ];
 }
 const mapT = (an, t) => { for (let i = 0; i < an.length - 1; i++) { const [f0, o0] = an[i], [f1, o1] = an[i + 1]; if (t <= f1 || i === an.length - 2) return o0 + (o1 - o0) * clamp((t - f0) / (f1 - f0)); } return an[0][1]; };
@@ -400,6 +404,10 @@ function buildText(TBR) {
   // Q132 (눅 22:32) is on screen only (voice null, 관리자 #152): it comes with its label L110 and holds to just before C5 (the retime gave
   // it 2.6 s from its own at — too short to read); N168's caption leaves before it
   { const a = cur('L110'), b = cur('C5'), n = TEXT.find(x => x[1] === 'N168'); if (n) n[3] = Math.min(n[3], a - .1); TEXT.push(['quote', 'Q132', a + .25, b - .1]); }
+  // #166 music windows W1 W3 W4: the caption leaves with its voice (the take + ≈1 s; the veil's quote and label + ≈3 s to read), so the
+  // window plays on a clean picture instead of one caption held 15–19 s (W2's Q115 has its own window in the rooster page; W5 is the end card)
+  { const CAPW = { N09: ['N09', 5.0], L8d: ['Q14a', 7.6], Q14a: ['Q14a', 7.6], N168: ['N168', 5.4] };
+    for (const x of TEXT) { const c = CAPW[x[1]]; if (c) x[3] = Math.min(x[3], cur(c[0]) + c[1]); } }
 }
 // Q19c (눅 19:10) answers Q11 (막 10:45, 3부): "인자가 온 것은" is drawn where Q11 drew it — the same place, face, size and light (#152).
 // Its block is laid out as usual, then shifted so that its first words fall exactly on Q11's (portrait: piece by piece, so piece 1 of each).
@@ -466,7 +474,9 @@ async function setup() {
   // cloud (old N09b) comes 2.9 s before N09c and N09/N09c/N09d sit on the current lines
   { const d1 = cur('T1') - B1.T1, d2 = cur('N100') - B1.N06; B1W = {};
     for (const [k, v] of Object.entries(B1)) B1W[k] = v + (v <= B1.T1 + .01 ? d1 : d2);
-    Object.assign(B1W, { N09: cur('N07'), N09b: cur('N09c') - 2.9, N09c: cur('N09c'), N09d: cur('N09d'), N06: cur('N100') }); }
+    Object.assign(B1W, { N09: cur('N07'), N09b: cur('N09c') - 2.9, N09c: cur('N09c'), N09d: cur('N09d'), N06: cur('N100') });
+    // #166 W1: the crane 6 → 12 s (T1 − 2 → T1 + 10) and the cloud 6 s before N07, inside the music window (plan-shorts-music W1)
+    Object.assign(B1W, { craneUp: 10, N09b: cur('N07') - 6 }); }
   B2 = OB(['C2a', 'N40', 'L40', 'Q40', 'N41', 'N42', 'N43', 'N44', 'L41', 'Q41', 'N45', 'L42', 'Q42', 'N45b', 'N46', 'L42b', 'Q43', 'N46b', 'N46c', 'L43', 'Q44', 'N47', 'C2']);
   // part 3a: B.Q4b = the second piece of Q4 on its caption window
   B3A = OB(['C2', 'N10', 'N11', 'N12', 'N12c', 'L4', 'Q4', 'N13', 'N14']); B3A.END = B3A.N14;

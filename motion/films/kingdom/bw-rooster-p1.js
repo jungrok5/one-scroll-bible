@@ -37,7 +37,12 @@
 // Colour: sat(t) = 1 to 628.6, 0 at 629.6 (ease-in), 0 to the end — applied to the whole picture; S3f (memory) lies before 628.6 so it keeps the full orange.
 // Exports for part 7: FIRE_OTS (S3a/S3e camera, focus, rim) for N166, ALLEY_END (S5's last frame, light edge) for N159.
 //
-// Sound cue table for the sound stage (film seconds with holds; the memory voice reuses N141's recorded second half as an echo — script.json unchanged):
+// FILM TIME (#165 · #166) — every time in this header is the sample page's own (block) second. In film.html, film = block + OFFR, OFFR = C13.at − 541.2:
+//   22.0 after #165, 36.4 after #166 (W1 put everything from T1 on 14.4 s later). The sound stage must place cues in film seconds — measured (TBR + OFFR, script-10e):
+//   N148 642.9 (shadows turn 642.95 / 644.2) · rooster (pc.N149[1]) 648.2 · L105 650.4 · S3b His eyes 652.4, He stops 653.0 · S3d 658.4 · S3e flinch 661.75 · S3f memory 662.4
+//   · S3g 665.2 (colour drains 665.2–666.2) · Q115 666.6 (text 666.8–675.4) · gate 669.2 · S5 alley 669.6, knelt 672.0 · sobs 672.8 674.5 676.0 679.4 681.2 683.0
+//   · the light stops 683.1 · black 690.0 → C14 690.7. W2 (#166, Q115.hold 15.4): the alley runs 21.1 s, the dolly to the end — the music window 669.3–693.3.
+// Sound cue table for the sound stage (sample seconds — add OFFR, above; the memory voice reuses N141's recorded second half as an echo — script.json unchanged):
 //   606.2–608.8  charcoal crackle, low murmur of the yard; at the end a voice like Peter's rises, unintelligible, cut by the cut
 //   ≈611.5       pc.N149[1] (the comma in 「세 번째 말이 끝나기도 전에,」): yard sound cut in one frame; one distant rooster, stone-yard reverb 2.2 s (Luke: once)
 //   611.5–612.5  near silence (wind only), then 「닭이 울었습니다.」
@@ -67,7 +72,7 @@ const kf = (t, keys) => { if (t <= keys[0][0]) return keys[0][1];
 const wob = (t, a, b, ph = 0) => Math.sin(t * a + ph) * .6 + Math.sin(t * b + ph * 1.7) * .4;
 const rngOf = s => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 const VW = 1080, VH = 1920, MARG = 140;
-export const HOLDS = { Q114: 11.3, Q115: 11.4 };
+export const HOLDS = { Q114: 11.3, Q115: 15.4 };   // #166 W2: Q115 +4 s (script.json Q115.hold 15.4) — the alley's dolly runs on to C14
 // for part 7 (N166 / N159): the over-the-shoulder fire frame of S3a/S3e, and S5's last frame with its light edge (lightEdgeH, head, cam filled in by build/measure)
 export const FIRE_OTS = { camera: 'locked, 0.6 m behind Peter at his head height, over his right shoulder (S3a); closer for S3e/S3g (Peter ×1.36, head to (285, 795))',
   peterHead: [256, 952], peterHeadR: 125, peterMass: 'x −60–600, y 820–1440 (S3a)', fire: [690, 1215], fireR: 110, fireE: [850, 1190], fireER: 150,

@@ -106,7 +106,7 @@ export function beats(B) {
   T.heads = T.n04 + .6;                                     // S2 heads rise in a ripple
   T.front = [T.q1 + .4, T.q1 + 6.6];                        // S3 the morning light crosses the lake and the crowd
   T.marks = [T.n07 + .9, T.n07 + 5.3];                      // S5 the marks light on the scroll
-  T.crane = [T.t1 - 2.0, T.t1 + 4.0];                       // S5 crane up 6 s
+  T.crane = [T.t1 - 2.0, T.t1 + (B.craneUp ?? 4.0)];        // S5 crane up 6 s (「kingdom」 film.html B1W: 12 s — #166 W1, the music window)
   T.dim = [T.n09b + .3, T.n09b + 3.2];                      // S5 the cloud comes, the light sinks
   T.tilt = [T.n09c + .15, T.n09c + 2.6];                    // S5 a small tilt up to the far light (a tear in the cloud, low in the sky)
   T.point = [T.n09c + .5, T.n09d + .9];                     // round 3: the tear brightens, then opens wide at N09d

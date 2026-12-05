@@ -492,11 +492,11 @@
     finish(ctx, u, f[0], f[1] + 200, psalmLight(u).lampI + .3);
   }
 
-  // 'end' (「kingdom」 끝 화면): u 0..6+ — open scroll, living flame, night window (no hill), a slow drift; scroll and lamp low in frame
-  const CAM_END = V ? [[0, { x: 395, z: -840, h: 600, p: 21, cy: .6, f: 1230 }], [7, { x: 405, z: -790, h: 575, p: 19, cy: .6, f: 1260 }]]
-                    : [[0, { x: -150, z: -980, h: 600, p: 16, cy: .45, f: 1150 }], [7, { x: -130, z: -930, h: 575, p: 15, cy: .45, f: 1170 }]];   // #163: landscape looks from further left, so the flame stands right of the centred reference list (it sat under it)
+  // 'end' (「kingdom」 끝 화면): u 0..21 (#166 W5: the end card 22 s; the drift 7 → 21 s, twice the distance, so it never stands still) — open scroll, living flame, night window (no hill), a slow drift; scroll and lamp low in frame
+  const CAM_END = V ? [[0, { x: 395, z: -840, h: 600, p: 21, cy: .6, f: 1230 }], [21, { x: 415, z: -740, h: 555, p: 18, cy: .6, f: 1290 }]]
+                    : [[0, { x: -150, z: -980, h: 600, p: 16, cy: .45, f: 1150 }], [21, { x: -110, z: -880, h: 555, p: 14, cy: .45, f: 1190 }]];   // #163: landscape looks from further left, so the flame stands right of the centred reference list (it sat under it)
   function endScene(ctx, u) {
-    const k = clamp(u / 7), c0 = CAM_END[0][1], c1 = CAM_END[1][1], e = eio(k), cc = {}; for (const p in c0) cc[p] = lerp(c0[p], c1[p], e); setCam(conv(cc));
+    const k = clamp(u / CAM_END[1][0]), c0 = CAM_END[0][1], c1 = CAM_END[1][1], e = eio(k), cc = {}; for (const p in c0) cc[p] = lerp(c0[p], c1[p], e); setCam(conv(cc));
     const xc = V ? 110 : -250, xl = V ? 70 : -330, xr = V ? 740 : 780;
     const gust = ss(2.2, 2.6, u) * (1 - ss(2.9, 3.6, u)), lampI = (1.76 - .2 * gust) * flick(u + 11), amb = .62;
     drawWall(ctx, lampI, amb); drawWindow(ctx, u, lampI, 1, 0);

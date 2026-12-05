@@ -494,7 +494,7 @@
 
   // 'end' (「kingdom」 끝 화면): u 0..6+ — open scroll, living flame, night window (no hill), a slow drift; scroll and lamp low in frame
   const CAM_END = V ? [[0, { x: 395, z: -840, h: 600, p: 21, cy: .6, f: 1230 }], [7, { x: 405, z: -790, h: 575, p: 19, cy: .6, f: 1260 }]]
-                    : [[0, { x: 230, z: -980, h: 600, p: 16, cy: .45, f: 1150 }], [7, { x: 250, z: -930, h: 575, p: 15, cy: .45, f: 1170 }]];
+                    : [[0, { x: -150, z: -980, h: 600, p: 16, cy: .45, f: 1150 }], [7, { x: -130, z: -930, h: 575, p: 15, cy: .45, f: 1170 }]];   // #163: landscape looks from further left, so the flame stands right of the centred reference list (it sat under it)
   function endScene(ctx, u) {
     const k = clamp(u / 7), c0 = CAM_END[0][1], c1 = CAM_END[1][1], e = eio(k), cc = {}; for (const p in c0) cc[p] = lerp(c0[p], c1[p], e); setCam(conv(cc));
     const xc = V ? 110 : -250, xl = V ? 70 : -330, xr = V ? 740 : 780;

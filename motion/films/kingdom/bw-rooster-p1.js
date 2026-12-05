@@ -256,47 +256,55 @@ function man(g, b, x, y, s, o = {}) { const { h = 1.2, br = 1, turn = 0, lean = 
 
 export async function build(W, H) {
   const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-  const glc = mk(VW, VH), gl = glc.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  // 관리자 #163 (rule both-orientations): landscape is composed, not cropped. Every shot still draws in the portrait plane (1080×1920 px, the
+  // base frame); in landscape the canvas is the output frame itself and LF — chosen per shot in LFRAME — maps the base frame into it (scale s,
+  // offset tx/ty), with the world widened sideways (wall bake and shadow mask MX px wider each side, ground, roofs and walls run further out).
+  // Portrait: LF is the identity and MX = MARG, so every number is what it was.
+  const LANDR = W > H, CW = LANDR ? W : VW, CH = LANDR ? H : VH, MX = LANDR ? 1240 : MARG, MY = MARG, XA = LANDR ? -2600 : -200, XB = LANDR ? 3700 : 1400;
+  let LF = { s: 1, tx: 0, ty: 0 };
+  const PX = v => v * LF.s;   // a screen-space length (blur, rim offset) given in base-frame px
+  const glc = mk(CW, CH), gl = glc.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   if (!gl) throw new Error('webgl2 is required');
   const prog = (fs) => { const sh = (ty, src) => { const q = gl.createShader(ty); gl.shaderSource(q, src); gl.compileShader(q); if (!gl.getShaderParameter(q, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(q)); return q; };
     const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.bindAttribLocation(p, 0, 'aP'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
     const cache = {}; return { p, u: n => cache[n] ?? (cache[n] = gl.getUniformLocation(p, n)) }; };
   const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const PB = prog(BAKE), PW = prog(WALL), PF = prog(FLAME), PA = prog(ALLEY);
-  const SW = VW + MARG * 2, SH = VH + MARG * 2;
-  const surfaces = [0, 1, 2, 2, 2].map((kind, idx) => { const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, SW, SH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  const SW = VW + MARG * 2, SH = VH + MARG * 2, SWW = VW + MX * 2;   // the alley's surfaces (idx 3, 4) keep the portrait size: ALLEY maps them by SW × SH
+  const surfaces = [0, 1, 2, 2, 2].map((kind, idx) => { const sw = idx < 3 ? SWW : SW, mx = idx < 3 ? MX : MARG, tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, sw, SH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-    const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tx, 0); gl.viewport(0, 0, SW, SH); gl.useProgram(PB.p);
-    gl.uniform4f(PB.u('uRect'), 0, 0, 1, 1); gl.uniform1i(PB.u('uKind'), kind); gl.uniform2f(PB.u('uMarg'), MARG, MARG); gl.disable(gl.BLEND); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(fb);
+    const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tx, 0); gl.viewport(0, 0, sw, SH); gl.useProgram(PB.p);
+    gl.uniform4f(PB.u('uRect'), 0, 0, 1, 1); gl.uniform1i(PB.u('uKind'), kind); gl.uniform2f(PB.u('uMarg'), mx, MY); gl.disable(gl.BLEND); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(fb);
     if (idx >= 3) { gl.bindTexture(gl.TEXTURE_2D, tx); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (idx === 3) { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT); } }
     return tx; });
   // the shadow mask, in wall space at half size
-  const mc = mk(SW >> 1, SH >> 1), mg = mc.getContext('2d'), MB = { k: .5, ox: MARG * .5, oy: MARG * .5 };
+  const mc = mk(SWW >> 1, SH >> 1), mg = mc.getContext('2d'), MB = { k: .5, ox: MX * .5, oy: MY * .5 };
   const mTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, mTex); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
   const maskBegin = () => { mg.setTransform(1, 0, 0, 1, 0, 0); mg.fillStyle = '#000'; mg.fillRect(0, 0, mc.width, mc.height); mg.fillStyle = '#fff'; };
-  const camBase = c => ({ k: c[2], ox: VW / 2 - c[0] * c[2], oy: VH / 2 - c[1] * c[2] });
-  function glFrame(sp) { const c = sp.cam, L = sp.L || []; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, VW, VH); gl.disable(gl.BLEND); gl.useProgram(PW.p);
+  const camBase = c => ({ k: c[2] * LF.s, ox: (VW / 2 - c[0] * c[2]) * LF.s + LF.tx, oy: (VH / 2 - c[1] * c[2]) * LF.s + LF.ty });
+  const camU = c => { const K = c[2] * LF.s; return [c[0] + (CW / 2 - LF.tx - LF.s * VW / 2) / K, c[1] + (CH / 2 - LF.ty - LF.s * VH / 2) / K, K]; };   // the shaders' camera for the output canvas
+  function glFrame(sp) { const c = sp.cam, L = sp.L || []; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, CW, CH); gl.disable(gl.BLEND); gl.useProgram(PW.p);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, mTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mc); gl.generateMipmap(gl.TEXTURE_2D); gl.uniform1i(PW.u('tM'), 1);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, surfaces[sp.kind ?? 0]); gl.uniform1i(PW.u('tS'), 0);
-    gl.uniform4f(PW.u('uRect'), 0, 0, 1, 1); gl.uniform2f(PW.u('uRes'), VW, VH); gl.uniform2f(PW.u('uMarg'), MARG, MARG); gl.uniform2f(PW.u('uWall'), VW, VH); gl.uniform3f(PW.u('uCam'), c[0], c[1], c[2]); gl.uniform1i(PW.u('uSurf'), sp.sky ? 0 : 1);
+    gl.uniform4f(PW.u('uRect'), 0, 0, 1, 1); gl.uniform2f(PW.u('uRes'), CW, CH); gl.uniform2f(PW.u('uMarg'), (sp.kind ?? 0) < 3 ? MX : MARG, MY); gl.uniform2f(PW.u('uWall'), VW, VH); const cu = camU(c); gl.uniform3f(PW.u('uCam'), cu[0], cu[1], cu[2]); gl.uniform1i(PW.u('uSurf'), sp.sky ? 0 : 1);
     const a = new Float32Array(16), lc = new Float32Array(12), lr = new Float32Array(4); L.slice(0, 4).forEach((q, i) => { a.set([q.x, q.y, q.z, q.I], i * 4); lc.set(q.c || [1, .54, .165], i * 3); lr[i] = q.r || 560; }); gl.uniform4fv(PW.u('uL'), a); gl.uniform3fv(PW.u('uLc'), lc); gl.uniform1fv(PW.u('uLr'), lr);
     const f1 = (n, v) => gl.uniform1f(PW.u(n), v); f1('uAmb', sp.amb ?? .012); f1('uHaze', sp.haze ?? .12); f1('uT', sp.t); f1('uShD', sp.shD ?? .96); f1('uSoft', sp.soft ?? .6); f1('uSoftD', sp.softD ?? 2.2); f1('uGain', sp.gain ?? 1); f1('uMono', sp.mono ?? 0); f1('uDoorK', sp.door ? sp.doorK ?? 1 : 0); f1('uVig', sp.vig ?? .62); f1('uDet', sp.det ?? 0); f1('uHzS', sp.hzS ?? 1); f1('uHzV', sp.hzV ?? 1);
     const sk = sp.sky || { a: [0, 0, 0], b: [0, 0, 0], y: [900, 40, 0] }; gl.uniform3fv(PW.u('uSky0'), sk.a); gl.uniform3fv(PW.u('uSky1'), sk.b); gl.uniform3fv(PW.u('uSkyB'), sk.y); gl.uniform4fv(PW.u('uDoor'), sp.door || [0, 0, 0, 0]); gl.uniform4fv(PW.u('uSlit'), sp.slit || [0, 0, 0, 0]); gl.uniform4fv(PW.u('uPersp'), sp.persp || [0, 0, 0, 0]); gl.uniform2fv(PW.u('uPZ'), sp.pz || [0, 0]);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (sp.flames?.length) { gl.useProgram(PF.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.uniform1f(PF.u('uT'), sp.t);
-      for (const [x, y, w, h, seed, k, mode] of sp.flames) { const sx = (x - c[0]) * c[2] + VW / 2, sy = (y - c[1]) * c[2] + VH / 2, hw = w * c[2] / 2, hh = h * c[2] / 2; gl.uniform4f(PF.u('uRect'), sx / VW * 2 - 1, 1 - (sy - hh) / VH * 2, hw / VW * 2, hh / VH * 2); gl.uniform1f(PF.u('uSeed'), seed); gl.uniform1f(PF.u('uK'), k); gl.uniform1i(PF.u('uMode'), mode || 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+      for (const [x, y, w, h, seed, k, mode] of sp.flames) { const sx = ((x - c[0]) * c[2] + VW / 2) * LF.s + LF.tx, sy = ((y - c[1]) * c[2] + VH / 2) * LF.s + LF.ty, hw = w * c[2] * LF.s / 2, hh = h * c[2] * LF.s / 2; gl.uniform4f(PF.u('uRect'), sx / CW * 2 - 1, 1 - (sy - hh) / CH * 2, hw / CW * 2, hh / CH * 2); gl.uniform1f(PF.u('uSeed'), seed); gl.uniform1f(PF.u('uK'), k); gl.uniform1i(PF.u('uMode'), mode || 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
       gl.disable(gl.BLEND); } }
   // dark masses over the wall, with an optional rim from the side of the light
-  const tA = mk(VW, VH), ta = tA.getContext('2d'), tB = mk(VW, VH), tb = tB.getContext('2d');
-  function mass(out, c, fn, { blur = 0, rim = null, alpha = 1, fill = '#040404' } = {}) { ta.setTransform(1, 0, 0, 1, 0, 0); ta.clearRect(0, 0, VW, VH); ta.fillStyle = fill; fn(ta, camBase(c));
-    out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.globalAlpha = alpha; if (blur > .05) out.filter = `blur(${blur.toFixed(2)}px)`; out.drawImage(tA, 0, 0);
-    if (rim) { tb.setTransform(1, 0, 0, 1, 0, 0); tb.globalCompositeOperation = 'source-over'; tb.clearRect(0, 0, VW, VH); tb.drawImage(tA, 0, 0); tb.globalCompositeOperation = 'source-in'; tb.fillStyle = rim.c; tb.fillRect(0, 0, VW, VH); tb.globalCompositeOperation = 'destination-out'; tb.drawImage(tA, rim.dx, rim.dy); tb.globalCompositeOperation = 'source-over';
-      out.globalCompositeOperation = 'lighter'; out.filter = `blur(${(rim.blur ?? Math.max(1.1, blur * .8)).toFixed(2)}px)`; out.globalAlpha = alpha * rim.a; out.drawImage(tB, 0, 0); }
+  const tA = mk(CW, CH), ta = tA.getContext('2d'), tB = mk(CW, CH), tb = tB.getContext('2d');
+  function mass(out, c, fn, { blur = 0, rim = null, alpha = 1, fill = '#040404' } = {}) { ta.setTransform(1, 0, 0, 1, 0, 0); ta.clearRect(0, 0, CW, CH); ta.fillStyle = fill; fn(ta, camBase(c));
+    out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.globalAlpha = alpha; if (blur > .05) out.filter = `blur(${PX(blur).toFixed(2)}px)`; out.drawImage(tA, 0, 0);
+    if (rim) { tb.setTransform(1, 0, 0, 1, 0, 0); tb.globalCompositeOperation = 'source-over'; tb.clearRect(0, 0, CW, CH); tb.drawImage(tA, 0, 0); tb.globalCompositeOperation = 'source-in'; tb.fillStyle = rim.c; tb.fillRect(0, 0, CW, CH); tb.globalCompositeOperation = 'destination-out'; tb.drawImage(tA, PX(rim.dx), PX(rim.dy)); tb.globalCompositeOperation = 'source-over';
+      out.globalCompositeOperation = 'lighter'; out.filter = `blur(${PX(rim.blur ?? Math.max(1.1, blur * .8)).toFixed(2)}px)`; out.globalAlpha = alpha * rim.a; out.drawImage(tB, 0, 0); }
     out.restore(); }
   const halo = (g, c, x, y, r, col, a) => { const q = camBase(c), X = q.k * x + q.ox, Y = q.k * y + q.oy, R = r * q.k, gr = g.createRadialGradient(X, Y, 0, X, Y, R); gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(.22, `rgba(${col},${a * .42})`); gr.addColorStop(.55, `rgba(${col},${a * .1})`); gr.addColorStop(1, `rgba(${col},0)`);
     g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'lighter'; g.fillStyle = gr; g.fillRect(X - R, Y - R, R * 2, R * 2); g.restore(); };
   // fine film grain, fixed in the frame, only where there is light (overlay leaves black alone)
-  const grainC = mk(VW >> 1, VH >> 1); { const q = grainC.getContext('2d'), im = q.createImageData(grainC.width, grainC.height), r = rngOf(4177); for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (r() + r() + r() - 1.5) * 96; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } q.putImageData(im, 0, 0); }
+  const grainC = mk(CW >> 1, CH >> 1); { const q = grainC.getContext('2d'), im = q.createImageData(grainC.width, grainC.height), r = rngOf(4177); for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (r() + r() + r() - 1.5) * 96; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } q.putImageData(im, 0, 0); }
   // embers: one every ~.17 s, a steady stream, pure in t
   const EM = Array.from({ length: 24 }, (_, i) => { const r = rngOf(917 + i * 13); r(); return [r(), r(), r(), r()]; });
   function embers(out, c, x, y, amt, t) { const q = camBase(c); out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.globalCompositeOperation = 'lighter';
@@ -384,6 +392,8 @@ export async function build(W, H) {
   }
 
   // ================================================================ R3: the courtyard fire and the shadows around it
+  // landscape only: two more fires of the yard, out of frame left and right, so the wall does not fall to black at the sides (no shadows from them)
+  const SIDE3 = t => [{ x: -1450, y: 1150, z: 380, I: .9 * fl(t, 1.9), r: 600, c: [1, .5, .15] }, { x: 2550, y: 1130, z: 380, I: .75 * fl(t, 3.3), r: 580, c: [1, .5, .15] }];
   const FIRE3 = [470, 1166], MEN3 = [{ x: 8, s: 420, h: 1.1, br: .98, t0: .5 }, { x: 244, s: 486, h: 1.2, br: 1.04, t0: .4 },
  { x: 902, s: 470, h: 1.16, br: 1.02, t0: -.45 }, { x: 1060, s: 430, h: 1.12, br: .96, t0: -.55 }], PX3 = 650;
   function poseR3(t, T) { const g1 = ss(T.two, T.two + .6, t), g2 = ss(T.three, T.three + .6, t), pt = ss(T.point[0], T.point[1], t) * (1 - ss(T.two - .75, T.two + .35, t)), aw = ss(T.away[0], T.away[1], t), en = ss(T.enter[0], T.enter[1], t) * (1 - ss(T.two - .35, T.two + 1.15, t)),
@@ -403,9 +413,9 @@ export async function build(W, H) {
  Math.atan2(Q.W[1] - Q.E[1], Q.W[0] - Q.E[0]) * .6 + .06); }
     mg.setTransform(MB.k, 0, 0, MB.k, MB.ox, MB.oy); { const ny = lerp(884, 772, ss(0, .6, en)); mg.beginPath(); mg.moveTo(170, 1010); mg.lineTo(250, 856); mg.lineTo(380, ny); mg.quadraticCurveTo(476, ny + 44, 600, ny); mg.lineTo(880, 856); mg.lineTo(960, 1010); mg.lineTo(960, 1446); mg.lineTo(170, 1446); mg.closePath(); mg.fill(); }   // below the shoulders the seated men are one shadow (no sliver of wall between them)
     const flames = [[FIRE3[0], FIRE3[1] + 22, 280, 64, 0, .86, 1], [FIRE3[0] - 62, FIRE3[1] + 6, 118, 30, 2.1, .3 * f, 2], [FIRE3[0] - 6, FIRE3[1] + 4, 142, 40, 4.7, .37 * f, 2], [FIRE3[0] + 60, FIRE3[1] + 7, 110, 27, 7.3, .27 * f, 2]];
-    return { kind: 0, cam, t, flames, L: [{ x: FIRE3[0], y: FIRE3[1] - 26, z: 230, I: 5.2 * f, r: 520, c: [1, .5, .15] }, { x: FIRE3[0], y: FIRE3[1] + 2, z: 62, I: .55 * f, r: 130, c: [1, .4, .08] }]
+    return { kind: 0, cam, t, flames, L: [{ x: FIRE3[0], y: FIRE3[1] - 26, z: 230, I: 5.2 * f, r: 520, c: [1, .5, .15] }, { x: FIRE3[0], y: FIRE3[1] + 2, z: 62, I: .55 * f, r: 130, c: [1, .4, .08] }, ...(LANDR ? SIDE3(t) : [])]
 , amb: .004, haze: .1, soft: gone ? 1.5 : .5, softD: gone ? 2.6 : 2.0, gain: 1.05, vig: .68,
-      over(o) { mass(o, cam, (g, b) => { g.setTransform(b.k, 0, 0, b.k, b.ox, b.oy); g.beginPath(); g.moveTo(-200, 1244); for (let x = -200; x <= 1400; x += 60) g.lineTo(x, 1230 + 7 * Math.sin(x * .024) + 3 * Math.sin(x * .09)); g.lineTo(1400, 2200); g.lineTo(-200, 2200); g.closePath(); g.fill();
+      over(o) { mass(o, cam, (g, b) => { g.setTransform(b.k, 0, 0, b.k, b.ox, b.oy); g.beginPath(); g.moveTo(XA, 1244); for (let x = XA; x <= XB; x += 60) g.lineTo(x, 1230 + 7 * Math.sin(x * .024) + 3 * Math.sin(x * .09)); g.lineTo(XB, 2200); g.lineTo(XA, 2200); g.closePath(); g.fill();
           }, { blur: 1.6, rim: { c: 'rgb(255,138,52)', dx: 0, dy: 3.4, a: .5 } });
         embers(o, cam, FIRE3[0], FIRE3[1], .9, t); halo(o, cam, FIRE3[0], FIRE3[1] - 2, 280, '255,122,34', .24 * f); house3(o, cam, t, T, gone); } };
   }
@@ -431,9 +441,9 @@ export async function build(W, H) {
     for (let a = Math.PI; a >= -1e-6; a -= .09) P.push([cx + Math.cos(a) * hw + (r() - .5) * hw * .03, spring - Math.sin(a) * (spring - top) + (r() - .5) * hw * .03]);
     for (let y = spring; y < sill; y += hw * .16) P.push([j(cx + hw), y]); P.push([cx + hw, sill]); return P; }
   // a second scratch layer (mass() owns tA/tB)
-  const lay = mk(VW, VH), lgc = lay.getContext('2d');
-  function layer(out, fn, { blur = 0, alpha = 1, comp = 'source-over' } = {}) { lgc.setTransform(1, 0, 0, 1, 0, 0); lgc.globalAlpha = 1; lgc.globalCompositeOperation = 'source-over'; lgc.filter = 'none'; lgc.clearRect(0, 0, VW, VH); fn(lgc);
-    out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.globalAlpha = alpha; out.globalCompositeOperation = comp; if (blur > .05) out.filter = `blur(${blur.toFixed(2)}px)`; out.drawImage(lay, 0, 0); out.restore(); }
+  const lay = mk(CW, CH), lgc = lay.getContext('2d');
+  function layer(out, fn, { blur = 0, alpha = 1, comp = 'source-over' } = {}) { lgc.setTransform(1, 0, 0, 1, 0, 0); lgc.globalAlpha = 1; lgc.globalCompositeOperation = 'source-over'; lgc.filter = 'none'; lgc.clearRect(0, 0, CW, CH); lgc.setTransform(LF.s, 0, 0, LF.s, LF.tx, LF.ty); fn(lgc);
+    out.save(); out.setTransform(1, 0, 0, 1, 0, 0); out.globalAlpha = alpha; out.globalCompositeOperation = comp; if (blur > .05) out.filter = `blur(${PX(blur).toFixed(2)}px)`; out.drawImage(lay, 0, 0); out.restore(); }
   // the file of men led along the cloister: guards with torches, the bound man in the middle (index 4); all the same height and dress
   const FILE = [{ torch: 1 }, {}, { torch: 1 }, {}, { jesus: 1 }, {}, { torch: 1 }, {}, { torch: 1 }];
   // a real torch: a wooden shaft through the fist, a head of wrapped rags, carried leaning forward (local metres, y up; ang leans toward +x)
@@ -469,24 +479,31 @@ export async function build(W, H) {
   // ================================================================ S1 / S4: the house above the courtyard wall (added to R3)
   const WALLTOP = 420, ARCH3 = archPts(720, 118, 196, 300, 404, 7717);
   const COPING = (() => { const r = rngOf(4411), P = []; let x = -340; while (x < 1440) { const y = WALLTOP + (r() - .5) * 5 - (r() < .18 ? 5 : 0); P.push([x, y], [x + 34 + r() * 30, y]); x += 38 + r() * 34; } return P; })();
+  // landscape: the coping runs on to both sides (its own random stream, so the portrait part stays as it is)
+  const COPX = !LANDR ? COPING : (() => { const r = rngOf(5521), Lp = [], Rp = [], piece = (x, out, front) => { const y = WALLTOP + (r() - .5) * 5 - (r() < .18 ? 5 : 0), q = [[x, y], [x + 34 + r() * 30, y]]; if (front) out.unshift(...q); else out.push(...q); };
+    for (let x = COPING[0][0] - 60; x > -3000; x -= 38 + r() * 34) piece(x, Lp, true); for (let x = COPING[COPING.length - 2][0] + 70; x < 4000; x += 38 + r() * 34) piece(x, Rp, false); return [...Lp, ...COPING, ...Rp]; })();
   function house3(o, cam, t, T, gone) {
     archInterior(o, cam, ARCH3, { cx: 720, top: 196, sill: 404, lum: gone ? .5 : 1, s: 66, tk: 1, figs: gone ? [] : fileAt(t, 720, 30, T.jArch, 64, 398) });
-    mass(o, cam, (g, b) => { g.setTransform(b.k, 0, 0, b.k, b.ox, b.oy); g.beginPath(); g.moveTo(-500, -600); g.lineTo(1600, -600); g.lineTo(1600, COPING[COPING.length - 1][1]); for (let i = COPING.length - 1; i >= 0; i--) g.lineTo(COPING[i][0], COPING[i][1]); g.lineTo(-500, COPING[0][1]); g.closePath(); pathOf(g, ARCH3); g.fill('evenodd'); },
+    mass(o, cam, (g, b) => { g.setTransform(b.k, 0, 0, b.k, b.ox, b.oy); g.beginPath(); const x0 = LANDR ? -3200 : -500, x1 = LANDR ? 4200 : 1600; g.moveTo(x0, -600); g.lineTo(x1, -600); g.lineTo(x1, COPX[COPX.length - 1][1]); for (let i = COPX.length - 1; i >= 0; i--) g.lineTo(COPX[i][0], COPX[i][1]); g.lineTo(x0, COPX[0][1]); g.closePath(); pathOf(g, ARCH3); g.fill('evenodd'); },
       { fill: '#050505', blur: 1.1, rim: { c: 'rgb(150,112,80)', dx: 0, dy: -2.2, a: .3 } }); }
 
   // ================================================================ S2: the roofline, the dawn line, the same arch in the house wall (R4 rebuilt)
   const ARCH4 = archPts(660, 100, 900, 990, 1120, 9931), ROOFDY = -220;
+  // landscape: more roofs either side (flat roofs, a parapet, a dome), the same skyline language
+  const ROOFX = !LANDR ? ROOF : [[-2600, 892], [-2200, 888], [-2196, 866], [-2080, 864], [-2076, 886], [-1760, 884], [-1700, 852], [-1640, 838], [-1580, 850], [-1530, 880], [-1240, 878], [-1236, 860],
+    [-1150, 858], [-1146, 878], [-880, 876], [-876, 864], [-740, 862], [-736, 878], [-520, 874], [-476, 852], [-430, 842], [-384, 852], [-344, 872], [-206, 900], ...ROOF.slice(1, -1),
+    [1406, 880], [1520, 878], [1524, 860], [1640, 858], [1644, 876], [1900, 872], [1946, 848], [1996, 836], [2046, 848], [2086, 870], [2300, 868], [2304, 852], [2420, 850], [2424, 870], [2760, 874], [2764, 858], [2880, 856], [2884, 876], [3600, 880]];
   function r4(t, T) { const u = clamp((t - T.N149) / (T.s2 + .5 - T.N149)), z = Math.exp(.015 * Math.max(0, t - T.N149)), cam = pushCam(660, 1010, z); maskBegin();
     return { kind: 0, cam, t, sky: { a: [.03, .03, .033], b: [.17, .17, .18], y: [628, 10 + 6 * u, lerp(.4, .7, sine(u))] }, L: [], haze: 0, shD: 0, mono: 1, vig: .5,
       over(o) { archInterior(o, cam, ARCH4, { cx: 660, top: 900, sill: 1120, lum: .85, s: 61, tk: .8, figs: fileAt(t, 660, 26, T.N149 + 2.6, 58, 1116) });
-        mass(o, cam, (g, b) => { g.setTransform(b.k, 0, 0, b.k, b.ox, b.oy); g.beginPath(); g.moveTo(ROOF[0][0], ROOF[0][1] + ROOFDY); for (const q of ROOF) g.lineTo(q[0], q[1] + ROOFDY); g.lineTo(1400, 2400); g.lineTo(-200, 2400); g.closePath(); pathOf(g, ARCH4); const hw = g.createLinearGradient(0, 640, 0, 1800); hw.addColorStop(0, '#1d1e20'); hw.addColorStop(.35, '#141516'); hw.addColorStop(1, '#0c0c0d'); g.fillStyle = hw; g.fill('evenodd'); }, { fill: '#020202', blur: .7 }); } };   // the house wall: faint moonlight on stone
+        mass(o, cam, (g, b) => { g.setTransform(b.k, 0, 0, b.k, b.ox, b.oy); g.beginPath(); g.moveTo(ROOFX[0][0], ROOFX[0][1] + ROOFDY); for (const q of ROOFX) g.lineTo(q[0], q[1] + ROOFDY); g.lineTo(ROOFX[ROOFX.length - 1][0], 2400); g.lineTo(ROOFX[0][0], 2400); g.closePath(); pathOf(g, ARCH4); const hw = g.createLinearGradient(0, 640, 0, 1800); hw.addColorStop(0, '#1d1e20'); hw.addColorStop(.35, '#141516'); hw.addColorStop(1, '#0c0c0d'); g.fillStyle = hw; g.fill('evenodd'); }, { fill: '#020202', blur: .7 }); } };   // the house wall: faint moonlight on stone
   }
 
   // ================================================================ S3a / S3e / S3g: over Peter's right shoulder (FIRE_OTS)
   // the back of his head cloth (round over the crown, the knot of the band, the end falling to the shoulder) and his right shoulder — one dark mass, base-frame px
   function peterBack(g, P) { const { lift = 0, rot = 0, sway = 0, sh = 0, sink = 0 } = P, hy = -lift + sink;
     g.save(); g.translate(250, 1200); g.rotate(rot); g.translate(-250, -1200);
-    blob(g, [[-260, 1760], [-250, 1290 - sh], [-120, 1186 - sh], [20, 1130 - sh], [140, 1104 - sh], [262, 1098 - sh], [380, 1112 - sh], [478, 1156 - sh], [548, 1236 - sh], [590, 1340 - sh * .5], [612, 1760]]);
+    blob(g, [...(LANDR ? [[-470, 1760], [-440, 1430 - sh], [-340, 1296 - sh], [-236, 1226 - sh]] : [[-260, 1760], [-250, 1290 - sh]]), [-120, 1186 - sh], [20, 1130 - sh], [140, 1104 - sh], [262, 1098 - sh], [380, 1112 - sh], [478, 1156 - sh], [548, 1236 - sh], [590, 1340 - sh * .5], [612, 1760]]);
     // the head cloth from behind: a dome over the crown, tied with a band, the cloth falling over the nape and widening onto the shoulders (no neck shows)
     blob(g, [[112, 1150 - sh], [136, 1066 + hy * .6], [150, 994 + hy], [148, 930 + hy], [168, 872 + hy], [210, 834 + hy], [258, 822 + hy], [308, 832 + hy], [350, 868 + hy], [370, 926 + hy], [370, 992 + hy], [386, 1062 + hy * .6], [414, 1148 - sh]]);
     // the knot of the band and its two short ends, at the back on the right
@@ -495,7 +512,7 @@ export async function build(W, H) {
     g.restore(); }
   const BOK = Array.from({ length: 8 }, (_, i) => { const r = rngOf(733 + i * 11); r(); return [(r() - .5) * 1.5, (r() - .5) * 1.0, .32 + r() * .3, r() * 6.28, .7 + r() * .5]; });
   // an out-of-focus charcoal fire: soft discs, a glow, the sparks as small bokeh (brightness flickers below 1.2 Hz; nothing moves fast)
-  function bokehFire(o, x, y, R, k, t, blur) { o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'lighter'; if (blur > .05) o.filter = `blur(${blur.toFixed(1)}px)`;
+  function bokehFire(o, x, y, R, k, t, blur) { o.save(); o.setTransform(LF.s, 0, 0, LF.s, LF.tx, LF.ty); o.globalCompositeOperation = 'lighter'; if (blur > .05) o.filter = `blur(${PX(blur).toFixed(1)}px)`;
     const g0 = o.createRadialGradient(x, y, 0, x, y, R * 2.8); g0.addColorStop(0, `rgba(255,120,34,${.3 * k})`); g0.addColorStop(.4, `rgba(255,110,30,${.1 * k})`); g0.addColorStop(1, 'rgba(255,100,30,0)'); o.fillStyle = g0; o.fillRect(x - R * 3, y - R * 3, R * 6, R * 6);
     for (const [dx, dy, r, ph, w] of BOK) { const cx = x + dx * R, cy = y + dy * R * .42, rr = r * R, a = (.34 + .1 * Math.sin(t * 1.1 * w + ph)) * k, g = o.createRadialGradient(cx, cy, rr * .7, cx, cy, rr); g.addColorStop(0, `rgba(255,${130 + 30 * w | 0},44,${a})`); g.addColorStop(1, 'rgba(255,130,44,0)'); o.fillStyle = g; o.beginPath(); o.arc(cx, cy, rr, 0, TAU); o.fill(); }
     for (const [a, b, d, e] of EM) { const life = 3.2 + e * 1.4, ph = (t / life + a) % 1, ex = x + (b - .5) * R * 1.4 + Math.sin(ph * 5 + a * 9) * R * .2 * ph, ey = y - R * .2 - ph * R * (2.2 + 2.6 * d), al = Math.sin(ph * Math.PI) * (.25 + .4 * e) * k, rr = 3 + 4 * d; if (al <= .01) continue; o.fillStyle = `rgba(255,${130 + 30 * e | 0},50,${al})`; o.beginPath(); o.arc(ex, ey, rr, 0, TAU); o.fill(); }
@@ -511,8 +528,9 @@ export async function build(W, H) {
       over(o) { layer(o, g => { archInterior(g, bg, ARCHO, { cx: 680, top: 420, sill: 700, lum: .8, s: 83, tk: 1, figs: walk }); }, { blur: bgBlur });
         layer(o, g => { const q = camBase(bg); g.setTransform(q.k, 0, 0, q.k, q.ox, q.oy); g.fillStyle = '#060606'; g.beginPath(); pathOf(g, ARCHO); g.lineWidth = 10; g.strokeStyle = 'rgba(0,0,0,.6)'; g.stroke(); }, { blur: bgBlur + 1 });
         // the yard floor and a man across the fire, both far out of focus
-        layer(o, g => { const gr = g.createLinearGradient(0, 1020, 0, 1500); gr.addColorStop(0, 'rgba(8,7,6,0)'); gr.addColorStop(.25, 'rgba(8,7,6,.72)'); gr.addColorStop(1, 'rgba(6,6,6,.9)'); g.fillStyle = gr; g.fillRect(0, 1000, VW, 920);
-          g.fillStyle = '#070605'; blob(g, A ? [[880, 1500], [890, 1190], [930, 1110], [990, 1080], [1060, 1096], [1120, 1150], [1140, 1500]] : [[960, 1500], [966, 1240], [1000, 1170], [1060, 1150], [1120, 1180], [1140, 1500]]); }, { blur: fBlur + 4 });
+        layer(o, g => { const gr = g.createLinearGradient(0, 1020, 0, 1500); gr.addColorStop(0, 'rgba(8,7,6,0)'); gr.addColorStop(.25, 'rgba(8,7,6,.72)'); gr.addColorStop(1, 'rgba(6,6,6,.9)'); g.fillStyle = gr; if (LANDR) g.fillRect(-1800, 1000, 4700, 920); else g.fillRect(0, 1000, VW, 920);
+          g.fillStyle = '#070605'; blob(g, A ? [[880, 1500], [890, 1190], [930, 1110], [990, 1080], [1060, 1096], [1120, 1150], [1140, 1500]] : [[960, 1500], [966, 1240], [1000, 1170], [1060, 1150], [1120, 1180], [1140, 1500]]);
+          if (LANDR) blob(g, A ? [[1330, 1500], [1338, 1226], [1372, 1156], [1432, 1132], [1500, 1146], [1550, 1206], [1562, 1500]] : [[1400, 1500], [1406, 1262], [1440, 1198], [1500, 1182], [1560, 1208], [1576, 1500]]); }, { blur: fBlur + 4 });   // landscape: one more man round the fire
         const fx = A ? 690 : 850, fy = A ? 1215 : 1190, fr = A ? 110 : 150;
         bokehFire(o, fx, fy, fr, f, t, fBlur);
         const tr = A ? OTS_A : OTS_E, rk = 1 - drain, rimC = `rgb(${lerp(255, 168, drain) | 0},${lerp(138, 166, drain) | 0},${lerp(42, 160, drain) | 0})`;
@@ -522,6 +540,7 @@ export async function build(W, H) {
 
   // ================================================================ S3b / S3d: through the arch, Him — and the guards
   const ARCHL = archPts(540, 400, 300, 700, 1150, 6113), LS = 209, FLOOR = 1146;
+  const ARCHN = LANDR ? [archPts(-450, 400, 300, 700, 1150, 6127), archPts(1530, 400, 300, 700, 1150, 6131)] : [];   // landscape: the arcade goes on, an arch each side
   // body x over time (base px) — He walks, slows over two steps, stands; the front guard takes one more step, pulls, lets go and walks off right; the rear guard steps up, turns, walks off left
   const easeGo = (tau, v, k) => tau <= 0 ? 0 : v * (tau - k * (1 - Math.exp(-tau / k)));
   const jxAt = (t, T) => { const v = 150, d = .8, tau = t - T.stop; return tau < 0 ? 410 + v * tau : tau < d ? 410 + v * (tau - tau * tau / (2 * d)) : 410 + v * d / 2; };
@@ -575,28 +594,31 @@ export async function build(W, H) {
             g.setTransform(1, 0, 0, 1, 0, 0); feet(g, b, St.R, t, x, y, s, sd, dir); } }, { blur: 1, fill: '#050505', rim: { c: 'rgb(255,150,76)', dx: 2, dy: 1.6, a: .4 } });
         // Him: robe falling closed, no hands showing; a cold edge on one shoulder (none on the head), the yard's firelight on the chest once He is square to us (head 0, below the waist 0)
         drawHim(o, cam, Q, t, St);
-        { const dk = ss(T.s3c, T.s3d + 1.0, t); if (dk > .001) { const cx = q.k * Q.jx + q.ox, cy = q.k * (FLOOR - 90) + q.oy, gD = o.createRadialGradient(cx, cy, 170 * q.k, cx, cy, 640 * q.k); gD.addColorStop(0, 'rgba(0,0,0,0)'); gD.addColorStop(.55, 'rgba(0,0,0,.32)'); gD.addColorStop(1, 'rgba(0,0,0,.82)'); o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalAlpha = dk; o.fillStyle = gD; o.fillRect(0, 0, VW, VH); o.restore(); } }   // S3d: dark round Him; the clear part is low, at His body, never a ring at His head
+        { const dk = ss(T.s3c, T.s3d + 1.0, t); if (dk > .001) { const cx = q.k * Q.jx + q.ox, cy = q.k * (FLOOR - 90) + q.oy, gD = o.createRadialGradient(cx, cy, 170 * q.k, cx, cy, 640 * q.k); gD.addColorStop(0, 'rgba(0,0,0,0)'); gD.addColorStop(.55, 'rgba(0,0,0,.32)'); gD.addColorStop(1, 'rgba(0,0,0,.82)'); o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalAlpha = dk; o.fillStyle = gD; o.fillRect(0, 0, CW, CH); o.restore(); } }   // S3d: dark round Him; the clear part is low, at His body, never a ring at His head
+        if (LANDR) { const xl = q.k * -40 + q.ox, xr = q.k * 1120 + q.ox, w = q.k * 520, gW = o.createLinearGradient(xl - w, 0, xr + w, 0), e = w / (xr - xl + 2 * w);   // landscape: the walk beyond the torches lies in the dark
+          gW.addColorStop(0, 'rgba(2,2,2,.8)'); gW.addColorStop(e, 'rgba(2,2,2,.3)'); gW.addColorStop(e + .02, 'rgba(2,2,2,0)'); gW.addColorStop(1 - e - .02, 'rgba(2,2,2,0)'); gW.addColorStop(1 - e, 'rgba(2,2,2,.3)'); gW.addColorStop(1, 'rgba(2,2,2,.8)');
+          o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.fillStyle = gW; o.fillRect(0, 0, CW, CH); o.restore(); }
         // the walkway's front edge, and the black wall below it
-        mass(o, cam, (g, b) => { g.setTransform(b.k, 0, 0, b.k, b.ox, b.oy); g.beginPath(); g.moveTo(-400, FLOOR + 2); for (let x = -400; x <= 1500; x += 40) g.lineTo(x, FLOOR + 2 + 2 * Math.sin(x * .05) + 1.4 * Math.sin(x * .17)); g.lineTo(1500, 2400); g.lineTo(-400, 2400); g.closePath(); g.fill(); }, { fill: '#060606', rim: { c: 'rgb(150,146,140)', dx: 0, dy: 2.2, a: .28 * Q.torchK + .1 } });
+        mass(o, cam, (g, b) => { g.setTransform(b.k, 0, 0, b.k, b.ox, b.oy); g.beginPath(); const xa = LANDR ? -1800 : -400, xb = LANDR ? 2800 : 1500; g.moveTo(xa, FLOOR + 2); for (let x = xa; x <= xb; x += 40) g.lineTo(x, FLOOR + 2 + 2 * Math.sin(x * .05) + 1.4 * Math.sin(x * .17)); g.lineTo(xb, 2400); g.lineTo(xa, 2400); g.closePath(); g.fill(); }, { fill: '#060606', rim: { c: 'rgb(150,146,140)', dx: 0, dy: 2.2, a: .28 * Q.torchK + .1 } });
         // the arch, near and soft
-        mass(o, cam, (g, b) => { g.setTransform(b.k, 0, 0, b.k, b.ox, b.oy); g.beginPath(); g.rect(-600, -600, 2300, 3200); pathOf(g, ARCHL); g.fill('evenodd'); }, { fill: '#030303', blur: 4.5 }); } };
+        mass(o, cam, (g, b) => { g.setTransform(b.k, 0, 0, b.k, b.ox, b.oy); g.beginPath(); if (LANDR) { g.rect(-2600, -600, 6000, 3200); for (const P of ARCHN) pathOf(g, P); } else g.rect(-600, -600, 2300, 3200); pathOf(g, ARCHL); g.fill('evenodd'); }, { fill: '#030303', blur: 4.5 }); } };
   }
   function drawHim(o, cam, Q, t, St) { const s = LS, Y = FLOOR, x = Q.jx, bobv = Q.walk * 1.6 * Math.abs(Math.sin(x / (.36 * s) * Math.PI)), y = Y - bobv, lean = .022 * Q.still, b = camBase(cam);
     const draw = g => { atf(g, b, x, y, s, lean, 1, 1.04); manBody(g, Q.side, Q.sideL, Q.breathe, .018 * Q.walk * Math.sin(x / (.36 * s) * Math.PI)); clothHead(g, lerp(.006, .03, Q.headK), 1.625 + Q.breathe - .02 * (1 - Q.headK), lerp(.012, .065, Q.headK)); g.setTransform(1, 0, 0, 1, 0, 0); feet(g, b, St.J, t, x, y, s, Q.sideL, 1); };
-    ta.setTransform(1, 0, 0, 1, 0, 0); ta.clearRect(0, 0, VW, VH); ta.fillStyle = '#060606'; draw(ta);
+    ta.setTransform(1, 0, 0, 1, 0, 0); ta.clearRect(0, 0, CW, CH); ta.fillStyle = '#060606'; draw(ta);
     const neckY = b.k * (y - 1.47 * s * 1.04) + b.oy, waistY = b.k * (y - 1.0 * s * 1.04) + b.oy, shY = b.k * (y - 1.36 * s * 1.04) + b.oy, sx = b.k * (x + .26 * s) + b.ox;
-    o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.filter = 'blur(.6px)'; o.drawImage(tA, 0, 0); o.restore();
+    o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.filter = `blur(${PX(.6)}px)`; o.drawImage(tA, 0, 0); o.restore();
     // cold edge: the shape minus itself shifted down-left, kept to one shoulder, cut off above the neck
-    tb.setTransform(1, 0, 0, 1, 0, 0); tb.globalCompositeOperation = 'source-over'; tb.clearRect(0, 0, VW, VH); tb.drawImage(tA, 0, 0); tb.globalCompositeOperation = 'source-in';
-    const gr = tb.createRadialGradient(sx, shY + 6, 4, sx, shY + 6, 42 * b.k); gr.addColorStop(0, 'rgba(154,160,166,1)'); gr.addColorStop(1, 'rgba(154,160,166,0)'); tb.fillStyle = gr; tb.fillRect(0, 0, VW, VH);
-    tb.globalCompositeOperation = 'destination-out'; tb.drawImage(tA, -1.8, 1.6); tb.fillStyle = '#000'; tb.fillRect(0, 0, VW, neckY + 4); tb.globalCompositeOperation = 'source-over';
-    o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'lighter'; o.filter = 'blur(1.1px)'; o.globalAlpha = .5; o.drawImage(tB, 0, 0); o.restore();
+    tb.setTransform(1, 0, 0, 1, 0, 0); tb.globalCompositeOperation = 'source-over'; tb.clearRect(0, 0, CW, CH); tb.drawImage(tA, 0, 0); tb.globalCompositeOperation = 'source-in';
+    const gr = tb.createRadialGradient(sx, shY + 6, 4, sx, shY + 6, 42 * b.k); gr.addColorStop(0, 'rgba(154,160,166,1)'); gr.addColorStop(1, 'rgba(154,160,166,0)'); tb.fillStyle = gr; tb.fillRect(0, 0, CW, CH);
+    tb.globalCompositeOperation = 'destination-out'; tb.drawImage(tA, PX(-1.8), PX(1.6)); tb.fillStyle = '#000'; tb.fillRect(0, 0, CW, neckY + 4); tb.globalCompositeOperation = 'source-over';
+    o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'lighter'; o.filter = `blur(${PX(1.1)}px)`; o.globalAlpha = .5; o.drawImage(tB, 0, 0); o.restore();
     // the firelight of the yard (Peter's side): a thin rim only — along the top line of the shoulders and the outer edge of each sleeve; never the torso, the head, or below the waist
-    if (Q.front > .002) { const cx2 = b.k * x + b.ox, Yp = h => b.k * (y - h * s * 1.04) + b.oy, edge = (dx, dy, x0, y0, x1, y1) => { tb.globalCompositeOperation = 'source-over'; tb.clearRect(0, 0, VW, VH); tb.drawImage(tA, 0, 0); tb.globalCompositeOperation = 'destination-out'; tb.drawImage(tA, dx, dy);
-        tb.globalCompositeOperation = 'destination-in'; tb.fillStyle = '#fff'; tb.fillRect(x0, y0, x1 - x0, y1 - y0); tb.globalCompositeOperation = 'source-in'; tb.fillStyle = 'rgb(255,138,42)'; tb.fillRect(0, 0, VW, VH); tb.globalCompositeOperation = 'source-over';
-        o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'lighter'; o.filter = 'blur(.7px)'; o.globalAlpha = .3 * Q.front; o.drawImage(tB, 0, 0); o.restore(); }, hw = .13 * s * b.k;
-      edge(0, 2.6, cx2 - VW, Yp(1.47), cx2 - hw, Yp(1.3)); edge(0, 2.6, cx2 + hw, Yp(1.47), cx2 + VW, Yp(1.3));   // shoulder line, left and right of the neck
-      edge(2.6, 0, 0, Yp(1.36), cx2 - .22 * s * b.k, Yp(1.0)); edge(-2.6, 0, cx2 + .22 * s * b.k, Yp(1.36), VW, Yp(1.0)); } }   // the sleeves' outer edges, down to the wrists
+    if (Q.front > .002) { const cx2 = b.k * x + b.ox, Yp = h => b.k * (y - h * s * 1.04) + b.oy, edge = (dx, dy, x0, y0, x1, y1) => { tb.globalCompositeOperation = 'source-over'; tb.clearRect(0, 0, CW, CH); tb.drawImage(tA, 0, 0); tb.globalCompositeOperation = 'destination-out'; tb.drawImage(tA, PX(dx), PX(dy));
+        tb.globalCompositeOperation = 'destination-in'; tb.fillStyle = '#fff'; tb.fillRect(x0, y0, x1 - x0, y1 - y0); tb.globalCompositeOperation = 'source-in'; tb.fillStyle = 'rgb(255,138,42)'; tb.fillRect(0, 0, CW, CH); tb.globalCompositeOperation = 'source-over';
+        o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'lighter'; o.filter = `blur(${PX(.7)}px)`; o.globalAlpha = .3 * Q.front; o.drawImage(tB, 0, 0); o.restore(); }, hw = .13 * s * b.k;
+      edge(0, 2.6, cx2 - CW, Yp(1.47), cx2 - hw, Yp(1.3)); edge(0, 2.6, cx2 + hw, Yp(1.47), cx2 + CW, Yp(1.3));   // shoulder line, left and right of the neck
+      edge(2.6, 0, 0, Yp(1.36), cx2 - .22 * s * b.k, Yp(1.0)); edge(-2.6, 0, cx2 + .22 * s * b.k, Yp(1.36), CW, Yp(1.0)); } }   // the sleeves' outer edges, down to the wrists
 
   // ================================================================ S3c: what He sees — the yard from the cloister, 35° down (reverse shot)
   const RV = { th: 50 * Math.PI / 180, f: 2600, h: 5, S: 160, Z0: 3.5, Y0: 1500 };
@@ -725,12 +747,13 @@ export async function build(W, H) {
         // Peter: deep shadow, a cold edge behind the shoulders only
         mass(o, cam, (g, b) => { g.setTransform(b.k, 0, 0, b.k, b.ox, b.oy); drawPeterAlley(g, Q); }, { fill: '#0a0a0a', blur: 1.4, rim: { c: 'rgb(90,94,98)', dx: -2.6, dy: 2.4, a: .35 + .25 * clamp((t - T.s5 - 6) / 10) } });
         // the near jamb on the right, black
-        mass(o, [540, 960, 1], (g) => { g.setTransform(1, 0, 0, 1, 0, 0); g.beginPath(); g.moveTo(1180, -50); g.lineTo(lerp(880, 940, clamp((cam[2] - 1) / .75)), -50); for (let y = -50; y <= 1980; y += 60) g.lineTo(lerp(880, 940, clamp((cam[2] - 1) / .75)) + 5 * Math.sin(y * .03), y); g.lineTo(1180, 1980); g.closePath(); g.fill(); }, { fill: '#040404', blur: 6, rim: { c: 'rgb(120,122,126)', dx: 3, dy: 0, a: .12 } });
-        if (fade > 0) { o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.fillStyle = `rgba(0,0,0,${fade})`; o.fillRect(0, 0, VW, VH); o.restore(); } } };
+        const jx = LANDR ? 440 : 0, jr = LANDR ? 3400 : 1180;   // landscape: the near jamb stands at the frame's right edge as in portrait, not in the middle of the wider view
+        mass(o, [540, 960, 1], (g, b) => { g.setTransform(b.k, 0, 0, b.k, b.ox, b.oy); g.beginPath(); g.moveTo(jr, -50); g.lineTo(jx + lerp(880, 940, clamp((cam[2] - 1) / .75)), -50); for (let y = -50; y <= 1980; y += 60) g.lineTo(jx + lerp(880, 940, clamp((cam[2] - 1) / .75)) + 5 * Math.sin(y * .03), y); g.lineTo(jr, 1980); g.closePath(); g.fill(); }, { fill: '#040404', blur: 6, rim: { c: 'rgb(120,122,126)', dx: 3, dy: 0, a: .12 } });
+        if (fade > 0) { o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.fillStyle = `rgba(0,0,0,${fade})`; o.fillRect(0, 0, CW, CH); o.restore(); } } };
   }
-  function alleyFrame(sp) { const c = sp.cam; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, VW, VH); gl.disable(gl.BLEND); gl.useProgram(PA.p);
+  function alleyFrame(sp) { const c = sp.cam; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, CW, CH); gl.disable(gl.BLEND); gl.useProgram(PA.p);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, surfaces[3]); gl.uniform1i(PA.u('tS'), 0); gl.uniform4f(PA.u('uRect'), 0, 0, 1, 1);
-    const f1 = (n, v) => gl.uniform1f(PA.u(n), v); gl.uniform2f(PA.u('uRes'), VW, VH); gl.uniform3f(PA.u('uCam'), c[0], c[1], c[2]); gl.uniform2f(PA.u('uVP'), AVP[0], AVP[1]);
+    const f1 = (n, v) => gl.uniform1f(PA.u(n), v); gl.uniform2f(PA.u('uRes'), CW, CH); const cu = camU(c); gl.uniform3f(PA.u('uCam'), cu[0], cu[1], cu[2]); gl.uniform2f(PA.u('uVP'), AVP[0], AVP[1]);
     f1('uF', AF); f1('uEye', AH); f1('uWL', AWL); f1('uWR', AWR); f1('uWH', AWH); f1('uZE', AZE); f1('uHb', sp.Hb); f1('uT', sp.t); f1('uGain', sp.gain ?? 1); f1('uVig', .55); f1('uAmb', sp.amb ?? .09); f1('uIb', sp.ib ?? 1.25);
     const Ld = V.nrm([.62, .6, .5]); gl.uniform3f(PA.u('uLd'), Ld[0], Ld[1], Ld[2]); gl.uniform3f(PA.u('uOcc'), sp.occ[0], sp.occ[1], sp.occ[2]); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
 
@@ -745,24 +768,32 @@ export async function build(W, H) {
   const SHOT = { r1, r2a, r2b, r2e, r3, r4, ots1: (t, T) => ots(t, T, 'a'), look: lookShot, rev, look2: lookShot, ots2: (t, T) => ots(t, T, 'e'), mem, ots3: (t, T) => ots(t, T, 'e'), gone: (t, T) => r3(t, T, true), alley };
   const plan = T => [['r1', T.start, T.N142, 0], ['r2a', T.N142, T.N143, 0], ['r2b', T.N143, T.wall, 0], ['r2e', T.wall, T.N146, 0], ['r3', T.N146, T.N149, 0], ['r4', T.N149, T.s2, 0],
     ['ots1', T.s2, T.s3b, 0], ['look', T.s3b, T.s3e, 0], ['ots2', T.s3e, T.s3f, .35], ['mem', T.s3f, T.s3g, 0], ['ots3', T.s3g, T.Q115, 0], ['gone', T.Q115, T.s5, 0], ['alley', T.s5, T.end, 0]];
-  const offA = mk(VW, VH), oa = offA.getContext('2d'), offB = mk(VW, VH), ob = offB.getContext('2d'), offC = mk(VW, VH), oc = offC.getContext('2d');
+  const offA = mk(CW, CH), oa = offA.getContext('2d'), offB = mk(CW, CH), ob = offB.getContext('2d'), offC = mk(CW, CH), oc = offC.getContext('2d');
+  // landscape frames (base frame → output canvas). LFc is the old fill-crop: the upper room, the garden, the sword and the procession keep their framing.
+  // The courtyard, the roof, over the shoulder, the arch and the alley are composed for 16:9: all that matters above the caption band (y < ~840 of 1080),
+  // at about the share of the frame height it has in portrait, the world widened sideways.
+  const LFs = Math.max(W / VW, H / VH), LFc = { s: LFs, tx: (W - VW * LFs) / 2, ty: (H - VH * LFs) * .36 }, LFo = { s: .8, tx: W / 2 - .8 * 470, ty: -214 };
+  const LFRAME = { r1: LFc, r2a: LFc, r2b: LFc, r2e: LFc, mem: LFc, rev: LFc,
+    r3: { s: .65, tx: W / 2 - .65 * 540, ty: 20 }, gone: { s: .65, tx: W / 2 - .65 * 540, ty: 20 },
+    r4: { s: .95, tx: W / 2 - .95 * 540, ty: -301 }, ots1: LFo, ots2: LFo, ots3: LFo,
+    look: { s: .82, tx: W * .4 - .82 * 440, ty: -153 }, look2: { s: .82, tx: W * .4 - .82 * 440, ty: -153 }, alley: { s: .9, tx: W / 2 - .9 * 540, ty: -210 } };
   const GK = { r1: 1.92, r2a: 3.5, r2b: 1.34, r2e: 1.62, r3: 2.15, r4: 1.6, ots1: 3.2, look: 2.5, rev: 3.0, look2: 2.5, ots2: 3.2, mem: 1.92, ots3: 3.2, gone: 2.15, alley: 1 };   // the shot's exposure
-  function shoot(id, t, T, o) { const sp = SHOT[id](t, T); sp.gain = (sp.gain ?? 1) * GK[id]; if (sp.alley) alleyFrame(sp); else glFrame(sp);
-    o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over'; o.filter = sp.bgBlur > .05 ? `blur(${sp.bgBlur.toFixed(2)}px)` : 'none'; o.drawImage(glc, 0, 0); o.restore(); sp.over?.(o);
+  function shoot(id, t, T, o) { if (LANDR) LF = LFRAME[id] || LFc; const sp = SHOT[id](t, T); sp.gain = (sp.gain ?? 1) * GK[id]; if (sp.alley) alleyFrame(sp); else glFrame(sp);
+    o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalAlpha = 1; o.globalCompositeOperation = 'source-over'; o.filter = sp.bgBlur > .05 ? `blur(${PX(sp.bgBlur).toFixed(2)}px)` : 'none'; o.drawImage(glc, 0, 0); o.restore(); sp.over?.(o);
     if (sp.memK) { // memory: a soft bloom, the edges feathered to black
-      oc.save(); oc.setTransform(1, 0, 0, 1, 0, 0); oc.globalCompositeOperation = 'source-over'; oc.globalAlpha = 1; oc.filter = 'blur(18px)'; oc.clearRect(0, 0, VW, VH); oc.drawImage(o.canvas, 0, 0); oc.restore();
+      oc.save(); oc.setTransform(1, 0, 0, 1, 0, 0); oc.globalCompositeOperation = 'source-over'; oc.globalAlpha = 1; oc.filter = `blur(${PX(18)}px)`; oc.clearRect(0, 0, CW, CH); oc.drawImage(o.canvas, 0, 0); oc.restore();
       o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'lighter'; o.globalAlpha = .3; o.drawImage(offC, 0, 0); o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1;
-      const g = o.createRadialGradient(540, 980, 300, 540, 980, 1150); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.62, 'rgba(0,0,0,.35)'); g.addColorStop(1, 'rgba(0,0,0,.92)'); o.fillStyle = g; o.fillRect(0, 0, VW, VH); o.restore(); }
-    o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'lighter'; o.fillStyle = 'rgb(6,6,6)'; o.fillRect(0, 0, VW, VH); o.globalCompositeOperation = 'overlay'; o.globalAlpha = sp.grainA ?? .13;
-    o.imageSmoothingEnabled = true; o.drawImage(grainC, 0, 0, VW, VH); o.restore(); }
+      const gx = PX(540) + LF.tx, gy = PX(980) + LF.ty, g = o.createRadialGradient(gx, gy, PX(300), gx, gy, PX(1150)); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.62, 'rgba(0,0,0,.35)'); g.addColorStop(1, 'rgba(0,0,0,.92)'); o.fillStyle = g; o.fillRect(0, 0, CW, CH); o.restore(); }
+    o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'lighter'; o.fillStyle = 'rgb(6,6,6)'; o.fillRect(0, 0, CW, CH); o.globalCompositeOperation = 'overlay'; o.globalAlpha = sp.grainA ?? .13;
+    o.imageSmoothingEnabled = true; o.drawImage(grainC, 0, 0, CW, CH); o.restore(); }
   // the whole picture's colour: full until 628.6, gone at 629.6 (ease-in), none after
   const satAt = (t, T) => 1 - Math.pow(clamp((t - T.drain[0]) / (T.drain[1] - T.drain[0])), 2);
   function draw(ctx, t, T) { const P = plan(T); let i = P.findIndex(q => t < q[2]); if (i < 0) i = P.length - 1; const q = P[i], nx = P[i + 1], fade = nx && q[3] > 0 ? clamp((t - (q[2] - q[3] * .5)) / q[3]) : 0, pv = P[i - 1], fadeIn = pv && pv[3] > 0 ? clamp((t - (pv[2] - pv[3] * .5)) / pv[3]) : 1;
     shoot(q[0], t, T, oa); let img = offA, ig = oa;
     if (fade > 0 && nx) { shoot(nx[0], t, T, ob); oa.save(); oa.setTransform(1, 0, 0, 1, 0, 0); oa.globalAlpha = sine(fade); oa.drawImage(offB, 0, 0); oa.restore(); }
     else if (fadeIn < 1 && pv) { shoot(pv[0], t, T, ob); ob.save(); ob.setTransform(1, 0, 0, 1, 0, 0); ob.globalAlpha = sine(fadeIn); ob.drawImage(offA, 0, 0); ob.restore(); img = offB; ig = ob; }
-    const sat = satAt(t, T); if (sat < 1) { ig.save(); ig.setTransform(1, 0, 0, 1, 0, 0); ig.globalCompositeOperation = 'saturation'; ig.globalAlpha = 1 - sat; ig.fillStyle = '#808080'; ig.fillRect(0, 0, VW, VH); ig.restore(); }
-    const sc = Math.max(W / VW, H / VH), dw = VW * sc, dh = VH * sc; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(img, (W - dw) / 2, (H - dh) * (H > W ? .5 : .36), dw, dh); ctx.restore(); }
+    const sat = satAt(t, T); if (sat < 1) { ig.save(); ig.setTransform(1, 0, 0, 1, 0, 0); ig.globalCompositeOperation = 'saturation'; ig.globalAlpha = 1 - sat; ig.fillStyle = '#808080'; ig.fillRect(0, 0, CW, CH); ig.restore(); }
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); if (LANDR) ctx.drawImage(img, 0, 0, W, H); else { const sc = Math.max(W / VW, H / VH), dw = VW * sc, dh = VH * sc; ctx.drawImage(img, (W - dw) / 2, (H - dh) * (H > W ? .5 : .36), dw, dh); } ctx.restore(); }
 
   // ---------------------------------------------------------------- measurement: camera speed + emission every .25 s from 606.2, joints per frame, planted contacts
   function measure(T, dt = 1 / 30) { ensureEnd(T); const P = plan(T), idOf = t => (P.find(q => t < q[2]) || P[P.length - 1])[0], rows = [], J = {}; let mx = { v: 0, t: 0, who: '' }, slip = { wrist: 0, toeL: 0, toeR: 0, feetLook: 0 }, prevA = null, prevJ = null;

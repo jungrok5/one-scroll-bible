@@ -727,7 +727,7 @@
    "stages": [
     "publish"
    ],
-   "rule": "한국어 채널의 본편(가로 해설 영상)은 공개할 때마다 재생목록 「해설 영상 모아 보기」(PLaTgTvGcbOng, 공개)에 오래된 것부터 차례로 넣는다: node motion/youtube/yt-api.mjs playlist-add PLaTgTvGcbOng <videoId> → playlist-items PLaTgTvGcbOng로 확인 → uploaded.json의 그 영상 항목 playlist에 기록. 쇼츠·세로판·음악판은 넣지 않는다. 2026-12-06 현재 3편: 14분 해설판 wrEYqvOU1O8 · 침묵의 400년 BWzpW2MVkCI · 그리스도 Yh_BdiO9qB4.",
+   "rule": "한국어 채널의 본편(가로 해설 영상)은 공개할 때마다 재생목록 「본편 모아 보기」(PLaTgTvGcbOng, 공개 · 2026-12-06 「해설 영상 모아 보기」에서 이름 바꿈)에 오래된 것부터 차례로 넣는다: node motion/youtube/yt-api.mjs playlist-add PLaTgTvGcbOng <videoId> → playlist-items PLaTgTvGcbOng로 확인 → uploaded.json의 그 영상 항목 playlist에 기록. 쇼츠·세로판·음악판은 넣지 않는다. 2026-12-06 현재 3편: 14분 해설판 wrEYqvOU1O8 · 침묵의 400년 BWzpW2MVkCI · 그리스도 Yh_BdiO9qB4.",
    "gate": "manual (playlist-items)",
    "source": "관리자 2026-12-06 \"본편 영상 3개를 한국 유튜브 재생목록으로 따로 빼고 본편은 항상 여기에 추가하자\" (재생목록은 2026-10-31부터 있었음 — 규칙으로 고정)"
   },

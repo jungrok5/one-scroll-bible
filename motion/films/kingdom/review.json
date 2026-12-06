@@ -2737,6 +2737,15 @@
    "round": 7,
    "applied": "주제곡 = 가사안 1 「빈손」 × 시네마틱 팝 1C-2(2위 1C-1) — suno-songs-v2.json pick, 노래 만드는 법을 rules.json theme-song-method로 고정",
    "applied_at": "2026-12-06 17:29 KST"
+  },
+  {
+   "at": "2026-12-06 17:33 KST",
+   "who": "관리자",
+   "said": "일레븐랩스 나레이션도 수정할 곳 없음, 다 괜찮아 (다시 녹음 후보 N42·N148·Q120·Q18, 의심 단어 N146·Q18·Q19·N33 모두 그대로)",
+   "status": "applied",
+   "round": 7,
+   "applied": "나레이션 다시 녹음 없음 — 144줄 그대로 확정(크레딧 0). 남은 일은 겹침 N43 0.26 s·N149 0.06 s를 배치·그림 시각으로 푸는 것",
+   "applied_at": "2026-12-06 17:33 KST"
   }
  ],
  "process_changes": [

@@ -5,6 +5,16 @@
 // 너무 여러 번 있달까? 소리가 큰 느낌이야": the #49 score swelled to −16…−20 dB more than ten times in three minutes.
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
+import { writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+
+// ffmpeg with a filter graph too long for a Windows command line (32 K chars — 194 effect cues, 「kingdom」 2026-12-06: spawn failed
+// and stdout came back undefined) — the graph goes through a script file, as sound.mjs does. Throws ffmpeg's message or the spawn error.
+export function ffGraph(pre, fc, post, opts = {}) {
+  const d = mkdtempSync(join(tmpdir(), 'ffg-')), f = join(d, 'fc.txt'); writeFileSync(f, fc);
+  try { const r = spawnSync('ffmpeg', [...pre, '-filter_complex_script', f, ...post], opts);
+    if (r.error) throw r.error; if (r.status) throw new Error(String(r.stderr)); return r; }
+  finally { rmSync(d, { recursive: true, force: true }); } }
 
 // one cue laid as sound.mjs lays it (off/len/fades/bus lowpass/bus db) — the filter chain after the input
 export function layChain(c, C, R, kind = 'music') {
@@ -17,9 +27,11 @@ export function renderCues(list, C, R, ch, fileOf, kind = 'music') {
   list.forEach((c, i) => { inp.push('-i', fileOf(c));
     const dk = (C.ducks || []).filter(d => c.at < d.from).map(d => `(1-${(1 - 10 ** (d.db / 20)).toFixed(4)}*clip((t-${d.from})/${d.ramp || .3},0,1)*lt(t,${d.to}))`);
     parts.push(`[${i}:a]aresample=${R},aformat=channel_layouts=${ch === 1 ? 'mono' : 'stereo'},${layChain(c, C, R, kind)},adelay=${Math.round(c.at * 1000)}:all=1${dk.length ? `,volume='${dk.join('*')}':eval=frame` : ''}[m${i}]`); });
-  const D = C.dur || 180, fc = parts.join(';') + ';' + list.map((_, i) => `[m${i}]`).join('') + `amix=inputs=${list.length}:normalize=0:dropout_transition=0,apad,atrim=end=${D}[o]`;
-  const r = spawnSync('ffmpeg', ['-v', 'error', ...inp, '-filter_complex', fc, '-map', '[o]', '-t', String(D), '-ar', String(R), '-ac', String(ch), '-f', 'f32le', '-'], { maxBuffer: 1 << 30 });
-  if (r.status) throw new Error(String(r.stderr));
+  // apad=whole_dur, never "apad,atrim=end=D": after adelay+amix that pair drops the lead-in, so the output starts at the FIRST cue — a
+  // layer whose first cue was at 2.65 s came back 2.65 s early and every sfx-stick/jolt time for 「kingdom」 was off (2026-12-06; music and
+  // voice start near 0, which is why it never showed). Same fix in sound.mjs and sfx-stick.mjs.
+  const D = C.dur || 180, fc = parts.join(';') + ';' + list.map((_, i) => `[m${i}]`).join('') + `amix=inputs=${list.length}:normalize=0:dropout_transition=0,apad=whole_dur=${D}[o]`;
+  const r = ffGraph(['-v', 'error', ...inp], fc, ['-map', '[o]', '-t', String(D), '-ar', String(R), '-ac', String(ch), '-f', 'f32le', '-'], { maxBuffer: 1 << 30 });
   return new Float32Array(r.stdout.buffer.slice(r.stdout.byteOffset, r.stdout.byteOffset + r.stdout.length)); }
 export function ceilingAt(pts, t) {
   if (!pts?.length) return Infinity; if (t <= pts[0][0]) return pts[0][1];

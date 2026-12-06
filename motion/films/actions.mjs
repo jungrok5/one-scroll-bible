@@ -32,7 +32,7 @@
 //   --static: no browser (the old regex reading; also the fallback when Playwright is missing).
 // spot / bed / priority — see 'spot or bed' below: a spot is one effect at a moment, a bed a long span an ambience layer carries;
 // when spots run above --spot-cap a minute, each spot is 'must' or 'nice' (musts at least --must-gap s apart, by weight).
-// Covered = an effect (cues.json sfx) starts within ±0.5 s (music cue starts count for scene joins). The sound gate (stages.mjs actions)
+// Covered = an effect (cues.json sfx) starts within ±0.5 s, or starts ≤1 s before and still plays there (a lead-in whoosh) (music cue starts count for scene joins). The sound gate (stages.mjs actions)
 // reads actions.json: share covered of the musts (cover_of 'must') — or, with no ranking, of the need_kinds — ≥ targets.json sound.action_cover_min.
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { spawnSync, execSync } from 'node:child_process';
@@ -262,8 +262,11 @@ const inFilm = A.filter(x => x.t >= 0 && x.t <= dur).sort((a, b) => a.t - b.t ||
 const acts = inFilm.filter((x, i, L) => !L.slice(Math.max(0, i - 40), i).some(y => Math.abs(y.t - x.t) < (x.kind === 'code' ? .2 : .25) &&
   (x.kind === y.kind && (x.kind === 'code' || (x.what === y.what && Math.abs(y.t - x.t) < .05) || (NEED.includes(x.kind) && x.src !== y.src) || ((x.kind === 'scene' || x.kind === 'cut') && x.src !== y.src)) ||
    ((x.kind === 'scene' || x.kind === 'cut') && (y.kind === 'scene' || y.kind === 'cut') && x.src !== y.src))));
-const sfx = (cues.sfx || []).map(q => q.at), mus = (cues.music || []).map(q => q.at);
-for (const x of acts) { const near = sfx.filter(a => Math.abs(a - x.t) <= .5); x.covered = near.length > 0 || (x.kind === 'scene' && mus.some(a => Math.abs(a - x.t) <= 1)); x.sfx = (cues.sfx || []).filter(q => Math.abs(q.at - x.t) <= .5).map(q => q.id); }
+const mus = (cues.music || []).map(q => q.at);
+// a cue covers a moment when it starts within 0.5 s of it, or starts up to 1 s before and is still playing there —
+// a whoosh led into a cut (sfx-plan lead 0.6) peaks on the cut, it is synced, not late
+const hits = (q, t) => Math.abs(q.at - t) <= .5 || (q.at < t && t - q.at <= 1 && q.at + (q.len ?? 0) >= t);
+for (const x of acts) { const on = (cues.sfx || []).filter(q => hits(q, x.t)); x.covered = on.length > 0 || (x.kind === 'scene' && mus.some(a => Math.abs(a - x.t) <= 1)); x.sfx = on.map(q => q.id); }
 // spot or bed (관리자 #166 · 「그리스도」 #50/#51 "효과음이 너무 많고 날카로워 피곤하다", rule sound-soft-warm):
 //   spot = ONE effect at a moment, synced to it: every cut, flash, gold word, link, drawn line, title and end card, and any act/light no longer
 //          than SPOT_MAX s (a strike, a door, a lamp catching, a sob) — these are what the ear counts;

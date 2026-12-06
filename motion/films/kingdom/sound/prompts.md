@@ -156,3 +156,87 @@
 | N181 | speech | eleven_v4 |  | 이제 그 나라의 증인으로 나갈 차례는, 우리입니다. |
 | N30 | speech | eleven_v4 |  | 주기도문의 '나라가 임하시오며'는, '하나님, 온 세상과 제 삶을 왕으로 다스려 주십시오' 하는 기도입니다. |
 | Q2 | speech | eleven_v4 |  | 나라가 임하시오며 뜻이 하늘에서 이루어진 것 같이 땅에서도 이루어지이다 |
+| K015 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1 | A thick hemp rope snapping under strain on a wooden fishing boat: one sharp fibrous crack, then a lurch of wood and a small splash, close |
+| K198 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1 | A short iron sword swung once through night air in a garden: a quick low blade whoosh and a muffled cry cut short, no metal clang, dark and quiet |
+| K210 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2 | A single rooster crowing once in the cold grey before dawn over a silent stone courtyard, slightly distant, with a soft echo off the walls |
+| K278 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.5 | A small wooden fishing boat heeling hard as a heavy net full of fish takes its weight: a deep hull creak, water slapping the side, wet rope straining |
+| K317 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.5 | A man laid gently back under still pool water and raised up again: a soft low plunge, then water streaming off a robe, calm, slightly distant |
+| N01 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2 | A small flock of water birds lifting off a calm lake at dawn: a soft flurry of wingbeats, water dripping off their feet, close then rising away, quiet |
+| N02 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.5 | A man dropping to his knees on the wooden deck of a small fishing boat: two soft knee thumps on wet boards and a heavy wool robe settling, close and quiet |
+| N03 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.2 | A crack running quickly across a large old stained-glass window: a thin spreading glassy crackle, no shatter, nothing falls, quiet |
+| N04 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.2 | A stained-glass figure turning in its lead frame: a faint soft creak of lead and a tiny warm glass ring, very quiet |
+| N05 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.2 | A wooden crutch tipping over and falling into soft dust on a village road: a light wooden clatter and one small bounce, outdoors, quiet |
+| N06 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.6 | A wooden stretcher lowered on ropes and set down on a packed earth floor: a soft wooden thud and ropes creaking slack, close and quiet |
+| N07 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.6 | A woven wicker basket of bread passed from one pair of hands to another: a soft wicker creak and rustle, close and quiet |
+| N08 | add_flow_node:sfx | eleven_text_to_sound_v2 | 0.8 | A fingertip pressing soft garden soil over a seed: one gentle earthy press and a faint crumble of dirt, very close and quiet |
+| N09 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.5 | A tree made of soft leather growing and branching out quickly: creaking leather stretching, soft rustles, a gentle rising swell, warm and quiet |
+| N10 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.5 | Small birds flying into a tree and settling on its branches: quick soft wingbeats, light twig rustles, one or two faint chirps, quiet |
+| N11 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.2 | A man in a wool robe leaning out along a sycamore branch: rough cloth scraping on bark, leaves rustling, close and quiet |
+| N12 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.2 | A shooting star streaking across a still night sky: a faint high airy whoosh with a tiny glassy shimmer trailing off, very soft |
+| N13 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.6 | A round flat loaf of bread handed from one person to another at night: a soft crust rustle and a quiet wool sleeve movement, close |
+| N14 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.4 | Hands tearing a flat loaf of dry bread in two: a soft crusty tear and a few crumbs falling, close and quiet |
+| N15 | add_flow_node:sfx | eleven_text_to_sound_v2 | 3 | Three quick soft knuckle knocks on an old wooden door at night, a third of a second apart, a short pause, then the door creaking open wide, quiet |
+| N16 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.8 | An old wooden door swinging slowly open on iron hinges: a long soft creak, no slam, quiet night |
+| N17 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.6 | A man sliding slowly down a rough stone wall to his knees in a dark alley: wool robe scraping on stone and a soft settle, no impact, close |
+| N18 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.5 | A grown man weeping into his sleeve in a dark alley: one muffled broken sob with a catch of breath, restrained, never wailing, close and quiet |
+| N19 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.5 | A gust of dry wind running down an empty dirt road: dry grass hissing as it bends and a light swirl of dust, then easing, outdoors |
+| N20 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.2 | A small wooden fishing boat lurching in a swell: a hard water slap against the bow and a burst of spray, a hull creak, outdoors |
+| N21 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.5 | A man jumping from a small boat into shallow lake water: one big splash, then water sloshing round his legs as he stands, outdoors |
+| N22 | add_flow_node:sfx | eleven_text_to_sound_v2 | 7 | A wood carving knife cutting one long winding path into a wooden block: a continuous fibrous scrape turning back and forth in switchbacks with tiny pauses, close and quiet |
+| N23 | add_flow_node:sfx | eleven_text_to_sound_v2 | 17 | A small gouge cutting many tiny figures into a woodblock one after another: short quick fibrous chip cuts about every 0.7 seconds, steady and quiet, close |
+| A01 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.2 | A kneeling man bowing his head a little deeper in prayer in a small quiet room: a faint wool robe settling and one soft slow breath, very close and quiet |
+| C01 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.2 | A man seated in a small wooden fishing boat stretching his arm out over the water: a slow sleeve rustle, water lapping gently at the hull |
+| F07 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.6 | A round stained-glass sun pane glowing back to life in an empty lead frame: a warm soft glassy bloom, delicate and quiet |
+| B01 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.8 | Slow sandalled footsteps walking up a dusty village road in the heat: soft steps in dry dust, a robe swishing, outdoors, quiet |
+| C02 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.4 | A man rising to his feet from the dusty ground: a robe rustling and a soft scuff of hands and sandals in dust, outdoors |
+| D01 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.8 | Two arms wrapped in loose linen bandages rising slowly: soft dry rustling of cloth strips, close and quiet |
+| A02 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.2 | A man raising his hand to his ear in a dusty village street: a short soft rustle of a coarse linen sleeve, close and quiet |
+| E01 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.6 | A seated crowd on a grassy hillside at evening stirring as some point down the slope: a ripple of low murmurs and robe rustles, quiet |
+| D02 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.6 | A man lifting a wooden shepherd staff high in a crowd on a hillside: a light wood knock and a sleeve rustle |
+| E02 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.2 | A crowd pressing in toward one man on a grassy hillside: many shuffling feet on grass, robes brushing, a few murmurs |
+| B02 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.3 | A man reaching the top of a grassy hill and stopping: two last sandal steps on dry grass, a robe settling, evening air |
+| B03 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.8 | A man stopping on a dry dirt road and turning back toward others: a sandal scuff on dust and a robe rustle, heard from a little distance, outdoors |
+| B04 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.8 | One half step forward on a dry dirt road in a leather sandal, a soft wool robe rustle, outdoors, quiet |
+| C03 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.8 | A man reaching his hand out to his side: a short soft linen sleeve rustle, close and quiet |
+| A03 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.5 | A leather shadow-puppet hand moving down onto a stretched cloth screen and lifting off it again: a soft leather creak and a light papery touch on cloth, close and quiet |
+| F04 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.4 | A painted cloth screen falling away to open sunlit air: a soft fabric slide, then a warm airy opening with faint birds far off |
+| F01 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.6 | Families walking on a dirt road slowing to a stop one after another: footsteps in dust, small children shuffling, quiet outdoors |
+| A04 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.4 | A little girl holding out her two empty hands, palms up, on a road: a tiny soft rustle of a light cotton sleeve, very close and quiet |
+| A05 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.2 | A man in a wool robe lifting his head and chest to call up into a tree outdoors: a robe rustle and a short breath drawn in, leaves faint above, quiet |
+| A06 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.6 | A man turning his head sharply toward a door in a quiet room: a short wool robe rustle on the shoulder, close |
+| D03 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.2 | A man opening his arm wide in welcome toward a doorway indoors: a soft broad sweep of a rich robe sleeve, warm and quiet |
+| B05 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.4 | A man turning and stepping toward a door on a packed earth floor indoors: two soft sandal steps and a robe rustle, quiet room |
+| G01 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.2 | Hands lifting a heavy leather purse full of coins: muffled coins chinking inside the leather, a strap creak, close |
+| G02 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2 | A lit clay oil lamp handed from one person to another at night: a tiny clay clink and the small flame fluttering, close and quiet |
+| B06 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2 | The last two slow footsteps of a man coming to a stop on a stone path on a hillside: sandals on stone, while other footsteps pass on |
+| A07 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.8 | A man bowing his head on a windy hillside above a city: a soft cloak rustle stirred by the breeze, quiet |
+| C04 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.4 | A hand reaching gently to a wounded man in an olive garden at night: a soft sleeve rustle, a breath, crickets faint, very quiet |
+| B07 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.6 | Light footsteps of a young woman crossing courtyard stones toward a crackling fire at night: a few soft sandal steps, the fire close |
+| A08 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.4 | A man turning away abruptly beside a crackling courtyard fire at night: a quick cloak rustle and one sandal scuff on stone |
+| A09 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.2 | A man lifting his head and glancing over his shoulder at night: a small cloak rustle and a held breath, quiet stone courtyard |
+| E03 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.4 | Three men walking under a stone archway at night: three pairs of sandals on stone, a slight echo, quiet |
+| G03 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.8 | Guards lowering their burning torches and walking out of a stone courtyard at night: torch flames fluttering and a few footsteps on stone fading |
+| G04 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.2 | A man flinching at night: a sharp short intake of breath and a small cloak rustle, close |
+| A10 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.2 | A Roman governor slowly moving his hand in a heavy wool toga in a silent stone hall at night: a slow rich fabric rustle of the sleeve, a brazier crackling faintly far off |
+| G05 | add_flow_node:sfx | eleven_text_to_sound_v2 | 3 | An iron brazier fire sinking to embers in a dark stone hall: soft crackles dying down to faint ticks, very quiet |
+| G07 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.6 | A red pastel stick pressed onto thick textured paper to make one small point: a soft dry gritty tap and a short rub, very close |
+| F02 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.4 | One quiet step through a torn heavy curtain onto a stone temple floor: a sandal on stone, heavy cloth brushing aside, then a soft warm swell of light |
+| F03 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.2 | A faint first glow rising in a dark rock-cut tomb: a very soft low airy swell in cool still air, almost silent |
+| A11 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.8 | A man lifting his head a little from his forearm against a rough stone wall: a quiet breath in and a wool sleeve sliding on stone, very close |
+| F05 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.4 | A man pulling his wool cloak tight round himself on a wet fishing boat: a firm fabric rustle, water lapping the hull |
+| A12 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.2 | A man in a heavy mantle raising his arm to point and lowering it on a windy hilltop: a broad mantle rustle in the wind, outdoors |
+| E04 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.6 | A small group of men turning together on a stony hilltop: robes rustling, sandals shifting on gravel, wind |
+| G06 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.6 | Twelve thin lines of light shooting out one after another a tenth of a second apart, each a soft rising glassy whoosh arcing far away, delicate and quiet |
+| F06 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.6 | A man straightening up slowly from a bow in a linen robe outdoors: a soft cloth rustle and a breath in |
+| D04 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.2 | A preacher raising his arms in a linen robe in the open air above a large quiet crowd: sleeves rustling, the hush of many people far below |
+| E05 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.6 | A few people turning back and looking up in a quiet night street: robes rustling softly, a faint shuffle of sandals on stone |
+| H01 | add_flow_node:sfx | eleven_text_to_sound_v2 | 0.8 | Close-miked foley: a fingertip pressing down into soft moist garden soil over a seed, one clear earthy press and a crumble of loose dirt grains, dry and intimate, clearly audible |
+| H02 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.4 | Close-miked foley: a small child stretching out both arms, palms up, a clear soft rustle of light cotton sleeves moving forward and stopping, intimate and clearly audible, outdoors |
+| H03 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.6 | Close-miked foley: a round flat loaf of bread passed from one hand to another, a clear dry crust crackle as fingers grip it, then a wool sleeve rustle, intimate and clearly audible |
+| H04 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.4 | Close-miked foley: a hand reaching out slowly in a linen sleeve, a clear soft sleeve rustle and a gentle breath out, crickets in an olive garden at night behind, intimate and clearly audible |
+| H05 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.2 | Close-miked foley: a man in a wool cloak turning his head sharply over his shoulder, a clear cloak rustle and a short caught breath, stone courtyard at night, clearly audible |
+| H06 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.6 | Foley: three or four people in long robes turning around together on a stone street at night, a clear rustle of robes and a shuffle of sandals on stone, then stillness, clearly audible |
+|  | update_node |  |  | Foley: two arms in light cotton sleeves stretching forward and opening, palms up, a clear soft fabric rustle that moves and then stops, outdoors on a dirt road, clearly audible |
+| H07 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.4 | Foley: an arm in a heavy linen sleeve sweeping forward to reach out, one clear full fabric swish and a soft exhale, crickets behind in a night garden, present and clearly audible |
+| H08 | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.8 | Foley: two arms wrapped in long dry linen cloth strips lifting up, a clear papery rustle and flapping of loose cloth strips, present and clearly audible, inside a stone tomb |
+|  | update_node |  |  | Foley: two arms wrapped in long dry linen cloth strips lifting slowly upward, a clear papery rustle of loose cloth strips, outdoors in a small village, present and clearly audible |

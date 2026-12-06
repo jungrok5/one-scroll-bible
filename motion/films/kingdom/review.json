@@ -2821,6 +2821,24 @@
    "round": 7,
    "applied": "음악 배치(theme-cues.mjs + music-plan.json → cues.json 33큐) + 해설·음악 확인용 소리 1차(kingdom-sound-check1.mp3) 전달, 효과음은 다음에 견적 먼저",
    "applied_at": "2026-12-06 22:30 KST"
+  },
+  {
+   "at": "2026-12-06 22:54 KST",
+   "who": "관리자",
+   "said": "효과음 나안(첫 영상 수준 분당 10개, 약 200개)으로. 선 긋는 소리는 첫 영상 것. 앞으로도 재활용할 것은 재활용 — 잘 맞는 선에서",
+   "status": "applied",
+   "round": 7,
+   "applied": "효과음 195개 배치(첫 영상 수준·분당 9.8) — 선 긋는 소리는 모두 첫 영상 펜 소리, 딱 맞는 기존 효과음 재사용, sfx-library.mjs(364개)·sfx-cues.mjs로 도구화",
+   "applied_at": "2026-12-07 00:19 KST"
+  },
+  {
+   "at": "2026-12-06 23:47 KST",
+   "who": "관리자",
+   "said": "한글로 말해 효과음 더 만들어도되. 영상 퀄리티가 최우선이야. 딱 맞는게 있을때 굳이 다시만들지 말라는거야",
+   "status": "applied",
+   "round": 7,
+   "applied": "재사용은 재료·동작·장소·길이가 딱 맞을 때만 — 어긋난 55자리를 새 효과음 54개(A–H)로 새로 만듦, 너무 작은 테이크(−45 LUFS 미만)는 프롬프트를 고쳐 다시(규칙 sfx-reuse·sfx-cues new 게이트)",
+   "applied_at": "2026-12-07 00:19 KST"
   }
  ],
  "process_changes": [

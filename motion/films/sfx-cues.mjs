@@ -1,0 +1,94 @@
+// Effects for a long film from its action sheet — reuse what we own, make only what is new (「kingdom」 2026-12-06 관리자 #182:
+// 「효과음 첫 영상 수준(분당 약 10개)으로, 선 긋는 소리는 첫 영상 것, 재활용할 것은 재활용 — 잘 맞는 선에서」).
+//   node motion/films/sfx-cues.mjs select <film> [--n 200] [--gap 2]   → sound/sfx-plan.json (actions chosen, sounds empty)
+//        every spot action marked must, then nice ones with a sound hint "(…)" in their text, then other nice ones, never two
+//        within --gap s; existing sound choices in sfx-plan.json are kept (by action time + kind)
+//   node motion/films/sfx-cues.mjs new <film>       → the prompts still to generate (sound.new, no sound/audio/<id>.mp3 yet)
+//   node motion/films/sfx-cues.mjs pick <film> [id=a|b …]  → sound/audio/<id>.mp3 from sound/takes-sfx/<id>-a|b.mp3: the take that is
+//        not near-silent, starts sooner, is less harsh above 5 kHz and peaks lower (sfx-plan.json picks{} records each choice with
+//        its numbers; id=a|b on the command line overrides — the owner's ear wins)
+//   node motion/films/sfx-cues.mjs build <film>     → cues.json sfx: every chosen action that has a sound
+// sfx-plan.json  { target: { spot: LUFS, soft: LUFS }, rotate: { gold: [file…], cut: [file…], … }, items: [ { t, len, kind, what, p,
+//   sound: { file | new: { id, prompt, dur } , off?, len?, soft?, db?, lp?, lead? } } ] } — a kind listed in rotate gets its files
+//   ("path" or { file, lp, … }) in turn
+//   when the item has no sound of its own. Level: db = target − the LUFS of the part of the file used (soft → target.soft), but never
+//   so loud that its sample peak passes target.peak (−12 dBFS; soft −16). beds: [{ id, t, len, what, sound }] — sounds no action asks
+//   for (low air under a dead-silent hole in the music before a big entry, rule sound-soft-warm); select keeps them.
+import { readFileSync, writeFileSync, existsSync, readdirSync, copyFileSync, mkdirSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, '..', '..');
+const [cmd, film, ...rest] = process.argv.slice(2), opt = (k, d) => { const i = rest.indexOf('--' + k); return i >= 0 ? +rest[i + 1] : d; };
+if (!cmd || !film) { console.error('usage: sfx-cues.mjs select|new|build <film>'); process.exit(2); }
+const S = join(HERE, film, 'sound'), PF = join(S, 'sfx-plan.json'), json = f => JSON.parse(readFileSync(f, 'utf8').replace(/^\uFEFF/, ''));
+const r2 = v => Math.round(v * 100) / 100;
+
+if (cmd === 'select') {
+  const A = json(join(S, 'actions.json')).actions.filter(x => x.as === 'spot'), N = opt('n', 200), GAP = opt('gap', 2);
+  const old = existsSync(PF) ? json(PF) : { target: { spot: -30, soft: -34 }, rotate: {}, items: [] };
+  const keep = new Map(old.items.map(x => [`${x.t}|${x.kind}`, x.sound]));
+  const out = [], near = t => out.some(c => Math.abs(c.t - t) < GAP);
+  const pools = [A.filter(x => x.priority === 'must'), A.filter(x => x.priority === 'nice' && /\(/.test(x.what)), A.filter(x => x.priority === 'nice')];
+  for (const [pi, pool] of pools.entries()) for (const x of [...pool].sort((a, b) => a.t - b.t)) {
+    if (out.length >= N) break; if (out.includes(x) || (pi > 0 && near(x.t))) continue; out.push(x); }
+  old.items = out.sort((a, b) => a.t - b.t).map(x => ({ t: x.t, len: x.len, kind: x.kind, p: x.priority[0], what: x.what.replace(/^P\w+ /, ''), ...(keep.get(`${x.t}|${x.kind}`) ? { sound: keep.get(`${x.t}|${x.kind}`) } : {}) }));
+  writeFileSync(PF, JSON.stringify(old, null, 1) + '\n');
+  const k = {}; for (const x of old.items) k[x.kind] = (k[x.kind] || 0) + 1;
+  console.log(`→ ${PF}: ${old.items.length} actions`, k); process.exit(0);
+}
+
+const P = json(PF), turn = {};
+const soundOf = x => { if (x.sound) return x.sound; const R = P.rotate[x.kind]; if (!R?.length) return null; turn[x.kind] = (turn[x.kind] ?? -1) + 1; const r = R[turn[x.kind] % R.length]; return typeof r === 'string' ? { file: r } : { ...r }; };
+const fileOf = s => s.file ? join(ROOT, s.file) : join(S, 'audio', s.new.id + '.mp3');
+if (cmd === 'new') {
+  const seen = new Set(); let secs = 0;
+  for (const x of P.items) { const s = x.sound; if (!s?.new || seen.has(s.new.id)) continue; seen.add(s.new.id);
+    // a picked take under −45 LUFS is near-silence (the prompt asked for "quiet" — the mix sets the level, the prompt never does):
+    // it counts as not made yet, so the gate stays red until the prompt is rewritten under a new id and generated again
+    const pk = P.picks?.[s.new.id], tk = pk?.[pk.take];
+    if (existsSync(fileOf(s)) && !(tk && tk.I < -45)) continue; secs += s.new.dur;
+    console.log(`${s.new.id}\t${s.new.dur}\t${tk && tk.I < -45 ? `TOO QUIET (${tk.I} LUFS) — rewrite without "quiet", new id\t` : ''}${s.new.prompt}`); }
+  console.error(`${seen.size} new sounds in the plan; ${secs.toFixed(1)} s still to generate`); process.exit(0);
+}
+if (cmd === 'pick') {
+  const T = join(S, 'takes-sfx'), A = join(S, 'audio'); mkdirSync(A, { recursive: true });
+  const force = Object.fromEntries(rest.filter(a => /^\w+=[ab]$/.test(a)).map(a => a.split('=')));
+  const meas = f => { const run = af => spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', f, '-af', af, '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
+    const e = run('ebur128=peak=true:framelog=quiet'), s = e.slice(e.lastIndexOf('Summary'));
+    const I = +(s.match(/I:\s+(-?[\d.]+) LUFS/)?.[1] ?? -70), peak = +(s.match(/Peak:\s+(-?[\d.]+) dBFS/)?.[1] ?? 0);
+    const h = run('highpass=f=5000,ebur128=framelog=quiet'), H = +(h.slice(h.lastIndexOf('Summary')).match(/I:\s+(-?[\d.]+) LUFS/)?.[1] ?? -70);
+    const sd = run('silencedetect=noise=-38dB:d=0.05'), m = sd.match(/silence_start: (-?[\d.]+)[\s\S]*?silence_end: ([\d.]+)/);
+    const onset = m && +m[1] <= 0.01 ? +m[2] : 0;
+    return { I: r2(I), hf: r2(H - I), peak: r2(peak), onset: r2(onset) }; };
+  const score = x => (x.I < -45 ? 100 : 0) + x.onset * 6 + Math.max(0, x.hf + 12) * .5 + Math.max(0, x.peak + 3) * .5;
+  const ids = [...new Set(readdirSync(T).filter(f => /-[ab]\.mp3$/.test(f)).map(f => f.replace(/-[ab]\.mp3$/, '')))].sort();
+  P.picks ??= {};
+  for (const id of ids) { const a = meas(join(T, id + '-a.mp3')), b = existsSync(join(T, id + '-b.mp3')) ? meas(join(T, id + '-b.mp3')) : null;
+    const k = force[id] || (!b || score(a) <= score(b) ? 'a' : 'b');
+    copyFileSync(join(T, `${id}-${k}.mp3`), join(A, id + '.mp3'));
+    P.picks[id] = { take: k, why: force[id] ? 'owner' : 'measured', a, ...(b ? { b } : {}) };
+    console.log(id, k, 'a', JSON.stringify(a), b ? 'b ' + JSON.stringify(b) : ''); }
+  writeFileSync(PF, JSON.stringify(P, null, 1) + '\n'); process.exit(0);
+}
+if (cmd === 'build') {
+  const lufsCache = {}, lufs = (f, off, len) => { const k = `${f}|${off}|${len}`; if (k in lufsCache) return lufsCache[k];
+    const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-ss', String(off || 0), ...(len ? ['-t', String(Math.max(.4, len))] : []), '-i', f, '-af', 'apad=pad_dur=0.5,ebur128=peak=sample:framelog=quiet', '-f', 'null', '-'], { encoding: 'utf8' });
+    const s = r.stderr.slice(r.stderr.lastIndexOf('Summary')), m = s.match(/I:\s+(-?[\d.]+) LUFS/), p = s.match(/Peak:\s+(-?[\d.]+) dBFS/);
+    return lufsCache[k] = { I: m ? +m[1] : -70, peak: p ? +p[1] : 0 }; };
+  // peak ceiling: loudness alone over-boosts a short transient (a sleeve grip measured +15 dB over the music, 「kingdom」 2026-12-06 sfx-stick)
+  const PEAK = P.target.peak ?? -12, SOFTPEAK = P.target.soft_peak ?? PEAK - 4;
+  const C = json(join(S, 'cues.json')), sfx = [], miss = [];
+  // beds: sounds that no action asks for — low air under a hole in the music etc. (same shape as items, kept by select)
+  [...P.items, ...(P.beds || []).map(b => ({ ...b, bed: true }))].forEach((x, i) => { const s = soundOf(x); if (!s) return; const f = fileOf(s); if (!existsSync(f)) { miss.push(s.new?.id || s.file); return; }
+    const len = r2(s.len ?? Math.max(.6, Math.min(x.len + .8, (s.new?.dur ?? 30)))), { I: L, peak: Pk } = lufs(f, s.off, len), soft = s.soft || x.p === 'n';
+    const target = soft ? P.target.soft : P.target.spot, db = s.db ?? r2(Math.max(-30, Math.min(12, target - L, (soft ? SOFTPEAK : PEAK) - Pk)));
+    // a new take that measured hissy (energy above 5 kHz within 3 dB of the whole) gets lp 6 kHz unless the plan says otherwise (rule sound-soft-warm)
+    const pk = P.picks?.[(s.new?.id) || f.replace(/\\/g, '/').split('/').pop().replace(/(-[ab])?\.mp3$/, '')], hf = pk?.[pk.take]?.hf;
+    if (!s.lp && hf > -3) s.lp = 6000;
+    sfx.push({ id: x.bed ? x.id : `X${String(i).padStart(3, '0')}`, ...(s.file ? { file: s.file } : { file: `motion/films/${film}/sound/audio/${s.new.id}.mp3` }),
+      at: r2(Math.max(0, x.t - (s.lead ?? .05))), ...(s.off ? { off: s.off } : {}), len, fin: s.fin ?? .03, fout: s.fout ?? Math.min(.6, len / 3), db, ...(s.lp ? { lp: s.lp } : {}), what: x.what.slice(0, 80) }); });
+  // the effects bus lives in the plan too (sfx-plan.json bus: { sfx_db, sfx_lp, … }), so theme-cues.mjs rewriting cues.json cannot lose it
+  C.sfx = sfx; if (P.bus) C.bus = { ...C.bus, ...P.bus }; writeFileSync(join(S, 'cues.json'), JSON.stringify(C, null, 1) + '\n');
+  console.log(`→ cues.json sfx: ${sfx.length} (${(sfx.length / (C.dur / 60)).toFixed(1)}/min)${miss.length ? ` · missing files: ${[...new Set(miss)].join(' ')}` : ''}`);
+}

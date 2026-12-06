@@ -1,0 +1,2555 @@
+{
+ "made": "2026-12-06",
+ "note": "sfx-library.mjs — 재활용할 효과음(파일이 있는 것만)",
+ "count": 364,
+ "sfx": [
+  {
+   "name": "opening__s1",
+   "film": "first",
+   "len": 1,
+   "prompt": "Single soft tap of a pen nib touching thick paper, close and quiet",
+   "file": "motion/pilot/audio/opening__s1.mp3"
+  },
+  {
+   "name": "opening__s2",
+   "film": "first",
+   "len": 8.6,
+   "prompt": "Fine pen gliding smoothly on thick textured paper, continuous soft scratch that speeds up and slows down, very close and quiet",
+   "file": "motion/pilot/audio/opening__s2.mp3"
+  },
+  {
+   "name": "opening__s3",
+   "film": "first",
+   "len": 2.5,
+   "prompt": "Soft warm glassy shimmer swelling gently, like light filling a shape",
+   "file": "motion/pilot/audio/opening__s3.mp3"
+  },
+  {
+   "name": "opening__s4",
+   "film": "first",
+   "len": 1.6,
+   "prompt": "Tiny drop of ink swelling at a pen tip, faint soft wet sound, almost silent",
+   "file": "motion/pilot/audio/opening__s4.mp3"
+  },
+  {
+   "name": "opening__s5",
+   "film": "first",
+   "len": 6,
+   "prompt": "Fine sand trickling softly through an hourglass, close and delicate",
+   "file": "motion/pilot/audio/opening__s5.mp3"
+  },
+  {
+   "name": "opening__s6",
+   "film": "first",
+   "len": 4.6,
+   "prompt": "Pen drawing slow deliberate straight lines on thick paper, soft scratches with small pauses at the corners",
+   "file": "motion/pilot/audio/opening__s6.mp3"
+  },
+  {
+   "name": "opening__s7",
+   "film": "first",
+   "len": 4,
+   "prompt": "One clear high bell-like chime with a long gentle luminous reverb tail",
+   "file": "motion/pilot/audio/opening__s7.mp3"
+  },
+  {
+   "name": "opening__s8",
+   "film": "first",
+   "len": 4.2,
+   "prompt": "Pen gliding fast in one long straight stroke across paper, light airy scratch fading away",
+   "file": "motion/pilot/audio/opening__s8.mp3"
+  },
+  {
+   "name": "gospel__s1",
+   "film": "first",
+   "len": 1.5,
+   "prompt": "Ruling pen drawing several quick straight lines on paper, dry short tss sounds",
+   "file": "motion/pilot/audio/gospel__s1.mp3"
+  },
+  {
+   "name": "gospel__s3",
+   "film": "first",
+   "len": 0.8,
+   "prompt": "Guillotine paper cutter snick, one fast sharp cut through paper, dry",
+   "file": "motion/pilot/audio/gospel__s3.mp3"
+  },
+  {
+   "name": "gospel__s5",
+   "film": "first",
+   "len": 0.8,
+   "prompt": "Soft felt thump of a heavy box set down on a table, dry and close",
+   "file": "motion/pilot/audio/gospel__s5.mp3"
+  },
+  {
+   "name": "gospel__s6",
+   "film": "first",
+   "len": 0.8,
+   "prompt": "Rubber stamp pressed firmly onto paper, one dry thump",
+   "file": "motion/pilot/audio/gospel__s6.mp3"
+  },
+  {
+   "name": "gospel__s7",
+   "film": "first",
+   "len": 0.8,
+   "prompt": "Single clean knife slice through paper, short and dry",
+   "file": "motion/pilot/audio/gospel__s7.mp3"
+  },
+  {
+   "name": "gospel__s8",
+   "film": "first",
+   "len": 3,
+   "prompt": "One deep soft felt mallet stroke on a large bass drum, low and resonant, then silence",
+   "file": "motion/pilot/audio/gospel__s8.mp3"
+  },
+  {
+   "name": "invite__s1",
+   "film": "first",
+   "len": 6,
+   "prompt": "Fine pen gliding slowly on thick paper, soft continuous scratch, close and quiet, slowing at the end",
+   "file": "motion/pilot/audio/invite__s1.mp3"
+  },
+  {
+   "name": "invite__s2",
+   "film": "first",
+   "len": 3,
+   "prompt": "Soft warm low swell of air and light, like a door opening onto a bright warm room",
+   "file": "motion/pilot/audio/invite__s2.mp3"
+  },
+  {
+   "name": "invite__s3",
+   "film": "first",
+   "len": 2,
+   "prompt": "Gentle airy whoosh into brightness, soft and warm, fading out",
+   "file": "motion/pilot/audio/invite__s3.mp3"
+  },
+  {
+   "name": "invite__pen",
+   "film": "first",
+   "len": 2.5,
+   "prompt": "Fine pen writing one slow line on paper, soft continuous scratch, very quiet and close",
+   "file": "motion/pilot/audio/invite__pen.mp3"
+  },
+  {
+   "name": "mirror__s1",
+   "film": "first",
+   "len": 2.5,
+   "prompt": "Large studio spotlight switching on, heavy electrical clunk followed by a low hum",
+   "file": "motion/pilot/audio/mirror__s1.mp3"
+  },
+  {
+   "name": "mirror__s2",
+   "film": "first",
+   "len": 1.6,
+   "prompt": "Molten metal shifting and bubbling, short liquid gold slosh with a soft hiss",
+   "file": "motion/pilot/audio/mirror__s2.mp3"
+  },
+  {
+   "name": "mirror__s3",
+   "film": "first",
+   "len": 1.5,
+   "prompt": "A handful of gold coins clinking and settling on a stack",
+   "file": "motion/pilot/audio/mirror__s3.mp3"
+  },
+  {
+   "name": "mirror__s4",
+   "film": "first",
+   "len": 1.6,
+   "prompt": "Molten metal reforming, deep liquid swirl ending in a bright metallic ring",
+   "file": "motion/pilot/audio/mirror__s4.mp3"
+  },
+  {
+   "name": "mirror__s5",
+   "film": "first",
+   "len": 3,
+   "prompt": "Distant crowd applause in a large hall, swelling then fading out",
+   "file": "motion/pilot/audio/mirror__s5.mp3"
+  },
+  {
+   "name": "mirror__s6",
+   "film": "first",
+   "len": 2.2,
+   "prompt": "Liquid metal settling into a solid shape, then a soft crystalline shimmer like glass being polished",
+   "file": "motion/pilot/audio/mirror__s6.mp3"
+  },
+  {
+   "name": "mirror__s7",
+   "film": "first",
+   "len": 3,
+   "prompt": "A single soft high glass harmonic tone, pure and warm, slowly fading",
+   "file": "motion/pilot/audio/mirror__s7.mp3"
+  },
+  {
+   "name": "kingdom__s1",
+   "film": "first",
+   "len": 4,
+   "prompt": "Quiet candle flame flicker and a soft page of thick parchment settling on a wooden desk, intimate room tone",
+   "file": "motion/pilot/audio/kingdom__s1.mp3"
+  },
+  {
+   "name": "kingdom__s2",
+   "film": "first",
+   "len": 3,
+   "prompt": "A delicate high shimmer, like light gliding across gold leaf, soft and airy",
+   "file": "motion/pilot/audio/kingdom__s2.mp3"
+  },
+  {
+   "name": "kingdom__s3",
+   "film": "first",
+   "len": 4,
+   "prompt": "Quill pen writing on parchment, soft scratching strokes, close and gentle",
+   "file": "motion/pilot/audio/kingdom__s3.mp3"
+  },
+  {
+   "name": "kingdom__s4",
+   "film": "first",
+   "len": 3,
+   "prompt": "Distant soft sheep bleat in an open night field, crickets faintly",
+   "file": "motion/pilot/audio/kingdom__s4.mp3"
+  },
+  {
+   "name": "kingdom__s5",
+   "film": "first",
+   "len": 3,
+   "prompt": "Slow drops of thick oil falling and dripping softly, followed by a warm gentle chime",
+   "file": "motion/pilot/audio/kingdom__s5.mp3"
+  },
+  {
+   "name": "kingdom__s6",
+   "film": "first",
+   "len": 2,
+   "prompt": "Old parchment scroll unrolling, dry paper rustle",
+   "file": "motion/pilot/audio/kingdom__s6.mp3"
+  },
+  {
+   "name": "kingdom__s7",
+   "film": "first",
+   "len": 3,
+   "prompt": "A single bright harp glissando upward ending in a soft bell tone",
+   "file": "motion/pilot/audio/kingdom__s7.mp3"
+  },
+  {
+   "name": "kingdom__s8",
+   "film": "first",
+   "len": 3,
+   "prompt": "A thin sustained golden shimmer that slowly rises and fades, like a line of light drawn across a page",
+   "file": "motion/pilot/audio/kingdom__s8.mp3"
+  },
+  {
+   "name": "exile__s1",
+   "film": "first",
+   "len": 2.5,
+   "prompt": "Wood carving knife and gouge cutting into a wooden block, quick fibrous scrapes and chips",
+   "file": "motion/pilot/audio/exile__s1.mp3"
+  },
+  {
+   "name": "exile__s2",
+   "film": "first",
+   "len": 2,
+   "prompt": "A heavy wooden block cracking and splitting in two, sharp crack then a deep groan",
+   "file": "motion/pilot/audio/exile__s2.mp3"
+  },
+  {
+   "name": "exile__s3",
+   "film": "first",
+   "len": 1.2,
+   "prompt": "A woodcut print being pressed: a heavy press thud and paper pulled off a block",
+   "file": "motion/pilot/audio/exile__s3.mp3"
+  },
+  {
+   "name": "exile__s4",
+   "film": "first",
+   "len": 5,
+   "prompt": "Distant low wind over ruins with a faint far-off rumble, mournful, no screams",
+   "file": "motion/pilot/audio/exile__s4.mp3"
+  },
+  {
+   "name": "exile__s5",
+   "film": "first",
+   "len": 6,
+   "prompt": "Many slow tired footsteps on a dusty road, sandals shuffling, a distant procession",
+   "file": "motion/pilot/audio/exile__s5.mp3"
+  },
+  {
+   "name": "exile__s6",
+   "film": "first",
+   "len": 15,
+   "prompt": "Gentle slow river flowing, soft water lapping on a reed bank, evening",
+   "file": "motion/pilot/audio/exile__s6.mp3"
+  },
+  {
+   "name": "exile__s7",
+   "film": "first",
+   "len": 3,
+   "prompt": "Wind brushing the strings of a harp hanging in a tree, faint untouched shimmer of strings",
+   "file": "motion/pilot/audio/exile__s7.mp3"
+  },
+  {
+   "name": "exile__s8",
+   "film": "first",
+   "len": 4,
+   "prompt": "A single small warm bell-like chime, very soft, like a star appearing",
+   "file": "motion/pilot/audio/exile__s8.mp3"
+  },
+  {
+   "name": "return__s1",
+   "film": "first",
+   "len": 8.5,
+   "prompt": "Soft footsteps of a small group walking on a dusty desert road at night, light wind, distant crickets",
+   "file": "motion/pilot/audio/return__s1.mp3"
+  },
+  {
+   "name": "return__s2",
+   "film": "first",
+   "len": 8.5,
+   "prompt": "Small oil lamp flame flickering softly, gentle crackle",
+   "file": "motion/pilot/audio/return__s2.mp3"
+  },
+  {
+   "name": "return__s3",
+   "film": "first",
+   "len": 1.5,
+   "prompt": "A clay oil lamp set down gently on a stone, soft clink, then a small warm bell chime",
+   "file": "motion/pilot/audio/return__s3.mp3"
+  },
+  {
+   "name": "return__s4",
+   "film": "first",
+   "len": 3.5,
+   "prompt": "Several small chimes ringing one after another, light and warm, like lamps lighting one by one",
+   "file": "motion/pilot/audio/return__s4.mp3"
+  },
+  {
+   "name": "return__s5",
+   "film": "first",
+   "len": 8.5,
+   "prompt": "Stone blocks being set in place on a wall, soft knocks and scrapes of stone on stone, workers' footsteps, no voices",
+   "file": "motion/pilot/audio/return__s5.mp3"
+  },
+  {
+   "name": "return__s6",
+   "film": "first",
+   "len": 1.5,
+   "prompt": "Heavy wooden gate doors swinging closed, a deep satisfying wooden thud",
+   "file": "motion/pilot/audio/return__s6.mp3"
+  },
+  {
+   "name": "return__s7",
+   "film": "first",
+   "len": 4,
+   "prompt": "Morning birdsong beginning at dawn, a few birds, soft and distant",
+   "file": "motion/pilot/audio/return__s7.mp3"
+  },
+  {
+   "name": "return__s8",
+   "film": "first",
+   "len": 1,
+   "prompt": "A soft fantasy game dialogue chime, a single gentle bell tone",
+   "file": "motion/pilot/audio/return__s8.mp3"
+  },
+  {
+   "name": "advent__s1",
+   "film": "first",
+   "len": 14,
+   "prompt": "Large empty stone church at dawn, deep quiet room tone with long reverb, very faint distant birdsong outside the windows",
+   "file": "motion/pilot/audio/advent__s1.mp3"
+  },
+  {
+   "name": "advent__s2",
+   "film": "first",
+   "len": 3,
+   "prompt": "Single soft struck glass chime, low pitch, pure bell-like ring with long cathedral reverb",
+   "file": "motion/pilot/audio/advent__s2.mp3"
+  },
+  {
+   "name": "advent__s3",
+   "film": "first",
+   "len": 3,
+   "prompt": "Single soft struck glass chime, a step higher, pure bell-like ring with long cathedral reverb",
+   "file": "motion/pilot/audio/advent__s3.mp3"
+  },
+  {
+   "name": "advent__s4",
+   "film": "first",
+   "len": 3,
+   "prompt": "Single soft struck glass chime, mid pitch, pure bell-like ring with long cathedral reverb",
+   "file": "motion/pilot/audio/advent__s4.mp3"
+  },
+  {
+   "name": "advent__s5",
+   "film": "first",
+   "len": 3,
+   "prompt": "Single soft struck glass chime, higher pitch, pure bell-like ring with long cathedral reverb",
+   "file": "motion/pilot/audio/advent__s5.mp3"
+  },
+  {
+   "name": "advent__s6",
+   "film": "first",
+   "len": 3,
+   "prompt": "Single soft struck glass chime, high clear pitch, pure bell-like ring with long cathedral reverb",
+   "file": "motion/pilot/audio/advent__s6.mp3"
+  },
+  {
+   "name": "advent__s7",
+   "film": "first",
+   "len": 5,
+   "prompt": "One deep resonant church bell stroke with a bright crystalline shimmer of tiny glass chimes rising after it, long reverb tail",
+   "file": "motion/pilot/audio/advent__s7.mp3"
+  },
+  {
+   "name": "advent__s8",
+   "film": "first",
+   "len": 4,
+   "prompt": "Soft warm low air swell in a stone hall, like light filling a room, gentle and airy",
+   "file": "motion/pilot/audio/advent__s8.mp3"
+  },
+  {
+   "name": "church__s1",
+   "film": "first",
+   "len": 9,
+   "prompt": "Calm sea at dusk, soft low waves lapping on a small island shore, faint distant gulls",
+   "file": "motion/pilot/audio/church__s1.mp3"
+  },
+  {
+   "name": "church__s2",
+   "film": "first",
+   "len": 3.2,
+   "prompt": "Sudden rushing mighty wind sweeping around a small stone house, a strong airy whoosh that swirls and fades",
+   "file": "motion/pilot/audio/church__s2.mp3"
+  },
+  {
+   "name": "church__s3",
+   "film": "first",
+   "len": 2.6,
+   "prompt": "Several soft flames igniting one after another, gentle warm whooshes of fire, crackle",
+   "file": "motion/pilot/audio/church__s3.mp3"
+  },
+  {
+   "name": "church__s4",
+   "film": "first",
+   "len": 2.5,
+   "prompt": "Low warm whump as lights switch on, with a soft rising shimmer of a bell",
+   "file": "motion/pilot/audio/church__s4.mp3"
+  },
+  {
+   "name": "church__s5",
+   "film": "first",
+   "len": 3,
+   "prompt": "Many small wooden tiles rising out of water one after another, playful bubbly splashes and soft wooden knocks",
+   "file": "motion/pilot/audio/church__s5.mp3"
+  },
+  {
+   "name": "church__s6",
+   "film": "first",
+   "len": 3,
+   "prompt": "Small wooden sailing boat creaking softly, water lapping against the hull",
+   "file": "motion/pilot/audio/church__s6.mp3"
+  },
+  {
+   "name": "church__s7",
+   "film": "first",
+   "len": 4,
+   "prompt": "Distant islands rising from the sea, soft splashes in sequence, each followed by a tiny bright glass chime",
+   "file": "motion/pilot/audio/church__s7.mp3"
+  },
+  {
+   "name": "church__s8",
+   "film": "first",
+   "len": 4,
+   "prompt": "Airy whoosh rising into a deep soft cinematic boom with a long shimmering tail, like zooming out into space",
+   "file": "motion/pilot/audio/church__s8.mp3"
+  },
+  {
+   "name": "renewal__s1",
+   "film": "first",
+   "len": 10,
+   "prompt": "Dry desert wind blowing softly over cracked earth, thin and lonely, faint sand hiss",
+   "file": "motion/pilot/audio/renewal__s1.mp3"
+  },
+  {
+   "name": "renewal__s2",
+   "film": "first",
+   "len": 3.5,
+   "prompt": "Soft watercolour brush strokes on rough paper, gentle rustles one after another",
+   "file": "motion/pilot/audio/renewal__s2.mp3"
+  },
+  {
+   "name": "renewal__s3",
+   "film": "first",
+   "len": 2.5,
+   "prompt": "Gentle clear stream of water flowing over stones, close and calm",
+   "file": "motion/pilot/audio/renewal__s3.mp3"
+  },
+  {
+   "name": "renewal__s4",
+   "film": "first",
+   "len": 1.5,
+   "prompt": "A single small water drop falling, soft delicate plink with a short airy tail",
+   "file": "motion/pilot/audio/renewal__s4.mp3"
+  },
+  {
+   "name": "renewal__s5",
+   "film": "first",
+   "len": 3,
+   "prompt": "Warm soft shimmer of light, gentle rising airy chime glow",
+   "file": "motion/pilot/audio/renewal__s5.mp3"
+  },
+  {
+   "name": "renewal__s6",
+   "film": "first",
+   "len": 4,
+   "prompt": "Quick lively watercolour brush strokes sweeping across paper, many soft rustles in a row",
+   "file": "motion/pilot/audio/renewal__s6.mp3"
+  },
+  {
+   "name": "renewal__s7",
+   "film": "first",
+   "len": 9,
+   "prompt": "Peaceful garden in the morning: songbirds chirping, leaves in a light breeze, a small brook trickling",
+   "file": "motion/pilot/audio/renewal__s7.mp3"
+  },
+  {
+   "name": "renewal__s8",
+   "film": "first",
+   "len": 5,
+   "prompt": "Soft rising airy shimmer with distant gentle bells, radiant and calm",
+   "file": "motion/pilot/audio/renewal__s8.mp3"
+  },
+  {
+   "name": "return__s1d",
+   "film": "first",
+   "len": 3,
+   "prompt": "Technical pen drawing long lines on drafting paper, soft scratching, close and quiet",
+   "file": "motion/pilot/audio/return__s1d.mp3"
+  },
+  {
+   "name": "return__s2d",
+   "film": "first",
+   "len": 2.5,
+   "prompt": "Large sheet of paper slowly unfolding and lifting, a soft airy rustle",
+   "file": "motion/pilot/audio/return__s2d.mp3"
+  },
+  {
+   "name": "return__s3d",
+   "film": "first",
+   "len": 3,
+   "prompt": "Warm soft swell of light, a gentle rising shimmer with a low airy whoosh, cinematic reveal",
+   "file": "motion/pilot/audio/return__s3d.mp3"
+  },
+  {
+   "name": "return__s4d",
+   "film": "first",
+   "len": 10,
+   "prompt": "Ancient stonemasons at work outdoors: chisels tapping stone, mallets, stones scraping, distant calls of workers, evening breeze",
+   "file": "motion/pilot/audio/return__s4d.mp3"
+  },
+  {
+   "name": "return__s5d",
+   "film": "first",
+   "len": 1.5,
+   "prompt": "Heavy limestone block set down onto a wall, a solid deep thud with a little grit",
+   "file": "motion/pilot/audio/return__s5d.mp3"
+  },
+  {
+   "name": "return__s6d",
+   "film": "first",
+   "len": 7,
+   "prompt": "Small oil lamps and a brazier burning at night, soft crackling fire, quiet night air",
+   "file": "motion/pilot/audio/return__s6d.mp3"
+  },
+  {
+   "name": "return__s7d",
+   "film": "first",
+   "len": 6,
+   "prompt": "Dawn in a quiet stone city: birds beginning to sing, soft morning air",
+   "file": "motion/pilot/audio/return__s7d.mp3"
+  },
+  {
+   "name": "return__s8d",
+   "film": "first",
+   "len": 4,
+   "prompt": "A large crowd outdoors breaking into a warm joyful shout of praise, then glad murmuring, reverberant",
+   "file": "motion/pilot/audio/return__s8d.mp3"
+  },
+  {
+   "name": "silence__s1h",
+   "film": "first",
+   "len": 22,
+   "prompt": "Quiet room tone in an old stone house in the day: faint distant birds outside a window, a soft breeze, almost silent",
+   "file": "motion/pilot/audio/silence__s1h.mp3"
+  },
+  {
+   "name": "silence__s2h",
+   "film": "first",
+   "len": 14,
+   "prompt": "Slow steady ticking of an old wooden clock in a quiet room, gradually speeding up, soft and distant",
+   "file": "motion/pilot/audio/silence__s2h.mp3"
+  },
+  {
+   "name": "silence__s3h",
+   "film": "first",
+   "len": 1.5,
+   "prompt": "A small oil lamp being lit: a soft match strike and a tiny flame catching",
+   "file": "motion/pilot/audio/silence__s3h.mp3"
+  },
+  {
+   "name": "silence__s4h",
+   "film": "first",
+   "len": 3,
+   "prompt": "Night falling in a quiet village: a few faint crickets, very still",
+   "file": "motion/pilot/audio/silence__s4h.mp3"
+  },
+  {
+   "name": "silence__s5h",
+   "film": "first",
+   "len": 3,
+   "prompt": "A clear bright bell chime with a long shimmering tail, like a new star appearing in the night sky",
+   "file": "motion/pilot/audio/silence__s5h.mp3"
+  },
+  {
+   "name": "creation__s1",
+   "film": "first",
+   "len": 6.5,
+   "prompt": "Very low, dark, calm open sea at night: slow deep water swells, almost no waves, vast and quiet",
+   "file": "motion/pilot/audio/creation__s1.mp3"
+  },
+  {
+   "name": "creation__s2",
+   "film": "first",
+   "len": 2,
+   "prompt": "A single delicate crystalline shimmer, like one glass bell tone swelling softly into light",
+   "file": "motion/pilot/audio/creation__s2.mp3"
+  },
+  {
+   "name": "creation__s3",
+   "film": "first",
+   "len": 4,
+   "prompt": "Enormous soft whoosh of warm light with a deep sub-bass bloom, smooth and glowing, no crack, no explosion, no debris",
+   "file": "motion/pilot/audio/creation__s3.mp3"
+  },
+  {
+   "name": "creation__s4",
+   "film": "first",
+   "len": 2.6,
+   "prompt": "Rushing high-altitude wind as a camera falls through clouds, airy whoosh that rises and opens up",
+   "file": "motion/pilot/audio/creation__s4.mp3"
+  },
+  {
+   "name": "creation__s5",
+   "film": "first",
+   "len": 8,
+   "prompt": "Gentle morning birdsong in a peaceful meadow, soft breeze through leaves, distant stream",
+   "file": "motion/pilot/audio/creation__s5.mp3"
+  },
+  {
+   "name": "fall__s1",
+   "film": "first",
+   "len": 1.2,
+   "prompt": "A single drop of ink falling into water: short bright tink followed by a soft wet thud",
+   "file": "motion/pilot/audio/fall__s1.mp3"
+  },
+  {
+   "name": "fall__s2",
+   "film": "first",
+   "len": 5.5,
+   "prompt": "Slow low rumble of wet ink spreading through paper, soft and dark, like a distant swelling wave",
+   "file": "motion/pilot/audio/fall__s2.mp3"
+  },
+  {
+   "name": "fall__s3",
+   "film": "first",
+   "len": 2,
+   "prompt": "Two people running barefoot through tall grass and pushing into leaves to hide, quick soft rustling",
+   "file": "motion/pilot/audio/fall__s3.mp3"
+  },
+  {
+   "name": "fall__s4",
+   "film": "first",
+   "len": 5.6,
+   "prompt": "A gentle evening wind moving through the trees of a garden, rising softly and passing by, leaves whispering",
+   "file": "motion/pilot/audio/fall__s4.mp3"
+  },
+  {
+   "name": "fall__s5",
+   "film": "first",
+   "len": 3,
+   "prompt": "A tiny warm glassy shimmer, like one small bell tone glowing, very soft",
+   "file": "motion/pilot/audio/fall__s5.mp3"
+  },
+  {
+   "name": "fall__s6",
+   "film": "first",
+   "len": 1,
+   "prompt": "A wooden seal pressed onto rice paper: soft wooden thump with a faint paper crackle",
+   "file": "motion/pilot/audio/fall__s6.mp3"
+  },
+  {
+   "name": "exodus__s1",
+   "film": "first",
+   "len": 1.5,
+   "prompt": "Oil lamp being lit behind a cloth screen: a soft whoomp of flame and a small sizzle",
+   "file": "motion/pilot/audio/exodus__s1.mp3"
+  },
+  {
+   "name": "exodus__s2",
+   "film": "first",
+   "len": 4,
+   "prompt": "Single deep bronze gong strike with a long shimmering decay",
+   "file": "motion/pilot/audio/exodus__s2.mp3"
+  },
+  {
+   "name": "exodus__s3",
+   "film": "first",
+   "len": 2.2,
+   "prompt": "A sudden chorus of many frogs croaking, short and dry",
+   "file": "motion/pilot/audio/exodus__s3.mp3"
+  },
+  {
+   "name": "exodus__s4",
+   "film": "first",
+   "len": 2.5,
+   "prompt": "Hailstones pattering and bouncing hard on dry ground, short burst",
+   "file": "motion/pilot/audio/exodus__s4.mp3"
+  },
+  {
+   "name": "exodus__s5",
+   "film": "first",
+   "len": 1.6,
+   "prompt": "Oil lamps guttering and going out, quick fluttering flames then a soft pfft and sizzle",
+   "file": "motion/pilot/audio/exodus__s5.mp3"
+  },
+  {
+   "name": "exodus__s6",
+   "film": "first",
+   "len": 3.8,
+   "prompt": "A deep, slow, low wind passing high overhead from right to left, a dark whoosh that rises and fades away",
+   "file": "motion/pilot/audio/exodus__s6.mp3"
+  },
+  {
+   "name": "exodus__s7",
+   "film": "first",
+   "len": 3,
+   "prompt": "Big gong crash together with oil lamps flaring up all at once",
+   "file": "motion/pilot/audio/exodus__s7.mp3"
+  },
+  {
+   "name": "exodus__s8",
+   "film": "first",
+   "len": 3.5,
+   "prompt": "Great waters rushing apart and rising into walls, a deep roaring surge of the sea that settles into a low rumble",
+   "file": "motion/pilot/audio/exodus__s8.mp3"
+  },
+  {
+   "name": "wilderness__s1",
+   "film": "first",
+   "len": 4.5,
+   "prompt": "Quill pen scratching on old parchment, slow continuous drawing strokes",
+   "file": "motion/pilot/audio/wilderness__s1.mp3"
+  },
+  {
+   "name": "wilderness__s2",
+   "film": "first",
+   "len": 5.2,
+   "prompt": "Distant deep rolling thunder and a low rumble of a mountain, with a soft roar of fire far away",
+   "file": "motion/pilot/audio/wilderness__s2.mp3"
+  },
+  {
+   "name": "wilderness__s3",
+   "film": "first",
+   "len": 7,
+   "prompt": "A vast desert camp at dusk: soft distant voices, a crackling campfire, sheep bleating far off, gentle evening wind",
+   "file": "motion/pilot/audio/wilderness__s3.mp3"
+  },
+  {
+   "name": "wilderness__s4",
+   "film": "first",
+   "len": 5.2,
+   "prompt": "Morning by a river valley: birdsong, reeds rustling in a light breeze, many footsteps on dry pebbles",
+   "file": "motion/pilot/audio/wilderness__s4.mp3"
+  },
+  {
+   "name": "wilderness__s5",
+   "film": "first",
+   "len": 2,
+   "prompt": "Old map paper unrolling and settling flat, a soft rustle",
+   "file": "motion/pilot/audio/wilderness__s5.mp3"
+  },
+  {
+   "name": "judges__s1",
+   "film": "first",
+   "len": 22.4,
+   "prompt": "Old 1920s film projector running: steady claw-and-motor purr and soft film flutter",
+   "file": "motion/pilot/audio/judges__s1.mp3"
+  },
+  {
+   "name": "judges__s2",
+   "film": "first",
+   "len": 1.2,
+   "prompt": "Film jamming in an old projector: a stuttering clatter, then the film flapping loose on the reel",
+   "file": "motion/pilot/audio/judges__s2.mp3"
+  },
+  {
+   "name": "judges__s3",
+   "film": "first",
+   "len": 0.6,
+   "prompt": "A projector lamp clicking off, short mechanical click",
+   "file": "motion/pilot/audio/judges__s3.mp3"
+  },
+  {
+   "name": "judges__s4",
+   "film": "first",
+   "len": 16.5,
+   "prompt": "Old film projector running quietly: soft steady motor purr",
+   "file": "motion/pilot/audio/judges__s4.mp3"
+  },
+  {
+   "name": "silence__s1",
+   "film": "first",
+   "len": 2,
+   "prompt": "Small lamp switch click followed by a soft rising warm shimmer of light",
+   "file": "motion/pilot/audio/silence__s1.mp3"
+  },
+  {
+   "name": "silence__s2",
+   "film": "first",
+   "len": 22.5,
+   "prompt": "Calm night ambience in a quiet village: distant crickets, a faint breeze, very soft and still",
+   "file": "motion/pilot/audio/silence__s2.mp3"
+  },
+  {
+   "name": "silence__s3",
+   "film": "first",
+   "len": 1,
+   "prompt": "Single soft wooden block tap, like a paper card sliding into place",
+   "file": "motion/pilot/audio/silence__s3.mp3"
+  },
+  {
+   "name": "silence__s4",
+   "film": "first",
+   "len": 3,
+   "prompt": "A clear bright bell chime with a long shimmering tail, like a new star appearing",
+   "file": "motion/pilot/audio/silence__s4.mp3"
+  },
+  {
+   "name": "evidence__s1",
+   "film": "first",
+   "len": 1.4,
+   "prompt": "Fluorescent light table switching on: two quick starter clicks and a soft electrical ballast hum starting",
+   "file": "motion/pilot/audio/evidence__s1.mp3"
+  },
+  {
+   "name": "evidence__s2",
+   "film": "first",
+   "len": 1.8,
+   "prompt": "Rapid soft ticks of a mechanical counter, quiet and precise",
+   "file": "motion/pilot/audio/evidence__s2.mp3"
+  },
+  {
+   "name": "evidence__s3",
+   "film": "first",
+   "len": 1,
+   "prompt": "Glass loupe set down on a glass plate, a small clack with a high glassy ring",
+   "file": "motion/pilot/audio/evidence__s3.mp3"
+  },
+  {
+   "name": "evidence__s4",
+   "film": "first",
+   "len": 1,
+   "prompt": "Glass loupe set down on a glass slide, a small clack with a soft ring",
+   "file": "motion/pilot/audio/evidence__s4.mp3"
+  },
+  {
+   "name": "evidence__s5",
+   "film": "first",
+   "len": 2.8,
+   "prompt": "Fine pencil drawing quick straight lines on paper, light and rhythmic",
+   "file": "motion/pilot/audio/evidence__s5.mp3"
+  },
+  {
+   "name": "evidence__s6",
+   "film": "first",
+   "len": 1.2,
+   "prompt": "Light table switching off: a single switch click, the electrical hum dying away",
+   "file": "motion/pilot/audio/evidence__s6.mp3"
+  },
+  {
+   "name": "ship__s1",
+   "film": "first",
+   "len": 1.6,
+   "prompt": "Hardcover book page swinging open, cardboard creak and a soft paper thump",
+   "file": "motion/pilot/audio/ship__s1.mp3"
+  },
+  {
+   "name": "ship__s2",
+   "film": "first",
+   "len": 1.2,
+   "prompt": "Pop-up book paper piece springing up with a crisp paper snap",
+   "file": "motion/pilot/audio/ship__s2.mp3"
+  },
+  {
+   "name": "ship__s3",
+   "film": "first",
+   "len": 5.5,
+   "prompt": "Small mop scrubbing a wooden deck, light rhythmic swishes",
+   "file": "motion/pilot/audio/ship__s3.mp3"
+  },
+  {
+   "name": "ship__s4",
+   "film": "first",
+   "len": 2,
+   "prompt": "Distant soft thunder rumble, low and gentle",
+   "file": "motion/pilot/audio/ship__s4.mp3"
+  },
+  {
+   "name": "ship__s5",
+   "film": "first",
+   "len": 1.2,
+   "prompt": "Pop-up book paper ship springing up with a bright paper snap and a soft chime",
+   "file": "motion/pilot/audio/ship__s5.mp3"
+  },
+  {
+   "name": "ship__s6",
+   "film": "first",
+   "len": 1.4,
+   "prompt": "Cartoon paper jump: quick upward whoosh and a soft cardboard tap on landing",
+   "file": "motion/pilot/audio/ship__s6.mp3"
+  },
+  {
+   "name": "ship__s7",
+   "film": "first",
+   "len": 2,
+   "prompt": "Gentle magical sparkle chime, warm and bright, like a music box flourish",
+   "file": "motion/pilot/audio/ship__s7.mp3"
+  },
+  {
+   "name": "ship__s8",
+   "film": "first",
+   "len": 3,
+   "prompt": "Paper pull-tab sliding slowly, soft cardboard friction",
+   "file": "motion/pilot/audio/ship__s8.mp3"
+  },
+  {
+   "name": "evidence__e1",
+   "film": "first",
+   "len": 2,
+   "prompt": "An old leather-bound journal lying open on a wooden desk, a soft creak of the spine and a light rustle of thick paper",
+   "file": "motion/pilot/audio/evidence__e1.mp3"
+  },
+  {
+   "name": "evidence__e2",
+   "film": "first",
+   "len": 2.2,
+   "prompt": "A dip pen writing a short handwritten line on thick paper, fine scratchy nib strokes, close and quiet",
+   "file": "motion/pilot/audio/evidence__e2.mp3"
+  },
+  {
+   "name": "evidence__e3",
+   "film": "first",
+   "len": 1.8,
+   "prompt": "A pencil quickly ticking off tally marks on paper, rapid short dry strokes",
+   "file": "motion/pilot/audio/evidence__e3.mp3"
+  },
+  {
+   "name": "evidence__e4",
+   "film": "first",
+   "len": 1.6,
+   "prompt": "A single heavy page of an old scrapbook turning over, papery whoosh and a soft flap as it settles",
+   "file": "motion/pilot/audio/evidence__e4.mp3"
+  },
+  {
+   "name": "evidence__e5",
+   "film": "first",
+   "len": 1.6,
+   "prompt": "A thick scrapbook page turning, crisp paper rustle with a pasted photograph flexing, soft landing",
+   "file": "motion/pilot/audio/evidence__e5.mp3"
+  },
+  {
+   "name": "evidence__e6",
+   "film": "first",
+   "len": 2.4,
+   "prompt": "A fine pen drawing a row of short straight lines on paper, light rhythmic scratches",
+   "file": "motion/pilot/audio/evidence__e6.mp3"
+  },
+  {
+   "name": "evidence__e7",
+   "film": "first",
+   "len": 1.6,
+   "prompt": "The last page of an old journal turning slowly, a long soft paper sweep and a gentle settle",
+   "file": "motion/pilot/audio/evidence__e7.mp3"
+  },
+  {
+   "name": "evidence__e8",
+   "film": "first",
+   "len": 14,
+   "prompt": "Quiet desert at dusk: a soft warm wind over sand, the faint flutter of a small lantern flame, very still and spacious",
+   "file": "motion/pilot/audio/evidence__e8.mp3"
+  },
+  {
+   "name": "ship__u1",
+   "film": "first",
+   "len": 3,
+   "prompt": "A large old paper sea chart unrolled on a wooden table, soft crinkle and rustle of thick laid paper",
+   "file": "motion/pilot/audio/ship__u1.mp3"
+  },
+  {
+   "name": "ship__u2",
+   "film": "first",
+   "len": 3.6,
+   "prompt": "A quill pen scratching a dotted line across thick paper, quick light taps and scratches",
+   "file": "motion/pilot/audio/ship__u2.mp3"
+  },
+  {
+   "name": "ship__u3",
+   "film": "first",
+   "len": 3,
+   "prompt": "A scrubbing brush on a wet wooden ship deck, rhythmic swishes, timbers creaking softly",
+   "file": "motion/pilot/audio/ship__u3.mp3"
+  },
+  {
+   "name": "ship__u4",
+   "film": "first",
+   "len": 4,
+   "prompt": "A black cloth flag flapping hard in a strong sea wind, heavy fabric snapping",
+   "file": "motion/pilot/audio/ship__u4.mp3"
+  },
+  {
+   "name": "ship__u5",
+   "film": "first",
+   "len": 4.5,
+   "prompt": "Distant low thunder rolling over a dark sea, the first soft patter of rain",
+   "file": "motion/pilot/audio/ship__u5.mp3"
+  },
+  {
+   "name": "ship__u6",
+   "film": "first",
+   "len": 2.6,
+   "prompt": "A rope ladder creaking against a wooden hull, footsteps climbing down into a small rowing boat, a gentle splash",
+   "file": "motion/pilot/audio/ship__u6.mp3"
+  },
+  {
+   "name": "ship__u7",
+   "film": "first",
+   "len": 2.6,
+   "prompt": "A soft warm glassy shimmer swelling gently, luminous and calm",
+   "file": "motion/pilot/audio/ship__u7.mp3"
+  },
+  {
+   "name": "ship__u8",
+   "film": "first",
+   "len": 3,
+   "prompt": "An engraver's burin cutting a long firm line into a copper plate, a fine metallic scrape",
+   "file": "motion/pilot/audio/ship__u8.mp3"
+  },
+  {
+   "name": "mirror__p1",
+   "film": "first",
+   "len": 1.8,
+   "prompt": "A wooden silkscreen frame set down on canvas with a soft knock, then a rubber squeegee pulled slowly across the mesh with a wet ink squelch",
+   "file": "motion/pilot/audio/mirror__p1.mp3"
+  },
+  {
+   "name": "mirror__p2",
+   "film": "first",
+   "len": 1.6,
+   "prompt": "Thick black ink spilling and spreading across paper, a slow wet glug",
+   "file": "motion/pilot/audio/mirror__p2.mp3"
+  },
+  {
+   "name": "mirror__p3",
+   "film": "first",
+   "len": 1.4,
+   "prompt": "A low muffled drum hit and a sharp, tense intake of breath",
+   "file": "motion/pilot/audio/mirror__p3.mp3"
+  },
+  {
+   "name": "mirror__p4",
+   "film": "first",
+   "len": 1,
+   "prompt": "A paint roller pushed across canvas in one long sticky stroke",
+   "file": "motion/pilot/audio/mirror__p4.mp3"
+  },
+  {
+   "name": "mirror__p5",
+   "film": "first",
+   "len": 2.6,
+   "prompt": "Three silkscreen pulls in a row: wooden frame knocks and rubber squeegee scrapes, rhythmic and mechanical",
+   "file": "motion/pilot/audio/mirror__p5.mp3"
+  },
+  {
+   "name": "mirror__p6",
+   "film": "first",
+   "len": 3.2,
+   "prompt": "Silkscreen squeegee pulls repeating faster and faster like a machine, frame knocks and scrapes accelerating",
+   "file": "motion/pilot/audio/mirror__p6.mp3"
+  },
+  {
+   "name": "mirror__p7",
+   "film": "first",
+   "len": 2.6,
+   "prompt": "A sweeping shimmer of glass, like many mirrors catching the light one after another",
+   "file": "motion/pilot/audio/mirror__p7.mp3"
+  },
+  {
+   "name": "mirror__p8",
+   "film": "first",
+   "len": 3,
+   "prompt": "A single soft high glass harmonic tone, pure and warm, slowly fading",
+   "file": "motion/pilot/audio/mirror__p8.mp3"
+  },
+  {
+   "name": "exodus__s9",
+   "film": "first",
+   "len": 5,
+   "prompt": "Dry desert wind blowing across sand dunes, soft hiss of drifting sand, open and vast",
+   "file": "motion/pilot/audio/exodus__s9.mp3"
+  },
+  {
+   "name": "exodus__s10",
+   "film": "first",
+   "len": 3,
+   "prompt": "Hailstones pelting hard dry ground and stone, a heavy rattling downpour of ice",
+   "file": "motion/pilot/audio/exodus__s10.mp3"
+  },
+  {
+   "name": "exodus__s11",
+   "film": "first",
+   "len": 3,
+   "prompt": "A close lightning strike: a sharp crack followed by a deep rolling thunder rumble",
+   "file": "motion/pilot/audio/exodus__s11.mp3"
+  },
+  {
+   "name": "exodus__s12",
+   "film": "first",
+   "len": 3.4,
+   "prompt": "A vast swarm of locusts approaching, a rising dense whirring buzz of countless wings",
+   "file": "motion/pilot/audio/exodus__s12.mp3"
+  },
+  {
+   "name": "exodus__s13",
+   "film": "first",
+   "len": 1.8,
+   "prompt": "A heavy old wooden door swinging shut with a creak and a deep wooden thud, then a latch",
+   "file": "motion/pilot/audio/exodus__s13.mp3"
+  },
+  {
+   "name": "exodus__s14",
+   "film": "first",
+   "len": 3.6,
+   "prompt": "A cold night wind passing slowly down an empty stone street, low and eerie, then gone",
+   "file": "motion/pilot/audio/exodus__s14.mp3"
+  },
+  {
+   "name": "exodus__s15",
+   "film": "first",
+   "len": 6,
+   "prompt": "Towering walls of sea water standing on both sides: a deep continuous roar of churning water, low rumble, spray",
+   "file": "motion/pilot/audio/exodus__s15.mp3"
+  },
+  {
+   "name": "exodus__s16",
+   "film": "first",
+   "len": 5.4,
+   "prompt": "A huge column of fire burning steadily: deep soft roar of flames, crackle, warm and powerful",
+   "file": "motion/pilot/audio/exodus__s16.mp3"
+  },
+  {
+   "name": "exile__s9",
+   "film": "first",
+   "len": 6,
+   "prompt": "A city burning far away at night: low distant roar and crackle of a great fire carried on the wind, mournful, no screams",
+   "file": "motion/pilot/audio/exile__s9.mp3"
+  },
+  {
+   "name": "hammer",
+   "film": "first",
+   "len": 1.6,
+   "prompt": "Single heavy hammer blow driving an iron nail into thick wood, sharp metallic clang and deep wooden thud, outdoors",
+   "file": "motion/pilot/audio/hammer.mp3"
+  },
+  {
+   "name": "stone",
+   "film": "first",
+   "len": 3,
+   "prompt": "Huge round stone slab rolling slowly across rock, deep heavy grinding rumble ending in a dull thud",
+   "file": "motion/pilot/audio/stone.mp3"
+  },
+  {
+   "name": "wind",
+   "film": "first",
+   "len": 14,
+   "prompt": "Soft desert wind at dusk, gentle airy gusts over dry grass",
+   "file": "motion/pilot/audio/wind.mp3"
+  },
+  {
+   "name": "crowd",
+   "film": "first",
+   "len": 10,
+   "prompt": "Distant crowd murmuring while walking on a dirt road, low indistinct voices and shuffling footsteps, outdoors",
+   "file": "motion/pilot/audio/crowd.mp3"
+  },
+  {
+   "name": "crickets",
+   "film": "first",
+   "len": 14,
+   "prompt": "Night crickets chirping softly in a quiet desert, distant",
+   "file": "motion/pilot/audio/crickets.mp3"
+  },
+  {
+   "name": "heartbeat",
+   "film": "first",
+   "len": 1.5,
+   "prompt": "One slow deep heartbeat, close and muffled, lub-dub",
+   "file": "motion/pilot/audio/heartbeat.mp3"
+  },
+  {
+   "name": "drip",
+   "film": "first",
+   "len": 1,
+   "prompt": "Single drop of liquid falling onto dry earth, soft close-mic impact",
+   "file": "motion/pilot/audio/drip.mp3"
+  },
+  {
+   "name": "thunder",
+   "film": "first",
+   "len": 6,
+   "prompt": "Deep distant thunder rolling slowly across the sky, low rumble",
+   "file": "motion/pilot/audio/thunder.mp3"
+  },
+  {
+   "name": "knife",
+   "film": "first",
+   "len": 4,
+   "prompt": "Palette knife spreading and scraping thick oil paint on canvas, close-mic, several short strokes",
+   "file": "motion/pilot/audio/knife.mp3"
+  },
+  {
+   "name": "birds",
+   "film": "first",
+   "len": 14,
+   "prompt": "Gentle morning birdsong in a quiet garden at dawn, a few small birds",
+   "file": "motion/pilot/audio/birds.mp3"
+  },
+  {
+   "name": "bell",
+   "film": "first",
+   "len": 6,
+   "prompt": "Single deep bronze bell toll, distant, long slow decay",
+   "file": "motion/pilot/audio/bell.mp3"
+  },
+  {
+   "name": "shimmer",
+   "film": "first",
+   "len": 3,
+   "prompt": "Bright airy shimmer swelling up quickly into a soft radiant whoosh",
+   "file": "motion/pilot/audio/shimmer.mp3"
+  },
+  {
+   "name": "hillwind",
+   "film": "first",
+   "len": 15,
+   "prompt": "Cold wind and light rain on an open hilltop, steady and bleak",
+   "file": "motion/pilot/audio/hillwind.mp3"
+  },
+  {
+   "name": "S01",
+   "film": "christ",
+   "len": 8.6,
+   "prompt": "A single candle burning in a quiet old wooden room at night: a soft breathing flame with tiny flutters and a faint wick crackle, still room tone, a slow gentle rush of air as if drawing back, close and intimate, very quiet",
+   "file": "motion/films/christ/sound/audio/S01.mp3"
+  },
+  {
+   "name": "S02",
+   "film": "christ",
+   "len": 2,
+   "prompt": "One page of a large old Bible lifting slightly at its corner and settling back: a soft dry paper whisper, very close and quiet",
+   "file": "motion/films/christ/sound/audio/S02.mp3"
+  },
+  {
+   "name": "S03",
+   "film": "christ",
+   "len": 7,
+   "prompt": "A wide river in late afternoon: slow water lapping against a reed bank, reeds rustling in a light warm breeze, one distant bird, calm and open, quiet",
+   "file": "motion/films/christ/sound/audio/S03.mp3"
+  },
+  {
+   "name": "S04",
+   "film": "christ",
+   "len": 2.6,
+   "prompt": "A man hurrying along a pebbly river bank in leather sandals: quick light footsteps on wet gravel and sand, robe swishing, slowing to a stop at the end, close",
+   "file": "motion/films/christ/sound/audio/S04.mp3"
+  },
+  {
+   "name": "S05",
+   "film": "christ",
+   "len": 1.2,
+   "prompt": "One slow half step on river sand in a leather sandal with a soft wool robe rustle, close and quiet",
+   "file": "motion/films/christ/sound/audio/S05.mp3"
+  },
+  {
+   "name": "S06",
+   "film": "christ",
+   "len": 1.15,
+   "prompt": "A single drop of thick golden oil swelling slowly at the tip of a thin stream as the stream stretches thin: a faint soft viscous creak, almost silent, very close",
+   "file": "motion/films/christ/sound/audio/S06.mp3"
+  },
+  {
+   "name": "S07",
+   "film": "christ",
+   "len": 2.35,
+   "prompt": "A thick drop of oil breaking free with a tiny wet click and falling slowly through still air: a soft airy descending whisper, very quiet, no impact",
+   "file": "motion/films/christ/sound/audio/S07.mp3"
+  },
+  {
+   "name": "S08",
+   "film": "christ",
+   "len": 2.5,
+   "prompt": "A thick drop of warm oil landing softly on old dark wood and spreading out without a splash: a gentle viscous touch, then a low warm glassy bloom swelling, quiet",
+   "file": "motion/films/christ/sound/audio/S08.mp3"
+  },
+  {
+   "name": "S09",
+   "film": "christ",
+   "len": 3.4,
+   "prompt": "Golden light gathering and rising into one place: a soft warm glassy shimmer that slowly swells and brightens over a fine faint scratch, delicate, ending in a calm glow",
+   "file": "motion/films/christ/sound/audio/S09.mp3"
+  },
+  {
+   "name": "S11",
+   "film": "christ",
+   "len": 4.8,
+   "prompt": "An old man walking slowly up a grassy hillside at sunset in leather sandals: unhurried footsteps on dry grass and earth, a wool robe brushing, a warm evening breeze, distant sheep, quiet",
+   "file": "motion/films/christ/sound/audio/S11.mp3"
+  },
+  {
+   "name": "S12",
+   "film": "christ",
+   "len": 1.4,
+   "prompt": "An old ram's horn vessel lifted up high in both hands: a soft hollow horn knock, a leather strap creak and a wide wool sleeve sliding, close and quiet",
+   "file": "motion/films/christ/sound/audio/S12.mp3"
+  },
+  {
+   "name": "S13",
+   "film": "christ",
+   "len": 4.5,
+   "prompt": "Thick golden olive oil poured slowly from a ram's horn onto a young man's hair: a soft gurgle as it starts after half a second, then a thick viscous trickle flowing steadily, glistening, close and quiet",
+   "file": "motion/films/christ/sound/audio/S13.mp3"
+  },
+  {
+   "name": "S14",
+   "film": "christ",
+   "len": 4,
+   "prompt": "A small clay jug tipped over a cloth turban: a soft clay knock, then a thin stream of thick oil pouring gently and trickling down cloth, warm, close and quiet",
+   "file": "motion/films/christ/sound/audio/S14.mp3"
+  },
+  {
+   "name": "S15",
+   "film": "christ",
+   "len": 4.1,
+   "prompt": "Inside the doorway of an ancient tent shrine at dusk: a woven curtain breathing softly in still air, an oil lamp burning behind it with a faint flutter, deep hush, reverent",
+   "file": "motion/films/christ/sound/audio/S15.mp3"
+  },
+  {
+   "name": "S16",
+   "film": "christ",
+   "len": 4.4,
+   "prompt": "Two oxen plodding slowly through a ploughed field at sunset: heavy soft hoof steps in earth, a wooden plough cutting a furrow with a low crumbling scrape, a wooden yoke creaking, a light breeze",
+   "file": "motion/films/christ/sound/audio/S16.mp3"
+  },
+  {
+   "name": "S17",
+   "film": "christ",
+   "len": 0.6,
+   "prompt": "A heavy woven wool cloak slipping off a forearm into a hand: a short thick fabric rustle, close",
+   "file": "motion/films/christ/sound/audio/S17.mp3"
+  },
+  {
+   "name": "S18",
+   "film": "christ",
+   "len": 0.5,
+   "prompt": "A heavy wool cloak swung once through the air and let go: a deep soft cloth whoosh with a flap at the end",
+   "file": "motion/films/christ/sound/audio/S18.mp3"
+  },
+  {
+   "name": "S19",
+   "film": "christ",
+   "len": 1,
+   "prompt": "A heavy wool cloak landing over a man's shoulders and back: a soft thick fabric thump, then a short settle and sway of cloth, close",
+   "file": "motion/films/christ/sound/audio/S19.mp3"
+  },
+  {
+   "name": "S20",
+   "film": "christ",
+   "len": 1.3,
+   "prompt": "A soft warm glassy shimmer swelling gently as a beam of golden light falls from above, delicate and quiet",
+   "file": "motion/films/christ/sound/audio/S20.mp3"
+  },
+  {
+   "name": "S21",
+   "film": "christ",
+   "len": 8.2,
+   "prompt": "Evening wind moving through a tall arched stone city gate: a hollow airy wind along stone walls, a distant murmur of a city, a far dog bark, cool and wide, no music",
+   "file": "motion/films/christ/sound/audio/S21.mp3"
+  },
+  {
+   "name": "S22",
+   "film": "christ",
+   "len": 1.6,
+   "prompt": "A small crowd standing in a stone gateway: a few low murmurs, robes rustling, one man shifting his feet on stone, quiet",
+   "file": "motion/films/christ/sound/audio/S22.mp3"
+  },
+  {
+   "name": "S23",
+   "film": "christ",
+   "len": 3,
+   "prompt": "A heavy cloth military banner flapping slowly high on a stone wall in the evening wind, with faint metal clinks of armor and a spear shaft, distant and stern",
+   "file": "motion/films/christ/sound/audio/S23.mp3"
+  },
+  {
+   "name": "S24",
+   "film": "christ",
+   "len": 1.6,
+   "prompt": "A small band of men walking on a dry dirt road in sandals: many soft footsteps on dust and pebbles, robes swishing, then they all come to a stop",
+   "file": "motion/films/christ/sound/audio/S24.mp3"
+  },
+  {
+   "name": "S25",
+   "film": "christ",
+   "len": 1.5,
+   "prompt": "One firm step forward on a dry dirt road in a sandal, then a soft warm glassy swell of light, quiet",
+   "file": "motion/films/christ/sound/audio/S25.mp3"
+  },
+  {
+   "name": "S26",
+   "film": "christ",
+   "len": 5.4,
+   "prompt": "A group of men walking slowly and hesitantly along a dry dirt road at sunset: uneven sandal footsteps on dust, some slowing and starting again, robes brushing, a light evening wind",
+   "file": "motion/films/christ/sound/audio/S26.mp3"
+  },
+  {
+   "name": "S27",
+   "film": "christ",
+   "len": 2.6,
+   "prompt": "A man breaking into a hurried run on a dry dirt road in sandals: quickening footsteps on dust and gravel coming closer, robe flapping, heavy breathing, no voice",
+   "file": "motion/films/christ/sound/audio/S27.mp3"
+  },
+  {
+   "name": "S28",
+   "film": "christ",
+   "len": 1.2,
+   "prompt": "A man running past on a dirt road and skidding to a sudden stop: a few fast sandal steps, a gritty scuff in the dust, a robe swish",
+   "file": "motion/films/christ/sound/audio/S28.mp3"
+  },
+  {
+   "name": "S29",
+   "film": "christ",
+   "len": 0.9,
+   "prompt": "Two arms flung wide in a heavy linen robe: a quick broad cloth whoosh of the sleeves, close",
+   "file": "motion/films/christ/sound/audio/S29.mp3"
+  },
+  {
+   "name": "S30",
+   "film": "christ",
+   "len": 1,
+   "prompt": "A hand gripping someone's arm through a woolen sleeve: a short firm fabric rustle and tug, close and quiet",
+   "file": "motion/films/christ/sound/audio/S30.mp3"
+  },
+  {
+   "name": "S31",
+   "film": "christ",
+   "len": 4.6,
+   "prompt": "Footsteps of a group walking away up a dirt road at dusk, slowly fading into the distance, a soft evening wind over a field, the first crickets, one man left standing still",
+   "file": "motion/films/christ/sound/audio/S31.mp3"
+  },
+  {
+   "name": "S32",
+   "film": "christ",
+   "len": 1.5,
+   "prompt": "A single tiny, soft, high glass chime like a star appearing in the evening sky, very faint and pure, with a gentle tail",
+   "file": "motion/films/christ/sound/audio/S32.mp3"
+  },
+  {
+   "name": "S33",
+   "film": "christ",
+   "len": 5.3,
+   "prompt": "An old parchment scroll on wooden rollers unrolling slowly across a wooden table: dry crisp paper rustle and a soft wooden roll, starting very softly, close and quiet",
+   "file": "motion/films/christ/sound/audio/S33.mp3"
+  },
+  {
+   "name": "S34",
+   "film": "christ",
+   "len": 1,
+   "prompt": "A small clay oil lamp flame fluttering in a sudden soft gust of air: a quick airy flicker, close and quiet",
+   "file": "motion/films/christ/sound/audio/S34.mp3"
+  },
+  {
+   "name": "S35",
+   "film": "christ",
+   "len": 1.5,
+   "prompt": "A small oil lamp flame flaring up brighter with a soft breathy whoomph, then settling, close and quiet",
+   "file": "motion/films/christ/sound/audio/S35.mp3"
+  },
+  {
+   "name": "S36",
+   "film": "christ",
+   "len": 10.4,
+   "prompt": "An old 16mm film projector running in a quiet dark room: a soft steady flutter and rattle of the film gate with faint crackles and low hum, distant and gentle",
+   "file": "motion/films/christ/sound/audio/S36.mp3"
+  },
+  {
+   "name": "S37",
+   "film": "christ",
+   "len": 8,
+   "prompt": "A heavy darkness over a bare hill at noon: a slow low wind across open stony ground, a very distant deep rumble, desolate and still, no thunder crack, no voices",
+   "file": "motion/films/christ/sound/audio/S37.mp3"
+  },
+  {
+   "name": "S38",
+   "film": "christ",
+   "len": 3,
+   "prompt": "A deep, slow, low swell of dark air sinking down, like light draining away: a soft sub rumble, ominous and quiet, no impact",
+   "file": "motion/films/christ/sound/audio/S38.mp3"
+  },
+  {
+   "name": "S39",
+   "film": "christ",
+   "len": 1.5,
+   "prompt": "A single small ember glowing in darkness: soft tiny crackles, a few sparks drifting up with faint ticks, close and quiet",
+   "file": "motion/films/christ/sound/audio/S39.mp3"
+  },
+  {
+   "name": "S40",
+   "film": "christ",
+   "len": 0.95,
+   "prompt": "A glowing ember drifting quickly through dark air: a tiny fizzing crackle gliding past, very close and quiet",
+   "file": "motion/films/christ/sound/audio/S40.mp3"
+  },
+  {
+   "name": "S41",
+   "film": "christ",
+   "len": 0.9,
+   "prompt": "A small oil lamp wick catching flame from an ember: a tiny soft puff and a gentle fwoop of a flame starting, close and quiet",
+   "file": "motion/films/christ/sound/audio/S41.mp3"
+  },
+  {
+   "name": "S42",
+   "film": "christ",
+   "len": 1.5,
+   "prompt": "Tiny warm sparks landing one after another on old parchment: soft delicate ticks and tiny sizzles, very close and quiet",
+   "file": "motion/films/christ/sound/audio/S42.mp3"
+  },
+  {
+   "name": "S43",
+   "film": "christ",
+   "len": 1.5,
+   "prompt": "A fine gold pen nib drawing one quick line across old parchment from right to left: a soft continuous scratch with a warm glassy shimmer swelling on top, close and quiet",
+   "file": "motion/films/christ/sound/audio/S43.mp3"
+  },
+  {
+   "name": "S44",
+   "film": "christ",
+   "len": 1.5,
+   "prompt": "A fine gold pen nib drawing a second line across old parchment: a soft continuous scratch with a bright warm glassy shimmer on top, settling, close and quiet",
+   "file": "motion/films/christ/sound/audio/S44.mp3"
+  },
+  {
+   "name": "S45",
+   "film": "christ",
+   "len": 1.9,
+   "prompt": "Small bone knucklebones shaken in a cupped hand outdoors in daylight: a dry clattering rattle, a light wind over dry ground, close",
+   "file": "motion/films/christ/sound/audio/S45.mp3"
+  },
+  {
+   "name": "S46",
+   "film": "christ",
+   "len": 1,
+   "prompt": "Small bone knucklebones thrown onto gravelly dry ground: a short dry clatter, a bounce and scatter, coming to rest, close",
+   "file": "motion/films/christ/sound/audio/S46.mp3"
+  },
+  {
+   "name": "S47",
+   "film": "christ",
+   "len": 1.5,
+   "prompt": "A rough hand grabbing the hem of a woven linen tunic and pulling it: a firm fabric rustle and tug, close and quiet",
+   "file": "motion/films/christ/sound/audio/S47.mp3"
+  },
+  {
+   "name": "S48",
+   "film": "christ",
+   "len": 5.1,
+   "prompt": "A stone courtyard full of quietly seated people listening: a deep hush, a few soft robe rustles, someone shifting on a wooden bench, distant birds beyond the wall, warm and still",
+   "file": "motion/films/christ/sound/audio/S48.mp3"
+  },
+  {
+   "name": "S49",
+   "film": "christ",
+   "len": 4.5,
+   "prompt": "Dust drifting in a warm beam of low sunlight: a very soft airy glassy shimmer, delicate and slow, almost silent",
+   "file": "motion/films/christ/sound/audio/S49.mp3"
+  },
+  {
+   "name": "S50",
+   "film": "christ",
+   "len": 3.3,
+   "prompt": "The sky slowly opening over a quiet river: a soft rising airy swell of pale light, faint water lapping below, calm and cool",
+   "file": "motion/films/christ/sound/audio/S50.mp3"
+  },
+  {
+   "name": "S51",
+   "film": "christ",
+   "len": 4.5,
+   "prompt": "A gentle gathering of light descending slowly like a dove: soft slow wing-like flutters of air with a pale glassy shimmer, coming down and opening, tender and quiet",
+   "file": "motion/films/christ/sound/audio/S51.mp3"
+  },
+  {
+   "name": "S52",
+   "film": "christ",
+   "len": 2.1,
+   "prompt": "Gentle rings spreading on still river water around a man standing in it: soft small laps and ripples widening, calm, close",
+   "file": "motion/films/christ/sound/audio/S52.mp3"
+  },
+  {
+   "name": "S53",
+   "film": "christ",
+   "len": 1.25,
+   "prompt": "A deep soft low whoosh like a long shadow sliding across dark stony ground, cold and quiet with a faint low rumble, no impact",
+   "file": "motion/films/christ/sound/audio/S53.mp3"
+  },
+  {
+   "name": "S54",
+   "film": "christ",
+   "len": 1.7,
+   "prompt": "Cold pale light dimming to darkness: a soft fading breath of cold wind over stone, very quiet",
+   "file": "motion/films/christ/sound/audio/S54.mp3"
+  },
+  {
+   "name": "S55",
+   "film": "christ",
+   "len": 2,
+   "prompt": "First dawn light pouring through a low stone doorway into a dark tomb: a warm soft swell of air with a faint glassy shimmer as light touches linen cloths, quiet",
+   "file": "motion/films/christ/sound/audio/S55.mp3"
+  },
+  {
+   "name": "S56",
+   "film": "christ",
+   "len": 9,
+   "prompt": "A garden at sunrise heard from inside a rock-cut tomb: still cool air, a few birds far off beginning to sing, soft stone room tone, peaceful and quiet",
+   "file": "motion/films/christ/sound/audio/S56.mp3"
+  },
+  {
+   "name": "S57",
+   "film": "christ",
+   "len": 2.6,
+   "prompt": "Golden oil light glowing and rising slowly into the air: a soft warm glassy shimmer over a fine faint scratch, rising in pitch, delicate",
+   "file": "motion/films/christ/sound/audio/S57.mp3"
+  },
+  {
+   "name": "S58",
+   "film": "christ",
+   "len": 2.6,
+   "prompt": "Light rising softly from oil on a man's head: a warm glassy shimmer over a fine faint scratch, gently rising and opening, a little higher, delicate",
+   "file": "motion/films/christ/sound/audio/S58.mp3"
+  },
+  {
+   "name": "S59",
+   "film": "christ",
+   "len": 2.6,
+   "prompt": "Golden light rising from the edge of a wool cloak: a soft warm glassy shimmer over a faint fabric brush, rising and brightening, delicate",
+   "file": "motion/films/christ/sound/audio/S59.mp3"
+  },
+  {
+   "name": "S60",
+   "film": "christ",
+   "len": 1.4,
+   "prompt": "Three soft streams of light flowing together from different sides: layered gentle glassy shimmers converging, quiet",
+   "file": "motion/films/christ/sound/audio/S60.mp3"
+  },
+  {
+   "name": "S61",
+   "film": "christ",
+   "len": 1,
+   "prompt": "Lights merging into one: a soft luminous bloom, a warm glassy swell, pure and calm",
+   "file": "motion/films/christ/sound/audio/S61.mp3"
+  },
+  {
+   "name": "S62",
+   "film": "christ",
+   "len": 2.5,
+   "prompt": "Sunrise over far hills: a slow warm swell of air opening wide, faint birds far away, gentle, no music",
+   "file": "motion/films/christ/sound/audio/S62.mp3"
+  },
+  {
+   "name": "S63",
+   "film": "christ",
+   "len": 7,
+   "prompt": "A single candle burning in a quiet old wooden room before dawn: a soft breathing flame with tiny flutters, still room tone, a slow gentle drift of air, very quiet",
+   "file": "motion/films/christ/sound/audio/S63.mp3"
+  },
+  {
+   "name": "S64",
+   "film": "christ",
+   "len": 6.5,
+   "prompt": "Dawn coming outside a small window of an old room: the first birds far off, faint morning air, a quiet house, peaceful",
+   "file": "motion/films/christ/sound/audio/S64.mp3"
+  },
+  {
+   "name": "S65",
+   "film": "christ",
+   "len": 3,
+   "prompt": "A soft warm glassy shimmer slowly swelling as morning light reaches folded hands, very delicate and quiet",
+   "file": "motion/films/christ/sound/audio/S65.mp3"
+  },
+  {
+   "name": "S66",
+   "film": "christ",
+   "len": 5,
+   "prompt": "Morning sunlight filling a quiet room: a slow warm swell of air, birdsong outside the window a little brighter, peaceful",
+   "file": "motion/films/christ/sound/audio/S66.mp3"
+  },
+  {
+   "name": "S67",
+   "film": "christ",
+   "len": null,
+   "prompt": "Fine pen drawing one slow straight line across thick paper from left to right, a soft continuous dry scratch that starts gently and slows at the end, very close and quiet, no shimmer, no music",
+   "file": "motion/films/christ/sound/audio/S67.mp3"
+  },
+  {
+   "name": "S68",
+   "film": "christ",
+   "len": 8.6,
+   "prompt": "Fine pen gliding smoothly on thick textured paper, continuous soft scratch that speeds up and slows down, very close and quiet",
+   "file": "motion/films/christ/sound/audio/S68.mp3"
+  },
+  {
+   "name": "S68e",
+   "film": "christ",
+   "len": 8.6,
+   "prompt": "Fine pen gliding smoothly on thick textured paper, continuous soft scratch that speeds up and slows down, very close and quiet",
+   "file": "motion/films/christ/sound/audio/S68e.mp3"
+  },
+  {
+   "name": "K015",
+   "film": "kingdom",
+   "len": 1,
+   "prompt": "A thick hemp rope snapping under strain on a wooden fishing boat: one sharp fibrous crack, then a lurch of wood and a small splash, close",
+   "file": "motion/films/kingdom/sound/audio/K015.mp3"
+  },
+  {
+   "name": "K198",
+   "film": "kingdom",
+   "len": 1,
+   "prompt": "A short iron sword swung once through night air in a garden: a quick low blade whoosh and a muffled cry cut short, no metal clang, dark and quiet",
+   "file": "motion/films/kingdom/sound/audio/K198.mp3"
+  },
+  {
+   "name": "K210",
+   "film": "kingdom",
+   "len": 2,
+   "prompt": "A single rooster crowing once in the cold grey before dawn over a silent stone courtyard, slightly distant, with a soft echo off the walls",
+   "file": "motion/films/kingdom/sound/audio/K210.mp3"
+  },
+  {
+   "name": "K278",
+   "film": "kingdom",
+   "len": 1.5,
+   "prompt": "A small wooden fishing boat heeling hard as a heavy net full of fish takes its weight: a deep hull creak, water slapping the side, wet rope straining",
+   "file": "motion/films/kingdom/sound/audio/K278.mp3"
+  },
+  {
+   "name": "K317",
+   "film": "kingdom",
+   "len": 1.5,
+   "prompt": "A man laid gently back under still pool water and raised up again: a soft low plunge, then water streaming off a robe, calm, slightly distant",
+   "file": "motion/films/kingdom/sound/audio/K317.mp3"
+  },
+  {
+   "name": "N01",
+   "film": "kingdom",
+   "len": 2,
+   "prompt": "A small flock of water birds lifting off a calm lake at dawn: a soft flurry of wingbeats, water dripping off their feet, close then rising away, quiet",
+   "file": "motion/films/kingdom/sound/audio/N01.mp3"
+  },
+  {
+   "name": "N02",
+   "film": "kingdom",
+   "len": 1.5,
+   "prompt": "A man dropping to his knees on the wooden deck of a small fishing boat: two soft knee thumps on wet boards and a heavy wool robe settling, close and quiet",
+   "file": "motion/films/kingdom/sound/audio/N02.mp3"
+  },
+  {
+   "name": "N03",
+   "film": "kingdom",
+   "len": 1.2,
+   "prompt": "A crack running quickly across a large old stained-glass window: a thin spreading glassy crackle, no shatter, nothing falls, quiet",
+   "file": "motion/films/kingdom/sound/audio/N03.mp3"
+  },
+  {
+   "name": "N04",
+   "film": "kingdom",
+   "len": 1.2,
+   "prompt": "A stained-glass figure turning in its lead frame: a faint soft creak of lead and a tiny warm glass ring, very quiet",
+   "file": "motion/films/kingdom/sound/audio/N04.mp3"
+  },
+  {
+   "name": "N05",
+   "film": "kingdom",
+   "len": 1.2,
+   "prompt": "A wooden crutch tipping over and falling into soft dust on a village road: a light wooden clatter and one small bounce, outdoors, quiet",
+   "file": "motion/films/kingdom/sound/audio/N05.mp3"
+  },
+  {
+   "name": "N06",
+   "film": "kingdom",
+   "len": 1.6,
+   "prompt": "A wooden stretcher lowered on ropes and set down on a packed earth floor: a soft wooden thud and ropes creaking slack, close and quiet",
+   "file": "motion/films/kingdom/sound/audio/N06.mp3"
+  },
+  {
+   "name": "N07",
+   "film": "kingdom",
+   "len": 1.6,
+   "prompt": "A woven wicker basket of bread passed from one pair of hands to another: a soft wicker creak and rustle, close and quiet",
+   "file": "motion/films/kingdom/sound/audio/N07.mp3"
+  },
+  {
+   "name": "N08",
+   "film": "kingdom",
+   "len": 0.8,
+   "prompt": "A fingertip pressing soft garden soil over a seed: one gentle earthy press and a faint crumble of dirt, very close and quiet",
+   "file": "motion/films/kingdom/sound/audio/N08.mp3"
+  },
+  {
+   "name": "N09",
+   "film": "kingdom",
+   "len": 2.5,
+   "prompt": "A tree made of soft leather growing and branching out quickly: creaking leather stretching, soft rustles, a gentle rising swell, warm and quiet",
+   "file": "motion/films/kingdom/sound/audio/N09.mp3"
+  },
+  {
+   "name": "N10",
+   "film": "kingdom",
+   "len": 2.5,
+   "prompt": "Small birds flying into a tree and settling on its branches: quick soft wingbeats, light twig rustles, one or two faint chirps, quiet",
+   "file": "motion/films/kingdom/sound/audio/N10.mp3"
+  },
+  {
+   "name": "N11",
+   "film": "kingdom",
+   "len": 2.2,
+   "prompt": "A man in a wool robe leaning out along a sycamore branch: rough cloth scraping on bark, leaves rustling, close and quiet",
+   "file": "motion/films/kingdom/sound/audio/N11.mp3"
+  },
+  {
+   "name": "N12",
+   "film": "kingdom",
+   "len": 1.2,
+   "prompt": "A shooting star streaking across a still night sky: a faint high airy whoosh with a tiny glassy shimmer trailing off, very soft",
+   "file": "motion/films/kingdom/sound/audio/N12.mp3"
+  },
+  {
+   "name": "N13",
+   "film": "kingdom",
+   "len": 1.6,
+   "prompt": "A round flat loaf of bread handed from one person to another at night: a soft crust rustle and a quiet wool sleeve movement, close",
+   "file": "motion/films/kingdom/sound/audio/N13.mp3"
+  },
+  {
+   "name": "N14",
+   "film": "kingdom",
+   "len": 1.4,
+   "prompt": "Hands tearing a flat loaf of dry bread in two: a soft crusty tear and a few crumbs falling, close and quiet",
+   "file": "motion/films/kingdom/sound/audio/N14.mp3"
+  },
+  {
+   "name": "N15",
+   "film": "kingdom",
+   "len": 3,
+   "prompt": "Three quick soft knuckle knocks on an old wooden door at night, a third of a second apart, a short pause, then the door creaking open wide, quiet",
+   "file": "motion/films/kingdom/sound/audio/N15.mp3"
+  },
+  {
+   "name": "N16",
+   "film": "kingdom",
+   "len": 1.8,
+   "prompt": "An old wooden door swinging slowly open on iron hinges: a long soft creak, no slam, quiet night",
+   "file": "motion/films/kingdom/sound/audio/N16.mp3"
+  },
+  {
+   "name": "N17",
+   "film": "kingdom",
+   "len": 1.6,
+   "prompt": "A man sliding slowly down a rough stone wall to his knees in a dark alley: wool robe scraping on stone and a soft settle, no impact, close",
+   "file": "motion/films/kingdom/sound/audio/N17.mp3"
+  },
+  {
+   "name": "N18",
+   "film": "kingdom",
+   "len": 1.5,
+   "prompt": "A grown man weeping into his sleeve in a dark alley: one muffled broken sob with a catch of breath, restrained, never wailing, close and quiet",
+   "file": "motion/films/kingdom/sound/audio/N18.mp3"
+  },
+  {
+   "name": "N19",
+   "film": "kingdom",
+   "len": 2.5,
+   "prompt": "A gust of dry wind running down an empty dirt road: dry grass hissing as it bends and a light swirl of dust, then easing, outdoors",
+   "file": "motion/films/kingdom/sound/audio/N19.mp3"
+  },
+  {
+   "name": "N20",
+   "film": "kingdom",
+   "len": 1.2,
+   "prompt": "A small wooden fishing boat lurching in a swell: a hard water slap against the bow and a burst of spray, a hull creak, outdoors",
+   "file": "motion/films/kingdom/sound/audio/N20.mp3"
+  },
+  {
+   "name": "N21",
+   "film": "kingdom",
+   "len": 1.5,
+   "prompt": "A man jumping from a small boat into shallow lake water: one big splash, then water sloshing round his legs as he stands, outdoors",
+   "file": "motion/films/kingdom/sound/audio/N21.mp3"
+  },
+  {
+   "name": "N22",
+   "film": "kingdom",
+   "len": 7,
+   "prompt": "A wood carving knife cutting one long winding path into a wooden block: a continuous fibrous scrape turning back and forth in switchbacks with tiny pauses, close and quiet",
+   "file": "motion/films/kingdom/sound/audio/N22.mp3"
+  },
+  {
+   "name": "N23",
+   "film": "kingdom",
+   "len": 17,
+   "prompt": "A small gouge cutting many tiny figures into a woodblock one after another: short quick fibrous chip cuts about every 0.7 seconds, steady and quiet, close",
+   "file": "motion/films/kingdom/sound/audio/N23.mp3"
+  },
+  {
+   "name": "A01",
+   "film": "kingdom",
+   "len": 1.2,
+   "prompt": "A kneeling man bowing his head a little deeper in prayer in a small quiet room: a faint wool robe settling and one soft slow breath, very close and quiet",
+   "file": "motion/films/kingdom/sound/audio/A01.mp3"
+  },
+  {
+   "name": "C01",
+   "film": "kingdom",
+   "len": 2.2,
+   "prompt": "A man seated in a small wooden fishing boat stretching his arm out over the water: a slow sleeve rustle, water lapping gently at the hull",
+   "file": "motion/films/kingdom/sound/audio/C01.mp3"
+  },
+  {
+   "name": "F07",
+   "film": "kingdom",
+   "len": 1.6,
+   "prompt": "A round stained-glass sun pane glowing back to life in an empty lead frame: a warm soft glassy bloom, delicate and quiet",
+   "file": "motion/films/kingdom/sound/audio/F07.mp3"
+  },
+  {
+   "name": "B01",
+   "film": "kingdom",
+   "len": 1.8,
+   "prompt": "Slow sandalled footsteps walking up a dusty village road in the heat: soft steps in dry dust, a robe swishing, outdoors, quiet",
+   "file": "motion/films/kingdom/sound/audio/B01.mp3"
+  },
+  {
+   "name": "C02",
+   "film": "kingdom",
+   "len": 1.4,
+   "prompt": "A man rising to his feet from the dusty ground: a robe rustling and a soft scuff of hands and sandals in dust, outdoors",
+   "file": "motion/films/kingdom/sound/audio/C02.mp3"
+  },
+  {
+   "name": "D01",
+   "film": "kingdom",
+   "len": 1.8,
+   "prompt": "Two arms wrapped in loose linen bandages rising slowly: soft dry rustling of cloth strips, close and quiet",
+   "file": "motion/films/kingdom/sound/audio/D01.mp3"
+  },
+  {
+   "name": "A02",
+   "film": "kingdom",
+   "len": 1.2,
+   "prompt": "A man raising his hand to his ear in a dusty village street: a short soft rustle of a coarse linen sleeve, close and quiet",
+   "file": "motion/films/kingdom/sound/audio/A02.mp3"
+  },
+  {
+   "name": "E01",
+   "film": "kingdom",
+   "len": 1.6,
+   "prompt": "A seated crowd on a grassy hillside at evening stirring as some point down the slope: a ripple of low murmurs and robe rustles, quiet",
+   "file": "motion/films/kingdom/sound/audio/E01.mp3"
+  },
+  {
+   "name": "D02",
+   "film": "kingdom",
+   "len": 1.6,
+   "prompt": "A man lifting a wooden shepherd staff high in a crowd on a hillside: a light wood knock and a sleeve rustle",
+   "file": "motion/films/kingdom/sound/audio/D02.mp3"
+  },
+  {
+   "name": "E02",
+   "film": "kingdom",
+   "len": 1.2,
+   "prompt": "A crowd pressing in toward one man on a grassy hillside: many shuffling feet on grass, robes brushing, a few murmurs",
+   "file": "motion/films/kingdom/sound/audio/E02.mp3"
+  },
+  {
+   "name": "B02",
+   "film": "kingdom",
+   "len": 1.3,
+   "prompt": "A man reaching the top of a grassy hill and stopping: two last sandal steps on dry grass, a robe settling, evening air",
+   "file": "motion/films/kingdom/sound/audio/B02.mp3"
+  },
+  {
+   "name": "B03",
+   "film": "kingdom",
+   "len": 1.8,
+   "prompt": "A man stopping on a dry dirt road and turning back toward others: a sandal scuff on dust and a robe rustle, heard from a little distance, outdoors",
+   "file": "motion/films/kingdom/sound/audio/B03.mp3"
+  },
+  {
+   "name": "B04",
+   "film": "kingdom",
+   "len": 1.8,
+   "prompt": "One half step forward on a dry dirt road in a leather sandal, a soft wool robe rustle, outdoors, quiet",
+   "file": "motion/films/kingdom/sound/audio/B04.mp3"
+  },
+  {
+   "name": "C03",
+   "film": "kingdom",
+   "len": 1.8,
+   "prompt": "A man reaching his hand out to his side: a short soft linen sleeve rustle, close and quiet",
+   "file": "motion/films/kingdom/sound/audio/C03.mp3"
+  },
+  {
+   "name": "A03",
+   "film": "kingdom",
+   "len": 1.5,
+   "prompt": "A leather shadow-puppet hand moving down onto a stretched cloth screen and lifting off it again: a soft leather creak and a light papery touch on cloth, close and quiet",
+   "file": "motion/films/kingdom/sound/audio/A03.mp3"
+  },
+  {
+   "name": "F04",
+   "film": "kingdom",
+   "len": 2.4,
+   "prompt": "A painted cloth screen falling away to open sunlit air: a soft fabric slide, then a warm airy opening with faint birds far off",
+   "file": "motion/films/kingdom/sound/audio/F04.mp3"
+  },
+  {
+   "name": "F01",
+   "film": "kingdom",
+   "len": 2.6,
+   "prompt": "Families walking on a dirt road slowing to a stop one after another: footsteps in dust, small children shuffling, quiet outdoors",
+   "file": "motion/films/kingdom/sound/audio/F01.mp3"
+  },
+  {
+   "name": "A04",
+   "film": "kingdom",
+   "len": 1.4,
+   "prompt": "A little girl holding out her two empty hands, palms up, on a road: a tiny soft rustle of a light cotton sleeve, very close and quiet",
+   "file": "motion/films/kingdom/sound/audio/A04.mp3"
+  },
+  {
+   "name": "A05",
+   "film": "kingdom",
+   "len": 2.2,
+   "prompt": "A man in a wool robe lifting his head and chest to call up into a tree outdoors: a robe rustle and a short breath drawn in, leaves faint above, quiet",
+   "file": "motion/films/kingdom/sound/audio/A05.mp3"
+  },
+  {
+   "name": "A06",
+   "film": "kingdom",
+   "len": 1.6,
+   "prompt": "A man turning his head sharply toward a door in a quiet room: a short wool robe rustle on the shoulder, close",
+   "file": "motion/films/kingdom/sound/audio/A06.mp3"
+  },
+  {
+   "name": "D03",
+   "film": "kingdom",
+   "len": 2.2,
+   "prompt": "A man opening his arm wide in welcome toward a doorway indoors: a soft broad sweep of a rich robe sleeve, warm and quiet",
+   "file": "motion/films/kingdom/sound/audio/D03.mp3"
+  },
+  {
+   "name": "B05",
+   "film": "kingdom",
+   "len": 1.4,
+   "prompt": "A man turning and stepping toward a door on a packed earth floor indoors: two soft sandal steps and a robe rustle, quiet room",
+   "file": "motion/films/kingdom/sound/audio/B05.mp3"
+  },
+  {
+   "name": "G01",
+   "film": "kingdom",
+   "len": 2.2,
+   "prompt": "Hands lifting a heavy leather purse full of coins: muffled coins chinking inside the leather, a strap creak, close",
+   "file": "motion/films/kingdom/sound/audio/G01.mp3"
+  },
+  {
+   "name": "G02",
+   "film": "kingdom",
+   "len": 2,
+   "prompt": "A lit clay oil lamp handed from one person to another at night: a tiny clay clink and the small flame fluttering, close and quiet",
+   "file": "motion/films/kingdom/sound/audio/G02.mp3"
+  },
+  {
+   "name": "B06",
+   "film": "kingdom",
+   "len": 2,
+   "prompt": "The last two slow footsteps of a man coming to a stop on a stone path on a hillside: sandals on stone, while other footsteps pass on",
+   "file": "motion/films/kingdom/sound/audio/B06.mp3"
+  },
+  {
+   "name": "A07",
+   "film": "kingdom",
+   "len": 1.8,
+   "prompt": "A man bowing his head on a windy hillside above a city: a soft cloak rustle stirred by the breeze, quiet",
+   "file": "motion/films/kingdom/sound/audio/A07.mp3"
+  },
+  {
+   "name": "C04",
+   "film": "kingdom",
+   "len": 2.4,
+   "prompt": "A hand reaching gently to a wounded man in an olive garden at night: a soft sleeve rustle, a breath, crickets faint, very quiet",
+   "file": "motion/films/kingdom/sound/audio/C04.mp3"
+  },
+  {
+   "name": "B07",
+   "film": "kingdom",
+   "len": 1.6,
+   "prompt": "Light footsteps of a young woman crossing courtyard stones toward a crackling fire at night: a few soft sandal steps, the fire close",
+   "file": "motion/films/kingdom/sound/audio/B07.mp3"
+  },
+  {
+   "name": "A08",
+   "film": "kingdom",
+   "len": 1.4,
+   "prompt": "A man turning away abruptly beside a crackling courtyard fire at night: a quick cloak rustle and one sandal scuff on stone",
+   "file": "motion/films/kingdom/sound/audio/A08.mp3"
+  },
+  {
+   "name": "A09",
+   "film": "kingdom",
+   "len": 1.2,
+   "prompt": "A man lifting his head and glancing over his shoulder at night: a small cloak rustle and a held breath, quiet stone courtyard",
+   "file": "motion/films/kingdom/sound/audio/A09.mp3"
+  },
+  {
+   "name": "E03",
+   "film": "kingdom",
+   "len": 1.4,
+   "prompt": "Three men walking under a stone archway at night: three pairs of sandals on stone, a slight echo, quiet",
+   "file": "motion/films/kingdom/sound/audio/E03.mp3"
+  },
+  {
+   "name": "G03",
+   "film": "kingdom",
+   "len": 1.8,
+   "prompt": "Guards lowering their burning torches and walking out of a stone courtyard at night: torch flames fluttering and a few footsteps on stone fading",
+   "file": "motion/films/kingdom/sound/audio/G03.mp3"
+  },
+  {
+   "name": "G04",
+   "film": "kingdom",
+   "len": 1.2,
+   "prompt": "A man flinching at night: a sharp short intake of breath and a small cloak rustle, close",
+   "file": "motion/films/kingdom/sound/audio/G04.mp3"
+  },
+  {
+   "name": "A10",
+   "film": "kingdom",
+   "len": 2.2,
+   "prompt": "A Roman governor slowly moving his hand in a heavy wool toga in a silent stone hall at night: a slow rich fabric rustle of the sleeve, a brazier crackling faintly far off",
+   "file": "motion/films/kingdom/sound/audio/A10.mp3"
+  },
+  {
+   "name": "G05",
+   "film": "kingdom",
+   "len": 3,
+   "prompt": "An iron brazier fire sinking to embers in a dark stone hall: soft crackles dying down to faint ticks, very quiet",
+   "file": "motion/films/kingdom/sound/audio/G05.mp3"
+  },
+  {
+   "name": "G07",
+   "film": "kingdom",
+   "len": 1.6,
+   "prompt": "A red pastel stick pressed onto thick textured paper to make one small point: a soft dry gritty tap and a short rub, very close",
+   "file": "motion/films/kingdom/sound/audio/G07.mp3"
+  },
+  {
+   "name": "F02",
+   "film": "kingdom",
+   "len": 2.4,
+   "prompt": "One quiet step through a torn heavy curtain onto a stone temple floor: a sandal on stone, heavy cloth brushing aside, then a soft warm swell of light",
+   "file": "motion/films/kingdom/sound/audio/F02.mp3"
+  },
+  {
+   "name": "F03",
+   "film": "kingdom",
+   "len": 2.2,
+   "prompt": "A faint first glow rising in a dark rock-cut tomb: a very soft low airy swell in cool still air, almost silent",
+   "file": "motion/films/kingdom/sound/audio/F03.mp3"
+  },
+  {
+   "name": "A11",
+   "film": "kingdom",
+   "len": 1.8,
+   "prompt": "A man lifting his head a little from his forearm against a rough stone wall: a quiet breath in and a wool sleeve sliding on stone, very close",
+   "file": "motion/films/kingdom/sound/audio/A11.mp3"
+  },
+  {
+   "name": "F05",
+   "film": "kingdom",
+   "len": 1.4,
+   "prompt": "A man pulling his wool cloak tight round himself on a wet fishing boat: a firm fabric rustle, water lapping the hull",
+   "file": "motion/films/kingdom/sound/audio/F05.mp3"
+  },
+  {
+   "name": "A12",
+   "film": "kingdom",
+   "len": 2.2,
+   "prompt": "A man in a heavy mantle raising his arm to point and lowering it on a windy hilltop: a broad mantle rustle in the wind, outdoors",
+   "file": "motion/films/kingdom/sound/audio/A12.mp3"
+  },
+  {
+   "name": "E04",
+   "film": "kingdom",
+   "len": 1.6,
+   "prompt": "A small group of men turning together on a stony hilltop: robes rustling, sandals shifting on gravel, wind",
+   "file": "motion/films/kingdom/sound/audio/E04.mp3"
+  },
+  {
+   "name": "G06",
+   "film": "kingdom",
+   "len": 2.6,
+   "prompt": "Twelve thin lines of light shooting out one after another a tenth of a second apart, each a soft rising glassy whoosh arcing far away, delicate and quiet",
+   "file": "motion/films/kingdom/sound/audio/G06.mp3"
+  },
+  {
+   "name": "F06",
+   "film": "kingdom",
+   "len": 1.6,
+   "prompt": "A man straightening up slowly from a bow in a linen robe outdoors: a soft cloth rustle and a breath in",
+   "file": "motion/films/kingdom/sound/audio/F06.mp3"
+  },
+  {
+   "name": "D04",
+   "film": "kingdom",
+   "len": 2.2,
+   "prompt": "A preacher raising his arms in a linen robe in the open air above a large quiet crowd: sleeves rustling, the hush of many people far below",
+   "file": "motion/films/kingdom/sound/audio/D04.mp3"
+  },
+  {
+   "name": "E05",
+   "film": "kingdom",
+   "len": 2.6,
+   "prompt": "A few people turning back and looking up in a quiet night street: robes rustling softly, a faint shuffle of sandals on stone",
+   "file": "motion/films/kingdom/sound/audio/E05.mp3"
+  },
+  {
+   "name": "H01",
+   "film": "kingdom",
+   "len": 0.8,
+   "prompt": "Close-miked foley: a fingertip pressing down into soft moist garden soil over a seed, one clear earthy press and a crumble of loose dirt grains, dry and intimate, clearly audible",
+   "file": "motion/films/kingdom/sound/audio/H01.mp3"
+  },
+  {
+   "name": "H02",
+   "film": "kingdom",
+   "len": 1.4,
+   "prompt": "Close-miked foley: a small child stretching out both arms, palms up, a clear soft rustle of light cotton sleeves moving forward and stopping, intimate and clearly audible, outdoors",
+   "file": "motion/films/kingdom/sound/audio/H02.mp3"
+  },
+  {
+   "name": "H03",
+   "film": "kingdom",
+   "len": 1.6,
+   "prompt": "Close-miked foley: a round flat loaf of bread passed from one hand to another, a clear dry crust crackle as fingers grip it, then a wool sleeve rustle, intimate and clearly audible",
+   "file": "motion/films/kingdom/sound/audio/H03.mp3"
+  },
+  {
+   "name": "H04",
+   "film": "kingdom",
+   "len": 2.4,
+   "prompt": "Close-miked foley: a hand reaching out slowly in a linen sleeve, a clear soft sleeve rustle and a gentle breath out, crickets in an olive garden at night behind, intimate and clearly audible",
+   "file": "motion/films/kingdom/sound/audio/H04.mp3"
+  },
+  {
+   "name": "H05",
+   "film": "kingdom",
+   "len": 1.2,
+   "prompt": "Close-miked foley: a man in a wool cloak turning his head sharply over his shoulder, a clear cloak rustle and a short caught breath, stone courtyard at night, clearly audible",
+   "file": "motion/films/kingdom/sound/audio/H05.mp3"
+  },
+  {
+   "name": "H06",
+   "film": "kingdom",
+   "len": 2.6,
+   "prompt": "Foley: three or four people in long robes turning around together on a stone street at night, a clear rustle of robes and a shuffle of sandals on stone, then stillness, clearly audible",
+   "file": "motion/films/kingdom/sound/audio/H06.mp3"
+  },
+  {
+   "name": "H07",
+   "film": "kingdom",
+   "len": 2.4,
+   "prompt": "Foley: an arm in a heavy linen sleeve sweeping forward to reach out, one clear full fabric swish and a soft exhale, crickets behind in a night garden, present and clearly audible",
+   "file": "motion/films/kingdom/sound/audio/H07.mp3"
+  },
+  {
+   "name": "H08",
+   "film": "kingdom",
+   "len": 1.8,
+   "prompt": "Foley: two arms wrapped in long dry linen cloth strips lifting up, a clear papery rustle and flapping of loose cloth strips, present and clearly audible, inside a stone tomb",
+   "file": "motion/films/kingdom/sound/audio/H08.mp3"
+  },
+  {
+   "name": "S1",
+   "film": "messiah",
+   "len": 20,
+   "prompt": "Soft night wind over open desert hills, very quiet and wide, faint distant crickets, still air",
+   "file": "motion/films/messiah/sound/audio/S1.mp3"
+  },
+  {
+   "name": "S2",
+   "film": "messiah",
+   "len": 8,
+   "prompt": "A small town far away at night: one faint dog bark in the distance, a soft wooden door closing, almost silent",
+   "file": "motion/films/messiah/sound/audio/S2.mp3"
+  },
+  {
+   "name": "S3",
+   "film": "messiah",
+   "len": 3,
+   "prompt": "Warm soft glowing swell of light, a gentle airy bloom with a faint glassy shimmer, no impact",
+   "file": "motion/films/messiah/sound/audio/S3.mp3"
+  },
+  {
+   "name": "S4",
+   "film": "messiah",
+   "len": 15,
+   "prompt": "Garden at dusk: the last birds settling, leaves stirring in a soft breeze, crickets beginning, peaceful and slowly fading",
+   "file": "motion/films/messiah/sound/audio/S4.mp3"
+  },
+  {
+   "name": "S5",
+   "film": "messiah",
+   "len": 2.5,
+   "prompt": "A tiny clear crystalline chime glowing softly, like one small point of light appearing in the dark",
+   "file": "motion/films/messiah/sound/audio/S5.mp3"
+  },
+  {
+   "name": "S6",
+   "film": "messiah",
+   "len": 3.5,
+   "prompt": "A thin line of light gliding through the air: a soft airy glassy shimmer that travels smoothly and rises gently, quiet",
+   "file": "motion/films/messiah/sound/audio/S6.mp3"
+  },
+  {
+   "name": "S7",
+   "film": "messiah",
+   "len": 7,
+   "prompt": "Desert camp under the stars: a small crackling fire, tent cloth stirring in a light night wind, very quiet",
+   "file": "motion/films/messiah/sound/audio/S7.mp3"
+  },
+  {
+   "name": "S8",
+   "film": "messiah",
+   "len": 8,
+   "prompt": "Evening hillside pasture: a few sheep bleating far off, a small bell on a sheep, a soft breeze in dry grass",
+   "file": "motion/films/messiah/sound/audio/S8.mp3"
+  },
+  {
+   "name": "S9",
+   "film": "messiah",
+   "len": 8,
+   "prompt": "Quiet evening in a small stone village: swallows chirping, a distant dog, a wooden door closing softly, calm",
+   "file": "motion/films/messiah/sound/audio/S9.mp3"
+  },
+  {
+   "name": "S10",
+   "film": "messiah",
+   "len": 9,
+   "prompt": "A large stone forum in hard sunlight: a distant murmuring crowd, heavy banners flapping in the wind, sandals on marble, reverberant",
+   "file": "motion/films/messiah/sound/audio/S10.mp3"
+  },
+  {
+   "name": "S11",
+   "film": "messiah",
+   "len": 12,
+   "prompt": "A donkey's slow hooves and one person walking beside it on a stony desert road, steady unhurried steps, light evening wind",
+   "file": "motion/films/messiah/sound/audio/S11.mp3"
+  },
+  {
+   "name": "S12",
+   "film": "messiah",
+   "len": 4,
+   "prompt": "Several small oil lamps being lit one after another in the distance, each a tiny soft flame catch with a warm faint chime",
+   "file": "motion/films/messiah/sound/audio/S12.mp3"
+  },
+  {
+   "name": "S13",
+   "film": "messiah",
+   "len": 14,
+   "prompt": "Night inside a small stable: soft straw rustling, an animal's slow breath, a tiny oil lamp flame crackling, very still and intimate",
+   "file": "motion/films/messiah/sound/audio/S13.mp3"
+  },
+  {
+   "name": "S14",
+   "film": "messiah",
+   "len": 4,
+   "prompt": "Light opening in the night sky: a vast soft rush of airy shimmer with a low warm bloom underneath, awe-filled, no explosion, no thunder",
+   "file": "motion/films/messiah/sound/audio/S14.mp3"
+  },
+  {
+   "name": "S15",
+   "film": "messiah",
+   "len": 3.5,
+   "prompt": "Glittering embers drifting upward and settling: a soft crackling sparkle of light, gentle and quiet, ending in a tiny warm chime",
+   "file": "motion/films/messiah/sound/audio/S15.mp3"
+  },
+  {
+   "name": "S16",
+   "film": "messiah",
+   "len": 8,
+   "prompt": "Dawn on a quiet hill: the first birds beginning to sing, soft morning air, distant and calm",
+   "file": "motion/films/messiah/sound/audio/S16.mp3"
+  },
+  {
+   "name": "E1a",
+   "film": "messiah",
+   "len": 3.5,
+   "prompt": "A fine gold pen nib drawing one smooth rising line on thick paper: a soft continuous scratch that starts gently, flows and lifts away, with a faint glassy shimmer riding on top, very close and quiet",
+   "file": "motion/films/messiah/sound/audio/E1a.mp3"
+  },
+  {
+   "name": "E1b",
+   "film": "messiah",
+   "len": 5.4,
+   "prompt": "A fine gold pen nib drawing one long slow arc across thick paper: a soft continuous scratch, unhurried and even, with a faint glassy shimmer on top like starlight, very close and quiet, fading at the end",
+   "file": "motion/films/messiah/sound/audio/E1b.mp3"
+  },
+  {
+   "name": "E1c",
+   "film": "messiah",
+   "len": 6,
+   "prompt": "A fine gold pen nib drawing one long gently wavy line along thick paper, following the curve of a hill: soft continuous scratch with small rises and dips, a faint glassy shimmer on top, close and quiet",
+   "file": "motion/films/messiah/sound/audio/E1c.mp3"
+  },
+  {
+   "name": "E1d",
+   "film": "messiah",
+   "len": 6.4,
+   "prompt": "A fine gold pen nib drawing one long winding line down thick paper, gradually slowing, a soft continuous scratch with a faint glassy shimmer on top, ending in a small bright glint as it arrives, close and quiet",
+   "file": "motion/films/messiah/sound/audio/E1d.mp3"
+  },
+  {
+   "name": "E1e",
+   "film": "messiah",
+   "len": 4.4,
+   "prompt": "A fine gold pen nib drawing one calm line across thick paper at dawn: soft continuous scratch with a faint warm glassy shimmer on top, close and quiet, fading away",
+   "file": "motion/films/messiah/sound/audio/E1e.mp3"
+  },
+  {
+   "name": "E2",
+   "film": "messiah",
+   "len": 1.6,
+   "prompt": "A single fine pen stroke drawn quickly and evenly across paper from left to right, a light airy scratch ending in a soft glassy glint",
+   "file": "motion/films/messiah/sound/audio/E2.mp3"
+  },
+  {
+   "name": "E3",
+   "film": "messiah",
+   "len": 1.8,
+   "prompt": "A soft warm glassy shimmer swelling gently and settling, like golden light filling the letters of a word, delicate and quiet",
+   "file": "motion/films/messiah/sound/audio/E3.mp3"
+  },
+  {
+   "name": "E4",
+   "film": "messiah",
+   "len": 4.6,
+   "prompt": "Small oil lamps catching flame one after another inside distant stone houses: tiny soft flame puffs spaced unevenly over a few seconds, very quiet, evening stillness",
+   "file": "motion/films/messiah/sound/audio/E4.mp3"
+  },
+  {
+   "name": "E5",
+   "film": "messiah",
+   "len": 16,
+   "prompt": "A slow soft rush of cold night air as the view glides down over wide desert hills toward a small town: a smooth airy whoosh that builds gently for ten seconds and then settles to stillness, no wind gusts, no thunder",
+   "file": "motion/films/messiah/sound/audio/E5.mp3"
+  },
+  {
+   "name": "E6",
+   "film": "messiah",
+   "len": 9,
+   "prompt": "The view lifting slowly away over a sleeping town at night: a soft airy whoosh rising and opening up wide, faint distant crickets below, calm",
+   "file": "motion/films/messiah/sound/audio/E6.mp3"
+  },
+  {
+   "name": "E7",
+   "film": "messiah",
+   "len": 3,
+   "prompt": "Warm candlelight slowly growing in a dark wooden stable: a soft breathy swell of air, a small oil lamp flame brightening with a gentle flutter, a faint glassy shimmer on top, close and very quiet, fading away",
+   "file": "motion/films/messiah/sound/audio/E7.mp3"
+  },
+  {
+   "name": "E8a",
+   "film": "messiah",
+   "len": 3.4,
+   "prompt": "Vine charcoal being rubbed and smeared across toothed drawing paper by fingers and the side of the stick: a dry, soft, scratchy rubbing that slowly grows heavier and closes in, close and intimate, quiet",
+   "file": "motion/films/messiah/sound/audio/E8a.mp3"
+  },
+  {
+   "name": "E8b",
+   "film": "messiah",
+   "len": 1.4,
+   "prompt": "A soft kneaded eraser pressed and lifted off charcoal on paper, two short gentle rubs, then a tiny warm glassy shimmer, very quiet and close",
+   "file": "motion/films/messiah/sound/audio/E8b.mp3"
+  },
+  {
+   "name": "E8c",
+   "film": "messiah",
+   "len": 4,
+   "prompt": "Many fine quill pens drawing long lines on old parchment at the same time, a soft layered scratching that gathers and thins until only one pen is left, with a faint warm glassy shimmer, quiet and close",
+   "file": "motion/films/messiah/sound/audio/E8c.mp3"
+  },
+  {
+   "name": "E8d",
+   "film": "messiah",
+   "len": 6.4,
+   "prompt": "A faint old 16mm film projector running in a quiet room: a soft steady flutter and rattle of the film gate, distant and gentle, with low hum, slowly fading at the end",
+   "file": "motion/films/messiah/sound/audio/E8d.mp3"
+  },
+  {
+   "name": "E8e",
+   "film": "messiah",
+   "len": 4.4,
+   "prompt": "A palette knife spreading thick wet oil paint across a stretched canvas: several long, confident, buttery scrapes one after another, getting broader, close and warm, quiet",
+   "file": "motion/films/messiah/sound/audio/E8e.mp3"
+  },
+  {
+   "name": "X4",
+   "film": "messiah",
+   "len": null,
+   "prompt": "A large stone throne hall at night, 5 seconds: deep reverberant silence, iron braziers crackling softly, a heavy robe rustling, one slow echoing footstep on stone, tense",
+   "file": "motion/films/messiah/sound/audio/X4.mp3"
+  },
+  {
+   "name": "X5",
+   "film": "messiah",
+   "len": null,
+   "prompt": "One torch burning close against a plaster wall at night, 8 seconds: a slow breathing flame with soft crackles in deep silence; in the last two seconds the flame gutters and dims with a low wavering flutter",
+   "file": "motion/films/messiah/sound/audio/X5.mp3"
+  },
+  {
+   "name": "X6",
+   "film": "messiah",
+   "len": null,
+   "prompt": "A hand slowly closing on the leather-wrapped hilt of a dagger in its sheath, 2 seconds: a soft leather creak and the faintest metal tick, very close and quiet, menacing",
+   "file": "motion/films/messiah/sound/audio/X6.mp3"
+  },
+  {
+   "name": "X9",
+   "film": "messiah",
+   "len": null,
+   "prompt": "A deep soft low whoosh like a huge shadow sliding across a stone wall, 2.5 seconds, dark and quiet with a faint low rumble, no impact",
+   "file": "motion/films/messiah/sound/audio/X9.mp3"
+  }
+ ]
+}

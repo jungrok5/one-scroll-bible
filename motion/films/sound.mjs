@@ -79,7 +79,7 @@ const voice = join(OUT, tag + '-voice.wav');
 // the voice carried most of the mix's energy above 4 kHz: −22.7 dB against the first film's whole Shorts at −26.8)
 const VB = C.bus || {}, vsoft = (VB.voice_deess ? `,deesser=i=${VB.voice_deess}` : '') + (VB.voice_treble_db ? `,treble=g=${VB.voice_treble_db}:f=${VB.voice_treble_hz || 5500}` : '');
 writeFileSync(join(T, 'voice-fc.txt'), info.map((x, i) => `[${i}:a]volume=${x.gain.toFixed(2)}dB,adelay=${Math.round(x.at * 1000)}:all=1[a${i}]`).join(';') +
-  `;${info.map((_, i) => `[a${i}]`).join('')}amix=inputs=${info.length}:normalize=0:dropout_transition=0,apad,atrim=end=${D}${vsoft}[v]`);
+  `;${info.map((_, i) => `[a${i}]`).join('')}amix=inputs=${info.length}:normalize=0:dropout_transition=0,apad=whole_dur=${D}${vsoft}[v]`);
 ff([...info.flatMap(x => ['-i', join(T, x.id + '.wav')]), '-filter_complex_script', join(T, 'voice-fc.txt'), '-map', '[v]', '-ac', '2', '-ar', '48000', '-t', String(D), voice]);
 // ↑ -t D on every output: with 144 inputs (「kingdom」 2026-12-06) apad→atrim did not end the stream and the wav grew to 45 GB until the disk was full
 
@@ -103,7 +103,7 @@ cues.forEach((c, i0) => { const i = i0 + 1;
   const B = C.bus || {}, lp = c.lp ?? B.sfx_lp, g = c.db + (B.sfx_db || 0);
   parts.push(`[${i}:a]aresample=48000,aformat=channel_layouts=stereo,${len}${fin}${fout}${lp ? `lowpass=f=${lp},` : ''}volume=${g}dB,adelay=${Math.round(c.at * 1000)}:all=1${dk.length ? `,volume='${dk.join('*')}':eval=frame` : ''}[c${i}]`);
 });
-const fc = [...parts, `${parts.map((_, i) => `[c${i}]`).join('')}amix=inputs=${parts.length}:normalize=0:dropout_transition=0,apad,atrim=end=${D}[bed]`,
+const fc = [...parts, `${parts.map((_, i) => `[c${i}]`).join('')}amix=inputs=${parts.length}:normalize=0:dropout_transition=0,apad=whole_dur=${D}[bed]`,
   `[${parts.length}:a]aresample=48000,aformat=channel_layouts=stereo,asplit=3[v][k1][k2]`, `[bed]asplit=2[bd][bs]`,
   `[bd]acrossover=split=1200 4500[lo][mid][hi]`, `[lo][hi]amix=inputs=2:normalize=0[lh]`,
   `[mid][k1]sidechaincompress=threshold=0.02:ratio=4:attack=25:release=450:makeup=1[midd]`,

@@ -2883,6 +2883,1601 @@
     "davppiGg3mJwhqqneMls"
    ],
    "name": "Q2"
+  },
+  {
+   "use": "toolu_01H64yCtwkyUPGWQsasyKbh8",
+   "time": "2026-12-06T13:58:00.318Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "K015 rope snap",
+   "prompt": "A thick hemp rope snapping under strain on a wooden fishing boat: one sharp fibrous crack, then a lurch of wood and a small splash, close",
+   "params": {
+    "duration_seconds": 1,
+    "prompt_influence": 0.5
+   },
+   "why": "",
+   "node": "NXaiEeaNDUbOSKmFP5Lh",
+   "sessions": [
+    "9UIbBIfNUn4I3dQPUYna",
+    "vIH7Lrzoxz4Iw7EtlcSo"
+   ],
+   "name": "K015"
+  },
+  {
+   "use": "toolu_01EVE9Qtw6Un7MER6rpn2Nso",
+   "time": "2026-12-06T13:58:24.082Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "K198 sword blow",
+   "prompt": "A short iron sword swung once through night air in a garden: a quick low blade whoosh and a muffled cry cut short, no metal clang, dark and quiet",
+   "params": {
+    "duration_seconds": 1,
+    "prompt_influence": 0.5
+   },
+   "why": "",
+   "node": "9v0lrqb3dyCrACbGr3ZY",
+   "sessions": [
+    "wEL25o3iCU5p0yqxTbOW",
+    "ZjVtbsc25bEyNk13JjEU"
+   ],
+   "name": "K198"
+  },
+  {
+   "use": "toolu_011WB47QkGGC5Svwh7Ntg4eR",
+   "time": "2026-12-06T13:58:24.085Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "K210 rooster",
+   "prompt": "A single rooster crowing once in the cold grey before dawn over a silent stone courtyard, slightly distant, with a soft echo off the walls",
+   "params": {
+    "duration_seconds": 2,
+    "prompt_influence": 0.5
+   },
+   "why": "",
+   "node": "th7bRAvJzx8LqfB0wOyA",
+   "sessions": [
+    "AEJbAFjBxTKv0ZQo9Kt6",
+    "FMzWxVUIgbk8YPZKW7uc"
+   ],
+   "name": "K210"
+  },
+  {
+   "use": "toolu_019FfcT1wtPGPwV4Lu9KcyTX",
+   "time": "2026-12-06T13:58:24.089Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "K278 boat heels",
+   "prompt": "A small wooden fishing boat heeling hard as a heavy net full of fish takes its weight: a deep hull creak, water slapping the side, wet rope straining",
+   "params": {
+    "duration_seconds": 1.5,
+    "prompt_influence": 0.5
+   },
+   "why": "",
+   "node": "WYUlZu5a8Sze4BqJQUoz",
+   "sessions": [
+    "pUdvy9FLij28UuZxmiba",
+    "cHz39VNxVfl6gQavCeqe"
+   ],
+   "name": "K278"
+  },
+  {
+   "use": "toolu_01EggueoZVErfgHBgVHtoHBR",
+   "time": "2026-12-06T13:58:24.092Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "K317 baptism",
+   "prompt": "A man laid gently back under still pool water and raised up again: a soft low plunge, then water streaming off a robe, calm, slightly distant",
+   "params": {
+    "duration_seconds": 1.5,
+    "prompt_influence": 0.5
+   },
+   "why": "",
+   "node": "yUjU9tMJQTrSzDQBHVB5",
+   "sessions": [
+    "RMMCxnGRGFketrbbmEOG",
+    "t6Jamc2prjhXGpQ32YFM"
+   ],
+   "name": "K317"
+  },
+  {
+   "use": "toolu_0167Q12MGPubhvSuM51KRcyQ",
+   "time": "2026-12-06T14:09:09.166Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N01 flock lifts",
+   "prompt": "A small flock of water birds lifting off a calm lake at dawn: a soft flurry of wingbeats, water dripping off their feet, close then rising away, quiet",
+   "params": {
+    "duration_seconds": 2
+   },
+   "why": "",
+   "node": "kt5Rq9G8h0Whcqr0DInz",
+   "sessions": [
+    "8DOQzlc3HJOHQiJ69DdT",
+    "kPHfXFMPZK4ouSeo3GfW"
+   ],
+   "name": "N01"
+  },
+  {
+   "use": "toolu_015L4AZE4WVWJhpnvtqBZEMy",
+   "time": "2026-12-06T14:09:11.021Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N02 kneel on deck",
+   "prompt": "A man dropping to his knees on the wooden deck of a small fishing boat: two soft knee thumps on wet boards and a heavy wool robe settling, close and quiet",
+   "params": {
+    "duration_seconds": 1.5
+   },
+   "why": "",
+   "node": "P9uIP1vHJKSu9IYDXKlA",
+   "sessions": [
+    "z3nVq2AKy6dG4AIJ7Sph",
+    "QVUyZZZ0DsWmR9eUodn0"
+   ],
+   "name": "N02"
+  },
+  {
+   "use": "toolu_01KxREj98e6gMw5Bv152tS3t",
+   "time": "2026-12-06T14:09:12.823Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N03 glass crack",
+   "prompt": "A crack running quickly across a large old stained-glass window: a thin spreading glassy crackle, no shatter, nothing falls, quiet",
+   "params": {
+    "duration_seconds": 1.2
+   },
+   "why": "",
+   "node": "jhaytn39JF2qUt4rCGo2",
+   "sessions": [
+    "KKnDXluLwUyAolHFkci3",
+    "YnfAhIdN5yXwSwfOBp2W"
+   ],
+   "name": "N03"
+  },
+  {
+   "use": "toolu_013VAiQ8AJaCH8o8YfefsT61",
+   "time": "2026-12-06T14:09:14.577Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N04 lead glass",
+   "prompt": "A stained-glass figure turning in its lead frame: a faint soft creak of lead and a tiny warm glass ring, very quiet",
+   "params": {
+    "duration_seconds": 1.2
+   },
+   "why": "",
+   "node": "tPBwMGOkx7WokDAEG1Ey",
+   "sessions": [
+    "orEoozvAnupOvlC599Fp",
+    "H2rF67QxDs66zVCcTOJW"
+   ],
+   "name": "N04"
+  },
+  {
+   "use": "toolu_01LN8jRoapMcNDHw5bVAh3Sw",
+   "time": "2026-12-06T14:09:16.378Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N05 crutch falls",
+   "prompt": "A wooden crutch tipping over and falling into soft dust on a village road: a light wooden clatter and one small bounce, outdoors, quiet",
+   "params": {
+    "duration_seconds": 1.2
+   },
+   "why": "",
+   "node": "lQbib32NPLxhIEyUIK4C",
+   "sessions": [
+    "ay8V5JAivA2mokHZxMGv",
+    "l9jhka2cWaHDgXC6BwrR"
+   ],
+   "name": "N05"
+  },
+  {
+   "use": "toolu_01GQDqamg2y1tMHVwyme7hvB",
+   "time": "2026-12-06T14:09:18.225Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N06 stretcher down",
+   "prompt": "A wooden stretcher lowered on ropes and set down on a packed earth floor: a soft wooden thud and ropes creaking slack, close and quiet",
+   "params": {
+    "duration_seconds": 1.6
+   },
+   "why": "",
+   "node": "CYdU8rigWLUlIA1IcDG2",
+   "sessions": [
+    "rr1t5alOuVQOagcYrdMV",
+    "FobnzEWp9T50QGufK0h9"
+   ],
+   "name": "N06"
+  },
+  {
+   "use": "toolu_0194t5mb69q1Yufz9eFfKYXU",
+   "time": "2026-12-06T14:09:20.028Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N07 basket hand-off",
+   "prompt": "A woven wicker basket of bread passed from one pair of hands to another: a soft wicker creak and rustle, close and quiet",
+   "params": {
+    "duration_seconds": 1.6
+   },
+   "why": "",
+   "node": "PqhHLsU0EPJxBiPqNE7G",
+   "sessions": [
+    "YEYexRY9kYbNkhQ8TBMh",
+    "oQDntMo1j6H4zkJMcRLc"
+   ],
+   "name": "N07"
+  },
+  {
+   "use": "toolu_01XRUEYsgcVuqWxnHT991KM4",
+   "time": "2026-12-06T14:09:21.577Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N08 soil press",
+   "prompt": "A fingertip pressing soft garden soil over a seed: one gentle earthy press and a faint crumble of dirt, very close and quiet",
+   "params": {
+    "duration_seconds": 0.8
+   },
+   "why": "",
+   "node": "HMAObNTbC4TgdFkNkHnO",
+   "sessions": [
+    "dA9qrCjn4ATz7ctiAkAn",
+    "ArScFK0ykF4F4vdqQcg6"
+   ],
+   "name": "N08"
+  },
+  {
+   "use": "toolu_01EvyJTUruxnd2sAi9PPWR6j",
+   "time": "2026-12-06T14:09:31.659Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N09 leather tree grows",
+   "prompt": "A tree made of soft leather growing and branching out quickly: creaking leather stretching, soft rustles, a gentle rising swell, warm and quiet",
+   "params": {
+    "duration_seconds": 2.5
+   },
+   "why": "",
+   "node": "ODFq4lPut9zigJw3VJXb",
+   "sessions": [
+    "kXHmlH8gEPnK5gQ2zUVf",
+    "OxymtH1CEfK4fuwL1xjn"
+   ],
+   "name": "N09"
+  },
+  {
+   "use": "toolu_01SoNF8M9ndg9RJFwzANDtDj",
+   "time": "2026-12-06T14:09:47.699Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N10 birds settle",
+   "prompt": "Small birds flying into a tree and settling on its branches: quick soft wingbeats, light twig rustles, one or two faint chirps, quiet",
+   "params": {
+    "duration_seconds": 2.5
+   },
+   "why": "",
+   "node": "pCJdI9EMyKv87TSUT6cs",
+   "sessions": [
+    "kmv4hS0tN06cSlRuk1Rf",
+    "cbsiQBcp0qulbivYOD8V"
+   ],
+   "name": "N10"
+  },
+  {
+   "use": "toolu_015rh52DLQqxHiRwTSpi7SyH",
+   "time": "2026-12-06T14:09:47.702Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N11 robe on bark",
+   "prompt": "A man in a wool robe leaning out along a sycamore branch: rough cloth scraping on bark, leaves rustling, close and quiet",
+   "params": {
+    "duration_seconds": 2.2
+   },
+   "why": "",
+   "node": "abB9Xwpfrf4HBvMXKZze",
+   "sessions": [
+    "8B19JEQv4sgRYoYX6qGV",
+    "ShpPEK3Og9TKFakbnnZH"
+   ],
+   "name": "N11"
+  },
+  {
+   "use": "toolu_01W7ArkYUt6wsjKkqajo23Cy",
+   "time": "2026-12-06T14:09:47.704Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N12 shooting star",
+   "prompt": "A shooting star streaking across a still night sky: a faint high airy whoosh with a tiny glassy shimmer trailing off, very soft",
+   "params": {
+    "duration_seconds": 1.2
+   },
+   "why": "",
+   "node": "FxVCKCE2cc1H0ejwuhMI",
+   "sessions": [
+    "lAgJhyVRz63E3tA1Samr",
+    "MvUgDweD2gHMX8sGd48R"
+   ],
+   "name": "N12"
+  },
+  {
+   "use": "toolu_01JJuQmfk6owM3dzu92oTz6F",
+   "time": "2026-12-06T14:09:47.708Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N13 bread hand-off",
+   "prompt": "A round flat loaf of bread handed from one person to another at night: a soft crust rustle and a quiet wool sleeve movement, close",
+   "params": {
+    "duration_seconds": 1.6
+   },
+   "why": "",
+   "node": "atEgxr0oXQysOVMPzKPB",
+   "sessions": [
+    "sQXPZi3qZdG3xjUdCzx1",
+    "E0ktoyLcD0uHP8z5YZff"
+   ],
+   "name": "N13"
+  },
+  {
+   "use": "toolu_01J2H2WKu62Uoq3kMy7ioAVA",
+   "time": "2026-12-06T14:09:47.710Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N14 bread tear",
+   "prompt": "Hands tearing a flat loaf of dry bread in two: a soft crusty tear and a few crumbs falling, close and quiet",
+   "params": {
+    "duration_seconds": 1.4
+   },
+   "why": "",
+   "node": "awHedF9k8fxzAeqO40sX",
+   "sessions": [
+    "nNSm5hOBqSeNbILJhG2O",
+    "6rehbadc5QNyxqhF2Yqg"
+   ],
+   "name": "N14"
+  },
+  {
+   "use": "toolu_01ErbXcjWu4cuZNEPAztmscE",
+   "time": "2026-12-06T14:09:47.713Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N15 knock + door",
+   "prompt": "Three quick soft knuckle knocks on an old wooden door at night, a third of a second apart, a short pause, then the door creaking open wide, quiet",
+   "params": {
+    "duration_seconds": 3
+   },
+   "why": "",
+   "node": "k7wd5c6O9bcYVHg6xR9q",
+   "sessions": [
+    "tn8qXTWs8Odb5Tz5Lc5p",
+    "auixJaZ3wvfjGLZb7S4r"
+   ],
+   "name": "N15"
+  },
+  {
+   "use": "toolu_01KARu1VUgp6KxmiVcVHKo13",
+   "time": "2026-12-06T14:09:47.716Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N16 door opens",
+   "prompt": "An old wooden door swinging slowly open on iron hinges: a long soft creak, no slam, quiet night",
+   "params": {
+    "duration_seconds": 1.8
+   },
+   "why": "",
+   "node": "TvLcJJGVEvuTu16nolBZ",
+   "sessions": [
+    "gkkrB8HJnDfSx4KWSMtH",
+    "3QdKZo2tAXVqg4CCa8s8"
+   ],
+   "name": "N16"
+  },
+  {
+   "use": "toolu_011m4Yga9tRWxe216VzKMq8v",
+   "time": "2026-12-06T14:09:57.841Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N17 slide down wall",
+   "prompt": "A man sliding slowly down a rough stone wall to his knees in a dark alley: wool robe scraping on stone and a soft settle, no impact, close",
+   "params": {
+    "duration_seconds": 1.6
+   },
+   "why": "",
+   "node": "2x3wMvinmju84oQzITcf",
+   "sessions": [
+    "1jqZwLg1tkERghGYtuoI",
+    "tRKySL4xOeKchky6PB61"
+   ],
+   "name": "N17"
+  },
+  {
+   "use": "toolu_01XUJ9ktwZRLmqcjgK1tqMf1",
+   "time": "2026-12-06T14:09:59.690Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N18 sob",
+   "prompt": "A grown man weeping into his sleeve in a dark alley: one muffled broken sob with a catch of breath, restrained, never wailing, close and quiet",
+   "params": {
+    "duration_seconds": 1.5
+   },
+   "why": "",
+   "node": "QMx5GFM3Clz2x3VtGzCB",
+   "sessions": [
+    "BT4SZmONAfQGIDi5iI3r",
+    "wm2aQC37NUF48km3QwmI"
+   ],
+   "name": "N18"
+  },
+  {
+   "use": "toolu_01LgzfuBkGML5JRgfqEBut9z",
+   "time": "2026-12-06T14:10:01.543Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N19 gust on road",
+   "prompt": "A gust of dry wind running down an empty dirt road: dry grass hissing as it bends and a light swirl of dust, then easing, outdoors",
+   "params": {
+    "duration_seconds": 2.5
+   },
+   "why": "",
+   "node": "m4a2vIKRaMCypO1l4bBJ",
+   "sessions": [
+    "qsJRvnJaTByZcuHGWSaS",
+    "u0UBJImhYFegp4CIN5yQ"
+   ],
+   "name": "N19"
+  },
+  {
+   "use": "toolu_0116sVvzBeiYViBEUp1azmSB",
+   "time": "2026-12-06T14:10:03.337Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N20 boat surge",
+   "prompt": "A small wooden fishing boat lurching in a swell: a hard water slap against the bow and a burst of spray, a hull creak, outdoors",
+   "params": {
+    "duration_seconds": 1.2
+   },
+   "why": "",
+   "node": "toJwrcGdyL2u4FeVUNyz",
+   "sessions": [
+    "XEEP03yAqWTda25jsFJf",
+    "9fPshITdhSiOrmJA8Iks"
+   ],
+   "name": "N20"
+  },
+  {
+   "use": "toolu_01T3WR2vaWsYZKcXxXXhvE4q",
+   "time": "2026-12-06T14:10:05.188Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N21 jump into shallows",
+   "prompt": "A man jumping from a small boat into shallow lake water: one big splash, then water sloshing round his legs as he stands, outdoors",
+   "params": {
+    "duration_seconds": 1.5
+   },
+   "why": "",
+   "node": "IkHRVpepv7a502xKbBwo",
+   "sessions": [
+    "AUenIjcWHZHOa5gmWqlq",
+    "fi3jMItU5VOlfIolJdsN"
+   ],
+   "name": "N21"
+  },
+  {
+   "use": "toolu_01Sk1hWb22h5bzpHDo4HzVaK",
+   "time": "2026-12-06T14:10:07.039Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N22 woodcut path",
+   "prompt": "A wood carving knife cutting one long winding path into a wooden block: a continuous fibrous scrape turning back and forth in switchbacks with tiny pauses, close and quiet",
+   "params": {
+    "duration_seconds": 7
+   },
+   "why": "",
+   "node": "xWRJJ64n57pW3cqNlWVB",
+   "sessions": [
+    "oHxpWtrocQr6UlSlY79S",
+    "1lh8cyFm6umR1g1s7Dul"
+   ],
+   "name": "N22"
+  },
+  {
+   "use": "toolu_01FWZXjMC4W1YMPRhTeQpozg",
+   "time": "2026-12-06T14:10:08.691Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "N23 woodcut figures",
+   "prompt": "A small gouge cutting many tiny figures into a woodblock one after another: short quick fibrous chip cuts about every 0.7 seconds, steady and quiet, close",
+   "params": {
+    "duration_seconds": 17
+   },
+   "why": "",
+   "node": "EfBNIi6UrhgxJWn8QmG3",
+   "sessions": [
+    "kXocgh5mHZffkwXe2cC5",
+    "svqgvfpp443RkfqCw8yD"
+   ],
+   "name": "N23"
+  },
+  {
+   "use": "toolu_014udSevXfaUyGhvVzeotNU7",
+   "time": "2026-12-06T14:50:14.702Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "A01",
+   "prompt": "A kneeling man bowing his head a little deeper in prayer in a small quiet room: a faint wool robe settling and one soft slow breath, very close and quiet",
+   "params": {
+    "duration_seconds": 1.2
+   },
+   "why": "",
+   "node": "VOIl9keRfbO4O3ZVsIuD",
+   "sessions": [
+    "FMOuFfQxdvVHo52R4uvq",
+    "ZykKer3GyAZR7zrH4nZQ"
+   ],
+   "name": "A01"
+  },
+  {
+   "use": "toolu_015aDXV6omJgPhbFciPPiuT5",
+   "time": "2026-12-06T14:50:16.453Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "C01",
+   "prompt": "A man seated in a small wooden fishing boat stretching his arm out over the water: a slow sleeve rustle, water lapping gently at the hull",
+   "params": {
+    "duration_seconds": 2.2
+   },
+   "why": "",
+   "node": "rInirrqhCheXk5t2mMMU",
+   "sessions": [
+    "f8wX5k9oubYN5paqAXjq",
+    "Lz139JKdMGWqLG94Ru37"
+   ],
+   "name": "C01"
+  },
+  {
+   "use": "toolu_01R2iJmYgtZwyQSLKMiyj5G7",
+   "time": "2026-12-06T14:50:18.203Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "F07",
+   "prompt": "A round stained-glass sun pane glowing back to life in an empty lead frame: a warm soft glassy bloom, delicate and quiet",
+   "params": {
+    "duration_seconds": 1.6
+   },
+   "why": "",
+   "node": "tIhOSb8nnefCyF341Dj3",
+   "sessions": [
+    "yMVSyiAkwMFEI3K5ak5Y",
+    "h43ASERcetggWslMN6eW"
+   ],
+   "name": "F07"
+  },
+  {
+   "use": "toolu_01A2hUPzp1Eub5VTPr5AXY7G",
+   "time": "2026-12-06T14:50:48.159Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "B01",
+   "prompt": "Slow sandalled footsteps walking up a dusty village road in the heat: soft steps in dry dust, a robe swishing, outdoors, quiet",
+   "params": {
+    "duration_seconds": 1.8
+   },
+   "why": "",
+   "node": "URl47jj3HIYSDZ820oCy",
+   "sessions": [
+    "6ibgSbYqOZnja3oMSL1Q",
+    "5Rozu8hdv4hEypw7Ax8q"
+   ],
+   "name": "B01"
+  },
+  {
+   "use": "toolu_01TbE269T7uLxzg3Y3Wn3ehg",
+   "time": "2026-12-06T14:50:48.206Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "C02",
+   "prompt": "A man rising to his feet from the dusty ground: a robe rustling and a soft scuff of hands and sandals in dust, outdoors",
+   "params": {
+    "duration_seconds": 1.4
+   },
+   "why": "",
+   "node": "DolEfKf4BsRol8pMbpHW",
+   "sessions": [
+    "IG0MQdYxlQTpdNUXPZec",
+    "efxO8A50V628ZcvbOWLu"
+   ],
+   "name": "C02"
+  },
+  {
+   "use": "toolu_018bjQeDhFGNDF4JMewTALBU",
+   "time": "2026-12-06T14:50:48.211Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "D01",
+   "prompt": "Two arms wrapped in loose linen bandages rising slowly: soft dry rustling of cloth strips, close and quiet",
+   "params": {
+    "duration_seconds": 1.8
+   },
+   "why": "",
+   "node": "6Cg2RQxMM7VyVDuSQqyI",
+   "sessions": [
+    "6ECdjCY2ShQ7lNpTEr1C",
+    "EIk7MiJBmk2nRiloXlw5"
+   ],
+   "name": "D01"
+  },
+  {
+   "use": "toolu_01MkEia19TF551uk4VNQVWWm",
+   "time": "2026-12-06T14:50:48.215Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "A02",
+   "prompt": "A man raising his hand to his ear in a dusty village street: a short soft rustle of a coarse linen sleeve, close and quiet",
+   "params": {
+    "duration_seconds": 1.2
+   },
+   "why": "",
+   "node": "GJT3gw60KBIQ7fTebCNO",
+   "sessions": [
+    "7sRyuoWNWjL8WbhBfzkY",
+    "I13sKp4aKdgNbkGe63WY"
+   ],
+   "name": "A02"
+  },
+  {
+   "use": "toolu_013yCWJ9dntCQVAjzaYgmXPm",
+   "time": "2026-12-06T14:50:48.218Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "E01",
+   "prompt": "A seated crowd on a grassy hillside at evening stirring as some point down the slope: a ripple of low murmurs and robe rustles, quiet",
+   "params": {
+    "duration_seconds": 1.6
+   },
+   "why": "",
+   "node": "Oe6nHiQYAGEhTJJIBEJF",
+   "sessions": [
+    "68zuBSPdU5NoDCFe0SmW",
+    "t7gNVGpTUqxJv6Uxa7tF"
+   ],
+   "name": "E01"
+  },
+  {
+   "use": "toolu_01MTXnU6iPsZcYZ2dgy4bDLK",
+   "time": "2026-12-06T14:51:00.147Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "D02",
+   "prompt": "A man lifting a wooden shepherd staff high in a crowd on a hillside: a light wood knock and a sleeve rustle",
+   "params": {
+    "duration_seconds": 1.6
+   },
+   "why": "",
+   "node": "RsjQzPoWbyYbrZuYJ1Nl",
+   "sessions": [
+    "lFsNPQtU7NUwuTvFFm06",
+    "SduKPPVtvLU8mpqNndtj"
+   ],
+   "name": "D02"
+  },
+  {
+   "use": "toolu_01NbRYRySe9coa2DVW8rM798",
+   "time": "2026-12-06T14:51:01.898Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "E02",
+   "prompt": "A crowd pressing in toward one man on a grassy hillside: many shuffling feet on grass, robes brushing, a few murmurs",
+   "params": {
+    "duration_seconds": 1.2
+   },
+   "why": "",
+   "node": "GY4O1d8aGMDzcYYprC42",
+   "sessions": [
+    "cdOEDqN5y0GyE7FVIYtn",
+    "GtyVcrKUxp3dIKKaKWNF"
+   ],
+   "name": "E02"
+  },
+  {
+   "use": "toolu_01SPXQqbnrSUik5hGRo7qFJy",
+   "time": "2026-12-06T14:51:03.660Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "B02",
+   "prompt": "A man reaching the top of a grassy hill and stopping: two last sandal steps on dry grass, a robe settling, evening air",
+   "params": {
+    "duration_seconds": 1.3
+   },
+   "why": "",
+   "node": "IxTzYdEDyGwjbGDJCLx9",
+   "sessions": [
+    "SdA5FG0fFg9SWatpXjaS",
+    "b8p6Ld0QetGBtqETx3y9"
+   ],
+   "name": "B02"
+  },
+  {
+   "use": "toolu_01U5rM9fWDjCw6gCTgJkKDzB",
+   "time": "2026-12-06T14:51:31.090Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "B03",
+   "prompt": "A man stopping on a dry dirt road and turning back toward others: a sandal scuff on dust and a robe rustle, heard from a little distance, outdoors",
+   "params": {
+    "duration_seconds": 1.8
+   },
+   "why": "",
+   "node": "bLNyGmBwvHx7XatRZELx",
+   "sessions": [
+    "f3X0iEMeBkZ5ebzL7Fvr",
+    "p6EAonQT5Nz96HtyEeV6"
+   ],
+   "name": "B03"
+  },
+  {
+   "use": "toolu_01Evii3VZHpgXETypju1JJHf",
+   "time": "2026-12-06T14:51:31.094Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "B04",
+   "prompt": "One half step forward on a dry dirt road in a leather sandal, a soft wool robe rustle, outdoors, quiet",
+   "params": {
+    "duration_seconds": 1.8
+   },
+   "why": "",
+   "node": "NTVjZrJYSVpwilFHnkNI",
+   "sessions": [
+    "IFWi5XemPBTEahET1GVY",
+    "2lJZDbcp0pLxHrYqaUcb"
+   ],
+   "name": "B04"
+  },
+  {
+   "use": "toolu_01Y1sLdfkuzWH8WstiUyXP25",
+   "time": "2026-12-06T14:51:31.098Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "C03",
+   "prompt": "A man reaching his hand out to his side: a short soft linen sleeve rustle, close and quiet",
+   "params": {
+    "duration_seconds": 1.8
+   },
+   "why": "",
+   "node": "0WVDrsJ0yWGTn812GmDk",
+   "sessions": [
+    "Qs3m3ZAv0ypj8aeKWVw7",
+    "xCrIDv03e9LcFV5UW83r"
+   ],
+   "name": "C03"
+  },
+  {
+   "use": "toolu_01D1Ju44BJDpNnDYebGVUR48",
+   "time": "2026-12-06T14:51:31.102Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "A03",
+   "prompt": "A leather shadow-puppet hand moving down onto a stretched cloth screen and lifting off it again: a soft leather creak and a light papery touch on cloth, close and quiet",
+   "params": {
+    "duration_seconds": 1.5
+   },
+   "why": "",
+   "node": "iBQByQY2S8hFOCIWt8Cm",
+   "sessions": [
+    "t4TCzLLlRNRrH7E7ShWD",
+    "PSvzNezYo6BKNCV30IMp"
+   ],
+   "name": "A03"
+  },
+  {
+   "use": "toolu_01NELLpSPUXkvPC1qMjWrv1r",
+   "time": "2026-12-06T14:51:31.105Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "F04",
+   "prompt": "A painted cloth screen falling away to open sunlit air: a soft fabric slide, then a warm airy opening with faint birds far off",
+   "params": {
+    "duration_seconds": 2.4
+   },
+   "why": "",
+   "node": "XGoQIPi5wMgDtWsSRgkk",
+   "sessions": [
+    "h7c0gOwHVthzTyMfN3gG",
+    "ym4kaTJlkpJXzisSZZ36"
+   ],
+   "name": "F04"
+  },
+  {
+   "use": "toolu_019Je85DzHiyFeVLQGSYwJiV",
+   "time": "2026-12-06T14:51:31.108Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "F01",
+   "prompt": "Families walking on a dirt road slowing to a stop one after another: footsteps in dust, small children shuffling, quiet outdoors",
+   "params": {
+    "duration_seconds": 2.6
+   },
+   "why": "",
+   "node": "XpomzQ41262WO1LWjmZV",
+   "sessions": [
+    "OhZ62zSO254M22d6nLxz",
+    "h9RYjzGepxvjCw4CmG14"
+   ],
+   "name": "F01"
+  },
+  {
+   "use": "toolu_018XxgrakfWMEaAC5xTHs1C5",
+   "time": "2026-12-06T14:51:31.111Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "A04",
+   "prompt": "A little girl holding out her two empty hands, palms up, on a road: a tiny soft rustle of a light cotton sleeve, very close and quiet",
+   "params": {
+    "duration_seconds": 1.4
+   },
+   "why": "",
+   "node": "QEyLDK83o3rDdkZIN3dn",
+   "sessions": [
+    "xhtPYqJkHaTGJlaYyzvI",
+    "54v16FEfnoxBrxyQc8eU"
+   ],
+   "name": "A04"
+  },
+  {
+   "use": "toolu_01AQBCKWRZkDxdMkfT9Cszt9",
+   "time": "2026-12-06T14:51:47.885Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "A05",
+   "prompt": "A man in a wool robe lifting his head and chest to call up into a tree outdoors: a robe rustle and a short breath drawn in, leaves faint above, quiet",
+   "params": {
+    "duration_seconds": 2.2
+   },
+   "why": "",
+   "node": "GHRU3sbUpbhsehNrvz9W",
+   "sessions": [
+    "3GMutlfQjElQPoV8aZZJ",
+    "5sT9yyT0YvEUdQSJ51EM"
+   ],
+   "name": "A05"
+  },
+  {
+   "use": "toolu_01VQ2qFraaE4ioSExuw5qwNJ",
+   "time": "2026-12-06T14:51:49.572Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "A06",
+   "prompt": "A man turning his head sharply toward a door in a quiet room: a short wool robe rustle on the shoulder, close",
+   "params": {
+    "duration_seconds": 1.6
+   },
+   "why": "",
+   "node": "4Uhd7KTdpNbwDKc2AsBc",
+   "sessions": [
+    "vAlWRIby5GEjpg6MAEDT",
+    "G74mtNKCY5Tzrn1eXxpY"
+   ],
+   "name": "A06"
+  },
+  {
+   "use": "toolu_01Gy9ueZ3ErPUHoV8wn8hu55",
+   "time": "2026-12-06T14:51:51.324Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "D03",
+   "prompt": "A man opening his arm wide in welcome toward a doorway indoors: a soft broad sweep of a rich robe sleeve, warm and quiet",
+   "params": {
+    "duration_seconds": 2.2
+   },
+   "why": "",
+   "node": "OL0EPTMqEPQ06jrYFXaN",
+   "sessions": [
+    "NKnWMmUMbpI8myK8jdB1",
+    "IpvpvWtRyd6qfO3LIoFW"
+   ],
+   "name": "D03"
+  },
+  {
+   "use": "toolu_01U22GUv3iXrLjbeY3S6wpBx",
+   "time": "2026-12-06T14:51:57.947Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "B05",
+   "prompt": "A man turning and stepping toward a door on a packed earth floor indoors: two soft sandal steps and a robe rustle, quiet room",
+   "params": {
+    "duration_seconds": 1.4
+   },
+   "why": "",
+   "node": "OFSrFH88IthKyBJrY7PC",
+   "sessions": [
+    "nwuPK315XUhNvpbiXGeP",
+    "NN5QQkextM8rf6xpRcx3"
+   ],
+   "name": "B05"
+  },
+  {
+   "use": "toolu_018Bi9zAAN3TCBCPV6E9ZmbR",
+   "time": "2026-12-06T14:51:57.950Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "G01",
+   "prompt": "Hands lifting a heavy leather purse full of coins: muffled coins chinking inside the leather, a strap creak, close",
+   "params": {
+    "duration_seconds": 2.2
+   },
+   "why": "",
+   "node": "4jSxplp2OdV3Dtlrx7C9",
+   "sessions": [
+    "ANJ5GPKTn3wLuMIuRCGi",
+    "XOo5je0ANYG1Y63mTyLM"
+   ],
+   "name": "G01"
+  },
+  {
+   "use": "toolu_019hL2FL15kQFUQN1pusAJzh",
+   "time": "2026-12-06T14:51:57.953Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "G02",
+   "prompt": "A lit clay oil lamp handed from one person to another at night: a tiny clay clink and the small flame fluttering, close and quiet",
+   "params": {
+    "duration_seconds": 2
+   },
+   "why": "",
+   "node": "OeD2ilywTOkGvEEUhl08",
+   "sessions": [
+    "sxGB6NTlc7cUufmp2xVn",
+    "qFZWpiQh6sgyDo3lnaIT"
+   ],
+   "name": "G02"
+  },
+  {
+   "use": "toolu_0141U1Syy5U3A4YKhFzt9rAe",
+   "time": "2026-12-06T14:51:58.288Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "B06",
+   "prompt": "The last two slow footsteps of a man coming to a stop on a stone path on a hillside: sandals on stone, while other footsteps pass on",
+   "params": {
+    "duration_seconds": 2
+   },
+   "why": "",
+   "node": "EpBmtxFeX6Fxj1H8TkP6",
+   "sessions": [
+    "5uDxI6nu4WEYDVWjCZyq",
+    "pS2i8sGEPcGONp4wAQ6O"
+   ],
+   "name": "B06"
+  },
+  {
+   "use": "toolu_0163nT5sMGvVa6AhzuMSwoMs",
+   "time": "2026-12-06T14:52:00.022Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "A07",
+   "prompt": "A man bowing his head on a windy hillside above a city: a soft cloak rustle stirred by the breeze, quiet",
+   "params": {
+    "duration_seconds": 1.8
+   },
+   "why": "",
+   "node": "9P7kiQwot80pL93Ol2od",
+   "sessions": [
+    "tdyncPKDrrgt6dQtlep7",
+    "QWRy4T6JZXqihfcmaC1W"
+   ],
+   "name": "A07"
+  },
+  {
+   "use": "toolu_015k1UVJAaEqr6Zxe2oo8ohW",
+   "time": "2026-12-06T14:52:01.824Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "C04",
+   "prompt": "A hand reaching gently to a wounded man in an olive garden at night: a soft sleeve rustle, a breath, crickets faint, very quiet",
+   "params": {
+    "duration_seconds": 2.4
+   },
+   "why": "",
+   "node": "sLttMJhpmKV6goV50bid",
+   "sessions": [
+    "mxAkf9ekYRX8pBYj6yio",
+    "eU6AookuLs0Z4loksH42"
+   ],
+   "name": "C04"
+  },
+  {
+   "use": "toolu_014TJGbwVXTcmEP6nXQECGHJ",
+   "time": "2026-12-06T14:52:03.323Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "B07",
+   "prompt": "Light footsteps of a young woman crossing courtyard stones toward a crackling fire at night: a few soft sandal steps, the fire close",
+   "params": {
+    "duration_seconds": 1.6
+   },
+   "why": "",
+   "node": "mhGxkZ5DeDQ2GzOnCNop",
+   "sessions": [
+    "MbkhJotmFt0EWboBRVwC",
+    "og7h24g5pYJIdX5VBCYZ"
+   ],
+   "name": "B07"
+  },
+  {
+   "use": "toolu_011MVc6iumcU1LMkrxCr3mNt",
+   "time": "2026-12-06T14:52:18.080Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "A08",
+   "prompt": "A man turning away abruptly beside a crackling courtyard fire at night: a quick cloak rustle and one sandal scuff on stone",
+   "params": {
+    "duration_seconds": 1.4
+   },
+   "why": "",
+   "node": "P95YWFvvRiUpUiPpNqPD",
+   "sessions": [
+    "iNCha0mvoIR7LHpGoNjp",
+    "kzIB6QlHCbyyd64gKfrA"
+   ],
+   "name": "A08"
+  },
+  {
+   "use": "toolu_01W1LCAFoQNpMDuuJGvrfmUW",
+   "time": "2026-12-06T14:52:19.830Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "A09",
+   "prompt": "A man lifting his head and glancing over his shoulder at night: a small cloak rustle and a held breath, quiet stone courtyard",
+   "params": {
+    "duration_seconds": 1.2
+   },
+   "why": "",
+   "node": "LyRo5qj44TsFLTQl6rX8",
+   "sessions": [
+    "h8oSdRWoQAhor7oKu6G8",
+    "BzTXJoapy6R7NUrLGeKX"
+   ],
+   "name": "A09"
+  },
+  {
+   "use": "toolu_01VbHWeDQ1kLQoeQxCyhdKwe",
+   "time": "2026-12-06T14:52:21.530Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "E03",
+   "prompt": "Three men walking under a stone archway at night: three pairs of sandals on stone, a slight echo, quiet",
+   "params": {
+    "duration_seconds": 1.4
+   },
+   "why": "",
+   "node": "C60qP9j0fRWlS2dO2ehB",
+   "sessions": [
+    "WZm5Hd8P6AogCcaTyHIt",
+    "0lgeTEgvylkkDJBOnYlY"
+   ],
+   "name": "E03"
+  },
+  {
+   "use": "toolu_01TGVhSN5xKP27agvzFWaUgp",
+   "time": "2026-12-06T14:52:32.218Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "G03",
+   "prompt": "Guards lowering their burning torches and walking out of a stone courtyard at night: torch flames fluttering and a few footsteps on stone fading",
+   "params": {
+    "duration_seconds": 1.8
+   },
+   "why": "",
+   "node": "RpPIvq9ArWvwq1hSvnPA",
+   "sessions": [
+    "IbcRThg1L2fVbhf6Qgd1",
+    "JgG5bhECy17KAwsjNkNp"
+   ],
+   "name": "G03"
+  },
+  {
+   "use": "toolu_01NKZMr4qkdfZe7gZUFrBUaz",
+   "time": "2026-12-06T14:52:32.225Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "G04",
+   "prompt": "A man flinching at night: a sharp short intake of breath and a small cloak rustle, close",
+   "params": {
+    "duration_seconds": 1.2
+   },
+   "why": "",
+   "node": "wcGQWQ7QAwHkF8lORJkJ",
+   "sessions": [
+    "fIU8Oq2CIr4DqMTk3Kt8",
+    "JXyfoXDW8scp3Ijzk6aL"
+   ],
+   "name": "G04"
+  },
+  {
+   "use": "toolu_015Vw1ib2ZcNp9cHRQxaB3UC",
+   "time": "2026-12-06T14:52:32.228Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "A10",
+   "prompt": "A Roman governor slowly moving his hand in a heavy wool toga in a silent stone hall at night: a slow rich fabric rustle of the sleeve, a brazier crackling faintly far off",
+   "params": {
+    "duration_seconds": 2.2
+   },
+   "why": "",
+   "node": "uUHf81PclWUk2LrPsqGK",
+   "sessions": [
+    "ocPOV4ofqjLdRGujvUVH",
+    "o0wbsZXW57yOcwK0Rp6O"
+   ],
+   "name": "A10"
+  },
+  {
+   "use": "toolu_01SmqFwJwHt4yUj2MtinbEDz",
+   "time": "2026-12-06T14:52:32.232Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "G05",
+   "prompt": "An iron brazier fire sinking to embers in a dark stone hall: soft crackles dying down to faint ticks, very quiet",
+   "params": {
+    "duration_seconds": 3
+   },
+   "why": "",
+   "node": "iwdVAIgqwHzRqh2TlU39",
+   "sessions": [
+    "vjPioKDAr6e301l1hBDs",
+    "5ZjjMeNlv3OulqGktf7J"
+   ],
+   "name": "G05"
+  },
+  {
+   "use": "toolu_01WP9rHtC9BMALMJDjvuufGR",
+   "time": "2026-12-06T14:52:32.243Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "G07",
+   "prompt": "A red pastel stick pressed onto thick textured paper to make one small point: a soft dry gritty tap and a short rub, very close",
+   "params": {
+    "duration_seconds": 1.6
+   },
+   "why": "",
+   "node": "b8ZftfRiWGY08SiuvuGt",
+   "sessions": [
+    "d7JTQURHBJK2VtY31afX",
+    "7CzkK0rukqhYbOwAe0gz"
+   ],
+   "name": "G07"
+  },
+  {
+   "use": "toolu_01XFKfDgrhSmTVL6Kk8YmvFQ",
+   "time": "2026-12-06T14:52:32.246Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "F02",
+   "prompt": "One quiet step through a torn heavy curtain onto a stone temple floor: a sandal on stone, heavy cloth brushing aside, then a soft warm swell of light",
+   "params": {
+    "duration_seconds": 2.4
+   },
+   "why": "",
+   "node": "BNSeK4kNDp6tZUtDXeD4",
+   "sessions": [
+    "LSkv2iXiZBNOxHcnvKAa",
+    "n0uRsVBxwwbTF7Rm5KFa"
+   ],
+   "name": "F02"
+  },
+  {
+   "use": "toolu_01KYJsomx3e9fxM3Fwf1Qxqa",
+   "time": "2026-12-06T14:52:33.636Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "F03",
+   "prompt": "A faint first glow rising in a dark rock-cut tomb: a very soft low airy swell in cool still air, almost silent",
+   "params": {
+    "duration_seconds": 2.2
+   },
+   "why": "",
+   "node": "e4bDzenzdLWycJL4GKCC",
+   "sessions": [
+    "ewaTwyMYJfI3csmqFd9g",
+    "6Rzwet4jeYbApAMTMikR"
+   ],
+   "name": "F03"
+  },
+  {
+   "use": "toolu_011KcmTFaAP8eH8z3z22GrYy",
+   "time": "2026-12-06T14:52:47.765Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "A11",
+   "prompt": "A man lifting his head a little from his forearm against a rough stone wall: a quiet breath in and a wool sleeve sliding on stone, very close",
+   "params": {
+    "duration_seconds": 1.8
+   },
+   "why": "",
+   "node": "eUA71cgkIr0ikm6CwoMO",
+   "sessions": [
+    "Xsl3rChY9muHSmlxxhLJ",
+    "3PHLDk3Em0YtFGvNjbsM"
+   ],
+   "name": "A11"
+  },
+  {
+   "use": "toolu_016Xy7XPvSfmzyq5BcthNS4j",
+   "time": "2026-12-06T14:52:49.518Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "F05",
+   "prompt": "A man pulling his wool cloak tight round himself on a wet fishing boat: a firm fabric rustle, water lapping the hull",
+   "params": {
+    "duration_seconds": 1.4
+   },
+   "why": "",
+   "node": "KGQO8VvSWLgNWcQzwIK7",
+   "sessions": [
+    "BvcZlSpCIwAKRuZiHemk",
+    "QoKlelGMzQFFDoyL4sSC"
+   ],
+   "name": "F05"
+  },
+  {
+   "use": "toolu_01Y3TX16fz1DWqDEN1rBQFwT",
+   "time": "2026-12-06T14:53:10.385Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "A12",
+   "prompt": "A man in a heavy mantle raising his arm to point and lowering it on a windy hilltop: a broad mantle rustle in the wind, outdoors",
+   "params": {
+    "duration_seconds": 2.2
+   },
+   "why": "",
+   "node": "3FV8PCl05h7tH7ADML0k",
+   "sessions": [
+    "RCYq4tYmrNU98pR98Zo5",
+    "2FM1jQvVMoDzNCqOSlsI"
+   ],
+   "name": "A12"
+  },
+  {
+   "use": "toolu_01RN5LPmq39ThXZJkThTfgFZ",
+   "time": "2026-12-06T14:53:10.399Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "E04",
+   "prompt": "A small group of men turning together on a stony hilltop: robes rustling, sandals shifting on gravel, wind",
+   "params": {
+    "duration_seconds": 1.6
+   },
+   "why": "",
+   "node": "phgIXBFar5r3MwgwVzFq",
+   "sessions": [
+    "IMhBGePNY67x0VFQmN92",
+    "3yMYchrDEUPsyfy2QbAi"
+   ],
+   "name": "E04"
+  },
+  {
+   "use": "toolu_01UYYM7rbKmdejXZ4URtkWrg",
+   "time": "2026-12-06T14:53:10.403Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "G06",
+   "prompt": "Twelve thin lines of light shooting out one after another a tenth of a second apart, each a soft rising glassy whoosh arcing far away, delicate and quiet",
+   "params": {
+    "duration_seconds": 2.6
+   },
+   "why": "",
+   "node": "GqH7aLh7podQ8HyRZUP4",
+   "sessions": [
+    "u9kuKHl7NxGgiE9FBYC9",
+    "IeGpardavZBRngWuVLw3"
+   ],
+   "name": "G06"
+  },
+  {
+   "use": "toolu_013fWWgCBopaAvSXtA3jmCXZ",
+   "time": "2026-12-06T14:53:10.407Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "F06",
+   "prompt": "A man straightening up slowly from a bow in a linen robe outdoors: a soft cloth rustle and a breath in",
+   "params": {
+    "duration_seconds": 1.6
+   },
+   "why": "",
+   "node": "qW1jSEMx7K9VIIWkZQvz",
+   "sessions": [
+    "VjN9uwlbcnCjamLtG8e0",
+    "HEIGQEXserShEuxypawp"
+   ],
+   "name": "F06"
+  },
+  {
+   "use": "toolu_01QSv2qP6uWsvaYnw39X1Wg3",
+   "time": "2026-12-06T14:53:10.410Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "D04",
+   "prompt": "A preacher raising his arms in a linen robe in the open air above a large quiet crowd: sleeves rustling, the hush of many people far below",
+   "params": {
+    "duration_seconds": 2.2
+   },
+   "why": "",
+   "node": "DbM0YKIZSBz2qdwPjqkz",
+   "sessions": [
+    "qrnN47s2suCv9SssTaLA",
+    "X0wFqbpv4K21Q5u7cdw0"
+   ],
+   "name": "D04"
+  },
+  {
+   "use": "toolu_016tJmSHoS5iEDPAQkEQEWBK",
+   "time": "2026-12-06T14:53:10.413Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "E05",
+   "prompt": "A few people turning back and looking up in a quiet night street: robes rustling softly, a faint shuffle of sandals on stone",
+   "params": {
+    "duration_seconds": 2.6
+   },
+   "why": "",
+   "node": "XesgXZbUQ17ewXZuo47Z",
+   "sessions": [
+    "oTNh7XdGGzVM4TbVqHZm",
+    "U1VybX0Tpdk2lqLKUlBU"
+   ],
+   "name": "E05"
+  },
+  {
+   "use": "toolu_01S3Ln9b3GKnEmm3L1q8i5Mn",
+   "time": "2026-12-06T15:00:05.698Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "H01",
+   "prompt": "Close-miked foley: a fingertip pressing down into soft moist garden soil over a seed, one clear earthy press and a crumble of loose dirt grains, dry and intimate, clearly audible",
+   "params": {
+    "duration_seconds": 0.8
+   },
+   "why": "",
+   "node": "uWTA8nxqabq1VdQBV9Tv",
+   "sessions": [
+    "1cROSuHL6BZAhEgabF2p",
+    "wJRNoXX0tXakKde9DHyt"
+   ],
+   "name": "H01"
+  },
+  {
+   "use": "toolu_01MALHDknj8CuNpDa1QVXBjY",
+   "time": "2026-12-06T15:00:08.052Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "H02",
+   "prompt": "Close-miked foley: a small child stretching out both arms, palms up, a clear soft rustle of light cotton sleeves moving forward and stopping, intimate and clearly audible, outdoors",
+   "params": {
+    "duration_seconds": 1.4
+   },
+   "why": "",
+   "node": "qjr9CD4fq3JBEe2EeKio",
+   "sessions": [
+    "DgedNyY1oQSj0XfLyaRY",
+    "RoY51yZLAXXwk7PiY1uc",
+    "A5hYSLtHq9OJ2Qz2qTNe",
+    "RLFSiwaZxVqGsTHKtbro"
+   ],
+   "name": "H02"
+  },
+  {
+   "use": "toolu_01Ww4gnjaaxqbi4K1sHduk6Q",
+   "time": "2026-12-06T15:00:10.246Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "H03",
+   "prompt": "Close-miked foley: a round flat loaf of bread passed from one hand to another, a clear dry crust crackle as fingers grip it, then a wool sleeve rustle, intimate and clearly audible",
+   "params": {
+    "duration_seconds": 1.6
+   },
+   "why": "",
+   "node": "DqNDZ1PpUoECUqImZULJ",
+   "sessions": [
+    "9whI7AyzkqdpEadvffxv",
+    "SkLglOcfLO9QPb1hc5sE"
+   ],
+   "name": "H03"
+  },
+  {
+   "use": "toolu_015QRhM5iA4XH9mvj2e5CZEF",
+   "time": "2026-12-06T15:00:12.595Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "H04",
+   "prompt": "Close-miked foley: a hand reaching out slowly in a linen sleeve, a clear soft sleeve rustle and a gentle breath out, crickets in an olive garden at night behind, intimate and clearly audible",
+   "params": {
+    "duration_seconds": 2.4
+   },
+   "why": "",
+   "node": "cIpwY5f9yeThpcXNhoVu",
+   "sessions": [
+    "LxefTThVDOC3u66t29Bn",
+    "WsXp57tw9ZcuUYpV1MdA"
+   ],
+   "name": "H04"
+  },
+  {
+   "use": "toolu_01RAeX3W1XXzfy87jPUUS4M3",
+   "time": "2026-12-06T15:00:14.945Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "H05",
+   "prompt": "Close-miked foley: a man in a wool cloak turning his head sharply over his shoulder, a clear cloak rustle and a short caught breath, stone courtyard at night, clearly audible",
+   "params": {
+    "duration_seconds": 1.2
+   },
+   "why": "",
+   "node": "VeCF0pCUNXqYy4DTEZVr",
+   "sessions": [
+    "6FVRzgT4QrPIB75wntIR",
+    "GTFG4SDR3djYyDb9o8o8"
+   ],
+   "name": "H05"
+  },
+  {
+   "use": "toolu_012HoYHDfAexwYDgTJYUMuqZ",
+   "time": "2026-12-06T15:00:17.094Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "H06",
+   "prompt": "Foley: three or four people in long robes turning around together on a stone street at night, a clear rustle of robes and a shuffle of sandals on stone, then stillness, clearly audible",
+   "params": {
+    "duration_seconds": 2.6
+   },
+   "why": "",
+   "node": "Sn619GWVLFzvATGY1kNv",
+   "sessions": [
+    "dD35SOB4EHnc3b7ZcJKd",
+    "025tU6riPlvlcg70lF9e"
+   ],
+   "name": "H06"
+  },
+  {
+   "use": "toolu_01KgZf9W8dsPBxYeA6EaF4w7",
+   "time": "2026-12-06T15:02:55.564Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_update_node",
+   "model": "",
+   "label": "",
+   "prompt": "Foley: two arms in light cotton sleeves stretching forward and opening, palms up, a clear soft fabric rustle that moves and then stops, outdoors on a dirt road, clearly audible",
+   "params": {
+    "node_id": "qjr9CD4fq3JBEe2EeKio"
+   },
+   "why": "",
+   "node": "",
+   "sessions": []
+  },
+  {
+   "use": "toolu_01CVvu5722axmuxqNSP2x6XK",
+   "time": "2026-12-06T15:04:08.484Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "H07",
+   "prompt": "Foley: an arm in a heavy linen sleeve sweeping forward to reach out, one clear full fabric swish and a soft exhale, crickets behind in a night garden, present and clearly audible",
+   "params": {
+    "duration_seconds": 2.4
+   },
+   "why": "",
+   "node": "qQ3WOH5a0BZjQ7Cswzvj",
+   "sessions": [
+    "4QS9ArcwZto9EgxPh6yV",
+    "zbBQBuUypAEGEANC6H6t"
+   ],
+   "name": "H07"
+  },
+  {
+   "use": "toolu_01W3oraG4C2aRht293Evn7CT",
+   "time": "2026-12-06T15:04:10.634Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "H08",
+   "prompt": "Foley: two arms wrapped in long dry linen cloth strips lifting up, a clear papery rustle and flapping of loose cloth strips, present and clearly audible, inside a stone tomb",
+   "params": {
+    "duration_seconds": 1.8
+   },
+   "why": "",
+   "node": "2gk4EjbaOUxr3U3hDWCG",
+   "sessions": [
+    "9k2ofqTtdofML8m95ARv",
+    "eq9i587ekoAlM5j2PKV3"
+   ],
+   "name": "H08"
+  },
+  {
+   "use": "toolu_019RmJ3GBCYvSz6Xc6WMUgyH",
+   "time": "2026-12-06T15:04:33.888Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_update_node",
+   "model": "",
+   "label": "",
+   "prompt": "Foley: two arms wrapped in long dry linen cloth strips lifting slowly upward, a clear papery rustle of loose cloth strips, outdoors in a small village, present and clearly audible",
+   "params": {
+    "node_id": "2gk4EjbaOUxr3U3hDWCG"
+   },
+   "why": "",
+   "node": "",
+   "sessions": []
   }
  ],
  "title": "「kingdom」",

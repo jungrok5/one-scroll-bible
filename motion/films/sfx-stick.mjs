@@ -9,7 +9,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { music, renderCues } from './music-bus.mjs';
+import { music, renderCues, ffGraph } from './music-bus.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, '..', '..'), P = join(ROOT, 'motion', 'pilot');
 const a = process.argv.slice(2), R = 16000;
 const pcm = (f, af) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-i', f, '-af', af, '-ac', '1', '-ar', String(R), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
@@ -24,7 +24,7 @@ const maxWin = (x, w) => { let best = -120; for (let i = 0; i + w <= x.length; i
 function musicRef(list) {
   const inp = [], parts = []; list.forEach((c, i) => { inp.push('-i', c.f); parts.push(`[${i}:a]aresample=${R},aformat=channel_layouts=mono,${lay(c)},adelay=${Math.round(c.at * 1000)}:all=1[m${i}]`); });
   const fc = parts.join(';') + ';' + list.map((_, i) => `[m${i}]`).join('') + `amix=inputs=${list.length}:normalize=0[o]`;
-  const r = spawnSync('ffmpeg', ['-v', 'error', ...inp, '-filter_complex', fc, '-map', '[o]', '-ar', String(R), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
+  const r = ffGraph(['-v', 'error', ...inp], fc, ['-map', '[o]', '-ar', String(R), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
   return refOf(new Float32Array(r.stdout.buffer, r.stdout.byteOffset, r.stdout.length / 4)); }
 function refOf(x) { const v = [];
   for (let i = 0; i + 2 * R <= x.length; i += 2 * R) { let s = 0; for (let k = i; k < i + 2 * R; k++) s += x[k] * x[k]; v.push(10 * Math.log10(s / (2 * R) + 1e-12)); }
@@ -38,8 +38,8 @@ function jumps(list, ducks, dur) {
   const inp = [], parts = []; list.forEach((c, i) => { inp.push('-i', c.f);
     const dk = (ducks || []).filter(d => c.at < d.from).map(d => `(1-${(1 - 10 ** (d.db / 20)).toFixed(4)}*clip((t-${d.from})/${d.ramp || .3},0,1)*lt(t,${d.to}))`);
     parts.push(`[${i}:a]aresample=${R},aformat=channel_layouts=mono,${lay(c)},adelay=${Math.round(c.at * 1000)}:all=1${dk.length ? `,volume='${dk.join('*')}':eval=frame` : ''}[m${i}]`); });
-  const fc = parts.join(';') + ';' + list.map((_, i) => `[m${i}]`).join('') + `amix=inputs=${list.length}:normalize=0,apad,atrim=end=${dur}[o]`;
-  const r = spawnSync('ffmpeg', ['-v', 'error', ...inp, '-filter_complex', fc, '-map', '[o]', '-ar', String(R), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
+  const fc = parts.join(';') + ';' + list.map((_, i) => `[m${i}]`).join('') + `amix=inputs=${list.length}:normalize=0,apad=whole_dur=${dur}[o]`;
+  const r = ffGraph(['-v', 'error', ...inp], fc, ['-map', '[o]', '-ar', String(R), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 });
   return risesOf(new Float32Array(r.stdout.buffer, r.stdout.byteOffset, r.stdout.length / 4)); }
 function risesOf(x) { const w = R / 4, v = [];
   for (let i = 0; i + w <= x.length; i += w) { let s = 0; for (let k = i; k < i + w; k++) s += x[k] * x[k]; v.push(Math.max(-70, 10 * Math.log10(s / w + 1e-12))); }

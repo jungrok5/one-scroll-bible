@@ -1,0 +1,3711 @@
+{
+ "target": {
+  "spot": -30,
+  "soft": -34
+ },
+ "rotate": {
+  "gold": [
+   {
+    "file": "motion/films/messiah/sound/audio/E3.mp3",
+    "lp": 5000
+   }
+  ]
+ },
+ "items": [
+  {
+   "t": 2.7,
+   "len": 1.6,
+   "kind": "act",
+   "p": "m",
+   "what": "galilee3d: S1: a flock lifts off the water as we pass (wingbeats, water dripping off), each on his own delay",
+   "sound": {
+    "new": {
+     "id": "N01",
+     "dur": 2,
+     "prompt": "A small flock of water birds lifting off a calm lake at dawn: a soft flurry of wingbeats, water dripping off their feet, close then rising away, quiet"
+    }
+   }
+  },
+  {
+   "t": 12,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「하나님의 나라」 of Q1"
+  },
+  {
+   "t": 28.5,
+   "len": 0,
+   "kind": "cut",
+   "p": "n",
+   "what": "→ P1W cut",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 32.1,
+   "len": 1.8,
+   "kind": "line",
+   "p": "m",
+   "what": "title T1: the line drawn under it",
+   "sound": {
+    "file": "motion/pilot/audio/opening__s2.mp3",
+    "len": 1.9
+   }
+  },
+  {
+   "t": 52.15,
+   "len": 2.35,
+   "kind": "light",
+   "p": "m",
+   "what": "galilee3d: S5: broad shafts of light break through the tear onto a lakeside village",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S20.mp3",
+    "lp": 5000
+   }
+  },
+  {
+   "t": 58,
+   "len": 0,
+   "kind": "cut",
+   "p": "m",
+   "what": "→ P1 cut",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 65.1,
+   "len": 0.1,
+   "kind": "act",
+   "p": "m",
+   "what": "prayer-room: the kneeling man bows his head a little deeper in prayer",
+   "sound": {
+    "new": {
+     "id": "A01",
+     "dur": 1.2,
+     "prompt": "A kneeling man bowing his head a little deeper in prayer in a small quiet room: a faint wool robe settling and one soft slow breath, very close and quiet"
+    }
+   }
+  },
+  {
+   "t": 86.6,
+   "len": 1.6,
+   "kind": "act",
+   "p": "m",
+   "what": "LAKE1 lake-peter3d-b: the seated man (Jesus, back view) stretches his arm out toward the deep water (sleeve, robe)",
+   "sound": {
+    "new": {
+     "id": "C01",
+     "dur": 2.2,
+     "prompt": "A man seated in a small wooden fishing boat stretching his arm out over the water: a slow sleeve rustle, water lapping gently at the hull"
+    }
+   }
+  },
+  {
+   "t": 95.57,
+   "len": 0.3,
+   "kind": "act",
+   "p": "m",
+   "what": "LAKE1 lake-peter3d-b: the rope parts with a snap; the two men jerk back (rope snapping, bodies lurching)",
+   "sound": {
+    "file": "motion/films/kingdom/sound/audio/K015.mp3"
+   }
+  },
+  {
+   "t": 101.39,
+   "len": 1.3,
+   "kind": "act",
+   "p": "m",
+   "what": "LAKE1 lake-peter3d-b: Peter drops to his knees on the deck before the seated man (knees on wooden boards, robe)",
+   "sound": {
+    "new": {
+     "id": "N02",
+     "dur": 1.5,
+     "prompt": "A man dropping to his knees on the wooden deck of a small fishing boat: two soft knee thumps on wet boards and a heavy wool robe settling, close and quiet"
+    }
+   }
+  },
+  {
+   "t": 105.6,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「나는 죄인이로소이다」 of Q101"
+  },
+  {
+   "t": 115,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「사람을 취하리라」 of Q102"
+  },
+  {
+   "t": 132,
+   "len": 0,
+   "kind": "cut",
+   "p": "m",
+   "what": "LAKE1 → P2 cut",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 151.74,
+   "len": 0.23,
+   "kind": "act",
+   "p": "m",
+   "what": "glass-shatter3: the crack runs out across the whole window, rays first, then the rings (a sharp spreading glass crack)",
+   "sound": {
+    "new": {
+     "id": "N03",
+     "dur": 1.2,
+     "prompt": "A crack running quickly across a large old stained-glass window: a thin spreading glassy crackle, no shatter, nothing falls, quiet"
+    }
+   }
+  },
+  {
+   "t": 156.32,
+   "len": 1.13,
+   "kind": "light",
+   "p": "n",
+   "what": "glass-shatter3: the round sun pane relights in the empty frame",
+   "sound": {
+    "new": {
+     "id": "F07",
+     "dur": 1.6,
+     "prompt": "A round stained-glass sun pane glowing back to life in an empty lead frame: a warm soft glassy bloom, delicate and quiet"
+    }
+   }
+  },
+  {
+   "t": 158.58,
+   "len": 0.22,
+   "kind": "act",
+   "p": "m",
+   "what": "heal-village: the King walks up the dusty village road (sandalled steps on dust), small, from behind",
+   "sound": {
+    "new": {
+     "id": "B01",
+     "dur": 1.8,
+     "prompt": "Slow sandalled footsteps walking up a dusty village road in the heat: soft steps in dry dust, a robe swishing, outdoors, quiet"
+    }
+   }
+  },
+  {
+   "t": 173.88,
+   "len": 1.03,
+   "kind": "act",
+   "p": "m",
+   "what": "glass-shatter3: the man in the glass turns back to the sun (lead and glass)",
+   "sound": {
+    "new": {
+     "id": "N04",
+     "dur": 1.2,
+     "prompt": "A stained-glass figure turning in its lead frame: a faint soft creak of lead and a tiny warm glass ring, very quiet"
+    }
+   }
+  },
+  {
+   "t": 179.3,
+   "len": 0.6,
+   "kind": "act",
+   "p": "m",
+   "what": "heal-village: the blind man gets up (the eye-line rises)",
+   "sound": {
+    "new": {
+     "id": "C02",
+     "dur": 1.4,
+     "prompt": "A man rising to his feet from the dusty ground: a robe rustling and a soft scuff of hands and sandals in dust, outdoors"
+    }
+   }
+  },
+  {
+   "t": 182.2,
+   "len": 1.8,
+   "kind": "light",
+   "p": "n",
+   "what": "SHORTS short-scenes: the sun comes out: the light through the open doorway swells in the dark room (dust lit in the air)",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s2.mp3"
+   }
+  },
+  {
+   "t": 184.67,
+   "len": 0,
+   "kind": "cut",
+   "p": "m",
+   "what": "SHORTS short-scenes: room: cut from the empty bed to her walking into the doorway light (an in-module cut, not in a shot table — cutsD)",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 188.9,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「맹인이 보며」 of Q41"
+  },
+  {
+   "t": 190.95,
+   "len": 0.92,
+   "kind": "act",
+   "p": "n",
+   "what": "heal-village: the wooden crutch tips and falls into the dust (a .7 s fall, a small bounce)",
+   "sound": {
+    "new": {
+     "id": "N05",
+     "dur": 1.2,
+     "prompt": "A wooden crutch tipping over and falling into soft dust on a village road: a light wooden clatter and one small bounce, outdoors, quiet"
+    }
+   }
+  },
+  {
+   "t": 194.63,
+   "len": 1.17,
+   "kind": "act",
+   "p": "n",
+   "what": "heal-village: the leper's arms rise into the light (cloth wrappings)",
+   "sound": {
+    "new": {
+     "id": "H08",
+     "dur": 1.8,
+     "prompt": "Foley: two arms wrapped in long dry linen cloth strips lifting slowly upward, a clear papery rustle of loose cloth strips, outdoors in a small village, present and clearly audible",
+     "was": "D01"
+    }
+   }
+  },
+  {
+   "t": 197.4,
+   "len": 0.9,
+   "kind": "act",
+   "p": "m",
+   "what": "heal-village: his hand goes to his ear",
+   "sound": {
+    "new": {
+     "id": "A02",
+     "dur": 1.2,
+     "prompt": "A man raising his hand to his ear in a dusty village street: a short soft rustle of a coarse linen sleeve, close and quiet"
+    }
+   }
+  },
+  {
+   "t": 201.45,
+   "len": 1.25,
+   "kind": "light",
+   "p": "m",
+   "what": "heal-village: the camera tilts up to the sun and its light from above fills the frame",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S62.mp3"
+   }
+  },
+  {
+   "t": 210.1,
+   "len": 1.4,
+   "kind": "act",
+   "p": "n",
+   "what": "roof-table-3d: the stretcher touches down on the earth floor and settles",
+   "sound": {
+    "new": {
+     "id": "N06",
+     "dur": 1.6,
+     "prompt": "A wooden stretcher lowered on ropes and set down on a packed earth floor: a soft wooden thud and ropes creaking slack, close and quiet"
+    }
+   }
+  },
+  {
+   "t": 212.3,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「네 죄 사함」 of Q42"
+  },
+  {
+   "t": 216.8,
+   "len": 0,
+   "kind": "cut",
+   "p": "m",
+   "what": "→ P2 cut",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 223.1,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「죄인을 영접하고」 of Q43"
+  },
+  {
+   "t": 247.9,
+   "len": 0,
+   "kind": "cut",
+   "p": "m",
+   "what": "→ P3A cut",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 257.1,
+   "len": 0.9,
+   "kind": "act",
+   "p": "m",
+   "what": "crowd-evening3d: a ripple of pointing down at the soldiers",
+   "sound": {
+    "new": {
+     "id": "E01",
+     "dur": 1.6,
+     "prompt": "A seated crowd on a grassy hillside at evening stirring as some point down the slope: a ripple of low murmurs and robe rustles, quiet"
+    }
+   }
+  },
+  {
+   "t": 259.6,
+   "len": 1.2,
+   "kind": "act",
+   "p": "n",
+   "what": "crowd-evening3d: one man lifts his staff",
+   "sound": {
+    "new": {
+     "id": "D02",
+     "dur": 1.6,
+     "prompt": "A man lifting a wooden shepherd staff high in a crowd on a hillside: a light wood knock and a sleeve rustle"
+    }
+   }
+  },
+  {
+   "t": 264.3,
+   "len": 1.55,
+   "kind": "act",
+   "p": "m",
+   "what": "crowd-evening3d: a wicker basket goes from one pair of hands to the next round the seated group (hand-off 1, both hands on the rim)",
+   "sound": {
+    "new": {
+     "id": "N07",
+     "dur": 1.6,
+     "prompt": "A woven wicker basket of bread passed from one pair of hands to another: a soft wicker creak and rustle, close and quiet"
+    }
+   }
+  },
+  {
+   "t": 266.8,
+   "len": 1.55,
+   "kind": "act",
+   "p": "n",
+   "what": "crowd-evening3d: a wicker basket goes from one pair of hands to the next round the seated group (hand-off 3, both hands on the rim)",
+   "sound": {
+    "new": {
+     "id": "N07",
+     "dur": 1.6,
+     "prompt": "A woven wicker basket of bread passed from one pair of hands to another: a soft wicker creak and rustle, close and quiet"
+    }
+   }
+  },
+  {
+   "t": 269.6,
+   "len": 0.3,
+   "kind": "flash",
+   "p": "m",
+   "what": "big change in the render (scene score ≥ 0.25)",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 276.5,
+   "len": 0.2,
+   "kind": "act",
+   "p": "m",
+   "what": "crowd-evening3d: they press in toward him, arms up (feet on grass)",
+   "sound": {
+    "new": {
+     "id": "E02",
+     "dur": 1.2,
+     "prompt": "A crowd pressing in toward one man on a grassy hillside: many shuffling feet on grass, robes brushing, a few murmurs"
+    }
+   }
+  },
+  {
+   "t": 279.9,
+   "len": 0.6,
+   "kind": "act",
+   "p": "n",
+   "what": "crowd-evening3d: he reaches the top and stops",
+   "sound": {
+    "new": {
+     "id": "B02",
+     "dur": 1.3,
+     "prompt": "A man reaching the top of a grassy hill and stopping: two last sandal steps on dry grass, a robe settling, evening air"
+    }
+   }
+  },
+  {
+   "t": 283.3,
+   "len": 0.4,
+   "kind": "line",
+   "p": "m",
+   "what": "mountain-dore: the crossing lines are cut into the deep shadows (finer, quicker strokes)",
+   "sound": {
+    "file": "motion/pilot/audio/opening__s2.mp3",
+    "off": 2,
+    "len": 0.9
+   }
+  },
+  {
+   "t": 287.34,
+   "len": 1.3,
+   "kind": "act",
+   "p": "m",
+   "what": "CAES roadCaesarea: Jesus, in front, stops and turns toward them (a robe's rustle, far)",
+   "sound": {
+    "new": {
+     "id": "B03",
+     "dur": 1.8,
+     "prompt": "A man stopping on a dry dirt road and turning back toward others: a sandal scuff on dust and a robe rustle, heard from a little distance, outdoors"
+    }
+   }
+  },
+  {
+   "t": 291.6,
+   "len": 1.7,
+   "kind": "act",
+   "p": "n",
+   "what": "CAES roadCaesarea: Peter takes two steps forward out of the band (dust)",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S25.mp3"
+   }
+  },
+  {
+   "t": 295,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「주는 그리스도시요」 of Q105"
+  },
+  {
+   "t": 297,
+   "len": 1.5,
+   "kind": "act",
+   "p": "n",
+   "what": "CAES roadCaesarea: a man of the band (3) takes a half-step in toward Peter, turning to him",
+   "sound": {
+    "new": {
+     "id": "B04",
+     "dur": 1.8,
+     "prompt": "One half step forward on a dry dirt road in a leather sandal, a soft wool robe rustle, outdoors, quiet"
+    }
+   }
+  },
+  {
+   "t": 299.6,
+   "len": 1.5,
+   "kind": "act",
+   "p": "m",
+   "what": "CAES roadCaesarea: a man of the band (8) takes a half-step in toward Peter, turning to him",
+   "sound": {
+    "new": {
+     "id": "B04",
+     "dur": 1.8,
+     "prompt": "One half step forward on a dry dirt road in a leather sandal, a soft wool robe rustle, outdoors, quiet"
+    }
+   }
+  },
+  {
+   "t": 312.08,
+   "len": 2.05,
+   "kind": "act",
+   "p": "m",
+   "what": "CAES roadCaesarea: a man in the band (7) halts, looks aside, and walks on",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S26.mp3",
+    "len": 2.2
+   }
+  },
+  {
+   "t": 314.13,
+   "len": 2.43,
+   "kind": "act",
+   "p": "n",
+   "what": "CAES roadCaesarea: a man in the band (3) halts, looks aside, and walks on",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S26.mp3",
+    "off": 1.6,
+    "len": 2.2,
+    "soft": 1
+   }
+  },
+  {
+   "t": 316.18,
+   "len": 2.18,
+   "kind": "act",
+   "p": "m",
+   "what": "CAES roadCaesarea: a man in the band (10) halts, looks aside, and walks on",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S26.mp3",
+    "off": 3.2,
+    "len": 2.2
+   }
+  },
+  {
+   "t": 321.3,
+   "len": 2.08,
+   "kind": "act",
+   "p": "m",
+   "what": "CAES roadCaesarea: Peter hurries past Jesus along the road (hurried steps on dust)",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S27.mp3"
+   }
+  },
+  {
+   "t": 326.5,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「그리 마옵소서」 of Q106"
+  },
+  {
+   "t": 334.4,
+   "len": 1.4,
+   "kind": "light",
+   "p": "m",
+   "what": "CAES roadCaesarea: the first star comes out",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S32.mp3",
+    "lp": 5000
+   }
+  },
+  {
+   "t": 338.4,
+   "len": 0,
+   "kind": "cut",
+   "p": "m",
+   "what": "CAES → WOOD cut",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 343.06,
+   "len": 1.4,
+   "kind": "act",
+   "p": "m",
+   "what": "WOOD woodcut-road: the one on his right reaches out to the place at his right hand",
+   "sound": {
+    "new": {
+     "id": "C03",
+     "dur": 1.8,
+     "prompt": "A man reaching his hand out to his side: a short soft linen sleeve rustle, close and quiet"
+    }
+   }
+  },
+  {
+   "t": 349.1,
+   "len": 7,
+   "kind": "line",
+   "p": "m",
+   "what": "WOOD woodcut-road: the knife cuts the path up the hill, switchback by switchback",
+   "sound": {
+    "new": {
+     "id": "N22",
+     "dur": 7,
+     "prompt": "A wood carving knife cutting one long winding path into a wooden block: a continuous fibrous scrape turning back and forth in switchbacks with tiny pauses, close and quiet"
+    }
+   }
+  },
+  {
+   "t": 356.75,
+   "len": 0.95,
+   "kind": "line",
+   "p": "m",
+   "what": "WOOD woodcut-road: a small man is cut into the path (halo first, then the black)",
+   "sound": {
+    "file": "motion/pilot/audio/exile__s1.mp3"
+   }
+  },
+  {
+   "t": 362.3,
+   "len": 16.8,
+   "kind": "line",
+   "p": "m",
+   "what": "WOOD woodcut-road: the many are cut one by one into the path and the road behind him (22 figures, one every 0.74 s, each cut over .7 s)",
+   "sound": {
+    "new": {
+     "id": "N23",
+     "dur": 17,
+     "prompt": "A small gouge cutting many tiny figures into a woodblock one after another: short quick fibrous chip cuts about every 0.7 seconds, steady and quiet, close"
+    }
+   }
+  },
+  {
+   "t": 379.1,
+   "len": 0,
+   "kind": "cut",
+   "p": "m",
+   "what": "WOOD → P4A cut",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 384.7,
+   "len": 0.4,
+   "kind": "light",
+   "p": "n",
+   "what": "dawn-wall3d: the clouds part on a light; rays break through the gap",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3"
+   }
+  },
+  {
+   "t": 387.8,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「겨자씨 한 알」 of Q7"
+  },
+  {
+   "t": 390.17,
+   "len": 1.3,
+   "kind": "act",
+   "p": "n",
+   "what": "puppet-tent: the hand lowers to the soil",
+   "sound": {
+    "new": {
+     "id": "A03",
+     "dur": 1.5,
+     "prompt": "A leather shadow-puppet hand moving down onto a stretched cloth screen and lifting off it again: a soft leather creak and a light papery touch on cloth, close and quiet"
+    }
+   }
+  },
+  {
+   "t": 392.32,
+   "len": 0.3,
+   "kind": "act",
+   "p": "m",
+   "what": "puppet-tent: the fingertip presses the soil over the seed (tap 1)",
+   "sound": {
+    "new": {
+     "id": "H01",
+     "dur": 0.8,
+     "prompt": "Close-miked foley: a fingertip pressing down into soft moist garden soil over a seed, one clear earthy press and a crumble of loose dirt grains, dry and intimate, clearly audible",
+     "was": "N08"
+    }
+   }
+  },
+  {
+   "t": 395,
+   "len": 1.1,
+   "kind": "act",
+   "p": "n",
+   "what": "puppet-tent: the hand lifts off the cloth",
+   "sound": {
+    "new": {
+     "id": "A03",
+     "dur": 1.5,
+     "prompt": "A leather shadow-puppet hand moving down onto a stretched cloth screen and lifting off it again: a soft leather creak and a light papery touch on cloth, close and quiet"
+    }
+   }
+  },
+  {
+   "t": 397.22,
+   "len": 2.02,
+   "kind": "act",
+   "p": "m",
+   "what": "tree3d-mustard: the leather tree grows out of the seedling, branching out to fill the cloth (slow start, fastest in the middle)",
+   "sound": {
+    "new": {
+     "id": "N09",
+     "dur": 2.5,
+     "prompt": "A tree made of soft leather growing and branching out quickly: creaking leather stretching, soft rustles, a gentle rising swell, warm and quiet"
+    }
+   }
+  },
+  {
+   "t": 399.24,
+   "len": 2.46,
+   "kind": "act",
+   "p": "n",
+   "what": "tree3d-mustard: shadow birds fly in and settle in its branches (wingbeats)",
+   "sound": {
+    "new": {
+     "id": "N10",
+     "dur": 2.5,
+     "prompt": "Small birds flying into a tree and settling on its branches: quick soft wingbeats, light twig rustles, one or two faint chirps, quiet"
+    }
+   }
+  },
+  {
+   "t": 402.45,
+   "len": 0.6,
+   "kind": "light",
+   "p": "m",
+   "what": "tree3d-mustard: the cloth gives way to the sunlit 3D world round the still-leather tree",
+   "sound": {
+    "new": {
+     "id": "F04",
+     "dur": 2.4,
+     "prompt": "A painted cloth screen falling away to open sunlit air: a soft fabric slide, then a warm airy opening with faint birds far off"
+    }
+   }
+  },
+  {
+   "t": 405.3,
+   "len": 0,
+   "kind": "cut",
+   "p": "n",
+   "what": "→ PASTEL cut",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 410.28,
+   "len": 2.08,
+   "kind": "act",
+   "p": "m",
+   "what": "pastel-children: the families slow and stop, one after another",
+   "sound": {
+    "new": {
+     "id": "F01",
+     "dur": 2.6,
+     "prompt": "Families walking on a dirt road slowing to a stop one after another: footsteps in dust, small children shuffling, quiet outdoors"
+    }
+   }
+  },
+  {
+   "t": 414.79,
+   "len": 1.64,
+   "kind": "act",
+   "p": "m",
+   "what": "pastel-children: he turns toward them in the road (two small steps)",
+   "sound": {
+    "new": {
+     "id": "B04",
+     "dur": 1.8,
+     "prompt": "One half step forward on a dry dirt road in a leather sandal, a soft wool robe rustle, outdoors, quiet"
+    }
+   }
+  },
+  {
+   "t": 419.4,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「어린 아이와 같이」 of Q10"
+  },
+  {
+   "t": 429.5,
+   "len": 2.03,
+   "kind": "light",
+   "p": "n",
+   "what": "pastel-children: warm light pools round the two",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S49.mp3",
+    "len": 2.5,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 432.36,
+   "len": 1.42,
+   "kind": "act",
+   "p": "m",
+   "what": "pastel-children: the girl holds out her two empty hands, palms up",
+   "sound": {
+    "new": {
+     "id": "H02",
+     "dur": 1.4,
+     "prompt": "Foley: two arms in light cotton sleeves stretching forward and opening, palms up, a clear soft fabric rustle that moves and then stops, outdoors on a dirt road, clearly audible",
+     "was": "A04"
+    }
+   }
+  },
+  {
+   "t": 435.4,
+   "len": 0,
+   "kind": "cut",
+   "p": "n",
+   "what": "→ ZAC cut",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 440.4,
+   "len": 2.2,
+   "kind": "light",
+   "p": "n",
+   "what": "ZAC jericho3d: sun shafts open through the gaps in the canopy",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S20.mp3",
+    "lp": 5000
+   }
+  },
+  {
+   "t": 443.1,
+   "len": 2.2,
+   "kind": "act",
+   "p": "m",
+   "what": "ZAC jericho3d: Zacchaeus leans out from his limb to see (robe on bark, leaves stir)",
+   "sound": {
+    "new": {
+     "id": "N11",
+     "dur": 2.2,
+     "prompt": "A man in a wool robe leaning out along a sycamore branch: rough cloth scraping on bark, leaves rustling, close and quiet"
+    }
+   }
+  },
+  {
+   "t": 449.54,
+   "len": 1.9,
+   "kind": "act",
+   "p": "n",
+   "what": "ZAC jericho3d: he draws back into the leaves (leaves rustle, robe on bark)",
+   "sound": {
+    "new": {
+     "id": "N11",
+     "dur": 2.2,
+     "prompt": "A man in a wool robe leaning out along a sycamore branch: rough cloth scraping on bark, leaves rustling, close and quiet"
+    }
+   }
+  },
+  {
+   "t": 453.1,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「네 집에」 of Q18"
+  },
+  {
+   "t": 455.1,
+   "len": 1.8,
+   "kind": "act",
+   "p": "n",
+   "what": "ZAC jericho3d: he lifts his head and chest to the tree — the call",
+   "sound": {
+    "new": {
+     "id": "A05",
+     "dur": 2.2,
+     "prompt": "A man in a wool robe lifting his head and chest to call up into a tree outdoors: a robe rustle and a short breath drawn in, leaves faint above, quiet"
+    }
+   }
+  },
+  {
+   "t": 460.8,
+   "len": 2.2,
+   "kind": "act",
+   "p": "m",
+   "what": "ZAC gouache-house: one of the murmurers turns his head to the door (cloth rustle)",
+   "sound": {
+    "new": {
+     "id": "A06",
+     "dur": 1.6,
+     "prompt": "A man turning his head sharply toward a door in a quiet room: a short wool robe rustle on the shoulder, close"
+    }
+   }
+  },
+  {
+   "t": 464.1,
+   "len": 2.3,
+   "kind": "act",
+   "p": "n",
+   "what": "ZAC gouache-house: Zacchaeus opens his arm toward the door, welcoming him in",
+   "sound": {
+    "new": {
+     "id": "D03",
+     "dur": 2.2,
+     "prompt": "A man opening his arm wide in welcome toward a doorway indoors: a soft broad sweep of a rich robe sleeve, warm and quiet"
+    }
+   }
+  },
+  {
+   "t": 466.15,
+   "len": 1,
+   "kind": "act",
+   "p": "m",
+   "what": "ZAC gouache-house: he turns to the door, stepping",
+   "sound": {
+    "new": {
+     "id": "B05",
+     "dur": 1.4,
+     "prompt": "A man turning and stepping toward a door on a packed earth floor indoors: two soft sandal steps and a robe rustle, quiet room"
+    }
+   }
+  },
+  {
+   "t": 469.3,
+   "len": 0,
+   "kind": "cut",
+   "p": "n",
+   "what": "ZAC b1 → b2 (ZSC)",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 474,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「절반을 가난한 자들에게」 of Q19"
+  },
+  {
+   "t": 478.2,
+   "len": 1.7,
+   "kind": "act",
+   "p": "m",
+   "what": "ZAC gouache-house: his hands lift back to the big purse by his side",
+   "sound": {
+    "new": {
+     "id": "G01",
+     "dur": 2.2,
+     "prompt": "Hands lifting a heavy leather purse full of coins: muffled coins chinking inside the leather, a strap creak, close"
+    }
+   }
+  },
+  {
+   "t": 487.2,
+   "len": 0,
+   "kind": "cut",
+   "p": "n",
+   "what": "ZAC b3 → b4 (ZSC)",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 491,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「오늘 구원이」 of Q19b"
+  },
+  {
+   "t": 493.2,
+   "len": 0.75,
+   "kind": "act",
+   "p": "n",
+   "what": "ZAC nocturne3d: a shooting star streaks right → left across the night sky",
+   "sound": {
+    "new": {
+     "id": "N12",
+     "dur": 1.2,
+     "prompt": "A shooting star streaking across a still night sky: a faint high airy whoosh with a tiny glassy shimmer trailing off, very soft"
+    }
+   }
+  },
+  {
+   "t": 495.7,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「잃어버린 자를 찾아」 of Q19c"
+  },
+  {
+   "t": 502.4,
+   "len": 1.9,
+   "kind": "act",
+   "p": "m",
+   "what": "ZAC nocturne3d: Zacchaeus hands a loaf to the old man (the bread changes hands 1.1 s in)",
+   "sound": {
+    "new": {
+     "id": "H03",
+     "dur": 1.6,
+     "prompt": "Close-miked foley: a round flat loaf of bread passed from one hand to another, a clear dry crust crackle as fingers grip it, then a wool sleeve rustle, intimate and clearly audible",
+     "was": "N13"
+    }
+   }
+  },
+  {
+   "t": 504.75,
+   "len": 2,
+   "kind": "act",
+   "p": "n",
+   "what": "ZAC nocturne3d: the old man tears his loaf in half and gives half to the child (crust tears, 1.2 s in)",
+   "sound": {
+    "new": {
+     "id": "N14",
+     "dur": 1.4,
+     "prompt": "Hands tearing a flat loaf of dry bread in two: a soft crusty tear and a few crumbs falling, close and quiet"
+    }
+   }
+  },
+  {
+   "t": 508.23,
+   "len": 1.6,
+   "kind": "act",
+   "p": "m",
+   "what": "ZAC nocturne3d: the servant hands him the clay lamp (it changes hands 1.0 s in)",
+   "sound": {
+    "new": {
+     "id": "G02",
+     "dur": 2,
+     "prompt": "A lit clay oil lamp handed from one person to another at night: a tiny clay clink and the small flame fluttering, close and quiet"
+    }
+   }
+  },
+  {
+   "t": 515.74,
+   "len": 0.3,
+   "kind": "act",
+   "p": "m",
+   "what": "ZAC nocturne3d: knock 1 of 3 on the wooden door (knuckles on wood)",
+   "sound": {
+    "new": {
+     "id": "N15",
+     "dur": 3,
+     "prompt": "Three quick soft knuckle knocks on an old wooden door at night, a third of a second apart, a short pause, then the door creaking open wide, quiet"
+    }
+   }
+  },
+  {
+   "t": 518.9,
+   "len": 0,
+   "kind": "cut",
+   "p": "n",
+   "what": "ZAC → JER cut",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 525.3,
+   "len": 1.6,
+   "kind": "act",
+   "p": "m",
+   "what": "JER jerusalem-weep3d: one shadow slows over two steps and stops — his — while the others flow on (his last footfalls on the road)",
+   "sound": {
+    "new": {
+     "id": "B06",
+     "dur": 2,
+     "prompt": "The last two slow footsteps of a man coming to a stop on a stone path on a hillside: sandals on stone, while other footsteps pass on"
+    }
+   }
+  },
+  {
+   "t": 527.5,
+   "len": 1.8,
+   "kind": "act",
+   "p": "n",
+   "what": "JER jerusalem-weep3d: he bows his head slightly (cloth)",
+   "sound": {
+    "new": {
+     "id": "A07",
+     "dur": 1.8,
+     "prompt": "A man bowing his head on a windy hillside above a city: a soft cloak rustle stirred by the breeze, quiet"
+    }
+   }
+  },
+  {
+   "t": 532.2,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「평화에 관한 일」 of Q108"
+  },
+  {
+   "t": 541.5,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「보살핌 받는 날」 of Q108b"
+  },
+  {
+   "t": 547.7,
+   "len": 2.05,
+   "kind": "act",
+   "p": "m",
+   "what": "JER jerusalem-weep3d: a bank of smoke rolls in from the left over the burning city",
+   "sound": {
+    "file": "motion/pilot/audio/exile__s9.mp3",
+    "len": 2.8,
+    "soft": 1
+   }
+  },
+  {
+   "t": 549.75,
+   "len": 0,
+   "kind": "cut",
+   "p": "n",
+   "what": "JER cut 3 (TBJ.cuts)",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 558.7,
+   "len": 0.9,
+   "kind": "act",
+   "p": "m",
+   "what": "JER jerusalem-weep3d: door 1 of 4 swings open on a dark roof room (wood creak)",
+   "sound": {
+    "new": {
+     "id": "N16",
+     "dur": 1.8,
+     "prompt": "An old wooden door swinging slowly open on iron hinges: a long soft creak, no slam, quiet night"
+    }
+   }
+  },
+  {
+   "t": 562.9,
+   "len": 0.7,
+   "kind": "light",
+   "p": "m",
+   "what": "JER jerusalem-weep3d: the lamp inside door 4 is lit, warm light in the doorway",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S41.mp3"
+   }
+  },
+  {
+   "t": 577.6,
+   "len": 0,
+   "kind": "cut",
+   "p": "m",
+   "what": "JER → ROOST cut",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S53.mp3",
+    "lead": 0.6,
+    "len": 1.25,
+    "soft": 1
+   }
+  },
+  {
+   "t": 585.8,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「죽는 데에도」 of Q109"
+  },
+  {
+   "t": 601.5,
+   "len": 0.3,
+   "kind": "flash",
+   "p": "m",
+   "what": "big change in the render (scene score ≥ 0.25)",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S53.mp3",
+    "lead": 0.6,
+    "len": 1.25,
+    "soft": 1
+   }
+  },
+  {
+   "t": 608.1,
+   "len": 0.3,
+   "kind": "flash",
+   "p": "n",
+   "what": "big change in the render (scene score ≥ 0.25)",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S53.mp3",
+    "lead": 0.6,
+    "len": 1.25,
+    "soft": 1
+   }
+  },
+  {
+   "t": 610.72,
+   "len": 0.44,
+   "kind": "act",
+   "p": "m",
+   "what": "ROOST bw-rooster-p1: garden: the blow — the servant's ear (blade through air, a cry cut short)",
+   "sound": {
+    "file": "motion/films/kingdom/sound/audio/K198.mp3"
+   }
+  },
+  {
+   "t": 623.12,
+   "len": 1.92,
+   "kind": "act",
+   "p": "m",
+   "what": "ROOST bw-rooster-p1: garden: Jesus reaches to the wounded ear",
+   "sound": {
+    "new": {
+     "id": "H07",
+     "dur": 2.4,
+     "prompt": "Foley: an arm in a heavy linen sleeve sweeping forward to reach out, one clear full fabric swish and a soft exhale, crickets behind in a night garden, present and clearly audible",
+     "was": "C04>H04"
+    }
+   }
+  },
+  {
+   "t": 625.67,
+   "len": 0.3,
+   "kind": "flash",
+   "p": "n",
+   "what": "big change in the render (scene score ≥ 0.25)",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S53.mp3",
+    "lead": 0.6,
+    "len": 1.25,
+    "soft": 1
+   }
+  },
+  {
+   "t": 628,
+   "len": 0.3,
+   "kind": "flash",
+   "p": "m",
+   "what": "big change in the render (scene score ≥ 0.25)",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S53.mp3",
+    "lead": 0.6,
+    "len": 1.25,
+    "soft": 1
+   }
+  },
+  {
+   "t": 635.1,
+   "len": 1.2,
+   "kind": "act",
+   "p": "m",
+   "what": "ROOST bw-rooster-p1: courtyard: the servant girl comes to the fire",
+   "sound": {
+    "new": {
+     "id": "B07",
+     "dur": 1.6,
+     "prompt": "Light footsteps of a young woman crossing courtyard stones toward a crackling fire at night: a few soft sandal steps, the fire close"
+    }
+   }
+  },
+  {
+   "t": 639.55,
+   "len": 1,
+   "kind": "act",
+   "p": "n",
+   "what": "ROOST bw-rooster-p1: courtyard: Peter turns away (the first denial)",
+   "sound": {
+    "new": {
+     "id": "A08",
+     "dur": 1.4,
+     "prompt": "A man turning away abruptly beside a crackling courtyard fire at night: a quick cloak rustle and one sandal scuff on stone"
+    }
+   }
+  },
+  {
+   "t": 642.95,
+   "len": 0.6,
+   "kind": "act",
+   "p": "m",
+   "what": "ROOST bw-rooster-p1: S1: on 「두 번」 a shadow on the wall turns",
+   "sound": {
+    "file": "motion/films/messiah/sound/audio/X9.mp3"
+   }
+  },
+  {
+   "t": 645.4,
+   "len": 0.3,
+   "kind": "flash",
+   "p": "n",
+   "what": "big change in the render (scene score ≥ 0.25)",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S53.mp3",
+    "lead": 0.6,
+    "len": 1.25,
+    "soft": 1
+   }
+  },
+  {
+   "t": 648.22,
+   "len": 1.5,
+   "kind": "act",
+   "p": "m",
+   "what": "ROOST bw-rooster-p1: the rooster crows — the yard cut to silence in one frame (Kurosawa 「란」); one distant rooster, stone reverb",
+   "sound": {
+    "file": "motion/films/kingdom/sound/audio/K210.mp3"
+   }
+  },
+  {
+   "t": 650.4,
+   "len": 0.8,
+   "kind": "act",
+   "p": "n",
+   "what": "ROOST bw-rooster-p1: S3a: Peter's head lifts (over the shoulder)",
+   "sound": {
+    "new": {
+     "id": "H05",
+     "dur": 1.2,
+     "prompt": "Close-miked foley: a man in a wool cloak turning his head sharply over his shoulder, a clear cloak rustle and a short caught breath, stone courtyard at night, clearly audible",
+     "was": "A09"
+    }
+   }
+  },
+  {
+   "t": 652.4,
+   "len": 0.6,
+   "kind": "act",
+   "p": "m",
+   "what": "ROOST bw-rooster-p1: S3b: three men walk under the arch (three pairs of sandals on stone)",
+   "sound": {
+    "new": {
+     "id": "E03",
+     "dur": 1.4,
+     "prompt": "Three men walking under a stone archway at night: three pairs of sandals on stone, a slight echo, quiet"
+    }
+   }
+  },
+  {
+   "t": 656.2,
+   "len": 1.2,
+   "kind": "act",
+   "p": "n",
+   "what": "ROOST bw-rooster-p1: S3b: the guards lower their torches and go out (torch flutter, steps)",
+   "sound": {
+    "new": {
+     "id": "G03",
+     "dur": 1.8,
+     "prompt": "Guards lowering their burning torches and walking out of a stone courtyard at night: torch flames fluttering and a few footsteps on stone fading"
+    }
+   }
+  },
+  {
+   "t": 661.75,
+   "len": 0.8,
+   "kind": "act",
+   "p": "m",
+   "what": "ROOST bw-rooster-p1: S3e: Peter flinches",
+   "sound": {
+    "new": {
+     "id": "G04",
+     "dur": 1.2,
+     "prompt": "A man flinching at night: a sharp short intake of breath and a small cloak rustle, close"
+    }
+   }
+  },
+  {
+   "t": 665.2,
+   "len": 0,
+   "kind": "cut",
+   "p": "n",
+   "what": "ROOST bw-rooster-p1: hard cut out of the memory to S3g",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S53.mp3",
+    "lead": 0.6,
+    "len": 1.25,
+    "soft": 1
+   }
+  },
+  {
+   "t": 667.2,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「심히 통곡하니라」 of Q115"
+  },
+  {
+   "t": 669.6,
+   "len": 1.4,
+   "kind": "act",
+   "p": "n",
+   "what": "ROOST bw-rooster-p1: S5 alley: he slides the last part down the wall to his knees (cloth on stone; no impact)",
+   "sound": {
+    "new": {
+     "id": "N17",
+     "dur": 1.6,
+     "prompt": "A man sliding slowly down a rough stone wall to his knees in a dark alley: wool robe scraping on stone and a soft settle, no impact, close"
+    }
+   }
+  },
+  {
+   "t": 672.8,
+   "len": 1.25,
+   "kind": "act",
+   "p": "n",
+   "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 1 of 6",
+   "sound": {
+    "new": {
+     "id": "N18",
+     "dur": 1.5,
+     "prompt": "A grown man weeping into his sleeve in a dark alley: one muffled broken sob with a catch of breath, restrained, never wailing, close and quiet"
+    }
+   }
+  },
+  {
+   "t": 676,
+   "len": 1.45,
+   "kind": "act",
+   "p": "m",
+   "what": "ROOST bw-rooster-p1: S5 alley: the deepest sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 3 of 6",
+   "sound": {
+    "file": "motion/films/kingdom/sound/takes-sfx/N18-b.mp3"
+   }
+  },
+  {
+   "t": 679.4,
+   "len": 1.22,
+   "kind": "act",
+   "p": "n",
+   "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 4 of 6",
+   "sound": {
+    "file": "motion/films/kingdom/sound/takes-sfx/N18-a.mp3"
+   }
+  },
+  {
+   "t": 683,
+   "len": 1,
+   "kind": "act",
+   "p": "m",
+   "what": "ROOST bw-rooster-p1: S5 alley: a small sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 6 of 6",
+   "sound": {
+    "file": "motion/films/kingdom/sound/takes-sfx/N18-b.mp3"
+   }
+  },
+  {
+   "t": 690.7,
+   "len": 0,
+   "kind": "cut",
+   "p": "n",
+   "what": "ROOST → P3B cut",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S53.mp3",
+    "lead": 0.6,
+    "len": 1.25,
+    "soft": 1
+   }
+  },
+  {
+   "t": 694.67,
+   "len": 1.64,
+   "kind": "act",
+   "p": "m",
+   "what": "rembrandt-praetorium: the governor's hand lifts to his side (its shadow on the wall)",
+   "sound": {
+    "new": {
+     "id": "A10",
+     "dur": 2.2,
+     "prompt": "A Roman governor slowly moving his hand in a heavy wool toga in a silent stone hall at night: a slow rich fabric rustle of the sleeve, a brazier crackling faintly far off"
+    }
+   }
+  },
+  {
+   "t": 699.3,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「이 세상에 속한 것이 아니니라」 of Q5"
+  },
+  {
+   "t": 702.16,
+   "len": 2.21,
+   "kind": "act",
+   "p": "n",
+   "what": "rembrandt-praetorium: the governor's hand goes to his chin",
+   "sound": {
+    "new": {
+     "id": "A10",
+     "dur": 2.2,
+     "prompt": "A Roman governor slowly moving his hand in a heavy wool toga in a silent stone hall at night: a slow rich fabric rustle of the sleeve, a brazier crackling faintly far off"
+    }
+   }
+  },
+  {
+   "t": 704.51,
+   "len": 2.49,
+   "kind": "light",
+   "p": "m",
+   "what": "rembrandt-praetorium: the brazier sinks to embers (the seat shadow fades)",
+   "sound": {
+    "new": {
+     "id": "G05",
+     "dur": 3,
+     "prompt": "An iron brazier fire sinking to embers in a dark stone hall: soft crackles dying down to faint ticks, very quiet"
+    }
+   }
+  },
+  {
+   "t": 708.76,
+   "len": 1.57,
+   "kind": "act",
+   "p": "m",
+   "what": "rembrandt-praetorium: the governor's hand leaves his chin, his head comes back",
+   "sound": {
+    "new": {
+     "id": "A10",
+     "dur": 2.2,
+     "prompt": "A Roman governor slowly moving his hand in a heavy wool toga in a silent stone hall at night: a slow rich fabric rustle of the sleeve, a brazier crackling faintly far off"
+    }
+   }
+  },
+  {
+   "t": 711,
+   "len": 0,
+   "kind": "cut",
+   "p": "n",
+   "what": "→ P5C cut",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S53.mp3",
+    "lead": 0.6,
+    "len": 1.25,
+    "soft": 1
+   }
+  },
+  {
+   "t": 716.7,
+   "len": 1.1,
+   "kind": "line",
+   "p": "m",
+   "what": "charcoal-calvary: the one red point is drawn on the title board above the middle cross (red pastel stick on paper)",
+   "sound": {
+    "new": {
+     "id": "G07",
+     "dur": 1.6,
+     "prompt": "A red pastel stick pressed onto thick textured paper to make one small point: a soft dry gritty tap and a short rub, very close"
+    }
+   }
+  },
+  {
+   "t": 728,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「하나는 그의 우편에, 하나는 좌편에」 of Q131"
+  },
+  {
+   "t": 733.58,
+   "len": 1.3,
+   "kind": "line",
+   "p": "m",
+   "what": "charcoal-calvary: \"우편에\": a cold eraser rim drawn along the left side cross",
+   "sound": {
+    "file": "motion/films/messiah/sound/audio/E8b.mp3"
+   }
+  },
+  {
+   "t": 739.28,
+   "len": 1.3,
+   "kind": "act",
+   "p": "m",
+   "what": "charcoal-calvary: the ghost erased top → bottom (eraser on paper)",
+   "sound": {
+    "file": "motion/films/messiah/sound/audio/E8b.mp3"
+   }
+  },
+  {
+   "t": 744.4,
+   "len": 2.1,
+   "kind": "act",
+   "p": "m",
+   "what": "SHORTS short-scenes: a gust of wind runs down the empty road: the dry grass on its edges bends, dust lifts off it (dry grass hiss, dust)",
+   "sound": {
+    "new": {
+     "id": "N19",
+     "dur": 2.5,
+     "prompt": "A gust of dry wind running down an empty dirt road: dry grass hissing as it bends and a light swirl of dust, then easing, outdoors"
+    }
+   }
+  },
+  {
+   "t": 746.6,
+   "len": 2.2,
+   "kind": "act",
+   "p": "n",
+   "what": "SHORTS short-scenes: a second gust: grass bends again, dust blows across the road in sheets (wind, grass hiss)",
+   "sound": {
+    "new": {
+     "id": "N19",
+     "dur": 2.5,
+     "prompt": "A gust of dry wind running down an empty dirt road: dry grass hissing as it bends and a light swirl of dust, then easing, outdoors"
+    }
+   }
+  },
+  {
+   "t": 748.9,
+   "len": 0,
+   "kind": "cut",
+   "p": "m",
+   "what": "SHORTS → P5C cut",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S53.mp3",
+    "lead": 0.6,
+    "len": 1.25,
+    "soft": 1
+   }
+  },
+  {
+   "t": 769.2,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「당신의 나라」 of Q13"
+  },
+  {
+   "t": 775.7,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「오늘」 of Q14"
+  },
+  {
+   "t": 780.4,
+   "len": 0,
+   "kind": "cut",
+   "p": "n",
+   "what": "→ VEIL cut",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S53.mp3",
+    "lead": 0.6,
+    "len": 1.25,
+    "soft": 1
+   }
+  },
+  {
+   "t": 784.35,
+   "len": 0.23,
+   "kind": "line",
+   "p": "m",
+   "what": "VEIL veil-temple: the one red line — the veil — is drawn last, heavier (red ink)",
+   "sound": {
+    "file": "motion/pilot/audio/opening__s8.mp3",
+    "len": 0.9
+   }
+  },
+  {
+   "t": 787.7,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "n",
+   "what": "gold word 「위로부터 아래까지」 of Q14a"
+  },
+  {
+   "t": 814.9,
+   "len": 2,
+   "kind": "act",
+   "p": "m",
+   "what": "VEIL veil-temple: a short step in through the tear",
+   "sound": {
+    "new": {
+     "id": "F02",
+     "dur": 2.4,
+     "prompt": "One quiet step through a torn heavy curtain onto a stone temple floor: a sandal on stone, heavy cloth brushing aside, then a soft warm swell of light"
+    }
+   }
+  },
+  {
+   "t": 846.4,
+   "len": 1.8,
+   "kind": "light",
+   "p": "m",
+   "what": "film.html tomb(): the first light rises inside the empty tomb",
+   "sound": {
+    "new": {
+     "id": "F03",
+     "dur": 2.2,
+     "prompt": "A faint first glow rising in a dark rock-cut tomb: a very soft low airy swell in cool still air, almost silent"
+    }
+   }
+  },
+  {
+   "t": 852.71,
+   "len": 2,
+   "kind": "light",
+   "p": "m",
+   "what": "film.html tomb(): the sun pours into the tomb (TP5D)",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S55.mp3"
+   }
+  },
+  {
+   "t": 857.4,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「베드로에게」 of Q130"
+  },
+  {
+   "t": 869.7,
+   "len": 1.9,
+   "kind": "light",
+   "p": "n",
+   "what": "film.html tomb(): the door's light fills the frame",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s2.mp3"
+   }
+  },
+  {
+   "t": 873.69,
+   "len": 1.65,
+   "kind": "act",
+   "p": "m",
+   "what": "SHORTS short-scenes: Peter lifts his head a little from his forearm on the wall (a breath in, cloth on stone)",
+   "sound": {
+    "new": {
+     "id": "A11",
+     "dur": 1.8,
+     "prompt": "A man lifting his head a little from his forearm against a rough stone wall: a quiet breath in and a wool sleeve sliding on stone, very close"
+    }
+   }
+  },
+  {
+   "t": 878.7,
+   "len": 0,
+   "kind": "cut",
+   "p": "m",
+   "what": "SHORTS → LAKE2 cut",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 906.96,
+   "len": 0.64,
+   "kind": "act",
+   "p": "m",
+   "what": "LAKE2 lake-peter3d-b: the boat heels hard as the full net takes its weight (hull creak, water against the side)",
+   "sound": {
+    "file": "motion/films/kingdom/sound/audio/K278.mp3"
+   }
+  },
+  {
+   "t": 909.25,
+   "len": 0.9,
+   "kind": "act",
+   "p": "n",
+   "what": "LAKE2 lake-peter3d-b: surge 1: the boat lurches and spray bursts at the bow (water slap, spray)",
+   "sound": {
+    "new": {
+     "id": "N20",
+     "dur": 1.2,
+     "prompt": "A small wooden fishing boat lurching in a swell: a hard water slap against the bow and a burst of spray, a hull creak, outdoors"
+    }
+   }
+  },
+  {
+   "t": 911.4,
+   "len": 0.9,
+   "kind": "act",
+   "p": "n",
+   "what": "LAKE2 lake-peter3d-b: surge 2: the boat lurches and spray bursts at the bow (water slap, spray)",
+   "sound": {
+    "new": {
+     "id": "N20",
+     "dur": 1.2,
+     "prompt": "A small wooden fishing boat lurching in a swell: a hard water slap against the bow and a burst of spray, a hull creak, outdoors"
+    }
+   }
+  },
+  {
+   "t": 914.25,
+   "len": 0.8,
+   "kind": "act",
+   "p": "m",
+   "what": "LAKE2 lake-peter3d-b: Peter pulls his cloak round himself on the boat (cloth)",
+   "sound": {
+    "new": {
+     "id": "F05",
+     "dur": 1.4,
+     "prompt": "A man pulling his wool cloak tight round himself on a wet fishing boat: a firm fabric rustle, water lapping the hull"
+    }
+   }
+  },
+  {
+   "t": 916.43,
+   "len": 1.15,
+   "kind": "act",
+   "p": "n",
+   "what": "LAKE2 lake-peter3d-b: he lands in the shallows (body into water, big splash)",
+   "sound": {
+    "new": {
+     "id": "N21",
+     "dur": 1.5,
+     "prompt": "A man jumping from a small boat into shallow lake water: one big splash, then water sloshing round his legs as he stands, outdoors"
+    }
+   }
+  },
+  {
+   "t": 922.8,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「숯불」 of Q117"
+  },
+  {
+   "t": 950,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「네가 나를 사랑하느냐」 of Q118"
+  },
+  {
+   "t": 955.9,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「주님께서 아시나이다」 of Q119"
+  },
+  {
+   "t": 964.4,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「내 양을」 of Q120"
+  },
+  {
+   "t": 986.35,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「너는 돌이킨 후에」 of Q132"
+  },
+  {
+   "t": 990.9,
+   "len": 0,
+   "kind": "cut",
+   "p": "m",
+   "what": "LAKE2 → P6A cut",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 995.5,
+   "len": 2.01,
+   "kind": "act",
+   "p": "m",
+   "what": "olivet3d: Peter's arm comes up, pointing at the city (mantle)",
+   "sound": {
+    "new": {
+     "id": "A12",
+     "dur": 2.2,
+     "prompt": "A man in a heavy mantle raising his arm to point and lowering it on a windy hilltop: a broad mantle rustle in the wind, outdoors"
+    }
+   }
+  },
+  {
+   "t": 999.5,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「이스라엘 나라」 of Q6"
+  },
+  {
+   "t": 1002.55,
+   "len": 1.42,
+   "kind": "act",
+   "p": "n",
+   "what": "olivet3d: Peter's arm eases down a little",
+   "sound": {
+    "new": {
+     "id": "A12",
+     "dur": 2.2,
+     "prompt": "A man in a heavy mantle raising his arm to point and lowering it on a windy hilltop: a broad mantle rustle in the wind, outdoors"
+    }
+   }
+  },
+  {
+   "t": 1006.38,
+   "len": 1.31,
+   "kind": "act",
+   "p": "m",
+   "what": "olivet3d: Peter's arm points again",
+   "sound": {
+    "new": {
+     "id": "A12",
+     "dur": 2.2,
+     "prompt": "A man in a heavy mantle raising his arm to point and lowering it on a windy hilltop: a broad mantle rustle in the wind, outdoors"
+    }
+   }
+  },
+  {
+   "t": 1013.05,
+   "len": 0.8,
+   "kind": "act",
+   "p": "m",
+   "what": "olivet3d: they turn to him",
+   "sound": {
+    "new": {
+     "id": "E04",
+     "dur": 1.6,
+     "prompt": "A small group of men turning together on a stony hilltop: robes rustling, sandals shifting on gravel, wind"
+    }
+   }
+  },
+  {
+   "t": 1016,
+   "len": 1.1,
+   "kind": "act",
+   "p": "n",
+   "what": "olivet3d: all heads turn to the horizon",
+   "sound": {
+    "new": {
+     "id": "E04",
+     "dur": 1.6,
+     "prompt": "A small group of men turning together on a stony hilltop: robes rustling, sandals shifting on gravel, wind"
+    }
+   }
+  },
+  {
+   "t": 1020.9,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「땅 끝까지」 of Q6a"
+  },
+  {
+   "t": 1026.15,
+   "len": 2.22,
+   "kind": "line",
+   "p": "m",
+   "what": "olivet3d: twelve lines of light leave Jerusalem one by one (0.1 s apart) and arc out over the globe",
+   "sound": {
+    "new": {
+     "id": "G06",
+     "dur": 2.6,
+     "prompt": "Twelve thin lines of light shooting out one after another a tenth of a second apart, each a soft rising glassy whoosh arcing far away, delicate and quiet"
+    }
+   }
+  },
+  {
+   "t": 1030.77,
+   "len": 0,
+   "kind": "cut",
+   "p": "m",
+   "what": "cut 2 (B6A.cuts)",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 1033.2,
+   "len": 0,
+   "kind": "cut",
+   "p": "n",
+   "what": "→ PENT cut",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 1035.8,
+   "len": 1.1,
+   "kind": "act",
+   "p": "m",
+   "what": "pentecost3d: small Peter, bowed, straightens up on the platform (cloth)",
+   "sound": {
+    "new": {
+     "id": "F06",
+     "dur": 1.6,
+     "prompt": "A man straightening up slowly from a bow in a linen robe outdoors: a soft cloth rustle and a breath in"
+    }
+   }
+  },
+  {
+   "t": 1038.1,
+   "len": 1.8,
+   "kind": "act",
+   "p": "n",
+   "what": "pentecost3d: his arms go slowly forward toward the people (sleeves)",
+   "sound": {
+    "new": {
+     "id": "D04",
+     "dur": 2.2,
+     "prompt": "A preacher raising his arms in a linen robe in the open air above a large quiet crowd: sleeves rustling, the hush of many people far below"
+    }
+   }
+  },
+  {
+   "t": 1040.2,
+   "len": 1.4,
+   "kind": "act",
+   "p": "m",
+   "what": "pentecost3d: his arms rise once more, higher, as he speaks on (sleeves)",
+   "sound": {
+    "new": {
+     "id": "D04",
+     "dur": 2.2,
+     "prompt": "A preacher raising his arms in a linen robe in the open air above a large quiet crowd: sleeves rustling, the hush of many people far below"
+    }
+   }
+  },
+  {
+   "t": 1042.2,
+   "len": 0,
+   "kind": "cut",
+   "p": "n",
+   "what": "shot op → p4 (TBP.shots)",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 1046.01,
+   "len": 0.99,
+   "kind": "act",
+   "p": "m",
+   "what": "pentecost3d: far below in the pool, the first man is laid back under the water and raised (a soft plunge, water streaming, a ring)",
+   "sound": {
+    "file": "motion/films/kingdom/sound/audio/K317.mp3"
+   }
+  },
+  {
+   "t": 1049.7,
+   "len": 1.4,
+   "kind": "act",
+   "p": "n",
+   "what": "BREAD lamp-room3d: the man across the table tears the flat loaf in two (dry crust, crumbs)",
+   "sound": {
+    "new": {
+     "id": "N14",
+     "dur": 1.4,
+     "prompt": "Hands tearing a flat loaf of dry bread in two: a soft crusty tear and a few crumbs falling, close and quiet"
+    }
+   }
+  },
+  {
+   "t": 1052.7,
+   "len": 0.5,
+   "kind": "act",
+   "p": "m",
+   "what": "BREAD lamp-room3d: the receiver's two hands take the half loaf",
+   "sound": {
+    "new": {
+     "id": "H03",
+     "dur": 1.6,
+     "prompt": "Close-miked foley: a round flat loaf of bread passed from one hand to another, a clear dry crust crackle as fingers grip it, then a wool sleeve rustle, intimate and clearly audible",
+     "was": "N13"
+    }
+   }
+  },
+  {
+   "t": 1057.2,
+   "len": 4.9,
+   "kind": "line",
+   "p": "m",
+   "what": "lamp-room3d: the old man writes one line right → left with a reed pen (penK: reed on papyrus, small pauses between words)",
+   "sound": {
+    "file": "motion/pilot/audio/kingdom__s3.mp3",
+    "len": 4.9
+   }
+  },
+  {
+   "t": 1063.53,
+   "len": 0.3,
+   "kind": "flash",
+   "p": "n",
+   "what": "big change in the render (scene score ≥ 0.25)",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 1066,
+   "len": 0.9,
+   "kind": "line",
+   "p": "m",
+   "what": "__LampScrollEnd: penScene: the written line wakes to gold right → left (a burst where it starts, 9.3–9.6)",
+   "sound": {
+    "file": "motion/pilot/audio/kingdom__s2.mp3",
+    "len": 1.2,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 1071.2,
+   "len": 0,
+   "kind": "cut",
+   "p": "m",
+   "what": "HILL → P6A cut",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 1078,
+   "len": 4.5,
+   "kind": "line",
+   "p": "m",
+   "what": "illum-world: gold leaf is laid along the frame round the miniature: a bright head runs round the band",
+   "sound": {
+    "file": "motion/pilot/audio/kingdom__s2.mp3",
+    "len": 3,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 1083.55,
+   "len": 2.3,
+   "kind": "act",
+   "p": "n",
+   "what": "M25 nocturne25: at the north door a woman hands a loaf to a poor man (bread lifted, taken 1.3 s in, cloth rustle)",
+   "sound": {
+    "new": {
+     "id": "H03",
+     "dur": 1.6,
+     "prompt": "Close-miked foley: a round flat loaf of bread passed from one hand to another, a clear dry crust crackle as fingers grip it, then a wool sleeve rustle, intimate and clearly audible",
+     "was": "N13"
+    }
+   }
+  },
+  {
+   "t": 1086,
+   "len": 0.75,
+   "kind": "act",
+   "p": "m",
+   "what": "M25 nocturne25: a shooting star streaks right → left across the night sky",
+   "sound": {
+    "new": {
+     "id": "N12",
+     "dur": 1.2,
+     "prompt": "A shooting star streaking across a still night sky: a faint high airy whoosh with a tiny glassy shimmer trailing off, very soft"
+    }
+   }
+  },
+  {
+   "t": 1088.4,
+   "len": 1.6,
+   "kind": "act",
+   "p": "n",
+   "what": "M25 nocturne25: the south door swings open (wood creak)",
+   "sound": {
+    "new": {
+     "id": "N16",
+     "dur": 1.8,
+     "prompt": "An old wooden door swinging slowly open on iron hinges: a long soft creak, no slam, quiet night"
+    }
+   }
+  },
+  {
+   "t": 1092.1,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「지극히 작은 자 하나에게」 of Q20"
+  },
+  {
+   "t": 1095.1,
+   "len": 2.4,
+   "kind": "act",
+   "p": "n",
+   "what": "M25 nocturne25: they turn back to the light and look up at it (robes)",
+   "sound": {
+    "new": {
+     "id": "H06",
+     "dur": 2.6,
+     "prompt": "Foley: three or four people in long robes turning around together on a stone street at night, a clear rustle of robes and a shuffle of sandals on stone, then stillness, clearly audible",
+     "was": "E05"
+    }
+   }
+  },
+  {
+   "t": 1103.9,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「모든 눈물을」 of Q21"
+  },
+  {
+   "t": 1105.98,
+   "len": 1.61,
+   "kind": "light",
+   "p": "n",
+   "what": "illum-world: a glint sweeps every gold surface at once (burnished gold leaf: the sky, the band, the stars, the ivy)",
+   "sound": {
+    "file": "motion/pilot/audio/kingdom__s2.mp3",
+    "off": 0.5,
+    "len": 1.8,
+    "lp": 5000,
+    "soft": 1
+   }
+  },
+  {
+   "t": 1113.97,
+   "len": 0,
+   "kind": "cut",
+   "p": "n",
+   "what": "illum → world (SC6)",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 1116.96,
+   "len": 1.68,
+   "kind": "light",
+   "p": "m",
+   "what": "gold-world3d: a far-shore village (left) lights its lamps, window after window",
+   "sound": {
+    "file": "motion/films/messiah/sound/audio/E4.mp3",
+    "len": 2.2
+   }
+  },
+  {
+   "t": 1121.98,
+   "len": 1.68,
+   "kind": "light",
+   "p": "m",
+   "what": "gold-world3d: a near village lights its lamps, window after window",
+   "sound": {
+    "file": "motion/films/messiah/sound/audio/E4.mp3",
+    "off": 2,
+    "len": 2.2
+   }
+  },
+  {
+   "t": 1130.44,
+   "len": 1.3,
+   "kind": "light",
+   "p": "m",
+   "what": "gold-world3d: the window we go to lights (\"사람의 삶에\")",
+   "sound": {
+    "file": "motion/films/christ/sound/audio/S41.mp3"
+   }
+  },
+  {
+   "t": 1160.4,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「나라가 임하시오며」 of Q2"
+  },
+  {
+   "t": 1168.7,
+   "len": 24.3,
+   "kind": "end",
+   "p": "n",
+   "what": "end E1 «영상 속 주요 말씀 · 마가복음 1장 · 누가복음 »"
+  },
+  {
+   "t": 1171.1,
+   "len": 1,
+   "kind": "line",
+   "p": "m",
+   "what": "end E1: the line drawn under it",
+   "sound": {
+    "file": "motion/pilot/audio/opening__s2.mp3",
+    "len": 1.1
+   }
+  }
+ ],
+ "note": "관리자 #182(2026-12-06): 효과음 「나」안(첫 영상 수준) · 선 긋는 소리 = 첫 영상 펜(opening__s2) · 가진 것 먼저(sfx-library.mjs), 맞는 것이 없을 때만 new. 끝 화면(E1)은 주제가가 받치므로 효과음 없음.",
+ "picks": {
+  "K015": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -17,
+    "hf": -4.9,
+    "peak": 0.2,
+    "onset": 0
+   },
+   "b": {
+    "I": -16.2,
+    "hf": -5,
+    "peak": 0.9,
+    "onset": 0
+   }
+  },
+  "K198": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -20,
+    "hf": -34.4,
+    "peak": -0.4,
+    "onset": 0
+   },
+   "b": {
+    "I": -15.8,
+    "hf": -18.6,
+    "peak": 0.3,
+    "onset": 0.09
+   }
+  },
+  "K210": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -6.7,
+    "hf": -19.1,
+    "peak": 0.6,
+    "onset": 0
+   },
+   "b": {
+    "I": -6.7,
+    "hf": -20.4,
+    "peak": 0.2,
+    "onset": 0
+   }
+  },
+  "K278": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -15.4,
+    "hf": -9.7,
+    "peak": -1.7,
+    "onset": 0
+   },
+   "b": {
+    "I": -15.7,
+    "hf": -10.2,
+    "peak": 0.5,
+    "onset": 0
+   }
+  },
+  "K317": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -20.3,
+    "hf": -43.9,
+    "peak": -7.7,
+    "onset": 0
+   },
+   "b": {
+    "I": -25.3,
+    "hf": -36.2,
+    "peak": -10.6,
+    "onset": 0
+   }
+  },
+  "N01": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -32.5,
+    "hf": -14.1,
+    "peak": -14.3,
+    "onset": 0
+   },
+   "b": {
+    "I": -45,
+    "hf": -16.1,
+    "peak": -30.3,
+    "onset": 0.17
+   }
+  },
+  "N02": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -27.9,
+    "hf": -30.3,
+    "peak": -12.1,
+    "onset": 0
+   },
+   "b": {
+    "I": -22.8,
+    "hf": -25.6,
+    "peak": -4,
+    "onset": 0
+   }
+  },
+  "N03": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -27.4,
+    "hf": -0.5,
+    "peak": -9.7,
+    "onset": 0.08
+   },
+   "b": {
+    "I": -23,
+    "hf": -1.4,
+    "peak": -0.4,
+    "onset": 0
+   }
+  },
+  "N04": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -36.2,
+    "hf": -4.1,
+    "peak": -22.1,
+    "onset": 0
+   },
+   "b": {
+    "I": -33.3,
+    "hf": -14.4,
+    "peak": -24.1,
+    "onset": 0.07
+   }
+  },
+  "N05": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -28.5,
+    "hf": -21.3,
+    "peak": -2.2,
+    "onset": 0
+   },
+   "b": {
+    "I": -27.2,
+    "hf": -19,
+    "peak": -0.3,
+    "onset": 0
+   }
+  },
+  "N06": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -33.1,
+    "hf": -10.8,
+    "peak": -14.7,
+    "onset": 0
+   },
+   "b": {
+    "I": -36.2,
+    "hf": -13.3,
+    "peak": -23.8,
+    "onset": 0
+   }
+  },
+  "N07": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -29.2,
+    "hf": -0.7,
+    "peak": -12.9,
+    "onset": 0
+   },
+   "b": {
+    "I": -24.1,
+    "hf": -0.7,
+    "peak": -6.3,
+    "onset": 0
+   }
+  },
+  "N08": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -56.3,
+    "hf": -4.3,
+    "peak": -29.9,
+    "onset": 0
+   },
+   "b": {
+    "I": -52.6,
+    "hf": -5.3,
+    "peak": -35.1,
+    "onset": 0.12
+   }
+  },
+  "N09": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -38.2,
+    "hf": -7.6,
+    "peak": -18.4,
+    "onset": 0
+   },
+   "b": {
+    "I": -37.8,
+    "hf": -5.5,
+    "peak": -13.9,
+    "onset": 0
+   }
+  },
+  "N10": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -40.2,
+    "hf": -1.3,
+    "peak": -13,
+    "onset": 0.14
+   },
+   "b": {
+    "I": -39,
+    "hf": -0.4,
+    "peak": -13.4,
+    "onset": 0.66
+   }
+  },
+  "N11": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -10.6,
+    "hf": -18,
+    "peak": -0.5,
+    "onset": 0
+   },
+   "b": {
+    "I": -26.5,
+    "hf": -1.7,
+    "peak": -12,
+    "onset": 0
+   }
+  },
+  "N12": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -19.9,
+    "hf": -2.9,
+    "peak": -9.3,
+    "onset": 0
+   },
+   "b": {
+    "I": -20.4,
+    "hf": -1.1,
+    "peak": -8.1,
+    "onset": 0
+   }
+  },
+  "N13": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -50.1,
+    "hf": -3.2,
+    "peak": -27,
+    "onset": 0.16
+   },
+   "b": {
+    "I": -53.7,
+    "hf": -5.1,
+    "peak": -32.1,
+    "onset": 0.89
+   }
+  },
+  "N14": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -32.3,
+    "hf": -1.7,
+    "peak": -9.4,
+    "onset": 0
+   },
+   "b": {
+    "I": -23.8,
+    "hf": -1.6,
+    "peak": -5.4,
+    "onset": 0
+   }
+  },
+  "N15": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -35.6,
+    "hf": -15,
+    "peak": -12.1,
+    "onset": 0
+   },
+   "b": {
+    "I": -30.8,
+    "hf": -33.8,
+    "peak": -5,
+    "onset": 0
+   }
+  },
+  "N16": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -42.9,
+    "hf": -4.9,
+    "peak": -22,
+    "onset": 0
+   },
+   "b": {
+    "I": -16.6,
+    "hf": -6.2,
+    "peak": -0.4,
+    "onset": 0
+   }
+  },
+  "N17": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -20,
+    "hf": -17.8,
+    "peak": -3,
+    "onset": 0
+   },
+   "b": {
+    "I": -25.3,
+    "hf": -10.1,
+    "peak": -14.6,
+    "onset": 0
+   }
+  },
+  "N18": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -28.5,
+    "hf": -27.3,
+    "peak": -14.1,
+    "onset": 0
+   },
+   "b": {
+    "I": -18.9,
+    "hf": -30.8,
+    "peak": -11.9,
+    "onset": 0
+   }
+  },
+  "N19": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -12.1,
+    "hf": -0.9,
+    "peak": -0.6,
+    "onset": 0
+   },
+   "b": {
+    "I": -10.6,
+    "hf": -1.1,
+    "peak": 0,
+    "onset": 0
+   }
+  },
+  "N20": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -13.1,
+    "hf": -7.9,
+    "peak": -0.2,
+    "onset": 0
+   },
+   "b": {
+    "I": -11.5,
+    "hf": -6.5,
+    "peak": 0.5,
+    "onset": 0
+   }
+  },
+  "N21": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -21.1,
+    "hf": -12.4,
+    "peak": 0.1,
+    "onset": 0
+   },
+   "b": {
+    "I": -18.6,
+    "hf": -7.3,
+    "peak": -0.5,
+    "onset": 0
+   }
+  },
+  "N22": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -28.3,
+    "hf": -6.5,
+    "peak": 0,
+    "onset": 0.08
+   },
+   "b": {
+    "I": -21.8,
+    "hf": -3.8,
+    "peak": -0.8,
+    "onset": 0
+   }
+  },
+  "N23": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -27.8,
+    "hf": -13.7,
+    "peak": -0.1,
+    "onset": 0.15
+   },
+   "b": {
+    "I": -29.9,
+    "hf": -17.6,
+    "peak": -2.6,
+    "onset": 0.15
+   }
+  },
+  "A01": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -19.1,
+    "hf": -22.9,
+    "peak": -9.6,
+    "onset": 0
+   },
+   "b": {
+    "I": -26.1,
+    "hf": -22.6,
+    "peak": -12.9,
+    "onset": 0
+   }
+  },
+  "A02": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -20.8,
+    "hf": -2.6,
+    "peak": -2.9,
+    "onset": 0
+   },
+   "b": {
+    "I": -34.4,
+    "hf": -1.4,
+    "peak": -21.7,
+    "onset": 0
+   }
+  },
+  "A03": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -34.4,
+    "hf": -9.5,
+    "peak": -11.6,
+    "onset": 0
+   },
+   "b": {
+    "I": -25.7,
+    "hf": -15.5,
+    "peak": -5.1,
+    "onset": 0
+   }
+  },
+  "A04": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -54.6,
+    "hf": -1.3,
+    "peak": -37.4,
+    "onset": 0
+   },
+   "b": {
+    "I": -60.4,
+    "hf": -3.7,
+    "peak": -47.8,
+    "onset": 1.36
+   }
+  },
+  "A05": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -23.8,
+    "hf": -4,
+    "peak": -12,
+    "onset": 0
+   },
+   "b": {
+    "I": -37.1,
+    "hf": -6.8,
+    "peak": -20.4,
+    "onset": 0.09
+   }
+  },
+  "A06": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -27.1,
+    "hf": -11.7,
+    "peak": -9.5,
+    "onset": 0
+   },
+   "b": {
+    "I": -28.9,
+    "hf": -32.2,
+    "peak": -13.4,
+    "onset": 0.42
+   }
+  },
+  "A07": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -38.5,
+    "hf": -12.1,
+    "peak": -20.2,
+    "onset": 0
+   },
+   "b": {
+    "I": -35.4,
+    "hf": -4.1,
+    "peak": -18.8,
+    "onset": 0
+   }
+  },
+  "A08": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -22,
+    "hf": -12.4,
+    "peak": -1.6,
+    "onset": 0
+   },
+   "b": {
+    "I": -31.4,
+    "hf": -13.6,
+    "peak": -8.3,
+    "onset": 0
+   }
+  },
+  "A09": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -47.2,
+    "hf": -22.2,
+    "peak": -27.2,
+    "onset": 0.34
+   },
+   "b": {
+    "I": -44.2,
+    "hf": -19.4,
+    "peak": -23.3,
+    "onset": 0
+   }
+  },
+  "A10": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -38.1,
+    "hf": -10.2,
+    "peak": -18.4,
+    "onset": 0.54
+   },
+   "b": {
+    "I": -34.1,
+    "hf": -4.1,
+    "peak": -20.5,
+    "onset": 0.39
+   }
+  },
+  "A11": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -22.4,
+    "hf": -6.3,
+    "peak": -11.4,
+    "onset": 0.9
+   },
+   "b": {
+    "I": -22.1,
+    "hf": -6.5,
+    "peak": -8,
+    "onset": 0.15
+   }
+  },
+  "A12": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -12.9,
+    "hf": -23,
+    "peak": -0.4,
+    "onset": 0.24
+   },
+   "b": {
+    "I": -23.7,
+    "hf": -23.3,
+    "peak": -3,
+    "onset": 0
+   }
+  },
+  "B01": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -24.3,
+    "hf": -31.2,
+    "peak": -1,
+    "onset": 0
+   },
+   "b": {
+    "I": -34.5,
+    "hf": -14.4,
+    "peak": -10.8,
+    "onset": 0.07
+   }
+  },
+  "B02": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -25,
+    "hf": -1.2,
+    "peak": -7.1,
+    "onset": 0
+   },
+   "b": {
+    "I": -31.3,
+    "hf": -1,
+    "peak": -12.7,
+    "onset": 0
+   }
+  },
+  "B03": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -32.3,
+    "hf": -12,
+    "peak": -11.8,
+    "onset": 0
+   },
+   "b": {
+    "I": -28.2,
+    "hf": -8.2,
+    "peak": -13,
+    "onset": 0
+   }
+  },
+  "B04": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -34.6,
+    "hf": -14.6,
+    "peak": -8,
+    "onset": 0.16
+   },
+   "b": {
+    "I": -44.3,
+    "hf": -10.4,
+    "peak": -22.6,
+    "onset": 0.15
+   }
+  },
+  "B05": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -39.7,
+    "hf": -16.3,
+    "peak": -18.4,
+    "onset": 0.06
+   },
+   "b": {
+    "I": -26.3,
+    "hf": -24.6,
+    "peak": -4.7,
+    "onset": 0
+   }
+  },
+  "B06": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -34.3,
+    "hf": -13.5,
+    "peak": -12.9,
+    "onset": 0
+   },
+   "b": {
+    "I": -27.8,
+    "hf": -19.2,
+    "peak": -0.4,
+    "onset": 0
+   }
+  },
+  "B07": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -35.4,
+    "hf": -17.4,
+    "peak": -9.4,
+    "onset": 0.06
+   },
+   "b": {
+    "I": -30.5,
+    "hf": -11.5,
+    "peak": -5,
+    "onset": 0
+   }
+  },
+  "C01": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -15.5,
+    "hf": -12.7,
+    "peak": -0.2,
+    "onset": 0.11
+   },
+   "b": {
+    "I": -34.4,
+    "hf": -3.9,
+    "peak": -13.6,
+    "onset": 0.14
+   }
+  },
+  "C02": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -30.4,
+    "hf": -21.8,
+    "peak": -12.8,
+    "onset": 0
+   },
+   "b": {
+    "I": -36.6,
+    "hf": -11.9,
+    "peak": -13.3,
+    "onset": 0.1
+   }
+  },
+  "C03": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -40.4,
+    "hf": -1.5,
+    "peak": -25.5,
+    "onset": 0.62
+   },
+   "b": {
+    "I": -47.3,
+    "hf": -0.8,
+    "peak": -32.6,
+    "onset": 0.23
+   }
+  },
+  "C04": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -54.7,
+    "hf": -0.7,
+    "peak": -37.3,
+    "onset": 0.51
+   },
+   "b": {
+    "I": -66.5,
+    "hf": -2.4,
+    "peak": -47.6,
+    "onset": 2.4
+   }
+  },
+  "D01": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -49.9,
+    "hf": -2.4,
+    "peak": -38,
+    "onset": 1.76
+   },
+   "b": {
+    "I": -45.9,
+    "hf": -3.9,
+    "peak": -22.5,
+    "onset": 0.09
+   }
+  },
+  "D02": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -17.5,
+    "hf": -20.1,
+    "peak": 0.1,
+    "onset": 0
+   },
+   "b": {
+    "I": -30.1,
+    "hf": -21.7,
+    "peak": -1.9,
+    "onset": 0
+   }
+  },
+  "D03": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -10.2,
+    "hf": -16.7,
+    "peak": -0.3,
+    "onset": 0
+   },
+   "b": {
+    "I": -19.6,
+    "hf": -14.9,
+    "peak": -7.7,
+    "onset": 0
+   }
+  },
+  "D04": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -27.4,
+    "hf": -20.2,
+    "peak": -14.4,
+    "onset": 0
+   },
+   "b": {
+    "I": -34.8,
+    "hf": -22.4,
+    "peak": -23.3,
+    "onset": 0
+   }
+  },
+  "E01": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -36.4,
+    "hf": -13.9,
+    "peak": -25.9,
+    "onset": 0
+   },
+   "b": {
+    "I": -36.7,
+    "hf": -15.4,
+    "peak": -23.7,
+    "onset": 0
+   }
+  },
+  "E02": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -21,
+    "hf": -2.2,
+    "peak": -5,
+    "onset": 0
+   },
+   "b": {
+    "I": -19.8,
+    "hf": -1.6,
+    "peak": -8.7,
+    "onset": 0
+   }
+  },
+  "E03": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -49.1,
+    "hf": -13.4,
+    "peak": -27.5,
+    "onset": 0
+   },
+   "b": {
+    "I": -28.8,
+    "hf": -15,
+    "peak": -5.2,
+    "onset": 0
+   }
+  },
+  "E04": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -31.1,
+    "hf": -8.9,
+    "peak": -6.7,
+    "onset": 0
+   },
+   "b": {
+    "I": -28.7,
+    "hf": -8.1,
+    "peak": -9,
+    "onset": 0
+   }
+  },
+  "E05": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -56.8,
+    "hf": -13.1,
+    "peak": -40.4,
+    "onset": 2.56
+   },
+   "b": {
+    "I": -60.5,
+    "hf": -9.5,
+    "peak": -41.2,
+    "onset": 2.56
+   }
+  },
+  "F01": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -25.8,
+    "hf": -6.5,
+    "peak": -4.9,
+    "onset": 0
+   },
+   "b": {
+    "I": -26.8,
+    "hf": -5.7,
+    "peak": -3.6,
+    "onset": 0
+   }
+  },
+  "F02": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -19.1,
+    "hf": -1.2,
+    "peak": -5.7,
+    "onset": 0
+   },
+   "b": {
+    "I": -16.5,
+    "hf": -2.5,
+    "peak": -5.6,
+    "onset": 0
+   }
+  },
+  "F03": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -42.2,
+    "hf": -27.8,
+    "peak": -23.8,
+    "onset": 0.51
+   },
+   "b": {
+    "I": -54.6,
+    "hf": -15.4,
+    "peak": -37.8,
+    "onset": 2.04
+   }
+  },
+  "F04": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -22.5,
+    "hf": -8.1,
+    "peak": -9.8,
+    "onset": 0
+   },
+   "b": {
+    "I": -40.7,
+    "hf": -8.5,
+    "peak": -21.5,
+    "onset": 0.16
+   }
+  },
+  "F05": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -19.5,
+    "hf": -20.4,
+    "peak": 0.3,
+    "onset": 0.12
+   },
+   "b": {
+    "I": -21.8,
+    "hf": -13.3,
+    "peak": -3.2,
+    "onset": 0
+   }
+  },
+  "F06": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -38.6,
+    "hf": -4.5,
+    "peak": -23.3,
+    "onset": 0
+   },
+   "b": {
+    "I": -33.6,
+    "hf": -3.5,
+    "peak": -19.4,
+    "onset": 0.13
+   }
+  },
+  "F07": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -23.9,
+    "hf": -45.6,
+    "peak": -14.5,
+    "onset": 0
+   },
+   "b": {
+    "I": -15.7,
+    "hf": -48.6,
+    "peak": -4.4,
+    "onset": 0
+   }
+  },
+  "G01": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -23,
+    "hf": -0.3,
+    "peak": -4.4,
+    "onset": 0
+   },
+   "b": {
+    "I": -23.6,
+    "hf": -0.3,
+    "peak": -5.3,
+    "onset": 0
+   }
+  },
+  "G02": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -36.1,
+    "hf": -4.6,
+    "peak": -16,
+    "onset": 0
+   },
+   "b": {
+    "I": -27.9,
+    "hf": -2.9,
+    "peak": -5.1,
+    "onset": 0
+   }
+  },
+  "G03": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -19.4,
+    "hf": -26.6,
+    "peak": -4.1,
+    "onset": 0
+   },
+   "b": {
+    "I": -19.9,
+    "hf": -24.3,
+    "peak": -4,
+    "onset": 0
+   }
+  },
+  "G04": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -22.3,
+    "hf": -13.7,
+    "peak": -2.1,
+    "onset": 0
+   },
+   "b": {
+    "I": -31.1,
+    "hf": -9.8,
+    "peak": -11.4,
+    "onset": 0
+   }
+  },
+  "G05": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -23,
+    "hf": -18.3,
+    "peak": -6,
+    "onset": 0.22
+   },
+   "b": {
+    "I": -19,
+    "hf": -12.2,
+    "peak": -1.7,
+    "onset": 0.1
+   }
+  },
+  "G06": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -14.2,
+    "hf": -5.9,
+    "peak": -2,
+    "onset": 0.5
+   },
+   "b": {
+    "I": -14.2,
+    "hf": -0.9,
+    "peak": -3.3,
+    "onset": 0.66
+   }
+  },
+  "G07": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -46.5,
+    "hf": -3.3,
+    "peak": -23,
+    "onset": 0.21
+   },
+   "b": {
+    "I": -35.8,
+    "hf": -4.5,
+    "peak": -13.1,
+    "onset": 0.14
+   }
+  },
+  "H01": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -29.4,
+    "hf": -1.2,
+    "peak": -6.2,
+    "onset": 0
+   },
+   "b": {
+    "I": -32.3,
+    "hf": -1,
+    "peak": -12,
+    "onset": 0
+   }
+  },
+  "H02": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -37.9,
+    "hf": -2.8,
+    "peak": -26.4,
+    "onset": 0
+   },
+   "b": {
+    "I": -35.7,
+    "hf": -4.1,
+    "peak": -23.7,
+    "onset": 0
+   }
+  },
+  "H03": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -35.1,
+    "hf": -2.2,
+    "peak": -5.2,
+    "onset": 0
+   },
+   "b": {
+    "I": -37,
+    "hf": -1.1,
+    "peak": -4.5,
+    "onset": 0
+   }
+  },
+  "H04": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -45.7,
+    "hf": -1.1,
+    "peak": -31.3,
+    "onset": 0.44
+   },
+   "b": {
+    "I": -54.4,
+    "hf": -1,
+    "peak": -29,
+    "onset": 1.11
+   }
+  },
+  "H05": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -23,
+    "hf": -17,
+    "peak": -0.1,
+    "onset": 0.05
+   },
+   "b": {
+    "I": -53,
+    "hf": -10.4,
+    "peak": -32.4,
+    "onset": 0
+   }
+  },
+  "H06": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -36.9,
+    "hf": -2.3,
+    "peak": -22.9,
+    "onset": 0
+   },
+   "b": {
+    "I": -34.7,
+    "hf": -3.4,
+    "peak": -20.3,
+    "onset": 0
+   }
+  },
+  "H07": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -29.3,
+    "hf": -3.8,
+    "peak": -15.9,
+    "onset": 0.05
+   },
+   "b": {
+    "I": -27,
+    "hf": -5.5,
+    "peak": -9.5,
+    "onset": 0
+   }
+  },
+  "H08": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -30.4,
+    "hf": -2.3,
+    "peak": -15.4,
+    "onset": 0
+   },
+   "b": {
+    "I": -33.6,
+    "hf": -2.6,
+    "peak": -13.5,
+    "onset": 0
+   }
+  }
+ },
+ "beds": [
+  {
+   "id": "B1",
+   "t": 794.9,
+   "len": 2.6,
+   "kind": "bed",
+   "p": "n",
+   "what": "휘장 직전 노래 MR의 완전한 무음(795–796.7 −inf) 밑 낮은 공기 — 후렴 진입으로 부풀어 이어짐(rule sound-soft-warm)",
+   "sound": {
+    "file": "motion/films/messiah/sound/audio/E7.mp3",
+    "len": 2.4,
+    "fin": 0.4,
+    "fout": 0.5,
+    "lead": 0,
+    "soft": 1
+   }
+  }
+ ],
+ "bus": {
+  "sfx_db": -3,
+  "sfx_lp": 6500,
+  "music_lp": 8000
+ }
+}

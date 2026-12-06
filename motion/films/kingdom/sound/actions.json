@@ -3,7 +3,7 @@
  "dur": 1191,
  "ori": "h",
  "read": "page",
- "made": "2026-12-05T17:54",
+ "made": "2026-12-06T13:42",
  "cover": 0,
  "cover_of": "must",
  "need": 537,
@@ -255,11 +255,12 @@
  "video": {
   "file": "motion/out/review/kingdom-join7-h-720s.mp4",
   "len": 1191,
-  "stale": false
+  "stale": "older than script.json"
  },
  "sources": [
   "motion/films/kingdom/film.html",
   "motion/films/kingdom/script.json",
+  "motion/films/kingdom/sound/cues.json",
   "motion/films/kingdom/sound/actions-manual.json",
   "motion/films/kingdom/bw-rooster-b.js",
   "motion/films/kingdom/bw-rooster-p1.js",
@@ -319,7 +320,9 @@
   "motion/films/kingdom/woodcut-road.js",
   "motion/out/review/kingdom-join7-h-720s.mp4"
  ],
- "warn": [],
+ "warn": [
+  "렌더(motion/out/review/kingdom-join7-h-720s.mp4)가 script.json보다 오래됐다 — 큰 변화 시각이 지금 그림과 조금 다를 수 있다"
+ ],
  "actions": [
   {
    "t": 0,
@@ -1060,7 +1063,7 @@
    "kind": "scene",
    "what": "LAKE1 shot a1 → a2 (TB_L1.shots)",
    "src": "block",
-   "covered": false,
+   "covered": true,
    "sfx": [],
    "part": 1
   },
@@ -9124,7 +9127,7 @@
    "kind": "scene",
    "what": "P5C shot b → c (charcoal-calvary.beats.shots)",
    "src": "block",
-   "covered": false,
+   "covered": true,
    "sfx": [],
    "part": 6
   },

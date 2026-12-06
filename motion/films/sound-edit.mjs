@@ -13,6 +13,8 @@
 //   node motion/films/sound-edit.mjs dewhine <film> <id…> [--hz 15600]
 //        a steady high whine in an effect (a 15.6 kHz line in ElevenLabs rushes): low-pass 11 kHz + band-reject →
 //        audio/<id>lp.mp3, and the band's level before → after. Point the cue's file at the lp copy.
+//   node motion/films/sound-edit.mjs level <film> <spec.json>
+//        takes right by ear but too loud/soft: voice/<id>.mp3 = spec.src take × gain to spec.target LUFS (tone gate)
 //   node motion/films/sound-edit.mjs stretch <film> <id> <factor>
 //        a music cue that must last longer: atempo (0.8–1.25 keeps the pitch) → audio/<id>s.mp3 + its length
 //
@@ -61,6 +63,16 @@ if (cmd === 'silences') {
   if (S.dur) c.dur = S.dur;
   const to = opt('out', 'cues.json'); if (!rest.includes('--dry')) save(to, c); for (const q of c.sfx) console.log(q.id, q.at);
   console.log(`${rest.includes('--dry') ? '(dry) ' : ''}→ ${to} (${c.sfx.length} sfx; --out other.json to keep cues.json, --dry to only print). Music cues are NOT moved — set c.music by hand to fit the new parts, then film.mjs check.`);
+} else if (cmd === 'level') {
+  // a take that is right by ear but too loud/soft against the film's median (tone gate ±2.5 LU) — gain only, no re-take
+  // (「kingdom」 2026-12-06 관리자 #176 「나레이션 수정할 곳 없음」): voice/<id>.mp3 rebuilt from spec.src (default takes-ko/<id>-a.mp3)
+  // at spec.target LUFS (default the median of voice/*.mp3 the tone gate uses)
+  const S = spec(), lufs = f => +(execSync(`ffmpeg -hide_banner -nostats -i "${f}" -af ebur128=framelog=quiet -f null - 2>&1`, { shell: true }).toString().match(/I:\s+(-?[\d.]+) LUFS\s*\n\s*Threshold[\s\S]*$/) || [, NaN])[1];
+  for (const id of S.lines) {
+    const src = P((S.src || 'takes-ko/{id}-a.mp3').replace('{id}', id)), dst = P(`voice/${id}.mp3`), before = lufs(src), g = +(S.target - before).toFixed(2);
+    sh(`ffmpeg -v error -y -i "${src}" -af "volume=${g}dB,alimiter=limit=0.95:level=disabled" -c:a libmp3lame -b:a 192k "${dst}"`);
+    console.log(id, `${before} → ${lufs(dst)} LUFS (${g > 0 ? '+' : ''}${g} dB)`);
+  }
 } else if (cmd === 'dewhine') {
   const hz = +opt('hz', 15600), band = f => (execSync(`ffmpeg -hide_banner -i "${f}" -af "bandpass=f=${hz}:width_type=h:w=300,volumedetect" -f null - 2>&1`, { shell: true }).toString().match(/mean_volume: ([-\d.]+)/) || [])[1];
   for (const id of rest.filter(a => !a.startsWith('--') && a !== opt('hz'))) {

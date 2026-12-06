@@ -251,7 +251,7 @@ const G = {
   sound: c => {
     if (!c.place || !c.cues) return fail('sound/place.json · cues.json 없음');
     const why = [], sd = join(c.d, 'sound');
-    for (const l of c.lines) if (l.kind === 'narr' && !existsSync(join(sd, 'voice', l.id + '.mp3'))) why.push(`해설 ${l.id}: voice/${l.id}.mp3 없음`);
+    for (const l of c.lines) if (l.kind === 'narr' && !l.unread && !existsSync(join(sd, 'voice', l.id + '.mp3'))) why.push(`해설 ${l.id}: voice/${l.id}.mp3 없음`);
     for (const l of c.lines) if (l.kind === 'narr' && existsSync(join(sd, 'voice', l.id + '.mp3')) && c.place.at[l.id] == null && !(c.place.subs_extra || {})[l.id]) why.push(`해설 ${l.id}: place.json at 없음`);
     const sfx = c.cues.sfx || [], dur = c.place.dur || 180, perMin = sfx.length / (dur / 60); if (perMin < T.sound.sfx_per_min_min) why.push(`효과음 분당 ${perMin.toFixed(1)}개 < ${T.sound.sfx_per_min_min} (SOUND.md — 화면 동작마다 소리)`);
     // harsh highs (관리자 2026-11-05 「메시아」 S9 제비 소리: "끼긱끼긱 날카로운 불편한 소리, 칠판 긁는 소리 같은"): an effect whose energy above
@@ -406,7 +406,7 @@ export const STAGES = [
 export const INSIGHTS = (J(join(FILMS, 'pipeline/insights.json')) || { insights: [] }).insights;
 const spoken = l => (l.kind === 'narr' || l.kind === 'quote') && l.voice !== null;
 const IC = {
-  narr_voiced: c => { const silent = c.lines.filter(l => l.kind === 'narr' && l.voice === null); return silent.length ? fail(`해설 ${silent.map(l => l.id).join(' ')}에 목소리가 없다(voice: null)`) : pass(); },
+  narr_voiced: c => { const silent = c.lines.filter(l => l.kind === 'narr' && l.voice === null && !l.unread); return silent.length ? fail(`해설 ${silent.map(l => l.id).join(' ')}에 목소리가 없다(voice: null)`) : pass(); },
   hook: c => { const L = c.lines.filter(l => l.at != null).sort((a, b) => a.at - b.at), first = L.find(spoken), q = L.find(l => l.kind === 'narr' && /\?\s*$/.test(l.text.trim()));
     const why = []; if (!first || first.at > 1.0) why.push(`첫 해설이 ${first ? first.at + '초' : '없음'} — 1초 안에 시작`);
     if (!q || q.at > 10) why.push(`영상을 붙잡는 질문(물음표 해설)이 ${q ? q.at + '초(' + q.id + ')' : '없음'} — 10초 안에`); return why.length ? fail(...why) : pass(); },

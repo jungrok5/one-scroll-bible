@@ -18,7 +18,7 @@ export function renderCues(list, C, R, ch, fileOf, kind = 'music') {
     const dk = (C.ducks || []).filter(d => c.at < d.from).map(d => `(1-${(1 - 10 ** (d.db / 20)).toFixed(4)}*clip((t-${d.from})/${d.ramp || .3},0,1)*lt(t,${d.to}))`);
     parts.push(`[${i}:a]aresample=${R},aformat=channel_layouts=${ch === 1 ? 'mono' : 'stereo'},${layChain(c, C, R, kind)},adelay=${Math.round(c.at * 1000)}:all=1${dk.length ? `,volume='${dk.join('*')}':eval=frame` : ''}[m${i}]`); });
   const D = C.dur || 180, fc = parts.join(';') + ';' + list.map((_, i) => `[m${i}]`).join('') + `amix=inputs=${list.length}:normalize=0:dropout_transition=0,apad,atrim=end=${D}[o]`;
-  const r = spawnSync('ffmpeg', ['-v', 'error', ...inp, '-filter_complex', fc, '-map', '[o]', '-ar', String(R), '-ac', String(ch), '-f', 'f32le', '-'], { maxBuffer: 1 << 30 });
+  const r = spawnSync('ffmpeg', ['-v', 'error', ...inp, '-filter_complex', fc, '-map', '[o]', '-t', String(D), '-ar', String(R), '-ac', String(ch), '-f', 'f32le', '-'], { maxBuffer: 1 << 30 });
   if (r.status) throw new Error(String(r.stderr));
   return new Float32Array(r.stdout.buffer.slice(r.stdout.byteOffset, r.stdout.byteOffset + r.stdout.length)); }
 export function ceilingAt(pts, t) {

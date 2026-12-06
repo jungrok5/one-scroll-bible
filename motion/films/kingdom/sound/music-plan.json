@@ -1,0 +1,26 @@
+{
+ "_about": "「kingdom」 음악 배치 스펙 — theme-cues.mjs가 이것과 plan-shorts-music.json cue_map(K01–K29)으로 cues.json music을 만든다. 부별 편곡(같은 「빈손」 선율)은 부 안에서 이어 재생하고, 큐 경계에서는 악구 시작(섹션·4마디)으로 맞춰 1.5 s 겹쳐 잇는다. 음악 자리 W1–W5는 그 시간의 큐를 비우고 창 소리(MR·첼로)를 깐다. 1차 확인용(관리자 2026-12-06 #181 「배치가 끝나면 나레이션과 음악만 깐 확인용 소리」) — 효과음·거의 무음(NS1–5)은 아직.",
+ "under_lufs": -25,
+ "under_note": "해설(줄마다 −18.5 LUFS로 고름) 밑 6.5 LU — 400년·첫 영상의 목소리 6–7 LU 위",
+ "xfade": 1.5,
+ "fout": 2.5,
+ "files": {
+  "cello": { "file": "motion/films/kingdom/sound/theme/audio/binson-cover-cello.mp3", "lufs": -15.9, "dur": 207.08, "bpm": 67.9, "sections": [0, 19, 33.64, 77, 113.16, 141.4, 158.16, 172.08, 185.84, 196.08], "clip": "88c83d35-4ffe-4f91-a242-d68ffdc82daf" },
+  "woodwind": { "file": "motion/films/kingdom/sound/theme/audio/binson-cover-woodwind.mp3", "lufs": -16.2, "dur": 208.8, "bpm": 69.1, "sections": [0, 13.88, 28.84, 39.04, 69.72, 85.68, 99.12, 107.36, 128.36, 142.28, 171.76, 186.48, 202.28], "clip": "773d5b2e-7a34-43a4-9b27-6ff905abcdb8" },
+  "horn": { "file": "motion/films/kingdom/sound/theme/audio/binson-cover-horn.mp3", "lufs": -16.7, "dur": 212.7, "bpm": 70, "clip": "c52a6b10-e402-4ab6-a3f6-4498a317842e" },
+  "piano": { "file": "motion/films/kingdom/sound/theme/audio/binson-cover-piano.mp3", "lufs": -16.6, "dur": 213.2, "bpm": 70, "clip": "0e5c17fd-c1b2-4c91-a151-0e17a802b329" },
+  "hum": { "file": "motion/films/kingdom/sound/theme/audio/binson-cover-hum.mp3", "lufs": -16.9, "dur": 209.6, "bpm": 70, "clip": "8ab980de-7609-4cac-a517-c1c9f89f74ba" },
+  "orch": { "file": "motion/films/kingdom/sound/theme/audio/binson-cover-orch.mp3", "lufs": -17.3, "dur": 218.0, "bpm": 70.1, "sections": [0, 14, 27.52, 43.84, 55.28, 71.8, 88.48, 102.2, 112.56, 126.28, 143.52, 157.36, 177.36, 196.56, 211.24], "clip": "db9240f0-b909-42d8-bc8a-d0c7e9f106fa" },
+  "mr": { "file": "motion/films/kingdom/sound/theme/audio/binson-mr-full.mp3", "lufs": -15.4, "dur": 203.16, "bpm": 70, "sections": [0, 16.8, 30.7, 46.1, 69.3, 75.8, 89, 101, 131.2, 147.2, 170.4], "clip": "27438897-cbff-4fad-a88e-1bacdf94d13d (stems → MR)" }
+ },
+ "parts": { "1": "cello", "2": "woodwind", "3": "horn", "4": "piano", "5": "cello", "6": "hum", "7": "cello", "8": "orch" },
+ "part_db": { "5": -3 },
+ "part_db_note": "5부는 거의 맨소리(첼로 조각) — 한 단계 더 낮게",
+ "windows": [
+  { "id": "W1", "from": 24.1, "to": 42.1, "src": "mr", "off": 0, "lufs": -22.5, "why": "제목 시퀀스 — 노래 MR 인트로가 피어남(큰 고조 아님)" },
+  { "id": "W2", "from": 669.3, "to": 693.3, "src": "cello", "off": 44.5, "lufs": -22.5, "why": "통곡 뒤 — 첼로 혼자 후렴 선율(애가)" },
+  { "id": "W3", "from": 792.4, "to": 806.4, "src": "mr", "off": 143.7, "lufs": -16.5, "swell": "SW1", "why": "휘장 — 마지막 후렴 반주가 ≈794 s에 터짐" },
+  { "id": "W4", "from": 971.5, "to": 993.5, "src": "mr", "off": 94, "lufs": -16.5, "swell": "SW2", "why": "갈릴리 해돋이 — 둘째 후렴 반주가 ≈977 s에" },
+  { "id": "W5", "from": 1166.9, "to": 1190.9, "src": "mr", "off": 158.4, "lufs": -16, "swell": "SW3", "end": true, "why": "주기도문 → 끝 화면 — 마지막 후렴 끝에서 아웃트로로, 끝까지 울림(덕 없음)" }
+ ]
+}

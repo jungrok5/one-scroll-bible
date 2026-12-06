@@ -80,7 +80,8 @@ const voice = join(OUT, tag + '-voice.wav');
 const VB = C.bus || {}, vsoft = (VB.voice_deess ? `,deesser=i=${VB.voice_deess}` : '') + (VB.voice_treble_db ? `,treble=g=${VB.voice_treble_db}:f=${VB.voice_treble_hz || 5500}` : '');
 writeFileSync(join(T, 'voice-fc.txt'), info.map((x, i) => `[${i}:a]volume=${x.gain.toFixed(2)}dB,adelay=${Math.round(x.at * 1000)}:all=1[a${i}]`).join(';') +
   `;${info.map((_, i) => `[a${i}]`).join('')}amix=inputs=${info.length}:normalize=0:dropout_transition=0,apad,atrim=end=${D}${vsoft}[v]`);
-ff([...info.flatMap(x => ['-i', join(T, x.id + '.wav')]), '-filter_complex_script', join(T, 'voice-fc.txt'), '-map', '[v]', '-ac', '2', '-ar', '48000', voice]);
+ff([...info.flatMap(x => ['-i', join(T, x.id + '.wav')]), '-filter_complex_script', join(T, 'voice-fc.txt'), '-map', '[v]', '-ac', '2', '-ar', '48000', '-t', String(D), voice]);
+// ↑ -t D on every output: with 144 inputs (「kingdom」 2026-12-06) apad→atrim did not end the stream and the wav grew to 45 GB until the disk was full
 
 // 2. the bed (music + effects), then the two mixes
 // the music layer first, as one input: laid like the effects below plus cues.json bus.music_ceiling (music-bus.mjs — the same music
@@ -110,7 +111,7 @@ const fc = [...parts, `${parts.map((_, i) => `[c${i}]`).join('')}amix=inputs=${p
   `[midd][lhd][v]amix=inputs=3:normalize=0:dropout_transition=0,atrim=end=${D}[narr]`, `[bs]volume=1.5dB[sound]`].join(';\n');
 writeFileSync(join(T, 'mix-fc.txt'), fc);
 const pre = k => join(T, `pre-${k}.wav`);
-ff([...inputs, '-i', voice, '-filter_complex_script', join(T, 'mix-fc.txt'), '-map', '[narr]', '-ar', '48000', '-ac', '2', pre('narr'), '-map', '[sound]', '-ar', '48000', '-ac', '2', pre('sound')]);
+ff([...inputs, '-i', voice, '-filter_complex_script', join(T, 'mix-fc.txt'), '-map', '[narr]', '-ar', '48000', '-ac', '2', '-t', String(D), pre('narr'), '-map', '[sound]', '-ar', '48000', '-ac', '2', '-t', String(D), pre('sound')]);
 for (const k of lang ? ['narr'] : ['narr', 'sound']) {   // two-pass loudness
   const e = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', pre(k), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
   const m = JSON.parse(e.slice(e.lastIndexOf('{'), e.lastIndexOf('}') + 1)), wav = join(OUT, `${tag}-${k}.wav`);

@@ -2746,6 +2746,15 @@
    "round": 7,
    "applied": "나레이션 다시 녹음 없음 — 144줄 그대로 확정(크레딧 0). 남은 일은 겹침 N43 0.26 s·N149 0.06 s를 배치·그림 시각으로 푸는 것",
    "applied_at": "2026-12-06 17:33 KST"
+  },
+  {
+   "at": "2026-12-06 20:51 KST",
+   "who": "관리자",
+   "said": "조용한 편곡은 첼로와 현악 — 첫 영상도 첼로라서 이게 어울린다",
+   "status": "applied",
+   "round": 7,
+   "applied": "조용한 편곡 = 첼로와 현악 take 1 (88c83d35) 내려받아 sound/theme/audio/binson-cover-cello.mp3",
+   "applied_at": "2026-12-06 20:51 KST"
   }
  ],
  "process_changes": [

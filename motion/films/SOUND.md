@@ -96,6 +96,9 @@
 5. **소리 크기를 재서 맞춘다.** 큐마다 생성된 크기가 크게 다르므로 `sound.mjs --envelope`로 재고 `db`를 맞춘다. 구멍(−40 dB 아래로 꺼지는 데)이 의도한 정적인지 확인한다.
    섞은 뒤 `sound-check.mjs <narr.wav> --bed <sound.wav>`로 위 표와 견준다.
 6. **프롬프트를 깃에 남긴다.** `sound-prompts.mjs logs → names → md`(README 7절)로 한다.
+7. **글자를 목소리에 맞춘다(word-sync, 「kingdom」 #184).** 금빛 단어·세로 자막과 말씀 조각·그 말에 맞춘 동작은 실제로 들리는 단어에서
+   일어난다. 단어 시각은 읽기 검사 받아쓰기(`scribe-<lang>.json`)를 영상 시각으로 옮겨 쓴다 — 다시 받아쓰지 않는다:
+   `words.mjs` → `word-sync.mjs` → `sound/sync-<lang>.json`, film.html은 `Film.hlk`·`Film.timed`. 「kingdom」 금빛이 최대 6.5초 일찍 → 0.04초 안.
 
 ## 긴 영상의 음악 — OST처럼 (「kingdom」, 관리자 2026-12-05 #161·#162)
 

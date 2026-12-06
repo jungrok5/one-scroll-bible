@@ -303,12 +303,22 @@ const G = {
       const r = node([join(FILMS, 'sound-check.mjs'), mix, '--json']), j = JSON.parse((r.stdout || '[]').trim().split('\n').pop() || '[]')[0];
       if (j) { if (Math.abs(j.lufs - T.sound.lufs) > T.sound.lufs_tol) why.push(`크기 ${j.lufs} LUFS (목표 ${T.sound.lufs}±${T.sound.lufs_tol})`); if (j.peak > T.sound.peak_max) why.push(`최대 ${j.peak} dBTP > ${T.sound.peak_max}`); } }
     if (!existsSync(join(sd, 'ko.vtt'))) why.push('sound/ko.vtt(위쪽 자막) 없음');
-    // word-level sync: every voiced gold word lights on its spoken word (word-sync.mjs, Scribe timings of the voice track)
-    const wf = join(sd, 'words-ko.json'), voice = join(OUT, `${c.film}-voice.wav`);
-    if (!existsSync(wf)) why.push('sound/words-ko.json(해설 단어 시각) 없음 — 목소리 트랙을 받아쓰기');
-    else { if (existsSync(voice) && [join(sd, 'place.json')].some(f => mt(f) > mt(wf))) why.push('해설 배치가 바뀐 뒤 단어 시각을 다시 받지 않았다');
-      const w = node([join(FILMS, 'word-sync.mjs'), c.film, '--json']), arr = JSON.parse((w.stdout || '[]').trim() || '[]');
-      for (const o of arr) if (o.delta == null && !o.note) why.push(`${o.id} 「${o.hl}」 금빛 시각이 없다 — word-sync.mjs --write`); else if (o.delta != null && Math.abs(o.delta) > T.sound.word_tol_s) why.push(`${o.id} 「${o.hl}」 금빛이 말과 ${o.delta > 0 ? '+' : ''}${o.delta}s 어긋남 — word-sync.mjs ${c.film} --write`); }
+    // word-level sync (#184): the picture follows the voice — words.mjs (the voice check's transcript moved onto the film, no second
+    // transcription) → words-ko.json → word-sync.mjs → sync-ko.json, which lib-film reads (gold words, caption/verse piece turns);
+    // then the gold moments the page really draws (actions.json) are measured against the spoken words
+    const wf = join(sd, 'words-ko.json'), sf = join(sd, 'sync-ko.json');
+    const wc = node([join(FILMS, 'words.mjs'), c.film, 'ko', '--check']);
+    if (wc.status) why.push(...String(wc.stdout || wc.stderr || 'words.mjs --check').trim().split('\n').slice(0, 5));
+    if (existsSync(wf)) {
+      const usesSync = /Film\.(hlk|timed)\(/.test(c.html || (existsSync(join(c.d, 'film.html')) ? readFileSync(join(c.d, 'film.html'), 'utf8') : ''));
+      if (usesSync && !existsSync(sf)) why.push(`sound/sync-ko.json 없음 — node motion/films/word-sync.mjs ${c.film}`);
+      else if (existsSync(sf) && [wf, join(c.d, 'script.json')].some(f => mt(f) > mt(sf))) why.push(`단어 시각·원고가 바뀐 뒤 word-sync.mjs ${c.film}를 다시 돌리지 않았다`);
+      if (existsSync(sf) && existsSync(join(sd, 'actions.json')) && mt(sf) > mt(join(sd, 'actions.json'))) why.push(`sync-ko.json이 바뀐 뒤 그림을 다시 재지 않았다 — actions.mjs ${c.film}`);
+      const w = node([join(FILMS, 'word-sync.mjs'), c.film, 'ko', '--json']), arr = JSON.parse((w.stdout || '[]').trim() || '[]');
+      // films already public before #184 are measured but not blocked (targets.json word_sync_published)
+      if (!(T.sound.word_sync_published || []).includes(c.film)) for (const o of arr) { if (o.note) { if (o.hl) why.push(`${o.id} 「${o.hl}」 ${o.note}`); continue; }
+        if (o.drawn === null) why.push(`${o.id} 「${o.hl}」 그림에 금빛 순간이 없다(actions.json) — film.html이 Film.hlk를 쓰는지, actions.mjs 다시`);
+        else if (o.delta != null && Math.abs(o.delta) > T.sound.word_tol_s) why.push(`${o.id} 「${o.hl}」 금빛이 말과 ${o.delta > 0 ? '+' : ''}${o.delta}s 어긋남 — word-sync.mjs ${c.film} → actions.mjs`); } }
     return why.length ? { ok: false, why } : pass(); },
   // YouTube chapters: first 0:00, at least 3, each ≥ 10 s — one short chapter hides them all (README "챕터" row)
   // (inner helper: kept next to the gate that uses it)

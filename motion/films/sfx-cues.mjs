@@ -78,6 +78,17 @@ if (cmd === 'build') {
     return lufsCache[k] = { I: m ? +m[1] : -70, peak: p ? +p[1] : 0 }; };
   // peak ceiling: loudness alone over-boosts a short transient (a sleeve grip measured +15 dB over the music, 「kingdom」 2026-12-06 sfx-stick)
   const PEAK = P.target.peak ?? -12, SOFTPEAK = P.target.soft_peak ?? PEAK - 4;
+  // the picture moved (word-sync.mjs turned caption pieces and gold words on the voice, a scene was retimed): each item follows its own
+  // action — same kind and words in actions.json at a new time — when that match is unique, within 8 s, and nothing of its kind stands at the
+  // old time. Items that match nothing are listed (stale: re-run select, or move them by hand)
+  { const AF = join(S, 'actions.json');
+    if (existsSync(AF)) { const A = json(AF).actions || [], key = (k, w) => `${k}|${w.replace(/^P\w+ /, '')}`, by = new Map(), here = new Set(A.map(a => `${a.t}|${a.kind}`));
+      for (const a of A) { const k = key(a.kind, a.what); by.set(k, by.has(k) ? null : a); }
+      const moved = [], lost = [];
+      for (const x of P.items) { if (here.has(`${x.t}|${x.kind}`)) continue; const a = by.get(key(x.kind, x.what));
+        if (a && Math.abs(a.t - x.t) <= 8) { moved.push(`${x.t}→${a.t}`); x.t = a.t; x.len = a.len; } else lost.push(`${x.t} ${x.kind} ${x.what.slice(0, 50)}`); }
+      if (moved.length) { P.items.sort((a, b) => a.t - b.t); writeFileSync(PF, JSON.stringify(P, null, 1) + '\n'); console.log(`followed the picture: ${moved.length} item(s) moved (${moved.slice(0, 12).join(' ')}${moved.length > 12 ? ' …' : ''})`); }
+      if (lost.length) console.log(`${lost.length} item(s) match no action now — select again or move by hand:\n  ` + lost.join('\n  ')); } }
   const C = json(join(S, 'cues.json')), sfx = [], miss = [];
   // beds: sounds that no action asks for — low air under a hole in the music etc. (same shape as items, kept by select)
   [...P.items, ...(P.beds || []).map(b => ({ ...b, bed: true }))].forEach((x, i) => { const s = soundOf(x); if (!s) return; const f = fileOf(s); if (!existsSync(f)) { miss.push(s.new?.id || s.file); return; }

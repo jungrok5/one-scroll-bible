@@ -1,7 +1,7 @@
 {
  "made": "2026-12-06",
  "note": "sfx-library.mjs — 재활용할 효과음(파일이 있는 것만)",
- "count": 364,
+ "count": 368,
  "sfx": [
   {
    "name": "opening__s1",
@@ -2298,6 +2298,34 @@
    "len": 1.8,
    "prompt": "Foley: two arms wrapped in long dry linen cloth strips lifting up, a clear papery rustle and flapping of loose cloth strips, present and clearly audible, inside a stone tomb",
    "file": "motion/films/kingdom/sound/audio/H08.mp3"
+  },
+  {
+   "name": "I01",
+   "film": "kingdom",
+   "len": 2.3,
+   "prompt": "Foley: one man in a wool robe taking a half step forward on a dusty road and turning toward another man, a single sandal scuff on gravel and a robe swish, outdoors, clearly audible",
+   "file": "motion/films/kingdom/sound/audio/I01.mp3"
+  },
+  {
+   "name": "I02",
+   "film": "kingdom",
+   "len": 1.4,
+   "prompt": "Foley: a man turning round quickly on a dirt road, a sharp linen cloak swish and one sandal pivoting on gravel, outdoors, clearly audible",
+   "file": "motion/films/kingdom/sound/audio/I02.mp3"
+  },
+  {
+   "name": "I03",
+   "film": "kingdom",
+   "len": 3,
+   "prompt": "A distant ancient stone city collapsing all at once: a deep low rumble of falling walls and great stone blocks, dust rolling outward, heavy and dark, then settling, no music",
+   "file": "motion/films/kingdom/sound/audio/I03.mp3"
+  },
+  {
+   "name": "I04",
+   "film": "kingdom",
+   "len": 3.3,
+   "prompt": "Foley: four men in sandals turning away and walking off one after another on dry earth on a hilltop, footsteps spreading out in different directions and fading, robes swishing, outdoors, clearly audible",
+   "file": "motion/films/kingdom/sound/audio/I04.mp3"
   },
   {
    "name": "S1",

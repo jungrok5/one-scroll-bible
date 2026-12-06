@@ -2839,6 +2839,15 @@
    "round": 7,
    "applied": "재사용은 재료·동작·장소·길이가 딱 맞을 때만 — 어긋난 55자리를 새 효과음 54개(A–H)로 새로 만듦, 너무 작은 테이크(−45 LUFS 미만)는 프롬프트를 고쳐 다시(규칙 sfx-reuse·sfx-cues new 게이트)",
    "applied_at": "2026-12-07 00:19 KST"
+  },
+  {
+   "at": "2026-12-07 00:35 KST",
+   "who": "관리자",
+   "said": "필요하면 해야지. 툴도고치고 바람직한 방향으로 해. 가장 좋은 형태로해 시간과 비용을 더 쓰더라도 퀄리티가 우선이고 작업은 최적화 되어야하고 다음영상에서도 적용되도록해. 그런데 이미 해설은 받아쓰기 했잖아 토큰 두배썼잖아 그때꺼 안남아있어?",
+   "status": "applied",
+   "round": 7,
+   "applied": "단어 시각: 읽기 검사 받아쓰기(scribe-ko) 재사용 — 새 받아쓰기 없음. words.mjs(영상 시각 1,304단어) → word-sync.mjs(sync-ko.json: 금빛 36 · 조각 넘김 137/137) → lib-film Film.hlk/Film.timed, film.html 금빛·조각·동작 12곳. 금빛 최대 6.5초 일찍 → 0.04초 안, 금빛은 조각이 넘어가기 전에 다 켜짐. 효과음 48개 동작 따라 이동 + 꼭 자리 6곳(새 소리 I01–I04). 검사: words --check·sync 최신·그려진 금빛 ≤0.12초(stages.mjs), check-voice --only(다시 녹음한 줄만), 공개 영상은 재기만(word-sync 안 씀). 규칙 word-sync(rules.json)·소리 지침·SOUND.md 7.",
+   "applied_at": "2026-12-07 01:38 KST"
   }
  ],
  "process_changes": [

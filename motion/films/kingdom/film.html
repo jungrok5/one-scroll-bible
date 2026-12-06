@@ -296,7 +296,7 @@ mod('roost', async () => (await imp('./bw-rooster-p1.js')).build(W, H));
 mod('shorts', async () => {
   const P5IDS = ['C13', 'N140', 'L103', 'Q109', 'N141', 'N142', 'N143', 'N144', 'N145', 'N146', 'N147', 'N148', 'N149', 'L105', 'Q114', 'Q115', 'C14'];
   const P5B = Object.fromEntries(P5IDS.map(id => [id, cur(id)])), nx = { N143: P5B.N144, N145: P5B.N146, N147: P5B.N148, N149: P5B.L105 }; P5B.pc = {};
-  for (const id of ['N143', 'N145', 'N147', 'N149']) P5B.pc[id] = Film.pieces(Film.text(id), P5B[id], nx[id] - .25).map(q => q[1]);
+  for (const id of ['N143', 'N145', 'N147', 'N149']) P5B.pc[id] = Film.timed(id, Film.text(id), P5B[id], nx[id] - .25).map(q => q[1]);
   return (await imp('./short-scenes.js')).build(W, H, { P5B }); });
 mod('pent', async () => (await imp('./pentecost3d.js')).build(W, H));
 mod('m25', async () => (await imp('./nocturne25.js')).build(W, H, B25));
@@ -414,7 +414,7 @@ function buildText(TBR) {
 function quoteHead(ctx, id) { const size = V ? 58 : 54, txt0 = Film.text(id), txt = V ? txt0.split(/\s*\/\s*/)[0] : txt0;
   ctx.save(); ctx.font = Film.font(size, 600); const lines = Film.wrapEven(ctx, txt, V ? Film.vw() : W * .7), lw = ctx.measureText(lines[0]).width; ctx.restore();
   const lh = size * 1.55, y0 = Film.subBottom() + 40 - 50 - (lines.length - 1) * lh, x = Film.cx(); return [x - lw / 2, y0]; }
-function echoQuote(ctx, id, t, a, b, o) { const [x1, y1] = quoteHead(ctx, 'Q11'), [x2, y2] = quoteHead(ctx, id), first = !V || t < Film.pieces(Film.text(id), a, b)[0][2] + .1;
+function echoQuote(ctx, id, t, a, b, o) { const [x1, y1] = quoteHead(ctx, 'Q11'), [x2, y2] = quoteHead(ctx, id), first = !V || t < Film.timed(id, Film.text(id), a, b)[0][2] + .1;
   ctx.save(); if (first) ctx.translate(x1 - x2, y1 - y2); Film.quote(ctx, id, t, a, b, o); ctx.restore(); }
 // part 1's title (sample-part1.html)
 function title(ctx, id, t, a, b) { const ta = win(t, a + .6, b, 1.4, .9); if (ta <= 0 || Film.clean) return; const sz = 112, ty = V ? H * .345 : H * .3;
@@ -457,7 +457,7 @@ function draw(ctx, t) {
   for (const [kind, id, a, b, fi, fo] of TEXT) { if (t < a - .1 || t > b + .1) continue;
     if (kind === 'sub') Film.sub(ctx, id, t, a, b); else if (kind === 'label') Film.label(ctx, id, t, a, b); else if (kind === 'title') title(ctx, id, t, a, b);
     else if (kind === 'chapter') chapter(ctx, id, t, a, b); else if (kind === 'chapterR') chapter(ctx, id, t, a, b, '#efefef'); else if (kind === 'end') endCard(ctx, t, a, b);
-    else { const o = { bottom: Film.subBottom() + 40, hl: Film.lines[id].hl, hlk: ss(a + .4, a + 1.6, t), ...(fi ? { fi } : {}), ...(fo ? { fo } : {}) }; if (id === 'Q19c') echoQuote(ctx, id, t, a, b, o); else Film.quote(ctx, id, t, a, b, o); } }
+    else { const o = { bottom: Film.subBottom() + 40, hl: Film.lines[id].hl, hlk: Film.hlk(id, t, a, b) ?? ss(a + .4, a + 1.6, t),   /* gold on its spoken word (sync-ko.json), else 0.4 s after the verse appears */ ...(fi ? { fi } : {}), ...(fo ? { fo } : {}) }; if (id === 'Q19c') echoQuote(ctx, id, t, a, b, o); else Film.quote(ctx, id, t, a, b, o); } }
 }
 // load what the frame at t needs (render.mjs awaits this before every seek), then release the least recently used GL modules
 window.__prepare = async t => { const keys = [...new Set(clipsAt(Math.max(0, Math.min(DUR - 1e-3, t))).flatMap(c => BL[c[0]].mods))];
@@ -489,7 +489,7 @@ async function setup() {
   SC4W = [[B4W.C3, B4W.N17 + .8, 'wall'], [B4W.N17, B4W.N18, 'tent'], [B4W.N18, B4W.N18 + 1.5, 'develop'], [B4W.N18 + 1.5, B4W.Q9, 'tree'], [B4W.Q9, B4W.N20 + 30, 'tent']];
   B5 = OB(['N20', 'N20b', 'L6', 'Q10', 'N21', 'N21b', 'C4', 'N22', 'N22c', 'L7a', 'Q10a', 'N22d', 'Q11', 'N22e']); B5.END = 482.8; B5.pc = oldPC(390.7, 482.8);
   // the woodcut on the current times: N126 (the two ask for the seats) stands where old N22c stood; their pointing on its second piece
-  { const n126 = Film.pieces(Film.text('N126'), cur('N126'), cur('N22d') - .25), q11 = Film.pieces(Film.text('Q11'), cur('Q11'), cur('N22e') - .1), N22c = cur('N126') - 1.0, Q10a = n126[1][1] - .2;
+  { const n126 = Film.timed('N126', Film.text('N126'), cur('N126'), cur('N22d') - .25), q11 = Film.timed('Q11', Film.text('Q11'), cur('Q11'), cur('N22e') - .1), N22c = cur('N126') - 1.0, Q10a = n126[1][1] - .2;
     BWD = { N22c, N22: N22c - 5.8, C4: N22c - 9.3, Q10a, N22d: cur('N22d'), Q11: cur('Q11'), END: cur('C12'), pc: { Q10a: [Q10a, Q10a + 1.7], Q11: q11.map(p => p[1]) } }; }
   // Calvary + the veil re-fit (W5): every old line on its current line; old N24b (the side crosses come back) on N152's silent slot so
   // Q131 (막 15:27, the old Q12a's verse) gets them; the thief's bow 1.8 s after N25d; N25 1.1 s early (the cut from the road lands after
@@ -501,7 +501,7 @@ async function setup() {
     { L8: cur('N151') - .2, L8c: cur('N25d') + 1.6, Q13a: cur('N25d') + 1.8, L8d: cur('Q14a') - .2, C5: cur('C15') }, [{ id: 'xN150', at: cur('N150'), text: Film.text('N150') }]);
   B5CW = WB(W5, ['N23c', 'L8', 'Q12b', 'N24', 'N24b', 'Q12a', 'N24c', 'N25', 'N25d', 'L8c', 'Q13a', 'N25b', 'Q13', 'Q14', 'N25c', 'N25e', 'L8d', 'Q14a', 'N25f', 'N25g', 'N26', 'N26b', 'C5']);
   // part 5d: block time 620.5 at C15, slope 1; TP = the second piece of N27 on the CURRENT narration (the sun pours in), TEND = the cut
-  { const q = Film.pieces(Film.text('N27'), cur('N27'), cur('L108') - .25); TP5D = 620.5 + (q.length > 1 ? q[1][1] : cur('N27') + 3.6) - cur('C15'); TEND = 620.5 + cur('N159') - cur('C15'); }
+  { const q = Film.timed('N27', Film.text('N27'), cur('N27'), cur('L108') - .25); TP5D = 620.5 + (q.length > 1 ? q[1][1] : cur('N27') + 3.6) - cur('C15'); TEND = 620.5 + cur('N159') - cur('C15'); }
   B6A = OB(['N15c', 'Q6', 'N15d', 'N28c', 'Q6a', 'N28b', 'N29']); { const [a, b] = oldText(655.4, 700.3).Q6a; B6A.cuts = opieces('Q6a', a, b).slice(1).map(p => p[1]); }
   B6B = OB(['N29', 'L10', 'Q16', 'N29c', 'N29d', 'N30', 'L11', 'Q17', 'E1']); { const B = B6B, T1 = OLD.dur;
     RT6 = { start: B.N30, end: T1, cross: [B.N30 - 1.6, B.N30 + 8.6], reach: [B.Q17 - 2.8, B.Q17 + .6], widen: [B.Q17 + 3.0, B.Q17 + 16.0], pieces: [], join: [0, 0],
@@ -509,15 +509,15 @@ async function setup() {
   // r10 pages (current script)
   const CB = ids => Object.fromEntries(ids.map(id => [id, cur(id)]));
   { const M = await imp('./lake-peter3d-b.js');
-    const b1 = CB(['N101', 'N102', 'N103', 'N104', 'N105', 'N106', 'L100', 'Q101', 'N107', 'Q102', 'N108', 'C10']); b1.N106b = Film.pieces(Film.text('N106'), b1.N106, b1.L100 - .2)[1][1]; TB_L1 = M.beats(b1);
+    const b1 = CB(['N101', 'N102', 'N103', 'N104', 'N105', 'N106', 'L100', 'Q101', 'N107', 'Q102', 'N108', 'C10']); b1.N106b = Film.timed('N106', Film.text('N106'), b1.N106, b1.L100 - .2)[1][1]; TB_L1 = M.beats(b1);
     // (N167 is silent now: it stays as b7's time for Peter's head lifting — Q119, his answer, is read there)
-    const b2 = CB(['N160', 'N161', 'N162', 'N163', 'N163b', 'N164', 'L106', 'Q117', 'L109', 'N165', 'N166', 'Q118', 'N167', 'Q120', 'N168', 'C5']); b2.N165b = Film.pieces(Film.text('N165'), b2.N165, b2.N166 - .25)[1][1]; TB_L2 = M.beats(b2); }
+    const b2 = CB(['N160', 'N161', 'N162', 'N163', 'N163b', 'N164', 'L106', 'Q117', 'L109', 'N165', 'N166', 'Q118', 'N167', 'Q120', 'N168', 'C5']); b2.N165b = Film.timed('N165', Film.text('N165'), b2.N165, b2.N166 - .25)[1][1]; TB_L2 = M.beats(b2); }
   { BCAES = CB(['N120', 'N121', 'L101', 'Q105', 'N121b', 'N122', 'N123', 'Q106', 'N124']); BCAES.T0 = cur('N120'); BCAES.END = cur('N126'); BCAES.pc = curPC(cur('N120'), cur('N126')); }
   { BZAC = CB(['N132', 'N32', 'L12', 'Q18', 'N33', 'N33b', 'Q19', 'N33c', 'Q19b', 'Q19c', 'N34', 'N35', 'N133']); BZAC.pc = curPC(cur('N132'), cur('N133')); BZAC.END = cur('N133'); BZAC.N36 = cur('N133');
     ZSC = [[BZAC.N132, BZAC.N33, 'wj'], [BZAC.N33, BZAC.N33b, 'b1'], [BZAC.N33b, BZAC.Q19, 'b2'], [BZAC.Q19, BZAC.N33c, 'b3'], [BZAC.N33c, BZAC.Q19b, 'b4'], [BZAC.Q19b, BZAC.N34, 'c1'], [BZAC.N34, BZAC.END, 'c2']];
     TJ = (await imp('./jericho3d.js')).beats(BZAC); }
   { const B = CB(['N133', 'N134', 'L102', 'Q108', 'Q108b', 'N135b', 'N136', 'N137', 'C13']), nextAt = { N133: B.N134, N134: B.L102, Q108: B.Q108b, Q108b: B.N135b, N135b: B.N136, N136: B.N137, N137: B.C13 };
-    B.pc = {}; for (const id of Object.keys(nextAt)) B.pc[id] = Film.pieces(Film.text(id), B[id], nextAt[id] - (id.startsWith('Q') ? .1 : .25)).map(q => q[1]);
+    B.pc = {}; for (const id of Object.keys(nextAt)) B.pc[id] = Film.timed(id, Film.text(id), B[id], nextAt[id] - (id.startsWith('Q') ? .1 : .25)).map(q => q[1]);
     TBJ = (await imp('./jerusalem-weep3d.js')).beats(B); }
   { const MOD = await imp('./bw-rooster-p1.js'), { Q114: H1, Q115: H2 } = MOD.HOLDS;
     // sample-r10-rooster-p1.html's own time mapping (sloc): with the holds now in script.json it is film − (C13.at − 541.2)
@@ -527,25 +527,25 @@ async function setup() {
     const IDS = ['C13', 'N140', 'L103', 'Q109', 'N141', 'N142', 'N143', 'N144', 'N145', 'N146', 'N147', 'N148', 'N149', 'L105', 'Q114', 'Q115', 'C14'];
     // #165: the holds are in script.json now, so block time = film − OFFR for every line (sloc's 614.01 / 618.71 thresholds put Q114 and Q115, .2 s later in 10d, past their holds: +11.3 / +11.4 s twice)
     const B = Object.fromEntries(IDS.map(id => [id, cur(id) - OFFR])), nextAt = { N143: B.N144, N145: B.N146, N147: B.N148, N149: B.L105 };
-    B.pc = {}; for (const id of ['N143', 'N145', 'N147', 'N149']) B.pc[id] = Film.pieces(Film.text(id), B[id], nextAt[id] - .25).map(q => q[1]);
+    B.pc = {}; for (const id of ['N143', 'N145', 'N147', 'N149']) B.pc[id] = Film.timed(id, Film.text(id), B[id], nextAt[id] - .25).map(q => q[1]);
     TBR = MOD.beats(B); }
   { const MOD = await imp('./short-scenes.js'), spoken = l => (l.kind === 'narr' || l.kind === 'quote') && l.voice !== null, Vs = Film.script.lines.filter(spoken).sort((a, b) => a.at - b.at), next = id => Vs.find(x => x.at > cur(id) + .01);
     const B = Object.fromEntries(MOD.IDS.map(id => [id, cur(id)])); B.pc = {};
-    for (const id of ['N111', 'N150', 'N159']) B.pc[id] = Film.pieces(Film.text(id), cur(id), next(id).at - .25).map(q => q[1]);
+    for (const id of ['N111', 'N150', 'N159']) B.pc[id] = Film.timed(id, Film.text(id), cur(id), next(id).at - .25).map(q => q[1]);
     for (const [name, [a0, a1]] of Object.entries(MOD.WINDOWS)) SHW[name] = [cur(a0), cur(a1)];
     TBS = MOD.beats(B); }
-  { const M = await imp('./pentecost3d.js'), B = CB(['N170', 'N172', 'N173']); B.N170b = Film.pieces(Film.text('N170'), B.N170, B.N172 - .25)[1][1]; B.N172b = Film.pieces(Film.text('N172'), B.N172, B.N173 - .25)[1][1]; TBP = M.beats(B); }
+  { const M = await imp('./pentecost3d.js'), B = CB(['N170', 'N172', 'N173']); B.N170b = Film.timed('N170', Film.text('N170'), B.N170, B.N172 - .25)[1][1]; B.N172b = Film.timed('N172', Film.text('N172'), B.N172, B.N173 - .25)[1][1]; TBP = M.beats(B); }
   // Matthew 25 re-staged (#152: Q20b and N36c are gone): the three doors (bread · water · the stranger) play inside N36 — B.Q20b just after
   // N36, B.N36c just before Q20 (the lamp-bearers turn to each other on Q20's "곧 내게 한 것이니라") — then the lights join and rise
   { const B = { N36: cur('N36') - 1.0, L13: cur('L13'), Q20b: cur('N36') + .1, N36c: cur('Q20') - .3, Q20: cur('Q20'), END: cur('L14') + .9 };
-    B.pc = { Q20b: [B.Q20b, B.Q20b + 5.6], N36c: [B.N36c, B.N36c + 1.6], Q20: Film.pieces(Film.text('Q20'), B.Q20, cur('L14') - .1).map(q => q[1]), N36: [B.N36] };
+    B.pc = { Q20b: [B.Q20b, B.Q20b + 5.6], N36c: [B.N36c, B.N36c + 1.6], Q20: Film.timed('Q20', Film.text('Q20'), B.Q20, cur('L14') - .1).map(q => q[1]), N36: [B.N36] };
     B25 = B; S25 = [[cur('N36') - 1, B.N36c, 'b'], [B.N36c, B.END + 1, 'c']]; }
   buildClips(); buildText(TBR);
   window.__CLIPS = CLIPS; window.__TEXT = TEXT; window.__BWD = BWD; window.__TP5D = TP5D; window.__W = { B1W, B4W, B5CW, B25, TEND };
 }
 // the current script's caption windows inside an r10 page (its buildText, clamped to its T1) → piece times (pieceTimes())
 function curPC(T0, T1) { const L = Film.script.lines, spoken = l => (l.kind === 'narr' || l.kind === 'quote') && l.voice !== null, V2 = L.filter(spoken).sort((a, b) => a.at - b.at), next = l => V2.find(x => x.at > l.at + .01), pc = {};
-  for (const l of L) { if (l.at < T0 - .01 || l.at >= T1 || !spoken(l)) continue; const n = next(l), b = Math.min((n?.at ?? T1) - (l.kind === 'quote' ? .1 : .25), T1 - .25); pc[l.id] = Film.pieces(Film.text(l.id), l.at, b).map(p => p[1]); }
+  for (const l of L) { if (l.at < T0 - .01 || l.at >= T1 || !spoken(l)) continue; const n = next(l), b = Math.min((n?.at ?? T1) - (l.kind === 'quote' ? .1 : .25), T1 - .25); pc[l.id] = Film.timed(l.id, Film.text(l.id), l.at, b).map(p => p[1]); }
   return pc; }
 
 Pilot.run({ W, H, dur: DUR, fonts: ["600 40px 'Noto Serif KR'", "400 40px 'Noto Serif KR'", "400 20px 'Noto Sans KR'"],

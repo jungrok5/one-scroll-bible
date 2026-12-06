@@ -4478,6 +4478,82 @@
    "why": "",
    "node": "",
    "sessions": []
+  },
+  {
+   "use": "toolu_01LjL7oXSzhQ8yD3QckMroM2",
+   "time": "2026-12-06T16:03:21.634Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "I01",
+   "prompt": "Foley: one man in a wool robe taking a half step forward on a dusty road and turning toward another man, a single sandal scuff on gravel and a robe swish, outdoors, clearly audible",
+   "params": {
+    "duration_seconds": 2.3
+   },
+   "why": "",
+   "node": "0gi0CfvtJS6Mk4kx1Ea0",
+   "sessions": [
+    "ooR4FlTlKXfF4ZiQPXwM",
+    "5h8BUJThwvL6IhjUPmyl"
+   ],
+   "name": "I01"
+  },
+  {
+   "use": "toolu_017QYgz5sJbUXkSq3ERUsZyU",
+   "time": "2026-12-06T16:03:21.652Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "I02",
+   "prompt": "Foley: a man turning round quickly on a dirt road, a sharp linen cloak swish and one sandal pivoting on gravel, outdoors, clearly audible",
+   "params": {
+    "duration_seconds": 1.4
+   },
+   "why": "",
+   "node": "FR08gPZanFwLXwp5CYEw",
+   "sessions": [
+    "j1s47HJugOSplwlZmE90",
+    "4HP0KOsqDOAZLXtLZaDA"
+   ],
+   "name": "I02"
+  },
+  {
+   "use": "toolu_01R4mmycVPKnGYXtpbB3mRUZ",
+   "time": "2026-12-06T16:03:21.658Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "I03",
+   "prompt": "A distant ancient stone city collapsing all at once: a deep low rumble of falling walls and great stone blocks, dust rolling outward, heavy and dark, then settling, no music",
+   "params": {
+    "duration_seconds": 3
+   },
+   "why": "",
+   "node": "WcBqMm2X796YYE7geAnH",
+   "sessions": [
+    "YtmSyZzwUhU9MYQ3RAxe",
+    "p5schWlMHhWq7YWH7rm9"
+   ],
+   "name": "I03"
+  },
+  {
+   "use": "toolu_019quwFFCn9VMuakBaPm5zQK",
+   "time": "2026-12-06T16:03:21.663Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "I04",
+   "prompt": "Foley: four men in sandals turning away and walking off one after another on dry earth on a hilltop, footsteps spreading out in different directions and fading, robes swishing, outdoors, clearly audible",
+   "params": {
+    "duration_seconds": 3.3
+   },
+   "why": "",
+   "node": "5Hvl3ywuM95md7rJc5SK",
+   "sessions": [
+    "Irjs6Bq7IkMi5jK6dm7j",
+    "Xsk2f0zUxb5q1NGHH60K"
+   ],
+   "name": "I04"
   }
  ],
  "title": "「kingdom」",

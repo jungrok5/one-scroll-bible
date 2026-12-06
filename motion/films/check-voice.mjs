@@ -17,13 +17,19 @@ import { said } from './said.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2), pi = args.indexOf('--pick');
 const pick = pi > -1 ? +args.splice(pi, 2)[1] : 0, ppi = args.indexOf('--place'), pfile = ppi > -1 ? args.splice(ppi, 2)[1] : null;
 const build = args.includes('--build'); if (build) args.splice(args.indexOf('--build'), 1);
+// --only <id,…> with --build: just those takes (re-recorded lines) → <film>-<lang>-voicecheck-<n>.mp3 + sound/place-<lang>-check-<n>.json;
+// transcribe that small file and save it as sound/scribe-<lang>-<n>.json with "place": "place-<lang>-check-<n>.json" — words.mjs reads
+// every scribe-<lang>*.json (newest wins per line), so lines already transcribed are never paid for twice (#184, 2026-12-07)
+const oi = args.indexOf('--only'), only = oi > -1 ? new Set(args.splice(oi, 2)[1].split(',').map(x => x.trim()).filter(Boolean)) : null;
 const [film, lang, tf] = args;
 const json = f => JSON.parse(readFileSync(f, 'utf8').replace(/^﻿/, ''));
 const S = join(HERE, film, 'sound'), script = json(join(HERE, film, 'script.json'));
 if (build) {
   const TRIM = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.10,areverse';   // = sound.mjs
-  const GAP = 1.5, ids = script.lines.filter(l => (l.kind === 'narr' || l.kind === 'quote') && l.voice !== null).sort((a, b) => a.at - b.at).map(l => l.id);
-  const O = join(HERE, '..', 'out', `${film}-${lang}-voicecheck`); mkdirSync(O, { recursive: true });
+  const GAP = 1.5, ids = script.lines.filter(l => (l.kind === 'narr' || l.kind === 'quote') && l.voice !== null).sort((a, b) => a.at - b.at).map(l => l.id).filter(id => !only || only.has(id));
+  if (only) { const miss = [...only].filter(id => !ids.includes(id)); if (miss.length) { console.error('not a voiced line: ' + miss.join(', ')); process.exit(1); } }
+  let n = ''; if (only) { let k = 2; while (existsSync(join(S, `place-${lang}-check-${k}.json`))) k++; n = '-' + k; }
+  const O = join(HERE, '..', 'out', `${film}-${lang}-voicecheck${n}`); mkdirSync(O, { recursive: true });
   const at = {}, list = []; let t = 0;
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', `anullsrc=r=44100:cl=mono`, '-t', String(GAP), join(O, 'gap.wav')]);
   for (const id of ids) {
@@ -32,10 +38,12 @@ if (build) {
     list.push(`file '${w.replace(/\\/g, '/')}'`, `file '${join(O, 'gap.wav').replace(/\\/g, '/')}'`);
   }
   writeFileSync(join(O, 'list.txt'), list.join('\n') + '\n');
-  const out = join(HERE, '..', 'out', `${film}-${lang}-voicecheck.mp3`);
+  const out = join(HERE, '..', 'out', `${film}-${lang}-voicecheck${n}.mp3`);
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', join(O, 'list.txt'), '-c:a', 'libmp3lame', '-b:a', '96k', out]);
-  writeFileSync(join(S, `place-${lang}-check.json`), JSON.stringify({ note: `check-voice --build: trimmed takes end to end, ${GAP} s apart (${out.split(/[\\/]/).slice(-3).join('/')})`, dur: +t.toFixed(2), at }, null, 1) + '\n');
-  console.log(`${ids.length} lines, ${t.toFixed(1)} s → ${out}, sound/place-${lang}-check.json`); process.exit(0);
+  writeFileSync(join(S, `place-${lang}-check${n}.json`), JSON.stringify({ note: `check-voice --build: trimmed takes end to end, ${GAP} s apart (${out.split(/[\\/]/).slice(-3).join('/')})`, dur: +t.toFixed(2), at }, null, 1) + '\n');
+  console.log(`${ids.length} lines, ${t.toFixed(1)} s → ${out}, sound/place-${lang}-check${n}.json`);
+  if (n) console.log(`transcribe it (word times) → sound/scribe-${lang}${n}.json with "place": "place-${lang}-check${n}.json" → words.mjs ${film} ${lang}`);
+  process.exit(0);
 }
 const place = json(join(S, pfile || `place-${lang}.json`)), K = Object.fromEntries(script.lines.map(l => [l.id, l]));
 const P = lang === 'ko' && !existsSync(join(HERE, film, 'i18n', 'ko.json')) ? Object.fromEntries(script.lines.map(l => [l.id, { text: l.voice ?? l.text }]))

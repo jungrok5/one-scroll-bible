@@ -17,7 +17,17 @@
       for (const [id, v] of Object.entries(j)) if (F.lines[id] && v && typeof v === 'object') Object.assign(F.lines[id], v);
       F.version = j._version || '';   // the quoted edition's short name, shown after each reference ("ESV", "RVR1960")
     } catch (e) { console.warn('no film language file for', P.lang); } }
+    // the voice's own timing (word-sync.mjs → sound/sync-<lang>.json): hlAt = the gold word lights as it is spoken, cuts = a piece turns
+    // as its first word is spoken. Absent (an older film, a language with no narration) → the length share and the page's own gold time
+    try { const y = await get('sound/sync-' + P.lang + '.json');
+      for (const [id, v] of Object.entries(y)) if (F.lines[id] && v && typeof v === 'object') { if (Array.isArray(v.cuts)) F.lines[id].cuts = v.cuts; if (typeof v.hlAt === 'number') F.lines[id].hlAt = v.hlAt; }
+    } catch (e) {}
   };
+  // the gold word's 0..1 at t (over 1.2 s from its spoken start), or null when the voice gives no time inside the text's window [a, b]
+  F.hlk = (id, t, a, b) => { const h = (F.lines[id] || {}).hlAt; if (typeof h !== 'number' || h < a - .5 || h > b - .3) return null;
+    // the gold is full before its piece turns away: 1.2 s bloom, shortened (≥ 0.4 s) to end 0.5 s before the next cut (「kingdom」 Q6a: 0.7 s)
+    const nx = ((F.lines[id] || {}).cuts || []).find(c => c > h), r = nx == null ? 1.2 : Math.min(1.2, Math.max(.4, nx - h - .5));
+    const k = P.clamp((t - Math.max(h, a + .1)) / r); return k * k * (3 - 2 * k); };
   // Latin-script languages draw "…" as three periods: the film's serif (Noto Serif KR) draws U+2026 as raised mid-height dots
   // (「그리스도」 en 2026-11-15). Display only — the language files keep "…" (check-quotes splits fragments on it)
   F.text = id => { const t = (F.lines[id] || {}).text || ''; return P.lang !== 'ko' && /^[\x00-ɏ -⁯\s]*$/.test(t) ? t.replace(/…/g, '...') : t; };
@@ -81,11 +91,23 @@
   // portrait: a narration with '/' pieces is shown piece by piece (each one or two big lines), its time shared by length
   F.pieces = (txt, a, b) => { const segs = String(txt).split(/\s*\/\s*/).filter(Boolean), w = segs.map(s => P.chars(s).length + 6), tw = w.reduce((x, y) => x + y, 0);
     let acc = a; return segs.map((s, i) => { const d = (b - a) * w[i] / tw, r = [s, acc, acc + d, i, segs.length]; acc += d; return r; }); };
+  // the same pieces, turned by the voice where sync-<lang>.json knows the time (F.lines[id].cuts): a known turn inside the window, after
+  // the previous one by ≥ 0.5 s, is kept; a piece with no known turn gets the length share between the known ones around it
+  F.timed = (id, txt, a, b) => { const base = F.pieces(txt, a, b), n = base.length, c = (F.lines[id] || {}).cuts;
+    if (n < 2 || !Array.isArray(c) || c.length !== n - 1) return base;
+    const w = base.map(p => P.chars(p[0]).length + 6), cum = [0]; w.forEach((x, i) => cum.push(cum[i] + x));
+    const known = { 0: a, [n]: b }; let last = a;
+    for (let k = 1; k < n; k++) { const v = c[k - 1]; if (typeof v === 'number' && v >= last + .5 && v <= b - .5) { known[k] = v; last = v; } }
+    const st = [];
+    for (let k = 0; k <= n; k++) { if (k in known) { st.push(known[k]); continue; }
+      let p = k - 1; while (!(p in known)) p--; let q = k + 1; while (!(q in known)) q++;
+      st.push(known[p] + (known[q] - known[p]) * (cum[k] - cum[p]) / (cum[q] - cum[p])); }
+    return base.map((x, k) => [x[0], st[k], st[k + 1], k, n]); };
   // ?clean=1 (RENDER_QUERY=clean=1): pictures only — thumbnail frames for every film (was only in silence400's page, 2026-11-16)
   F.clean = typeof location !== 'undefined' && /[?&]clean=1/.test(location.search);
   F.sub = (ctx, id, t, a, b, o = {}) => { if (F.clean) return;
     const txt0 = o.text != null ? o.text : F.text(id);
-    if (P.ori === 'v' && !o.whole && o.y == null && /\//.test(txt0)) { for (const [s, a1, b1, i, n] of F.pieces(txt0, a, b)) if (t >= a1 - .1 && t <= b1 + .1)
+    if (P.ori === 'v' && !o.whole && o.y == null && /\//.test(txt0)) { for (const [s, a1, b1, i, n] of (o.text != null ? F.pieces(txt0, a, b) : F.timed(id, txt0, a, b))) if (t >= a1 - .1 && t <= b1 + .1)
       F.sub(ctx, id, t, a1, b1, { ...o, text: s, whole: true, fi: i ? .35 : o.fi, fo: i < n - 1 ? .35 : o.fo, still: i > 0 }); return; }
     const k = P.win(t, a, b, o.fi || .6, o.fo || .6); if (k <= 0) return;
     const size = o.size || (P.ori === 'v' ? 62 : 56); ctx.save(); ctx.font = F.font(size, 600);
@@ -102,7 +124,7 @@
     const txt0 = o.text != null ? o.text : F.text(id);
     // o.cuts: the times each later piece takes over (from the voice — a piece turns when its words are spoken), else shared by length
     const byCuts = (segs => o.cuts ? segs.map((s, i) => [s, i ? o.cuts[i - 1] : a, i < segs.length - 1 ? o.cuts[i] : b, i, segs.length]) : null)(String(txt0).split(/\s*\/\s*/).filter(Boolean));
-    if (P.ori === 'v' && o.bottom != null && !o.whole && /\//.test(txt0)) { for (const [s, a1, b1, i, n] of byCuts || F.pieces(txt0, a, b)) if (t >= a1 - .1 && t <= b1 + .1)   // portrait: piece by piece
+    if (P.ori === 'v' && o.bottom != null && !o.whole && /\//.test(txt0)) { for (const [s, a1, b1, i, n] of byCuts || (o.text != null ? F.pieces(txt0, a, b) : F.timed(id, txt0, a, b))) if (t >= a1 - .1 && t <= b1 + .1)   // portrait: piece by piece (the voice's turns, sync-<lang>.json)
       F.quote(ctx, id, t, a1, b1, { ...o, text: s, whole: true, fi: i ? .35 : o.fi, fo: i < n - 1 ? .35 : o.fo, still: i > 0 }); return; }
     const k = P.win(t, a, b, o.fi || .8, o.fo || .7); if (k <= 0) return;
     const size = o.size || (P.ori === 'v' ? 58 : 54); ctx.save(); ctx.font = F.font(size, 600);

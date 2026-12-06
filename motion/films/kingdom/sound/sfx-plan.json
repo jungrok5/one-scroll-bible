@@ -27,7 +27,7 @@
    }
   },
   {
-   "t": 12,
+   "t": 12.8,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -122,7 +122,7 @@
    }
   },
   {
-   "t": 101.39,
+   "t": 100.69,
    "len": 1.3,
    "kind": "act",
    "p": "m",
@@ -136,14 +136,14 @@
    }
   },
   {
-   "t": 105.6,
+   "t": 107.65,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
    "what": "gold word 「나는 죄인이로소이다」 of Q101"
   },
   {
-   "t": 115,
+   "t": 117.71,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -244,7 +244,7 @@
    }
   },
   {
-   "t": 184.67,
+   "t": 182.99,
    "len": 0,
    "kind": "cut",
    "p": "m",
@@ -258,7 +258,7 @@
    }
   },
   {
-   "t": 188.9,
+   "t": 188.69,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -332,7 +332,7 @@
    }
   },
   {
-   "t": 212.3,
+   "t": 213.19,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -353,7 +353,7 @@
    }
   },
   {
-   "t": 223.1,
+   "t": 223.57,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -484,8 +484,8 @@
    }
   },
   {
-   "t": 287.34,
-   "len": 1.3,
+   "t": 286.62,
+   "len": 1.47,
    "kind": "act",
    "p": "m",
    "what": "CAES roadCaesarea: Jesus, in front, stops and turns toward them (a robe's rustle, far)",
@@ -508,7 +508,7 @@
    }
   },
   {
-   "t": 295,
+   "t": 294.7,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -525,6 +525,20 @@
      "id": "B04",
      "dur": 1.8,
      "prompt": "One half step forward on a dry dirt road in a leather sandal, a soft wool robe rustle, outdoors, quiet"
+    }
+   }
+  },
+  {
+   "t": 298.8,
+   "len": 1.5,
+   "kind": "act",
+   "p": "m",
+   "what": "CAES roadCaesarea: a man of the band (5) takes a half-step in toward Peter, turning to him",
+   "sound": {
+    "new": {
+     "id": "I01",
+     "dur": 2.3,
+     "prompt": "Foley: one man in a wool robe taking a half step forward on a dusty road and turning toward another man, a single sandal scuff on gravel and a robe swish, outdoors, clearly audible"
     }
    }
   },
@@ -589,8 +603,22 @@
    }
   },
   {
-   "t": 326.5,
-   "len": 1.15,
+   "t": 322.88,
+   "len": 0.55,
+   "kind": "act",
+   "p": "m",
+   "what": "CAES roadCaesarea: Peter turns round in the road in front of him (cloth swish)",
+   "sound": {
+    "new": {
+     "id": "I02",
+     "dur": 1.4,
+     "prompt": "Foley: a man turning round quickly on a dirt road, a sharp linen cloak swish and one sandal pivoting on gravel, outdoors, clearly audible"
+    }
+   }
+  },
+  {
+   "t": 326.92,
+   "len": 1.2,
    "kind": "gold",
    "p": "m",
    "what": "gold word 「그리 마옵소서」 of Q106"
@@ -621,7 +649,7 @@
    }
   },
   {
-   "t": 343.06,
+   "t": 342,
    "len": 1.4,
    "kind": "act",
    "p": "m",
@@ -659,11 +687,11 @@
    }
   },
   {
-   "t": 362.3,
-   "len": 16.8,
+   "t": 360.8,
+   "len": 17.7,
    "kind": "line",
    "p": "m",
-   "what": "WOOD woodcut-road: the many are cut one by one into the path and the road behind him (22 figures, one every 0.74 s, each cut over .7 s)",
+   "what": "WOOD woodcut-road.beats.many — the many cut one by one behind him (N22e: the line grows down the road)",
    "sound": {
     "new": {
      "id": "N23",
@@ -697,13 +725,6 @@
    }
   },
   {
-   "t": 387.8,
-   "len": 1.15,
-   "kind": "gold",
-   "p": "m",
-   "what": "gold word 「겨자씨 한 알」 of Q7"
-  },
-  {
    "t": 390.17,
    "len": 1.3,
    "kind": "act",
@@ -716,6 +737,13 @@
      "prompt": "A leather shadow-puppet hand moving down onto a stretched cloth screen and lifting off it again: a soft leather creak and a light papery touch on cloth, close and quiet"
     }
    }
+  },
+  {
+   "t": 391.09,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「겨자씨 한 알」 of Q7"
   },
   {
    "t": 392.32,
@@ -831,7 +859,7 @@
    }
   },
   {
-   "t": 419.4,
+   "t": 421.06,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -904,7 +932,7 @@
    }
   },
   {
-   "t": 449.54,
+   "t": 448.36,
    "len": 1.9,
    "kind": "act",
    "p": "n",
@@ -916,13 +944,6 @@
      "prompt": "A man in a wool robe leaning out along a sycamore branch: rough cloth scraping on bark, leaves rustling, close and quiet"
     }
    }
-  },
-  {
-   "t": 453.1,
-   "len": 1.15,
-   "kind": "gold",
-   "p": "m",
-   "what": "gold word 「네 집에」 of Q18"
   },
   {
    "t": 455.1,
@@ -939,6 +960,13 @@
    }
   },
   {
+   "t": 455.65,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「네 집에」 of Q18"
+  },
+  {
    "t": 460.8,
    "len": 2.2,
    "kind": "act",
@@ -953,7 +981,7 @@
    }
   },
   {
-   "t": 464.1,
+   "t": 462.92,
    "len": 2.3,
    "kind": "act",
    "p": "n",
@@ -967,7 +995,7 @@
    }
   },
   {
-   "t": 466.15,
+   "t": 464.97,
    "len": 1,
    "kind": "act",
    "p": "m",
@@ -995,8 +1023,8 @@
    }
   },
   {
-   "t": 474,
-   "len": 1.15,
+   "t": 476.51,
+   "len": 1.2,
    "kind": "gold",
    "p": "m",
    "what": "gold word 「절반을 가난한 자들에게」 of Q19"
@@ -1030,7 +1058,7 @@
    }
   },
   {
-   "t": 491,
+   "t": 490.7,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -1051,7 +1079,7 @@
    }
   },
   {
-   "t": 495.7,
+   "t": 496.74,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -1073,7 +1101,7 @@
    }
   },
   {
-   "t": 504.75,
+   "t": 504.46,
    "len": 2,
    "kind": "act",
    "p": "n",
@@ -1087,7 +1115,7 @@
    }
   },
   {
-   "t": 508.23,
+   "t": 507.32,
    "len": 1.6,
    "kind": "act",
    "p": "m",
@@ -1101,7 +1129,7 @@
    }
   },
   {
-   "t": 515.74,
+   "t": 514.96,
    "len": 0.3,
    "kind": "act",
    "p": "m",
@@ -1157,14 +1185,28 @@
    }
   },
   {
-   "t": 532.2,
+   "t": 532.98,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
    "what": "gold word 「평화에 관한 일」 of Q108"
   },
   {
-   "t": 541.5,
+   "t": 541.1,
+   "len": 1.6,
+   "kind": "act",
+   "p": "m",
+   "what": "JER jerusalem-weep3d: in the same frame the city falls to ruin — the sun goes out, the Temple a heap, the walls broken (a deep collapse, rumble)",
+   "sound": {
+    "new": {
+     "id": "I03",
+     "dur": 3,
+     "prompt": "A distant ancient stone city collapsing all at once: a deep low rumble of falling walls and great stone blocks, dust rolling outward, heavy and dark, then settling, no music"
+    }
+   }
+  },
+  {
+   "t": 545.16,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -1234,7 +1276,7 @@
    }
   },
   {
-   "t": 585.8,
+   "t": 588.4,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -1449,8 +1491,8 @@
    }
   },
   {
-   "t": 667.2,
-   "len": 1.15,
+   "t": 667.87,
+   "len": 1.2,
    "kind": "gold",
    "p": "m",
    "what": "gold word 「심히 통곡하니라」 of Q115"
@@ -1541,7 +1583,7 @@
    }
   },
   {
-   "t": 699.3,
+   "t": 700,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -1617,7 +1659,7 @@
    }
   },
   {
-   "t": 728,
+   "t": 731.02,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -1629,6 +1671,16 @@
    "kind": "line",
    "p": "m",
    "what": "charcoal-calvary: \"우편에\": a cold eraser rim drawn along the left side cross",
+   "sound": {
+    "file": "motion/films/messiah/sound/audio/E8b.mp3"
+   }
+  },
+  {
+   "t": 735.05,
+   "len": 1.3,
+   "kind": "line",
+   "p": "m",
+   "what": "charcoal-calvary: \"좌편에\": a cold eraser rim drawn along the right side cross",
    "sound": {
     "file": "motion/films/messiah/sound/audio/E8b.mp3"
    }
@@ -1685,14 +1737,14 @@
    }
   },
   {
-   "t": 769.2,
+   "t": 770.08,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
    "what": "gold word 「당신의 나라」 of Q13"
   },
   {
-   "t": 775.7,
+   "t": 775.4,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -1723,8 +1775,8 @@
    }
   },
   {
-   "t": 787.7,
-   "len": 1.15,
+   "t": 789.04,
+   "len": 1.2,
    "kind": "gold",
    "p": "n",
    "what": "gold word 「위로부터 아래까지」 of Q14a"
@@ -1758,7 +1810,7 @@
    }
   },
   {
-   "t": 852.71,
+   "t": 852.01,
    "len": 2,
    "kind": "light",
    "p": "m",
@@ -1768,7 +1820,7 @@
    }
   },
   {
-   "t": 857.4,
+   "t": 858.68,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -1785,7 +1837,7 @@
    }
   },
   {
-   "t": 873.69,
+   "t": 873.93,
    "len": 1.65,
    "kind": "act",
    "p": "m",
@@ -1879,28 +1931,28 @@
    }
   },
   {
-   "t": 922.8,
+   "t": 923.65,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
    "what": "gold word 「숯불」 of Q117"
   },
   {
-   "t": 950,
+   "t": 951.39,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
    "what": "gold word 「네가 나를 사랑하느냐」 of Q118"
   },
   {
-   "t": 955.9,
+   "t": 959.77,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
    "what": "gold word 「주님께서 아시나이다」 of Q119"
   },
   {
-   "t": 964.4,
+   "t": 964.14,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -1942,7 +1994,7 @@
    }
   },
   {
-   "t": 999.5,
+   "t": 999.96,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -2005,11 +2057,18 @@
    }
   },
   {
-   "t": 1020.9,
-   "len": 1.15,
-   "kind": "gold",
+   "t": 1021.91,
+   "len": 2.49,
+   "kind": "act",
    "p": "m",
-   "what": "gold word 「땅 끝까지」 of Q6a"
+   "what": "olivet3d: four of the men turn to their roads and walk out, one after another (footsteps on dry earth)",
+   "sound": {
+    "new": {
+     "id": "I04",
+     "dur": 3.3,
+     "prompt": "Foley: four men in sandals turning away and walking off one after another on dry earth on a hilltop, footsteps spreading out in different directions and fading, robes swishing, outdoors, clearly audible"
+    }
+   }
   },
   {
    "t": 1026.15,
@@ -2024,6 +2083,13 @@
      "prompt": "Twelve thin lines of light shooting out one after another a tenth of a second apart, each a soft rising glassy whoosh arcing far away, delicate and quiet"
     }
    }
+  },
+  {
+   "t": 1027.4,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「땅 끝까지」 of Q6a"
   },
   {
    "t": 1030.77,
@@ -2054,7 +2120,7 @@
    }
   },
   {
-   "t": 1035.8,
+   "t": 1034.89,
    "len": 1.1,
    "kind": "act",
    "p": "m",
@@ -2068,7 +2134,7 @@
    }
   },
   {
-   "t": 1038.1,
+   "t": 1037.19,
    "len": 1.8,
    "kind": "act",
    "p": "n",
@@ -2082,7 +2148,7 @@
    }
   },
   {
-   "t": 1040.2,
+   "t": 1039.29,
    "len": 1.4,
    "kind": "act",
    "p": "m",
@@ -2255,11 +2321,18 @@
    }
   },
   {
-   "t": 1092.1,
-   "len": 1.15,
-   "kind": "gold",
+   "t": 1091.4,
+   "len": 0,
+   "kind": "cut",
    "p": "m",
-   "what": "gold word 「지극히 작은 자 하나에게」 of Q20"
+   "what": "M25 b → c (S25)",
+   "sound": {
+    "file": "motion/pilot/audio/invite__s3.mp3",
+    "lead": 0.6,
+    "len": 1.4,
+    "soft": 1,
+    "lp": 5000
+   }
   },
   {
    "t": 1095.1,
@@ -2277,7 +2350,14 @@
    }
   },
   {
-   "t": 1103.9,
+   "t": 1096.24,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「지극히 작은 자 하나에게」 of Q20"
+  },
+  {
+   "t": 1103.65,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -2345,7 +2425,7 @@
    }
   },
   {
-   "t": 1160.4,
+   "t": 1160.12,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -3682,6 +3762,70 @@
     "hf": -2.6,
     "peak": -13.5,
     "onset": 0
+   }
+  },
+  "I01": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -38.7,
+    "hf": -7.8,
+    "peak": -22.5,
+    "onset": 0
+   },
+   "b": {
+    "I": -31.8,
+    "hf": -12.9,
+    "peak": -8.8,
+    "onset": 0.17
+   }
+  },
+  "I02": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -26.8,
+    "hf": -16.3,
+    "peak": -0.5,
+    "onset": 0
+   },
+   "b": {
+    "I": -32.8,
+    "hf": -9.2,
+    "peak": -9,
+    "onset": 0
+   }
+  },
+  "I03": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -15.7,
+    "hf": -50.9,
+    "peak": -0.6,
+    "onset": 0
+   },
+   "b": {
+    "I": -19.9,
+    "hf": -37.7,
+    "peak": -2.2,
+    "onset": 0
+   }
+  },
+  "I04": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -36.3,
+    "hf": -20.7,
+    "peak": -14.5,
+    "onset": 0.07
+   },
+   "b": {
+    "I": -48.2,
+    "hf": -8.6,
+    "peak": -26.9,
+    "onset": 0.07
    }
   }
  },

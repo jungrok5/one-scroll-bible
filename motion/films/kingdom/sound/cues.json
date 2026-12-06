@@ -422,7 +422,7 @@
   {
    "id": "X001",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 11.95,
+   "at": 12.75,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -506,7 +506,7 @@
   {
    "id": "X009",
    "file": "motion/films/kingdom/sound/audio/N02.mp3",
-   "at": 101.34,
+   "at": 100.64,
    "len": 1.5,
    "fin": 0.03,
    "fout": 0.5,
@@ -516,7 +516,7 @@
   {
    "id": "X010",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 105.55,
+   "at": 107.6,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -527,7 +527,7 @@
   {
    "id": "X011",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 114.95,
+   "at": 117.66,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -610,7 +610,7 @@
   {
    "id": "X019",
    "file": "motion/pilot/audio/invite__s3.mp3",
-   "at": 184.07,
+   "at": 182.39,
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
@@ -621,7 +621,7 @@
   {
    "id": "X020",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 188.85,
+   "at": 188.64,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -684,7 +684,7 @@
   {
    "id": "X026",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 212.25,
+   "at": 213.14,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -706,7 +706,7 @@
   {
    "id": "X028",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 223.05,
+   "at": 223.52,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -814,7 +814,7 @@
   {
    "id": "X038",
    "file": "motion/films/kingdom/sound/audio/B03.mp3",
-   "at": 287.29,
+   "at": 286.57,
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
@@ -834,7 +834,7 @@
   {
    "id": "X040",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 294.95,
+   "at": 294.65,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -854,6 +854,16 @@
   },
   {
    "id": "X042",
+   "file": "motion/films/kingdom/sound/audio/I01.mp3",
+   "at": 298.75,
+   "len": 2.3,
+   "fin": 0.03,
+   "fout": 0.6,
+   "db": -3.2,
+   "what": "CAES roadCaesarea: a man of the band (5) takes a half-step in toward Peter, turn"
+  },
+  {
+   "id": "X043",
    "file": "motion/films/kingdom/sound/audio/B04.mp3",
    "at": 299.55,
    "len": 1.8,
@@ -863,7 +873,7 @@
    "what": "CAES roadCaesarea: a man of the band (8) takes a half-step in toward Peter, turn"
   },
   {
-   "id": "X043",
+   "id": "X044",
    "file": "motion/films/christ/sound/audio/S26.mp3",
    "at": 312.03,
    "len": 2.2,
@@ -873,7 +883,7 @@
    "what": "CAES roadCaesarea: a man in the band (7) halts, looks aside, and walks on"
   },
   {
-   "id": "X044",
+   "id": "X045",
    "file": "motion/films/christ/sound/audio/S26.mp3",
    "at": 314.08,
    "off": 1.6,
@@ -884,7 +894,7 @@
    "what": "CAES roadCaesarea: a man in the band (3) halts, looks aside, and walks on"
   },
   {
-   "id": "X045",
+   "id": "X046",
    "file": "motion/films/christ/sound/audio/S26.mp3",
    "at": 316.13,
    "off": 3.2,
@@ -895,7 +905,7 @@
    "what": "CAES roadCaesarea: a man in the band (10) halts, looks aside, and walks on"
   },
   {
-   "id": "X046",
+   "id": "X047",
    "file": "motion/films/christ/sound/audio/S27.mp3",
    "at": 321.25,
    "len": 2.88,
@@ -905,10 +915,20 @@
    "what": "CAES roadCaesarea: Peter hurries past Jesus along the road (hurried steps on dus"
   },
   {
-   "id": "X047",
+   "id": "X048",
+   "file": "motion/films/kingdom/sound/audio/I02.mp3",
+   "at": 322.83,
+   "len": 1.35,
+   "fin": 0.03,
+   "fout": 0.45,
+   "db": -11.5,
+   "what": "CAES roadCaesarea: Peter turns round in the road in front of him (cloth swish)"
+  },
+  {
+   "id": "X049",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 326.45,
-   "len": 1.95,
+   "at": 326.87,
+   "len": 2,
    "fin": 0.03,
    "fout": 0.6,
    "db": -12.6,
@@ -916,7 +936,7 @@
    "what": "gold word 「그리 마옵소서」 of Q106"
   },
   {
-   "id": "X048",
+   "id": "X050",
    "file": "motion/films/christ/sound/audio/S32.mp3",
    "at": 334.35,
    "len": 2.2,
@@ -927,7 +947,7 @@
    "what": "CAES roadCaesarea: the first star comes out"
   },
   {
-   "id": "X049",
+   "id": "X051",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 337.8,
    "len": 1.4,
@@ -938,9 +958,9 @@
    "what": "CAES → WOOD cut"
   },
   {
-   "id": "X050",
+   "id": "X052",
    "file": "motion/films/kingdom/sound/audio/C03.mp3",
-   "at": 343.01,
+   "at": 341.95,
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
@@ -949,7 +969,7 @@
    "what": "WOOD woodcut-road: the one on his right reaches out to the place at his right ha"
   },
   {
-   "id": "X051",
+   "id": "X053",
    "file": "motion/films/kingdom/sound/audio/N22.mp3",
    "at": 349.05,
    "len": 7,
@@ -959,7 +979,7 @@
    "what": "WOOD woodcut-road: the knife cuts the path up the hill, switchback by switchback"
   },
   {
-   "id": "X052",
+   "id": "X054",
    "file": "motion/pilot/audio/exile__s1.mp3",
    "at": 356.7,
    "len": 1.75,
@@ -969,17 +989,17 @@
    "what": "WOOD woodcut-road: a small man is cut into the path (halo first, then the black)"
   },
   {
-   "id": "X053",
+   "id": "X055",
    "file": "motion/films/kingdom/sound/audio/N23.mp3",
-   "at": 362.25,
+   "at": 360.75,
    "len": 17,
    "fin": 0.03,
    "fout": 0.6,
    "db": -9.4,
-   "what": "WOOD woodcut-road: the many are cut one by one into the path and the road behind"
+   "what": "WOOD woodcut-road.beats.many — the many cut one by one behind him (N22e: the lin"
   },
   {
-   "id": "X054",
+   "id": "X056",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 378.5,
    "len": 1.4,
@@ -990,7 +1010,7 @@
    "what": "WOOD → P4A cut"
   },
   {
-   "id": "X055",
+   "id": "X057",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 384.65,
    "len": 1.2,
@@ -1000,18 +1020,7 @@
    "what": "dawn-wall3d: the clouds part on a light; rays break through the gap"
   },
   {
-   "id": "X056",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 387.75,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
-   "what": "gold word 「겨자씨 한 알」 of Q7"
-  },
-  {
-   "id": "X057",
+   "id": "X058",
    "file": "motion/films/kingdom/sound/audio/A03.mp3",
    "at": 390.12,
    "len": 1.5,
@@ -1021,7 +1030,18 @@
    "what": "puppet-tent: the hand lowers to the soil"
   },
   {
-   "id": "X058",
+   "id": "X059",
+   "file": "motion/films/messiah/sound/audio/E3.mp3",
+   "at": 391.04,
+   "len": 1.95,
+   "fin": 0.03,
+   "fout": 0.6,
+   "db": -12.6,
+   "lp": 5000,
+   "what": "gold word 「겨자씨 한 알」 of Q7"
+  },
+  {
+   "id": "X060",
    "file": "motion/films/kingdom/sound/audio/H01.mp3",
    "at": 392.27,
    "len": 0.8,
@@ -1032,7 +1052,7 @@
    "what": "puppet-tent: the fingertip presses the soil over the seed (tap 1)"
   },
   {
-   "id": "X059",
+   "id": "X061",
    "file": "motion/films/kingdom/sound/audio/A03.mp3",
    "at": 394.95,
    "len": 1.5,
@@ -1042,7 +1062,7 @@
    "what": "puppet-tent: the hand lifts off the cloth"
   },
   {
-   "id": "X060",
+   "id": "X062",
    "file": "motion/films/kingdom/sound/audio/N09.mp3",
    "at": 397.17,
    "len": 2.5,
@@ -1052,7 +1072,7 @@
    "what": "tree3d-mustard: the leather tree grows out of the seedling, branching out to fil"
   },
   {
-   "id": "X061",
+   "id": "X063",
    "file": "motion/films/kingdom/sound/audio/N10.mp3",
    "at": 399.19,
    "len": 2.5,
@@ -1063,7 +1083,7 @@
    "what": "tree3d-mustard: shadow birds fly in and settle in its branches (wingbeats)"
   },
   {
-   "id": "X062",
+   "id": "X064",
    "file": "motion/films/kingdom/sound/audio/F04.mp3",
    "at": 402.4,
    "len": 1.4,
@@ -1073,7 +1093,7 @@
    "what": "tree3d-mustard: the cloth gives way to the sunlit 3D world round the still-leath"
   },
   {
-   "id": "X063",
+   "id": "X065",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 404.7,
    "len": 1.4,
@@ -1084,7 +1104,7 @@
    "what": "→ PASTEL cut"
   },
   {
-   "id": "X064",
+   "id": "X066",
    "file": "motion/films/kingdom/sound/audio/F01.mp3",
    "at": 410.23,
    "len": 2.6,
@@ -1094,7 +1114,7 @@
    "what": "pastel-children: the families slow and stop, one after another"
   },
   {
-   "id": "X065",
+   "id": "X067",
    "file": "motion/films/kingdom/sound/audio/B04.mp3",
    "at": 414.74,
    "len": 1.8,
@@ -1104,9 +1124,9 @@
    "what": "pastel-children: he turns toward them in the road (two small steps)"
   },
   {
-   "id": "X066",
+   "id": "X068",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 419.35,
+   "at": 421.01,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -1115,7 +1135,7 @@
    "what": "gold word 「어린 아이와 같이」 of Q10"
   },
   {
-   "id": "X067",
+   "id": "X069",
    "file": "motion/films/christ/sound/audio/S49.mp3",
    "at": 429.45,
    "len": 2.5,
@@ -1126,7 +1146,7 @@
    "what": "pastel-children: warm light pools round the two"
   },
   {
-   "id": "X068",
+   "id": "X070",
    "file": "motion/films/kingdom/sound/audio/H02.mp3",
    "at": 432.31,
    "len": 1.4,
@@ -1136,7 +1156,7 @@
    "what": "pastel-children: the girl holds out her two empty hands, palms up"
   },
   {
-   "id": "X069",
+   "id": "X071",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 434.8,
    "len": 1.4,
@@ -1147,7 +1167,7 @@
    "what": "→ ZAC cut"
   },
   {
-   "id": "X070",
+   "id": "X072",
    "file": "motion/films/christ/sound/audio/S20.mp3",
    "at": 440.35,
    "len": 3,
@@ -1158,7 +1178,7 @@
    "what": "ZAC jericho3d: sun shafts open through the gaps in the canopy"
   },
   {
-   "id": "X071",
+   "id": "X073",
    "file": "motion/films/kingdom/sound/audio/N11.mp3",
    "at": 443.05,
    "len": 2.2,
@@ -1168,9 +1188,9 @@
    "what": "ZAC jericho3d: Zacchaeus leans out from his limb to see (robe on bark, leaves st"
   },
   {
-   "id": "X072",
+   "id": "X074",
    "file": "motion/films/kingdom/sound/audio/N11.mp3",
-   "at": 449.49,
+   "at": 448.31,
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
@@ -1178,18 +1198,7 @@
    "what": "ZAC jericho3d: he draws back into the leaves (leaves rustle, robe on bark)"
   },
   {
-   "id": "X073",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 453.05,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
-   "what": "gold word 「네 집에」 of Q18"
-  },
-  {
-   "id": "X074",
+   "id": "X075",
    "file": "motion/films/kingdom/sound/audio/A05.mp3",
    "at": 455.05,
    "len": 2.2,
@@ -1199,7 +1208,18 @@
    "what": "ZAC jericho3d: he lifts his head and chest to the tree — the call"
   },
   {
-   "id": "X075",
+   "id": "X076",
+   "file": "motion/films/messiah/sound/audio/E3.mp3",
+   "at": 455.6,
+   "len": 1.95,
+   "fin": 0.03,
+   "fout": 0.6,
+   "db": -12.6,
+   "lp": 5000,
+   "what": "gold word 「네 집에」 of Q18"
+  },
+  {
+   "id": "X077",
    "file": "motion/films/kingdom/sound/audio/A06.mp3",
    "at": 460.75,
    "len": 1.6,
@@ -1209,9 +1229,9 @@
    "what": "ZAC gouache-house: one of the murmurers turns his head to the door (cloth rustle"
   },
   {
-   "id": "X076",
+   "id": "X078",
    "file": "motion/films/kingdom/sound/audio/D03.mp3",
-   "at": 464.05,
+   "at": 462.87,
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
@@ -1219,9 +1239,9 @@
    "what": "ZAC gouache-house: Zacchaeus opens his arm toward the door, welcoming him in"
   },
   {
-   "id": "X077",
+   "id": "X079",
    "file": "motion/films/kingdom/sound/audio/B05.mp3",
-   "at": 466.1,
+   "at": 464.92,
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
@@ -1229,7 +1249,7 @@
    "what": "ZAC gouache-house: he turns to the door, stepping"
   },
   {
-   "id": "X078",
+   "id": "X080",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 468.7,
    "len": 1.4,
@@ -1240,10 +1260,10 @@
    "what": "ZAC b1 → b2 (ZSC)"
   },
   {
-   "id": "X079",
+   "id": "X081",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 473.95,
-   "len": 1.95,
+   "at": 476.46,
+   "len": 2,
    "fin": 0.03,
    "fout": 0.6,
    "db": -12.6,
@@ -1251,7 +1271,7 @@
    "what": "gold word 「절반을 가난한 자들에게」 of Q19"
   },
   {
-   "id": "X080",
+   "id": "X082",
    "file": "motion/films/kingdom/sound/audio/G01.mp3",
    "at": 478.15,
    "len": 2.2,
@@ -1262,7 +1282,7 @@
    "what": "ZAC gouache-house: his hands lift back to the big purse by his side"
   },
   {
-   "id": "X081",
+   "id": "X083",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 486.6,
    "len": 1.4,
@@ -1273,9 +1293,9 @@
    "what": "ZAC b3 → b4 (ZSC)"
   },
   {
-   "id": "X082",
+   "id": "X084",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 490.95,
+   "at": 490.65,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -1284,7 +1304,7 @@
    "what": "gold word 「오늘 구원이」 of Q19b"
   },
   {
-   "id": "X083",
+   "id": "X085",
    "file": "motion/films/kingdom/sound/audio/N12.mp3",
    "at": 493.15,
    "len": 1.2,
@@ -1295,9 +1315,9 @@
    "what": "ZAC nocturne3d: a shooting star streaks right → left across the night sky"
   },
   {
-   "id": "X084",
+   "id": "X086",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 495.65,
+   "at": 496.69,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -1306,7 +1326,7 @@
    "what": "gold word 「잃어버린 자를 찾아」 of Q19c"
   },
   {
-   "id": "X085",
+   "id": "X087",
    "file": "motion/films/kingdom/sound/audio/H03.mp3",
    "at": 502.35,
    "len": 1.6,
@@ -1317,9 +1337,9 @@
    "what": "ZAC nocturne3d: Zacchaeus hands a loaf to the old man (the bread changes hands 1"
   },
   {
-   "id": "X086",
+   "id": "X088",
    "file": "motion/films/kingdom/sound/audio/N14.mp3",
-   "at": 504.7,
+   "at": 504.41,
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
@@ -1328,9 +1348,9 @@
    "what": "ZAC nocturne3d: the old man tears his loaf in half and gives half to the child ("
   },
   {
-   "id": "X087",
+   "id": "X089",
    "file": "motion/films/kingdom/sound/audio/G02.mp3",
-   "at": 508.18,
+   "at": 507.27,
    "len": 2,
    "fin": 0.03,
    "fout": 0.6,
@@ -1338,9 +1358,9 @@
    "what": "ZAC nocturne3d: the servant hands him the clay lamp (it changes hands 1.0 s in)"
   },
   {
-   "id": "X088",
+   "id": "X090",
    "file": "motion/films/kingdom/sound/audio/N15.mp3",
-   "at": 515.69,
+   "at": 514.91,
    "len": 1.1,
    "fin": 0.03,
    "fout": 0.3666666666666667,
@@ -1348,7 +1368,7 @@
    "what": "ZAC nocturne3d: knock 1 of 3 on the wooden door (knuckles on wood)"
   },
   {
-   "id": "X089",
+   "id": "X091",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 518.3,
    "len": 1.4,
@@ -1359,7 +1379,7 @@
    "what": "ZAC → JER cut"
   },
   {
-   "id": "X090",
+   "id": "X092",
    "file": "motion/films/kingdom/sound/audio/B06.mp3",
    "at": 525.25,
    "len": 2,
@@ -1369,7 +1389,7 @@
    "what": "JER jerusalem-weep3d: one shadow slows over two steps and stops — his — while th"
   },
   {
-   "id": "X091",
+   "id": "X093",
    "file": "motion/films/kingdom/sound/audio/A07.mp3",
    "at": 527.45,
    "len": 1.8,
@@ -1379,9 +1399,9 @@
    "what": "JER jerusalem-weep3d: he bows his head slightly (cloth)"
   },
   {
-   "id": "X092",
+   "id": "X094",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 532.15,
+   "at": 532.93,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -1390,9 +1410,19 @@
    "what": "gold word 「평화에 관한 일」 of Q108"
   },
   {
-   "id": "X093",
+   "id": "X095",
+   "file": "motion/films/kingdom/sound/audio/I03.mp3",
+   "at": 541.05,
+   "len": 2.4,
+   "fin": 0.03,
+   "fout": 0.6,
+   "db": -10.1,
+   "what": "JER jerusalem-weep3d: in the same frame the city falls to ruin — the sun goes ou"
+  },
+  {
+   "id": "X096",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 541.45,
+   "at": 545.11,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -1401,7 +1431,7 @@
    "what": "gold word 「보살핌 받는 날」 of Q108b"
   },
   {
-   "id": "X094",
+   "id": "X097",
    "file": "motion/pilot/audio/exile__s9.mp3",
    "at": 547.65,
    "len": 2.8,
@@ -1411,7 +1441,7 @@
    "what": "JER jerusalem-weep3d: a bank of smoke rolls in from the left over the burning ci"
   },
   {
-   "id": "X095",
+   "id": "X098",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 549.15,
    "len": 1.4,
@@ -1422,7 +1452,7 @@
    "what": "JER cut 3 (TBJ.cuts)"
   },
   {
-   "id": "X096",
+   "id": "X099",
    "file": "motion/films/kingdom/sound/audio/N16.mp3",
    "at": 558.65,
    "len": 1.7,
@@ -1432,7 +1462,7 @@
    "what": "JER jerusalem-weep3d: door 1 of 4 swings open on a dark roof room (wood creak)"
   },
   {
-   "id": "X097",
+   "id": "X100",
    "file": "motion/films/christ/sound/audio/S41.mp3",
    "at": 562.85,
    "len": 1.5,
@@ -1442,7 +1472,7 @@
    "what": "JER jerusalem-weep3d: the lamp inside door 4 is lit, warm light in the doorway"
   },
   {
-   "id": "X098",
+   "id": "X101",
    "file": "motion/films/christ/sound/audio/S53.mp3",
    "at": 577,
    "len": 1.25,
@@ -1452,9 +1482,9 @@
    "what": "JER → ROOST cut"
   },
   {
-   "id": "X099",
+   "id": "X102",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 585.75,
+   "at": 588.35,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -1463,7 +1493,7 @@
    "what": "gold word 「죽는 데에도」 of Q109"
   },
   {
-   "id": "X100",
+   "id": "X103",
    "file": "motion/films/christ/sound/audio/S53.mp3",
    "at": 600.9,
    "len": 1.25,
@@ -1473,7 +1503,7 @@
    "what": "big change in the render (scene score ≥ 0.25)"
   },
   {
-   "id": "X101",
+   "id": "X104",
    "file": "motion/films/christ/sound/audio/S53.mp3",
    "at": 607.5,
    "len": 1.25,
@@ -1483,7 +1513,7 @@
    "what": "big change in the render (scene score ≥ 0.25)"
   },
   {
-   "id": "X102",
+   "id": "X105",
    "file": "motion/films/kingdom/sound/audio/K198.mp3",
    "at": 610.67,
    "len": 1.24,
@@ -1493,7 +1523,7 @@
    "what": "ROOST bw-rooster-p1: garden: the blow — the servant's ear (blade through air, a "
   },
   {
-   "id": "X103",
+   "id": "X106",
    "file": "motion/films/kingdom/sound/audio/H07.mp3",
    "at": 623.07,
    "len": 2.4,
@@ -1503,7 +1533,7 @@
    "what": "ROOST bw-rooster-p1: garden: Jesus reaches to the wounded ear"
   },
   {
-   "id": "X104",
+   "id": "X107",
    "file": "motion/films/christ/sound/audio/S53.mp3",
    "at": 625.07,
    "len": 1.25,
@@ -1513,7 +1543,7 @@
    "what": "big change in the render (scene score ≥ 0.25)"
   },
   {
-   "id": "X105",
+   "id": "X108",
    "file": "motion/films/christ/sound/audio/S53.mp3",
    "at": 627.4,
    "len": 1.25,
@@ -1523,7 +1553,7 @@
    "what": "big change in the render (scene score ≥ 0.25)"
   },
   {
-   "id": "X106",
+   "id": "X109",
    "file": "motion/films/kingdom/sound/audio/B07.mp3",
    "at": 635.05,
    "len": 1.6,
@@ -1533,7 +1563,7 @@
    "what": "ROOST bw-rooster-p1: courtyard: the servant girl comes to the fire"
   },
   {
-   "id": "X107",
+   "id": "X110",
    "file": "motion/films/kingdom/sound/audio/A08.mp3",
    "at": 639.5,
    "len": 1.4,
@@ -1543,7 +1573,7 @@
    "what": "ROOST bw-rooster-p1: courtyard: Peter turns away (the first denial)"
   },
   {
-   "id": "X108",
+   "id": "X111",
    "file": "motion/films/messiah/sound/audio/X9.mp3",
    "at": 642.9,
    "len": 1.4,
@@ -1553,7 +1583,7 @@
    "what": "ROOST bw-rooster-p1: S1: on 「두 번」 a shadow on the wall turns"
   },
   {
-   "id": "X109",
+   "id": "X112",
    "file": "motion/films/christ/sound/audio/S53.mp3",
    "at": 644.8,
    "len": 1.25,
@@ -1563,7 +1593,7 @@
    "what": "big change in the render (scene score ≥ 0.25)"
   },
   {
-   "id": "X110",
+   "id": "X113",
    "file": "motion/films/kingdom/sound/audio/K210.mp3",
    "at": 648.17,
    "len": 2.3,
@@ -1573,7 +1603,7 @@
    "what": "ROOST bw-rooster-p1: the rooster crows — the yard cut to silence in one frame (K"
   },
   {
-   "id": "X111",
+   "id": "X114",
    "file": "motion/films/kingdom/sound/audio/H05.mp3",
    "at": 650.35,
    "len": 1.2,
@@ -1583,7 +1613,7 @@
    "what": "ROOST bw-rooster-p1: S3a: Peter's head lifts (over the shoulder)"
   },
   {
-   "id": "X112",
+   "id": "X115",
    "file": "motion/films/kingdom/sound/audio/E03.mp3",
    "at": 652.35,
    "len": 1.4,
@@ -1593,7 +1623,7 @@
    "what": "ROOST bw-rooster-p1: S3b: three men walk under the arch (three pairs of sandals "
   },
   {
-   "id": "X113",
+   "id": "X116",
    "file": "motion/films/kingdom/sound/audio/G03.mp3",
    "at": 656.15,
    "len": 1.8,
@@ -1603,7 +1633,7 @@
    "what": "ROOST bw-rooster-p1: S3b: the guards lower their torches and go out (torch flutt"
   },
   {
-   "id": "X114",
+   "id": "X117",
    "file": "motion/films/kingdom/sound/audio/G04.mp3",
    "at": 661.7,
    "len": 1.2,
@@ -1613,7 +1643,7 @@
    "what": "ROOST bw-rooster-p1: S3e: Peter flinches"
   },
   {
-   "id": "X115",
+   "id": "X118",
    "file": "motion/films/christ/sound/audio/S53.mp3",
    "at": 664.6,
    "len": 1.25,
@@ -1623,10 +1653,10 @@
    "what": "ROOST bw-rooster-p1: hard cut out of the memory to S3g"
   },
   {
-   "id": "X116",
+   "id": "X119",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 667.15,
-   "len": 1.95,
+   "at": 667.82,
+   "len": 2,
    "fin": 0.03,
    "fout": 0.6,
    "db": -12.6,
@@ -1634,7 +1664,7 @@
    "what": "gold word 「심히 통곡하니라」 of Q115"
   },
   {
-   "id": "X117",
+   "id": "X120",
    "file": "motion/films/kingdom/sound/audio/N17.mp3",
    "at": 669.55,
    "len": 1.6,
@@ -1644,7 +1674,7 @@
    "what": "ROOST bw-rooster-p1: S5 alley: he slides the last part down the wall to his knee"
   },
   {
-   "id": "X118",
+   "id": "X121",
    "file": "motion/films/kingdom/sound/audio/N18.mp3",
    "at": 672.75,
    "len": 1.5,
@@ -1654,7 +1684,7 @@
    "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muff"
   },
   {
-   "id": "X119",
+   "id": "X122",
    "file": "motion/films/kingdom/sound/takes-sfx/N18-b.mp3",
    "at": 675.95,
    "len": 2.25,
@@ -1664,7 +1694,7 @@
    "what": "ROOST bw-rooster-p1: S5 alley: the deepest sob (a catch of breath, then the coll"
   },
   {
-   "id": "X120",
+   "id": "X123",
    "file": "motion/films/kingdom/sound/takes-sfx/N18-a.mp3",
    "at": 679.35,
    "len": 2.02,
@@ -1674,7 +1704,7 @@
    "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muff"
   },
   {
-   "id": "X121",
+   "id": "X124",
    "file": "motion/films/kingdom/sound/takes-sfx/N18-b.mp3",
    "at": 682.95,
    "len": 1.8,
@@ -1684,7 +1714,7 @@
    "what": "ROOST bw-rooster-p1: S5 alley: a small sob (a catch of breath, then the collapse"
   },
   {
-   "id": "X122",
+   "id": "X125",
    "file": "motion/films/christ/sound/audio/S53.mp3",
    "at": 690.1,
    "len": 1.25,
@@ -1694,7 +1724,7 @@
    "what": "ROOST → P3B cut"
   },
   {
-   "id": "X123",
+   "id": "X126",
    "file": "motion/films/kingdom/sound/audio/A10.mp3",
    "at": 694.62,
    "len": 2.2,
@@ -1704,9 +1734,9 @@
    "what": "rembrandt-praetorium: the governor's hand lifts to his side (its shadow on the w"
   },
   {
-   "id": "X124",
+   "id": "X127",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 699.25,
+   "at": 699.95,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -1715,7 +1745,7 @@
    "what": "gold word 「이 세상에 속한 것이 아니니라」 of Q5"
   },
   {
-   "id": "X125",
+   "id": "X128",
    "file": "motion/films/kingdom/sound/audio/A10.mp3",
    "at": 702.11,
    "len": 2.2,
@@ -1725,7 +1755,7 @@
    "what": "rembrandt-praetorium: the governor's hand goes to his chin"
   },
   {
-   "id": "X126",
+   "id": "X129",
    "file": "motion/films/kingdom/sound/audio/G05.mp3",
    "at": 704.46,
    "len": 3,
@@ -1735,7 +1765,7 @@
    "what": "rembrandt-praetorium: the brazier sinks to embers (the seat shadow fades)"
   },
   {
-   "id": "X127",
+   "id": "X130",
    "file": "motion/films/kingdom/sound/audio/A10.mp3",
    "at": 708.71,
    "len": 2.2,
@@ -1745,7 +1775,7 @@
    "what": "rembrandt-praetorium: the governor's hand leaves his chin, his head comes back"
   },
   {
-   "id": "X128",
+   "id": "X131",
    "file": "motion/films/christ/sound/audio/S53.mp3",
    "at": 710.4,
    "len": 1.25,
@@ -1755,7 +1785,7 @@
    "what": "→ P5C cut"
   },
   {
-   "id": "X129",
+   "id": "X132",
    "file": "motion/films/kingdom/sound/audio/G07.mp3",
    "at": 716.65,
    "len": 1.6,
@@ -1765,9 +1795,9 @@
    "what": "charcoal-calvary: the one red point is drawn on the title board above the middle"
   },
   {
-   "id": "X130",
+   "id": "X133",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 727.95,
+   "at": 730.97,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -1776,7 +1806,7 @@
    "what": "gold word 「하나는 그의 우편에, 하나는 좌편에」 of Q131"
   },
   {
-   "id": "X131",
+   "id": "X134",
    "file": "motion/films/messiah/sound/audio/E8b.mp3",
    "at": 733.53,
    "len": 2.1,
@@ -1786,7 +1816,17 @@
    "what": "charcoal-calvary: \"우편에\": a cold eraser rim drawn along the left side cross"
   },
   {
-   "id": "X132",
+   "id": "X135",
+   "file": "motion/films/messiah/sound/audio/E8b.mp3",
+   "at": 735,
+   "len": 2.1,
+   "fin": 0.03,
+   "fout": 0.6,
+   "db": 7.9,
+   "what": "charcoal-calvary: \"좌편에\": a cold eraser rim drawn along the right side cross"
+  },
+  {
+   "id": "X136",
    "file": "motion/films/messiah/sound/audio/E8b.mp3",
    "at": 739.23,
    "len": 2.1,
@@ -1796,7 +1836,7 @@
    "what": "charcoal-calvary: the ghost erased top → bottom (eraser on paper)"
   },
   {
-   "id": "X133",
+   "id": "X137",
    "file": "motion/films/kingdom/sound/audio/N19.mp3",
    "at": 744.35,
    "len": 2.5,
@@ -1807,7 +1847,7 @@
    "what": "SHORTS short-scenes: a gust of wind runs down the empty road: the dry grass on i"
   },
   {
-   "id": "X134",
+   "id": "X138",
    "file": "motion/films/kingdom/sound/audio/N19.mp3",
    "at": 746.55,
    "len": 2.5,
@@ -1818,7 +1858,7 @@
    "what": "SHORTS short-scenes: a second gust: grass bends again, dust blows across the roa"
   },
   {
-   "id": "X135",
+   "id": "X139",
    "file": "motion/films/christ/sound/audio/S53.mp3",
    "at": 748.3,
    "len": 1.25,
@@ -1828,9 +1868,9 @@
    "what": "SHORTS → P5C cut"
   },
   {
-   "id": "X136",
+   "id": "X140",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 769.15,
+   "at": 770.03,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -1839,9 +1879,9 @@
    "what": "gold word 「당신의 나라」 of Q13"
   },
   {
-   "id": "X137",
+   "id": "X141",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 775.65,
+   "at": 775.35,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -1850,7 +1890,7 @@
    "what": "gold word 「오늘」 of Q14"
   },
   {
-   "id": "X138",
+   "id": "X142",
    "file": "motion/films/christ/sound/audio/S53.mp3",
    "at": 779.8,
    "len": 1.25,
@@ -1860,7 +1900,7 @@
    "what": "→ VEIL cut"
   },
   {
-   "id": "X139",
+   "id": "X143",
    "file": "motion/pilot/audio/opening__s8.mp3",
    "at": 784.3,
    "len": 0.9,
@@ -1870,10 +1910,10 @@
    "what": "VEIL veil-temple: the one red line — the veil — is drawn last, heavier (red ink)"
   },
   {
-   "id": "X140",
+   "id": "X144",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 787.65,
-   "len": 1.95,
+   "at": 788.99,
+   "len": 2,
    "fin": 0.03,
    "fout": 0.6,
    "db": -16.6,
@@ -1881,7 +1921,7 @@
    "what": "gold word 「위로부터 아래까지」 of Q14a"
   },
   {
-   "id": "X141",
+   "id": "X145",
    "file": "motion/films/kingdom/sound/audio/F02.mp3",
    "at": 814.85,
    "len": 2.4,
@@ -1892,7 +1932,7 @@
    "what": "VEIL veil-temple: a short step in through the tear"
   },
   {
-   "id": "X142",
+   "id": "X146",
    "file": "motion/films/kingdom/sound/audio/F03.mp3",
    "at": 846.35,
    "len": 2.2,
@@ -1902,9 +1942,9 @@
    "what": "film.html tomb(): the first light rises inside the empty tomb"
   },
   {
-   "id": "X143",
+   "id": "X147",
    "file": "motion/films/christ/sound/audio/S55.mp3",
-   "at": 852.66,
+   "at": 851.96,
    "len": 2.8,
    "fin": 0.03,
    "fout": 0.6,
@@ -1912,9 +1952,9 @@
    "what": "film.html tomb(): the sun pours into the tomb (TP5D)"
   },
   {
-   "id": "X144",
+   "id": "X148",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 857.35,
+   "at": 858.63,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -1923,7 +1963,7 @@
    "what": "gold word 「베드로에게」 of Q130"
   },
   {
-   "id": "X145",
+   "id": "X149",
    "file": "motion/pilot/audio/invite__s2.mp3",
    "at": 869.65,
    "len": 2.7,
@@ -1933,9 +1973,9 @@
    "what": "film.html tomb(): the door's light fills the frame"
   },
   {
-   "id": "X146",
+   "id": "X150",
    "file": "motion/films/kingdom/sound/audio/A11.mp3",
-   "at": 873.64,
+   "at": 873.88,
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
@@ -1943,7 +1983,7 @@
    "what": "SHORTS short-scenes: Peter lifts his head a little from his forearm on the wall "
   },
   {
-   "id": "X147",
+   "id": "X151",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 878.1,
    "len": 1.4,
@@ -1954,7 +1994,7 @@
    "what": "SHORTS → LAKE2 cut"
   },
   {
-   "id": "X148",
+   "id": "X152",
    "file": "motion/films/kingdom/sound/audio/K278.mp3",
    "at": 906.91,
    "len": 1.44,
@@ -1964,7 +2004,7 @@
    "what": "LAKE2 lake-peter3d-b: the boat heels hard as the full net takes its weight (hull"
   },
   {
-   "id": "X149",
+   "id": "X153",
    "file": "motion/films/kingdom/sound/audio/N20.mp3",
    "at": 909.2,
    "len": 1.2,
@@ -1974,7 +2014,7 @@
    "what": "LAKE2 lake-peter3d-b: surge 1: the boat lurches and spray bursts at the bow (wat"
   },
   {
-   "id": "X150",
+   "id": "X154",
    "file": "motion/films/kingdom/sound/audio/N20.mp3",
    "at": 911.35,
    "len": 1.2,
@@ -1984,7 +2024,7 @@
    "what": "LAKE2 lake-peter3d-b: surge 2: the boat lurches and spray bursts at the bow (wat"
   },
   {
-   "id": "X151",
+   "id": "X155",
    "file": "motion/films/kingdom/sound/audio/F05.mp3",
    "at": 914.2,
    "len": 1.4,
@@ -1994,7 +2034,7 @@
    "what": "LAKE2 lake-peter3d-b: Peter pulls his cloak round himself on the boat (cloth)"
   },
   {
-   "id": "X152",
+   "id": "X156",
    "file": "motion/films/kingdom/sound/audio/N21.mp3",
    "at": 916.38,
    "len": 1.5,
@@ -2004,9 +2044,9 @@
    "what": "LAKE2 lake-peter3d-b: he lands in the shallows (body into water, big splash)"
   },
   {
-   "id": "X153",
+   "id": "X157",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 922.75,
+   "at": 923.6,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -2015,9 +2055,9 @@
    "what": "gold word 「숯불」 of Q117"
   },
   {
-   "id": "X154",
+   "id": "X158",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 949.95,
+   "at": 951.34,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -2026,9 +2066,9 @@
    "what": "gold word 「네가 나를 사랑하느냐」 of Q118"
   },
   {
-   "id": "X155",
+   "id": "X159",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 955.85,
+   "at": 959.72,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -2037,9 +2077,9 @@
    "what": "gold word 「주님께서 아시나이다」 of Q119"
   },
   {
-   "id": "X156",
+   "id": "X160",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 964.35,
+   "at": 964.09,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -2048,7 +2088,7 @@
    "what": "gold word 「내 양을」 of Q120"
   },
   {
-   "id": "X157",
+   "id": "X161",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
    "at": 986.3,
    "len": 1.95,
@@ -2059,7 +2099,7 @@
    "what": "gold word 「너는 돌이킨 후에」 of Q132"
   },
   {
-   "id": "X158",
+   "id": "X162",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 990.3,
    "len": 1.4,
@@ -2070,7 +2110,7 @@
    "what": "LAKE2 → P6A cut"
   },
   {
-   "id": "X159",
+   "id": "X163",
    "file": "motion/films/kingdom/sound/audio/A12.mp3",
    "at": 995.45,
    "len": 2.2,
@@ -2080,9 +2120,9 @@
    "what": "olivet3d: Peter's arm comes up, pointing at the city (mantle)"
   },
   {
-   "id": "X160",
+   "id": "X164",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 999.45,
+   "at": 999.91,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -2091,7 +2131,7 @@
    "what": "gold word 「이스라엘 나라」 of Q6"
   },
   {
-   "id": "X161",
+   "id": "X165",
    "file": "motion/films/kingdom/sound/audio/A12.mp3",
    "at": 1002.5,
    "len": 2.2,
@@ -2101,7 +2141,7 @@
    "what": "olivet3d: Peter's arm eases down a little"
   },
   {
-   "id": "X162",
+   "id": "X166",
    "file": "motion/films/kingdom/sound/audio/A12.mp3",
    "at": 1006.33,
    "len": 2.11,
@@ -2111,7 +2151,7 @@
    "what": "olivet3d: Peter's arm points again"
   },
   {
-   "id": "X163",
+   "id": "X167",
    "file": "motion/films/kingdom/sound/audio/E04.mp3",
    "at": 1013,
    "len": 1.6,
@@ -2121,7 +2161,7 @@
    "what": "olivet3d: they turn to him"
   },
   {
-   "id": "X164",
+   "id": "X168",
    "file": "motion/films/kingdom/sound/audio/E04.mp3",
    "at": 1015.95,
    "len": 1.6,
@@ -2131,18 +2171,17 @@
    "what": "olivet3d: all heads turn to the horizon"
   },
   {
-   "id": "X165",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 1020.85,
-   "len": 1.95,
+   "id": "X169",
+   "file": "motion/films/kingdom/sound/audio/I04.mp3",
+   "at": 1021.86,
+   "len": 3.29,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
-   "what": "gold word 「땅 끝까지」 of Q6a"
+   "db": 2.5,
+   "what": "olivet3d: four of the men turn to their roads and walk out, one after another (f"
   },
   {
-   "id": "X166",
+   "id": "X170",
    "file": "motion/films/kingdom/sound/audio/G06.mp3",
    "at": 1026.1,
    "len": 2.6,
@@ -2152,7 +2191,18 @@
    "what": "olivet3d: twelve lines of light leave Jerusalem one by one (0.1 s apart) and arc"
   },
   {
-   "id": "X167",
+   "id": "X171",
+   "file": "motion/films/messiah/sound/audio/E3.mp3",
+   "at": 1027.35,
+   "len": 1.95,
+   "fin": 0.03,
+   "fout": 0.6,
+   "db": -12.6,
+   "lp": 5000,
+   "what": "gold word 「땅 끝까지」 of Q6a"
+  },
+  {
+   "id": "X172",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 1030.17,
    "len": 1.4,
@@ -2163,7 +2213,7 @@
    "what": "cut 2 (B6A.cuts)"
   },
   {
-   "id": "X168",
+   "id": "X173",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 1032.6,
    "len": 1.4,
@@ -2174,9 +2224,9 @@
    "what": "→ PENT cut"
   },
   {
-   "id": "X169",
+   "id": "X174",
    "file": "motion/films/kingdom/sound/audio/F06.mp3",
-   "at": 1035.75,
+   "at": 1034.84,
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
@@ -2184,9 +2234,9 @@
    "what": "pentecost3d: small Peter, bowed, straightens up on the platform (cloth)"
   },
   {
-   "id": "X170",
+   "id": "X175",
    "file": "motion/films/kingdom/sound/audio/D04.mp3",
-   "at": 1038.05,
+   "at": 1037.14,
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
@@ -2194,9 +2244,9 @@
    "what": "pentecost3d: his arms go slowly forward toward the people (sleeves)"
   },
   {
-   "id": "X171",
+   "id": "X176",
    "file": "motion/films/kingdom/sound/audio/D04.mp3",
-   "at": 1040.15,
+   "at": 1039.24,
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
@@ -2204,7 +2254,7 @@
    "what": "pentecost3d: his arms rise once more, higher, as he speaks on (sleeves)"
   },
   {
-   "id": "X172",
+   "id": "X177",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 1041.6,
    "len": 1.4,
@@ -2215,7 +2265,7 @@
    "what": "shot op → p4 (TBP.shots)"
   },
   {
-   "id": "X173",
+   "id": "X178",
    "file": "motion/films/kingdom/sound/audio/K317.mp3",
    "at": 1045.96,
    "len": 1.79,
@@ -2225,7 +2275,7 @@
    "what": "pentecost3d: far below in the pool, the first man is laid back under the water a"
   },
   {
-   "id": "X174",
+   "id": "X179",
    "file": "motion/films/kingdom/sound/audio/N14.mp3",
    "at": 1049.65,
    "len": 1.4,
@@ -2236,7 +2286,7 @@
    "what": "BREAD lamp-room3d: the man across the table tears the flat loaf in two (dry crus"
   },
   {
-   "id": "X175",
+   "id": "X180",
    "file": "motion/films/kingdom/sound/audio/H03.mp3",
    "at": 1052.65,
    "len": 1.3,
@@ -2247,7 +2297,7 @@
    "what": "BREAD lamp-room3d: the receiver's two hands take the half loaf"
   },
   {
-   "id": "X176",
+   "id": "X181",
    "file": "motion/pilot/audio/kingdom__s3.mp3",
    "at": 1057.15,
    "len": 4.9,
@@ -2257,7 +2307,7 @@
    "what": "lamp-room3d: the old man writes one line right → left with a reed pen (penK: ree"
   },
   {
-   "id": "X177",
+   "id": "X182",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 1062.93,
    "len": 1.4,
@@ -2268,7 +2318,7 @@
    "what": "big change in the render (scene score ≥ 0.25)"
   },
   {
-   "id": "X178",
+   "id": "X183",
    "file": "motion/pilot/audio/kingdom__s2.mp3",
    "at": 1065.95,
    "len": 1.2,
@@ -2279,7 +2329,7 @@
    "what": "__LampScrollEnd: penScene: the written line wakes to gold right → left (a burst "
   },
   {
-   "id": "X179",
+   "id": "X184",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 1070.6,
    "len": 1.4,
@@ -2290,7 +2340,7 @@
    "what": "HILL → P6A cut"
   },
   {
-   "id": "X180",
+   "id": "X185",
    "file": "motion/pilot/audio/kingdom__s2.mp3",
    "at": 1077.95,
    "len": 3,
@@ -2301,7 +2351,7 @@
    "what": "illum-world: gold leaf is laid along the frame round the miniature: a bright hea"
   },
   {
-   "id": "X181",
+   "id": "X186",
    "file": "motion/films/kingdom/sound/audio/H03.mp3",
    "at": 1083.5,
    "len": 1.6,
@@ -2312,7 +2362,7 @@
    "what": "M25 nocturne25: at the north door a woman hands a loaf to a poor man (bread lift"
   },
   {
-   "id": "X182",
+   "id": "X187",
    "file": "motion/films/kingdom/sound/audio/N12.mp3",
    "at": 1085.95,
    "len": 1.2,
@@ -2323,7 +2373,7 @@
    "what": "M25 nocturne25: a shooting star streaks right → left across the night sky"
   },
   {
-   "id": "X183",
+   "id": "X188",
    "file": "motion/films/kingdom/sound/audio/N16.mp3",
    "at": 1088.35,
    "len": 1.8,
@@ -2333,18 +2383,18 @@
    "what": "M25 nocturne25: the south door swings open (wood creak)"
   },
   {
-   "id": "X184",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 1092.05,
-   "len": 1.95,
+   "id": "X189",
+   "file": "motion/pilot/audio/invite__s3.mp3",
+   "at": 1090.8,
+   "len": 1.4,
    "fin": 0.03,
-   "fout": 0.6,
-   "db": -12.6,
+   "fout": 0.4666666666666666,
+   "db": -19.3,
    "lp": 5000,
-   "what": "gold word 「지극히 작은 자 하나에게」 of Q20"
+   "what": "M25 b → c (S25)"
   },
   {
-   "id": "X185",
+   "id": "X190",
    "file": "motion/films/kingdom/sound/audio/H06.mp3",
    "at": 1095.05,
    "len": 2.6,
@@ -2354,9 +2404,20 @@
    "what": "M25 nocturne25: they turn back to the light and look up at it (robes)"
   },
   {
-   "id": "X186",
+   "id": "X191",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 1103.85,
+   "at": 1096.19,
+   "len": 1.95,
+   "fin": 0.03,
+   "fout": 0.6,
+   "db": -12.6,
+   "lp": 5000,
+   "what": "gold word 「지극히 작은 자 하나에게」 of Q20"
+  },
+  {
+   "id": "X192",
+   "file": "motion/films/messiah/sound/audio/E3.mp3",
+   "at": 1103.6,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -2365,7 +2426,7 @@
    "what": "gold word 「모든 눈물을」 of Q21"
   },
   {
-   "id": "X187",
+   "id": "X193",
    "file": "motion/pilot/audio/kingdom__s2.mp3",
    "at": 1105.93,
    "off": 0.5,
@@ -2377,7 +2438,7 @@
    "what": "illum-world: a glint sweeps every gold surface at once (burnished gold leaf: the"
   },
   {
-   "id": "X188",
+   "id": "X194",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 1113.37,
    "len": 1.4,
@@ -2388,7 +2449,7 @@
    "what": "illum → world (SC6)"
   },
   {
-   "id": "X189",
+   "id": "X195",
    "file": "motion/films/messiah/sound/audio/E4.mp3",
    "at": 1116.91,
    "len": 2.2,
@@ -2398,7 +2459,7 @@
    "what": "gold-world3d: a far-shore village (left) lights its lamps, window after window"
   },
   {
-   "id": "X190",
+   "id": "X196",
    "file": "motion/films/messiah/sound/audio/E4.mp3",
    "at": 1121.93,
    "off": 2,
@@ -2409,7 +2470,7 @@
    "what": "gold-world3d: a near village lights its lamps, window after window"
   },
   {
-   "id": "X191",
+   "id": "X197",
    "file": "motion/films/christ/sound/audio/S41.mp3",
    "at": 1130.39,
    "len": 2.1,
@@ -2419,9 +2480,9 @@
    "what": "gold-world3d: the window we go to lights (\"사람의 삶에\")"
   },
   {
-   "id": "X192",
+   "id": "X198",
    "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 1160.35,
+   "at": 1160.07,
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
@@ -2430,7 +2491,7 @@
    "what": "gold word 「나라가 임하시오며」 of Q2"
   },
   {
-   "id": "X194",
+   "id": "X200",
    "file": "motion/pilot/audio/opening__s2.mp3",
    "at": 1171.05,
    "len": 1.1,

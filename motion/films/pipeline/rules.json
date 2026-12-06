@@ -317,6 +317,15 @@
    "source": "관리자 2026-12-06 「kingdom」 #182 \"선긋는 소리는 첫 영상꺼 쓰자. 앞으로도 재활용할것은 재활용하자 잘맞는선에서\" · #183 \"효과음 더 만들어도되. 영상 퀄리티가 최우선이야. 딱 맞는게 있을때 굳이 다시만들지 말라는거야\""
   },
   {
+   "id": "word-sync",
+   "stages": [
+    "sound"
+   ],
+   "rule": "화면의 글자는 목소리에 맞춘다 — 금빛 단어는 그 단어가 들리는 순간(0.05초 앞)에 켜지고, 세로 자막·말씀 조각은 그 조각의 첫 단어가 들릴 때(0.12초 앞) 넘어가며, 화면의 동작(beats)도 그 말에 맞춰 일어난다. 단어 시각은 다시 받아쓰지 않는다: 읽기 검사(check-voice.mjs <film> <lang> --build → 그 mp3를 Scribe로 단어 시각과 함께 받아쓰기 → sound/scribe-<lang>.json)를 그대로 옮겨 쓴다 — words.mjs <film> <lang> → sound/words-<lang>.json(영상 시각), word-sync.mjs <film> <lang> → sound/sync-<lang>.json {줄: hlAt, cuts}. 다시 녹음한 줄만 check-voice --build --only <id,…> → scribe-<lang>-<n>.json(\"place\": \"place-<lang>-check-<n>.json\") — 이미 받아쓴 줄은 두 번 돈 내지 않는다. film.html은 시각을 손으로 쓰지 않고 Film.hlk(id,t,a,b)(금빛)·Film.timed(id,txt,a,b)(조각·동작)를 쓴다. 금빛이 언제 그려지는지는 actions.mjs가 실제 페이지에서 재서 비교한다.",
+   "gate": "sound (words.mjs --check 최신 · sync-<lang>.json이 words·script보다 새것 · 그려진 금빛 − 들리는 단어 ≤ word_tol_s 0.12 · actions.json이 sync보다 새것; 이미 공개된 영상은 targets.sound.word_sync_published로 재기만)",
+   "source": "관리자 2026-12-07 「kingdom」 #184 \"필요하면 해야지. 툴도고치고 바람직한 방향으로 해. 가장 좋은 형태로해 … 다음영상에서도 적용되도록해. 그런데 이미 해설은 받아쓰기 했잖아 … 그때꺼 안남아있어?\" — 「kingdom」 금빛 단어가 최대 6.5초 일찍 켜지던 것 → 0.04초 안, 「그리스도」도 0.15–3.67초 일찍이었는데 예전 검사가 페이지 형식을 못 읽어 통과시켰다"
+  },
+  {
    "id": "title-no-duck",
    "stages": [
     "sound"

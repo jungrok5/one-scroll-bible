@@ -71,9 +71,11 @@ if (cmd === 'status') {
 }
 if (cmd === 'check' || cmd === 'run') {
   const s0 = st(stage), s = process.argv.includes('--review') ? { ...s0, gates: [...s0.gates, ...(s0.optional || [])] } : s0;   // --review: also the on-request gates (the look review)
+  // the picture's fingerprint is taken when the render STARTS (#187): an edit made during a 3-hour render is not stamped as rendered
+  const h0 = cmd === 'run' && s.id === 'picture' ? srcHash(ctx(film), { v: 2 }) : null;
   if (cmd === 'run') for (const c of s.run || []) { const a = cmdline(c, film); console.log('$ ' + a.join(' ')); const p = spawnSync(a[0] === 'node' ? process.execPath : a[0], a.slice(1), { stdio: 'inherit' }); if (p.status) { console.error('실패: ' + a.join(' ')); process.exit(p.status); }
-    if (s.id === 'picture' && a[1] === 'motion/films/sound.mjs' && a[3] === 'h') { const c = ctx(film), h = srcHash(c);   // stamp both renders before the shot sheet reads the stamp
-      for (const o of ['v', 'h']) if (existsSync(join(FILMS, '..', 'out', `${film}-${o}-narr.mp4`))) { writeFileSync(join(FILMS, '..', 'out', `${film}-${o}-narr.mp4.src.json`), JSON.stringify({ hash: h, at: new Date().toISOString() }) + '\n');
+    if (s.id === 'picture' && a[1] === 'motion/films/sound.mjs' && a[3] === 'h') { const h = h0;   // stamp both renders before the shot sheet reads the stamp
+      for (const o of ['v', 'h']) if (existsSync(join(FILMS, '..', 'out', `${film}-${o}-narr.mp4`))) { writeFileSync(join(FILMS, '..', 'out', `${film}-${o}-narr.mp4.src.json`), JSON.stringify({ hash: h, v: 2, at: new Date().toISOString() }) + '\n');
         spawnSync(process.execPath, ['motion/films/pipeline/look-sheets.mjs', film, '--ori', o], { stdio: 'inherit' }); } } }
   const r = stageStatus(ctx(film), s);
   for (const [g, x] of r.results) { console.log(`${x.ok ? '✓' : '✗'} ${g}`); for (const w of x.why) console.log('   - ' + w); if (x.info) console.log('   ' + JSON.stringify(x.info)); }

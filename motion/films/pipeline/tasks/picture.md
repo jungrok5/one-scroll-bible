@@ -1,6 +1,7 @@
 # 4. 그리기 · 렌더 — {film}
 참고로 읽기: canvas-film `SCENE-RULES.md`·`BODY-CHECK.md`(인물이 움직이면)·`LESSONS.md`, review.json `looks`(이 표대로 장면마다 그 화풍).
 그리기: 장면 하나 = 화풍 하나의 모듈(`films/{film}/<화풍>-<장면>.js`), 새 화풍 엔진은 `look-*.js`(영상이 끝나면 motion-skills 키트로).
+글자·동작 시각은 3.5단계의 목소리에서 온다(`sound/sync-ko.json`, `Film.hlk`·`Film.timed`) — 시각을 손으로 적지 않는다. 그리는 동안은 부분 렌더(`render.mjs --from/--to`)로 보고, 통째 렌더(`film.mjs run {film} picture`)는 그림이 다 됐을 때 한 번(렌더 지문 v2가 공용 코드·목소리 시각까지 본다, #187).
 세로(1080×1920) 먼저. 구절마다 화면 사건 하나, 3초 넘게 멈춘 화면 없음, 주인공은 폰에서 1초에 읽힘.
 만들기: `node motion/films/film.mjs run {film} picture`(렌더 세로·가로 + 소리 입힌 본 + 장면표 시트 `motion/out/shots/{film}/sheet-*.jpg`).
 **장면표 확인**(관리자 2026-11-07 "그림과 내용이 따로 노는지"): 시트를 한 장씩 보고 줄마다 화면이 `screen` 문장과 같은지 본다. 다른 줄은 `review.json` `shots_check = { render: <manifest의 render>, at, misses: [{id, what}] }`에 적고, 그림을 고치거나(대개) screen을 실제로 맞는 말로 고친다(원고 승인 뒤면 차수 기록). misses가 빌 때 통과.

@@ -11,7 +11,7 @@
 // to transcribe instead of 144) and writes their start times to sound/place-ko-check.json; then pass --place place-ko-check.json.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { said } from './said.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2), pi = args.indexOf('--pick');
@@ -26,7 +26,9 @@ const json = f => JSON.parse(readFileSync(f, 'utf8').replace(/^﻿/, ''));
 const S = join(HERE, film, 'sound'), script = json(join(HERE, film, 'script.json'));
 if (build) {
   const TRIM = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.10,areverse';   // = sound.mjs
-  const GAP = 1.5, ids = script.lines.filter(l => (l.kind === 'narr' || l.kind === 'quote') && l.voice !== null).sort((a, b) => a.at - b.at).map(l => l.id).filter(id => !only || only.has(id));
+  // 0.6 s between takes (was 1.5: Scribe bills the silence too — 「kingdom」 143 gaps ≈ 215 s of a 950 s file, #187); words still fall
+  // in their own line: check-voice reads a line from 0.3 s before its start, words.mjs inside its slot
+  const GAP = 0.6, ids = script.lines.filter(l => (l.kind === 'narr' || l.kind === 'quote') && l.voice !== null).sort((a, b) => a.at - b.at).map(l => l.id).filter(id => !only || only.has(id));
   if (only) { const miss = [...only].filter(id => !ids.includes(id)); if (miss.length) { console.error('not a voiced line: ' + miss.join(', ')); process.exit(1); } }
   let n = ''; if (only) { let k = 2; while (existsSync(join(S, `place-${lang}-check-${k}.json`))) k++; n = '-' + k; }
   const O = join(HERE, '..', 'out', `${film}-${lang}-voicecheck${n}`); mkdirSync(O, { recursive: true });
@@ -49,6 +51,11 @@ const place = json(join(S, pfile || `place-${lang}.json`)), K = Object.fromEntri
 const P = lang === 'ko' && !existsSync(join(HERE, film, 'i18n', 'ko.json')) ? Object.fromEntries(script.lines.map(l => [l.id, { text: l.voice ?? l.text }]))
   : json(join(HERE, film, 'i18n', lang + '.json')), T = json(tf);
 const tr = T.transcripts ? T.transcripts[pick] : T, words = (tr.words || []).filter(w => (w.type || 'word') === 'word' && w.text.trim());
+// one transcription for both jobs (#187): a transcript of the check file is also the word times of the film (words.mjs → word-sync.mjs),
+// so it is kept as sound/scribe-<lang>[-n].json beside its check placement — nobody has to remember to save it, nothing is transcribed twice
+{ const m = (pfile || '').match(/^place-([\w-]+?)-check(-\d+)?\.json$/), keep = m && join(S, `scribe-${m[1]}${m[2] || ''}.json`);
+  if (keep && resolve(tf) !== resolve(keep)) { writeFileSync(keep, JSON.stringify({ source: tf.split(/[\\/]/).pop(), place: pfile, words: tr.words || [] }) + '\n');
+    console.log(`kept the word times → sound/${keep.split(/[\\/]/).pop()} (then: words.mjs ${film} ${m[1]} → word-sync.mjs ${film} ${m[1]})`); } }
 const norm = s => s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}\s']/gu, ' ').replace(/\s+/g, ' ').trim();
 const heardAs = id => said(K[id], P[id]).replace(/\//g, ' ');
 const ids = Object.keys(place.at).sort((a, b) => place.at[a] - place.at[b]);

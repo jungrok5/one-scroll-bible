@@ -24,8 +24,9 @@
 | 1 | 주제 고르기 | `topic.mjs evidence → cite → recommend`(근거는 `pipeline/topics.json`, 10절) → 고르면 `film.mjs new <이름> --topic <id>` | 관리자가 고름 |
 | 2 | 시나리오·원고(한국어, 개역개정 인용) + **장면마다 화풍(그중 새 화풍 하나 이상 — 많아도 좋다)** + **메시지 점검 12문항** | 3절, 7절(motion-skills 키트), `films/<이름>/script.json` + `review.json`(`message_check` — canvas-film `references/MESSAGE.md`) | (관리자에게 아직 안 보임) |
 | 3 | **관점 검수 → 시청자 리뷰(부마다 감동·전율 점수) → 반영 → 초안 페이지** — 리뷰를 거친 원고만 관리자에게 보인다(2026-11-02 관리자: "리뷰 먼저 시킨 후 나온 초안인가?") | 8절 1~3, 리뷰 기록 `motion/reviews/film-<이름>-script.md` | **관리자 컨펌**(아내와 함께 초안 페이지를 보고 대화로) — 반영하지 않은 리뷰 의견은 관리자가 고름 |
+| 3.5 | **해설 먼저(그리기 전)** — 녹음 → 자리(place.json) → 읽기 검사 받아쓰기 한 번 = 단어 시각 → `sync-ko.json`. 화면의 모든 시각이 목소리에서 나오므로 그림보다 먼저(#187: 「kingdom」은 그림 뒤에 녹음해 20분 통째 재렌더) | `pipeline/tasks/voice.md`, `check-voice.mjs --build`(0.6초 간격) → Scribe → `check-voice … --place place-ko-check.json`(받아쓴 것이 scribe-ko.json으로 남음) → `film.mjs run <이름> voice` | |
 | 4 | 그리기·렌더(세로·가로) | `render.mjs`, 밀착 시트·720p 시안(7절, 글꼴 확인), `look-check.mjs`(밝기·어두운 화면·멈춘 화면), canvas-film `references/SCENE-RULES.md`(장면 규칙) · 인물이 움직이면 `BODY-CHECK.md`(관절·손) · `LESSONS.md` — 같은 초안 페이지 주소에 올림 | 관리자·가족 시안 확인(8절 4) |
-| 5 | 소리: 한국어 해설·음악·효과음 → 섞기 | `sound/place.json`·`cues.json`, `sound.mjs <이름> v`·`h` → `ko.vtt`(위쪽 자막) | |
+| 5 | 소리: 음악·효과음 → 섞기(해설은 3.5에서) | `sound/place.json`·`cues.json`, `sound.mjs <이름> v`·`h` → `ko.vtt`(위쪽 자막) | |
 | 6 | 올릴 글: 제목·설명·태그·읽기 목록·고정 댓글·썸네일 | `films/<이름>/upload.md`, `youtube.json`, `thumbs/make.py` | |
 | 7 | 한국어 채널 올리기 + 예약(주일 피함) | 스튜디오 `__osbUpload` → `yt-api film-schedule`, 자막 `caption-file`, 9b 점검표 전부 | **공개 시각은 관리자 OK** |
 | 8 | 인스타·스레드 같은 시각 | `motion/social/meta-reels.js`·`threads-reels.js` | |
@@ -353,7 +354,7 @@ main 배포는 관리자 허락을 받고 한다.
 
 | 항목 | 첫 영상에서 정한 것 | 새 영상에 |
 |---|---|---|
-| 업로드 화질 | H.264 CRF 18, ≤12 Mbps, 2초 키프레임·닫힌 GOP·B프레임 없음(`osb-upload`) — 장면 전환 깨짐 방지 | `render.mjs` 기본값 그대로, 소리는 영상 재압축 없이 붙임 |
+| 업로드 화질 | H.264 CRF 18, ≤12 Mbps, 2초 키프레임·닫힌 GOP·B프레임 없음(`osb-upload`) — 장면 전환 깨짐 방지 | `render.mjs` 기본값 그대로, 소리는 영상 재압축 없이 붙임. **유튜브에는 1440p 사본**(`upload-copy.mjs <film>` → `<film>-<h\|v>-1440.mp4`, 같은 GOP 형식·BT.709·≤20 Mbps) — 1440p 이상이라야 유튜브가 VP9/AV1 고비트레이트로 다시 압축해 어둡고 입자 있는 화면이 덜 뭉개진다(관리자 2026-12-07 「kingdom」 #186) |
 | 첫 프레임 | 쇼츠는 검은 화면을 건너뛰고 1초 지점부터(피드 첫인상·이탈) | 영상이 검은 화면에서 밝아지지 않게 — 첫 프레임부터 그림이 보이게 |
 | 소리 | 리미터 −1.5 dBFS | −14 LUFS, 최고 −1.5 dBTP, 해설판·사운드판 |
 | 자막 | 화면 글자는 검색이 못 읽음 → 언어별 SRT를 API로 올림(14분 가로 영상만 — 음악판 쇼츠·외국어 쇼츠에는 트랙 없음). 2026-10-31 한국어 해설판(14분 + 쇼츠 7~21)에 위쪽 자막(`motion/narration/captions.mjs`) | 해설 줄 시각으로 만든 자막을 **화면 위쪽**에(`sound.mjs` → `ko.vtt`; 시청자 25%가 자막을 켬). 긴 줄은 말이 끝날 때까지(상한 15초). 외국어 자막 = 고정 목록 27개(4절 9단계), 한국어판·국제판 모두, 스튜디오로 |

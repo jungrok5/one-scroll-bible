@@ -5,7 +5,7 @@
 // approval is recorded (film.mjs approve). film.mjs status prints the first stage that is not done and exactly what to do.
 import { existsSync, readFileSync, statSync, readdirSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
 
 export const ROOT = process.cwd(), FILMS = join(ROOT, 'motion/films'), OUT = join(ROOT, 'motion/out');
 export const T = JSON.parse(readFileSync(join(FILMS, 'pipeline/targets.json'), 'utf8'));
@@ -22,10 +22,19 @@ export function ctx(film) {
 // the picture's code as one fingerprint (comments and whitespace dropped, so a comment edit does not demand a re-render);
 // film.mjs run <film> picture writes it next to the render: motion/out/<film>-v-narr.mp4.src.json
 import { createHash } from 'node:crypto';
-export function srcHash(c) { const h = createHash('sha256');
+export function srcHash(c, o = {}) { const h = createHash('sha256');
   for (const f of c.src().sort()) h.update(f.split(/[\\/]/).pop() + '\n' + readFileSync(f, 'utf8').replace(/const QA_(PLANNED|HOLD) = \[[\s\S]*?\];/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`\\])\/\/[^\n]*/g, '$1').replace(/\s+/g, ' '));
   for (const f of ['script.json']) if (existsSync(join(c.d, f))) h.update(readFileSync(join(c.d, f), 'utf8'));
+  if (o.v === 2) {   // v2 (2026-12-07 #187): also the shared code the page loads (lib-film.js, pilot/lib.js, ../look-*.js …) and the voice
+    // timing the page reads (sound/place.json, sound/sync-<lang>.json) — 「kingdom」 changed text timing through lib-film + sync-ko.json
+    // after a render and the old fingerprint (film folder + script.json only) could not see it
+    const seen = new Set(), refs = f => [...readFileSync(f, 'utf8').matchAll(/(?:src=["']|from\s*["']|import\(\s*["'])(\.\.\/[^"']+\.(?:js|mjs))["']/g)].map(m => join(dirname(f), m[1]));
+    const todo = c.src().flatMap(refs); while (todo.length) { const f = todo.shift(); if (seen.has(f) || !existsSync(f)) continue; seen.add(f); todo.push(...refs(f)); }
+    for (const f of [...seen].sort()) h.update(f.split(/[\\/]/).slice(-2).join('/') + '\n' + readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`\\])\/\/[^\n]*/g, '$1').replace(/\s+/g, ' '));
+    const S = join(c.d, 'sound'); if (existsSync(S)) for (const f of readdirSync(S).filter(f => f === 'place.json' || /^sync-[\w-]+\.json$/.test(f)).sort()) h.update(f + '\n' + readFileSync(join(S, f), 'utf8')); }
   return h.digest('hex').slice(0, 16); }
+// a render's stamp is current when it matches the picture now — v2 stamps (film.mjs since #187) with the wider fingerprint, older ones as before
+export const stampOk = (stamp, c) => !!stamp && stamp.hash === srcHash(c, stamp.v === 2 ? { v: 2 } : {});
 const pass = () => ({ ok: true, why: [] }), fail = (...why) => ({ ok: false, why });
 const all = (...rs) => { const why = rs.flatMap(r => r.ok ? [] : r.why); return why.length ? { ok: false, why } : pass(); };
 const approved = (c, k) => (c.review.pipeline?.approvals || {})[k];
@@ -193,7 +202,7 @@ const G = {
   picture: c => {
     const vid = join(OUT, `${c.film}-v-narr.mp4`); if (!existsSync(vid)) return fail(`렌더+소리본 motion/out/${c.film}-v-narr.mp4 없음`);
     const why = [], stamp = J(vid + '.src.json');
-    if (stamp) { if (stamp.hash !== srcHash(c)) why.push('렌더 뒤에 그림 코드가 바뀌었다(내용 지문이 다름) — film.mjs run ' + c.film + ' picture'); }
+    if (stamp) { if (!stampOk(stamp, c)) why.push('렌더 뒤에 그림 코드·공용 코드·목소리 시각이 바뀌었다(내용 지문이 다름) — film.mjs run ' + c.film + ' picture'); }
     else { const old = c.src().filter(f => mt(f) > mt(vid)); if (old.length) why.push('렌더가 그림 코드보다 오래됐다: ' + old.map(f => f.split(/[\\/]/).pop()).join(', ')); }
     const r = node([join(FILMS, 'look-check.mjs'), vid, '--json', '--film', c.film]), j = JSON.parse((r.stdout || '[]').trim().split('\n').pop() || '[]')[0];
     if (!j) return fail('look-check 실패');
@@ -214,7 +223,7 @@ const G = {
     // the TV cut (insight older-tv: a third of the long film's watch time is on a TV): rendered from the same code, fresh, no black/frozen frames
     if (T.format.tv_cut) { const hv = join(OUT, `${c.film}-h-narr.mp4`), hs = J(hv + '.src.json');
       if (!existsSync(hv)) why.push(`가로판(TV) motion/out/${c.film}-h-narr.mp4 없음`);
-      else { if (!hs || hs.hash !== srcHash(c)) why.push('가로판 렌더가 지금 그림 코드가 아니다 — film.mjs run ' + c.film + ' picture');
+      else { if (!stampOk(hs, c)) why.push('가로판 렌더가 지금 그림 코드가 아니다 — film.mjs run ' + c.film + ' picture');
         const qh = node([join(FILMS, 'frame-qa.mjs'), hv, '--film', c.film, '--json']), FH = JSON.parse((qh.stdout || '{}').trim().split('\n').pop() || '{}');
         if (FH.frames) { for (const q of FH.flickers || []) why.push(`가로판 깜빡임 ${q.scene}: 프레임의 ${(q.rate * 100).toFixed(0)}% (가로 ${q.x}·세로 ${q.y})`); if (FH.black > TF.black_max) why.push(`가로판 검은 프레임 ${FH.black}장 — ${FH.blackAt.join(' ')}s`); if (FH.frozen.length > TF.frozen_max) why.push(`가로판 얼어붙은 구간 ${FH.frozen.map(([a, b]) => a + '–' + b + 's').join(' ')}`); j.frames_h = { black: FH.black, frozen: FH.frozen.length, held: FH.held }; }
         // both orientations composed (rules.json both-orientations, 관리자 2026-12-05 #154): no portrait picture pillarboxed in the landscape cut
@@ -248,6 +257,23 @@ const G = {
       // every Short gets a hook cover (rule shorts-cover-hook, 관리자 2026-11-17)
       if (!existsSync(join(ROOT, 'motion/youtube/thumbs/shorts', `clips-${c.film}`, 'out', `${x.id}.jpg`))) why.push(`clip ${x.id}: 훅 표지 없음 — motion/youtube/thumbs/shorts/clips-${c.film}/hooks.json + src/${x.id}.jpg → py motion/youtube/thumbs/shorts/make.py clips-${c.film}`); }
     return why.length ? { ok: false, why } : pass(); },
+  // the narration before the drawing (#187, 관리자 2026-12-07 "지금 렌더링을 다시하는 이유도 뭔가 고려를 못해서 … 다음 영상에선 그렇지않게"):
+  // every time on screen comes from the voice — takes, their placement, and the words' times (one transcription: the reading check's
+  // Scribe → scribe-ko.json → words.mjs → word-sync.mjs → sync-ko.json). 「kingdom」 recorded in the sound stage after the picture was
+  // drawn, so text timing moved after renders and the whole film was rendered again
+  voice: c => {
+    const why = [], sd = join(c.d, 'sound');
+    for (const l of c.lines) if ((l.kind === 'narr' || l.kind === 'quote') && l.voice !== null && !l.unread && !existsSync(join(sd, 'voice', l.id + '.mp3'))) why.push(`해설 ${l.id}: sound/voice/${l.id}.mp3 없음`);
+    if (!c.place) why.push('sound/place.json 없음 — 다듬은 길이로 줄마다 at(script-retime.mjs)');
+    else for (const l of c.lines) if ((l.kind === 'narr' || l.kind === 'quote') && existsSync(join(sd, 'voice', l.id + '.mp3')) && c.place.at[l.id] == null && !(c.place.subs_extra || {})[l.id]) why.push(`해설 ${l.id}: place.json at 없음`);
+    if (why.length) return { ok: false, why: why.slice(0, 8) };
+    if ((T.sound.word_sync_published || []).includes(c.film)) return pass();   // published before #184: measured in the sound gate only
+    const wc = node([join(FILMS, 'words.mjs'), c.film, 'ko', '--check']);
+    if (wc.status) return fail(...String(wc.stdout || wc.stderr || 'words.mjs --check').trim().split('\n').slice(0, 6));
+    const wf = join(sd, 'words-ko.json'), sf = join(sd, 'sync-ko.json');
+    if (!existsSync(sf)) return fail(`sound/sync-ko.json 없음 — node motion/films/word-sync.mjs ${c.film}`);
+    if ([wf, join(c.d, 'script.json')].some(f => mt(f) > mt(sf))) return fail(`단어 시각·원고가 바뀐 뒤 word-sync.mjs ${c.film}를 다시 돌리지 않았다`);
+    return pass(); },
   sound: c => {
     if (!c.place || !c.cues) return fail('sound/place.json · cues.json 없음');
     const why = [], sd = join(c.d, 'sound');
@@ -397,6 +423,7 @@ export const STAGES = [
   { id: 'topic', n: 1, name: '주제', task: 'topic', gates: ['topic'], approve: '관리자가 주제를 고름' },
   { id: 'script', n: 2, name: '원고·장면별 화풍·메시지 점검', task: 'script', gates: ['script', 'looks', 'budget', 'ending'] },
   { id: 'review', n: 3, name: '관점 검수·시청자 리뷰·초안 페이지', task: 'review', run: [['node', 'motion/films/review-page.mjs', '{film}']], gates: ['reviews', 'budget', 'ending', 'record'], approve: '관리자·아내가 초안을 컨펌' },
+  { id: 'voice', n: 3.5, name: '해설 녹음·읽기 검사·글자 시각(그리기 전)', task: 'voice', run: [['node', 'motion/films/words.mjs', '{film}', 'ko'], ['node', 'motion/films/word-sync.mjs', '{film}', 'ko']], gates: ['voice', 'pace', 'tone'] },   /* #187: the voice fixes every time on screen — before any drawing is rendered whole */
   { id: 'picture', n: 4, name: '그리기·렌더', task: 'picture', run: [['node', 'motion/render.mjs', 'v', '--page', 'films/{film}/film.html', '--workers', '6'], ['node', 'motion/films/sound.mjs', '{film}', 'v'], ['node', 'motion/render.mjs', 'h', '--page', 'films/{film}/film.html', '--workers', '6'], ['node', 'motion/films/sound.mjs', '{film}', 'h'], ['py', 'motion/films/shots-sheet.py', '{film}'], ['py', 'motion/films/frame-sheets.py', '{film}'], ['py', 'motion/films/frame-sheets.py', '{film}', '--ori', 'h']], gates: ['picture', 'shotsheet', 'anomaly', 'drift', 'record'], approve: '관리자·가족이 시안 확인', optional: ['lookreview'] }   /* 관리자 2026-11-05: "점수 뽑는 리뷰는 빼자, 내가 요청할 때 해" — the look review runs only on request (film.mjs check <film> picture --review) */,
   { id: 'kits', n: 4.5, name: '새 화풍을 canvas-film 키트로', task: 'kits', gates: ['kits'] },
   { id: 'sound', n: 5, name: '해설·음악·효과음·섞기', task: 'sound', run: [['node', 'motion/films/sound.mjs', '{film}', 'v'], ['node', 'motion/films/sound-prompts.mjs', 'md', 'motion/films/{film}/sound/prompts.json'], ['node', 'motion/films/actions.mjs', '{film}']], gates: ['sound', 'pace', 'tone', 'actions'] },

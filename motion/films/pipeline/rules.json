@@ -373,6 +373,27 @@
    "source": "insights shorts-loop"
   },
   {
+   "id": "voice-before-picture",
+   "stages": [
+    "voice",
+    "picture",
+    "sound"
+   ],
+   "rule": "시간축은 목소리가 정한다 — 원고를 굳히면 곧바로 해설을 녹음하고(3.5단계 voice) 그 위에 그림을 그린다. 해설 길이·자리(place.json)·단어 시각(sync-ko.json)이 그림보다 먼저 있어야 하고, film.html은 시각을 손으로 적지 않는다(Film.hlk·Film.timed). 그리는 동안은 부분 렌더만, 통째 렌더는 그림이 다 됐을 때 한 번. 받아쓰기는 한 번: 읽기 검사의 Scribe 결과가 곧 단어 시각(check-voice가 scribe-<lang>.json으로 남긴다), 다시 녹음한 줄만 --only. 렌더 지문(v2)은 그림 폴더·script.json에 더해 공용 코드(lib-film.js 등)와 목소리 시각(place.json·sync-*.json)까지 보고, 렌더를 시작할 때 찍는다.",
+   "gate": "voice (해설 파일·자리·words --check·sync 최신) — 단계 순서상 picture 앞 · picture (렌더 지문 v2)",
+   "source": "관리자 2026-12-07 「kingdom」 #187 \"나래이션 처음 만들 때 제대로 녹음했는지 알기 위해 받아쓰기 … 금빛단어 맞추기 위해 어차피 또 받아쓰기 … 둘은 한 번에 되잖아. 지금 렌더링을 다시하는 이유도 뭔가 고려를 못해서 그런거잖아 — 다음 영상에선 그렇지 않게\" — 「kingdom」: 그림 뒤 녹음 → 글자 시각이 렌더 뒤에 바뀌어 20분 가로·세로 통째 재렌더, 받아쓰기 파일 1.5초 간격 143개(≈215초)도 청구됨"
+  },
+  {
+   "id": "upload-1440",
+   "stages": [
+    "publish",
+    "intlpub"
+   ],
+   "rule": "유튜브에는 1440p 사본을 올린다(확인용 일부공개도): node motion/films/upload-copy.mjs <film> → motion/out/<film>-<h|v>-1440.mp4. 1080p로 올리면 유튜브가 낮은 비트레이트로만 다시 압축해 어둡고 입자·비네팅 있는 화면이 계단·뭉개짐이 생긴다; 1440p 이상이면 VP9/AV1 고비트레이트를 받는다(1080p로 보는 사람도). 형식은 첫 영상의 교훈 그대로 — H.264, 2초 키프레임·닫힌 GOP·B프레임 없음(장면 전환 튐 방지), BT.709, 소리는 그대로, faststart, comment=osb-upload. 인스타·스레드는 1080 그대로(앱이 다시 줄인다).",
+   "gate": "publish (손 확인: 올린 파일이 -1440.mp4)",
+   "source": "관리자 2026-12-07 「kingdom」 #186 \"굿굿 그래 몰라소 그랬을껄 1440으로해줘\""
+  },
+  {
    "id": "clips-plan-cadence",
    "stages": [
     "script",

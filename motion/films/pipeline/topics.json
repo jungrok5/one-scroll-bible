@@ -194,6 +194,11 @@
      "at": "2026-12-03",
      "fact": "14분 해설판 옆자리 1위가 아홉 번째 연속 '예언과 성취' 집회 영상(곡마곡 1.8%) — 약속 → 성취 결을 찾는 시청자; 「그리스도」 세로 28일 2,441회 · 평균 90.3% · 구독 +15로 채널 2위",
      "source": "analytics/2026-12-03/video-film-narr-reach_viewers.json"
+    },
+    {
+     "at": "2026-12-07",
+     "fact": "14분 해설판 12/3–12/6(API) 56회 · 유입의 79%가 구독 피드 — 새 시청자 시험은 끝났고 지금 보는 사람은 구독자다; 해설판과 같은 '약속 → 성취' 결의 다음 영상이 구독자에게 닿는 길",
+     "source": "analytics/2026-12-07/api-ko.json"
     }
    ]
   },
@@ -422,6 +427,15 @@
     "passover-lamb"
    ],
    "source": "motion/films/ANALYTICS.md 2026-12-03"
+  },
+  {
+   "at": "2026-12-07",
+   "ids": [
+    "why-cross",
+    "peter",
+    "passover-lamb"
+   ],
+   "source": "motion/films/ANALYTICS.md 2026-12-07"
   }
  ]
 }

@@ -1,8 +1,9 @@
 # 4. 그리기 · 렌더 — {film}
 참고로 읽기: canvas-film `SCENE-RULES.md`·`BODY-CHECK.md`(인물이 움직이면)·`LESSONS.md`, review.json `looks`(이 표대로 장면마다 그 화풍).
 그리기: 장면 하나 = 화풍 하나의 모듈(`films/{film}/<화풍>-<장면>.js`), 새 화풍 엔진은 `look-*.js`(영상이 끝나면 motion-skills 키트로).
-글자·동작 시각은 3.5단계의 목소리에서 온다(`sound/sync-ko.json`, `Film.hlk`·`Film.timed`) — 시각을 손으로 적지 않는다. 그리는 동안은 부분 렌더(`render.mjs --from/--to`)로 보고, 통째 렌더(`film.mjs run {film} picture`)는 그림이 다 됐을 때 한 번(렌더 지문 v2가 공용 코드·목소리 시각까지 본다, #187).
-세로(1080×1920) 먼저. 구절마다 화면 사건 하나, 3초 넘게 멈춘 화면 없음, 주인공은 폰에서 1초에 읽힘.
+글자·동작 시각은 목소리에서 온다(`sound/sync-ko.json`, `Film.hlk`·`Film.timed`) — 시각을 손으로 적지 않는다. 그리는 동안은 부분 렌더(`render.mjs --from/--to`). 통째 렌더 뒤 그림·목소리가 바뀌면 그 구간만 `rerender.mjs {film} <h|v> <from-to,…>`(렌더 지문 v2가 공용 코드·목소리 시각까지 보고, 구간 밖 프레임을 다시 그려 비교해 바뀌었으면 멈춘다, #187).
+샷은 말에 묶는다(rules shots-follow-lines, 관리자 #189): 편집표(CLIPS)를 쓰면 영상 쪽 시각은 모두 `A('<줄>', ±초)`(0과 끝만 숫자), 샷마다 그 줄 끝 주석에 보여 주는 줄 id(`// N01 N03: …`). `node motion/films/shot-sync.mjs {film}` — 고정 시각·샷 밖·빈 곳이 0이어야 렌더한다(`film.mjs run {film} picture`의 첫 단계).
+형식이 정한 방향 먼저(rules portrait-first): long은 가로(1920×1080) 본편 먼저 — 구도·시안·미리보기 모두 가로, 세로는 장면 쇼츠용으로 옮긴다; short는 세로(1080×1920) 먼저. 구절마다 화면 사건 하나, 3초 넘게 멈춘 화면 없음, 주인공은 폰에서 1초에 읽힘.
 만들기: `node motion/films/film.mjs run {film} picture`(렌더 세로·가로 + 소리 입힌 본 + 장면표 시트 `motion/out/shots/{film}/sheet-*.jpg`).
 **장면표 확인**(관리자 2026-11-07 "그림과 내용이 따로 노는지"): 시트를 한 장씩 보고 줄마다 화면이 `screen` 문장과 같은지 본다. 다른 줄은 `review.json` `shots_check = { render: <manifest의 render>, at, misses: [{id, what}] }`에 적고, 그림을 고치거나(대개) screen을 실제로 맞는 말로 고친다(원고 승인 뒤면 차수 기록). misses가 빌 때 통과.
 **이상 확인**(관리자 2026-11-10, 렌더마다 · 시험본·시안을 보내기 전에): `tasks/anomaly.md` — `frame-sheets.py`로 0.5초마다 시트 → 그린 사람이 아닌 에이전트가 눈으로 보아 이상한 것(손·몸·떠 있는 물체·글자 겹침·일러스트 같은 컷)을 시각과 함께 → `review.json anomaly_check`. 시험본도 `frame-qa.mjs`와 함께 돌려 둘 다 깨끗할 때 보낸다.

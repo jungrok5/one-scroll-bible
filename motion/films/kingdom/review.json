@@ -2853,29 +2853,46 @@
    "at": "2026-12-07 06:47 KST",
    "who": "관리자",
    "said": "유튜브에 일부공개로 올려줘봐 영상도 용량커서 바로못보지? 거기서 보고 피드백하자 아님 더 나은방밥? 아직 이단계아닌가",
-   "status": "open",
-   "round": 7
+   "status": "applied",
+   "round": 7,
+   "applied": "가로 OBDB4uLgxsg · 세로 Hn6vOQJWPhI 일부공개(확인용, uploaded.json kingdom.review) — Studio 파일만 올리기(studio-review.js) + API unlisted",
+   "applied_at": "2026-12-07 08:14 KST"
   },
   {
    "at": "2026-12-07 06:54 KST",
    "who": "관리자",
    "said": "굿굿 그래 몰라소 그랬을껄 1440으로해줘 (유튜브 업로드를 1440p로 — 어두운 장면이 덜 뭉개지게)",
-   "status": "open",
-   "round": 7
+   "status": "applied",
+   "round": 7,
+   "applied": "upload-copy.mjs 1440p 사본(GOP·BT.709 동일) · 규칙 upload-1440 · README 화질 줄 · 이번 확인본부터 1440p",
+   "applied_at": "2026-12-07 08:14 KST"
   },
   {
    "at": "2026-12-07 07:10 KST",
    "who": "관리자",
    "said": "그동안 너는 전체과정에서 비효율을 찾아서 개선해줘. 나래이션 처음 만들때 제대로 녹음했는지 알기위해 받아쓰기 기능써서 일래븐랩스 크레딧써야한다면 금빛단어 맞추기위해 어차피 또 받아쓰기써야한다면 둘은 한번에 되잖아. 지금 렌더링을 다시하는 이유도 뭔가 고려를 못해서 그런거잖아 이런것들 다음 영상에선 그렇지않게해줘 면밀히검토해봐",
-   "status": "open",
-   "round": 7
+   "status": "applied",
+   "round": 7,
+   "applied": "받아쓰기 한 번(check-voice가 scribe-<lang>.json으로 남김 → words → word-sync, 무음 간격 0.6초, 다시 녹음한 줄만 --only) · 렌더 지문 v2(공용 코드·목소리 시각까지, 렌더 시작 때 찍음) · 바뀐 구간만 다시 렌더 rerender.mjs(구간 밖 8프레임 비교, 잡음 0.8–2.1 → 문턱 6) · 세로판 길이 자르기 형식별 · 유튜브 1440p(upload-copy.mjs) · 그리기 전 이해 확인(animatic) · 줄↔샷 검사(shot-sync) — rules timing-from-voice·understanding-before-drawing·shots-follow-lines·upload-1440",
+   "applied_at": "2026-12-07 08:53 KST"
   },
   {
    "at": "2026-12-07 07:14 KST",
    "who": "관리자",
    "said": "클로드 토큰, 일레븐랩스 크레딧, 수노 토큰과다운로드크레딧도 최적화하도록 공정을 개선해줘. 단 영상 퀄리티가 최우선이야",
-   "status": "open",
-   "round": 7
+   "status": "applied",
+   "round": 7,
+   "applied": "rules claude-token-economy·paid-generation-economy(품질 먼저: 좋은 테이크는 다시 만들지 않음, 받아쓰기 한 번, 효과음 테이크 2개, Suno 듣기는 무료·내려받기만 크레딧) + 영상별 비용 장부 credits.mjs(kingdom/credits.json: ElevenLabs 11,711 — 해설 5,310·받아쓰기 5,225·안 쓴 테마 1,080·효과음 96)",
+   "applied_at": "2026-12-07 08:53 KST"
+  },
+  {
+   "at": "2026-12-07 08:09 KST",
+   "who": "관리자",
+   "said": "그리기에서 내용을 많이 바뀌기때문에 해설을 먼저할순 없어 반대로해도 마찬가지야 1 6 4 해",
+   "status": "applied",
+   "round": 7,
+   "applied": "해설 먼저(3.5단계 voice) 되돌림 → 순서 강제 없이 다시 하는 값을 작게(timing-from-voice). 1 그리기 전 이해 확인: animatic.mjs(무료 음성+카드, 1분·크레딧 0) + review 단계 animatic 게이트(animatic_check, 이미 그리기 지난 4편 면제). 6 long은 가로 본편 먼저: 그림 게이트 본편 = 형식의 main, picture 브리프 형식별, 세로판 길이 제한 형식별. 4 줄↔샷 검사: shot-sync.mjs(모든 줄 +1초 밀어 고정 시각 찾기 · 주석의 줄이 그 샷에 보이는지 · 빈 곳) — 그림 단계 첫 단계·게이트, 「kingdom」 38샷 통과·심은 오류 잡음",
+   "applied_at": "2026-12-07 08:53 KST"
   }
  ],
  "process_changes": [

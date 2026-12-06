@@ -373,15 +373,32 @@
    "source": "insights shorts-loop"
   },
   {
-   "id": "voice-before-picture",
+   "id": "understanding-before-drawing",
    "stages": [
-    "voice",
+    "review"
+   ],
+   "rule": "그리기 전에 이해를 확인한다 — 원고가 리뷰를 거치면 node motion/films/animatic.mjs <film>(무료 Windows 음성 + 줄마다 카드: 부·id·종류·출처, \"보일 것\"(screen), 화면 글자 — 1분, 크레딧 0)을 만들어 관리자·아내에게 보내고, 다 본 뒤 core_question.q에 자기 말로 답하게 한다. 그 말을 review.json animatic_check = { said, at, who }로 적고, 답이 core_question.answer와 다르거나 헷갈린 줄이 나오면 그리기 전에 원고를 고친다. 그리기·렌더·해설·받아쓰기에 들어간 뒤 내용이 바뀌면 그 비용을 모두 다시 낸다(「kingdom」: 그리기 중 줄이 바뀌어 해설·받아쓰기·렌더를 다시 했다).",
+   "gate": "review (animatic — animatic_check {said, at, who 관리자|아내}; targets.json script.animatic_exempt = 이미 그리기를 지난 네 편)",
+   "source": "관리자 2026-12-07 「kingdom」 #189 \"그리기에서 내용이 많이 바뀌기 때문에 해설을 먼저 할 순 없어 반대로 해도 마찬가지야 — 1 6 4 해\" (제안 1: 그리기 전 이해 확인)"
+  },
+  {
+   "id": "timing-from-voice",
+   "stages": [
     "picture",
     "sound"
    ],
-   "rule": "시간축은 목소리가 정한다 — 원고를 굳히면 곧바로 해설을 녹음하고(3.5단계 voice) 그 위에 그림을 그린다. 해설 길이·자리(place.json)·단어 시각(sync-ko.json)이 그림보다 먼저 있어야 하고, film.html은 시각을 손으로 적지 않는다(Film.hlk·Film.timed). 그리는 동안은 부분 렌더만, 통째 렌더는 그림이 다 됐을 때 한 번. 받아쓰기는 한 번: 읽기 검사의 Scribe 결과가 곧 단어 시각(check-voice가 scribe-<lang>.json으로 남긴다), 다시 녹음한 줄만 --only. 렌더 지문(v2)은 그림 폴더·script.json에 더해 공용 코드(lib-film.js 등)와 목소리 시각(place.json·sync-*.json)까지 보고, 렌더를 시작할 때 찍는다.",
-   "gate": "voice (해설 파일·자리·words --check·sync 최신) — 단계 순서상 picture 앞 · picture (렌더 지문 v2)",
-   "source": "관리자 2026-12-07 「kingdom」 #187 \"나래이션 처음 만들 때 제대로 녹음했는지 알기 위해 받아쓰기 … 금빛단어 맞추기 위해 어차피 또 받아쓰기 … 둘은 한 번에 되잖아. 지금 렌더링을 다시하는 이유도 뭔가 고려를 못해서 그런거잖아 — 다음 영상에선 그렇지 않게\" — 「kingdom」: 그림 뒤 녹음 → 글자 시각이 렌더 뒤에 바뀌어 20분 가로·세로 통째 재렌더, 받아쓰기 파일 1.5초 간격 143개(≈215초)도 청구됨"
+   "rule": "해설을 그림보다 먼저 굳히는 순서는 강제하지 않는다 — 그리면서 내용이 많이 바뀌고, 거꾸로 해도 마찬가지라 어느 순서든 다시 하는 일이 생긴다(관리자 #189). 대신 다시 하는 값을 작게: (1) 화면 시각은 손으로 적지 않고 목소리에서 가져온다 — film.html은 Film.hlk·Film.timed, 시각은 sound/sync-<lang>.json(words.mjs → word-sync.mjs). (2) 받아쓰기는 한 번: 읽기 검사의 Scribe 결과가 곧 단어 시각(check-voice가 scribe-<lang>.json으로 남긴다), 무음 간격 0.6초, 다시 녹음한 줄만 --only. (3) 통째 렌더 뒤 바뀐 것은 그 구간만 rerender.mjs — 구간 밖 프레임을 다시 그려 옛 렌더와 비교해 다르면 스스로 멈춘다. (4) 렌더 지문(v2)은 그림 폴더·script.json에 더해 공용 코드(lib-film.js 등)와 목소리 시각(place.json·sync-*.json)까지 보고, 렌더를 시작할 때 찍는다 — 바뀌면 검사가 다시 렌더를 요구한다.",
+   "gate": "picture (렌더 지문 v2) · sound (words --check · sync 최신 · 그려진 금빛 ≤ word_tol_s)",
+   "source": "관리자 2026-12-07 「kingdom」 #187 \"나래이션 처음 만들 때 제대로 녹음했는지 알기 위해 받아쓰기 … 금빛단어 맞추기 위해 어차피 또 받아쓰기 … 둘은 한 번에 되잖아. 지금 렌더링을 다시하는 이유도 뭔가 고려를 못해서 그런거잖아 — 다음 영상에선 그렇지 않게\" — 「kingdom」: 그림 뒤 녹음 → 글자 시각이 렌더 뒤에 바뀌어 20분 가로·세로 통째 재렌더, 받아쓰기 파일 1.5초 간격 143개(≈215초)도 청구됨 · 관리자 2026-12-07 #189 \"그리기에서 내용을 많이 바뀌기때문에 해설을 먼저할순 없어 반대로해도 마찬가지야\""
+  },
+  {
+   "id": "shots-follow-lines",
+   "stages": [
+    "picture"
+   ],
+   "rule": "샷은 말에 묶는다 — 편집표(CLIPS)의 영상 쪽 시각은 모두 줄 기준 A('<줄>', ±초)로 적고(0과 끝만 숫자), 샷마다 그 줄 끝 주석에 그 샷이 보여 주는 줄 id를 적는다(\"// N01 N03: …\"; 예전 원고 줄은 \"old N07\"). shot-sync.mjs가 모든 줄을 1초 밀어 편집표를 다시 지어 움직이지 않는 시각(고정 시각)을 찾고, 주석의 줄이 아직 그 샷 안에 보이는지(줄 구간과 샷이 ≥ min(1초, 줄 절반) 겹침), 어느 샷에도 안 드는 말 줄(빈 곳)을 찾는다. 해설을 다시 녹음하거나 원고를 고쳐 시각이 움직여도 그림이 따라오게 — 손으로 다시 맞추고 다시 렌더하는 일을 없앤다. 렌더 전에 돈다(film.mjs run picture 첫 단계).",
+   "gate": "picture (motion/out/<film>-shots-sync.json — 지문 v2가 같고 ok; CLIPS가 있는 영상만)",
+   "source": "관리자 2026-12-07 「kingdom」 #189 \"1 6 4 해\" (제안 4: 줄↔샷 맞춤 검사) — 「kingdom」 38샷·줄 이름 93개 통과, 고정 시각을 일부러 심으면 잡는 것 확인"
   },
   {
    "id": "claude-token-economy",

@@ -120,7 +120,11 @@ for (const k of lang ? ['narr'] : ['narr', 'sound']) {   // two-pass loudness
   const vid = join(OUT, `film-${lang ? lang + '-' : ''}${ori || 'v'}.mp4`);
   // portrait = a Short only if YouTube counts ≤ 3:00 — AAC frames round a 180.0 s mix up to 180.03 s and YouTube then shows 3:01
   // and treats it as a normal video (no Shorts feed, no related video; 2026-11-16 「그리스도」 6tsn5lq3BCI) → end portrait at 179.9 s
-  const cap = (ori || 'v') === 'v' ? ['-t', '179.9'] : [];
+  // — only for a film whose format is a 3-minute Short (targets.json formats[review.format].portrait_max_s); a long film's portrait
+  // cut is its full length (「kingdom」 2026-12-07: the 19:51 portrait came out 3:00 for the review upload)
+  const FM = (() => { try { const T = JSON.parse(readFileSync(join(HERE, 'pipeline', 'targets.json'), 'utf8')), f = JSON.parse(readFileSync(join(HERE, film, 'review.json'), 'utf8')).format || 'short';
+    return { ...(T.formats?.short || {}), ...(T.formats?.[f] || {}) }; } catch { return { portrait_max_s: 180 }; } })();
+  const cap = (ori || 'v') === 'v' && FM.portrait_max_s ? ['-t', String(FM.portrait_max_s - .1)] : [];
   if (existsSync(vid)) { const mp4 = join(OUT, `${tag}-${ori || 'v'}-${k}.mp4`); ff(['-i', vid, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', ...cap, '-movflags', '+faststart', mp4]); console.log('→', mp4); }
   else console.log('→', wav);
 }

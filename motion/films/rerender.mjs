@@ -1,0 +1,70 @@
+// Re-render only what changed: the given time ranges of a film's finished render, spliced into it without re-encoding the rest
+// (관리자 2026-12-07 #187 "지금 렌더링을 다시하는 이유도 뭔가 고려를 못해서 … 다음 영상에선 그렇지않게" — a 20-minute film takes
+// ~1.5 h per orientation to render whole; join2–6 of 「kingdom」 did this splice by hand).
+//   node motion/films/rerender.mjs <film> <h|v> <from-to>[,<from-to>…] [--check 8] [--dry]
+// Works because every render has the same stream shape (render.mjs osb-upload: closed GOP, a keyframe every 2 s from 0, no B-frames):
+// a range is widened to whole 2-second GOPs and the new GOPs replace the old ones by stream copy.
+// Safety first — a change can reach outside the ranges you name (lib-film.js, sync-ko.json, a shared look): before splicing, N frames
+// OUTSIDE the ranges are drawn again from the current code and compared with the old render (8×8-block difference on a 270-px-wide grey
+// copy). If any differs by more than encoding noise, it stops and says where: then the change is wider — name more ranges or render whole.
+// After the splice: out/film-<ori>.mp4 (the master sound.mjs muxes) → sound.mjs <film> <ori> → <film>-<ori>-narr.mp4, stamped with the
+// picture fingerprint v2 (+ the ranges, the frames checked).
+import { existsSync, writeFileSync, renameSync, rmSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ctx, srcHash } from './pipeline/stages.mjs';
+const HERE = dirname(fileURLToPath(import.meta.url)), OUT = join(HERE, '..', 'out'), MOT = join(HERE, '..'), args = process.argv.slice(2);
+const opt = (k, d) => { const i = args.indexOf('--' + k); return i > -1 ? args.splice(i, 2)[1] : d; };
+const NCHK = +opt('check', 8), DRY = args.includes('--dry'), [film, ori, spec] = args.filter(a => !a.startsWith('--'));
+if (!film || !/^[hv]$/.test(ori || '') || !spec) { console.error('usage: rerender.mjs <film> <h|v> <from-to>[,<from-to>…] [--check 8] [--dry]'); process.exit(2); }
+const GOP = 2, FPS = 30, TOL = 6;   // TOL: max mean |difference| of an 8×8 block (0–255), fresh still vs the encoded render. Calibrated 2026-12-07 on 「kingdom」 v, code unchanged since the render: 8 frames 0.8–2.1 → 6 ≈ 3× the noise
+const base = join(OUT, `${film}-${ori}-narr.mp4`), page = `films/${film}/film.html`;
+if (!existsSync(base)) { console.error(`${base} 없음 — 처음 한 번은 통째로: film.mjs run ${film} picture`); process.exit(1); }
+const probe = (f, e) => execFileSync('ffprobe', ['-v', 'error', ...e, '-of', 'csv=p=0', f], { encoding: 'utf8' }).trim();
+const dur = +probe(base, ['-show_entries', 'format=duration']);
+// the old render must have the splice-able shape
+const keys = probe(base, ['-select_streams', 'v:0', '-skip_frame', 'nokey', '-show_entries', 'frame=pts_time']).split(/\s+/).filter(Boolean).slice(0, 4).map(Number);
+if (keys.some((t, i) => Math.abs(t - i * GOP) > .02) || +probe(base, ['-select_streams', 'v:0', '-show_entries', 'stream=has_b_frames'])) { console.error('이 렌더는 2초 닫힌 GOP 형식이 아니다(render.mjs osb-upload) — 통째로 렌더'); process.exit(1); }
+// ranges → whole GOPs, merged
+let R = spec.split(',').map(s => s.split('-').map(Number)).map(([a, b]) => [Math.max(0, Math.floor(a / GOP) * GOP), Math.min(Math.ceil(dur * FPS) / FPS, Math.ceil(b / GOP) * GOP)]).sort((p, q) => p[0] - q[0]);
+R = R.reduce((m, r) => { const l = m[m.length - 1]; if (l && r[0] <= l[1]) l[1] = Math.max(l[1], r[1]); else m.push([...r]); return m; }, []);
+const inR = t => R.some(([a, b]) => t > a - 1 && t < b + 1), total = R.reduce((s, [a, b]) => s + b - a, 0);
+console.log(`${film} ${ori}: ${R.map(([a, b]) => `${a}–${b}`).join(', ')} s → ${total.toFixed(0)} of ${dur.toFixed(0)} s (${(100 * total / dur).toFixed(1)} %)`);
+const h0 = srcHash(ctx(film), { v: 2 });   // the picture as it is NOW, before rendering (an edit made meanwhile is not stamped)
+const render = (...extra) => { const p = spawnSync(process.execPath, [join(MOT, 'render.mjs'), ori, '--page', page, '--workers', '6', ...extra], { stdio: 'inherit' }); if (p.status) { console.error('render.mjs 실패'); process.exit(1); } };
+
+// 1. outside the ranges, does the current code still draw what the old render shows?
+const pool = []; for (let t = 1; t < dur - 1; t += 1) if (!inR(t)) pool.push(t);
+const at = Array.from({ length: Math.min(NCHK, pool.length) }, (_, i) => pool[Math.floor((i + .5) * pool.length / Math.min(NCHK, pool.length))]);
+const grey = (f, ss) => execFileSync('ffmpeg', ['-v', 'error', ...(ss != null ? ['-ss', String(ss)] : []), '-i', f, '-frames:v', '1', '-vf', 'scale=270:-2:flags=area,format=gray', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 26 });
+const W = 270, H = ori === 'h' ? 152 : 480;
+const worst = (a, b) => { let m = 0, mx = 0, my = 0; for (let y = 0; y + 8 <= H; y += 8) for (let x = 0; x + 8 <= W; x += 8) { let s = 0;
+  for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) s += Math.abs(a[(y + j) * W + x + i] - b[(y + j) * W + x + i]); s /= 64; if (s > m) { m = s; mx = x; my = y; } } return [m, mx / W, my / H]; };
+if (at.length) {
+  render('--stills', at.join(','));
+  let bad = 0;
+  for (const t of at) { const png = join(OUT, `still-film-${ori}-${String(t).replace('.', '_')}.png`);
+    const [m, x, y] = worst(grey(png), grey(base, t)); rmSync(png, { force: true });
+    console.log(`  check ${t}s: worst block ${m.toFixed(1)}${m > TOL ? `  ✗ differs (${Math.round(x * 100)}% across, ${Math.round(y * 100)}% down)` : ''}`); if (m > TOL) bad++; }
+  if (bad) { console.error(`✗ ${bad}/${at.length} frames outside the ranges changed — the change is wider than the ranges: name them or render whole (film.mjs run ${film} picture)`); process.exit(1); }
+}
+if (DRY) { console.log('--dry: checked only'); process.exit(0); }
+
+// 2. render each range alone (render.mjs writes out/film-<ori>.mp4 — moved aside at once)
+const parts = [];
+for (const [a, b] of R) { render('--from', String(a), '--to', String(b)); const p = join(OUT, `${film}-${ori}-part-${a}-${b}.mp4`); renameSync(join(OUT, `film-${ori}.mp4`), p); parts.push([a, b, p]); }
+// 3. splice by stream copy: old GOPs before, the new part, old GOPs after …
+const list = join(OUT, `${film}-${ori}-splice.txt`), q = f => `file '${f.replace(/\\/g, '/')}'`, L = []; let t = 0;
+for (const [a, b, p] of parts) { if (a > t) L.push(q(base), `inpoint ${t}`, `outpoint ${a}`); L.push(q(p)); t = b; }
+if (t < dur - .01) L.push(q(base), `inpoint ${t}`);
+writeFileSync(list, L.join('\n') + '\n');
+const master = join(OUT, `film-${ori}.mp4`), tmp = master.replace(/\.mp4$/, '.splice.mp4');
+execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-map', '0:v', '-c', 'copy', '-metadata', 'comment=osb-upload', '-movflags', '+faststart', tmp]);
+const n = +probe(tmp, ['-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets']), want = Math.round(dur * FPS);
+if (Math.abs(n - want) > 1) { console.error(`✗ splice has ${n} frames, the film ${want} — not replacing anything`); process.exit(1); }
+renameSync(tmp, master); rmSync(list); parts.forEach(([, , p]) => rmSync(p));
+// 4. sound back on, and the stamp
+const s = spawnSync(process.execPath, [join(HERE, 'sound.mjs'), film, ori], { stdio: 'inherit' }); if (s.status) process.exit(s.status);
+writeFileSync(base + '.src.json', JSON.stringify({ hash: h0, v: 2, at: new Date().toISOString(), spliced: R, checked: at }) + '\n');
+console.log(`✓ ${base} — ${R.length} range(s) re-rendered, ${n} frames; next: frame-sheets.py ${film}${ori === 'h' ? ' --ori h' : ''} · upload-copy.mjs ${film} ${ori}`);

@@ -8,4 +8,5 @@
    관리자가 OK하면 관점 검수 MAJOR만 고치고 결과 JSON에 `frozen: { at, by: "관리자: …" }`, `resolved`(`"theology:<줄>": "어떻게"`), `deferred`를 적고 review-md 다시.
 4. 초안 페이지: `node motion/films/film.mjs run {film} review` → `motion/out/review/{film}.html`을 아티팩트로(처음은 새로 올리고 주소를 `artifact_url`에, 다음은 그 주소에). 1280·400 px 스크린숏으로 먼저 본다.
 5. 관리자·아내 의견은 받는 대로 `film.mjs feedback {film} "<누가>" "<한 말 그대로>"`, 반영하면 `film.mjs applied {film} <n> "<무엇을>"`, 다시 올릴 때 `film.mjs round {film} "<요약>"`.
+6. **그리기 전 이해 확인**(관리자 #189): `node motion/films/animatic.mjs {film}`(`film.mjs run {film} review`에 들어 있다) → `motion/out/{film}-animatic.mp4`(30 MB 안)를 관리자에게 보내고, 관리자·아내가 다 본 뒤 `core_question.q`에 자기 말로 답하게 한다. 그 말 그대로 `review.json` `animatic_check = { said, at, who }`. 답이 `core_question.answer`와 다르거나 헷갈린 줄을 말하면 원고를 고치고(피드백으로 기록) 다시 만든다 — 그리기에 들어간 뒤에 바뀌면 렌더·해설·받아쓰기를 다시 낸다.
 멈춤: 관리자와 아내가 컨펌하면 `node motion/films/film.mjs approve {film} review "관리자: …"`(승인한 원고가 저장되고, 이후 바뀌는 줄은 차수 기록이 있어야 통과한다).

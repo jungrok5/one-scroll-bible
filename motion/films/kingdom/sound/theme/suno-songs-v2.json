@@ -1,0 +1,127 @@
+{
+ "_about": "가사 v2 × 스타일 A2·C1 — 6번 생성, 12곡 (관리자 #174 「6개 만들어 다 들어 보자」, 2026-12-06). Pro v6, vocal_gender male, 60크레딧. 가사는 관점 검수와 작사가 검토를 거친 v2. 고른 곡은 stems → MR → 영상 윈도우·조용한 편곡으로 이어진다",
+ "model": "v6 (Pro)",
+ "vocal_gender": "male",
+ "calls": [
+  {
+   "idempotency_key": "kingdom-lyr3-A-20261206",
+   "lyrics": "lyrics-v2.md 가사안 3",
+   "title": "다시, 그 바다 (가사안 3 · 드라마 OST)",
+   "style": "modern korean drama OST ballad, warm breathy male vocal, intimate close-mic, soft piano and airy synth pad, subtle electronic beat enters at the chorus, wide cinematic strings lift the final chorus, 72 bpm, polished contemporary production, emotional build",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal",
+   "clips": [
+    {
+     "label": "3A-1",
+     "id": "03aa0c21-d9c7-443c-83a2-463793e0a821",
+     "url": "https://suno.com/song/03aa0c21-d9c7-443c-83a2-463793e0a821",
+     "sec": 218
+    },
+    {
+     "label": "3A-2",
+     "id": "0a35d8c6-79c5-4d6b-b552-ec3e851972a0",
+     "url": "https://suno.com/song/0a35d8c6-79c5-4d6b-b552-ec3e851972a0",
+     "sec": 218
+    }
+   ]
+  },
+  {
+   "idempotency_key": "kingdom-lyr3-C-20261206",
+   "lyrics": "lyrics-v2.md 가사안 3",
+   "title": "다시, 그 바다 (가사안 3 · 시네마틱 팝)",
+   "style": "cinematic alternative pop, deep warm male vocal, minimal piano, pulsing sub bass, atmospheric synth textures, light modern hi-hats in the chorus, anthemic final chorus with soaring strings, 70 bpm, dark and hopeful, film trailer feel",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop",
+   "clips": [
+    {
+     "label": "3C-1",
+     "id": "61e270b0-16d8-4e55-ba46-32574f8f6b28",
+     "url": "https://suno.com/song/61e270b0-16d8-4e55-ba46-32574f8f6b28",
+     "sec": 218.8
+    },
+    {
+     "label": "3C-2",
+     "id": "0288c9b4-23e1-4cc5-8dc4-b46b1c52003a",
+     "url": "https://suno.com/song/0288c9b4-23e1-4cc5-8dc4-b46b1c52003a",
+     "sec": 232
+    }
+   ]
+  },
+  {
+   "idempotency_key": "kingdom-lyr1-A-20261206",
+   "lyrics": "lyrics-v2.md 가사안 1",
+   "title": "빈손 (가사안 1 · 드라마 OST)",
+   "style": "modern korean drama OST ballad, warm breathy male vocal, intimate close-mic, soft piano and airy synth pad, subtle electronic beat enters at the chorus, wide cinematic strings lift the final chorus, 72 bpm, polished contemporary production, emotional build",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal",
+   "clips": [
+    {
+     "label": "1A-1",
+     "id": "a702a11d-d8cf-4357-aec6-3d534a1e4577",
+     "url": "https://suno.com/song/a702a11d-d8cf-4357-aec6-3d534a1e4577",
+     "sec": 212.4
+    },
+    {
+     "label": "1A-2",
+     "id": "1c01e277-4048-4d70-b43b-fe24256e7c82",
+     "url": "https://suno.com/song/1c01e277-4048-4d70-b43b-fe24256e7c82",
+     "sec": 232.04
+    }
+   ]
+  },
+  {
+   "idempotency_key": "kingdom-lyr1-C-20261206",
+   "lyrics": "lyrics-v2.md 가사안 1",
+   "title": "빈손 (가사안 1 · 시네마틱 팝)",
+   "style": "cinematic alternative pop, deep warm male vocal, minimal piano, pulsing sub bass, atmospheric synth textures, light modern hi-hats in the chorus, anthemic final chorus with soaring strings, 70 bpm, dark and hopeful, film trailer feel",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop",
+   "clips": [
+    {
+     "label": "1C-1",
+     "id": "d56aab62-07a9-4a8b-bcd4-ce1b8461f106",
+     "url": "https://suno.com/song/d56aab62-07a9-4a8b-bcd4-ce1b8461f106"
+    },
+    {
+     "label": "1C-2",
+     "id": "27438897-cbff-4fad-a88e-1bacdf94d13d",
+     "url": "https://suno.com/song/27438897-cbff-4fad-a88e-1bacdf94d13d"
+    }
+   ]
+  },
+  {
+   "idempotency_key": "kingdom-lyr2-A-20261206",
+   "lyrics": "lyrics-v2.md 가사안 2",
+   "title": "떠나 주세요, 주님 (가사안 2 · 드라마 OST)",
+   "style": "modern korean drama OST ballad, warm breathy male vocal, intimate close-mic, soft piano and airy synth pad, subtle electronic beat enters at the chorus, wide cinematic strings lift the final chorus, 72 bpm, polished contemporary production, emotional build",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal",
+   "clips": [
+    {
+     "label": "2A-1",
+     "id": "143f690f-7e20-4f31-a5b4-d68da8c07b03",
+     "url": "https://suno.com/song/143f690f-7e20-4f31-a5b4-d68da8c07b03"
+    },
+    {
+     "label": "2A-2",
+     "id": "008ad625-2cd6-48a6-b274-ab7f5befc383",
+     "url": "https://suno.com/song/008ad625-2cd6-48a6-b274-ab7f5befc383"
+    }
+   ]
+  },
+  {
+   "idempotency_key": "kingdom-lyr2-C-20261206",
+   "lyrics": "lyrics-v2.md 가사안 2",
+   "title": "떠나 주세요, 주님 (가사안 2 · 시네마틱 팝)",
+   "style": "cinematic alternative pop, deep warm male vocal, minimal piano, pulsing sub bass, atmospheric synth textures, light modern hi-hats in the chorus, anthemic final chorus with soaring strings, 70 bpm, dark and hopeful, film trailer feel",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop",
+   "clips": [
+    {
+     "label": "2C-1",
+     "id": "64d9c14f-50ca-4238-b2f3-4bbe9a0c588c",
+     "url": "https://suno.com/song/64d9c14f-50ca-4238-b2f3-4bbe9a0c588c"
+    },
+    {
+     "label": "2C-2",
+     "id": "c6b1e558-48cb-482f-9722-5e14327b777e",
+     "url": "https://suno.com/song/c6b1e558-48cb-482f-9722-5e14327b777e"
+    }
+   ]
+  }
+ ]
+}

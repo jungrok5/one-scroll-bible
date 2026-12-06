@@ -1,0 +1,28 @@
+{
+ "lyrics": "lyrics-v3.md",
+ "by": "#179 (관리자 2026-12-06 「지금 기준으로 가사 바꿔서 줘봐 들어볾게」)",
+ "style": "cinematic alternative pop, deep warm male vocal, minimal piano, pulsing sub bass, atmospheric synth textures, light modern hi-hats in the chorus, anthemic final chorus with soaring strings, 70 bpm, dark and hopeful, film trailer feel",
+ "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop",
+ "model": "v6",
+ "calls": [
+  {
+   "kind": "cover of 1C-2 (27438897-cbff-4fad-a88e-1bacdf94d13d)",
+   "audio_influence": 0.75,
+   "why": "고른 곡의 목소리·멜로디·소리를 지키면서 가사만 바꿈",
+   "clips": {
+    "3C-1": "f660883e-5304-42ab-96bf-98d856ac3f38",
+    "3C-2": "3c1a292d-f22c-4058-819e-79689e4160b8"
+   }
+  },
+  {
+   "kind": "new song, same style, vocal_gender male",
+   "why": "비교용 — 가사 구조(24줄)에 맞춰 새로 쓴 멜로디",
+   "clips": {
+    "3N-1": "9942c3a1-d983-4db1-9271-0341e61245e3",
+    "3N-2": "1ec57ec2-ed4c-47ea-a332-7685329fd6d4"
+   }
+  }
+ ],
+ "downloaded": false,
+ "pick": null
+}

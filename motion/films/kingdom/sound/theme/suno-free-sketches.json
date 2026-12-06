@@ -117,5 +117,82 @@
     ]
    }
   ]
+ },
+ "style_sketches": {
+  "_about": "스타일 시안 (관리자 #170 남성 목소리 · #171 「찬송가 느낌 말고 트렌디하게」, 2026-12-06) — Pro 결제 뒤 첫 생성(v6, 30크레딧). 가사는 여전히 임시 초안(관점 검수 전) — 방향 확인용, 최종 곡은 확정 가사로 새로 만든다",
+  "calls": [
+   {
+    "idempotency_key": "kingdom-trendy-A-kost-20261206",
+    "title": "그물을 버리고 (스타일 시안 A — 드라마 OST)",
+    "model": "v6 (Pro)",
+    "vocal_gender": "male",
+    "duration": 120,
+    "lyrics": "밤새 던진 그물에 / 빈손만 남았던 새벽 / 깊은 데로 가라는 / 그 한마디에 다시 던졌네 // 나 같은 죄인을 / 떠나지 않으신 왕 / 그물을 버리고 / 그 나라를 따라가네 // 닭이 울던 그 밤 / 등 돌린 나를 보시던 눈 / 숯불 앞 아침에 / 다시 내 이름 부르셨네 // 나라가 임하시오며 / 뜻이 이 땅에서도 / 그물을 버리고 / 그 나라를 따라가네",
+    "style": "modern korean drama OST ballad, warm breathy male vocal, intimate close-mic, soft piano and airy synth pad, subtle electronic beat enters at the chorus, wide cinematic strings lift the final chorus, 72 bpm, polished contemporary production, emotional build",
+    "negative_style": "hymn, church choir, gospel, organ, trot",
+    "clips": [
+     {
+      "label": "A1",
+      "id": "0efaf324-5e54-4265-b7c9-0acf52c415fe",
+      "url": "https://suno.com/song/0efaf324-5e54-4265-b7c9-0acf52c415fe",
+      "sec": 120
+     },
+     {
+      "label": "A2",
+      "id": "5e861127-6631-498c-8b0b-26a2c9aef6b6",
+      "url": "https://suno.com/song/5e861127-6631-498c-8b0b-26a2c9aef6b6",
+      "sec": 120
+     }
+    ]
+   },
+   {
+    "idempotency_key": "kingdom-trendy-B-indie-20261206",
+    "title": "그물을 버리고 (스타일 시안 B — 어쿠스틱 인디)",
+    "model": "v6 (Pro)",
+    "vocal_gender": "male",
+    "duration": 120,
+    "lyrics": "밤새 던진 그물에 / 빈손만 남았던 새벽 / 깊은 데로 가라는 / 그 한마디에 다시 던졌네 // 나 같은 죄인을 / 떠나지 않으신 왕 / 그물을 버리고 / 그 나라를 따라가네 // 닭이 울던 그 밤 / 등 돌린 나를 보시던 눈 / 숯불 앞 아침에 / 다시 내 이름 부르셨네 // 나라가 임하시오며 / 뜻이 이 땅에서도 / 그물을 버리고 / 그 나라를 따라가네",
+    "style": "modern indie pop ballad, fingerpicked acoustic guitar, airy warm male vocal with soft falsetto, ambient guitar swells, soft kick and finger snaps in the chorus, atmospheric reverb, 76 bpm, contemporary and intimate, emotional build",
+    "negative_style": "hymn, church choir, gospel, organ, trot",
+    "clips": [
+     {
+      "label": "B1",
+      "id": "1c825f23-9249-4001-b465-323c16592521",
+      "url": "https://suno.com/song/1c825f23-9249-4001-b465-323c16592521",
+      "sec": 120
+     },
+     {
+      "label": "B2",
+      "id": "50affde5-5dd7-48b2-8546-b48fb69a4a50",
+      "url": "https://suno.com/song/50affde5-5dd7-48b2-8546-b48fb69a4a50",
+      "sec": 120
+     }
+    ]
+   },
+   {
+    "idempotency_key": "kingdom-trendy-C-altpop-20261206",
+    "title": "그물을 버리고 (스타일 시안 C — 시네마틱 얼터너티브 팝)",
+    "model": "v6 (Pro)",
+    "vocal_gender": "male",
+    "duration": 120,
+    "lyrics": "밤새 던진 그물에 / 빈손만 남았던 새벽 / 깊은 데로 가라는 / 그 한마디에 다시 던졌네 // 나 같은 죄인을 / 떠나지 않으신 왕 / 그물을 버리고 / 그 나라를 따라가네 // 닭이 울던 그 밤 / 등 돌린 나를 보시던 눈 / 숯불 앞 아침에 / 다시 내 이름 부르셨네 // 나라가 임하시오며 / 뜻이 이 땅에서도 / 그물을 버리고 / 그 나라를 따라가네",
+    "style": "cinematic alternative pop, deep warm male vocal, minimal piano, pulsing sub bass, atmospheric synth textures, light modern hi-hats in the chorus, anthemic final chorus with soaring strings, 70 bpm, dark and hopeful, film trailer feel",
+    "negative_style": "hymn, church choir, gospel, organ, trot, EDM drop",
+    "clips": [
+     {
+      "label": "C1",
+      "id": "8829fa42-1945-4033-8e67-7fdd7ec777f7",
+      "url": "https://suno.com/song/8829fa42-1945-4033-8e67-7fdd7ec777f7",
+      "sec": 120
+     },
+     {
+      "label": "C2",
+      "id": "e39086ba-b93b-4f8f-a7fe-c8a02d054e47",
+      "url": "https://suno.com/song/e39086ba-b93b-4f8f-a7fe-c8a02d054e47",
+      "sec": 120
+     }
+    ]
+   }
+  ]
  }
 }

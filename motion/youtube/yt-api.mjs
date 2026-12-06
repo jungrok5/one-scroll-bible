@@ -119,6 +119,13 @@ if (cmd === 'whoami') {
   const subs28 = (m.rows || []).reduce((a, r) => a + r[2] - r[3], 0), need = 4000 - lf[2] / 60, needS = 1000 - +st.subscriberCount;
   console.log(`  pace, last 28 days: long-form ${h28.toFixed(0)} h · net subscribers ${subs28 >= 0 ? '+' : ''}${subs28}` +
     (need > 0 && h28 > 0 ? ` → 4,000 h in ~${Math.ceil(need / h28 * 4)} weeks` : '') + (needS > 0 && subs28 > 0 ? ` · 1,000 subs in ~${Math.ceil(needS / subs28 * 4)} weeks` : '') + ' (if the pace holds)');
+} else if (cmd === 'playlist-items') {
+  // playlist-items <playlistId>: list what a playlist holds, in order (title, privacy, video id) — read only, 1 unit per 50
+  const [pl] = rest; if (!pl) { console.log('usage: playlist-items <playlistId>'); process.exit(1); }
+  const p = (await api(`playlists?part=snippet,status&id=${pl}`)).items?.[0]; if (!p) { console.log(pl + ': not found'); process.exit(1); }
+  console.log(`${pl} "${p.snippet.title}" (${p.status.privacyStatus})`); let tokn = '', n = 0;
+  do { const j = await api(`playlistItems?part=snippet,contentDetails,status&maxResults=50&playlistId=${pl}${tokn ? '&pageToken=' + tokn : ''}`);
+    for (const it of j.items || []) console.log(`  ${++n}. ${it.contentDetails.videoId} · ${it.status?.privacyStatus || '?'} · ${it.snippet.title}`); tokn = j.nextPageToken || ''; } while (tokn);
 } else if (cmd === 'playlist-add') {
   // playlist-add <playlistId> <videoId…>: append videos in the given order (50 units each); skips ones already in it
   const [pl, ...ids] = rest; if (!pl || !ids.length) { console.log('usage: playlist-add <playlistId> <videoId…>'); process.exit(1); }

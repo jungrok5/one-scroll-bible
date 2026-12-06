@@ -723,6 +723,15 @@
    "source": "관리자 2026-12-05 #162 「kingdom」 \"첫 영상은 14분인데 21개 숏츠 나왔는데 이번은 어떻게 자르고 몇 개? 배경음악이랑도 상관있어\" → \"숏츠는 그렇게 해\""
   },
   {
+   "id": "main-film-playlist",
+   "stages": [
+    "publish"
+   ],
+   "rule": "한국어 채널의 본편(가로 해설 영상)은 공개할 때마다 재생목록 「해설 영상 모아 보기」(PLaTgTvGcbOng, 공개)에 오래된 것부터 차례로 넣는다: node motion/youtube/yt-api.mjs playlist-add PLaTgTvGcbOng <videoId> → playlist-items PLaTgTvGcbOng로 확인 → uploaded.json의 그 영상 항목 playlist에 기록. 쇼츠·세로판·음악판은 넣지 않는다. 2026-12-06 현재 3편: 14분 해설판 wrEYqvOU1O8 · 침묵의 400년 BWzpW2MVkCI · 그리스도 Yh_BdiO9qB4.",
+   "gate": "manual (playlist-items)",
+   "source": "관리자 2026-12-06 \"본편 영상 3개를 한국 유튜브 재생목록으로 따로 빼고 본편은 항상 여기에 추가하자\" (재생목록은 2026-10-31부터 있었음 — 규칙으로 고정)"
+  },
+  {
    "id": "credit-caps",
    "stages": [
     "sound",

@@ -1,0 +1,147 @@
+{
+ "_about": "「kingdom」 주제곡 — 관리자·아내가 고른 곡(#175, 2026-12-06). 구조는 Suno audio-analysis와 lyrics-alignment로 읽은 값(초). 영상의 음악 자리(W1–W5)와 조용한 편곡 29곳은 이 지도를 기준으로 짠다",
+ "title": "빈손",
+ "clip": "27438897-cbff-4fad-a88e-1bacdf94d13d",
+ "url": "https://suno.com/song/27438897-cbff-4fad-a88e-1bacdf94d13d",
+ "runner_up": "d56aab62-07a9-4a8b-bcd4-ce1b8461f106",
+ "lyrics": "lyrics-v2.md 가사안 1 「빈손」",
+ "model": "Suno v6 (Pro, 상업 이용 가능 플랜으로 생성)",
+ "duration_s": 203.16,
+ "bpm": 70,
+ "bar_s": 3.428,
+ "key": "B major",
+ "time_signature": 4,
+ "tags_heard": [
+  "pop",
+  "rock",
+  "breathy",
+  "belting",
+  "soft delivery",
+  "piano",
+  "backing vocals",
+  "future bass",
+  "epic",
+  "emotional",
+  "sad melancholic",
+  "uplifting"
+ ],
+ "sections": [
+  {
+   "name": "intro",
+   "start": 0,
+   "end": 16.6,
+   "note": "악기만 — 영상 시작(W1)에 쓰기 좋음"
+  },
+  {
+   "name": "verse1",
+   "start": 16.8,
+   "end": 29.5,
+   "first": "밤새 붙들고 버텼는데"
+  },
+  {
+   "name": "pre1",
+   "start": 30.7,
+   "end": 42.1,
+   "first": "말씀에 의지하여 그물을 내렸죠"
+  },
+  {
+   "name": "chorus1",
+   "start": 46.1,
+   "end": 69.3,
+   "first": "오늘도 빈손인가요"
+  },
+  {
+   "name": "interlude1",
+   "start": 69.3,
+   "end": 75.8,
+   "note": "악기만"
+  },
+  {
+   "name": "verse2",
+   "start": 75.8,
+   "end": 87.9,
+   "first": "죽는 데라도 간다더니"
+  },
+  {
+   "name": "pre2",
+   "start": 89,
+   "end": 100.1,
+   "first": "돌이켜 보시던 그 눈빛에"
+  },
+  {
+   "name": "chorus2",
+   "start": 101,
+   "end": 131.2,
+   "first": "오늘도 빈손인가요",
+   "note": "끝 「따라가요」의 「가」를 123.4→130.7 길게 끈다"
+  },
+  {
+   "name": "bridge",
+   "start": 131.2,
+   "end": 144.9,
+   "first": "숯불 피운 바닷가"
+  },
+  {
+   "name": "final_chorus",
+   "start": 147.2,
+   "end": 170.4,
+   "first": "오늘도 빈손인가요"
+  },
+  {
+   "name": "outro",
+   "start": 170.4,
+   "end": 203.16,
+   "note": "악기만 33 s — 영상 끝(W5, 25 s)에 맞음"
+  }
+ ],
+ "hum_line": {
+  "text": "오늘도 빈손인가요",
+  "at": [
+   46.1,
+   101,
+   147.2
+  ],
+  "note": "조용한 편곡에서 되풀이할 선율 — 후렴 첫 줄"
+ },
+ "listen_notes": [
+  "받아쓰기 정렬에 「텅 빈 배 위에」(57.8·112.7)와 「빈손인 죄인을」(159.4)이 두 번씩 잡힘 — 정렬기의 중복인지 실제로 두 번 부른 것인지 귀로 확인",
+  "분석 태그에 'male and female vocals'·backing vocals — 후렴에 받쳐 주는 목소리가 있을 수 있음(관리자·아내는 이 판을 골랐음)"
+ ],
+ "stems": {
+  "group": "stemgrp_aca14c30-ac05-4dea-aab7-01707be07c5a",
+  "mode": "twelve",
+  "cost_credits": 50,
+  "idempotency_key": "kingdom-theme-1C2-stems12-20261206",
+  "use": "나레이션 밑 = 드럼·베이스·퍼커션·신스 빼고 피아노·현악·기타 중심 / 음악 자리 W1–W5 = 보컬 뺀 전체 MR / 단독 업로드 = 원곡",
+  "status": "complete",
+  "take1": {
+   "vocals": "b6c17f40-0ecc-4844-872c-4017ba6990af",
+   "backing_vocals": "52f6df8e-6246-4d33-af8f-a15e130d14ab",
+   "drums": "94715361-474d-4263-b14e-d0dd1955831f",
+   "bass": "5220662c-85ff-40e1-b1af-a7a5011ddf78",
+   "guitar": "36f2c9be-c378-496f-b4e1-5a08ac6eeb4a",
+   "keyboard": "d791f94a-44d1-4f6e-9d45-c79be65cb3b0",
+   "percussion": "8f56197a-bfb0-44bd-ad93-431b0d397dbb",
+   "strings": "f6aca4a2-89e6-45d4-b029-fc6770284cc8",
+   "synth": "c2ae4880-3cbc-4904-9908-80a2769b18d8",
+   "fx": "809b2d27-8c3e-4f86-abd2-993c42ead473",
+   "brass": "fa8d1110-40e8-4e66-842b-d7063dcc9075",
+   "woodwinds": "422d17f4-e9cd-479b-b052-8755d36ac62e"
+  },
+  "take2": {
+   "vocals": "e01fddcf-8852-4ead-8ffa-7fdc465b7885",
+   "backing_vocals": "004b6a1a-3dd1-40a9-872f-010f916b631f",
+   "drums": "a66fc7ed-cd5b-45a2-bb0f-3ba46d09a37d",
+   "bass": "853183c0-4e32-4b79-be09-4e3effe25b4a",
+   "guitar": "bb33ae73-7632-49b0-a400-68ffb3eb5388",
+   "keyboard": "fb71ef28-116c-4368-bd6f-04eab9567cb5",
+   "percussion": "cc28967d-d67a-48e5-bf64-7a73e4584aba",
+   "strings": "c0ece750-7257-4b01-93fb-614e598b1fe6",
+   "synth": "c50b8b1e-60c8-4b57-a8c4-38d1e22596a9",
+   "fx": "bde87912-7614-4ad7-bbda-6da128cc700d",
+   "brass": "9059fff0-d2ae-4b4f-88dd-0d2873c131af",
+   "woodwinds": "ec4d1787-b0b1-4dfa-8375-a5ed47825031"
+  },
+  "download": "파일 하나마다 Suno 다운로드 크레딧 1개(2026-12-06 남은 27) — 관리자 허락 뒤에만"
+ }
+}

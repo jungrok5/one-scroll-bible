@@ -175,5 +175,47 @@
    "lufs": -15,
    "use": "단독 업로드 원곡"
   }
+ },
+ "quiet_covers": {
+  "_about": "나레이션 밑에서 주제 선율이 들리게 — 같은 곡을 악기가 멜로디를 연주하는 조용한 편곡(Suno cover, 30크레딧, 2026-12-06 관리자 「응 진행해줘」). 고른 것만 내려받는다(다운로드 크레딧)",
+  "calls": [
+   {
+    "key": "kingdom-binson-cover-piano-20261206",
+    "name": "피아노",
+    "audio_influence": 0.75,
+    "style": "instrumental solo piano cover, the vocal melody played clearly by the right hand, soft felt piano, intimate and quiet, sparse left hand, no drums, no bass, no synths, gentle dynamics, quiet under a spoken voice, film underscore, 70 bpm",
+    "negative_style": "vocals, singing, choir, drums, beat, synth, organ",
+    "clips": [
+     "0e5c17fd-c1b2-4c91-a151-0e17a802b329",
+     "d2491f13-4049-4270-8a96-1329dd440587"
+    ]
+   },
+   {
+    "key": "kingdom-binson-cover-cello-20261206",
+    "name": "첼로와 현악",
+    "audio_influence": 0.75,
+    "style": "instrumental cinematic string cover, solo cello sings the vocal melody, soft string ensemble pads underneath, warm and restrained, no drums, no bass guitar, no synths, quiet under a spoken voice, film underscore, 70 bpm",
+    "negative_style": "vocals, singing, choir, drums, beat, synth, organ",
+    "clips": [
+     "88c83d35-4ffe-4f91-a242-d68ffdc82daf",
+     "4a51b069-853b-4416-8cf0-273849f03a38"
+    ]
+   },
+   {
+    "key": "kingdom-binson-cover-ambient-20261206",
+    "name": "앰비언트",
+    "audio_influence": 0.7,
+    "style": "instrumental ambient cover, felt piano plays the vocal melody slowly with long space between phrases, soft warm pad and distant clean guitar swells, very sparse and airy, no drums, no bass, quiet under a spoken voice, film underscore, 70 bpm",
+    "negative_style": "vocals, singing, choir, drums, beat, organ",
+    "clips": [
+     "2f521784-f28e-4d74-9e5d-f9e64619a35a",
+     "1900768a-0374-44ba-9a1e-479c3180f35a"
+    ]
+   }
+  ]
+ },
+ "suno_downloads": {
+  "limit": "Pro 월 20곡(이월 없음, 연간 플랜도 매달 채워짐) — 같은 곡을 다시 받는 것은 차감 안 됨(2026-12-06 확인: 받은 곡은 confirm 없이 바로 ok). 악기별 트랙은 하나하나가 곡으로 셈",
+  "never": "녹음·스트림 리핑으로 파일을 얻는 것은 Suno 약관 위반(공식 다운로드 경로만) — 절대 하지 않음"
  }
 }

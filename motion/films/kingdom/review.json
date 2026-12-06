@@ -2688,29 +2688,37 @@
    "at": "2026-12-06 15:35 KST",
    "who": "관리자(전달)",
    "said": "일단 남성 목소리가 덜 AI 같단 피드백이 있음 (Suno 목소리 시안 6곡 중)",
-   "status": "open",
-   "round": 7
+   "status": "applied",
+   "round": 7,
+   "applied": "남성 목소리로 확정(vocal_gender male)",
+   "applied_at": "2026-12-06 17:29 KST"
   },
   {
    "at": "2026-12-06 15:38 KST",
    "who": "관리자",
    "said": "노래가 영상이랑도 어울려야겠지만 너무 찬송가 느낌 말고 요즘 트렌디한 느낌도 있으면 좋겠음. 영상이랑도 안 어울리고, 앨범으로도 애매하게 할 필요 없음",
-   "status": "open",
-   "round": 7
+   "status": "applied",
+   "round": 7,
+   "applied": "찬송가 느낌 빼고(negative_style) 드라마 OST·시네마틱 팝으로 — theme-song-method 규칙",
+   "applied_at": "2026-12-06 17:29 KST"
   },
   {
    "at": "2026-12-06 15:43 KST",
    "who": "관리자",
    "said": "Suno Pro 결제함. 노래는 단독(독창)이면 좋겠음. 요즘 머무르의 「꿈꾸던 어른이 되었나요」 AI 노래처럼 트렌디한 느낌",
-   "status": "open",
-   "round": 7
+   "status": "applied",
+   "round": 7,
+   "applied": "남성 독창 록 발라드 시안 D·E → 가사 v2로 A·C 스타일 12곡, 「빈손」 1C-2 선택",
+   "applied_at": "2026-12-06 17:29 KST"
   },
   {
    "at": "2026-12-06 16:24 KST",
    "who": "관리자",
    "said": "A 2번(A2)과 C 1번(C1) 둘이 제일 마음에 듦. 가사는 요즘 말·질문 한 줄 방향으로, 몇 가지 버전으로 — 베드로의 그 마음은 우리 모두 공감하는 마음",
-   "status": "open",
-   "round": 7
+   "status": "applied",
+   "round": 7,
+   "applied": "가사안 v1→v2(관점 검수·작사가 검토 반영) 3가지 — lyrics-v2.md",
+   "applied_at": "2026-12-06 17:29 KST"
   },
   {
    "at": "2026-12-06 16:48 KST",
@@ -2720,6 +2728,15 @@
    "round": 7,
    "applied": "가사 v2 3가지 × 스타일 A2·C1 = 6번 생성, 12곡 — sound/theme/suno-songs-v2.json",
    "applied_at": "2026-12-06 16:51 KST"
+  },
+  {
+   "at": "2026-12-06 17:26 KST",
+   "who": "아내(관리자 전달)",
+   "said": "가사안 1 시네마틱 2번(1C-2)이 1위, 1번(1C-1)이 2위 — 흥얼흥얼 따라 부를 수 있는 멜로디고 기억에 남고, AI 특유의 설명하려는 듯한 주절주절한 가사가 없어서 마음에 듦",
+   "status": "applied",
+   "round": 7,
+   "applied": "주제곡 = 가사안 1 「빈손」 × 시네마틱 팝 1C-2(2위 1C-1) — suno-songs-v2.json pick, 노래 만드는 법을 rules.json theme-song-method로 고정",
+   "applied_at": "2026-12-06 17:29 KST"
   }
  ],
  "process_changes": [

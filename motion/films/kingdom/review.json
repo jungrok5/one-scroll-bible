@@ -2760,8 +2760,10 @@
    "at": "2026-12-06 21:16 KST",
    "who": "관리자",
    "said": "19분에 전부 이 노래만 들어가는 거야? 계획이 뭐지? / 물으니까 계획이 나온 건가, 처음 계획은 뭐였지? → 원래 계획(부마다 악기)대로 새 편곡 4가지 만들어. 나중에 가사만 바꿀 수도 있어?",
-   "status": "open",
-   "round": 7
+   "status": "applied",
+   "round": 7,
+   "applied": "원래 계획대로 부별 편곡 — 목관·호른·허밍 합창·관현악 새로 만들고 피아노 포함 take 1 다섯 곡 내려받음(theme-song.json parts_plan), 규칙 ost-theme-first에 계획표 대조, 내려받기는 suno-fetch.mjs로",
+   "applied_at": "2026-12-06 21:24 KST"
   }
  ],
  "process_changes": [

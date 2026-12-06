@@ -142,6 +142,38 @@
    "brass": "9059fff0-d2ae-4b4f-88dd-0d2873c131af",
    "woodwinds": "ec4d1787-b0b1-4dfa-8375-a5ed47825031"
   },
-  "download": "파일 하나마다 Suno 다운로드 크레딧 1개(2026-12-06 남은 27) — 관리자 허락 뒤에만"
+  "download": "2026-12-06 관리자 허락(「응 진행해」) — 원곡+take1 12개 = 13개 wav 내려받음(다운로드 크레딧 27→14). 작업용 wav는 motion/out/kingdom/theme/(커밋 안 함), 보관용 mp3는 sound/theme/audio/",
+  "measured": {
+   "note": "mean volume dB — brass −73·woodwinds −74는 거의 무음이라 보관 안 함. 10개 합은 원곡보다 약 2 dB 큼(원곡은 마스터링·리미터)",
+   "vocals": -22,
+   "backing_vocals": -26.5,
+   "drums": -22.6,
+   "bass": -25.6,
+   "guitar": -36.6,
+   "keyboard": -31.6,
+   "strings": -37.5,
+   "synth": -30.1,
+   "percussion": -35,
+   "fx": -40
+  }
+ },
+ "mixes": {
+  "mr_full": {
+   "file": "audio/binson-mr-full.mp3",
+   "of": "drums+bass+guitar+keyboard+strings+synth+percussion+fx (목소리 둘 다 뺌)",
+   "lufs": -15.4,
+   "use": "음악 자리 W1–W5"
+  },
+  "bed_soft": {
+   "file": "audio/binson-bed-soft.mp3",
+   "of": "guitar+keyboard+strings+synth (드럼·베이스·퍼커션·fx 뺌)",
+   "lufs": -20.6,
+   "use": "나레이션 밑 — 다시 덕킹해서 깐다"
+  },
+  "song": {
+   "file": "audio/binson-song.mp3",
+   "lufs": -15,
+   "use": "단독 업로드 원곡"
+  }
  }
 }

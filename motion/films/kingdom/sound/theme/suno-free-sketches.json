@@ -10,8 +10,18 @@
    "instrumental": true,
    "style": "cinematic film score main theme, instrumental, no drums, no synths, solo cello lead melody, warm string orchestra, slow 60 bpm, D minor rising to F major, one simple memorable six-note melody that returns and grows, humble fisherman at dawn on a lake, tender, hopeful, one emotional swell then quiet resolve, acoustic orchestral, warm hall reverb",
    "clips": [
-    { "label": "S1", "id": "84820535-9b11-4a08-88ba-48467c2aba64", "url": "https://suno.com/song/84820535-9b11-4a08-88ba-48467c2aba64", "sec": 179.84 },
-    { "label": "S2", "id": "1ada3218-c80d-44c7-a9a6-a3cf070e6c5a", "url": "https://suno.com/song/1ada3218-c80d-44c7-a9a6-a3cf070e6c5a", "sec": 179.56 }
+    {
+     "label": "S1",
+     "id": "84820535-9b11-4a08-88ba-48467c2aba64",
+     "url": "https://suno.com/song/84820535-9b11-4a08-88ba-48467c2aba64",
+     "sec": 179.84
+    },
+    {
+     "label": "S2",
+     "id": "1ada3218-c80d-44c7-a9a6-a3cf070e6c5a",
+     "url": "https://suno.com/song/1ada3218-c80d-44c7-a9a6-a3cf070e6c5a",
+     "sec": 179.56
+    }
    ]
   },
   {
@@ -21,10 +31,91 @@
    "instrumental": true,
    "style": "emotional film soundtrack main theme, instrumental, no drums, no synths, felt piano opens alone, then breathy wooden ney flute and solo cello share one simple memorable six-note melody, ancient Near Eastern modal color, warm strings swell once, slow 64 bpm, D minor toward F major, intimate, longing then hopeful, ends quietly on solo piano, acoustic, warm hall",
    "clips": [
-    { "label": "S3", "id": "7d20f092-c510-49ae-8886-5a8b6984297d", "url": "https://suno.com/song/7d20f092-c510-49ae-8886-5a8b6984297d", "sec": 179.84 },
-    { "label": "S4", "id": "6057c235-c6c9-460d-8422-cdbc7abf59e7", "url": "https://suno.com/song/6057c235-c6c9-460d-8422-cdbc7abf59e7", "sec": 179.56 }
+    {
+     "label": "S3",
+     "id": "7d20f092-c510-49ae-8886-5a8b6984297d",
+     "url": "https://suno.com/song/7d20f092-c510-49ae-8886-5a8b6984297d",
+     "sec": 179.84
+    },
+    {
+     "label": "S4",
+     "id": "6057c235-c6c9-460d-8422-cdbc7abf59e7",
+     "url": "https://suno.com/song/6057c235-c6c9-460d-8422-cdbc7abf59e7",
+     "sec": 179.56
+    }
    ]
   }
  ],
- "notes": "첫 시도(negative_style 포함)는 무료 플랜에 없는 기능이라 거절됨(크레딧 안 씀). 비교 대상: ElevenLabs 시안 PT-A-cello.mp3(24초, 선택됨)."
+ "notes": "첫 시도(negative_style 포함)는 무료 플랜에 없는 기능이라 거절됨(크레딧 안 씀). 비교 대상: ElevenLabs 시안 PT-A-cello.mp3(24초, 선택됨).",
+ "voice_sketches": {
+  "_about": "목소리 시안 (관리자 #169 「무료에서 목소리들 느낄 수 있게」, 2026-12-06) — 가사는 임시 초안(관점 검수 전), 무료 결과물은 비교용, 영상에 쓰지 않음. 무료 플랜은 vocal_gender를 못 써서 목소리는 style 글로 지정",
+  "calls": [
+   {
+    "idempotency_key": "kingdom-voice-male-20261206",
+    "title": "그물을 버리고 (목소리 시안 — 남성)",
+    "model": "v6-mini (무료)",
+    "duration": 120,
+    "lyrics": "밤새 던진 그물에 / 빈손만 남았던 새벽 / 깊은 데로 가라는 / 그 한마디에 다시 던졌네 // 나 같은 죄인을 / 떠나지 않으신 왕 / 그물을 버리고 / 그 나라를 따라가네 // 닭이 울던 그 밤 / 등 돌린 나를 보시던 눈 / 숯불 앞 아침에 / 다시 내 이름 부르셨네 // 나라가 임하시오며 / 뜻이 이 땅에서도 / 그물을 버리고 / 그 나라를 따라가네",
+    "style": "korean cinematic ballad, film OST theme song, warm mature male vocal, gentle and sincere, solo cello and soft piano intro, warm strings build, slow 64 bpm, D minor to F major, no drums, no synths, emotional but restrained",
+    "clips": [
+     {
+      "label": "V1",
+      "id": "6a271e1c-bf08-4b4d-b4d7-d15fe83b6bdd",
+      "url": "https://suno.com/song/6a271e1c-bf08-4b4d-b4d7-d15fe83b6bdd",
+      "sec": 120
+     },
+     {
+      "label": "V2",
+      "id": "ae8558b7-a15a-46e9-b493-204f39e1bf0d",
+      "url": "https://suno.com/song/ae8558b7-a15a-46e9-b493-204f39e1bf0d",
+      "sec": 120
+     }
+    ]
+   },
+   {
+    "idempotency_key": "kingdom-voice-female-20261206",
+    "title": "그물을 버리고 (목소리 시안 — 여성)",
+    "model": "v6-mini (무료)",
+    "duration": 120,
+    "lyrics": "밤새 던진 그물에 / 빈손만 남았던 새벽 / 깊은 데로 가라는 / 그 한마디에 다시 던졌네 // 나 같은 죄인을 / 떠나지 않으신 왕 / 그물을 버리고 / 그 나라를 따라가네 // 닭이 울던 그 밤 / 등 돌린 나를 보시던 눈 / 숯불 앞 아침에 / 다시 내 이름 부르셨네 // 나라가 임하시오며 / 뜻이 이 땅에서도 / 그물을 버리고 / 그 나라를 따라가네",
+    "style": "korean cinematic ballad, film OST theme song, warm gentle female vocal, clear and tender, solo cello and soft piano intro, warm strings build, slow 64 bpm, D minor to F major, no drums, no synths, emotional but restrained",
+    "clips": [
+     {
+      "label": "V3",
+      "id": "a2c5a6aa-74fe-48ad-a6fb-9e5c7117c7f0",
+      "url": "https://suno.com/song/a2c5a6aa-74fe-48ad-a6fb-9e5c7117c7f0",
+      "sec": 120
+     },
+     {
+      "label": "V4",
+      "id": "3d0b9243-d388-4fdf-b807-6056991b4c49",
+      "url": "https://suno.com/song/3d0b9243-d388-4fdf-b807-6056991b4c49",
+      "sec": 120
+     }
+    ]
+   },
+   {
+    "idempotency_key": "kingdom-voice-choir-20261206-b",
+    "title": "그물을 버리고 (목소리 시안 — 독창과 합창)",
+    "model": "v6-mini (무료)",
+    "duration": 120,
+    "lyrics": "밤새 던진 그물에 / 빈손만 남았던 새벽 / 깊은 데로 가라는 / 그 한마디에 다시 던졌네 // 나 같은 죄인을 / 떠나지 않으신 왕 / 그물을 버리고 / 그 나라를 따라가네 // 닭이 울던 그 밤 / 등 돌린 나를 보시던 눈 / 숯불 앞 아침에 / 다시 내 이름 부르셨네 // 나라가 임하시오며 / 뜻이 이 땅에서도 / 그물을 버리고 / 그 나라를 따라가네",
+    "style": "korean sacred cinematic hymn, film OST theme song, verses sung by a warm male solo voice, chorus answered by a soft mixed choir, solo cello and piano, warm strings swell in the last chorus, slow 64 bpm, D minor to F major, no drums, no synths, reverent hall reverb",
+    "clips": [
+     {
+      "label": "V5",
+      "id": "0456a229-c7bf-4e45-bcbb-8822e3bdecb9",
+      "url": "https://suno.com/song/0456a229-c7bf-4e45-bcbb-8822e3bdecb9",
+      "sec": 120
+     },
+     {
+      "label": "V6",
+      "id": "849ebf71-2fb9-41c1-a85f-2fa8f887b587",
+      "url": "https://suno.com/song/849ebf71-2fb9-41c1-a85f-2fa8f887b587",
+      "sec": 120
+     }
+    ]
+   }
+  ]
+ }
 }

@@ -217,9 +217,19 @@
    "theme": "fragment (예외 — 영상에서 가장 깊은 고요; 주제 전체는 바로 뒤 W2)",
    "short": "C2",
    "family": "거의 맨소리 — 첼로 조각(sul tasto)·콘트라베이스 지속음, 효과음(숯불·닭·발소리)이 앞; W2에서만 첼로 혼자 주제 전체",
-   "prompt": "Instrumental only. One continuous 45-second cinematic film-score cue, continuing a piece already in progress, never stopping or restarting. The film's theme: one simple, memorable six-note melody that rises gently and falls back home, slow tempo around 60 BPM, D minor toward F major — the same theme the solo cello sang at the main title. Almost bare: fragments of cello played sul tasto and a contrabass drone, long silences between phrases. The deepest quiet of the film: a held contrabass note and a single cello fragment, nearly silence. Quiet enough to sit under a spoken voice. Soft and warm, never harsh, no drums, no synths, recorded in a warm hall.",
+   "prompt": "Instrumental only. One continuous 45-second cinematic film-score cue. The film's theme: one simple, memorable six-note melody that rises gently and falls back home, slow tempo around 60 BPM, D minor — the same theme the solo cello sang at the main title. Almost bare, night by a charcoal fire: a contrabass drone and a few cello fragments played sul tasto, long silences between them, growing tense and thin. At about 21 seconds the music stops dead, as if cut — complete silence for about 3 seconds. From about 24 seconds only a very low held contrabass breath, barely audible, nearly silence, with no melody at all, until about 40 seconds; then it fades to nothing. Never harsh, no drums, no synths, recorded in a warm hall.",
    "takes": 2,
-   "cost": 1347
+   "cost": 1347,
+   "edit": {
+    "stop_at": 648.17,
+    "why": "닭 울음(X113, 그림은 한 프레임에 마당 소리가 끊김)과 같은 순간 — 생성이 21초를 정확히 못 지키면 그 시각에 0.05초로 끊고(sound-edit) 650.6(Q114 돌이켜 보심)부터 낮은 숨만 다시 넣는다",
+    "deepest_quiet": [
+     650.6,
+     666.6
+    ],
+    "floor_db": -45,
+    "source": "plan-shorts-music K15 NS3a·NS3b(#164) — 지금 Suno 판 섞기에는 빠져 있었다(ducks 0, 첼로 편곡이 −12 dB로 계속 흐름)"
+   }
   },
   {
    "id": "W2",
@@ -230,9 +240,10 @@
    "theme": "motif",
    "short": null,
    "family": null,
-   "prompt": "Instrumental only. One continuous 28-second cinematic film-score cue, continuing a piece already in progress, never stopping or restarting. The film's theme: one simple, memorable six-note melody that rises gently and falls back home, slow tempo around 60 BPM, D minor toward F major — the same theme the solo cello sang at the main title. Almost bare: fragments of cello played sul tasto and a contrabass drone, long silences between phrases. Music in front, no voice: after weeping, the full theme on a lone cello sul tasto, unbearably tender; resolves. No voice over this passage — the music leads. Soft and warm, never harsh, no drums, no synths, recorded in a warm hall.",
+   "prompt": "Instrumental only. One continuous 28-second cinematic film-score cue, a lament. The film's theme: one simple, memorable six-note melody that rises gently and falls back home, slow tempo around 60 BPM, D minor — the same theme the solo cello sang at the main title. After a long silence a lone cello, played sul tasto and very softly, sings the whole theme once from beginning to end, slowly, with breaths between the phrases so that quiet sobbing can be heard in the gaps — tender and unbearably sad, never swelling, no other instruments except a faint low string drone entering in the last 8 seconds. It ends on the home note and fades into darkness. No voice over this passage. Never harsh, no drums, no synths, recorded in a warm hall.",
    "takes": 2,
-   "cost": 840
+   "cost": 840,
+   "note": "통곡(Q115 666.6) — 금빛 「심히 통곡하니라」(667.82) 뒤 첼로 혼자 주제 전체, 흐느낌 효과음(672.75·675.95·679.35·682.95) 사이로 들리게: 큰 고조 아님(plan-shorts-music W2 \"애가\"). 지금 Suno 판은 W2 −6.6 dB로 흐느낌 위에 크게 깔려 있었다"
   },
   {
    "id": "K17b",

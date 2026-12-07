@@ -1455,11 +1455,15 @@
    "kind": "act",
    "p": "n",
    "what": "ROOST bw-rooster-p1: S3b: the guards lower their torches and go out (torch flutter, steps)",
-   "sound": {
-    "new": {
-     "id": "G03",
-     "dur": 1.8,
-     "prompt": "Guards lowering their burning torches and walking out of a stone courtyard at night: torch flames fluttering and a few footsteps on stone fading"
+   "sound": null,
+   "dropped": {
+    "why": "관리자 #197 ⑥ 가장 깊은 고요는 소리 셋만 — 바람·숯불·횃불은 뺀다(score-talk/2-joint.md)",
+    "sound": {
+     "new": {
+      "id": "G03",
+      "dur": 1.8,
+      "prompt": "Guards lowering their burning torches and walking out of a stone courtyard at night: torch flames fluttering and a few footsteps on stone fading"
+     }
     }
    }
   },
@@ -1475,6 +1479,18 @@
      "dur": 1.2,
      "prompt": "A man flinching at night: a sharp short intake of breath and a small cloak rustle, close"
     }
+   }
+  },
+  {
+   "t": 662.4,
+   "len": 2.75,
+   "kind": "act",
+   "p": "m",
+   "what": "#197 ⑥ 가장 깊은 고요의 셋째 소리 — 기억의 목소리: N141 「네가 세 번 나를 모른다고 할 것이라고」 메아리(연출안 bw-rooster-p1), 해설 테이크에서 잘라 울림",
+   "sound": {
+    "file": "motion/films/kingdom/sound/audio/MEM141.mp3",
+    "soft": 1,
+    "lead": 0
    }
   },
   {
@@ -1776,7 +1792,7 @@
   },
   {
    "t": 789.04,
-   "len": 1.2,
+   "len": 0.65,
    "kind": "gold",
    "p": "n",
    "what": "gold word 「위로부터 아래까지」 of Q14a"
@@ -1932,7 +1948,7 @@
   },
   {
    "t": 923.65,
-   "len": 1.15,
+   "len": 0.7,
    "kind": "gold",
    "p": "m",
    "what": "gold word 「숯불」 of Q117"
@@ -2086,7 +2102,7 @@
   },
   {
    "t": 1027.4,
-   "len": 1.15,
+   "len": 0.7,
    "kind": "gold",
    "p": "m",
    "what": "gold word 「땅 끝까지」 of Q6a"
@@ -2226,7 +2242,19 @@
    }
   },
   {
-   "t": 1063.53,
+   "t": 1066,
+   "len": 0.9,
+   "kind": "line",
+   "p": "m",
+   "what": "__LampScrollEnd: penScene: the written line wakes to gold right → left (a burst where it starts, 9.3–9.6)",
+   "sound": {
+    "file": "motion/pilot/audio/kingdom__s2.mp3",
+    "len": 1.2,
+    "lp": 5000
+   }
+  },
+  {
+   "t": 1070.03,
    "len": 0.3,
    "kind": "flash",
    "p": "n",
@@ -2236,18 +2264,6 @@
     "lead": 0.6,
     "len": 1.4,
     "soft": 1,
-    "lp": 5000
-   }
-  },
-  {
-   "t": 1066,
-   "len": 0.9,
-   "kind": "line",
-   "p": "m",
-   "what": "__LampScrollEnd: penScene: the written line wakes to gold right → left (a burst where it starts, 9.3–9.6)",
-   "sound": {
-    "file": "motion/pilot/audio/kingdom__s2.mp3",
-    "len": 1.2,
     "lp": 5000
    }
   },
@@ -2426,7 +2442,7 @@
   },
   {
    "t": 1160.12,
-   "len": 1.15,
+   "len": 1.1,
    "kind": "gold",
    "p": "m",
    "what": "gold word 「나라가 임하시오며」 of Q2"
@@ -3832,7 +3848,7 @@
  "beds": [
   {
    "id": "B1",
-   "t": 794.9,
+   "t": 796.4,
    "len": 2.6,
    "kind": "bed",
    "p": "n",
@@ -3844,6 +3860,23 @@
     "fout": 0.5,
     "lead": 0,
     "soft": 1
+   }
+  },
+  {
+   "id": "B2",
+   "t": 648.2,
+   "len": 26.3,
+   "kind": "bed",
+   "p": "n",
+   "what": "#197 ⑥ 가장 깊은 고요(648.2–674.5 음악 0)의 바닥 — 낮은 공기(실내 울림) −45 dB, 그 밑으로 꺼뜨리지 않음",
+   "sound": {
+    "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
+    "len": 26.3,
+    "fin": 1.5,
+    "fout": 2,
+    "lead": 0,
+    "soft": 1,
+    "db": -21.7
    }
   }
  ],

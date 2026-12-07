@@ -4554,6 +4554,1006 @@
     "Xsk2f0zUxb5q1NGHH60K"
    ],
    "name": "I04"
+  },
+  {
+   "use": "toolu_01FAqiCYpKK9oREKwKJ9UiCQ",
+   "time": "2026-12-07T03:02:16.836Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "W1 제목 (PT-A 참조)",
+   "prompt": "Instrumental only. One continuous 22-second cinematic film-score cue, continuing a piece already in progress, never stopping or restarting. The film's theme: one simple, memorable six-note melody that rises gently and falls back home, slow tempo around 60 BPM, D minor toward F major — the same theme the solo cello sang at the main title. A solo cello carries the theme over a very soft low string drone, with a harp like light on water. Music in front, no voice: the theme blooms in full with warm strings under the main title — a blossoming, not a big climax; resolves near the end. No voice over this passage — the music leads. Soft and warm, never harsh, no drums, no synths, recorded in a warm hall.",
+   "params": {
+    "connect_from": [
+     "M1uW8KSIHdnKn0gWynBY"
+    ],
+    "duration_seconds": 22,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "why": "",
+   "node": "mMiwA6y896EeBgq6aIoz",
+   "sessions": [
+    "SFX2Vgcpb2pg528Y7EVA",
+    "b0NG7BybYB5qEYGGGvN5",
+    "enn5JHw3pVwlifjwi0Ct",
+    "9LwLgFA1Hm3GTQ6eCrSM",
+    "jZcYl5aHH67lOT1d8YlD"
+   ]
+  },
+  {
+   "use": "toolu_01UQJtWFcfmpHxqBpoCCEY1H",
+   "time": "2026-12-07T03:02:16.856Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "K04 2부 (PT-A 참조)",
+   "prompt": "Instrumental only. One continuous 50-second cinematic film-score cue, continuing a piece already in progress, never stopping or restarting. The film's theme: one simple, memorable six-note melody that rises gently and falls back home, slow tempo around 60 BPM, D minor toward F major — the same theme the solo cello sang at the main title. Bright and gentle, in F major: alto flute and clarinet carry the melody, celesta and harp harmonics like glass, light string pizzicato. The first 7 seconds are a soft bed without melody under a chapter title; at about two thirds the colour turns to minor as the world aches, then resolves back to major. Quiet enough to sit under a spoken voice. Within the cue the whole melody is heard once from beginning to end, and it ends resolved on the home chord. Soft and warm, never harsh, no drums, no synths, recorded in a warm hall.",
+   "params": {
+    "connect_from": [
+     "M1uW8KSIHdnKn0gWynBY"
+    ],
+    "duration_seconds": 50.4,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "why": "",
+   "node": "rOEnNhEW1Fh9w9JcYYdA",
+   "sessions": [
+    "EQvimsomyBQP2TgxEC06",
+    "iLBF7bdDiuPHoQfpnjJ3",
+    "50rCvuoRuFfd0PYtSL5C",
+    "xYPgJkAE77vPdROBwphD"
+   ]
+  },
+  {
+   "use": "toolu_01NqRXnsYBEipQjT4fF2T2MD",
+   "time": "2026-12-07T11:05:22.597Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K01b",
+   "prompt": "Dawn over a still lake, a held breath of music: very soft open fifths on low divided strings and a few harp harmonics glinting like the first light running across the water. At about 1 second the harmony slowly opens from D to a luminous F major with a raised fourth, then simply holds, unmoving, with no melody at all. At about 9 seconds everything thins to a single low D on a cello, left hanging, waiting for a theme to begin. Free tempo, no pulse. No drums, no synths, no piano.",
+   "params": {
+    "duration_seconds": 16.5,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "l5PvWRGulOiKCgflgQtl",
+   "sessions": [
+    "HCGqvr5ArKKQ6ntp3Y0m",
+    "MiErX2ACLUYfebqrIlXu"
+   ],
+   "name": "v2 K01b"
+  },
+  {
+   "use": "toolu_01XsDUjJPUpocFF9S8dnuN1o",
+   "time": "2026-12-07T11:05:25.148Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K02",
+   "prompt": "High, distant and thin: violins in harmonics and a soft celesta far above, like a single point of light in the clouds that cannot be reached, D dorian, no pulse. At about 10 seconds the sound comes down, slowly, through the violas into warm low cellos, as if that light were settling onto village roofs and fields; the harmony opens and settles low. It ends on a quiet low D chord, fading at about 16 seconds. No drums, no synths.",
+   "params": {
+    "duration_seconds": 21,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "ICwS0MKrOu8hj7zxzpIS",
+   "sessions": [
+    "bbV4RPHdxjOYoKxYhQXM",
+    "Fq83JObaZpBFmpk5jAoZ"
+   ],
+   "name": "v2 K02"
+  },
+  {
+   "use": "toolu_01M1QYGQgmJkeZtTJA1EBrCp",
+   "time": "2026-12-07T11:05:27.649Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K02d",
+   "prompt": "A solo cello alone, close and small, on a violet dawn lake: one short tender phrase that rises and turns back toward home but does not arrive, as if introducing a single fisherman in his boat; underneath only a faint bowed contrabass harmonic like lapping water. Around 60 BPM, D minor. At about 9 seconds the cello repeats its opening notes a little closer and stops on an unresolved note. No other instruments, no drums.",
+   "params": {
+    "duration_seconds": 17.2,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "StN426xsZzo9IkLW4gky",
+   "sessions": [
+    "V5O1IJgltYAlzfnCWt8o",
+    "dEMN0DvK8k7bPAv0Ow9R"
+   ],
+   "name": "v2 K02d"
+  },
+  {
+   "use": "toolu_01XNyfvBTXprYwkNGhv66vvF",
+   "time": "2026-12-07T11:05:30.397Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K03a",
+   "prompt": "Almost nothing at first: a faint low string drone and single harp notes like drops falling from an empty net in the grey before dawn, D dorian. At about 8 seconds a slow pulse begins, as if a hand pointed toward deep water. At about 14 seconds it bursts into motion under the water: rapid shimmering harp and pizzicato strings in running sixteenths, violins flashing like a shoal of silver fish, 96 BPM, growing until the net seems to tear. At about 19 seconds everything stops dead, as if cut. No drums, no synths, no brass.",
+   "params": {
+    "duration_seconds": 23.6,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "34ppC7VQ3BdXm3A3EQD9",
+   "sessions": [
+    "CL5Gljmi7yq3IW1r0rlA",
+    "BRX1A8pjQyAEm399MZG5"
+   ],
+   "name": "v2 K03a"
+  },
+  {
+   "use": "toolu_011AUP4KMjkMqR5u3Vrkgdcu",
+   "time": "2026-12-07T11:05:33.399Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K03b",
+   "prompt": "After a sudden stillness, near silence on a dark morning lake: only a very low sustained cello note and the faint breath of strings, D minor, for about 13 seconds. At about 13 seconds, one second of complete silence. Then one warm, low major chord on the strings, like someone who did not go away; it holds gently, without melody. At about 24 seconds a solo cello begins to walk forward with a simple rising phrase over pizzicato basses, 63 BPM, like men setting off along a shore road. At about 30 seconds it comes home to a soft, resolved F major chord, then fades to a quiet low hum by the end. No drums, no synths.",
+   "params": {
+    "duration_seconds": 37.4,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "YomLxkwXZWzWygIkjxQN",
+   "sessions": [
+    "ePqEpu4yPSNsLSqyH891",
+    "S5sDAg8jqDGa2nbTMkn1"
+   ],
+   "name": "v2 K03b"
+  },
+  {
+   "use": "toolu_01Ac5p59QxoG6Z5WZjWKTysz",
+   "time": "2026-12-07T11:05:36.548Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K04",
+   "prompt": "A dark cathedral nave with stained glass: a long reverberant organ-pedal hum, glass harmonica tones, bowed crotales and high string harmonics like coloured light falling through a window; unmetred, D major, luminous and ordered. The first 7 seconds are only the hum, with no melody. Then a slow, radiant, glassy line. At about 17 seconds the harmony twists and darkens. At about 25 seconds it is left as a cracked, unresolved dissonance, thin and cold. At about 31 seconds only one high clear note survives. At about 42 seconds warm low strings gather under it, piece by piece, like gold mending broken glass, and it resolves into F major, glowing and settled by about 47 seconds. No drums, no synths, no piano.",
+   "params": {
+    "duration_seconds": 52.3,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "VnTtWaFmbWM9duTTUSzK",
+   "sessions": [
+    "bQSjHvNkQ7VDl98tNJzQ",
+    "d3vCqaYbG9GejkhmzjOR"
+   ],
+   "name": "v2 K04"
+  },
+  {
+   "use": "toolu_01Rjk1xcDh1ML1MMbJkw373J",
+   "time": "2026-12-07T11:05:39.598Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K05a",
+   "prompt": "A dusty village road at noon, sepia and warm: a softly plucked oud and lyre over a light walking pulse on a frame drum played with the fingers, 92 BPM, F major, gentle, never a march. At about 6 seconds the walk stops: in a dark room only a cello line rises once, like someone getting up from a sickbed. At about 14 seconds the walk returns, out on the road, and the texture stays low and light while five small brightenings come one after another, each a little warmer: eyes clearing, a walking stick dropped, skin washed clean, hearing returning (the fourth begins muffled and turns clear), the dead raised. It ends lightly at about 29 seconds. No drum kit, no synths, no brass.",
+   "params": {
+    "duration_seconds": 33.5,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "jZ8PlhRiFbbbCytflAmk",
+   "sessions": [
+    "arCGqhvT9xohikZ6dYWy",
+    "5IjnpklLGGgKqXr4PRgB"
+   ],
+   "name": "v2 K05a"
+  },
+  {
+   "use": "toolu_012CdZjHTFRcHEdLVZMmoiDX",
+   "time": "2026-12-07T11:05:42.048Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K05b",
+   "prompt": "In a dark room lit only through a hole torn in the roof: a slow descending line on violas and cellos, step by step, like a stretcher lowered on ropes, 54 BPM, D minor. At about 9 seconds the line stops and a single warm chord is held, high strings opening into F major like light settling on a man, completely still. It resolves softly at about 14 seconds. No drums, no synths.",
+   "params": {
+    "duration_seconds": 19.1,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "d15oMRggevazbmzubK2Y",
+   "sessions": [
+    "Y1FSz66q8OCtqPAI5ABE",
+    "DXiuQlHfKTRmyVtsxeoT"
+   ],
+   "name": "v2 K05b"
+  },
+  {
+   "use": "toolu_01S9awajxGJieGLRg4zN3TbL",
+   "time": "2026-12-07T11:05:44.798Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K06",
+   "prompt": "Early seventeenth-century chamber music for a dim tax collector's house lit by a single shaft of window light, as in a Caravaggio painting: a lute and a viola da gamba play a warm, quietly smiling dance at 66 BPM in D dorian, intimate, people sharing one table. It stays warm and unbothered, as if it cannot hear the gossip outside the window. At about 13 seconds the gamba relaxes into a broad tune. At about 19 seconds it settles onto a held chord and fades away by about 21 seconds. No drums, no synths, no string section.",
+   "params": {
+    "duration_seconds": 25.3,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "6ZtrraFLiGyn5HhsFuXw",
+   "sessions": [
+    "RrZDOi8s262LvZw2rMao",
+    "EV34SrfM84vkkXeRqrLG"
+   ],
+   "name": "v2 K06"
+  },
+  {
+   "use": "toolu_01CxFvKzibD6ercTwetvTRxE",
+   "time": "2026-12-07T11:05:47.847Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K07",
+   "prompt": "A dusty hillside at sunset, long shadows, the soldiers tiny and far away. The first 3 seconds are only a low string drone. Then a measured, regular tread: two low horns in repeated notes over a very soft low drum, 76 BPM, A minor — weight, not fanfare; beneath it a quicker, hopeful heartbeat pulse in the cellos. At about 18 seconds the hope turns into a crowd's eager, slightly too excited dance on strings and frame drum, bright and restless, A major, and it stays at that level. At about 29.8 seconds it is cut off dead in the middle of a bar. No trombones, no timpani, no drum kit, no synths.",
+   "params": {
+    "duration_seconds": 33.8,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "kQZfbgKwzffGML1DKtxD",
+   "sessions": [
+    "JjTX33UKkWH3lWLEHCQz",
+    "3akq4ja973qecnKMJjjO"
+   ],
+   "name": "v2 K07"
+  },
+  {
+   "use": "toolu_01MEDKdyBjNnPVDxn22FKyfu",
+   "time": "2026-12-07T11:05:50.047Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K07b",
+   "prompt": "A hilltop at dusk after the crowd has gone: only a soft, wind-like bowed contrabass harmonic and one lonely solo viola line of five or six slow notes, free tempo, A minor, ending on an open fifth. No other instruments.",
+   "params": {
+    "duration_seconds": 11.6,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "aUuyRJAxcpeDBq949fic",
+   "sessions": [
+    "upwsLZAdiNjSOsJ3VfsU",
+    "sQhrHRYv3WkIwu2j1N61"
+   ],
+   "name": "v2 K07b"
+  },
+  {
+   "use": "toolu_01UUzSNm2W7SNof6ovVa3ugL",
+   "time": "2026-12-07T11:05:52.899Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K08a",
+   "prompt": "A wheat-field road at violet sunset, flat bright colours like a silkscreen print: a steady walking pulse of pizzicato basses and a warm horn pedal, 66 BPM, D major. At about 8 seconds a solo cello steps forward. At about 12 seconds the cello sings a short phrase that rises and comes home, bright and proud, the horn joining it: confident, the best day of his life. At about 27 seconds the same phrase bends into D minor as the sun goes down and the road darkens. At about 38 seconds the cello clings to one note, repeating it, unwilling to move on, and keeps clinging until about 48.5 seconds, when everything falls away almost to silence. No drums, no synths.",
+   "params": {
+    "duration_seconds": 53.4,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "Q8yP6KsSYC2RUYiVip8G",
+   "sessions": [
+    "QkJnYMV5sb6ifhuVHbcO",
+    "mSw4qlvBoEwShz3JDiIG"
+   ],
+   "name": "v2 K08a"
+  },
+  {
+   "use": "toolu_013syCPWJgcyFWkbEWnpVL4s",
+   "time": "2026-12-07T11:06:36.353Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K08b",
+   "prompt": "One low cello note, a deep D, very soft and dark, free tempo, sustained and slowly dying away. Nothing else.",
+   "params": {
+    "duration_seconds": 10,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "7c6BvuPDoXZFHJM6EP4i",
+   "sessions": [
+    "HcWTaH2DOcKBWlgmApnZ",
+    "ePXbzB0tQw0o0UOocj94"
+   ],
+   "name": "v2 K08b"
+  },
+  {
+   "use": "toolu_01F3wERBCaJFv3yhrVZjqS1e",
+   "time": "2026-12-07T11:06:39.502Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K09",
+   "prompt": "A black-and-white woodcut being carved: a hurdy-gurdy drone and low bowed contrabass, slow pizzicato cellos like footsteps on a path cut into wood, 58 BPM, D Phrygian, sparse and grave. At about 6 seconds a short, proud horn call flickers and is gone. At about 19 seconds the footsteps stop and one deep, humble chord is held — low strings on an open fifth, with a soft viola falling a minor third onto it — completely still for about 11 seconds. At about 31 seconds the footsteps resume and one instrument after another joins, like a long line of shadows following, building slowly but never loud. It resolves gravely at about 40 seconds. No drums, no synths.",
+   "params": {
+    "duration_seconds": 45.9,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "UjhR42d4ytaNG8q2WXvE",
+   "sessions": [
+    "EjgNZ4wddDcObUsrkB1e",
+    "eFkNIlx115QDHPZZBXj2"
+   ],
+   "name": "v2 K09"
+  },
+  {
+   "use": "toolu_019t6pPhrtfqBW9TTpMBPy7r",
+   "time": "2026-12-07T11:06:42.501Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K10a",
+   "prompt": "A candle-lit shadow-puppet theatre inside a tent. The first 4 seconds are only a soft low drone. Then a small shadow-theatre ensemble: a breathy bamboo flute and a small hand gong. At about 10 seconds a single soft note on the flute, like one tiny seed glowing. At about 18 seconds the line branches into two, then three — a plucked zither and a bowed two-string fiddle open outward like the branches of a growing tree, widening rather than getting louder; pentatonic on D, unmetred and gentle. It ends on an open chord at about 28 seconds. No drums, no synths.",
+   "params": {
+    "duration_seconds": 33.1,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "ZQF8va3fCp3hNSsenhru",
+   "sessions": [
+    "AqeIPcoLOIvXI3FpY56d",
+    "YjclAdKf8KmGfgPpaQMx"
+   ],
+   "name": "v2 K10a"
+  },
+  {
+   "use": "toolu_012uMKywH5u1fhxyM2X9pnzc",
+   "time": "2026-12-07T11:06:45.402Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K10b",
+   "prompt": "A pastel village lane at late-afternoon sunset, rose and violet: a clarinet and a harp try to begin a tender phrase but are stopped short again and again, in small broken fragments, 60 BPM, F major. At about 10 seconds one firm low note on cellos and basses. From about 14 seconds a warm, still chord is held by the strings while the clarinet is silent. At about 25 seconds the clarinet and harp return for the softest possible close, like two empty open hands — a plagal cadence in F major — fading to silence at about 30 seconds. No drums, no synths, no piano.",
+   "params": {
+    "duration_seconds": 35,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "dZM04fOVxeqcVzOpVTVM",
+   "sessions": [
+    "YSi929lcWsbRdYqRO2Tr",
+    "time5Q8cKCA67rdwryj4"
+   ],
+   "name": "v2 K10b"
+  },
+  {
+   "use": "toolu_01DYNMHqhwPb9r3585YZTzQS",
+   "time": "2026-12-07T11:06:48.301Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K11a",
+   "prompt": "The brightest noon of the film, green trees and white walls in a busy town. The first 7 seconds are only a light shimmer of bowed cymbal and soft pizzicato, with no melody. Then a lively, bustling texture of plucked oud, mandolin-like strings and light hand percussion, 104 BPM, G major, crowded and cheerful; a small playful clarinet figure peeks out like a little man hiding in a tree — with a smile, never comic. At about 18 seconds the bustle stops at once and one warm, low string chord is held, like a name being called; it rings on to the end. No drum kit, no synths.",
+   "params": {
+    "duration_seconds": 29.2,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "tuRxNPrhpO5Ag0tDLNlH",
+   "sessions": [
+    "QLzMdk9nr5zkI5Wy53m0",
+    "lSbkFmUM3BVC6QbnJzJS"
+   ],
+   "name": "v2 K11a"
+  },
+  {
+   "use": "toolu_01EEWXFScGmbZvZVVyBkbHjd",
+   "time": "2026-12-07T11:06:51.403Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K11b",
+   "prompt": "That night, two temperatures: outside, the cold blue air of moonlight in high muted string harmonics; inside, the warmth of one oil lamp and a shared table — a lute and a viola da gamba, 63 BPM, D major. At about 9 seconds a man stands up and the lute and gamba gather courage. At about 14 seconds they lean forward and, with soft low strings joining, swell to a full, glad medium strength as he pushes his money away. At about 31 seconds the harmony opens wide and stays still, warm light pouring from a doorway into the street. At about 35 seconds it thins to almost nothing for about 6 seconds. It resolves softly at about 41 seconds. No drums, no synths, no piano.",
+   "params": {
+    "duration_seconds": 46.6,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "5iuR4jYcefOpn7yf7PmV",
+   "sessions": [
+    "YBOwXYMWs4AKtpbZTZkZ",
+    "7XnSAw39RFnyleh1X4zO"
+   ],
+   "name": "v2 K11b"
+  },
+  {
+   "use": "toolu_01RdTUGKQK8cUvRErNaJT7yq",
+   "time": "2026-12-07T11:06:53.652Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K12",
+   "prompt": "A night alley with one lamp: a solo viola continues a small, kind phrase, slow and quiet, D major, free tempo, like bread passed from hand to hand. At about 10 seconds, after a knock on a door, it stops on an open, unresolved note and waits. No other instruments.",
+   "params": {
+    "duration_seconds": 22,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "IrcvpKar68JSbZlYlmDv",
+   "sessions": [
+    "RoL8nkRpBgL6a4LAbXsb",
+    "hG3I8jB4OWREYDVXG60d"
+   ],
+   "name": "v2 K12"
+  },
+  {
+   "use": "toolu_015pwkW6XX6VtsWkDh5My3fa",
+   "time": "2026-12-07T11:06:56.174Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K13a",
+   "prompt": "A hot golden afternoon, crowds waving palm branches on the road to a great city: the same eager, slightly too excited festive dance of a crowd hoping for a king — bright strings, frame drum, a shimmer of tambourine, 112 BPM, A major. At about 8 seconds the whole sound drains away within one second, as if all hearing were lost. No drum kit, no synths.",
+   "params": {
+    "duration_seconds": 13,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "DMnSWxgSFCn3AfKNluWW",
+   "sessions": [
+    "IMFHbvOrUsDVzWMVXrPq",
+    "toaaww4osLhxE2bGZfzE"
+   ],
+   "name": "v2 K13a"
+  },
+  {
+   "use": "toolu_01FsQNDbKDWxX2Sob8AUYb5E",
+   "time": "2026-12-07T11:06:59.451Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K13b",
+   "prompt": "One unbroken breath of music. A solo violin alone weeps over a city, very slowly, D minor, over a low string pedal. At about 5 seconds it holds a single long note, almost still. At about 15 seconds a vision of the city burning far in the future: the music does not become violent — only a very low, slow, mourning chord on cellos and basses, like a king's sad gaze across the smoke. At about 31 seconds, as lamps are lit in dark doorways, the warmth of a lute and a viola da gamba returns — the same table music as the house of the tax collector that night. At about 40 seconds a quiet, firm walking pulse on low strings, 52 BPM, resolute but not triumphant, resolving in D major at about 49 seconds. No percussion at all, no synths, no brass, no piano.",
+   "params": {
+    "duration_seconds": 55.6,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "HOjBI1ZZxlcsfeoGAIAN",
+   "sessions": [
+    "NQs91IC4mHcXS1KvGaSm",
+    "437VeIjP4aGuqkyFXPtI"
+   ],
+   "name": "v2 K13b"
+  },
+  {
+   "use": "toolu_01DFKvM6G4eovjspg87Fb6mr",
+   "time": "2026-12-07T11:07:02.902Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K14",
+   "prompt": "Black and white, with all colour taken away: no vibrato, strings played sul tasto, no high strings, no harp. The first 3 seconds are one low contrabass breath. In a candle-lit upper room, at about 9 seconds, a solo cello plays a short, brave phrase that rises and turns home — bold, but over a shaking, uneasy tremolo floor. At about 17 seconds the floor gives way and only a low sustained note remains. From about 25 seconds a slow, low heartbeat on a muffled frame drum, 48 BPM, as torches come through the olive trees. At about 37 seconds a distant muted horn sounds the tread of a kingdom of swords, once, and fades. At about 43 seconds one warm note on a viola, as a wound is healed. It ends in a held, closed silence — not resolved — at about 51 seconds. No synths, no drum kit.",
+   "params": {
+    "duration_seconds": 55.9,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "av5SFuoIoCRCPLjaznTk",
+   "sessions": [
+    "n2YH0p1Z9mnQyr90CgXV",
+    "r9XNJI5hx6ymVEjMS5Ih"
+   ],
+   "name": "v2 K14"
+  },
+  {
+   "use": "toolu_013n5roWTCFj6Qoybzz31tGP",
+   "time": "2026-12-07T11:07:05.553Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K15",
+   "prompt": "A night courtyard by a charcoal fire, in black and white: only a very low contrabass breath and a faint cello drone played sul tasto, no vibrato, no melody, about 48 BPM, barely felt. At about 8 seconds the sound narrows, thinner and more pressed. At about 15 seconds it narrows again — almost nothing, a single thread. At about 20.5 seconds it stops dead, as if cut, and nothing follows. No drums, no synths, no high strings.",
+   "params": {
+    "duration_seconds": 24.6,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "zXqOL24QcNPP4IalAq32",
+   "sessions": [
+    "0rB4cOmWhucSx2tiy8mz",
+    "B4Q3ng4KLhyuOJ6B5l8G"
+   ],
+   "name": "v2 K15"
+  },
+  {
+   "use": "toolu_016sRQyFM45G6hXnDLWQk198",
+   "time": "2026-12-07T11:07:07.804Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 W2b",
+   "prompt": "A lone cello continuing, without any break, a phrase that another cellist has just begun: the same close, intimate small-hall sound, played sul tasto with no vibrato, very soft. It finishes the falling end of the phrase, lingers on a low A, and at about 7.5 seconds settles onto a long low D, the home note, holding it without fading until the end. Free tempo. No other instruments.",
+   "params": {
+    "duration_seconds": 14.5,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "1sv3lo9vbTOI4PENOCie",
+   "sessions": [
+    "ff74ZLlnL9UqG8Kn56R2",
+    "7vOEUsC0JegmTnbu6dsZ"
+   ],
+   "name": "v2 W2b"
+  },
+  {
+   "use": "toolu_01EWdok8k7Ve46HLabts6TRo",
+   "time": "2026-12-07T11:07:42.329Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K17",
+   "prompt": "A stone judgment hall at first light, the first cold grey of dawn at a high window, a brazier low in the dark: a heavy, low weight of contrabasses, contrabassoon and a slow, soft timpani roll, like the enormous shadow of a throne on the wall, 50 BPM, D minor. At about 7 seconds the weight lifts slightly and holds one quiet open chord, still. At about 12 seconds a faint muted horn plays the tread of a kingdom of swords, and it blurs and dissolves like a shadow fading from a wall. It ends on a thin, cold low hum at about 19 seconds. No drum kit, no synths, no high strings.",
+   "params": {
+    "duration_seconds": 23.3,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "Cr36UnrCXxG5Xms5JPu9",
+   "sessions": [
+    "OJDXmjveWx7WAlF1WXsK",
+    "mICnmvjvzPnquQWazPxD"
+   ],
+   "name": "v2 K17"
+  },
+  {
+   "use": "toolu_011JzrD4nafsov9UmWgo3uR7",
+   "time": "2026-12-07T11:07:44.872Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K18a",
+   "prompt": "Charcoal-grey darkness at midday, three crosses far away: a near-silent low drone of divided cellos and basses, unmoving, no pulse, D minor. At about 5 seconds one single soft note on a low clarinet, like one red point in a grey drawing, then nothing but the drone. At about 11 seconds it grows darker, sinking a semitone. It ends still. No drums, no synths, no melody.",
+   "params": {
+    "duration_seconds": 21.2,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "BD8UH5vmKGPHO5VnGrcq",
+   "sessions": [
+    "Ew0cEILlZwY4oVc8csLp",
+    "VHsgIve8elNRFT0mirva"
+   ],
+   "name": "v2 K18a"
+  },
+  {
+   "use": "toolu_015uSnRbwzg6s7G8pTtzjQoy",
+   "time": "2026-12-07T11:07:47.272Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K18b",
+   "prompt": "Still the grey hill: the low drone continues, no pulse. At about half a second, two quiet low notes, one on the left and one on the right. At about 9.5 seconds the sound breathes in and widens without getting louder, and a faint, bent echo of a proud horn call — an old wish for places of honour — is heard distorted and out of tune. At about 16.5 seconds it stops at once. No drums, no synths.",
+   "params": {
+    "duration_seconds": 20.6,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "tPQNfXb5P1ivZvXcfOQy",
+   "sessions": [
+    "GwcSORr9hYFXIGjnYKA3",
+    "Kf9AQZj7pN48cDD7LUC5"
+   ],
+   "name": "v2 K18b"
+  },
+  {
+   "use": "toolu_01TzJzZqBwFGTvbJHmSuxiNR",
+   "time": "2026-12-07T11:07:50.122Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K19",
+   "prompt": "Close to one cross in the grey: single soft pizzicato notes on cellos and basses, one at a time and far apart, like a very small light; D minor, free tempo. At about 15 seconds a faint high violin harmonic appears and stays. At about 20 seconds a low solo cello line, a quiet plea of five notes. At about 26 seconds complete silence for one second. At about 27 seconds the harmony opens into a soft, luminous F major chord on the strings, unmoving, like one ray of light through clouds, and holds to the end. No drums, no synths, no piano.",
+   "params": {
+    "duration_seconds": 35.2,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "eGyxO1XrzMNqbeLrr5EY",
+   "sessions": [
+    "LcSBt8BJzV9gO3C5UmxN",
+    "Y6DfxpZiK04da2HWft7n"
+   ],
+   "name": "v2 K19"
+  },
+  {
+   "use": "toolu_01AQKa2BpvXEKnRd6Vb52ZCC",
+   "time": "2026-12-07T11:07:52.275Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K20",
+   "prompt": "Iron-gall ink drawing a temple plan on old paper: a low organ pedal and quiet low strings slowly stacking, tense and hushed, no pulse, D minor. At about 4.5 seconds it drops away almost to silence. No drums, no synths.",
+   "params": {
+    "duration_seconds": 9,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "ux6UDtruzf7OlYoBl8m4",
+   "sessions": [
+    "c3IG8C7BSWhTLg3NcYfB",
+    "3vZR62meUaMdcENnxuxd"
+   ],
+   "name": "v2 K20"
+  },
+  {
+   "use": "toolu_01DyEkJR8JBACKPWVu3X3svX",
+   "time": "2026-12-07T11:07:55.221Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 W3",
+   "prompt": "The temple curtain torn from top to bottom and white-gold light pouring through. It enters already rising but clearly below full — full strings, a wordless choir on \"ah\" and a deep organ pedal, D major, broad, about 60 BPM — swelling through the first 1.5 seconds and reaching full strength only at about 2 seconds. It rises to its greatest height at about 5 to 9 seconds: awe and release, never violence. From about 10 seconds it lowers gently, still bright, and at about 15 seconds it is a soft, luminous sustained chord. No drums, no synths, no percussion, no harp.",
+   "params": {
+    "duration_seconds": 20.4,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "P73G1unx98craEhg4kjC",
+   "sessions": [
+    "tD4AlcXHoL2f5KFGM4uJ",
+    "sZOTgmp9hms0JCdGCp9Z",
+    "aGScMz4j0EQ4Ln4rIbGJ",
+    "o6HqxcI2WoZ7D4fi0XiD"
+   ],
+   "name": "v2 W3"
+  },
+  {
+   "use": "toolu_01K4S2h5BTf9tVRTzFaFxzfo",
+   "time": "2026-12-07T11:07:57.921Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K20b",
+   "prompt": "After a great swell, light filling an empty holy room: a bright, sustained chord of strings and soft organ, D major, about 56 BPM, still and spacious, with no melody for the first 10 seconds. At about 10 seconds the light flows outward: a slow rising figure on the violas passes from instrument to instrument, like light reaching people standing in an outer court. At about 19 seconds a door-shaped opening of light — the harmony moves to a warm, open F major and holds, ending at about 26 seconds. No drums, no synths.",
+   "params": {
+    "duration_seconds": 30.6,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "EIFIh12U6DKVbrn1yUd6",
+   "sessions": [
+    "c9TutCRppvp239WUcaVc",
+    "DogL4MyZUIPDRFPtgWzJ"
+   ],
+   "name": "v2 K20b"
+  },
+  {
+   "use": "toolu_01AFToAnMy8vH47fKhLztd82",
+   "time": "2026-12-07T11:08:00.622Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K21a",
+   "prompt": "Three days later, the first light of dawn falling into an empty tomb. From silence come high violins in pure harmonics and a harp — the first time such bright colours are heard since that night — with a soft alto flute, slow and wondering; D minor turning, at about 3 seconds, into D major without growing any louder; still and hushed, 58 BPM. At about 13 seconds a solo cello plays only the first two notes of a familiar phrase, very faint, then waits. At about 25 seconds it thins to a single high note. No drums, no synths, no brass.",
+   "params": {
+    "duration_seconds": 30.2,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "MlVU0oB15ypws9FLxJDn",
+   "sessions": [
+    "UYh51maVZH9B6MG3IR2F",
+    "60BuKTWVtsOgcuWqZDwe"
+   ],
+   "name": "v2 K21a"
+  },
+  {
+   "use": "toolu_01XgnMq4RYFUeHogsebZHGWp",
+   "time": "2026-12-07T11:08:02.821Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K22a",
+   "prompt": "The same lake again, at night, weeks later: a faint low string drone and a bowed contrabass harmonic like breath over still water, very quiet, D dorian, no pulse. It simply holds and thins at about 8 seconds. No drums, no synths, no melody.",
+   "params": {
+    "duration_seconds": 13.8,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "QX9bQuSGHXXgz5b6Od5K",
+   "sessions": [
+    "DtGyndEGPa52tnHfhIH1",
+    "i2KaKcqu7wpdqGZzjI3W"
+   ],
+   "name": "v2 K22a"
+  },
+  {
+   "use": "toolu_01Du4RCpKnMoBhrUmsbD7g7g",
+   "time": "2026-12-07T11:08:05.221Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K22h",
+   "prompt": "Caught at the very instant where, before, the music broke off: a strong, full chord of strings that does not break — sustained, held, growing steadily warmer, D major — with soft shimmering harp and pizzicato still teeming underneath, about 96 BPM, like fish crowding a net that holds. At about 9 seconds it lifts toward running. No drums, no synths, no brass.",
+   "params": {
+    "duration_seconds": 14.6,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "zsRrdZnaj9AlPjeXtUyr",
+   "sessions": [
+    "50boI8VQ0SM2yTwUwt42",
+    "42ZqNuY1NYSgIKpzCkFH"
+   ],
+   "name": "v2 K22h"
+  },
+  {
+   "use": "toolu_01WNDum7BGEobyLzaKj5DhGn",
+   "time": "2026-12-07T11:08:07.571Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K22b",
+   "prompt": "A man leaping into the water and wading to the shore: running cellos and violins in quick, joyful figures, 120 BPM, D major, the fastest music of the film, light and eager, without weight. At about 8 seconds it stops at once, at the sight of a small charcoal fire, leaving only a near-silent low string hum that lingers until the end. No drums, no synths.",
+   "params": {
+    "duration_seconds": 20.2,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "xxUB1Mv9z2YrSQJw1Vto",
+   "sessions": [
+    "0SJ8qSsNFSlSDeo7XH1R",
+    "DlnEb23M6qg3rmMFNjtb"
+   ],
+   "name": "v2 K22b"
+  },
+  {
+   "use": "toolu_011jSDFr6khTBxeM5PF1UxfQ",
+   "time": "2026-12-07T11:08:10.172Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K23",
+   "prompt": "A charcoal fire on the shore at dawn, the morning air coming in: a cello and a viola in a quiet duet, intimate, 54 BPM, D minor. Three times the music takes a step and widens — at about 11, 19 and 26 seconds — each wider and warmer than the last; after the second step it stays still for about 6 seconds. At about 26 seconds the cello sings a small, honest phrase that rises and comes home. At about 34 seconds the harmony opens into F major as the sun fills the lake, held still without melody. At about 41 seconds it falls almost to silence. No drums, no synths.",
+   "params": {
+    "duration_seconds": 46.2,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "baqpIH8F6ru8aRs2jm7y",
+   "sessions": [
+    "HOEh9k5T0LQGUDNdTyLL",
+    "NNI7gOM298oOen7uaBRD"
+   ],
+   "name": "v2 K23"
+  },
+  {
+   "use": "toolu_016U454NpWqiagUV45M8d3dh",
+   "time": "2026-12-07T11:08:43.781Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 W4b",
+   "prompt": "A wide morning shore at sunrise, open air. No melody at all: an orchestral open-fifth pedal on D and A only, with no third — horns, a soft timpani roll and low strings, with high strings holding the same open fifth above — swelling slowly from quiet to a full, radiant sound at about 6 to 10 seconds, holding that warmth until about 14 seconds, then settling slowly and ending softly on the held fifth at about 19 seconds, as the sun stands clear. Free tempo. No drum kit, no synths, no melody, no chord changes.",
+   "params": {
+    "duration_seconds": 23.3,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "QTVldsGLEyM5JWL64jWZ",
+   "sessions": [
+    "rYXMESaiUswdd9U8c0cC",
+    "UH1UReanSUkr7xjruHKz",
+    "MentIaq3eULTWd0met70"
+   ],
+   "name": "v2 W4b"
+  },
+  {
+   "use": "toolu_01LYrCqpxQSxMdJgcgdxqh6P",
+   "time": "2026-12-07T11:08:46.481Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K25",
+   "prompt": "A bright, hazy hilltop forty days later: soft sustained strings and a quiet horn, 72 BPM, D major, open air. At about 9 seconds, faint and far away as if remembered, the measured tread of a kingdom of swords — low horns in repeated notes — blurred and without weight. At about 22 seconds it dissolves, its notes drifting apart toward the horizon. From about 30 seconds the harmony spreads sideways, wider and wider across the orchestra rather than higher, held calmly to the end. No drums, no synths.",
+   "params": {
+    "duration_seconds": 47.2,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "1X4ljATah18bH4SyRGXV",
+   "sessions": [
+    "aKQpWakstF0I7zXWtGOh",
+    "gII35H1g96TJH2C2rHmQ"
+   ],
+   "name": "v2 K25"
+  },
+  {
+   "use": "toolu_013CiwcnXhWck3HvBKdwhZGm",
+   "time": "2026-12-07T11:08:49.331Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K26a",
+   "prompt": "Pentecost in the city streets, light moving like wind: the boldest walk of the film — strings in a strong, striding rhythm, 96 BPM, D major, with a solo cello carrying a confident phrase that rises and comes home, at medium strength. At about 9 seconds it drops to one held low note for 3 seconds. At about 12 seconds the stride returns, joyful, as crowds gather by the water. At about 16 seconds it turns small and warm: a lute and a viola da gamba at a shared table, 66 BPM. It fades at about 24 seconds. No drums, no synths.",
+   "params": {
+    "duration_seconds": 28.7,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "a8TGjTyXZTRHgaa71lxU",
+   "sessions": [
+    "ygZEwNfWxpLH9oUu8DSW",
+    "iPLSSdvniGTMwm9h6GRL"
+   ],
+   "name": "v2 K26a"
+  },
+  {
+   "use": "toolu_01RRSrZL5u5CnLcv2q7wy8LL",
+   "time": "2026-12-07T11:08:51.883Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K26b",
+   "prompt": "Many years later, an old man writing by an oil lamp at night: the same small solo cello as the fisherman's first appearance, now slower and lower, around 50 BPM, D minor — a short phrase that rises and this time comes all the way home. Far away, a faint glint of harp harmonics, like a lake seen through a window. At about 9 seconds a soft, warm string chord glows beneath it. It resolves quietly at about 13.5 seconds. No drums, no synths.",
+   "params": {
+    "duration_seconds": 18.3,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "NoCzCfLcbVoaDEslSqWn",
+   "sessions": [
+    "N4akLcr68wjqJYZ7H8UL",
+    "UQMx7FCnYbbJqknd3wOQ"
+   ],
+   "name": "v2 K26b"
+  },
+  {
+   "use": "toolu_01QnGBfsAa5k7X84jj2LJFQh",
+   "time": "2026-12-07T11:08:54.781Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K27",
+   "prompt": "Night over the whole earth, threads of light spreading: wide, high, soft sustained strings, 66 BPM, D major. At about 6 seconds a medieval lyre-harp and a vielle play one golden phrase, like a page of an illuminated manuscript. At about 12 seconds, along a night alley of lit doorways, single instruments appear one at a time — a recorder, a viola, a harp, a clarinet — each with a few gentle notes. At about 20 seconds they gather into one shared chord, and from there it holds, still, without rising, at medium strength, until the end. No drums, no synths.",
+   "params": {
+    "duration_seconds": 37,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "Q3j4539hgdLHeUBa3IKw",
+   "sessions": [
+    "C6KjSBKb3b4oSVAOGYDV",
+    "jZdcBTeGv3oe8DCL0q8k"
+   ],
+   "name": "v2 K27"
+  },
+  {
+   "use": "toolu_0184AidMKd1ZKDj8g12ZjEPv",
+   "time": "2026-12-07T11:08:57.130Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K28c",
+   "prompt": "Evening gold over a lakeside village, a lamp in every window: soft strings and a harp hold one warm chord, F major, with no melody at all, swelling very slowly at the speed of a camera drifting toward one glowing window; 60 BPM barely felt. It ends on a warm, open chord at about 13 seconds. No drums, no synths, no piano.",
+   "params": {
+    "duration_seconds": 17.3,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "WQHsC37IBKVxxADeUXCx",
+   "sessions": [
+    "JvYLqNvPfiQ2F6pcQNXU",
+    "9hsu1cz40jyPnYxMLbHC"
+   ],
+   "name": "v2 K28c"
+  },
+  {
+   "use": "toolu_01Q3vuq6oYBdimdTYvy5siE7",
+   "time": "2026-12-07T11:08:59.635Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K29a",
+   "prompt": "People with lamps stepping out of their doors onto the road at dusk: a solo cello begins a simple phrase that rises and comes home, and one instrument after another joins it — viola, horn, clarinet, violins — alone becoming together, 72 BPM, D major, walking. At about 8 seconds it lifts, warm and hopeful, but holds back from any climax. It ends on an open chord at about 14 seconds. No drums, no synths.",
+   "params": {
+    "duration_seconds": 18.2,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "9ubMoTAhRTrKL25YhpCu",
+   "sessions": [
+    "tmMYUYFg0DQcLP8DVCAv",
+    "d49fiSuXsepa3pp5AnzS"
+   ],
+   "name": "v2 K29a"
+  },
+  {
+   "use": "toolu_01QMRS3av4Gkdwsz4ZJCtSN2",
+   "time": "2026-12-07T11:09:01.881Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 K29c",
+   "prompt": "A clay-walled room in morning window light, a man kneeling in prayer: one low, warm sustained chord on the strings, D major, no pulse, completely still, with no melody. At about 7.5 seconds it begins to rise and brighten, lifting toward the start of a great final statement. No drums, no synths.",
+   "params": {
+    "duration_seconds": 13.4,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "XLzOpxmGTdu4gKbLZj3q",
+   "sessions": [
+    "2HIioH0wdyt0m0IkvLjM",
+    "CRd4u2cmqhKHzAZGbyIj"
+   ],
+   "name": "v2 K29c"
+  },
+  {
+   "use": "toolu_017v5troKdLZqPnryA4NTD9f",
+   "time": "2026-12-07T11:09:04.334Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v2 W5b",
+   "prompt": "End credits beneath a living oil lamp, warm and close rather than wide. No melody: a pedal on the notes D and A only, with no third — organ and low strings — and, one by one, the colours of the whole film gather on those same two notes: a harp, a lute, a soft flute, glassy high harmonics, a cello. Free tempo, rising from medium to full warmth at about 8 to 10 seconds, then sustaining without fading, ringing to the very end and stopping on the sustained sound. No timpani, no drums, no synths, no chord changes.",
+   "params": {
+    "duration_seconds": 27.6,
+    "lyrics_type": "instrumental",
+    "instrumental": true
+   },
+   "why": "",
+   "node": "Sexdo7cqMBCGcE2jiANj",
+   "sessions": [
+    "VfRzM3d1FfMZhDRG0i0H",
+    "R0sNqkbNkNujoHl1bNPN",
+    "2aZNLaIJuXwJRHoYW82I"
+   ],
+   "name": "v2 W5b"
   }
  ],
  "title": "「kingdom」",

@@ -2,7 +2,7 @@
 // shorts-music-check.mjs <film> [--plan plan-score.json] [--json] — does every scene short start and end where the music does?
 // (rules music-shorts-boundaries; 관리자 2026-12-07 「kingdom」 #194 "OST 때는 쇼츠 자르는 것도 애매했잖아 — 이전처럼 하면 이 부분도 다시 확인해 봤어?")
 // Shorts are written as line ids (sound/plan-shorts-music.json scene_shorts.list: from_id → to_id), so their times follow the script:
-// start = from_id − 0.3 s, end = the line after to_id. The music is the plan's cues (sound/plan-score.json, else cues.json music).
+// start = from_id − 0.3 s, end = the line after to_id. The music is cues.json music (layers aside), or --plan <plan>.
 //   start — a cue must begin at or up to its intro_s (a bed under a chapter title) before the short (or ≤ 1.5 s before);
 //   end   — a cue must end within ±2.5 s of the short's end (the music resolves there), not run on through it;
 //   len   — ≤ targets.json clips.short_max_s (60).
@@ -12,8 +12,10 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2), film = args.find(a => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--plan');
 if (!film) { console.error('usage: shorts-music-check.mjs <film> [--plan plan-score.json] [--json]'); process.exit(1); }
 const S = join(HERE, film, 'sound'), J = f => JSON.parse(readFileSync(f, 'utf8'));
-const planF = join(S, args.includes('--plan') ? args[args.indexOf('--plan') + 1] : 'plan-score.json');
-const cues = existsSync(planF) ? J(planF).cues : J(join(S, 'cues.json')).music;
+// default = what is heard: cues.json music (score-cues.mjs writes it from the plan, intro_s carried); --plan = a plan before it is built
+// (2026-12-07: the default used to be plan-score.json, which went stale the moment plan-score.v2.json replaced it)
+const planF = args.includes('--plan') ? join(S, args[args.indexOf('--plan') + 1]) : null;
+const cues = (planF ? J(planF).cues : J(join(S, 'cues.json')).music).filter(c => !c.layer);
 const SP = J(join(S, 'plan-shorts-music.json')), byId = Object.fromEntries((SP.cue_map?.cues || []).map(c => [c.id, c]));
 const sc = J(join(HERE, film, 'script.json')), L = (sc.lines || sc).slice().sort((a, b) => a.at - b.at);
 let MAX = 60; try { MAX = J(join(HERE, 'pipeline', 'targets.json')).clips?.short_max_s || 60; } catch { }

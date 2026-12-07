@@ -13,12 +13,15 @@ const d = join('motion/films', film), rv = JSON.parse(readFileSync(join(d, 'revi
 const S = JSON.parse(readFileSync(join(d, 'script.json'), 'utf8')), lines = Array.isArray(S) ? S : S.lines;
 const place = existsSync(join(d, 'sound/place.json')) ? JSON.parse(readFileSync(join(d, 'sound/place.json'), 'utf8')).at || {} : {}, at = l => place[l.id] ?? l.at;   // where each take really starts
 if (!existsSync(src)) { console.error(`${src} 없음 — film.mjs run ${film} picture`); process.exit(1); }
+// a long film's feature sits at lufs_long (−16.5); its Shorts go out at lufs (−14) — lift + a limiter (#197, 2026-12-07)
+const TS = JSON.parse(readFileSync('motion/films/pipeline/targets.json', 'utf8')).sound, LIFT = rv.format === 'long' ? +((TS.lufs - (TS.lufs_long ?? TS.lufs))).toFixed(1) : 0;
+const lift = LIFT ? `,volume=${LIFT}dB,alimiter=limit=0.84:level=false` : '';
 const out = [];
 for (const c of rv.clips || []) {
   const f = `motion/out/${film}-clip-${c.id}.mp4`, len = +(c.to - c.from).toFixed(2);
   // video: the span, its last SEAM seconds dissolving into the span's first frame; sound: the span with a short fade at both ends
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(c.from), '-t', String(len), '-i', src, '-ss', String(c.from), '-t', String(SEAM), '-i', src,
-    '-filter_complex', `[0:v]setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[a][b]xfade=transition=fade:duration=${SEAM}:offset=${(len - SEAM).toFixed(3)}[v];[0:a]asetpts=PTS-STARTPTS,afade=t=in:d=0.08,afade=t=out:st=${(len - SEAM).toFixed(3)}:d=${SEAM}[au]`,
+    '-filter_complex', `[0:v]setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[a][b]xfade=transition=fade:duration=${SEAM}:offset=${(len - SEAM).toFixed(3)}[v];[0:a]asetpts=PTS-STARTPTS,afade=t=in:d=0.08,afade=t=out:st=${(len - SEAM).toFixed(3)}:d=${SEAM}${lift}[au]`,
     '-map', '[v]', '-map', '[au]', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', f]);
   const spoken = lines.filter(l => (l.kind === 'narr' || l.kind === 'quote') && l.voice !== null && at(l) != null && at(l) >= c.from - .05 && at(l) < c.to).sort((a, b) => at(a) - at(b));
   out.push({ id: c.id, file: f, from: c.from, to: c.to, len, first: spoken[0] ? +(at(spoken[0]) - c.from).toFixed(2) : null, lines: spoken.map(l => l.id), title: c.title || null, why: c.why || null });

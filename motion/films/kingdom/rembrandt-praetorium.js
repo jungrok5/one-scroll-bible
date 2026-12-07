@@ -294,8 +294,9 @@ export async function build(W, H) {
     const Ld = Ld0.clone().lerp(Ld1, dk).normalize();
     sun.position.copy(Ld).multiplyScalar(30).add(V(0, 0, -6)); sun.target.position.set(0, 0, -6);
     const st = sine((t - T.settle[0]) / (T.settle[1] - T.settle[0]));
-    sun.color.copy(col('#d4b89c')).lerp(col('#ffc27a'), dk); sun.intensity = lerp(4.2, 12, dk) + 3 * st;
-    shaftP.u.L.value.copy(Ld); shaftP.u.sunCol.value.copy(col('#d4bca4')).lerp(col('#ffcf8a'), dk); shaftP.u.kS.value = lerp(1.7, 2.1, dk) + .5 * st; shaftP.u.manK.value = dk;
+    // #197 (director, 2026-12-07): the window = a cold dawn before Q5 — the whole frame read as firelit night under 「날이 밝자」
+    sun.color.copy(col('#8ea6d6')).lerp(col('#ffd29a'), dk); sun.intensity = lerp(8, 12, dk) + 3 * st;
+    shaftP.u.L.value.copy(Ld); shaftP.u.sunCol.value.copy(col('#9fb6e2')).lerp(col('#ffdca6'), dk); shaftP.u.kS.value = lerp(2.6, 2.1, dk) + .5 * st; shaftP.u.manK.value = dk;
     const fk = flick(t) * lerp(1, .62, dk) * lerp(1, .2, sink);
     fire.intensity = 44 * fk; fireLamp.power = 1.2 * fk; coals.material.color.copy(col('#ff7a2a', 3 * lerp(1, .5, sink)));
     torch.intensity = 9 * flick(t + 3.1) * (1 - sp) * lerp(1, .8, dk); torchLamp.power = .5 * (1 - sp); torch.shadow.radius = lerp(2, 14, sp);

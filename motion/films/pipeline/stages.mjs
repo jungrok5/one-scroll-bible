@@ -304,8 +304,8 @@ const G = {
     { const M = [...(c.cues.music || [])].sort((p, q) => p.at - q.at), mpm = new Set(M.map(q => q.file || q.id)).size / (dur / 60), mx = c.review.music_cues_exception;
       // over only by the maintainer's own decision after listening — review.json music_cues_exception { max, said, at } (「그리스도」 2026-11-15)
       if (mpm > (mx?.said && mx?.max ? mx.max : T.sound.music_cues_per_min_max)) why.push(`음악 큐 분당 ${mpm.toFixed(1)}개 > ${T.sound.music_cues_per_min_max} — 장면마다 새 큐는 컷이 된다(SOUND.md: 악장 3~4개)`);
-      for (let i = 1; i < M.length; i++) { const end = M[i - 1].at + M[i - 1].len, ov = end - M[i].at; if (ov > -.01 && ov < 1 && (M[i].file || M[i].id) !== (M[i - 1].file || M[i - 1].id)) why.push(`음악 ${M[i - 1].id} → ${M[i].id}: 겹침 ${ov.toFixed(1)}초 < 1초`);
-        for (const d of c.cues.ducks || []) if (d.from >= M[i].at - 1 && d.from <= M[i].at + 1) why.push(`음악 이음매 ${M[i].at}초에 숨 멈춤(ducks) — 이음매가 컷으로 들린다`); } }
+      const B = M.filter(q => !q.layer); for (let i = 1; i < B.length; i++) { const end = B[i - 1].at + B[i - 1].len, ov = end - B[i].at; if (ov > -.01 && ov < 1 && !(B[i - 1].fout <= .1 && B[i].fin <= .1) && (B[i].file || B[i].id) !== (B[i - 1].file || B[i - 1].id)) why.push(`음악 ${B[i - 1].id} → ${B[i].id}: 겹침 ${ov.toFixed(1)}초 < 1초`);
+        for (const d of c.cues.ducks || []) if (d.from >= B[i].at - 1 && d.from <= B[i].at + 1) why.push(`음악 이음매 ${B[i].at}초에 숨 멈춤(ducks) — 이음매가 컷으로 들린다`); } }
     // the length can change in the sound stage too (a longer take moves the end card): 「그리스도」 2026-11-15 went to 3:03 and only the
     // picture gate knew (관리자 #47 "3분 넘으면 안 되잖아") — check it here as well
     { const P = J(join(sd, 'place.json')), d = Math.max(P?.dur || 0, c.cues.dur || 0, c.s?.dur || 0); if (FMT(c).portrait_max_s && d > FMT(c).portrait_max_s + .5) why.push(`길이 ${d}s > ${FMT(c).portrait_max_s}s(쇼츠 3:00) — 끝을 줄인다`);
@@ -327,7 +327,7 @@ const G = {
     const mix = join(OUT, `${c.film}-narr.wav`); if (!existsSync(mix)) why.push(`섞은 소리 motion/out/${c.film}-narr.wav 없음`);
     else { if ([join(sd, 'cues.json'), join(sd, 'place.json')].some(f => mt(f) > mt(mix))) why.push('섞기가 cues/place보다 오래됐다 — sound.mjs 다시');
       const r = node([join(FILMS, 'sound-check.mjs'), mix, '--json']), j = JSON.parse((r.stdout || '[]').trim().split('\n').pop() || '[]')[0];
-      if (j) { if (Math.abs(j.lufs - T.sound.lufs) > T.sound.lufs_tol) why.push(`크기 ${j.lufs} LUFS (목표 ${T.sound.lufs}±${T.sound.lufs_tol})`); if (j.peak > T.sound.peak_max) why.push(`최대 ${j.peak} dBTP > ${T.sound.peak_max}`); } }
+      if (j) { const LT = J(join(FILMS, c.film, 'review.json'))?.format === 'long' ? (T.sound.lufs_long ?? T.sound.lufs) : T.sound.lufs; if (Math.abs(j.lufs - LT) > T.sound.lufs_tol) why.push(`크기 ${j.lufs} LUFS (목표 ${LT}±${T.sound.lufs_tol})`); if (j.peak > T.sound.peak_max) why.push(`최대 ${j.peak} dBTP > ${T.sound.peak_max}`); } }
     if (!existsSync(join(sd, 'ko.vtt'))) why.push('sound/ko.vtt(위쪽 자막) 없음');
     // word-level sync (#184): the picture follows the voice — words.mjs (the voice check's transcript moved onto the film, no second
     // transcription) → words-ko.json → word-sync.mjs → sync-ko.json, which lib-film reads (gold words, caption/verse piece turns);

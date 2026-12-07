@@ -69,6 +69,8 @@
  "sound": {
   "_source": "motion/films/SOUND.md (first film: ~10 effects a minute, ducks in 19 of 21 scenes); YouTube loudness",
   "lufs": -14,
+  "lufs_long": -16.5,
+  "lufs_note": "lufs = 3분 쇼츠 형식과 긴 영상에서 자른 쇼츠(clips.mjs가 올림), lufs_long = 긴 영상 본편 — 첫 영상 −16.8처럼 고요는 더 고요하게·고조는 더 크게(관리자 #197 2026-12-07 「전부 추천대로」, 2-joint.md 8절 ②)",
   "lufs_tol": 1.5,
   "music_cues_per_min_max": 3,
   "harsh_hf_max": -38,

@@ -36,6 +36,15 @@
    "job": "music",
    "used": 2172,
    "note": "배경음악 시험 W1·K04 2가지씩(참조 오디오 실패 5번은 청구 없음, #192)"
+  },
+  {
+   "at": "2026-12-07T11:13",
+   "service": "elevenlabs",
+   "job": "music",
+   "before": 13867,
+   "after": 52620,
+   "used": 38753,
+   "note": "#197 v2 악보 45큐×2테이크=94 (eleven_music_v2_5)"
   }
  ]
 }

@@ -112,10 +112,12 @@ const fc = [...parts, `${parts.map((_, i) => `[c${i}]`).join('')}amix=inputs=${p
 writeFileSync(join(T, 'mix-fc.txt'), fc);
 const pre = k => join(T, `pre-${k}.wav`);
 ff([...inputs, '-i', voice, '-filter_complex_script', join(T, 'mix-fc.txt'), '-map', '[narr]', '-ar', '48000', '-ac', '2', '-t', String(D), pre('narr'), '-map', '[sound]', '-ar', '48000', '-ac', '2', '-t', String(D), pre('sound')]);
+// loudness by format (targets.json sound.lufs / lufs_long — #197: a long film's feature at −16.5 like the first film, its Shorts lifted to −14 by clips.mjs)
+const LUFS = (() => { try { const T = JSON.parse(readFileSync(join(HERE, 'pipeline', 'targets.json'), 'utf8')).sound, f = JSON.parse(readFileSync(join(HERE, film, 'review.json'), 'utf8')).format; return f === 'long' ? (T.lufs_long ?? T.lufs) : T.lufs; } catch { return -14; } })();
 for (const k of lang ? ['narr'] : ['narr', 'sound']) {   // two-pass loudness
-  const e = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', pre(k), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
+  const e = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', pre(k), '-af', `loudnorm=I=${LUFS}:TP=-1.5:LRA=11:print_format=json`, '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
   const m = JSON.parse(e.slice(e.lastIndexOf('{'), e.lastIndexOf('}') + 1)), wav = join(OUT, `${tag}-${k}.wav`);
-  ff(['-i', pre(k), '-af', `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`, '-ar', '48000', wav]);
+  ff(['-i', pre(k), '-af', `loudnorm=I=${LUFS}:TP=-1.5:LRA=11:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`, '-ar', '48000', wav]);
   if (lang) { const mp3 = wav.replace(/\.wav$/, '.mp3'); ff(['-i', wav, '-c:a', 'libmp3lame', '-b:a', '320k', mp3]); console.log('→', mp3, '(audio track)'); }
   const vid = join(OUT, `film-${lang ? lang + '-' : ''}${ori || 'v'}.mp4`);
   // portrait = a Short only if YouTube counts ≤ 3:00 — AAC frames round a 180.0 s mix up to 180.03 s and YouTube then shows 3:01

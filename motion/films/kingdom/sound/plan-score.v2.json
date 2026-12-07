@@ -48,11 +48,11 @@
     "하드 컷 — 빈 길 743.9–748.9 바람만"
    ],
    [
-    846.3,
+    847.8,
     "하드 컷 — 휘장 → 사흘 뒤 무덤(큐 경계 K20r/K21a)"
    ],
    [
-    878.7,
+    880.2,
     "하드 컷 — 골목 → 밤 호수(큐 경계 K21b/K22a)"
    ]
   ],
@@ -73,18 +73,18 @@
     "가장 깊은 고요(음악 0, 바닥 −45 dB)"
    ],
    [
-    774.5,
-    775.3,
+    776,
+    776.8,
     "낙원 앞 0.8 s"
    ],
    [
-    788.6,
-    789.5,
+    790.1,
+    791,
     "NS4 휘장 직전"
    ],
    [
-    971.2,
-    971.8,
+    972.7,
+    973.3,
     "NS5"
    ]
   ],
@@ -526,7 +526,7 @@
    "echo_out": {
     "from_s": 25,
     "len": 5.5,
-    "to": 779.5,
+    "to": 781,
     "what": "빈손의 맺음"
    },
    "gen_len": 35,
@@ -792,7 +792,7 @@
    "theme": "none",
    "family": "콘트라베이스·콘트라바순 + 낮은 팀파니 롤(권력의 무게), 약음 호른(칼의 나라 ③)",
    "does": "왕좌 그림자의 무게, Q5 동안 머묾, N14b 「그 칼로는」에서 칼의 나라 색이 흐려져 사라짐(세 번째)",
-   "prompt": "A firelit stone judgment hall before dawn: a heavy, low weight of contrabasses, contrabassoon and a slow, soft timpani roll, like the enormous shadow of a throne on the wall, 50 BPM, D minor. At about 7 seconds the weight lifts slightly and holds one quiet open chord, still. At about 12 seconds a faint muted horn plays the tread of a kingdom of swords, and it blurs and dissolves like a shadow fading from a wall. It ends on a thin, cold low hum at about 19 seconds. No drum kit, no synths, no high strings.",
+   "prompt": "A stone judgment hall at first light, the first cold grey of dawn at a high window, a brazier low in the dark: a heavy, low weight of contrabasses, contrabassoon and a slow, soft timpani roll, like the enormous shadow of a throne on the wall, 50 BPM, D minor. At about 7 seconds the weight lifts slightly and holds one quiet open chord, still. At about 12 seconds a faint muted horn plays the tread of a kingdom of swords, and it blurs and dissolves like a shadow fading from a wall. It ends on a thin, cold low hum at about 19 seconds. No drum kit, no synths, no high strings.",
    "takes": 2,
    "gives_way": [
     [
@@ -805,7 +805,7 @@
    "gen_len": 23.3,
    "cost": 699,
    "review": "N5",
-   "if_window_light": "관리자가 관정 창빛을 새벽빛으로 바꾸면 첫 문장을 \"A stone judgment hall at first light, the first cold grey of dawn at a high window:\"로"
+   "if_window_light": "적용됨 — 관리자 #197 「전부 추천대로」(관정 창빛 새벽, rembrandt-praetorium.js)"
   },
   {
    "id": "K18a",
@@ -847,7 +847,7 @@
   },
   {
    "id": "K19",
-   "at": 748.4,
+   "at": 749.9,
    "len": 31.2,
    "part": 6,
    "scenes": [
@@ -861,8 +861,8 @@
    "takes": 2,
    "gives_way": [
     [
-     775.3,
-     780.4,
+     776.8,
+     781.9,
      "Q14"
     ]
    ],
@@ -879,7 +879,7 @@
   },
   {
    "id": "K19r",
-   "at": 779.5,
+   "at": 781,
    "len": 5.5,
    "part": 6,
    "scenes": [
@@ -899,7 +899,7 @@
   },
   {
    "id": "K20",
-   "at": 783.8,
+   "at": 785.3,
    "len": 5,
    "part": 6,
    "scenes": [
@@ -913,15 +913,15 @@
    "takes": 2,
    "intro_s": 3.2,
    "near_silence": [
-    788.6,
-    789.5
+    790.1,
+    791
    ],
    "gen_len": 9,
    "cost": 270
   },
   {
    "id": "W3",
-   "at": 790.8,
+   "at": 792.3,
    "len": 16.4,
    "part": 6,
    "scenes": [
@@ -942,7 +942,7 @@
   },
   {
    "id": "K20b",
-   "at": 806.4,
+   "at": 807.9,
    "len": 26.6,
    "part": 6,
    "scenes": [
@@ -959,7 +959,7 @@
   },
   {
    "id": "K20r",
-   "at": 832.6,
+   "at": 834.1,
    "len": 13.5,
    "part": 6,
    "scenes": [
@@ -979,7 +979,7 @@
   },
   {
    "id": "K21a",
-   "at": 846,
+   "at": 847.5,
    "len": 26.2,
    "part": 7,
    "scenes": [
@@ -998,7 +998,7 @@
   },
   {
    "id": "K21b",
-   "at": 871.9,
+   "at": 873.4,
    "len": 6.5,
    "part": 7,
    "scenes": [
@@ -1021,7 +1021,7 @@
   },
   {
    "id": "K22a",
-   "at": 878.4,
+   "at": 879.9,
    "len": 9.8,
    "part": 7,
    "scenes": [
@@ -1039,7 +1039,7 @@
   },
   {
    "id": "K22r1",
-   "at": 887.7,
+   "at": 889.2,
    "len": 8,
    "part": 7,
    "scenes": [
@@ -1061,7 +1061,7 @@
   },
   {
    "id": "K22p",
-   "at": 892,
+   "at": 893.5,
    "len": 8,
    "part": 7,
    "scenes": [
@@ -1084,7 +1084,7 @@
   },
   {
    "id": "K22r2",
-   "at": 899.4,
+   "at": 900.9,
    "len": 5.2,
    "part": 7,
    "scenes": [
@@ -1105,7 +1105,7 @@
   },
   {
    "id": "K22h",
-   "at": 904.4,
+   "at": 905.9,
    "len": 10.6,
    "part": 7,
    "scenes": [
@@ -1123,7 +1123,7 @@
   },
   {
    "id": "K22b",
-   "at": 914.4,
+   "at": 915.9,
    "len": 16.2,
    "part": 7,
    "scenes": [
@@ -1140,7 +1140,7 @@
   },
   {
    "id": "K23",
-   "at": 929.6,
+   "at": 931.1,
    "len": 42.2,
    "part": 7,
    "scenes": [
@@ -1154,19 +1154,19 @@
    "takes": 2,
    "gives_way": [
     [
-     949.6,
-     955.1,
+     951.1,
+     956.6,
      "Q118"
     ],
     [
-     964,
-     967.1,
+     965.5,
+     968.6,
      "Q120"
     ]
    ],
    "near_silence": [
-    971.2,
-    971.8
+    972.7,
+    973.3
    ],
    "gen_len": 46.2,
    "cost": 1386,
@@ -1174,7 +1174,7 @@
   },
   {
    "id": "K23e",
-   "at": 930.4,
+   "at": 931.9,
    "len": 2,
    "part": 7,
    "scenes": [
@@ -1197,7 +1197,7 @@
   },
   {
    "id": "W4a",
-   "at": 972,
+   "at": 973.5,
    "len": 20.8,
    "part": 7,
    "scenes": [
@@ -1206,7 +1206,7 @@
    "short": null,
    "theme": "full",
    "family": "PT-A 주제 전체(첼로 + 현)",
-   "does": "큰 고조 ② — 부르심의 주제가 처음으로 온전히 크게, PT-A의 정점(파일 8–10 s)이 980–982 s. 985.7(L110·Q132)부터는 정점보다 8–10 dB 아래로 내려와 그 밤의 숨(W4c)이 들리고, 맺는 음(992.8)까지 — 꼬리는 C5 제목 밑",
+   "does": "큰 고조 ② — 부르심의 주제가 처음으로 온전히 크게, PT-A의 정점(파일 8–10 s)이 980–982 s. PT-A의 맺는 음(994.3)까지 — 그 뒤 L110(992.2)… Q132(994.8)는 고요 속에 뜸(관리자 #197 ④(나), 내림 없음)",
    "draft": "sound/theme/PT-A-cello.mp3",
    "src": [
     0,
@@ -1219,14 +1219,9 @@
    "takes": 0,
    "cost": 0,
    "review": "M2·M3",
-   "gives_way": [
-    [
-     985.7,
-     990.9,
-     "L110·Q132 (읽는 말씀)"
-    ]
-   ],
-   "bus_ceiling": {
+   "gives_way": [],
+   "note": "PT-A 맺는 음까지(파일 0–20.8 s) — 꼬리는 C5 제목 밑, 다음 목소리 993.5",
+   "bus_ceiling_dropped": {
     "target": "985.7–992.8에 음악 전체가 정점보다 8–10 dB 아래 (W4c 그 밤의 숨이 들리게, 검토 M3)",
     "how": [
      "W4b 프롬프트: 11 s(983)부터 내려가 12.5 s(984.5)엔 정점보다 한참 아래",
@@ -1234,12 +1229,11 @@
      "모자라는 만큼만 cues.json bus.music_ceiling 점 [[984.7, 정점], [985.7, 정점−9], [992.8, 정점−9]] — 1 s에 걸친 천천히 내림, 정점 dB는 최종 테이크를 music-arc로 잰 뒤 채움"
     ],
     "if_shift": "그림 +5 s(관리자 선택 ④)이면 이 내림은 필요 없음 — 주제가 다 맺은 뒤 L110·Q132가 고요 속에 뜸"
-   },
-   "note": "PT-A 맺는 음까지(파일 0–20.8 s) — 꼬리는 C5 제목 밑, 다음 목소리 993.5"
+   }
   },
   {
    "id": "W4b",
-   "at": 973.5,
+   "at": 975,
    "len": 19.3,
    "part": 7,
    "scenes": [
@@ -1248,8 +1242,8 @@
    "short": null,
    "theme": "none",
    "family": "열린 아침: 열린 5도 페달(D·A) — 호른·팀파니 롤·낮은 현·높은 현",
-   "does": "PT-A 밑에 겹치는 바닥: 해돋이의 넓이만 더하고 선율·화음 진행은 없음(조성 충돌 없음), 985.7 그 밤의 등불에서 내려옴",
-   "prompt": "A wide morning shore at sunrise, open air. No melody at all: an orchestral open-fifth pedal on D and A only, with no third — horns, a soft timpani roll and low strings, with high strings holding the same open fifth above — swelling slowly from quiet to a full, radiant sound at about 6 to 10 seconds. From about 11 seconds it lowers steadily, and by about 12.5 seconds it is a soft held fifth well below its height, staying low to the end. Free tempo. No drum kit, no synths, no melody, no chord changes.",
+   "does": "PT-A 밑에 겹치는 바닥: 해돋이의 넓이만 더하고 선율·화음 진행은 없음 — PT-A가 맺는 994.3에 함께 맺음(그림 +5 s, 관리자 #197 ④(나): 그 뒤 고요 속에 L110·Q132)",
+   "prompt": "A wide morning shore at sunrise, open air. No melody at all: an orchestral open-fifth pedal on D and A only, with no third — horns, a soft timpani roll and low strings, with high strings holding the same open fifth above — swelling slowly from quiet to a full, radiant sound at about 6 to 10 seconds, holding that warmth until about 14 seconds, then settling slowly and ending softly on the held fifth at about 19 seconds, as the sun stands clear. Free tempo. No drum kit, no synths, no melody, no chord changes.",
    "takes": 3,
    "window": true,
    "layer": true,
@@ -1259,7 +1253,7 @@
   },
   {
    "id": "W4c",
-   "at": 985.7,
+   "at": 992.2,
    "len": 3,
    "part": 7,
    "scenes": [
@@ -1283,7 +1277,7 @@
   },
   {
    "id": "K25",
-   "at": 990.4,
+   "at": 996.9,
    "len": 43.2,
    "part": 8,
    "scenes": [
@@ -1298,8 +1292,8 @@
    "intro_s": 2.8,
    "gives_way": [
     [
-     1020.5,
-     1033.2,
+     1027,
+     1039.7,
      "Q6a"
     ]
    ],
@@ -1309,7 +1303,7 @@
   },
   {
    "id": "K26a",
-   "at": 1032.9,
+   "at": 1039.4,
    "len": 24.7,
    "part": 8,
    "scenes": [
@@ -1326,7 +1320,7 @@
   },
   {
    "id": "K26e",
-   "at": 1042.2,
+   "at": 1048.7,
    "len": 3,
    "part": 8,
    "scenes": [
@@ -1350,7 +1344,7 @@
   },
   {
    "id": "K26b",
-   "at": 1057.3,
+   "at": 1063.8,
    "len": 14.3,
    "part": 8,
    "scenes": [
@@ -1367,7 +1361,7 @@
   },
   {
    "id": "K27",
-   "at": 1070.6,
+   "at": 1077.1,
    "len": 33,
    "part": 8,
    "scenes": [
@@ -1381,8 +1375,8 @@
    "takes": 2,
    "gives_way": [
     [
-     1091.7,
-     1103.3,
+     1098.2,
+     1109.8,
      "Q20"
     ]
    ],
@@ -1392,7 +1386,7 @@
   },
   {
    "id": "K28a",
-   "at": 1103,
+   "at": 1109.5,
    "len": 13.5,
    "part": 8,
    "scenes": [
@@ -1412,7 +1406,7 @@
   },
   {
    "id": "K28b",
-   "at": 1115.9,
+   "at": 1122.4,
    "len": 8,
    "part": 8,
    "scenes": [
@@ -1434,7 +1428,7 @@
   },
   {
    "id": "K28c",
-   "at": 1123.4,
+   "at": 1129.9,
    "len": 13.3,
    "part": 8,
    "scenes": [
@@ -1452,7 +1446,7 @@
   },
   {
    "id": "K29a",
-   "at": 1136,
+   "at": 1142.5,
    "len": 14.2,
    "part": 8,
    "scenes": [
@@ -1469,7 +1463,7 @@
   },
   {
    "id": "K29b",
-   "at": 1149.7,
+   "at": 1156.2,
    "len": 10.5,
    "part": 8,
    "scenes": [
@@ -1491,7 +1485,7 @@
   },
   {
    "id": "K29c",
-   "at": 1159.8,
+   "at": 1166.3,
    "len": 9.4,
    "part": 8,
    "scenes": [
@@ -1505,8 +1499,8 @@
    "takes": 2,
    "gives_way": [
     [
-     1160,
-     1168.7,
+     1166.5,
+     1175.2,
      "Q2"
     ]
    ],
@@ -1515,7 +1509,7 @@
   },
   {
    "id": "W5b",
-   "at": 1167.4,
+   "at": 1173.9,
    "len": 23.6,
    "part": 8,
    "scenes": [
@@ -1535,7 +1529,7 @@
   },
   {
    "id": "W5a",
-   "at": 1167.6,
+   "at": 1174.1,
    "len": 23.4,
    "part": 8,
    "scenes": [
@@ -1703,5 +1697,1274 @@
     ]
    }
   ]
+ },
+ "time_inserts": [
+  {
+   "before": "N25",
+   "sec": 1.5,
+   "at_before": 748.9,
+   "why": "빈 길(N150) 바람만 있는 시간 +1.5 s — 연출 감독 제안 ⑤"
+  },
+  {
+   "before": "L110",
+   "sec": 5,
+   "at_before": 985.7,
+   "why": "W4a 주제가 맺은 뒤 L110·Q132·C5 — 연출·사운드 감독 ④(나)"
+  }
+ ],
+ "owner_decisions": {
+  "at": "2026-12-07",
+  "by": "관리자 #197 \"이번엔 바르코말고 일레븐랩스써 / 전부추천대로해\"",
+  "picked": {
+   "①쇼츠 주제": "(나) 베드로 쇼츠 9편만",
+   "②크기": "본편 −16.5 · 쇼츠 −14",
+   "③같은 선율": "(가) PT-A 녹음 재사용, W2-alt 대기",
+   "④Q132": "(나) 그림 +5 s",
+   "⑤그림": "2부 screen 글 · 관정 창빛 새벽 · 빈 길 +1.5 s",
+   "⑥고요": "(가) 소리 셋",
+   "⑦PT-B·C": "추천 자리",
+   "⑧예산": "VARCO 스케치 대신 ElevenLabs로 바로(관리자) — 2가지씩, 둘 다 어긋날 때만 더"
+  }
+ },
+ "mix": {
+  "under_lufs": -25,
+  "layer_lufs": -29,
+  "window_lufs": {
+   "W1": -22.5,
+   "W2a": -22.5,
+   "W2b": -22.5,
+   "W3": -16.5,
+   "W4a": -16.5,
+   "W4b": -18,
+   "W5a": -16,
+   "W5b": -20
+  },
+  "cue_lufs": {
+   "K01a": -27,
+   "K21b": -28
+  },
+  "xfade_max": 2.5,
+  "fout_alone": 1.5,
+  "fin_alone": 0.3,
+  "note": "under_lufs = 해설(줄마다 −18.5) 밑 6.5 LU(music-plan.json과 같음). K01a·K21b는 해설보다 ≥8 dB 아래(검토 N8·S8). W1 −22.5는 W4a −16.5보다 6 dB 작게(S9). W4b·W5b는 PT-A 밑 바닥이라 4 dB 낮게. 덕 없음(#43·#48)",
+  "min_overlap": 1,
+  "ceiling": {
+   "above_p50": 5,
+   "ramp_s": 1.5,
+   "note": "세 큰 고조(swell: W3 휘장 · W4a 해돋이 · W5a 끝)만 가운데값 + 8.5 dB까지(대비 상한 9, 「그리스도」 #51 소리가 큰 느낌), 나머지는 + 5 dB까지 — 넘는 곳은 music-bus가 천천히(≤6 dB/s) 내린다",
+   "climax_above_p50": 9
+  }
+ },
+ "picks": {
+  "W5b": {
+   "take": "b",
+   "manual": true,
+   "m": {
+    "a": {
+     "dur": 28,
+     "med": -26.1,
+     "tail": -5.5,
+     "head": -2.2,
+     "burst": 2.7,
+     "give": null,
+     "score": -0.8,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 28,
+     "med": -20.3,
+     "tail": -1.2,
+     "head": -6.2,
+     "burst": 7,
+     "give": null,
+     "score": -0.8,
+     "quietEnd": false
+    },
+    "c": {
+     "dur": 28,
+     "med": -22,
+     "tail": -6.9,
+     "head": -5.3,
+     "burst": 4.8,
+     "give": null,
+     "score": -1.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "K01b": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 17,
+     "med": -42.2,
+     "tail": -5.6,
+     "head": -4,
+     "burst": 14.2,
+     "give": 10.2,
+     "score": -7.7,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 16.5,
+     "med": -34.4,
+     "tail": -19,
+     "head": -2.9,
+     "burst": 7.7,
+     "give": 2.3,
+     "score": -3.1,
+     "quietEnd": true
+    }
+   }
+  },
+  "K02": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 21,
+     "med": -41.4,
+     "tail": -4.7,
+     "head": -12,
+     "burst": 8.4,
+     "give": null,
+     "score": -1.3,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 21,
+     "med": -40.7,
+     "tail": -1.6,
+     "head": -11.9,
+     "burst": 4,
+     "give": null,
+     "score": -0.6,
+     "quietEnd": false
+    }
+   }
+  },
+  "K02d": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 17.5,
+     "med": -34.8,
+     "tail": 6.3,
+     "head": -17.7,
+     "burst": 9.8,
+     "give": null,
+     "score": -1.6,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 17.5,
+     "med": -30.5,
+     "tail": 1.2,
+     "head": -3,
+     "burst": 10.8,
+     "give": null,
+     "score": -1.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "K03a": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 24,
+     "med": -29.2,
+     "tail": 12.3,
+     "head": -23.3,
+     "burst": 16.3,
+     "give": null,
+     "score": -6.3,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 24,
+     "med": -29.4,
+     "tail": 4.5,
+     "head": -31.7,
+     "burst": 8.1,
+     "give": null,
+     "score": -6.3,
+     "quietEnd": true
+    }
+   }
+  },
+  "K03b": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 46.5,
+     "med": -32.1,
+     "tail": 5.4,
+     "head": -13.4,
+     "burst": 10.7,
+     "give": 1.1,
+     "score": -2.7,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 46.5,
+     "med": -39.4,
+     "tail": -4.6,
+     "head": -2.7,
+     "burst": 20.9,
+     "give": 5.7,
+     "score": -18.1,
+     "quietEnd": true
+    }
+   }
+  },
+  "K04": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 52.5,
+     "med": -29.1,
+     "tail": -8.7,
+     "head": -30.8,
+     "burst": 4.4,
+     "give": null,
+     "score": -5.4,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 52.5,
+     "med": -26.6,
+     "tail": 0.4,
+     "head": -24.2,
+     "burst": 2.9,
+     "give": null,
+     "score": -0.3,
+     "quietEnd": true
+    }
+   }
+  },
+  "K05a": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 34,
+     "med": -20.7,
+     "tail": -0.5,
+     "head": -0.4,
+     "burst": 2,
+     "give": 0.3,
+     "score": -0.6,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 33.5,
+     "med": -32.9,
+     "tail": 0.7,
+     "head": 5.7,
+     "burst": 12.1,
+     "give": 5.6,
+     "score": -6.9,
+     "quietEnd": false
+    }
+   }
+  },
+  "K05b": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 19.5,
+     "med": -28.3,
+     "tail": 3.1,
+     "head": -3.4,
+     "burst": 10.9,
+     "give": 3.6,
+     "score": -5,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 19.5,
+     "med": -22.3,
+     "tail": -2.5,
+     "head": -6.9,
+     "burst": 4.3,
+     "give": 1.2,
+     "score": -1.9,
+     "quietEnd": false
+    }
+   }
+  },
+  "K06": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 25.5,
+     "med": -18.7,
+     "tail": -9.5,
+     "head": -2.7,
+     "burst": 4.7,
+     "give": null,
+     "score": -0.5,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 25.5,
+     "med": -18.7,
+     "tail": -0.3,
+     "head": -1.3,
+     "burst": 2.3,
+     "give": null,
+     "score": -0.2,
+     "quietEnd": true
+    }
+   }
+  },
+  "K07": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 34,
+     "med": -21.7,
+     "tail": 3.2,
+     "head": -14.6,
+     "burst": 6.3,
+     "give": null,
+     "score": -1,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 34,
+     "med": -15.4,
+     "tail": 1.2,
+     "head": -20.7,
+     "burst": 5.5,
+     "give": null,
+     "score": -0.7,
+     "quietEnd": false
+    }
+   }
+  },
+  "K07b": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 12,
+     "med": -24.5,
+     "tail": 0.5,
+     "head": -7.6,
+     "burst": 4.4,
+     "give": null,
+     "score": -0.5,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 12,
+     "med": -25.8,
+     "tail": 3.2,
+     "head": -9.1,
+     "burst": 7.3,
+     "give": null,
+     "score": -1.1,
+     "quietEnd": false
+    }
+   }
+  },
+  "K08a": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 53.5,
+     "med": -20.7,
+     "tail": 0.1,
+     "head": -5.1,
+     "burst": 3.8,
+     "give": null,
+     "score": -0.4,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 53.5,
+     "med": -24.8,
+     "tail": -3.2,
+     "head": -8.3,
+     "burst": 7.2,
+     "give": null,
+     "score": -0.7,
+     "quietEnd": true
+    }
+   }
+  },
+  "K08b": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 10,
+     "med": -19,
+     "tail": -4.9,
+     "head": 6.9,
+     "burst": 8.7,
+     "give": 8.7,
+     "score": -6.9,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 10,
+     "med": -15.4,
+     "tail": -3.4,
+     "head": 1.1,
+     "burst": 3.7,
+     "give": -8.3,
+     "score": 5.6,
+     "quietEnd": true
+    }
+   }
+  },
+  "K09": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 46,
+     "med": -26.2,
+     "tail": 0.3,
+     "head": 1.5,
+     "burst": 8.6,
+     "give": -0.6,
+     "score": -0.3,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 46,
+     "med": -20.2,
+     "tail": 1.6,
+     "head": 4.8,
+     "burst": 6.4,
+     "give": -0.1,
+     "score": -0.7,
+     "quietEnd": false
+    }
+   }
+  },
+  "K10a": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 33.5,
+     "med": -32.2,
+     "tail": -2.3,
+     "head": -33.6,
+     "burst": 10.5,
+     "give": null,
+     "score": -6.3,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 33.5,
+     "med": -19.3,
+     "tail": -4.1,
+     "head": -25,
+     "burst": 7.7,
+     "give": null,
+     "score": -1.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "K10b": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 35,
+     "med": -26.4,
+     "tail": -3.5,
+     "head": -1.5,
+     "burst": 7.5,
+     "give": 4,
+     "score": -5.1,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 35,
+     "med": -22.7,
+     "tail": -1,
+     "head": -2.2,
+     "burst": 5.6,
+     "give": 3.3,
+     "score": -4,
+     "quietEnd": false
+    }
+   }
+  },
+  "K11a": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 29.5,
+     "med": -25.9,
+     "tail": -25.4,
+     "head": 3.6,
+     "burst": 7.1,
+     "give": -16.7,
+     "score": -24,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 29.5,
+     "med": -25.5,
+     "tail": -2.6,
+     "head": -0.7,
+     "burst": 7.2,
+     "give": -0.2,
+     "score": -0.8,
+     "quietEnd": false
+    }
+   }
+  },
+  "K11b": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 47,
+     "med": -26.8,
+     "tail": -9.4,
+     "head": -6,
+     "burst": 9.9,
+     "give": 4,
+     "score": -5.9,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 47,
+     "med": -20.3,
+     "tail": -17.4,
+     "head": -43.5,
+     "burst": 7,
+     "give": -4.6,
+     "score": -13.6,
+     "quietEnd": false
+    }
+   }
+  },
+  "K12": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 22,
+     "med": -40.8,
+     "tail": -9.8,
+     "head": 8.7,
+     "burst": 17.1,
+     "give": null,
+     "score": -7.3,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 22,
+     "med": -15.6,
+     "tail": -0.3,
+     "head": 3.3,
+     "burst": 6,
+     "give": null,
+     "score": -0.6,
+     "quietEnd": false
+    }
+   }
+  },
+  "K13a": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 13,
+     "med": -14.7,
+     "tail": 0.8,
+     "head": 0.3,
+     "burst": 1.7,
+     "give": null,
+     "score": -0.3,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 13,
+     "med": -17.9,
+     "tail": 0.2,
+     "head": 0.5,
+     "burst": 1.2,
+     "give": null,
+     "score": -0.1,
+     "quietEnd": true
+    }
+   }
+  },
+  "K13b": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 56,
+     "med": -34.7,
+     "tail": -6.1,
+     "head": -17,
+     "burst": 12.7,
+     "give": 2.1,
+     "score": -4,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 56,
+     "med": -28.1,
+     "tail": -5.6,
+     "head": -20.4,
+     "burst": 13.6,
+     "give": -3.1,
+     "score": 1.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "K14": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 56,
+     "med": -25.8,
+     "tail": -11.6,
+     "head": -22.3,
+     "burst": 7.3,
+     "give": null,
+     "score": -1.9,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 56,
+     "med": -23.8,
+     "tail": 0.8,
+     "head": -7.7,
+     "burst": 11,
+     "give": null,
+     "score": -1.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "K15": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 25,
+     "med": -26.4,
+     "tail": -0.1,
+     "head": -12.7,
+     "burst": 7.3,
+     "give": null,
+     "score": -0.7,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 25,
+     "med": -22.9,
+     "tail": 0.2,
+     "head": -20.9,
+     "burst": 3.1,
+     "give": null,
+     "score": -0.3,
+     "quietEnd": true
+    }
+   }
+  },
+  "W2b": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 15,
+     "med": -21.5,
+     "tail": -3.1,
+     "head": -14.9,
+     "burst": 8.2,
+     "give": null,
+     "score": -0.8,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 15,
+     "med": -23.9,
+     "tail": -5.1,
+     "head": -44,
+     "burst": 7.3,
+     "give": null,
+     "score": -5.7,
+     "quietEnd": true
+    }
+   }
+  },
+  "K17": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 23.5,
+     "med": -25.2,
+     "tail": 3.1,
+     "head": -4.3,
+     "burst": 7,
+     "give": -0.4,
+     "score": -0.6,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 23.5,
+     "med": -37.7,
+     "tail": 0.1,
+     "head": 7.8,
+     "burst": 16.4,
+     "give": 7.8,
+     "score": -11.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "K18a": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 21.5,
+     "med": -22.9,
+     "tail": 1.5,
+     "head": -24.6,
+     "burst": 3.1,
+     "give": null,
+     "score": -0.5,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 21.5,
+     "med": -27.5,
+     "tail": 3,
+     "head": -15,
+     "burst": 9,
+     "give": null,
+     "score": -1.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "K18b": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 21,
+     "med": -19.4,
+     "tail": 0.9,
+     "head": -22.2,
+     "burst": 2.1,
+     "give": null,
+     "score": -0.3,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 21,
+     "med": -24,
+     "tail": 1.9,
+     "head": -29.4,
+     "burst": 3,
+     "give": null,
+     "score": -0.5,
+     "quietEnd": false
+    }
+   }
+  },
+  "K19": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 35.5,
+     "med": -47.3,
+     "tail": 8.6,
+     "head": 14.7,
+     "burst": 19.8,
+     "give": 9.7,
+     "score": -17.5,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 35.5,
+     "med": -38.3,
+     "tail": 12.5,
+     "head": -81.7,
+     "burst": 19.4,
+     "give": 10.6,
+     "score": -22.3,
+     "quietEnd": false
+    }
+   }
+  },
+  "K20": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 9,
+     "med": -46.1,
+     "tail": 5.2,
+     "head": -7.4,
+     "burst": 8.3,
+     "give": 7.2,
+     "score": -7.3,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 9,
+     "med": -40.9,
+     "tail": 2.4,
+     "head": -10.7,
+     "burst": 4,
+     "give": 3.3,
+     "score": -3.9,
+     "quietEnd": true
+    }
+   }
+  },
+  "W3": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 20.5,
+     "med": -17.8,
+     "tail": 0,
+     "head": -1.8,
+     "burst": 1.7,
+     "give": null,
+     "score": -0.2,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 20.5,
+     "med": -18.4,
+     "tail": -0.2,
+     "head": -3,
+     "burst": 1.1,
+     "give": null,
+     "score": -0.1,
+     "quietEnd": false
+    },
+    "c": {
+     "dur": 20.5,
+     "med": -17.6,
+     "tail": -0.6,
+     "head": -1,
+     "burst": 1.6,
+     "give": null,
+     "score": -0.2,
+     "quietEnd": false
+    },
+    "d": {
+     "dur": 20.5,
+     "med": -19.6,
+     "tail": 0.5,
+     "head": -20.7,
+     "burst": 1.4,
+     "give": null,
+     "score": -0.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "K20b": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 31,
+     "med": -16.7,
+     "tail": 0.4,
+     "head": -2.9,
+     "burst": 1.4,
+     "give": null,
+     "score": -0.2,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 31,
+     "med": -21.2,
+     "tail": 2,
+     "head": -4.3,
+     "burst": 3.3,
+     "give": null,
+     "score": -0.5,
+     "quietEnd": false
+    }
+   }
+  },
+  "K21a": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 30.5,
+     "med": -42.1,
+     "tail": -7.6,
+     "head": 4.3,
+     "burst": 15.7,
+     "give": null,
+     "score": -4.1,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 30.5,
+     "med": -23.4,
+     "tail": -3,
+     "head": -4.4,
+     "burst": 7.3,
+     "give": null,
+     "score": -0.7,
+     "quietEnd": true
+    }
+   }
+  },
+  "K22a": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 14,
+     "med": -26.2,
+     "tail": 1.5,
+     "head": -21.8,
+     "burst": 4.3,
+     "give": null,
+     "score": -0.6,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 14,
+     "med": -26,
+     "tail": 2.9,
+     "head": -19.4,
+     "burst": 4.1,
+     "give": null,
+     "score": -0.7,
+     "quietEnd": false
+    }
+   }
+  },
+  "K22h": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 15,
+     "med": -20.2,
+     "tail": -0.5,
+     "head": -0.2,
+     "burst": 2.4,
+     "give": null,
+     "score": -0.3,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 15,
+     "med": -21.6,
+     "tail": 2.1,
+     "head": 1.6,
+     "burst": 5.4,
+     "give": null,
+     "score": -0.8,
+     "quietEnd": false
+    }
+   }
+  },
+  "K22b": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 20.5,
+     "med": -20.1,
+     "tail": -9.1,
+     "head": 0.4,
+     "burst": 5.8,
+     "give": null,
+     "score": -0.6,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 20.5,
+     "med": -20.8,
+     "tail": -7.7,
+     "head": 4.3,
+     "burst": 5.2,
+     "give": null,
+     "score": -0.5,
+     "quietEnd": true
+    }
+   }
+  },
+  "K23": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 46.5,
+     "med": -29.9,
+     "tail": -4.2,
+     "head": 3.4,
+     "burst": 11.9,
+     "give": -4.1,
+     "score": 2.9,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 46.5,
+     "med": -18.4,
+     "tail": -2.1,
+     "head": -9.1,
+     "burst": 5.4,
+     "give": -0.1,
+     "score": -0.4,
+     "quietEnd": true
+    }
+   }
+  },
+  "W4b": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 23.5,
+     "med": -30.5,
+     "tail": -0.4,
+     "head": -38.5,
+     "burst": 11.2,
+     "give": null,
+     "score": -6.2,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 23.5,
+     "med": -32.9,
+     "tail": 3.9,
+     "head": -18.6,
+     "burst": 5.9,
+     "give": null,
+     "score": -1,
+     "quietEnd": false
+    },
+    "c": {
+     "dur": 23.5,
+     "med": -24.6,
+     "tail": -4,
+     "head": -3.8,
+     "burst": 8.1,
+     "give": null,
+     "score": -1.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "K25": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 47.5,
+     "med": -34.2,
+     "tail": -2.8,
+     "head": -21.6,
+     "burst": 12.1,
+     "give": 7.2,
+     "score": -7.5,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 47.5,
+     "med": -41,
+     "tail": -2.3,
+     "head": -5.2,
+     "burst": 8.5,
+     "give": 3.7,
+     "score": -4.8,
+     "quietEnd": false
+    }
+   }
+  },
+  "K26a": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 29,
+     "med": -21.4,
+     "tail": 0.4,
+     "head": 0.1,
+     "burst": 2.6,
+     "give": null,
+     "score": -0.3,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 29,
+     "med": -18.9,
+     "tail": -1.6,
+     "head": -5.8,
+     "burst": 6.2,
+     "give": null,
+     "score": -0.8,
+     "quietEnd": false
+    }
+   }
+  },
+  "K26b": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 18.5,
+     "med": -27,
+     "tail": 6.7,
+     "head": -19.8,
+     "burst": 9.8,
+     "give": null,
+     "score": -1.7,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 18.5,
+     "med": -41.6,
+     "tail": 6,
+     "head": -9.5,
+     "burst": 9.9,
+     "give": null,
+     "score": -1.6,
+     "quietEnd": false
+    }
+   }
+  },
+  "K27": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 37,
+     "med": -33.9,
+     "tail": -4.9,
+     "head": -4.4,
+     "burst": 9.9,
+     "give": 5.5,
+     "score": -7,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 37,
+     "med": -33.7,
+     "tail": -4.3,
+     "head": -20.4,
+     "burst": 15.7,
+     "give": -1,
+     "score": -3.5,
+     "quietEnd": false
+    }
+   }
+  },
+  "K28c": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 17.5,
+     "med": -32.3,
+     "tail": 1.7,
+     "head": 1.1,
+     "burst": 6.7,
+     "give": null,
+     "score": -0.8,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 17.5,
+     "med": -23,
+     "tail": 0.5,
+     "head": -13.7,
+     "burst": 5.4,
+     "give": null,
+     "score": -0.6,
+     "quietEnd": false
+    }
+   }
+  },
+  "K29a": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 18.5,
+     "med": -40.2,
+     "tail": 1.8,
+     "head": -25.3,
+     "burst": 3.2,
+     "give": null,
+     "score": -0.5,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 18.5,
+     "med": -24.1,
+     "tail": 4.9,
+     "head": -4.5,
+     "burst": 7.5,
+     "give": null,
+     "score": -1.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "K29c": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 13.5,
+     "med": -39.2,
+     "tail": 1.9,
+     "head": -15.2,
+     "burst": 3.8,
+     "give": 0.2,
+     "score": -0.8,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 13.5,
+     "med": -41.7,
+     "tail": 11.7,
+     "head": -15.8,
+     "burst": 16.1,
+     "give": 5.8,
+     "score": -11.7,
+     "quietEnd": false
+    }
+   }
+  }
  }
 }

@@ -9,7 +9,7 @@
 // copy). If any differs by more than encoding noise, it stops and says where: then the change is wider — name more ranges or render whole.
 // After the splice: out/film-<ori>.mp4 (the master sound.mjs muxes) → sound.mjs <film> <ori> → <film>-<ori>-narr.mp4, stamped with the
 // picture fingerprint v2 (+ the ranges, the frames checked).
-import { existsSync, writeFileSync, renameSync, rmSync } from 'node:fs';
+import { readFileSync, existsSync, writeFileSync, renameSync, rmSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,6 +29,12 @@ if (keys.some((t, i) => Math.abs(t - i * GOP) > .02) || +probe(base, ['-select_s
 // ranges → whole GOPs, merged
 let R = spec.split(',').map(s => s.split('-').map(Number)).map(([a, b]) => [Math.max(0, Math.floor(a / GOP) * GOP), Math.min(Math.ceil(dur * FPS) / FPS, Math.ceil(b / GOP) * GOP)]).sort((p, q) => p[0] - q[0]);
 R = R.reduce((m, r) => { const l = m[m.length - 1]; if (l && r[0] <= l[1]) l[1] = Math.max(l[1], r[1]); else m.push([...r]); return m; }, []);
+// the film got longer or shorter (time-insert.mjs, 2026-12-07 #197): everything from the first moved second to the end is new — the
+// last range must reach the old end, and it runs to the page's new DUR
+const DUR = +(readFileSync(join(MOT, page), 'utf8').match(/\bDUR\s*=\s*([\d.]+)/) || [])[1] || dur;
+if (Math.abs(DUR - dur) > .5) { const l = R[R.length - 1];
+  if (l[1] < Math.ceil(dur * FPS) / FPS - GOP) { console.error(`✗ the film is now ${DUR} s (render ${dur.toFixed(1)} s) — the last range must run to the end (…-${Math.ceil(DUR)})`); process.exit(1); }
+  l[1] = DUR; }
 const inR = t => R.some(([a, b]) => t > a - 1 && t < b + 1), total = R.reduce((s, [a, b]) => s + b - a, 0);
 console.log(`${film} ${ori}: ${R.map(([a, b]) => `${a}–${b}`).join(', ')} s → ${total.toFixed(0)} of ${dur.toFixed(0)} s (${(100 * total / dur).toFixed(1)} %)`);
 const h0 = srcHash(ctx(film), { v: 2 });   // the picture as it is NOW, before rendering (an edit made meanwhile is not stamped)
@@ -57,11 +63,11 @@ for (const [a, b] of R) { render('--from', String(a), '--to', String(b)); const 
 // 3. splice by stream copy: old GOPs before, the new part, old GOPs after …
 const list = join(OUT, `${film}-${ori}-splice.txt`), q = f => `file '${f.replace(/\\/g, '/')}'`, L = []; let t = 0;
 for (const [a, b, p] of parts) { if (a > t) L.push(q(base), `inpoint ${t}`, `outpoint ${a}`); L.push(q(p)); t = b; }
-if (t < dur - .01) L.push(q(base), `inpoint ${t}`);
+if (t < Math.min(dur, DUR) - .01) L.push(q(base), `inpoint ${t}`);
 writeFileSync(list, L.join('\n') + '\n');
 const master = join(OUT, `film-${ori}.mp4`), tmp = master.replace(/\.mp4$/, '.splice.mp4');
 execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-map', '0:v', '-c', 'copy', '-metadata', 'comment=osb-upload', '-movflags', '+faststart', tmp]);
-const n = +probe(tmp, ['-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets']), want = Math.round(dur * FPS);
+const n = +probe(tmp, ['-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets']), want = Math.round(DUR * FPS);
 if (Math.abs(n - want) > 1) { console.error(`✗ splice has ${n} frames, the film ${want} — not replacing anything`); process.exit(1); }
 renameSync(tmp, master); rmSync(list); parts.forEach(([, , p]) => rmSync(p));
 // 4. sound back on, and the stamp

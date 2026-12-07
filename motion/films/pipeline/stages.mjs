@@ -309,7 +309,7 @@ const G = {
     // the length can change in the sound stage too (a longer take moves the end card): 「그리스도」 2026-11-15 went to 3:03 and only the
     // picture gate knew (관리자 #47 "3분 넘으면 안 되잖아") — check it here as well
     { const P = J(join(sd, 'place.json')), d = Math.max(P?.dur || 0, c.cues.dur || 0, c.s?.dur || 0); if (FMT(c).portrait_max_s && d > FMT(c).portrait_max_s + .5) why.push(`길이 ${d}s > ${FMT(c).portrait_max_s}s(쇼츠 3:00) — 끝을 줄인다`);
-      if (FMT(c).minutes && d && (d < FMT(c).minutes[0] * 60 - 30 || d > FMT(c).minutes[1] * 60 + 30)) why.push(`길이 ${d}s — ${FMT(c).minutes.join('–')}분 형식`); }
+      if (FMT(c).minutes && d && (d < FMT(c).minutes[0] * 60 - 30 || (FMT(c).minutes[1] != null && d > FMT(c).minutes[1] * 60 + 30))) why.push(`길이 ${d}s — ${FMT(c).minutes[0]}분${FMT(c).minutes[1] != null ? '–' + FMT(c).minutes[1] + '분' : ' 이상'} 형식`); }
     if ((c.cues.ducks || []).length < T.sound.ducks_min) why.push(`숨 멈춤(ducks) ${(c.cues.ducks || []).length}개 < ${T.sound.ducks_min}`);
     // the score's shape (관리자 2026-11-15 「그리스도」 #48 끝 화면 앞에서 음악이 꺼짐 · #49 "단조로워 — 기승전결·긴장감·전율·고조"): music-arc.mjs on the music alone
     { const cardAt = Math.max(...c.lines.map(l => l.at ?? 0));

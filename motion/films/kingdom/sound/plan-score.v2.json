@@ -1,0 +1,1707 @@
+{
+ "_about": "「kingdom」 배경음악 = ElevenLabs 영화 음악 계획 v2(2026-12-07 라운드 3: 사운드 감독 + 연출 감독 합의안에 연출 검토 score-talk/3-director-review.md의 must 4·should 14·nit 8 반영, score-talk/2-joint.md). plan-score.json과 같은 틀(cues[].id·at·len·intro_s·draft·prompt·takes·cost) — shorts-music-check.mjs --plan plan-score.v2.json으로 읽힌다. 음악 단위 = 장면(연출 장면 지도 40개, scenes 칸), 큐 경계 = 장면 경계 ∪ 하드 사건(닭 648.17 · 휘장 789.55 · 해돋이 W4 · 하드 컷 276.7·459.8·743.9). 프롬프트는 첫 영상 방식(악기 이름·선법·BPM·그림 비유·at about N s·끝나는 모양·no drums), 공통 머리말 없음. draft = 이미 있는 녹음(PT-A·B·C) 구간, reuse = 이 계획의 다른 큐에서 고른 테이크의 구간(같은 음을 다시 들려주는 유일한 방법 — ElevenLabs는 같은 선율을 다시 못 부른다), layer = 다른 큐 위에 겹침. 생성 전 VARCO Sound 스케치(drafts-on-varco) → 관리자 OK → ElevenLabs.",
+ "model": "eleven_music_v2_5",
+ "rate_credits_per_s": 15,
+ "budget": {
+  "balance_before": 42800,
+  "balance_note": "사운드 감독 브리핑 기준 남은 약 42,800(2026-12-07) — 생성 전 credits.mjs로 다시 잰다",
+  "generated_cues": 45,
+  "generated_seconds_in_film": 1066.4,
+  "pad_s_per_cue": 4,
+  "estimate": 38768,
+  "estimate_note": "큐마다 (길이 + 4 s) × 가지 수 × 15. 2가지 기본, W3 4가지, W4b·W5b 3가지. draft·reuse는 0",
+  "reserve_after": 4032,
+  "reserve_note": "남는 것은 두 가지가 다 그림과 어긋나는 큐의 다시 받기용(paid-generation-economy: 2가지로 시작, 둘 다 어긋날 때만 더)",
+  "spent_already": "시험 W1·K04 2가지씩 2,172(plan-score v1) — v2에서는 쓰지 않음(프롬프트가 바뀜)",
+  "alternative_note": "W2-alt(새 첼로 한 파일, 660)는 스케치 1에서 이음새가 들릴 때만 — 그때 W2b(435)를 대신하므로 차이는 +225",
+  "round3_change": "라운드 2 추정 39,098 → 38768 (그물을 녹음으로 다시 쓰며 줄고, W2b·W4b가 길어지며 늚)"
+ },
+ "drafts": {
+  "PT-A-cello": "부르심의 주제(같은 음이 필요한 여섯 자리): W1 제목 0–20.8 · W2a 통곡 0–8(현이 들어오기 전까지) · K21b 골목 6–12.5 · W4a 해돋이 0–20.8(맺는 음까지) · K28b 우리에게 0–8 · W5a 끝 0–23.4",
+  "PT-B-ney-strings": "새벽 호수의 피리: K01a 영화 첫 소리 0–12 · K22p 바닷가의 누군가 0–8 (같은 녹음 = 운)",
+  "PT-C-piano-strings": "흙벽 방: K02c 58 s 0–8.2 · K29b 1149.7 s 0–10.5 (같은 녹음 = 수미)"
+ },
+ "motifs": {
+  "calling": "부르심의 주제(PT-A) — 베드로를, 마지막엔 우리를 부르는 자리에만. 같은 음(녹음 재사용) 여섯 자리 + 생성 큐의 「주제 몸짓」(첼로가 오르다 집으로 돌아오는 짧은 구절, 음은 매번 다름) theme: gesture",
+  "opening": "열림 — 하나님의 빛이 내려올 때 크기가 아니라 화성이 열림(대개 F장조, 높은 현 하모닉스): K01b·K02·K03b·K05b·K11b·K19·W3·K21a·K23·K25",
+  "sword": "칼의 나라 — 낮은 호른의 규칙적 걸음 + 낮은 북, 네 번 나오고 나올 때마다 풀림: K07(250) · K14(614) · K17(704) · K25(999); 일그러진 메아리 K09(338)·K18b(736.9)",
+  "rhymes_by_audio": "K04 끝 → K06r·K20r·K28a(유리) · K09 → K11e(섬김의 화음) · K10b → K19r(빈손) · K03a → K22r1·K22r2(그물 — 1부가 끊긴 자리부터만 새로 K22h) · K03b → K26e(사람을 취하리라) · K15 → K23e(숯불이 겹침)·W4c(그 밤) · PT-A·PT-B·PT-C 위",
+  "rhymes_by_words": "군중의 들뜸: K07 → K13a · 식탁의 소리(류트 + 감바): K06 → K11b(삭개오 집) → K13b(문 등불) → K26a(초대교회) · 숯불의 숨: 좁아짐(K15) → 넓어짐(K23) · 첫 소개 K02d → 노년 K26b",
+  "instrument_rule": "펠트 피아노는 흙벽 방(PT-C: K02c·K29b)에만 — 수미가 「또 피아노」가 되지 않게(검토 S1)"
+ },
+ "silences": {
+  "hard": [
+   [
+    276.7,
+    "하드 컷 — K07 뚝"
+   ],
+   [
+    459.8,
+    "하드 컷 — K11a 뚝"
+   ],
+   [
+    648.17,
+    "닭 울음 — K15 뚝, W2a(674.5)까지 음악 0"
+   ],
+   [
+    743.9,
+    "하드 컷 — 빈 길 743.9–748.9 바람만"
+   ],
+   [
+    846.3,
+    "하드 컷 — 휘장 → 사흘 뒤 무덤(큐 경계 K20r/K21a)"
+   ],
+   [
+    878.7,
+    "하드 컷 — 골목 → 밤 호수(큐 경계 K21b/K22a)"
+   ]
+  ],
+  "near": [
+   [
+    109.7,
+    110.7,
+    "NS1"
+   ],
+   [
+    332.2,
+    333.2,
+    "NS2"
+   ],
+   [
+    652.4,
+    661.6,
+    "가장 깊은 고요(음악 0, 바닥 −45 dB)"
+   ],
+   [
+    774.5,
+    775.3,
+    "낙원 앞 0.8 s"
+   ],
+   [
+    788.6,
+    789.5,
+    "NS4 휘장 직전"
+   ],
+   [
+    971.2,
+    971.8,
+    "NS5"
+   ]
+  ],
+  "rule": "정적은 음악 파일 안(또는 그 시각의 편집)으로 — 섞기 덕 없음(#43·#48), −45 dB 밑으로 꺼뜨리지 않음"
+ },
+ "cues": [
+  {
+   "id": "K01a",
+   "at": 0,
+   "len": 12,
+   "part": 1,
+   "scenes": [
+    1
+   ],
+   "short": "S01",
+   "theme": "none",
+   "family": "PT-B 니 피리 + 낮은 현 (새벽 호수)",
+   "does": "영화의 첫 소리 — 새벽 호수 위 니 피리 한 줄. 892 s(장면 30, 바닷가의 누군가)에서 같은 녹음이 다시 나온다",
+   "draft": "sound/theme/PT-B-ney-strings.mp3",
+   "src": [
+    0,
+    12
+   ],
+   "fout": 2,
+   "takes": 0,
+   "cost": 0,
+   "review": "N8",
+   "note": "N01 첫 질문(0.3–5) 밑에서는 목소리보다 ≥8 dB 아래"
+  },
+  {
+   "id": "K01b",
+   "at": 10.5,
+   "len": 12.5,
+   "part": 1,
+   "scenes": [
+    1
+   ],
+   "short": "S01",
+   "theme": "none",
+   "family": "낮은 현 열린 5도 + 하프 하모닉스",
+   "does": "빛이 호수를 건널 때 첫 「열림」, Q1 말씀 동안 화음 하나로 머묾, 끝은 낮은 D 하나로 제목 주제에 넘김",
+   "prompt": "Dawn over a still lake, a held breath of music: very soft open fifths on low divided strings and a few harp harmonics glinting like the first light running across the water. At about 1 second the harmony slowly opens from D to a luminous F major with a raised fourth, then simply holds, unmoving, with no melody at all. At about 9 seconds everything thins to a single low D on a cello, left hanging, waiting for a theme to begin. Free tempo, no pulse. No drums, no synths, no piano.",
+   "takes": 2,
+   "gives_way": [
+    [
+     11.6,
+     19.4,
+     "Q1"
+    ]
+   ],
+   "gen_len": 16.5,
+   "cost": 495
+  },
+  {
+   "id": "W1",
+   "at": 21.5,
+   "len": 20.8,
+   "part": 1,
+   "scenes": [
+    1,
+    2
+   ],
+   "short": "S01",
+   "theme": "full",
+   "family": "PT-A 첼로 + 현 (주제 원형)",
+   "does": "부르심의 주제가 처음 온전히 — 크레인과 함께 올라 T1(31 s)에서 가장 높은 음, 42 s 앞에서 맺음(크기 중간, 큰 고조 아님)",
+   "draft": "sound/theme/PT-A-cello.mp3",
+   "src": [
+    0,
+    20.8
+   ],
+   "window": true,
+   "fout": 2,
+   "note": "PT-A의 가장 큰 자리(파일 8–10 s)가 29.5–31.5 s = 제목 T1(31). W4a보다 ≥6 dB 작게, 바닥 없음(S9)",
+   "takes": 0,
+   "cost": 0,
+   "review": "S9"
+  },
+  {
+   "id": "K02",
+   "at": 41.6,
+   "len": 17,
+   "part": 1,
+   "scenes": [
+    3
+   ],
+   "short": null,
+   "theme": "none",
+   "family": "하모닉스 바이올린·첼레스타 → 비올라·첼로",
+   "does": "「죽어서 가는 곳」 밑은 높고 멀어 닿지 않는 소리, 52 s 빛이 땅에 내려오면 낮은 음역으로 내려와 닿음(열림)",
+   "prompt": "High, distant and thin: violins in harmonics and a soft celesta far above, like a single point of light in the clouds that cannot be reached, D dorian, no pulse. At about 10 seconds the sound comes down, slowly, through the violas into warm low cellos, as if that light were settling onto village roofs and fields; the harmony opens and settles low. It ends on a quiet low D chord, fading at about 16 seconds. No drums, no synths.",
+   "takes": 2,
+   "gen_len": 21,
+   "cost": 630
+  },
+  {
+   "id": "K02c",
+   "at": 57.8,
+   "len": 8.2,
+   "part": 1,
+   "scenes": [
+    3
+   ],
+   "short": null,
+   "theme": "none",
+   "family": "PT-C 펠트 피아노 혼자 (흙벽 방)",
+   "does": "흙벽 방의 소리 — 1149.7 s(장면 39)에서 같은 녹음으로 수미",
+   "draft": "sound/theme/PT-C-piano-strings.mp3",
+   "src": [
+    0,
+    8.2
+   ],
+   "fout": 1.5,
+   "takes": 0,
+   "cost": 0
+  },
+  {
+   "id": "K02d",
+   "at": 65.2,
+   "len": 13.2,
+   "part": 1,
+   "scenes": [
+    4
+   ],
+   "short": null,
+   "theme": "gesture",
+   "family": "첼로 독주(작게)",
+   "does": "베드로 소개 — 주제의 몸짓이 베드로의 크기로 처음, 혼자, 맺지 않음",
+   "prompt": "A solo cello alone, close and small, on a violet dawn lake: one short tender phrase that rises and turns back toward home but does not arrive, as if introducing a single fisherman in his boat; underneath only a faint bowed contrabass harmonic like lapping water. Around 60 BPM, D minor. At about 9 seconds the cello repeats its opening notes a little closer and stops on an unresolved note. No other instruments, no drums.",
+   "takes": 2,
+   "gen_len": 17.2,
+   "cost": 516
+  },
+  {
+   "id": "K03a",
+   "at": 77.6,
+   "len": 19.6,
+   "part": 1,
+   "scenes": [
+    5
+   ],
+   "short": "C1",
+   "theme": "none",
+   "family": "하프 물방울 → 하프·피치카토·바이올린의 빠른 반짝임",
+   "does": "빈 그물은 물방울뿐, 92.1 물속에서 1부의 하나뿐인 빠른 움직임(그물이 찢어짐 — 30번 장면 「버팀」과 짝), 96.9 엎드리는 순간 뚝",
+   "prompt": "Almost nothing at first: a faint low string drone and single harp notes like drops falling from an empty net in the grey before dawn, D dorian. At about 8 seconds a slow pulse begins, as if a hand pointed toward deep water. At about 14 seconds it bursts into motion under the water: rapid shimmering harp and pizzicato strings in running sixteenths, violins flashing like a shoal of silver fish, 96 BPM, growing until the net seems to tear. At about 19 seconds everything stops dead, as if cut. No drums, no synths, no brass.",
+   "takes": 2,
+   "edit": {
+    "stop_at": 96.9,
+    "why": "엎드림(N106) — 생성이 19 s를 못 지키면 그 시각에서 0.05 s로 끊음"
+   },
+   "gen_len": 23.6,
+   "cost": 708
+  },
+  {
+   "id": "K03b",
+   "at": 96.9,
+   "len": 33.4,
+   "part": 1,
+   "scenes": [
+    5
+   ],
+   "short": "C1",
+   "theme": "gesture",
+   "family": "낮은 첼로 지속음 → 현의 따뜻한 화음 → 첼로가 걸음으로",
+   "does": "Q101 밑 거의 무음, NS1(109.7–110.7) 정적, 「떠나지 않으셨습니다」에 따뜻한 화음, Q102 동안 머묾, 121.1부터 걸음으로 앞으로, 127.5 맺음 뒤 선율 없는 바닥",
+   "prompt": "After a sudden stillness, near silence on a dark morning lake: only a very low sustained cello note and the faint breath of strings, D minor, for about 13 seconds. At about 13 seconds, one second of complete silence. Then one warm, low major chord on the strings, like someone who did not go away; it holds gently, without melody. At about 24 seconds a solo cello begins to walk forward with a simple rising phrase over pizzicato basses, 63 BPM, like men setting off along a shore road. At about 30 seconds it comes home to a soft, resolved F major chord, then fades to a quiet low hum by the end. No drums, no synths.",
+   "takes": 2,
+   "gives_way": [
+    [
+     114.6,
+     121.1,
+     "Q102"
+    ]
+   ],
+   "near_silence": [
+    109.7,
+    110.7
+   ],
+   "gen_len": 37.4,
+   "cost": 1122
+  },
+  {
+   "id": "K04",
+   "at": 126.9,
+   "len": 48.3,
+   "part": 2,
+   "scenes": [
+    6
+   ],
+   "short": "S02",
+   "theme": "none",
+   "family": "오르간 페달 울림 + 글라스 하모니카·크로탈·현 하모닉스(유리) → 낮은 현",
+   "does": "시간 밖 성당의 유리빛, 144.5 화성이 비틀림, 151.7 유리가 깨지면(효과음이 앞) 금 간 불협, 157.6 높은 음 하나만 살아남음, 169 금 이음선에서 장조로 맺음. 끝 13 s는 「유리 음색」으로 240·832.8·1103 s에 다시 쓴다",
+   "prompt": "A dark cathedral nave with stained glass: a long reverberant organ-pedal hum, glass harmonica tones, bowed crotales and high string harmonics like coloured light falling through a window; unmetred, D major, luminous and ordered. The first 7 seconds are only the hum, with no melody. Then a slow, radiant, glassy line. At about 17 seconds the harmony twists and darkens. At about 25 seconds it is left as a cracked, unresolved dissonance, thin and cold. At about 31 seconds only one high clear note survives. At about 42 seconds warm low strings gather under it, piece by piece, like gold mending broken glass, and it resolves into F major, glowing and settled by about 47 seconds. No drums, no synths, no piano.",
+   "takes": 2,
+   "intro_s": 7.4,
+   "gen_len": 52.3,
+   "cost": 1569
+  },
+  {
+   "id": "K05a",
+   "at": 174,
+   "len": 29.5,
+   "part": 2,
+   "scenes": [
+    7
+   ],
+   "short": "S03",
+   "theme": "none",
+   "family": "뜯는 우드·리라 + 손가락 프레임 드럼(걸음) + 첼로 한 줄",
+   "does": "먼지 낀 마을 길의 걸음, 179.9 누운 이가 일어나는 선, Q41 치유 다섯마다 작게 밝아짐(말씀 밑이라 낮게, 넷째 「소리가 돌아옴」은 먹먹 → 맑음)",
+   "prompt": "A dusty village road at noon, sepia and warm: a softly plucked oud and lyre over a light walking pulse on a frame drum played with the fingers, 92 BPM, F major, gentle, never a march. At about 6 seconds the walk stops: in a dark room only a cello line rises once, like someone getting up from a sickbed. At about 14 seconds the walk returns, out on the road, and the texture stays low and light while five small brightenings come one after another, each a little warmer: eyes clearing, a walking stick dropped, skin washed clean, hearing returning (the fourth begins muffled and turns clear), the dead raised. It ends lightly at about 29 seconds. No drum kit, no synths, no brass.",
+   "takes": 2,
+   "gives_way": [
+    [
+     188.5,
+     202.7,
+     "Q41 (낮게)"
+    ]
+   ],
+   "gen_len": 33.5,
+   "cost": 1005,
+   "review": "N1"
+  },
+  {
+   "id": "K05b",
+   "at": 202.4,
+   "len": 15.1,
+   "part": 2,
+   "scenes": [
+    8
+   ],
+   "short": "S03",
+   "theme": "none",
+   "family": "비올라·첼로 하행 → 높은 현 화음",
+   "does": "지붕이 뜯긴 방 — 들것이 내려오는 속도로 위에서 아래로, Q42 동안 붙든 화음 하나(열림), 216.5 맺음",
+   "prompt": "In a dark room lit only through a hole torn in the roof: a slow descending line on violas and cellos, step by step, like a stretcher lowered on ropes, 54 BPM, D minor. At about 9 seconds the line stops and a single warm chord is held, high strings opening into F major like light settling on a man, completely still. It resolves softly at about 14 seconds. No drums, no synths.",
+   "takes": 2,
+   "gives_way": [
+    [
+     211.9,
+     216.8,
+     "Q42"
+    ]
+   ],
+   "gen_len": 19.1,
+   "cost": 573
+  },
+  {
+   "id": "K06",
+   "at": 215.9,
+   "len": 21.3,
+   "part": 2,
+   "scenes": [
+    9
+   ],
+   "short": "R1",
+   "theme": "none",
+   "family": "류트 + 비올라 다 감바(카라바조 시대) — 「식탁의 소리」",
+   "does": "세리의 식탁의 따뜻함, 수군거림(효과음) 편을 들지 않고 식탁에 머묾; 「식탁의 소리」는 469·1049 s에서 되울림",
+   "prompt": "Early seventeenth-century chamber music for a dim tax collector's house lit by a single shaft of window light, as in a Caravaggio painting: a lute and a viola da gamba play a warm, quietly smiling dance at 66 BPM in D dorian, intimate, people sharing one table. It stays warm and unbothered, as if it cannot hear the gossip outside the window. At about 13 seconds the gamba relaxes into a broad tune. At about 19 seconds it settles onto a held chord and fades away by about 21 seconds. No drums, no synths, no string section.",
+   "takes": 2,
+   "gen_len": 25.3,
+   "cost": 759,
+   "review": "S13"
+  },
+  {
+   "id": "K06r",
+   "at": 235.7,
+   "len": 12.6,
+   "part": 2,
+   "scenes": [
+    9
+   ],
+   "short": "R1",
+   "theme": "none",
+   "family": "K04의 끝(유리 음색 다시)",
+   "does": "다시 온전한 창 — 장면 6의 유리 음색이 돌아와 2부를 장조로 닫음",
+   "reuse": {
+    "cue": "K04",
+    "from_s": 35.7
+   },
+   "fin": 1.5,
+   "takes": 0,
+   "cost": 0,
+   "review": "S13"
+  },
+  {
+   "id": "K07",
+   "at": 246.9,
+   "len": 29.8,
+   "part": 3,
+   "scenes": [
+    10
+   ],
+   "short": "R2",
+   "theme": "none",
+   "family": "낮은 호른 둘의 규칙적 걸음 + 아주 약한 낮은 북(칼의 나라 ①) → 현·프레임 드럼의 들뜬 춤(중간에서 멈춤)",
+   "does": "「칼의 나라」 첫 등장 — 먼 실루엣의 무게(팡파르 아님) 밑에 뛰는 가슴, 오천 명에서 군중의 「조금 과한」 들뜸(크게 솟지 않음), 276.7 하드 컷에서 함성과 같은 프레임에 끊김",
+   "prompt": "A dusty hillside at sunset, long shadows, the soldiers tiny and far away. The first 3 seconds are only a low string drone. Then a measured, regular tread: two low horns in repeated notes over a very soft low drum, 76 BPM, A minor — weight, not fanfare; beneath it a quicker, hopeful heartbeat pulse in the cellos. At about 18 seconds the hope turns into a crowd's eager, slightly too excited dance on strings and frame drum, bright and restless, A major, and it stays at that level. At about 29.8 seconds it is cut off dead in the middle of a bar. No trombones, no timpani, no drum kit, no synths.",
+   "takes": 2,
+   "intro_s": 3.3,
+   "motif": "sword-1",
+   "edit": {
+    "stop_at": 276.7,
+    "why": "하드 컷(N119) — 함성과 같은 프레임"
+   },
+   "gen_len": 33.8,
+   "cost": 1014,
+   "review": "S10"
+  },
+  {
+   "id": "K07b",
+   "at": 276.7,
+   "len": 7.6,
+   "part": 3,
+   "scenes": [
+    10
+   ],
+   "short": "R2",
+   "theme": "none",
+   "family": "콘트라베이스 하모닉스(바람) + 비올라 한 줄",
+   "does": "언덕 위 혼자 — 바람과 외로운 한 줄",
+   "prompt": "A hilltop at dusk after the crowd has gone: only a soft, wind-like bowed contrabass harmonic and one lonely solo viola line of five or six slow notes, free tempo, A minor, ending on an open fifth. No other instruments.",
+   "takes": 2,
+   "gen_len": 11.6,
+   "cost": 348
+  },
+  {
+   "id": "K08a",
+   "at": 283,
+   "len": 49.4,
+   "part": 3,
+   "scenes": [
+    11
+   ],
+   "short": "S04",
+   "theme": "gesture",
+   "family": "피치카토 베이스 걸음 + 호른 페달 + 첼로(고백 = 주제 몸짓, 밝게)",
+   "does": "실크스크린 밀밭 길의 노을, Q105 베드로의 고백에서 주제 몸짓이 밝고 당당하게(베드로의 최고점, 크기 중간), 309.9 단조로 꺾임, Q106 한 음에 매달림, NS2로 떨어짐",
+   "prompt": "A wheat-field road at violet sunset, flat bright colours like a silkscreen print: a steady walking pulse of pizzicato basses and a warm horn pedal, 66 BPM, D major. At about 8 seconds a solo cello steps forward. At about 12 seconds the cello sings a short phrase that rises and comes home, bright and proud, the horn joining it: confident, the best day of his life. At about 27 seconds the same phrase bends into D minor as the sun goes down and the road darkens. At about 38 seconds the cello clings to one note, repeating it, unwilling to move on, and keeps clinging until about 48.5 seconds, when everything falls away almost to silence. No drums, no synths.",
+   "takes": 2,
+   "gen_len": 53.4,
+   "cost": 1602,
+   "review": "S12"
+  },
+  {
+   "id": "K08b",
+   "at": 332.9,
+   "len": 6,
+   "part": 3,
+   "scenes": [
+    11
+   ],
+   "short": "S04",
+   "theme": "none",
+   "family": "낮은 첼로 한 음",
+   "does": "「죽는 왕이 아니었습니다」 — 낮은 음 하나로 맺음",
+   "prompt": "One low cello note, a deep D, very soft and dark, free tempo, sustained and slowly dying away. Nothing else.",
+   "takes": 2,
+   "near_silence": [
+    332.2,
+    333.2
+   ],
+   "gen_len": 10,
+   "cost": 300
+  },
+  {
+   "id": "K09",
+   "at": 337.6,
+   "len": 41.9,
+   "part": 3,
+   "scenes": [
+    12
+   ],
+   "short": "S05",
+   "theme": "none",
+   "family": "허디거디 드론 + 콘트라베이스 + 피치카토 첼로 걸음(첫 영상 목판 언어)",
+   "does": "흑백 목판의 칼 걸음, 오른편·왼편에 「칼의 나라」가 잠깐, Q11 동안 「섬김의 화음」(낮은 5도 + 비올라 단3도 하행)으로 머묾 — 495.3 s에 같은 녹음, 368.4 그림자가 이어질 때 한 목소리씩",
+   "prompt": "A black-and-white woodcut being carved: a hurdy-gurdy drone and low bowed contrabass, slow pizzicato cellos like footsteps on a path cut into wood, 58 BPM, D Phrygian, sparse and grave. At about 6 seconds a short, proud horn call flickers and is gone. At about 19 seconds the footsteps stop and one deep, humble chord is held — low strings on an open fifth, with a soft viola falling a minor third onto it — completely still for about 11 seconds. At about 31 seconds the footsteps resume and one instrument after another joins, like a long line of shadows following, building slowly but never loud. It resolves gravely at about 40 seconds. No drums, no synths.",
+   "takes": 2,
+   "gives_way": [
+    [
+     356.6,
+     368.4,
+     "Q11"
+    ]
+   ],
+   "echo_out": {
+    "from_s": 19,
+    "len": 6,
+    "to": 495.3,
+    "what": "섬김의 화음 — 비올라의 단3도 하행부터(귀로)"
+   },
+   "gen_len": 45.9,
+   "cost": 1377,
+   "review": "S14·N2"
+  },
+  {
+   "id": "K10a",
+   "at": 376.9,
+   "len": 29.1,
+   "part": 4,
+   "scenes": [
+    13
+   ],
+   "short": "S06",
+   "theme": "none",
+   "family": "대나무 피리 + 작은 징 → 뜯는 쟁·두 줄 활 깽깽이(첫 영상 그림자극 언어)",
+   "does": "촛불 그림자 무대 — 씨 하나 = 음 하나, 나무가 자라면 커지지 않고 넓어짐",
+   "prompt": "A candle-lit shadow-puppet theatre inside a tent. The first 4 seconds are only a soft low drone. Then a small shadow-theatre ensemble: a breathy bamboo flute and a small hand gong. At about 10 seconds a single soft note on the flute, like one tiny seed glowing. At about 18 seconds the line branches into two, then three — a plucked zither and a bowed two-string fiddle open outward like the branches of a growing tree, widening rather than getting louder; pentatonic on D, unmetred and gentle. It ends on an open chord at about 28 seconds. No drums, no synths.",
+   "takes": 2,
+   "intro_s": 4.5,
+   "gen_len": 33.1,
+   "cost": 993
+  },
+  {
+   "id": "K10b",
+   "at": 404.8,
+   "len": 31,
+   "part": 4,
+   "scenes": [
+    14
+   ],
+   "short": "S06",
+   "theme": "none",
+   "family": "클라리넷 + 하프, 낮은 현",
+   "does": "막힐 때는 짧게 끊김, 「노하셨습니다」에 단호한 낮은 음, Q10 동안 머묾, 「빈손으로 받는 나라」에서 가장 부드럽게 — 이 맺음은 780.4 s에 같은 녹음으로",
+   "prompt": "A pastel village lane at late-afternoon sunset, rose and violet: a clarinet and a harp try to begin a tender phrase but are stopped short again and again, in small broken fragments, 60 BPM, F major. At about 10 seconds one firm low note on cellos and basses. From about 14 seconds a warm, still chord is held by the strings while the clarinet is silent. At about 25 seconds the clarinet and harp return for the softest possible close, like two empty open hands — a plagal cadence in F major — fading to silence at about 30 seconds. No drums, no synths, no piano.",
+   "takes": 2,
+   "gives_way": [
+    [
+     419,
+     429.5,
+     "Q10"
+    ]
+   ],
+   "echo_out": {
+    "from_s": 25,
+    "len": 5.5,
+    "to": 779.5,
+    "what": "빈손의 맺음"
+   },
+   "gen_len": 35,
+   "cost": 1050,
+   "review": "S1"
+  },
+  {
+   "id": "K11a",
+   "at": 434.6,
+   "len": 25.2,
+   "part": 4,
+   "scenes": [
+    15
+   ],
+   "short": "S07",
+   "theme": "none",
+   "family": "뜯는 우드·만돌린 같은 현 + 가벼운 손북 + 클라리넷",
+   "does": "영화에서 하나뿐인 밝은 한낮, 군중의 바쁜 결과 나무 위 작은 사람을 향한 미소, Q18 「삭개오야」에서 바쁜 결이 멈추고 따뜻한 화음 하나(이름 불림), 459.8 하드 컷",
+   "prompt": "The brightest noon of the film, green trees and white walls in a busy town. The first 7 seconds are only a light shimmer of bowed cymbal and soft pizzicato, with no melody. Then a lively, bustling texture of plucked oud, mandolin-like strings and light hand percussion, 104 BPM, G major, crowded and cheerful; a small playful clarinet figure peeks out like a little man hiding in a tree — with a smile, never comic. At about 18 seconds the bustle stops at once and one warm, low string chord is held, like a name being called; it rings on to the end. No drum kit, no synths.",
+   "takes": 2,
+   "intro_s": 7.3,
+   "gives_way": [
+    [
+     452.7,
+     459.8,
+     "Q18"
+    ]
+   ],
+   "edit": {
+    "stop_at": 459.8,
+    "why": "하드 컷 — 한낮 → 그날 밤"
+   },
+   "gen_len": 29.2,
+   "cost": 876
+  },
+  {
+   "id": "K11b",
+   "at": 459.8,
+   "len": 42.6,
+   "part": 4,
+   "scenes": [
+    16
+   ],
+   "short": "S07",
+   "theme": "none",
+   "family": "바깥: 약음 현 하모닉스(푸른 밤) / 안: 류트 + 비올라 다 감바(식탁의 소리) + 부드러운 낮은 현",
+   "does": "두 온도, Q19 내놓을 때 앞으로 기울며 중간 크기, Q19b 문빛이 길로 흐를 때 열림, Q19c에 「섬김의 화음」(K09 녹음)이 올라오게 비움, 501.7 맺음",
+   "prompt": "That night, two temperatures: outside, the cold blue air of moonlight in high muted string harmonics; inside, the warmth of one oil lamp and a shared table — a lute and a viola da gamba, 63 BPM, D major. At about 9 seconds a man stands up and the lute and gamba gather courage. At about 14 seconds they lean forward and, with soft low strings joining, swell to a full, glad medium strength as he pushes his money away. At about 31 seconds the harmony opens wide and stays still, warm light pouring from a doorway into the street. At about 35 seconds it thins to almost nothing for about 6 seconds. It resolves softly at about 41 seconds. No drums, no synths, no piano.",
+   "takes": 2,
+   "gives_way": [
+    [
+     490.6,
+     495.3,
+     "Q19b"
+    ],
+    [
+     495.3,
+     502,
+     "Q19c"
+    ]
+   ],
+   "gen_len": 46.6,
+   "cost": 1398,
+   "review": "S1·S2"
+  },
+  {
+   "id": "K11e",
+   "at": 495.3,
+   "len": 6,
+   "part": 4,
+   "scenes": [
+    16
+   ],
+   "short": "S07",
+   "theme": "none",
+   "family": "K09의 「섬김의 화음」 다시",
+   "does": "「인자가 온 것은」 — 356.6 s와 같은 녹음(그림 #152 메아리)",
+   "reuse": {
+    "cue": "K09",
+    "from_s": 19
+   },
+   "layer": true,
+   "fin": 0.5,
+   "fout": 1,
+   "takes": 0,
+   "cost": 0,
+   "review": "S14",
+   "note": "K09에서 다시 쓸 구간은 비올라가 단3도로 떨어지는 순간부터 귀로(19.0 s는 어림)"
+  },
+  {
+   "id": "K12",
+   "at": 501.3,
+   "len": 18,
+   "part": 4,
+   "scenes": [
+    17
+   ],
+   "short": null,
+   "theme": "none",
+   "family": "비올라 독주",
+   "does": "삭개오의 밤을 이어받는 작은 여운, 두드림 뒤 열린 채",
+   "prompt": "A night alley with one lamp: a solo viola continues a small, kind phrase, slow and quiet, D major, free tempo, like bread passed from hand to hand. At about 10 seconds, after a knock on a door, it stops on an open, unresolved note and waits. No other instruments.",
+   "takes": 2,
+   "gen_len": 22,
+   "cost": 660
+  },
+  {
+   "id": "K13a",
+   "at": 518.6,
+   "len": 9,
+   "part": 4,
+   "scenes": [
+    18
+   ],
+   "short": "S08",
+   "theme": "none",
+   "family": "밝은 현 + 프레임 드럼 + 탬버린 반짝임(장면 10 군중과 같은 색)",
+   "does": "환호 — 같은 오해의 같은 들뜸, 526.8 「우셨습니다」에서 1초 안에 빠짐",
+   "prompt": "A hot golden afternoon, crowds waving palm branches on the road to a great city: the same eager, slightly too excited festive dance of a crowd hoping for a king — bright strings, frame drum, a shimmer of tambourine, 112 BPM, A major. At about 8 seconds the whole sound drains away within one second, as if all hearing were lost. No drum kit, no synths.",
+   "takes": 2,
+   "gen_len": 13,
+   "cost": 390
+  },
+  {
+   "id": "K13b",
+   "at": 526.4,
+   "len": 51.6,
+   "part": 4,
+   "scenes": [
+    18,
+    19
+   ],
+   "short": "S08",
+   "theme": "none",
+   "family": "바이올린 독주 탄식 → 첼로·베이스의 낮은 애도 → 류트·감바(식탁의 소리 = 삭개오 집의 등불) → 조용한 걸음",
+   "does": "탄식 한 줄, Q108 동안 머묾, 불타는 성은 타악 없이 아주 낮게(우는 왕의 시선), 컷 없는 한 숏은 한 호흡, 문 등불에서 삭개오의 밤의 따뜻함, 「그 성으로 들어가셨습니다」 결의로 맺음",
+   "prompt": "One unbroken breath of music. A solo violin alone weeps over a city, very slowly, D minor, over a low string pedal. At about 5 seconds it holds a single long note, almost still. At about 15 seconds a vision of the city burning far in the future: the music does not become violent — only a very low, slow, mourning chord on cellos and basses, like a king's sad gaze across the smoke. At about 31 seconds, as lamps are lit in dark doorways, the warmth of a lute and a viola da gamba returns — the same table music as the house of the tax collector that night. At about 40 seconds a quiet, firm walking pulse on low strings, 52 BPM, resolute but not triumphant, resolving in D major at about 49 seconds. No percussion at all, no synths, no brass, no piano.",
+   "takes": 2,
+   "gives_way": [
+    [
+     531.8,
+     541.1,
+     "Q108"
+    ]
+   ],
+   "gen_len": 55.6,
+   "cost": 1668,
+   "review": "S1·S2"
+  },
+  {
+   "id": "K14",
+   "at": 576.4,
+   "len": 51.9,
+   "part": 5,
+   "scenes": [
+    20,
+    21
+   ],
+   "short": "S09",
+   "theme": "gesture",
+   "family": "색을 뺀 소리: sul tasto 첼로·콘트라베이스, 비브라토 없음, 높은 현·하프 없음 + 둔한 프레임 드럼 심장박동",
+   "does": "Q109 다짐 위 주제 몸짓(용감하지만 바닥이 흔들림), N141에서 바닥이 꺼짐, 횃불은 낮은 맥박뿐(효과음이 앞), N144 「칼의 나라」 ②, 귀를 고치실 때 따뜻한 음 하나, 끝은 맺음이 아니라 닫힌 쉼",
+   "prompt": "Black and white, with all colour taken away: no vibrato, strings played sul tasto, no high strings, no harp. The first 3 seconds are one low contrabass breath. In a candle-lit upper room, at about 9 seconds, a solo cello plays a short, brave phrase that rises and turns home — bold, but over a shaking, uneasy tremolo floor. At about 17 seconds the floor gives way and only a low sustained note remains. From about 25 seconds a slow, low heartbeat on a muffled frame drum, 48 BPM, as torches come through the olive trees. At about 37 seconds a distant muted horn sounds the tread of a kingdom of swords, once, and fades. At about 43 seconds one warm note on a viola, as a wound is healed. It ends in a held, closed silence — not resolved — at about 51 seconds. No synths, no drum kit.",
+   "takes": 2,
+   "intro_s": 3.5,
+   "motif": "sword-2",
+   "gen_len": 55.9,
+   "cost": 1677
+  },
+  {
+   "id": "K15",
+   "at": 627.6,
+   "len": 20.6,
+   "part": 5,
+   "scenes": [
+    22
+   ],
+   "short": "C2",
+   "theme": "none",
+   "family": "콘트라베이스 숨 + sul tasto 첼로 드론(선율 없음)",
+   "does": "숯불 소리가 주인공, 부인할 때마다 바닥이 한 단계씩 좁아짐, 닭 울음 648.17에서 뚝 — 그 뒤 W2까지 음악 0",
+   "prompt": "A night courtyard by a charcoal fire, in black and white: only a very low contrabass breath and a faint cello drone played sul tasto, no vibrato, no melody, about 48 BPM, barely felt. At about 8 seconds the sound narrows, thinner and more pressed. At about 15 seconds it narrows again — almost nothing, a single thread. At about 20.5 seconds it stops dead, as if cut, and nothing follows. No drums, no synths, no high strings.",
+   "takes": 2,
+   "edit": {
+    "stop_at": 648.17,
+    "why": "닭 울음(N149 쉼표, 그림은 한 프레임에 마당 소리가 끊김)"
+   },
+   "deepest_quiet": {
+    "at": [
+     648.2,
+     674.5
+    ],
+    "music": 0,
+    "floor_db": -45,
+    "holds": "낮은 공기(실내 울림)만 바닥으로, 그 위에 그림이 움직이는 소리 셋 — 그분의 발걸음이 멈춤(≈653.0), 베드로의 숨 들이쉼(≈661.6), 기억의 목소리 N141 메아리(≈662.4, 연출안 bw-rooster-p1). 바람·숯불·횃불은 뺀다"
+   },
+   "gen_len": 24.6,
+   "cost": 738
+  },
+  {
+   "id": "W2a",
+   "at": 674.5,
+   "len": 8,
+   "part": 5,
+   "scenes": [
+    23
+   ],
+   "short": "C2",
+   "theme": "solo",
+   "family": "PT-A 첼로 혼자(파일 앞 약 8 s — 현이 들어오기 전까지)",
+   "does": "첫 흐느낌(672.8) 뒤 부르심의 주제가 처음으로 벌거벗음 — 제목과 같은 녹음의 첼로 혼자 부분, 흐느낌보다 작게",
+   "draft": "sound/theme/PT-A-cello.mp3",
+   "src": [
+    0,
+    8
+   ],
+   "window": true,
+   "fin": 0.8,
+   "fout": 0.6,
+   "note": "PT-A에서 현이 들어오기 직전까지만(앞 8 s는 어림 — 스케치 1에서 귀로 정확한 끝을 고름). 흐느낌보다 작게. 끝은 W2b와 0.5 s 겹쳐 한 사람이 켠 것처럼",
+   "takes": 0,
+   "cost": 0,
+   "review": "M1"
+  },
+  {
+   "id": "W2b",
+   "at": 682,
+   "len": 10.5,
+   "part": 5,
+   "scenes": [
+    23
+   ],
+   "short": "C2",
+   "theme": "none",
+   "family": "첼로 혼자(W2a의 음색·잔향을 이어 받음)",
+   "does": "W2a가 시작한 악구를 같은 첼로처럼 이어 받아 끝내고, C14 제목(690.7) 위에서 줄이지 않고 으뜸음에 맺음",
+   "prompt": "A lone cello continuing, without any break, a phrase that another cellist has just begun: the same close, intimate small-hall sound, played sul tasto with no vibrato, very soft. It finishes the falling end of the phrase, lingers on a low A, and at about 7.5 seconds settles onto a long low D, the home note, holding it without fading until the end. Free tempo. No other instruments.",
+   "takes": 2,
+   "window": true,
+   "gen_len": 14.5,
+   "cost": 435,
+   "review": "M1",
+   "alternative": {
+    "id": "W2-alt",
+    "at": 674.5,
+    "len": 18,
+    "takes": 2,
+    "cost": 660,
+    "when": "스케치 1에서 W2a→W2b 이음새(682–682.5)가 들리면",
+    "what": "W2 전체(674.5–692.5)를 새 첼로 독주 한 파일로 — 같은 음(PT-A)은 포기하고 주제 몸짓만",
+    "prompt": "A lone cello in a dark alley before dawn, played sul tasto with no vibrato, very soft and close: after a breath, one slow, simple phrase that rises a little and falls back toward home, with long breaths between its notes so that quiet sobbing can be heard in the gaps — tender, never swelling. At about 12 seconds it lingers on a low A, and at about 14 seconds settles onto a long low D, the home note, holding it without fading until the end. Free tempo. No other instruments."
+   }
+  },
+  {
+   "id": "K17",
+   "at": 692.2,
+   "len": 19.3,
+   "part": 6,
+   "scenes": [
+    24
+   ],
+   "short": "R3",
+   "theme": "none",
+   "family": "콘트라베이스·콘트라바순 + 낮은 팀파니 롤(권력의 무게), 약음 호른(칼의 나라 ③)",
+   "does": "왕좌 그림자의 무게, Q5 동안 머묾, N14b 「그 칼로는」에서 칼의 나라 색이 흐려져 사라짐(세 번째)",
+   "prompt": "A firelit stone judgment hall before dawn: a heavy, low weight of contrabasses, contrabassoon and a slow, soft timpani roll, like the enormous shadow of a throne on the wall, 50 BPM, D minor. At about 7 seconds the weight lifts slightly and holds one quiet open chord, still. At about 12 seconds a faint muted horn plays the tread of a kingdom of swords, and it blurs and dissolves like a shadow fading from a wall. It ends on a thin, cold low hum at about 19 seconds. No drum kit, no synths, no high strings.",
+   "takes": 2,
+   "gives_way": [
+    [
+     698.9,
+     704.3,
+     "Q5"
+    ]
+   ],
+   "motif": "sword-3",
+   "gen_len": 23.3,
+   "cost": 699,
+   "review": "N5",
+   "if_window_light": "관리자가 관정 창빛을 새벽빛으로 바꾸면 첫 문장을 \"A stone judgment hall at first light, the first cold grey of dawn at a high window:\"로"
+  },
+  {
+   "id": "K18a",
+   "at": 710.8,
+   "len": 17.2,
+   "part": 6,
+   "scenes": [
+    25
+   ],
+   "short": "R3",
+   "theme": "none",
+   "family": "나눈 첼로·베이스 드론 + 낮은 클라리넷 한 음",
+   "does": "목탄 잿빛, 멀리서 낮게 거의 움직이지 않음, 죄패의 붉은 한 점 = 음 하나",
+   "prompt": "Charcoal-grey darkness at midday, three crosses far away: a near-silent low drone of divided cellos and basses, unmoving, no pulse, D minor. At about 5 seconds one single soft note on a low clarinet, like one red point in a grey drawing, then nothing but the drone. At about 11 seconds it grows darker, sinking a semitone. It ends still. No drums, no synths, no melody.",
+   "takes": 2,
+   "gen_len": 21.2,
+   "cost": 636
+  },
+  {
+   "id": "K18b",
+   "at": 727.3,
+   "len": 16.6,
+   "part": 6,
+   "scenes": [
+    25
+   ],
+   "short": null,
+   "theme": "none",
+   "family": "같은 드론 + 일그러진 호른 메아리",
+   "does": "오른편·왼편의 두 십자가, 돌리 줌에서 숨을 들이쉬듯 넓어지되 커지지 않음(장면 12의 야심의 색이 일그러진 채), 743.9 하드 컷에서 끝 — 그 뒤 5 s는 바람만",
+   "prompt": "Still the grey hill: the low drone continues, no pulse. At about half a second, two quiet low notes, one on the left and one on the right. At about 9.5 seconds the sound breathes in and widens without getting louder, and a faint, bent echo of a proud horn call — an old wish for places of honour — is heard distorted and out of tune. At about 16.5 seconds it stops at once. No drums, no synths.",
+   "takes": 2,
+   "edit": {
+    "stop_at": 743.9,
+    "why": "하드 컷 — 「베드로는 없었습니다」 빈 길(743.9–748.9)은 바람만, 음악 0"
+   },
+   "gen_len": 20.6,
+   "cost": 618
+  },
+  {
+   "id": "K19",
+   "at": 748.4,
+   "len": 31.2,
+   "part": 6,
+   "scenes": [
+    26
+   ],
+   "short": "S10",
+   "theme": "none",
+   "family": "첼로·베이스 피치카토의 한 음씩 → 높은 바이올린 하모닉스 → 첼로 간청 → 현의 F장조(열림)",
+   "does": "아주 작은 빛엔 아주 작은 소리, Q13 밑 낮은 한 줄, Q14 앞 0.8 s 완전히 쉼, 빛 한 줄기에 열림(크기 그대로)",
+   "prompt": "Close to one cross in the grey: single soft pizzicato notes on cellos and basses, one at a time and far apart, like a very small light; D minor, free tempo. At about 15 seconds a faint high violin harmonic appears and stays. At about 20 seconds a low solo cello line, a quiet plea of five notes. At about 26 seconds complete silence for one second. At about 27 seconds the harmony opens into a soft, luminous F major chord on the strings, unmoving, like one ray of light through clouds, and holds to the end. No drums, no synths, no piano.",
+   "takes": 2,
+   "gives_way": [
+    [
+     775.3,
+     780.4,
+     "Q14"
+    ]
+   ],
+   "edit": {
+    "silence": [
+     774.5,
+     775.3
+    ],
+    "why": "낙원 말씀 앞 0.8 s 완전히 쉼(연출 고요 3위)"
+   },
+   "gen_len": 35.2,
+   "cost": 1056,
+   "review": "S1"
+  },
+  {
+   "id": "K19r",
+   "at": 779.5,
+   "len": 5.5,
+   "part": 6,
+   "scenes": [
+    26
+   ],
+   "short": "S10",
+   "theme": "none",
+   "family": "K10b의 「빈손」 맺음 다시",
+   "does": "「빈손으로」 — 429.5 s 아이의 빈손과 같은 녹음",
+   "reuse": {
+    "cue": "K10b",
+    "from_s": 25
+   },
+   "fin": 0.8,
+   "takes": 0,
+   "cost": 0
+  },
+  {
+   "id": "K20",
+   "at": 783.8,
+   "len": 5,
+   "part": 6,
+   "scenes": [
+    27
+   ],
+   "short": "S11",
+   "theme": "none",
+   "family": "낮은 오르간 페달 + 낮은 현 쌓기",
+   "does": "성전 도면이 그려지는 동안 펜 소리 위에 낮게 쌓다가 휘장 앞에서 거의 무음(788.6–789.5)",
+   "prompt": "Iron-gall ink drawing a temple plan on old paper: a low organ pedal and quiet low strings slowly stacking, tense and hushed, no pulse, D minor. At about 4.5 seconds it drops away almost to silence. No drums, no synths.",
+   "takes": 2,
+   "intro_s": 3.2,
+   "near_silence": [
+    788.6,
+    789.5
+   ],
+   "gen_len": 9,
+   "cost": 270
+  },
+  {
+   "id": "W3",
+   "at": 790.8,
+   "len": 16.4,
+   "part": 6,
+   "scenes": [
+    27
+   ],
+   "short": "S11",
+   "theme": "none",
+   "family": "현 전체 + 가사 없는 합창 + 깊은 오르간 페달 (하프·첼레스타는 아직 없음)",
+   "does": "큰 고조 ① — 찢어짐 효과음(789.55) 뒤 790.8에 들어와 Q14a 목소리 끝(792.4)까지는 부풀기만 하고 다 차는 것은 그 뒤, 정점 795–800, N25f에서 목소리 밑으로",
+   "prompt": "The temple curtain torn from top to bottom and white-gold light pouring through. It enters already rising but clearly below full — full strings, a wordless choir on \"ah\" and a deep organ pedal, D major, broad, about 60 BPM — swelling through the first 1.5 seconds and reaching full strength only at about 2 seconds. It rises to its greatest height at about 5 to 9 seconds: awe and release, never violence. From about 10 seconds it lowers gently, still bright, and at about 15 seconds it is a soft, luminous sustained chord. No drums, no synths, no percussion, no harp.",
+   "takes": 4,
+   "window": true,
+   "swell": "SW1",
+   "fin": 1,
+   "gen_len": 20.4,
+   "cost": 1224,
+   "review": "M4"
+  },
+  {
+   "id": "K20b",
+   "at": 806.4,
+   "len": 26.6,
+   "part": 6,
+   "scenes": [
+    28
+   ],
+   "short": "S11",
+   "theme": "none",
+   "family": "현 + 부드러운 오르간의 밝은 지속 → 비올라의 오르는 음형",
+   "does": "고조가 목소리 밑으로 가라앉아도 빛은 유지, 빛이 뜰의 사람들까지, 문 모양의 빛에서 F장조",
+   "prompt": "After a great swell, light filling an empty holy room: a bright, sustained chord of strings and soft organ, D major, about 56 BPM, still and spacious, with no melody for the first 10 seconds. At about 10 seconds the light flows outward: a slow rising figure on the violas passes from instrument to instrument, like light reaching people standing in an outer court. At about 19 seconds a door-shaped opening of light — the harmony moves to a warm, open F major and holds, ending at about 26 seconds. No drums, no synths.",
+   "takes": 2,
+   "gen_len": 30.6,
+   "cost": 918
+  },
+  {
+   "id": "K20r",
+   "at": 832.6,
+   "len": 13.5,
+   "part": 6,
+   "scenes": [
+    28
+   ],
+   "short": "S11",
+   "theme": "none",
+   "family": "K04의 끝 13.5 s(유리 음색 — 높은 음 하나 → 금 이음 → F장조)",
+   "does": "2부 동산의 창이 겹칠 때 유리 음색이 돌아옴 — 「왜 기쁜 소식인가」의 답, 843.4 맺고 C15 앞 숨",
+   "reuse": {
+    "cue": "K04",
+    "from_s": 34.8
+   },
+   "fin": 1,
+   "takes": 0,
+   "cost": 0
+  },
+  {
+   "id": "K21a",
+   "at": 846,
+   "len": 26.2,
+   "part": 7,
+   "scenes": [
+    29
+   ],
+   "short": "S12",
+   "theme": "gesture",
+   "family": "하모닉스 바이올린 + 하프 + 알토 플루트 — 5부 이후 처음 돌아오는 밝은 색",
+   "does": "사흘 뒤 첫 새벽, 단조 → 장조는 크기가 아니라 화성으로, Q130 「베드로에게」에서 주제 첫 두 음만 희미하게",
+   "prompt": "Three days later, the first light of dawn falling into an empty tomb. From silence come high violins in pure harmonics and a harp — the first time such bright colours are heard since that night — with a soft alto flute, slow and wondering; D minor turning, at about 3 seconds, into D major without growing any louder; still and hushed, 58 BPM. At about 13 seconds a solo cello plays only the first two notes of a familiar phrase, very faint, then waits. At about 25 seconds it thins to a single high note. No drums, no synths, no brass.",
+   "takes": 2,
+   "intro_s": 2.6,
+   "gen_len": 30.2,
+   "cost": 906,
+   "review": "N3"
+  },
+  {
+   "id": "K21b",
+   "at": 871.9,
+   "len": 6.5,
+   "part": 7,
+   "scenes": [
+    29
+   ],
+   "short": "S12",
+   "theme": "solo",
+   "family": "PT-A — 정점이 든 6–12.5 s, 악구 끝(≤878.4)을 귀로",
+   "does": "골목 벽, 「제자들과, 베드로.」 — 통곡의 그 첼로가 같은 자리에서 다시, 이번엔 현이 답함",
+   "draft": "sound/theme/PT-A-cello.mp3",
+   "src": [
+    6,
+    12.5
+   ],
+   "fin": 0.6,
+   "note": "PT-A 정점(8–10 s)이 들어 있음 → 해설보다 ≥8 dB 아래, 끝은 악구가 끝나는 자리(≤878.4, S12 끝·878.7 하드 컷 앞)로 귀로 고름",
+   "takes": 0,
+   "cost": 0,
+   "review": "S8"
+  },
+  {
+   "id": "K22a",
+   "at": 878.4,
+   "len": 9.8,
+   "part": 7,
+   "scenes": [
+    30
+   ],
+   "short": "S13",
+   "theme": "none",
+   "family": "낮은 현 드론(밤 호수)",
+   "review": "S3",
+   "does": "몇 주 뒤 같은 호수의 밤 — 빈 그물(887.7) 전까지 고요한 바닥",
+   "prompt": "The same lake again, at night, weeks later: a faint low string drone and a bowed contrabass harmonic like breath over still water, very quiet, D dorian, no pulse. It simply holds and thins at about 8 seconds. No drums, no synths, no melody.",
+   "takes": 2,
+   "gen_len": 13.8,
+   "cost": 414
+  },
+  {
+   "id": "K22r1",
+   "at": 887.7,
+   "len": 8,
+   "part": 7,
+   "scenes": [
+    30
+   ],
+   "short": "S13",
+   "theme": "none",
+   "family": "K03a 앞 8 s(빈 그물의 물방울) 다시",
+   "review": "S3",
+   "does": "「그날 밤도, 한 마리도 잡지 못했습니다」 — 1부 빈 그물과 같은 녹음",
+   "reuse": {
+    "cue": "K03a",
+    "from_s": 0
+   },
+   "fin": 0.8,
+   "fout": 1.5,
+   "takes": 0,
+   "cost": 0
+  },
+  {
+   "id": "K22p",
+   "at": 892,
+   "len": 8,
+   "part": 7,
+   "scenes": [
+    30
+   ],
+   "short": "S13",
+   "theme": "none",
+   "family": "PT-B 니 피리(영화의 첫 소리 다시)",
+   "does": "안개 속 호숫가의 누군가 — 영화 첫 새벽에 말씀이 호수를 건널 때의 그 피리",
+   "draft": "sound/theme/PT-B-ney-strings.mp3",
+   "src": [
+    0,
+    8
+   ],
+   "layer": true,
+   "fin": 1,
+   "fout": 1.5,
+   "takes": 0,
+   "cost": 0
+  },
+  {
+   "id": "K22r2",
+   "at": 899.4,
+   "len": 5.2,
+   "part": 7,
+   "scenes": [
+    30
+   ],
+   "short": "S13",
+   "theme": "none",
+   "family": "K03a 14–19.2 s(물속 은빛 고기 떼) 다시",
+   "review": "S3",
+   "does": "물속, 그물 가득 — 1부와 같은 녹음, 1부에서 뚝 끊겼던 자리 바로 앞까지",
+   "reuse": {
+    "cue": "K03a",
+    "from_s": 14
+   },
+   "fin": 0.3,
+   "takes": 0,
+   "cost": 0
+  },
+  {
+   "id": "K22h",
+   "at": 904.4,
+   "len": 10.6,
+   "part": 7,
+   "scenes": [
+    30
+   ],
+   "short": "S13",
+   "theme": "none",
+   "family": "끊기지 않는 현 전체의 화음 + 하프·피치카토 반짝임",
+   "review": "S3",
+   "does": "1부에서 그물이 찢어지며 끊겼던 바로 그 자리부터 — 이번엔 끊기지 않고 버티며 따뜻해짐(이음새 자체가 뜻), 914.6 뛰어들기로",
+   "prompt": "Caught at the very instant where, before, the music broke off: a strong, full chord of strings that does not break — sustained, held, growing steadily warmer, D major — with soft shimmering harp and pizzicato still teeming underneath, about 96 BPM, like fish crowding a net that holds. At about 9 seconds it lifts toward running. No drums, no synths, no brass.",
+   "takes": 2,
+   "gen_len": 14.6,
+   "cost": 438
+  },
+  {
+   "id": "K22b",
+   "at": 914.4,
+   "len": 16.2,
+   "part": 7,
+   "scenes": [
+    30
+   ],
+   "short": "S13",
+   "theme": "none",
+   "family": "달리는 첼로·바이올린(영화에서 가장 빠름) → 거의 무음의 낮은 현",
+   "does": "뛰어들어 물을 헤칠 때 함께 달림, Q117 숯불에서 멈추고 숯불 소리만",
+   "prompt": "A man leaping into the water and wading to the shore: running cellos and violins in quick, joyful figures, 120 BPM, D major, the fastest music of the film, light and eager, without weight. At about 8 seconds it stops at once, at the sight of a small charcoal fire, leaving only a near-silent low string hum that lingers until the end. No drums, no synths.",
+   "takes": 2,
+   "gen_len": 20.2,
+   "cost": 606
+  },
+  {
+   "id": "K23",
+   "at": 929.6,
+   "len": 42.2,
+   "part": 7,
+   "scenes": [
+    31
+   ],
+   "short": "C3",
+   "theme": "gesture",
+   "family": "그 밤의 숨(K15 녹음, 겹침) → 첼로·비올라 이중주",
+   "does": "그 밤의 숯불 소리가 1–2 s 겹쳤다가 아침으로, 세 번 물으심 = 넓어지는 세 걸음(부인의 좁아짐과 대칭), Q119 밑 주제 몸짓 작고 정직하게, Q120 동안 머물고 해가 호수를 채우는 것은 화성의 열림, 971.5 거의 무음",
+   "prompt": "A charcoal fire on the shore at dawn, the morning air coming in: a cello and a viola in a quiet duet, intimate, 54 BPM, D minor. Three times the music takes a step and widens — at about 11, 19 and 26 seconds — each wider and warmer than the last; after the second step it stays still for about 6 seconds. At about 26 seconds the cello sings a small, honest phrase that rises and comes home. At about 34 seconds the harmony opens into F major as the sun fills the lake, held still without melody. At about 41 seconds it falls almost to silence. No drums, no synths.",
+   "takes": 2,
+   "gives_way": [
+    [
+     949.6,
+     955.1,
+     "Q118"
+    ],
+    [
+     964,
+     967.1,
+     "Q120"
+    ]
+   ],
+   "near_silence": [
+    971.2,
+    971.8
+   ],
+   "gen_len": 46.2,
+   "cost": 1386,
+   "review": "S4·S5"
+  },
+  {
+   "id": "K23e",
+   "at": 930.4,
+   "len": 2,
+   "part": 7,
+   "scenes": [
+    31
+   ],
+   "short": "C3",
+   "theme": "none",
+   "family": "K15 앞 2 s(그 밤의 숯불 곁 숨) 다시",
+   "review": "S4",
+   "does": "N165 숯불이 대제사장 뜰의 숯불로 겹치는 1–2 s — 그 밤의 소리(뜰의 숯불 효과음과 함께)",
+   "reuse": {
+    "cue": "K15",
+    "from_s": 0
+   },
+   "layer": true,
+   "fin": 0.3,
+   "fout": 1,
+   "takes": 0,
+   "cost": 0
+  },
+  {
+   "id": "W4a",
+   "at": 972,
+   "len": 20.8,
+   "part": 7,
+   "scenes": [
+    32
+   ],
+   "short": null,
+   "theme": "full",
+   "family": "PT-A 주제 전체(첼로 + 현)",
+   "does": "큰 고조 ② — 부르심의 주제가 처음으로 온전히 크게, PT-A의 정점(파일 8–10 s)이 980–982 s. 985.7(L110·Q132)부터는 정점보다 8–10 dB 아래로 내려와 그 밤의 숨(W4c)이 들리고, 맺는 음(992.8)까지 — 꼬리는 C5 제목 밑",
+   "draft": "sound/theme/PT-A-cello.mp3",
+   "src": [
+    0,
+    20.8
+   ],
+   "window": true,
+   "fin": 0.5,
+   "fout": 2,
+   "swell": "SW2",
+   "takes": 0,
+   "cost": 0,
+   "review": "M2·M3",
+   "gives_way": [
+    [
+     985.7,
+     990.9,
+     "L110·Q132 (읽는 말씀)"
+    ]
+   ],
+   "bus_ceiling": {
+    "target": "985.7–992.8에 음악 전체가 정점보다 8–10 dB 아래 (W4c 그 밤의 숨이 들리게, 검토 M3)",
+    "how": [
+     "W4b 프롬프트: 11 s(983)부터 내려가 12.5 s(984.5)엔 정점보다 한참 아래",
+     "이 구간엔 PT-A의 맺는 악구만(정점 8–10 s는 980–982에 이미 지남)",
+     "모자라는 만큼만 cues.json bus.music_ceiling 점 [[984.7, 정점], [985.7, 정점−9], [992.8, 정점−9]] — 1 s에 걸친 천천히 내림, 정점 dB는 최종 테이크를 music-arc로 잰 뒤 채움"
+    ],
+    "if_shift": "그림 +5 s(관리자 선택 ④)이면 이 내림은 필요 없음 — 주제가 다 맺은 뒤 L110·Q132가 고요 속에 뜸"
+   },
+   "note": "PT-A 맺는 음까지(파일 0–20.8 s) — 꼬리는 C5 제목 밑, 다음 목소리 993.5"
+  },
+  {
+   "id": "W4b",
+   "at": 973.5,
+   "len": 19.3,
+   "part": 7,
+   "scenes": [
+    32
+   ],
+   "short": null,
+   "theme": "none",
+   "family": "열린 아침: 열린 5도 페달(D·A) — 호른·팀파니 롤·낮은 현·높은 현",
+   "does": "PT-A 밑에 겹치는 바닥: 해돋이의 넓이만 더하고 선율·화음 진행은 없음(조성 충돌 없음), 985.7 그 밤의 등불에서 내려옴",
+   "prompt": "A wide morning shore at sunrise, open air. No melody at all: an orchestral open-fifth pedal on D and A only, with no third — horns, a soft timpani roll and low strings, with high strings holding the same open fifth above — swelling slowly from quiet to a full, radiant sound at about 6 to 10 seconds. From about 11 seconds it lowers steadily, and by about 12.5 seconds it is a soft held fifth well below its height, staying low to the end. Free tempo. No drum kit, no synths, no melody, no chord changes.",
+   "takes": 3,
+   "window": true,
+   "layer": true,
+   "gen_len": 23.3,
+   "cost": 1049,
+   "review": "M3·S9"
+  },
+  {
+   "id": "W4c",
+   "at": 985.7,
+   "len": 3,
+   "part": 7,
+   "scenes": [
+    32
+   ],
+   "short": null,
+   "theme": "none",
+   "family": "K15 앞 3 s(그 밤의 숨) 다시",
+   "does": "「너는 돌이킨 후에」 — 그 밤의 소리 한 조각",
+   "reuse": {
+    "cue": "K15",
+    "from_s": 0
+   },
+   "layer": true,
+   "fin": 0.5,
+   "fout": 1,
+   "takes": 0,
+   "cost": 0,
+   "review": "M3",
+   "note": "그 밤의 숨 — 정점보다 8–10 dB 낮아진 음악 위로 들려야 함(스케치 2 기준)"
+  },
+  {
+   "id": "K25",
+   "at": 990.4,
+   "len": 43.2,
+   "part": 8,
+   "scenes": [
+    33
+   ],
+   "short": "R4",
+   "theme": "none",
+   "family": "현 지속 + 조용한 호른, 흐릿한 칼의 나라 ④",
+   "does": "마지막 오해 — 칼의 나라가 아련하게 한 번, 돌아서실 때 지평선 쪽으로 풀림, Q6a 「땅 끝까지」에서 높이가 아니라 옆으로 넓어짐",
+   "prompt": "A bright, hazy hilltop forty days later: soft sustained strings and a quiet horn, 72 BPM, D major, open air. At about 9 seconds, faint and far away as if remembered, the measured tread of a kingdom of swords — low horns in repeated notes — blurred and without weight. At about 22 seconds it dissolves, its notes drifting apart toward the horizon. From about 30 seconds the harmony spreads sideways, wider and wider across the orchestra rather than higher, held calmly to the end. No drums, no synths.",
+   "takes": 2,
+   "intro_s": 2.8,
+   "gives_way": [
+    [
+     1020.5,
+     1033.2,
+     "Q6a"
+    ]
+   ],
+   "motif": "sword-4",
+   "gen_len": 47.2,
+   "cost": 1416
+  },
+  {
+   "id": "K26a",
+   "at": 1032.9,
+   "len": 24.7,
+   "part": 8,
+   "scenes": [
+    34
+   ],
+   "short": "S14",
+   "theme": "gesture",
+   "family": "힘찬 현의 걸음 + 첼로(담대함) → 류트·감바(식탁의 소리)",
+   "does": "영화에서 가장 힘찬 걸음(크기 중간), 1042.2에 1부 Q102의 그 화음(K03b 녹음), 1049.2 식탁의 소리",
+   "prompt": "Pentecost in the city streets, light moving like wind: the boldest walk of the film — strings in a strong, striding rhythm, 96 BPM, D major, with a solo cello carrying a confident phrase that rises and comes home, at medium strength. At about 9 seconds it drops to one held low note for 3 seconds. At about 12 seconds the stride returns, joyful, as crowds gather by the water. At about 16 seconds it turns small and warm: a lute and a viola da gamba at a shared table, 66 BPM. It fades at about 24 seconds. No drums, no synths.",
+   "takes": 2,
+   "gen_len": 28.7,
+   "cost": 861
+  },
+  {
+   "id": "K26e",
+   "at": 1042.2,
+   "len": 3,
+   "part": 8,
+   "scenes": [
+    34
+   ],
+   "short": "S14",
+   "theme": "none",
+   "family": "K03b의 따뜻한 화음(「떠나지 않으셨습니다」·Q102) 다시",
+   "does": "「사람을 취하리라던 그 말씀대로」 — 1부 Q102와 같은 녹음",
+   "reuse": {
+    "cue": "K03b",
+    "from_s": 13.8
+   },
+   "layer": true,
+   "fin": 0.5,
+   "fout": 1,
+   "takes": 0,
+   "cost": 0,
+   "review": "N7",
+   "note": "K03b 13.8 s 화음의 조와 K26a(D장조) 낮은 지속음이 부딪치는지 귀로 — 부딪치면 이 겹침은 뺀다"
+  },
+  {
+   "id": "K26b",
+   "at": 1057.3,
+   "len": 14.3,
+   "part": 8,
+   "scenes": [
+    35
+   ],
+   "short": "S14",
+   "theme": "gesture",
+   "family": "첼로 독주(늙은 소리) + 멀리 하프 하모닉스(창밖 호수)",
+   "does": "여러 해 뒤, 장면 4의 그 첼로가 더 느리고 낮게, 이번엔 끝까지 맺음",
+   "prompt": "Many years later, an old man writing by an oil lamp at night: the same small solo cello as the fisherman's first appearance, now slower and lower, around 50 BPM, D minor — a short phrase that rises and this time comes all the way home. Far away, a faint glint of harp harmonics, like a lake seen through a window. At about 9 seconds a soft, warm string chord glows beneath it. It resolves quietly at about 13.5 seconds. No drums, no synths.",
+   "takes": 2,
+   "gen_len": 18.3,
+   "cost": 549
+  },
+  {
+   "id": "K27",
+   "at": 1070.6,
+   "len": 33,
+   "part": 8,
+   "scenes": [
+    36
+   ],
+   "short": "R5",
+   "theme": "none",
+   "family": "넓고 높은 현 → 리라 하프·비엘(채색 필사본, 첫 영상 왕국 언어) → 문마다 리코더·비올라·하프·클라리넷 한 목소리씩",
+   "does": "밤 지구에 넓고 높게, 필사본에 금빛 한 번, 문마다 작은 소리 하나씩, Q20 등불이 이어질 때 하나의 화음으로 모여 오름(크기 중간)",
+   "prompt": "Night over the whole earth, threads of light spreading: wide, high, soft sustained strings, 66 BPM, D major. At about 6 seconds a medieval lyre-harp and a vielle play one golden phrase, like a page of an illuminated manuscript. At about 12 seconds, along a night alley of lit doorways, single instruments appear one at a time — a recorder, a viola, a harp, a clarinet — each with a few gentle notes. At about 20 seconds they gather into one shared chord, and from there it holds, still, without rising, at medium strength, until the end. No drums, no synths.",
+   "takes": 2,
+   "gives_way": [
+    [
+     1091.7,
+     1103.3,
+     "Q20"
+    ]
+   ],
+   "gen_len": 37,
+   "cost": 1110,
+   "review": "S6"
+  },
+  {
+   "id": "K28a",
+   "at": 1103,
+   "len": 13.5,
+   "part": 8,
+   "scenes": [
+    37
+   ],
+   "short": "R5",
+   "theme": "none",
+   "family": "K04의 끝 13.5 s(유리 음색) 다시",
+   "does": "Q21 「모든 눈물을 닦아 주시니」 — 2부 동산의 유리 음색이 돌아옴(아팠던 세상이 온전해짐)",
+   "reuse": {
+    "cue": "K04",
+    "from_s": 34.8
+   },
+   "fin": 1,
+   "takes": 0,
+   "cost": 0
+  },
+  {
+   "id": "K28b",
+   "at": 1115.9,
+   "len": 8,
+   "part": 8,
+   "scenes": [
+    37
+   ],
+   "short": null,
+   "theme": "solo",
+   "family": "PT-A 첼로 혼자(파일 앞 8 s, 「처음의 소리」)",
+   "does": "N180 「다시 부르십니다」 — 부르심이 이제 우리에게, 제목과 같은 첼로",
+   "draft": "sound/theme/PT-A-cello.mp3",
+   "src": [
+    0,
+    8
+   ],
+   "fin": 0.8,
+   "fout": 1.5,
+   "takes": 0,
+   "cost": 0
+  },
+  {
+   "id": "K28c",
+   "at": 1123.4,
+   "len": 13.3,
+   "part": 8,
+   "scenes": [
+    37
+   ],
+   "short": null,
+   "theme": "none",
+   "family": "현 + 하프(선율 없음)",
+   "does": "N29d(영화의 핵심 질문에 답하는 마지막 줄) 밑 — 선율 없이 카메라 속도로 부푸는 화음 하나",
+   "prompt": "Evening gold over a lakeside village, a lamp in every window: soft strings and a harp hold one warm chord, F major, with no melody at all, swelling very slowly at the speed of a camera drifting toward one glowing window; 60 BPM barely felt. It ends on a warm, open chord at about 13 seconds. No drums, no synths, no piano.",
+   "takes": 2,
+   "gen_len": 17.3,
+   "cost": 519,
+   "review": "S1·S7"
+  },
+  {
+   "id": "K29a",
+   "at": 1136,
+   "len": 14.2,
+   "part": 8,
+   "scenes": [
+    38
+   ],
+   "short": "S15",
+   "theme": "gesture",
+   "family": "첼로 → 비올라·호른·클라리넷·바이올린이 하나씩(혼자 → 함께)",
+   "does": "사람들이 길로 나서듯 주제 몸짓에 악기가 하나씩 모임, 「우리입니다」에서 오르지만 터지지 않음",
+   "prompt": "People with lamps stepping out of their doors onto the road at dusk: a solo cello begins a simple phrase that rises and comes home, and one instrument after another joins it — viola, horn, clarinet, violins — alone becoming together, 72 BPM, D major, walking. At about 8 seconds it lifts, warm and hopeful, but holds back from any climax. It ends on an open chord at about 14 seconds. No drums, no synths.",
+   "takes": 2,
+   "gen_len": 18.2,
+   "cost": 546
+  },
+  {
+   "id": "K29b",
+   "at": 1149.7,
+   "len": 10.5,
+   "part": 8,
+   "scenes": [
+    39
+   ],
+   "short": "S15",
+   "theme": "none",
+   "family": "PT-C 펠트 피아노 혼자(흙벽 방 다시)",
+   "does": "처음의 그 방 — 58 s와 같은 녹음, 「아, 처음의 방」",
+   "draft": "sound/theme/PT-C-piano-strings.mp3",
+   "src": [
+    0,
+    10.5
+   ],
+   "fin": 1,
+   "fout": 1,
+   "takes": 0,
+   "cost": 0
+  },
+  {
+   "id": "K29c",
+   "at": 1159.8,
+   "len": 9.4,
+   "part": 8,
+   "scenes": [
+    39
+   ],
+   "short": "S15",
+   "theme": "none",
+   "family": "현의 따뜻한 지속 화음",
+   "does": "Q2 기도 말씀 동안 키우지 않고 머묾, 마지막 말이 끝날 때 오르기 시작",
+   "prompt": "A clay-walled room in morning window light, a man kneeling in prayer: one low, warm sustained chord on the strings, D major, no pulse, completely still, with no melody. At about 7.5 seconds it begins to rise and brighten, lifting toward the start of a great final statement. No drums, no synths.",
+   "takes": 2,
+   "gives_way": [
+    [
+     1160,
+     1168.7,
+     "Q2"
+    ]
+   ],
+   "gen_len": 13.4,
+   "cost": 402
+  },
+  {
+   "id": "W5b",
+   "at": 1167.4,
+   "len": 23.6,
+   "part": 8,
+   "scenes": [
+    40
+   ],
+   "short": null,
+   "theme": "none",
+   "family": "등불 아래의 따뜻함: D·A 페달(3음 없음) — 오르간·낮은 현 + 영화의 색들(하프·류트·플루트·유리 하모닉스·첼로)이 하나씩, 팀파니 없음",
+   "does": "PT-A 밑의 바닥: 마지막까지 줄지 않고 울림(#48, endDrop ≤ 3 dB) — PT-A가 잦아드는 끝 4 s를 이 화음이 받침",
+   "prompt": "End credits beneath a living oil lamp, warm and close rather than wide. No melody: a pedal on the notes D and A only, with no third — organ and low strings — and, one by one, the colours of the whole film gather on those same two notes: a harp, a lute, a soft flute, glassy high harmonics, a cello. Free tempo, rising from medium to full warmth at about 8 to 10 seconds, then sustaining without fading, ringing to the very end and stopping on the sustained sound. No timpani, no drums, no synths, no chord changes.",
+   "takes": 3,
+   "window": true,
+   "layer": true,
+   "gen_len": 27.6,
+   "cost": 1242,
+   "review": "S9"
+  },
+  {
+   "id": "W5a",
+   "at": 1167.6,
+   "len": 23.4,
+   "part": 8,
+   "scenes": [
+    40
+   ],
+   "short": null,
+   "theme": "full",
+   "family": "PT-A 주제 전체",
+   "does": "큰 고조 ③ — 온 앙상블의 마지막 부르심, PT-A 정점(8–10 s)이 1175.6–1177.6 ≈ 맺는 자리 1176.9",
+   "draft": "sound/theme/PT-A-cello.mp3",
+   "src": [
+    0,
+    23.4
+   ],
+   "window": true,
+   "fin": 0.5,
+   "swell": "SW3",
+   "takes": 0,
+   "cost": 0
+  }
+ ],
+ "shorts_note": "쇼츠 경계 검사: node motion/films/shorts-music-check.mjs kingdom --plan plan-score.v2.json. 쇼츠보다 먼저 시작하는 큐는 앞 intro_s초가 선율 없는 바닥(장 제목 밑). S15는 W5a 맺음(1191)까지, S12는 K21b 악구 끝(878.4)까지(plan-shorts-music.json end_cue, 검토 S11·S8). 주제(같은 음)가 들어 있는 쇼츠: S01(W1) · C2(W2a) · S12(K21b) · S15(W5a); 베드로 쇼츠 9편(S01·C1·S04·S09·C2·S12·C3·S14·S15)엔 주제 몸짓, 나머지 9편은 그 장면의 선율로 완결 — 관리자 결정 대기(2-joint.md 8절)",
+ "owner_options": {
+  "q132_shift": {
+   "what": "L110 ≈991.5 · Q132 ≈994 · C5 ≈996.5 (+5 s) — 주제가 다 맺은 뒤 고요 속에서 그 밤의 등불·숨과 구절이 따로 섬",
+   "then": "그 뒤 모든 시각 +5 s, 쇼츠 R4·S14·S15 함께, W4a의 bus_ceiling 내림은 없앰",
+   "default": "그림 그대로 + W4a bus_ceiling(985.7부터 정점보다 8–10 dB 아래)"
+  }
+ },
+ "varco_sketches": {
+  "_about": "drafts-on-varco: ElevenLabs 최종 전에 VARCO Sound로 방향을 듣는다. 그림 + 해설 + 효과음 위에서 듣는다. must = 통과 못 하면 최종으로 가지 않음",
+  "list": [
+   {
+    "n": 1,
+    "what": "PT 열 자리를 실제 시각에 섞기 + W2b(이어 받는 첼로) VARCO 스케치",
+    "cues": [
+     "W1",
+     "W2a",
+     "W2b",
+     "K21b",
+     "K28b",
+     "W5a",
+     "K01a",
+     "K22p",
+     "K02c",
+     "K29b"
+    ],
+    "must": [
+     "M1 — W2a는 현이 들어오기 전에 끝나고(끝 지점을 귀로), 682–682.5 이음새에서 첼로가 한 사람으로 들린다. 안 되면 W2-alt(새 첼로 한 파일)"
+    ],
+    "check": [
+     "S8 K21b가 해설보다 ≥8 dB 아래, 악구 끝 ≤878.4",
+     "S9 W1이 W4a보다 ≥6 dB 작다",
+     "N4 PT-A 반복이 가깝게 느껴지면 W5a를 2–3 s 늦춤",
+     "N8 K01a가 N01(0.3–5) 밑 ≥8 dB 아래",
+     "PT-A 조성이 D단조인가"
+    ]
+   },
+   {
+    "n": 2,
+    "what": "W4b·W5b 열린 5도 바닥을 PT-A 밑에 겹치기 (+ W4c)",
+    "cues": [
+     "W4a",
+     "W4b",
+     "W4c",
+     "W5a",
+     "W5b"
+    ],
+    "must": [
+     "M2 — W4a가 맺는 음(992.8)까지, 꼬리가 C5 제목 밑",
+     "M3 — 985.7(L110·Q132)에 음악 전체가 정점보다 8–10 dB 아래, W4c가 들린다"
+    ],
+    "check": [
+     "S9 W4b(열린 아침, 팀파니)와 W5b(등불, 팀파니 없음)가 다르게 들린다",
+     "겹쳐도 부딪치지 않고 큰 고조 ②③만큼 커진다 — 안 되면 새 선율의 전체 합주(대안)"
+    ]
+   },
+   {
+    "n": 3,
+    "what": "5부 K14 + K15 (576–648)",
+    "cues": [
+     "K14",
+     "K15"
+    ],
+    "check": [
+     "색을 뺀 소리가 흑백과 맞나",
+     "부인할 때마다 좁아지나",
+     "648.17 뒤 26 s 음악 0이 견디나"
+    ]
+   },
+   {
+    "n": 4,
+    "what": "휘장 K20 → W3 (783.8–807)",
+    "cues": [
+     "K20",
+     "W3"
+    ],
+    "must": [
+     "M4 — W3가 790.8에 들어와 792.4(Q14a 끝)까지는 부풀기만, 다 차는 것은 그 뒤"
+    ],
+    "check": [
+     "합창이 「과한 고조」가 아닌가"
+    ]
+   },
+   {
+    "n": 5,
+    "what": "해설 밑 바닥 K08a (283–338)",
+    "cues": [
+     "K08a",
+     "K08b"
+    ],
+    "check": [
+     "바닥이 해설과 안 부딪치나",
+     "S12 「거의 무음」이 Q106이 끝난 뒤(≈332)"
+    ]
+   },
+   {
+    "n": 6,
+    "what": "그물 짝 K03a ↔ K22r1·K22r2·K22h",
+    "cues": [
+     "K03a",
+     "K22a",
+     "K22r1",
+     "K22r2",
+     "K22h"
+    ],
+    "check": [
+     "S3 904.4 이음새가 「같은 음악인데 이번엔 끊기지 않음」으로 들리나 — K03a 고른 테이크의 14–19.2 s가 아직 안 터진 물속인가"
+    ]
+   },
+   {
+    "n": 7,
+    "what": "화풍의 색 + 식탁의 소리",
+    "cues": [
+     "K04",
+     "K06",
+     "K06r",
+     "K09",
+     "K10a",
+     "K10b",
+     "K11a",
+     "K11b",
+     "K13b",
+     "K27"
+    ],
+    "check": [
+     "그림과 맞나",
+     "한 영화로 들리나",
+     "S2 류트·감바가 K06 → K11b → K13b에서 같은 식탁으로 들리나",
+     "S13 K06r가 235.7 디졸브에 맞나"
+    ]
+   },
+   {
+    "n": 8,
+    "what": "칼의 나라 네 번",
+    "cues": [
+     "K07",
+     "K14",
+     "K17",
+     "K25"
+    ],
+    "check": [
+     "S10 K07이 팡파르가 아닌 무게인가",
+     "매번 풀려 사라지나"
+    ]
+   }
+  ]
+ }
+}

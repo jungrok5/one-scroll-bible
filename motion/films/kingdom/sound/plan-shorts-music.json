@@ -266,6 +266,8 @@
    },
    {
     "id": "S12",
+    "end_cue": "K21b",
+    "end_cue_why": "검토 S8 — K21b 악구 끝(878.4)에서 맺음, 878.7 하드 컷 앞",
     "kind": "scene",
     "from_id": "N27",
     "to_id": "N159",
@@ -315,6 +317,8 @@
    },
    {
     "id": "S15",
+    "end_cue": "W5a",
+    "end_cue_why": "검토 S11 — PT-A 정점(1176.9)에서 자르지 않고 맺음(1191)까지, 54.7 s",
     "kind": "scene",
     "from_id": "N29e",
     "to_id": "Q2",

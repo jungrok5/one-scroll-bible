@@ -420,6 +420,18 @@
    "gate": "manual (credits.json 기록)",
    "source": "관리자 2026-12-07 「kingdom」 #188 — 「kingdom」 ElevenLabs 11,711(해설 5,310 · 받아쓰기 5,225 · 버린 주제 시안 1,080 · …)"
   },
+ {
+  "id": "drafts-on-varco",
+  "stages": [
+   "script",
+   "picture",
+   "sound",
+   "clips"
+  ],
+  "rule": "시험·테스트·초안·시안·이해용 버전(애니매틱 그림, 악장 스케치, 장면 음악 방향 비교, 화풍 시험 스틸 등)은 토큰이 넉넉한 VARCO로 만든다 — 소리·음악은 VARCO Sound(sound.varco.ai: 글→음악, 글→효과음, 소리 고치기·섞기·루프·모노→스테레오), 그림은 VARCO(GenerateImage/EditImage 노드, 장당 약 20포인트). 방향이 정해지고 관리자가 OK한 최종본만 ElevenLabs(음악·효과음·해설)로 만든다 — ElevenLabs 크레딧은 최종본에만 쓴다. 영상에 실제로 들어가는 그림은 지금처럼 코드(canvas)로 그린다; VARCO 그림은 시안·참고·초안용. VARCO 시안은 sound/varco/ 또는 out/varco/에 두고 무엇을 위한 시험이었는지 남긴다.",
+  "gate": "manual (credits.json에 ElevenLabs 지출이 시안이 아닌 최종본인지)",
+  "source": "관리자 2026-12-07 「kingdom」 \"바르코사운드를 연결해뒀어 여긴 토큰이 넉넉하니까 시험이나 테스트가 필요할땐 이걸써 초안시안이해버전 같은거 만들때. 이미지도 마찬가지 바르코에 있거든\""
+ },
   {
    "id": "upload-1440",
    "stages": [

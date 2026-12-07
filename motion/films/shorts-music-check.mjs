@@ -27,7 +27,7 @@ for (const s of SP.scene_shorts?.list || []) {
   if (!st.length) { const c = cues.filter(c => c.at < from && c.at + c.len > from).pop(); why.push(`시작 ${r1(from)}s가 큐 ${c ? c.id + `(${r1(c.at)}s 시작)` : '?'} 한가운데 — 음악이 중간에서 시작`); }
   const en = cues.filter(c => Math.abs(c.at + c.len - to) <= 2.5);
   if (!en.length) { const c = cues.filter(c => c.at < to - 2.5 && c.at + c.len > to + 2.5).pop(); why.push(`끝 ${r1(to)}s에 맺히는 큐가 없다${c ? ` — ${c.id}(${r1(c.at)}–${r1(c.at + c.len)}s)가 그 너머로 이어짐(음악이 잘림)` : ''}`); }
-  if (len > MAX + .5) why.push(`길이 ${r1(len)}s > ${MAX}s`);
+  if (len > (s.max_s || MAX) + .5) why.push(`길이 ${r1(len)}s > ${s.max_s || MAX}s`);   // max_s: a longer short the owner allowed
   out.push({ id: s.id, picked: !!s.picked, from: r1(from), to: r1(to), len: r1(len), title: s.title, ok: !why.length, why });
 }
 if (args.includes('--json')) console.log(JSON.stringify(out));

@@ -99,13 +99,13 @@ for (const c of cues) {
   const stop = c.edit?.stop_at; let len = +(stop ? stop - c.at : c.len).toFixed(2);
   // a joint, not a cut: the next cue on the same track comes in under this one for at least min_overlap s (stages gate, SOUND.md)
   if (!c.layer && !stop) { const nx = base[base.indexOf(c) + 1], end = c.at + len;
-    if (nx && !isHard(nx.at) && nx.at < end + mix.min_overlap && end - nx.at < mix.min_overlap) len = +(nx.at + mix.min_overlap - c.at).toFixed(2); }
+    if (nx && !isHard(nx.at) && nx.at < end + mix.min_overlap && end - nx.at < mix.min_overlap) len = +(nx.at + mix.min_overlap + .05 - c.at).toFixed(2); }
   // neighbours on the same track (not layers): cross-fade over the overlap
   let fin = c.fin, fout = c.fout;
   if (!c.layer) {
     const i = base.indexOf(c), prev = base[i - 1], next = base[i + 1];
     const end = c.at + len, pEnd = prev ? prev.at + (prev.edit?.stop_at ? prev.edit.stop_at - prev.at : prev.len) : -1;
-    if (fin == null) fin = isHard(c.at) ? 0.05 : prev && pEnd > c.at ? Math.min(mix.xfade_max, +(pEnd - c.at).toFixed(2)) : mix.fin_alone;
+    if (fin == null) fin = isHard(c.at) || (prev?.edit?.stop_at && Math.abs(prev.edit.stop_at - c.at) < .35) ? 0.05 : prev && pEnd > c.at ? Math.min(mix.xfade_max, +(pEnd - c.at).toFixed(2)) : mix.fin_alone;
     if (fout == null) fout = stop || isHard(end) ? 0.05 : next && end > next.at ? Math.min(mix.xfade_max, +(end - next.at).toFixed(2)) : mix.fout_alone;
   } else { fin ??= 0.5; fout ??= 1; }
   if (stop) fout = 0.05;

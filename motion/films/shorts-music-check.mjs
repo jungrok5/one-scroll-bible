@@ -27,7 +27,9 @@ for (const s of SP.scene_shorts?.list || []) {
   const from = f0 - .3, len = to - from;
   const st = cues.filter(c => c.at <= from + .05 && from - c.at <= Math.max(1.5, (c.intro_s ?? byId[c.id]?.intro_s ?? 0) + .5));   // intro_s = a melody-less bed before the short
   if (!st.length) { const c = cues.filter(c => c.at < from && c.at + c.len > from).pop(); why.push(`시작 ${r1(from)}s가 큐 ${c ? c.id + `(${r1(c.at)}s 시작)` : '?'} 한가운데 — 음악이 중간에서 시작`); }
-  const en = cues.filter(c => Math.abs(c.at + c.len - to) <= 2.5);
+  // a cue resolves where its fade-out begins as much as where its tail ends (the tail past it is only the cross-fade into the next cue,
+  // score-cues.mjs min_overlap — 2026-12-07 C2: W2b resolves at 692.2, its 1 s joint into K17 runs to 693.3)
+  const en = cues.filter(c => Math.min(Math.abs(c.at + c.len - to), Math.abs(c.at + c.len - (c.fout || 0) - to)) <= 2.5);
   if (!en.length) { const c = cues.filter(c => c.at < to - 2.5 && c.at + c.len > to + 2.5).pop(); why.push(`끝 ${r1(to)}s에 맺히는 큐가 없다${c ? ` — ${c.id}(${r1(c.at)}–${r1(c.at + c.len)}s)가 그 너머로 이어짐(음악이 잘림)` : ''}`); }
   if (len > (s.max_s || MAX) + .5) why.push(`길이 ${r1(len)}s > ${s.max_s || MAX}s`);   // max_s: a longer short the owner allowed
   out.push({ id: s.id, picked: !!s.picked, from: r1(from), to: r1(to), len: r1(len), title: s.title, ok: !why.length, why });

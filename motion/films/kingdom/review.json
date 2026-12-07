@@ -2979,8 +2979,10 @@
    "at": "2026-12-07 22:43 KST",
    "who": "관리자",
    "said": "전처럼 유튜브에 일부만공개로 해서 줘 영상이랑 같이 보게 / 영상길이제한은 왜 둔거지 없애도 되면 없애",
-   "status": "open",
-   "round": 7
+   "status": "applied",
+   "round": 7,
+   "applied": "긴 영상 길이 상한 없앰(targets minutes [8,null]·길이 검사·retime) · 확인용 v2 가로 g70lRgxB63I·세로 bq1avnNCEho 일부공개",
+   "applied_at": "2026-12-07 23:19 KST"
   }
  ],
  "process_changes": [

@@ -26,8 +26,12 @@ const dur = +probe(base, ['-show_entries', 'format=duration']);
 // the old render must have the splice-able shape
 const keys = probe(base, ['-select_streams', 'v:0', '-skip_frame', 'nokey', '-show_entries', 'frame=pts_time']).split(/\s+/).filter(Boolean).slice(0, 4).map(Number);
 if (keys.some((t, i) => Math.abs(t - i * GOP) > .02) || +probe(base, ['-select_streams', 'v:0', '-show_entries', 'stream=has_b_frames'])) { console.error('이 렌더는 2초 닫힌 GOP 형식이 아니다(render.mjs osb-upload) — 통째로 렌더'); process.exit(1); }
-// ranges → whole GOPs, merged
-let R = spec.split(',').map(s => s.split('-').map(Number)).map(([a, b]) => [Math.max(0, Math.floor(a / GOP) * GOP), Math.min(Math.ceil(dur * FPS) / FPS, Math.ceil(b / GOP) * GOP)]).sort((p, q) => p[0] - q[0]);
+// ranges → whole GOPs of THIS render, merged. Snap to its real keyframes, not to a 2 s grid: an earlier splice can leave them off the
+// grid (「kingdom」 2026-12-07: keys at 246.5, 248.5 … after join7 — a range ending at 246 made the concat start the old part at the
+// key before (244.5) and 45 frames were squashed into 3 ms at 245.97 s, both orientations)
+const allKeys = probe(base, ['-select_streams', 'v:0', '-skip_frame', 'nokey', '-show_entries', 'frame=pts_time']).split(/[\s,]+/).filter(Boolean).map(Number).sort((p, q) => p - q);
+const keyAtOrBefore = t => allKeys.filter(k => k <= t + .02).pop() ?? 0, keyAtOrAfter = t => allKeys.find(k => k >= t - .02) ?? Math.ceil(dur * FPS) / FPS;
+let R = spec.split(',').map(s => s.split('-').map(Number)).map(([a, b]) => [Math.max(0, keyAtOrBefore(a)), Math.min(Math.ceil(dur * FPS) / FPS, keyAtOrAfter(b))]).map(([a, b]) => [+a.toFixed(3), +b.toFixed(3)]).sort((p, q) => p[0] - q[0]);
 R = R.reduce((m, r) => { const l = m[m.length - 1]; if (l && r[0] <= l[1]) l[1] = Math.max(l[1], r[1]); else m.push([...r]); return m; }, []);
 // the film got longer or shorter (time-insert.mjs, 2026-12-07 #197): everything from the first moved second to the end is new — the
 // last range must reach the old end, and it runs to the page's new DUR
@@ -67,8 +71,12 @@ if (t < Math.min(dur, DUR) - .01) L.push(q(base), `inpoint ${t}`);
 writeFileSync(list, L.join('\n') + '\n');
 const master = join(OUT, `film-${ori}.mp4`), tmp = master.replace(/\.mp4$/, '.splice.mp4');
 execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-map', '0:v', '-c', 'copy', '-metadata', 'comment=osb-upload', '-movflags', '+faststart', tmp]);
-const n = +probe(tmp, ['-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets']), want = Math.round(DUR * FPS);
-if (Math.abs(n - want) > 1) { console.error(`✗ splice has ${n} frames, the film ${want} — not replacing anything`); process.exit(1); }
+const n = parseInt(probe(tmp, ['-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets']), 10), want = Math.round(DUR * FPS);
+// frames squashed into one instant (non-increasing time) = the concat began a part before its keyframe — the picture would stutter there
+const pts = probe(tmp, ['-select_streams', 'v:0', '-show_entries', 'packet=pts_time']).split(/[\s,]+/).filter(Boolean).map(Number).sort((p, q) => p - q);
+const squashed = pts.filter((t, i) => i && t - pts[i - 1] < .5 / FPS).length;
+if (squashed) { console.error(`✗ splice has ${squashed} squashed frames (first near ${pts.find((t, i) => i && t - pts[i - 1] < .5 / FPS)} s) — not replacing anything`); process.exit(1); }
+if (!Number.isFinite(n) || Math.abs(n - want) > 1) { console.error(`✗ splice has ${n} frames, the film ${want} — not replacing anything`); process.exit(1); }
 renameSync(tmp, master); rmSync(list); parts.forEach(([, , p]) => rmSync(p));
 // 4. sound back on, and the stamp
 const s = spawnSync(process.execPath, [join(HERE, 'sound.mjs'), film, ori], { stdio: 'inherit' }); if (s.status) process.exit(s.status);

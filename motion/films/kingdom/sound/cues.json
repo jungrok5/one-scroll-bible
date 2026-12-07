@@ -326,15 +326,15 @@
   },
   {
    "id": "K11b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K11b-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v2/K11b-b.mp3",
    "at": 459.8,
    "off": 0,
    "len": 42.6,
    "fin": 0.05,
    "fout": 1.1,
-   "db": -4.9,
+   "db": -10.5,
    "part": 4,
-   "src": "take a"
+   "src": "take b"
   },
   {
    "id": "K11e",
@@ -387,15 +387,15 @@
   },
   {
    "id": "K14",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K14-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v2/K14-a.mp3",
    "at": 576.4,
    "off": 0,
    "len": 52.2,
    "fin": 1.6,
    "fout": 1,
-   "db": -6.7,
+   "db": -2.4,
    "part": 5,
-   "src": "take b",
+   "src": "take a",
    "intro_s": 3.5
   },
   {
@@ -2994,6 +2994,50 @@
    "fout": 2,
    "db": -21.7,
    "what": "#197 ⑥ 가장 깊은 고요(648.2–674.5 음악 0)의 바닥 — 낮은 공기(실내 울림) −45 dB, 그 밑으로 꺼뜨리지 않음"
+  },
+  {
+   "id": "B3",
+   "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
+   "at": 118.4,
+   "off": 3,
+   "len": 2.6,
+   "fin": 0.4,
+   "fout": 0.5,
+   "db": -21.7,
+   "what": "K03b 두 테이크 다 22–23.5 s(118.9–120.4)에 −70 dB 밑으로 꺼짐 + 해설 쉼 → 완전 무음 −47 dB, 낮은 공기 "
+  },
+  {
+   "id": "B4",
+   "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
+   "at": 748.9,
+   "off": 3,
+   "len": 1.4,
+   "fin": 0.4,
+   "fout": 0.5,
+   "db": -21.7,
+   "what": "빈 길 바람(X139)이 끝나고 K19(749.9)가 들어오기 전 0.35 s 완전 무음 −92 dB → 낮은 공기 −45 dB 바닥"
+  },
+  {
+   "id": "B5",
+   "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
+   "at": 774.2,
+   "off": 6,
+   "len": 1.4,
+   "fin": 0.2,
+   "fout": 0.3,
+   "db": -21.7,
+   "what": "낙원 말씀 앞 0.8 s 완전한 쉼(K19 편집 구멍) — 음악은 0, 바닥은 낮은 공기 −45 dB(그 밑으로 꺼뜨리지 않음)"
+  },
+  {
+   "id": "B6",
+   "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
+   "at": 789.9,
+   "off": 6,
+   "len": 1.6,
+   "fin": 0.2,
+   "fout": 0.3,
+   "db": -21.7,
+   "what": "휘장 직전 NS4 — 음악 0, 낮은 공기 −45 dB 바닥"
   }
  ],
  "ducks": []

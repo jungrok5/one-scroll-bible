@@ -53,7 +53,9 @@ for (const c of gen) {
   if (!takes.length) { console.log('no takes', c.id); continue; }
   const end = c.edit?.stop_at ? c.edit.stop_at - c.at : c.len;
   // the prompt itself asks the music to thin or fade at its end → a quiet tail is right, not a hole
-  const lastTurn = (c.prompt || '').split(/at about \d+(?:\.\d+)?(?: to \d+)? seconds?/i).pop().replace(/without (fading|thinning)|never (fades?|thins?)|not fade/gi, '');
+  // the last sentence that names a time, and what follows it ("It resolves softly at about 41 seconds." — the marker can end the sentence)
+  const sents = (c.prompt || '').split(/(?<=\.)\s+/), li = sents.map(s => /at about \d/i.test(s)).lastIndexOf(true);
+  const lastTurn = sents.slice(Math.max(0, li)).join(' ').replace(/No [^.]*\./g, '').replace(/without (fading|thinning)|never (fades?|thins?)|not fade/gi, '');
   const quietEnd = /fade|thin|silence|dying|\bhum\b|almost nothing|softly|settl/i.test(lastTurn);
   for (const x of takes) {
     const e = env(x.f), dur = e.length / 2, med = median(e.slice(0, Math.ceil(end * 2)).filter(v => v > -90));

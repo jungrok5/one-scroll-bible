@@ -37,6 +37,12 @@ if (args[0] === '--envelope') {   // RMS dB per 0.5 s and the biggest jump
 
 const li = args.indexOf('--lang'), lang = li > -1 ? args.splice(li, 2)[1] : null;
 const [film, ori] = args, S = join(HERE, film, 'sound'), T = join(OUT, film + '-sound-work' + (lang ? '-' + lang : '')); mkdirSync(T, { recursive: true });
+// one mix of a film at a time: h and v share this work folder and <film>-narr/-sound.wav (「kingdom」 2026-12-07: a v mix started by
+// rerender.mjs while an h mix ran left kingdom-sound.wav cut at 71 s)
+{ const lock = join(T, '.lock'), alive = pid => { try { process.kill(pid, 0); return true; } catch { return false; } };
+  const held = existsSync(lock) ? +readFileSync(lock, 'utf8') : 0;
+  if (held && held !== process.pid && alive(held)) { console.error(`✗ another sound.mjs (pid ${held}) is mixing ${film} — run one at a time`); process.exit(1); }
+  writeFileSync(lock, String(process.pid)); process.on('exit', () => { try { if (+readFileSync(lock, 'utf8') === process.pid) writeFileSync(lock, ''); } catch { } }); }
 const place = json(join(S, lang ? `place-${lang}.json` : 'place.json')), C = json(join(S, 'cues.json')), D = C.dur;
 const tag = lang ? `${film}-${lang}` : film;   // output names
 

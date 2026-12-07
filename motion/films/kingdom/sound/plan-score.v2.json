@@ -1986,7 +1986,7 @@
      "burst": 10.9,
      "give": 3.6,
      "score": -5,
-     "quietEnd": false
+     "quietEnd": true
     },
     "b": {
      "dur": 19.5,
@@ -1995,8 +1995,8 @@
      "head": -6.9,
      "burst": 4.3,
      "give": 1.2,
-     "score": -1.9,
-     "quietEnd": false
+     "score": -1.6,
+     "quietEnd": true
     }
    }
   },
@@ -2193,8 +2193,8 @@
      "head": -1.5,
      "burst": 7.5,
      "give": 4,
-     "score": -5.1,
-     "quietEnd": false
+     "score": -4.8,
+     "quietEnd": true
     },
     "b": {
      "dur": 35,
@@ -2203,8 +2203,8 @@
      "head": -2.2,
      "burst": 5.6,
      "give": 3.3,
-     "score": -4,
-     "quietEnd": false
+     "score": -3.9,
+     "quietEnd": true
     }
    }
   },
@@ -2235,7 +2235,7 @@
    }
   },
   "K11b": {
-   "take": "a",
+   "take": "b",
    "auto": true,
    "m": {
     "a": {
@@ -2245,8 +2245,8 @@
      "head": -6,
      "burst": 9.9,
      "give": 4,
-     "score": -5.9,
-     "quietEnd": false
+     "score": -5,
+     "quietEnd": true
     },
     "b": {
      "dur": 47,
@@ -2255,8 +2255,8 @@
      "head": -43.5,
      "burst": 7,
      "give": -4.6,
-     "score": -13.6,
-     "quietEnd": false
+     "score": -1.1,
+     "quietEnd": true
     }
    }
   },
@@ -2339,7 +2339,7 @@
    }
   },
   "K14": {
-   "take": "b",
+   "take": "a",
    "auto": true,
    "m": {
     "a": {
@@ -2349,8 +2349,8 @@
      "head": -22.3,
      "burst": 7.3,
      "give": null,
-     "score": -1.9,
-     "quietEnd": false
+     "score": -0.7,
+     "quietEnd": true
     },
     "b": {
      "dur": 56,
@@ -2360,7 +2360,7 @@
      "burst": 11,
      "give": null,
      "score": -1.2,
-     "quietEnd": false
+     "quietEnd": true
     }
    }
   },
@@ -2428,7 +2428,7 @@
      "burst": 7,
      "give": -0.4,
      "score": -0.6,
-     "quietEnd": false
+     "quietEnd": true
     },
     "b": {
      "dur": 23.5,
@@ -2438,7 +2438,7 @@
      "burst": 16.4,
      "give": 7.8,
      "score": -11.2,
-     "quietEnd": false
+     "quietEnd": true
     }
    }
   },
@@ -2656,7 +2656,7 @@
      "burst": 4.3,
      "give": null,
      "score": -0.6,
-     "quietEnd": false
+     "quietEnd": true
     },
     "b": {
      "dur": 14,
@@ -2666,7 +2666,7 @@
      "burst": 4.1,
      "give": null,
      "score": -0.7,
-     "quietEnd": false
+     "quietEnd": true
     }
    }
   },
@@ -2822,7 +2822,7 @@
      "burst": 2.6,
      "give": null,
      "score": -0.3,
-     "quietEnd": false
+     "quietEnd": true
     },
     "b": {
      "dur": 29,
@@ -2831,8 +2831,8 @@
      "head": -5.8,
      "burst": 6.2,
      "give": null,
-     "score": -0.8,
-     "quietEnd": false
+     "score": -0.6,
+     "quietEnd": true
     }
    }
   },

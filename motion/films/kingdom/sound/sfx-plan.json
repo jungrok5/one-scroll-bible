@@ -3878,6 +3878,78 @@
     "soft": 1,
     "db": -21.7
    }
+  },
+  {
+   "id": "B3",
+   "t": 118.4,
+   "len": 2.6,
+   "kind": "bed",
+   "p": "n",
+   "what": "K03b 두 테이크 다 22–23.5 s(118.9–120.4)에 −70 dB 밑으로 꺼짐 + 해설 쉼 → 완전 무음 −47 dB, 낮은 공기 −45 dB 바닥(rule sound-soft-warm)",
+   "sound": {
+    "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
+    "off": 3,
+    "len": 2.6,
+    "fin": 0.4,
+    "fout": 0.5,
+    "lead": 0,
+    "soft": 1,
+    "db": -21.7
+   }
+  },
+  {
+   "id": "B4",
+   "t": 748.9,
+   "len": 1.4,
+   "kind": "bed",
+   "p": "n",
+   "what": "빈 길 바람(X139)이 끝나고 K19(749.9)가 들어오기 전 0.35 s 완전 무음 −92 dB → 낮은 공기 −45 dB 바닥",
+   "sound": {
+    "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
+    "off": 3,
+    "len": 1.4,
+    "fin": 0.4,
+    "fout": 0.5,
+    "lead": 0,
+    "soft": 1,
+    "db": -21.7
+   }
+  },
+  {
+   "id": "B5",
+   "t": 774.2,
+   "len": 1.4,
+   "kind": "bed",
+   "p": "n",
+   "what": "낙원 말씀 앞 0.8 s 완전한 쉼(K19 편집 구멍) — 음악은 0, 바닥은 낮은 공기 −45 dB(그 밑으로 꺼뜨리지 않음)",
+   "sound": {
+    "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
+    "off": 6,
+    "len": 1.4,
+    "fin": 0.2,
+    "fout": 0.3,
+    "lead": 0,
+    "soft": 1,
+    "db": -21.7
+   }
+  },
+  {
+   "id": "B6",
+   "t": 789.9,
+   "len": 1.6,
+   "kind": "bed",
+   "p": "n",
+   "what": "휘장 직전 NS4 — 음악 0, 낮은 공기 −45 dB 바닥",
+   "sound": {
+    "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
+    "off": 6,
+    "len": 1.6,
+    "fin": 0.2,
+    "fout": 0.3,
+    "lead": 0,
+    "soft": 1,
+    "db": -21.7
+   }
   }
  ],
  "bus": {

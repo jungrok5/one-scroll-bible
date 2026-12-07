@@ -2983,6 +2983,13 @@
    "round": 7,
    "applied": "긴 영상 길이 상한 없앰(targets minutes [8,null]·길이 검사·retime) · 확인용 v2 가로 g70lRgxB63I·세로 bq1avnNCEho 일부공개",
    "applied_at": "2026-12-07 23:19 KST"
+  },
+  {
+   "at": "2026-12-08 07:27 KST",
+   "who": "관리자",
+   "said": "가로세로 둘다 정확히 같은 타이밍에 소리가 들린다면 한번에 검토하게 가로세로 나란히 보여주고 검토할 영상을 만들어서 유튜브에 올려줘 — 문제나 우려가 있을까, 토큰 많이 쓰나",
+   "status": "open",
+   "round": 7
   }
  ],
  "process_changes": [

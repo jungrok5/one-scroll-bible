@@ -5,7 +5,8 @@
 
 1. 시트 만들기: `py motion/films/frame-sheets.py {film}` (가로 `--ori h`, 시험본·부분 렌더는 `--video <mp4>`) → `motion/out/frames/{film}/sheet-*.jpg`(0.5초마다, 시각 표시).
 2. 확인 에이전트 하나(하위 에이전트, 지시문 = 아래 '확인 지시문' 그대로)에게 시트 폴더와 원고(script.json — 줄마다 at·screen)를 넘긴다. 같은 세션의 본 작업자가 직접 봐도 되지만, 그린 사람이 아닌 눈이 낫다.
-3. 답을 `review.json` `anomaly_check`에 그대로: `{ render: <manifest render>, at, sheets: "<폴더>", issues: [{ t, what, severity: "MAJOR|MINOR", status: "open" }] }`.
+3. **확정한 장면은 다시 묻지 않는다**(관리자 #190 2026-12-07 "그동안 통과한 것을 다시 수정 내용으로 올린 건 아닌지"): 답 JSON을 저장하고 `node motion/films/shot-sync.mjs {film}` → `node motion/films/anomaly-triage.mjs {film} <답.json> [--ori h]`. 관리자가 확정한 장면은 `review.json` `confirmed_shots`(편집표 블록 → 그 말, #n)에 장면을 확정할 때마다 적어 둔다 — 그 안의 이상(샷 가장자리 0.3초 밖)은 `status: "kept"`+이유로 빠지고, 관리자에게는 **열린 것만** 보이며 "n건은 확정한 장면이라 묻지 않음" 한 줄을 붙인다. 이음매·검은 프레임·덜컥임처럼 편집이 새로 만든 것은 가장자리라 늘 열린다.
+3-1. 답을 `review.json` `anomaly_check`에 그대로: `{ render: <manifest render>, at, sheets: "<폴더>", issues: [{ t, what, severity: "MAJOR|MINOR", status: "open" }] }`.
    **고치기 전에 관리자 확인**(2026-11-10 "에이전트 리뷰받아서 피드백받아서 수정할 땐 확인받고 수정해"): 반영할 것 · 반영 안 할 것을 정리해 보이고, 확인받은 것만 고친다.
    고친 것은 `status: "fixed"`(어떻게를 `fix`에), 고치지 않기로 한 것은 `status: "ok"` + `why`. 그림을 고치면 다시 렌더 → 시트 → 확인(렌더 지문이 바뀌면 검사가 다시 요구한다).
 4. 관리자·가족이 본 이상한 프레임은 `film.mjs feedback`으로 남기고 같은 목록에도 넣는다(다음 확인에서 같은 종류를 먼저 본다).

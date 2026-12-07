@@ -2893,6 +2893,22 @@
    "round": 7,
    "applied": "해설 먼저(3.5단계 voice) 되돌림 → 순서 강제 없이 다시 하는 값을 작게(timing-from-voice). 1 그리기 전 이해 확인: animatic.mjs(무료 음성+카드, 1분·크레딧 0) + review 단계 animatic 게이트(animatic_check, 이미 그리기 지난 4편 면제). 6 long은 가로 본편 먼저: 그림 게이트 본편 = 형식의 main, picture 브리프 형식별, 세로판 길이 제한 형식별. 4 줄↔샷 검사: shot-sync.mjs(모든 줄 +1초 밀어 고정 시각 찾기 · 주석의 줄이 그 샷에 보이는지 · 빈 곳) — 그림 단계 첫 단계·게이트, 「kingdom」 38샷 통과·심은 오류 잡음",
    "applied_at": "2026-12-07 08:53 KST"
+  },
+  {
+   "at": "2026-12-07 10:05 KST",
+   "who": "관리자",
+   "said": "그동안 통과한것을 다시 수정내용으로 올린건 아닌지 봐줘. 모르고 또 올린게 있나해서.",
+   "status": "applied",
+   "round": 7,
+   "applied": "확인함: 통째 렌더 이상 확인 MAJOR 12개 중 6개 + MINOR 15개가 이미 확정한 장면(가이사랴 #145·삭개오 #148·마태 25 #146·십자가 settled #31·호수 B #72·예루살렘·오순절 #100·휘장 #155)이었다 — 다시 올린 것. anomaly-triage.mjs(이상을 샷에 매기고 review.json confirmed_shots 안이면 kept) + tasks/anomaly.md 3 + rule no-reask-confirmed; 「kingdom」 열린 것 42(MAJOR 5)",
+   "applied_at": "2026-12-07 10:15 KST"
+  },
+  {
+   "at": "2026-12-07 10:05 KST",
+   "who": "관리자",
+   "said": "지금 ost처럼 만든건 전면 계획을 바꿔야겠어. 배경음악은 수노가 아니라 일레븐랩스로 첫영상처럼 하자. Ost로 하니까 너무 안어울려. 수노는 주제영상을 만들고 나면 거기서 노래를 하나씩 뽑아서 만들고 노래에 맞게 영상을 편집해서 ost만 모아놓은 재생목록에 추가하자. 영상 자체는 일레븐랩스로 하자.",
+   "status": "open",
+   "round": 7
   }
  ],
  "process_changes": [
@@ -6689,382 +6705,477 @@
     "t": 1.5,
     "what": "오프닝 호수 위에 반투명 그물·배가 유령처럼 겹쳐 보임(1.5–3.0초)",
     "severity": "MAJOR",
+    "shot": "P1",
     "status": "open"
    },
    {
     "t": 6.5,
     "what": "전환 중 가로 띠 경계가 딱딱하게 드러남(6.5–7.5초)",
     "severity": "MINOR",
+    "shot": "P1",
     "status": "open"
    },
    {
     "t": 17.067,
     "what": "호수 반사광이 한 프레임에 갑자기 어두워짐(깜빡임)",
     "severity": "MINOR",
+    "shot": "P1",
     "status": "open"
    },
    {
     "t": 33,
     "what": "추상적인 사선 면 뒤로 반투명 유령 나무와 상자 물체가 겹침(33–35초)",
     "severity": "MINOR",
+    "shot": "P1W",
     "status": "open"
    },
    {
     "t": 38.5,
     "what": "약 9초간 거의 정지된 어두운 호수+평평한 띠 — 대본(42.1 두루마리 글자가 빛남)과 불일치(38.5–47.5초)",
     "severity": "MINOR",
+    "shot": "P1W",
     "status": "open"
    },
    {
     "t": 50.5,
     "what": "하늘에 청보라 얼룩(50.5–53초)",
     "severity": "MINOR",
+    "shot": "P1W",
     "status": "open"
    },
    {
     "t": 58,
     "what": "창빛이 무릎 꿇은 인물이 아니라 옆의 빈 바닥에 떨어짐(빛이 주인공에 안 닿음, 58–64.5초)",
     "severity": "MAJOR",
+    "shot": "P1",
     "status": "open"
    },
    {
     "t": 58.5,
     "what": "인물이 어두운 덩어리이고 대본의 '두 손'이 보이지 않음(58–64.5초)",
     "severity": "MINOR",
+    "shot": "P1",
     "status": "open"
    },
    {
     "t": 78,
     "what": "디졸브 이중상(78·85.5·96.5·114.5·121초), 92→115초 사이 배가 긴 배에서 뭉툭한 통으로 모양이 바뀜",
     "severity": "MINOR",
+    "shot": "LAKE1",
     "status": "open"
    },
    {
     "t": 92,
     "what": "물속에서 올려다본 배 바닥이 비행접시처럼 보임(92–94.5초, 15:00–15:06에도 반복)",
     "severity": "MINOR",
+    "shot": "LAKE1",
     "status": "open"
    },
    {
     "t": 132,
     "what": "대본은 화선지 먹 동산인데 화면은 만화풍 스테인드글라스(만화 해·나무·인물) — 일러스트 느낌, 제목·자막이 복잡한 유리 위(132–157, 236–247초)",
     "severity": "MINOR",
+    "shot": "P2",
     "status": "open"
    },
    {
     "t": 158,
     "what": "거의 흰 화면에 흰 자막 — 읽기 어려움",
     "severity": "MINOR",
+    "shot": "P2",
     "status": "open"
    },
    {
     "t": 180,
     "what": "'누워 있던 장모가 일어나'인데 침대가 비어 있고 이미 서 있는 컷으로 바로 넘어감(180–183초)",
     "severity": "MINOR",
+    "shot": "SHORTS",
     "status": "open"
    },
    {
     "t": 188,
     "what": "한 프레임 전체 흰 플래시(188.0–188.3초)",
     "severity": "MINOR",
+    "shot": "SHORTS",
     "status": "open"
    },
    {
     "t": 193.5,
     "what": "겉옷 인물에 이상한 파란 점들과 빛나는 밑단 띠(193.5–194.5초)",
     "severity": "MINOR",
+    "shot": "P2",
     "status": "open"
    },
    {
     "t": 197,
     "what": "앉은 인물이 덩어리로 읽힘(197–198초)",
     "severity": "MINOR",
+    "shot": "P2",
     "status": "open"
    },
    {
     "t": 202,
     "what": "흰 안개 화면 뒤 밝은 디졸브가 끊기고 어두운 지붕 장면으로 딱 튐(202.0–203.0초)",
     "severity": "MINOR",
+    "shot": "P2",
     "status": "open"
    },
    {
     "t": 208,
     "what": "지붕 빛줄기가 들것이 아닌 배경에 떨어짐, 뒤쪽 앉은 인물이 로봇처럼 보임, 중풍병자가 납작한 덩어리(208–216초)",
     "severity": "MINOR",
+    "shot": "P2",
     "status": "open"
    },
    {
     "t": 217,
     "what": "세관 탁자 인물들의 로우폴리 머리가 헬멧처럼 보임(217–236초)",
     "severity": "MINOR",
+    "shot": "P2",
     "status": "open"
    },
    {
     "t": 231,
     "what": "검은 판이 창을 가렸는데 탁자 위 빛은 그대로 — 광원 없는 빛(231–236초)",
     "severity": "MINOR",
+    "shot": "P2",
     "status": "open"
    },
    {
     "t": 262.5,
     "what": "전환에 만화식 가로 속도선(262.5–263초)",
     "severity": "MINOR",
+    "shot": "P3A",
     "status": "open"
    },
    {
     "t": 269.6,
     "what": "앉은 무리 → 거의 같은 구도의 선 무리로 점프컷",
     "severity": "MINOR",
+    "shot": "P3A",
     "status": "open"
    },
    {
     "t": 276.7,
     "what": "0.13초(4프레임) 동안 다른 각도의 같은 무리 컷이 끼어 들어가 덜컥임(276.70–276.83초)",
     "severity": "MAJOR",
+    "shot": "P3A+P3A",
     "status": "open"
    },
    {
     "t": 283.7,
     "what": "평면 벡터 일러스트(밀밭·만화 인물·클립아트 성) — 시네마틱 기준 이탈(283.7–338초)",
     "severity": "MAJOR",
-    "status": "open"
+    "shot": "CAES",
+    "status": "kept",
+    "reason": "확정한 장면 — #145 \"가이사랴는 이걸로 하자\" (5c83f445)"
    },
    {
     "t": 284,
     "what": "대본의 큰 바위·바위 위 노을이 화면에 없음(283.7–338초)",
     "severity": "MINOR",
-    "status": "open"
+    "shot": "CAES",
+    "status": "kept",
+    "reason": "확정한 장면 — #145 \"가이사랴는 이걸로 하자\" (5c83f445)"
    },
    {
     "t": 321.5,
     "what": "수염 난 두 남자의 옆얼굴 프로필이 보임 — 예수님이라면 얼굴/옆모습 금지 위반, 대본은 팔을 붙잡는 뒷모습 실루엣(321.5–332.5초)",
     "severity": "MAJOR",
-    "status": "open"
+    "shot": "CAES",
+    "status": "kept",
+    "reason": "확정한 장면 — #145 \"가이사랴는 이걸로 하자\" (5c83f445)"
    },
    {
     "t": 353.5,
     "what": "햇살 위를 가로 띠 선이 가로지름(353.5–380초)",
     "severity": "MINOR",
+    "shot": "WOOD",
     "status": "open"
    },
    {
     "t": 357.5,
     "what": "자막이 걷는 인물들 위에 겹침(357.5–378초)",
     "severity": "MINOR",
+    "shot": "WOOD",
     "status": "open"
    },
    {
     "t": 388.4,
     "what": "그림자극이어야 할 손이 리벳·관절 달린 목각 마네킹 팔(0.2초 확인: 388.4–395초 내내)",
     "severity": "MAJOR",
+    "shot": "P4A",
     "status": "open"
    },
    {
     "t": 405,
     "what": "보라빛 마을 어른들이 막대 팔·상자 몸통, 아이의 손이 안 보임(429.5), 화면 중앙 큰 인물(429.5–435초)",
     "severity": "MINOR",
+    "shot": "P4A",
     "status": "open"
    },
    {
     "t": 414.5,
     "what": "한 프레임에 비슷한 구도·다른 사람들로 점프컷",
     "severity": "MINOR",
+    "shot": "PASTEL",
     "status": "open"
    },
    {
     "t": 435.5,
     "what": "갑자기 채도 높은 초록·파랑 게임풍 로우폴리 화면(435.5–459.5초)",
     "severity": "MAJOR",
-    "status": "open"
+    "shot": "ZAC",
+    "status": "kept",
+    "reason": "확정한 장면 — #148 \"삭개오 확정하자 이대로\" (1cc50e8f)"
    },
    {
     "t": 436,
     "what": "대본은 노을빛인데 한낮 파란 하늘(435.5–459.5초)",
     "severity": "MINOR",
-    "status": "open"
+    "shot": "ZAC",
+    "status": "kept",
+    "reason": "확정한 장면 — #148 \"삭개오 확정하자 이대로\" (1cc50e8f)"
    },
    {
     "t": 469.5,
     "what": "삭개오 클로즈업이 상자 몸통·판자 팔 마네킹, 손이 없고 팔이 탁자·주머니를 관통(0.2초 확인), '일어나'인데 숙이고 있음(469.5–487초)",
     "severity": "MAJOR",
-    "status": "open"
+    "shot": "ZAC",
+    "status": "kept",
+    "reason": "확정한 장면 — #148 \"삭개오 확정하자 이대로\" (1cc50e8f)"
    },
    {
     "t": 493.5,
     "what": "광원이 보이지 않는 빛 얼룩(493.5–497초)",
     "severity": "MINOR",
-    "status": "open"
+    "shot": "ZAC",
+    "status": "kept",
+    "reason": "확정한 장면 — #148 \"삭개오 확정하자 이대로\" (1cc50e8f)"
    },
    {
     "t": 502,
     "what": "문간 떡 나눔 인물들이 로우폴리·막대 팔(502–515초)",
     "severity": "MINOR",
-    "status": "open"
+    "shot": "ZAC",
+    "status": "kept",
+    "reason": "확정한 장면 — #148 \"삭개오 확정하자 이대로\" (1cc50e8f)"
    },
    {
     "t": 542,
     "what": "불타는 도시를 딱딱한 가로 레이어 선이 가로지름(542–546초)",
     "severity": "MINOR",
-    "status": "open"
+    "shot": "JER",
+    "status": "kept",
+    "reason": "확정한 장면 — #100 → 예루살렘 v18 확정 (00a46c5f)"
    },
    {
     "t": 628,
     "what": "대제사장 뜰 장면 위쪽 아치창이 벽과 떨어져 검은 허공에 떠 있음(10:28–11:00)",
     "severity": "MINOR",
+    "shot": "ROOST",
     "status": "open"
    },
    {
     "t": 669.5,
     "what": "골목의 베드로가 형태 없는 검은 덩어리로 벽에 비스듬히 떠 있는 듯 보임(11:09.5–11:30)",
     "severity": "MINOR",
+    "shot": "ROOST",
     "status": "open"
    },
    {
     "t": 690.5,
     "what": "빌라도 관정 — 대본은 동트기 전 푸른 새벽빛인데 진한 주황빛, 인물이 로우폴리 상자형(11:30.5–11:51)",
     "severity": "MINOR",
+    "shot": "P3B",
     "status": "open"
    },
    {
     "t": 715.5,
     "what": "디졸브 중 십자가·배·불이 이중상/유령으로 겹침(11:55.5, 12:07.5, 12:44, 14:47.5, 15:14.5, 15:22, 18:23)",
     "severity": "MINOR",
-    "status": "open"
+    "shot": "P5C",
+    "status": "kept",
+    "reason": "확정한 장면 — settled.cross_figures #31 \"응 이대로 가자\" — 세 십자가 먼 역광 실루엣"
    },
    {
     "t": 734,
     "what": "좌우 십자가에 흰 외곽선이 후광처럼 둘러짐(12:14–12:16.5)",
     "severity": "MINOR",
-    "status": "open"
+    "shot": "P5C",
+    "status": "kept",
+    "reason": "확정한 장면 — settled.cross_figures #31 \"응 이대로 가자\" — 세 십자가 먼 역광 실루엣"
    },
    {
     "t": 749,
     "what": "강도 십자가 클로즈업 — 막대 팔·마네킹 몸, 화면 중앙 큰 인물. 대본은 '멀리서, 실루엣만'(12:29–12:43.5)",
     "severity": "MAJOR",
-    "status": "open"
+    "shot": "P5C",
+    "status": "kept",
+    "reason": "확정한 장면 — settled.cross_figures #31 \"응 이대로 가자\" — 세 십자가 먼 역광 실루엣"
    },
    {
     "t": 777.5,
     "what": "구름 속 원반에서 내려오는 빛기둥이 UFO 빔처럼 보임(12:57.5–13:03)",
     "severity": "MINOR",
+    "shot": "P5C",
     "status": "open"
    },
    {
     "t": 783.5,
     "what": "성전 도면 단계가 도표/인포그래픽처럼 보임(13:03.5–13:06)",
     "severity": "MINOR",
-    "status": "open"
+    "shot": "VEIL",
+    "status": "kept",
+    "reason": "확정한 장면 — #155 \"휘장 장면은 괜찮아\""
    },
    {
     "t": 806.5,
     "what": "자막이 밝은 휘장 빛·바닥 위에 놓여 대비 약함(13:06.5, 13:26.5–13:36, 13:42–13:45)",
     "severity": "MINOR",
-    "status": "open"
+    "shot": "VEIL",
+    "status": "kept",
+    "reason": "확정한 장면 — #155 \"휘장 장면은 괜찮아\""
    },
    {
     "t": 846.5,
     "what": "전환 중 흰 사각 패널이 번쩍(14:06.5)",
     "severity": "MINOR",
+    "shot": "P5D",
     "status": "open"
    },
    {
     "t": 852,
     "what": "빈 무덤 — 첫 햇빛이 문 쪽이 아닌 오른쪽 벽에서 오는 듯, 바닥에 초록 렌즈 얼룩(14:12–14:30, 얼룩 14:18–14:19)",
     "severity": "MINOR",
+    "shot": "P5D",
     "status": "open"
    },
    {
     "t": 878.5,
     "what": "대본은 '밤의 갈릴리 호수'인데 분홍 노을 하늘(14:38.5–14:47)",
     "severity": "MINOR",
-    "status": "open"
+    "shot": "LAKE2",
+    "status": "kept",
+    "reason": "확정한 장면 — #72 호수 B판 선택(그물만 A)"
    },
    {
     "t": 936.5,
     "what": "회상 속 세 실루엣 머리가 평평한 상자형(체스말·로봇처럼, 15:36.5–15:38)",
     "severity": "MINOR",
-    "status": "open"
+    "shot": "LAKE2",
+    "status": "kept",
+    "reason": "확정한 장면 — #72 호수 B판 선택(그물만 A)"
    },
    {
     "t": 967,
     "what": "호숫가 두 인물이 관절 드러난 목각 마네킹(팔 관절·얼굴 없는 둥근 머리, 정면) — 예수님 포함(16:07–16:30)",
     "severity": "MAJOR",
-    "status": "open"
+    "shot": "LAKE2",
+    "status": "kept",
+    "reason": "확정한 장면 — #72 호수 B판 선택(그물만 A)"
    },
    {
     "t": 972.5,
     "what": "자막 없이 12초 넘게 거의 정지된 마네킹 컷(16:12.5–16:25)",
     "severity": "MINOR",
-    "status": "open"
+    "shot": "LAKE2",
+    "status": "kept",
+    "reason": "확정한 장면 — #72 호수 B판 선택(그물만 A)"
    },
    {
     "t": 991,
     "what": "승천 언덕 인물들이 나무 체스말 같은 로우폴리, 16:41 나무 옆에 떠 있는 타원 덩어리, 16:53.5 초점이 한 프레임에 튐(16:31–17:00)",
     "severity": "MINOR",
+    "shot": "P6A",
     "status": "open"
    },
    {
     "t": 1022,
     "what": "빛나는 지구본 그래픽 — 인포그래픽 느낌, 17:51–17:56은 대본(마을마다 등불)과도 불일치(17:02–17:12, 17:51–17:56)",
     "severity": "MINOR",
+    "shot": "P6A",
     "status": "open"
    },
    {
     "t": 1033,
     "what": "오순절 거리 근경 인물들이 블록형 액션피규어처럼 보임(17:13–17:21)",
     "severity": "MINOR",
-    "status": "open"
+    "shot": "PENT",
+    "status": "kept",
+    "reason": "확정한 장면 — #100 → 오순절 t10 확정 (bd036ef2)"
    },
    {
     "t": 1049,
     "what": "대본은 '문밖 길 위 떡과 그릇'인데 실내 식탁, 가운데 인물 몸통 안에서 빛이 새어 나옴, 로우폴리 얼굴(17:29–17:37)",
     "severity": "MINOR",
+    "shot": "BREAD",
     "status": "open"
    },
    {
     "t": 1057.5,
     "what": "'등잔 아래 늙은 손이 글을 씀'인데 손이 보이지 않음(17:37.5–17:43)",
     "severity": "MINOR",
+    "shot": "PEN",
     "status": "open"
    },
    {
     "t": 1083,
     "what": "떡을 받는 인물이 반투명해 벽이 비침(유령 인물, 18:03–18:10)",
     "severity": "MINOR",
-    "status": "open"
+    "shot": "M25",
+    "status": "kept",
+    "reason": "확정한 장면 — #146 \"마태 좋아 확정\" (c7068d65) · #147"
    },
    {
     "t": 1094.633,
     "what": "골목 카메라가 한 프레임에 점프하고 인물 위치가 바뀜 — 순간이동 같은 점프컷(18:14.6)",
     "severity": "MAJOR",
-    "status": "open"
+    "shot": "M25",
+    "status": "kept",
+    "reason": "확정한 장면 — #146 \"마태 좋아 확정\" (c7068d65) · #147"
    },
    {
     "t": 1103.5,
     "what": "자막이 화려한 채색 필사본 그림 위에 놓임(18:23.5–18:28)",
     "severity": "MINOR",
+    "shot": "P6B",
     "status": "open"
    },
    {
     "t": 1136.6,
     "what": "대본은 '등불 든 사람이 떡을 건넴/사람들이 길로 나섬'인데 사람 없는 창문 클로즈업만(18:56.5–19:09)",
     "severity": "MINOR",
+    "shot": "P6B",
     "status": "open"
    },
    {
     "t": 1150,
     "what": "마지막 방 — 창빛이 무릎 꿇은 인물 옆 빈 바닥에 떨어져 '창빛 속' 인물이 빛을 못 받음(19:09.5–19:28, 처음과 같은 문제)",
     "severity": "MAJOR",
+    "shot": "P6B",
     "status": "open"
    },
    {
     "t": 1170.5,
     "what": "끝 화면 장 목록 마지막 줄이 촛불 광원 위에 겹침(19:32.5–19:51)",
     "severity": "MINOR",
+    "shot": "P6B",
     "status": "open"
    }
   ],
   "clean_ranges": "이음매 5곳(198.5/397.0/595.5/794.0/992.5초) 모두 앞뒤 3프레임 매끈 — 순간이동·깜빡임 없음. 빈 화면·정지 구간 없음(155.8–156.5초 어두움은 깨진 창이 꺼지는 의도). 깨끗한 구간: 65–77, 79–84, 96–114, 175–179, 248–262, 518–541, 550–577초, 그리고 2부 후반 다락방 그림자벽·겟세마네 횃불·칼 그림자·닭 울음(9:37–11:09), 성전 휘장 찢어짐·열린 문(13:07–14:06), 갈릴리 그물·숯불·세 번 물으심(14:52–16:06), 오순절 거리 원경·삼천 명(17:13–17:29), 금빛 마을·창 등불(18:28–19:07). 칼 그림자 손(10:08–10:25)은 0.2초 확인에서 자연스러움.",
   "note": "관리자에게 보여 고칠 것/둘 것을 정한 뒤 status를 fixed·kept로"
- }
+ },
+ "confirmed_shots": {
+  "CAES": "#145 \"가이사랴는 이걸로 하자\" (5c83f445)",
+  "ZAC": "#148 \"삭개오 확정하자 이대로\" (1cc50e8f)",
+  "M25": "#146 \"마태 좋아 확정\" (c7068d65) · #147",
+  "P5C": "settled.cross_figures #31 \"응 이대로 가자\" — 세 십자가 먼 역광 실루엣",
+  "LAKE2": "#72 호수 B판 선택(그물만 A)",
+  "JER": "#100 → 예루살렘 v18 확정 (00a46c5f)",
+  "PENT": "#100 → 오순절 t10 확정 (bd036ef2)",
+  "VEIL": "#155 \"휘장 장면은 괜찮아\""
+ },
+ "_confirmed_shots_note": "관리자가 확정한 장면(편집표 블록 → 그 말). anomaly-triage.mjs가 이 안의 이상(샷 가장자리 0.3초 밖)을 다시 묻지 않는다(#190). SHORTS 블록은 방·빈 길·골목이 섞여 있어 넣지 않음."
 }

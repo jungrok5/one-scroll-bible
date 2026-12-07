@@ -74,4 +74,4 @@ if (entries.length === P.now.length) entries.forEach((e, i) => { const [a, b] = 
     const t0 = P.at[id], t1 = Math.max(end[id], t0 + .5), ov = Math.min(b, t1) - Math.max(a, t0);
     if (ov < Math.min(1, (t1 - t0) / 2) - TOL) claimed.push({ id, at: r2(P.at[id]), clip: i, blk: P.now[i].blk, from: r2(a), to: r2(b) }); } });
 for (const id of P.spoken) { const t = P.at[id]; if (!P.now.some(c => { const [a, b] = range(c); return t >= a - TOL && t <= b + TOL; })) gaps.push({ id, at: r2(t) }); }
-done({ ok: !fixed.length && !claimed.length && !gaps.length, clips: P.now.length, named, fixed, claimed, gaps, ...(P.moved ? {} : { warn: 'buildClips가 없어 고정 시각은 못 쟀다' }) });
+done({ ok: !fixed.length && !claimed.length && !gaps.length, clips: P.now.length, named, shots: P.now.map((c, i) => ({ i, blk: c.blk, from: r2(range(c)[0]), to: r2(range(c)[1]) })), fixed, claimed, gaps, ...(P.moved ? {} : { warn: 'buildClips가 없어 고정 시각은 못 쟀다' }) });

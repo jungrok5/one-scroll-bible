@@ -1,5 +1,6 @@
 # 5. 소리 — {film}
-참고로 읽기: `motion/films/SOUND.md`(동작표 → 동작마다 그 재료의 효과음, 같은 시각·같은 길이 · 숨 멈춤 · 장면의 문장인 음악), 첫 영상 프롬프트 `motion/pilot/audio/prompts/first-film.md`, 「침묵의 400년」 `silence400/sound/prompts.md`·`cues.json`(SOUND.md 「400년에서 배운 것」 — 음역대만 비켜 주기, 목소리 6–7 LU 위, 전율 순간엔 목소리 비우고 음악, `--envelope`로 터지는 지점 맞추기), 앞 영상 `sound/prompts.md`.
+기준은 첫 영상 하나다(관리자 2026-12-08 #203). 순서: ① 첫 영상 큐표 `motion/pilot/<scene>.sound.json`과 프롬프트 `motion/pilot/audio/prompts/first-film.md`를 직접 듣고 읽는다(규칙 요약이 아니라) ② 장면마다 음악의 세계(장르·시대·영화)와 소리의 역할(role) 한 줄 — `sound/plan-score*.json` ③ **시범**: 감정이 다른 2–3장면만 음악·효과음·해설까지 완성 → 소리판(`-sound`)·해설판(`-narr`)을 관리자에게 → OK ④ 나머지 ⑤ `sfx-heard.mjs {film}`(효과음이 들리는지·해설 때 음악이 얼마나 내려가는지). 음악은 해설 없이 먼저 서야 한다 — 해설판에서 목소리가 누르는 것은 음악의 목소리 음역뿐. SOUND.md 「kingdom에서 고친 공정」.
+참고로 읽기: `motion/films/SOUND.md`(동작표 → 동작마다 그 재료의 효과음, 같은 시각·같은 길이 · 숨 멈춤 · 장면의 문장인 음악), 「침묵의 400년」 `silence400/sound/prompts.md`·`cues.json`(전율 순간엔 목소리 비우고 음악, `--envelope`로 터지는 지점 맞추기), 앞 영상 `sound/prompts.md`.
 해설: 목소리 HYALOqtTLlRjxo4uBKeg · eleven_v4 · 줄당 한 번 · 숫자는 한글. 다듬은 길이를 재서 `place.json` at을 정한다 — 글자 시각은 손으로 옮기지 않고 아래 word-sync가 목소리에서 가져온다.
 음악: eleven_music_v2_5 instrumental, 효과음: eleven_text_to_sound_v2(duration_seconds = 화면 동작 길이). 모두 ElevenLabs 플로 하나에.
 만든 직후 기록: `sound-prompts.mjs logs … → names(sessions-*.json) → md`.

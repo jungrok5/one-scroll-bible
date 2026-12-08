@@ -109,12 +109,16 @@ cues.forEach((c, i0) => { const i = i0 + 1;
   const B = C.bus || {}, lp = c.lp ?? B.sfx_lp, g = c.db + (B.sfx_db || 0);
   parts.push(`[${i}:a]aresample=48000,aformat=channel_layouts=stereo,${len}${fin}${fout}${lp ? `lowpass=f=${lp},` : ''}volume=${g}dB,adelay=${Math.round(c.at * 1000)}:all=1${dk.length ? `,volume='${dk.join('*')}':eval=frame` : ''}[c${i}]`);
 });
-const fc = [...parts, `${parts.map((_, i) => `[c${i}]`).join('')}amix=inputs=${parts.length}:normalize=0:dropout_transition=0,apad=whole_dur=${D}[bed]`,
-  `[${parts.length}:a]aresample=48000,aformat=channel_layouts=stereo,asplit=3[v][k1][k2]`, `[bed]asplit=2[bd][bs]`,
-  `[bd]acrossover=split=1200 4500[lo][mid][hi]`, `[lo][hi]amix=inputs=2:normalize=0[lh]`,
+// the voice ducks only the MUSIC, only in its own band (1.2–4.5 kHz strongly, the rest lightly) — never the effects: 「kingdom」 #202
+// "효과음 거의 안 들려" — with narration under 88 % of a long film the shared bed compressor pressed the effects' presence band all the time
+const fx = parts.length > 1 ? `${parts.slice(1).map((_, i) => `[c${i + 1}]`).join('')}amix=inputs=${parts.length - 1}:normalize=0:dropout_transition=0,apad=whole_dur=${D}[fx]`
+  : `anullsrc=r=48000:cl=stereo,atrim=end=${D}[fx]`;
+const fc = [...parts, `[c0]apad=whole_dur=${D},asplit=2[md][ms]`, fx, `[fx]asplit=2[fd][fs]`,
+  `[${parts.length}:a]aresample=48000,aformat=channel_layouts=stereo,asplit=3[v][k1][k2]`,
+  `[md]acrossover=split=1200 4500[lo][mid][hi]`, `[lo][hi]amix=inputs=2:normalize=0[lh]`,
   `[mid][k1]sidechaincompress=threshold=0.02:ratio=4:attack=25:release=450:makeup=1[midd]`,
   `[lh][k2]sidechaincompress=threshold=0.03:ratio=1.6:attack=40:release=600:makeup=1[lhd]`,
-  `[midd][lhd][v]amix=inputs=3:normalize=0:dropout_transition=0,atrim=end=${D}[narr]`, `[bs]volume=1.5dB[sound]`].join(';\n');
+  `[midd][lhd][fd][v]amix=inputs=4:normalize=0:dropout_transition=0,atrim=end=${D}[narr]`, `[ms][fs]amix=inputs=2:normalize=0:dropout_transition=0,volume=1.5dB[sound]`].join(';\n');
 writeFileSync(join(T, 'mix-fc.txt'), fc);
 const pre = k => join(T, `pre-${k}.wav`);
 ff([...inputs, '-i', voice, '-filter_complex_script', join(T, 'mix-fc.txt'), '-map', '[narr]', '-ar', '48000', '-ac', '2', '-t', String(D), pre('narr'), '-map', '[sound]', '-ar', '48000', '-ac', '2', '-t', String(D), pre('sound')]);

@@ -18,9 +18,10 @@ if (!film) { console.error('usage: score-cues.mjs <film> [--plan …] [--takes �
 const F = join(HERE, film), S = join(F, 'sound'), planF = join(F, opt('--plan') || 'sound/plan-score.v2.json');
 const TK = opt('--takes') || 'takes-music-v2', dry = args.includes('--dry');
 const plan = JSON.parse(readFileSync(planF, 'utf8')), cues = plan.cues;
-const mix = plan.mix ||= { under_lufs: -25, layer_lufs: -29, window_lufs: { W1: -22.5, W2a: -22.5, W2b: -22.5, W3: -16.5, W4a: -16.5, W4b: -20, W5a: -16, W5b: -20 },
-  cue_lufs: { K01a: -27, K21b: -28 }, xfade_max: 2.5, fout_alone: 1.5, fin_alone: 0.3,
-  note: 'under_lufs = 해설(줄마다 −18.5) 밑 6.5 LU(music-plan.json과 같음). K01a·K21b는 해설보다 ≥8 dB 아래(검토 N8·S8). W1 −22.5는 W4a −16.5보다 6 dB 작게(S9). W4b·W5b는 PT-A 밑 바닥이라 4 dB 낮게. 덕 없음(#43·#48)' };
+// default levels for a new plan: music about 3.5 LU under a line of narration (−18.5) — the voice band is carved in sound.mjs, so the music
+// need not be pulled down as a whole (#203 "나래이션을 나중에 넣으면서 배경음악이 너무 줄어든 것"; was −25 = 6.5 LU under, plus a ceiling)
+const mix = plan.mix ||= { under_lufs: -22, layer_lufs: -26, window_lufs: {}, cue_lufs: {}, xfade_max: 2.5, fout_alone: 1.5, fin_alone: 0.3,
+  note: 'under_lufs −22 = 해설(줄마다 −18.5) 밑 3.5 LU — 목소리 음역은 sound.mjs가 비켜 준다(#203). 장면 큐(window_lufs)는 소리판에서 귀로 정한다' };
 const picks = plan.picks ||= {};
 for (const kv of (opt('--pick') || '').split(',').filter(Boolean)) { const [id, t] = kv.split('='); picks[id] = { take: t, manual: true }; }
 
@@ -69,10 +70,11 @@ for (const c of gen) {
     if (dur < end - 0.3) sc -= 50;                                   // too short to cover the cue
     if (!quietEnd && m.tail < -12) sc -= (-12 - m.tail) * 2;         // dies before the end → a hole
     if (!quietEnd) sc -= 0.1 * Math.abs(m.tail); else sc -= 0.1 * Math.max(0, m.tail);
-    sc -= 0.1 * m.burst;
+    // no penalty for a take that swells or hits (#201/#203: picking the calmest take every time made the whole score a slow lament —
+    // energy is what a scene may want); this score only catches takes that are too short, die early or start empty. Mood is judged by ear
+    // (rules.json sound-listen-small) — mark a pick by ear with --pick K04=b
     if (m.head < -30) sc -= 5;                                       // nothing for the first 1.5 s
-    if (m.burst > 14) sc -= (m.burst - 14) * 1.5;                    // a jump the prompt never asked for
-    if (m.give != null) sc += Math.max(-6, Math.min(6, -m.give));    // quieter under the word
+    if (m.give != null) sc += Math.max(-3, Math.min(3, -m.give));    // a little quieter under the word, if the plan asks
     m.score = +sc.toFixed(1); m.quietEnd = quietEnd; x.m = m;
   }
   const best = takes.reduce((a, b) => (b.m.score > a.m.score ? b : a));
@@ -124,10 +126,10 @@ const cuesF = join(S, 'cues.json'), old = JSON.parse(readFileSync(cuesF, 'utf8')
 const out = { ...old, music, note: `score-cues.mjs ← ${rel(planF)} (${music.length} pieces, picks in plan.picks)` };
 console.log(`${music.length} music pieces; levels: ${music.map(m => m.id + ' ' + m.db).join(' · ')}`);
 if (dry) process.exit(0);
-// the ceiling (music-bus.mjs): only the planned climaxes — cues with "swell" — may stand above the rest (targets music_swells_max,
-// 「그리스도」 #51). p50 is measured on this score without a ceiling; then cues.json bus.music_ceiling = p50 + above_p50 outside them
-const cl = mix.ceiling ||= { above_p50: 5, climax_above_p50: 8.5, ramp_s: 1.5, note: '세 큰 고조(swell: W3 휘장 · W4a 해돋이 · W5a 끝)만 천장 없음, 나머지는 가운데값 + 5 dB까지 — 그 위로 솟는 곳은 music-bus가 천천히(≤6 dB/s) 내린다' };
+// the ceiling (music-bus.mjs) only when the plan asks for one (plan.mix.ceiling) — no default any more: 관리자 2026-12-08 #204 "그리스도 때
+// 피드백 빼자" (the ceiling came from 「그리스도」 #51 and pressed every swell of 「kingdom」 down)
 delete out.bus.music_ceiling; delete out.bus.music_ceiling_note; writeFileSync(cuesF, JSON.stringify(out, null, 1) + '\n');
+const cl = mix.ceiling; if (!cl) { console.log('no music ceiling (plan.mix.ceiling not set)'); process.exit(0); }
 const arc = JSON.parse(execFileSync(process.execPath, [join(HERE, 'music-arc.mjs'), film, '--json'], { encoding: 'utf8', maxBuffer: 64e6 }).trim().split('\n').pop());
 const C = +(arc.p50 + cl.above_p50).toFixed(1), CX = cl.climax_above_p50 != null ? +(arc.p50 + cl.climax_above_p50).toFixed(1) : 0, D = out.dur || 0, pts = [[0, C]];
 const win = cues.filter(c => c.swell).map(c => [c.at, cues.filter(x => x.layer && x.at >= c.at && x.at < c.at + c.len).reduce((e, x) => Math.max(e, x.at + x.len), c.at + c.len)]).sort((a, b) => a[0] - b[0]);

@@ -288,16 +288,14 @@ const G = {
       const lp = q.lp ?? BUS.sfx_lp, g = (q.db || 0) + (BUS.sfx_db || 0);
       const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', fp, '-af', `${lp ? `lowpass=f=${lp},` : ''}highpass=f=3500,volumedetect`, '-f', 'null', '-'], { encoding: 'utf8' }), m = (r.stderr || '').match(/mean_volume: (-?[\d.]+)/);
       if (m && +m[1] + g > T.sound.harsh_hf_max) why.push(`효과음 ${q.id}: 3.5 kHz 위 ${(+m[1] + g).toFixed(1)} dB > ${T.sound.harsh_hf_max} — 휴대폰에서 날카롭게 들린다(새소리·긁는 소리를 로우패스하거나 바꾼다)`); }
-    // soft and warm like the first film (관리자 2026-11-15 「그리스도」 #50 "부드럽고 따뜻한 느낌 — 고저차, 날카로운 효과음"): sfx-stick.mjs measures
-    // how far the effects stand out of the music and how bright they are, against the first film's 146 effects
-    { const r = node([join(FILMS, 'sfx-stick.mjs'), c.film, '--json']), m = r.status ? null : JSON.parse((r.stdout || '').trim().split('\n').pop() || 'null');
-      if (!m) why.push('sfx-stick.mjs 실패 — ' + (r.stderr || '').slice(0, 200));
-      else { if (m.stick[0] > m.first.stick[0] + T.sound.sfx_stick_over_first_db) why.push(`효과음이 음악보다 ${m.stick[0]} dB 앞(가운데값) — 첫 영상 ${m.first.stick[0]} dB보다 ${T.sound.sfx_stick_over_first_db} dB 넘게 튄다(#50): cues.json bus.sfx_db로 내린다`);
-        if (m.stick[1] > m.first.stick[1] + T.sound.sfx_stick_over_first_db) why.push(`튀는 효과음(상위 10%) ${m.stick[1]} dB > 첫 영상 ${m.first.stick[1]} + ${T.sound.sfx_stick_over_first_db}(#50)`);
-        if (m.sharp[0] > m.first.sharp[0] + T.sound.sfx_sharp_over_first_db) why.push(`효과음 3 kHz 위(가운데값) ${m.sharp[0]} dB — 첫 영상 ${m.first.sharp[0]} dB보다 날카롭다(#50): bus.sfx_lp · 큐 lp`);
-        if (m.sharp[1] > m.first.sharp[1] + T.sound.sfx_sharp_over_first_db) why.push(`날카로운 효과음(상위 10%) ${m.sharp[1]} dB > 첫 영상 ${m.first.sharp[1]} + ${T.sound.sfx_sharp_over_first_db}(#50)`); }
-      // (the finished mix's brightness — mix-soft.mjs — is a diagnostic only: in 「그리스도」 it measured mostly the narrator, and #51
-      // "내가 말한 고음은 음성은 전혀 아니었고" — the complaint was the music swelling too often and too loud)
+    // heard, not just placed (관리자 2026-12-08 「kingdom」 #202 "효과음 거의 안 들려 … 배치가 안 된 게 아닌가 싶을 정도"): sfx-heard.mjs measures every
+    // effect against the music + voice playing at that moment, and the music against the voice (#203 "나래이션 넣으며 배경음악이 너무 줄어든 것").
+    // Replaces sfx-stick (effects against the music alone, from 「그리스도」 #50 — dropped with #204 "그리스도 때 피드백 빼자")
+    { const r = node([join(FILMS, 'sfx-heard.mjs'), c.film, '--json']), m = r.status ? null : JSON.parse((r.stdout || '').trim().split('\n').pop() || 'null');
+      if (!m) why.push('sfx-heard.mjs 실패 — ' + (r.stderr || '').slice(0, 200));
+      else { if (m.masked_share > T.sound.sfx_masked_share_max) why.push(`효과음 ${m.masked}개(${Math.round(m.masked_share * 100)}%)가 음악+목소리보다 10 dB 넘게 아래 — 안 들린다(#202, 상한 ${Math.round(T.sound.sfx_masked_share_max * 100)}%): sfx-heard.mjs ${c.film} --list`);
+        if (m.margin[1] < T.sound.sfx_margin_p50_min_db) why.push(`효과음 가운데값이 음악+목소리보다 ${m.margin[1]} dB — ${T.sound.sfx_margin_p50_min_db} dB 위로(#202)`);
+        if (m.music_under_voice != null && m.music_under_voice > T.sound.music_under_voice_max_db) why.push(`목소리가 나올 때 음악이 ${m.music_under_voice} dB 아래 > ${T.sound.music_under_voice_max_db} — 해설 때문에 음악이 통째로 줄었다(#203): 음악은 목소리 음역만 비켜 준다`); }
     }
     // music as movements, not one cue per scene (SOUND.md 「메시아」에서 배운 것, 2026-11-05): few long cues that overlap ≥ 1 s, no duck on a joint.
     // The same take split in two (a softer second half, 「그리스도」 #50) is one cue to the ear — count takes, not entries
@@ -311,16 +309,11 @@ const G = {
     { const P = J(join(sd, 'place.json')), d = Math.max(P?.dur || 0, c.cues.dur || 0, c.s?.dur || 0); if (FMT(c).portrait_max_s && d > FMT(c).portrait_max_s + .5) why.push(`길이 ${d}s > ${FMT(c).portrait_max_s}s(쇼츠 3:00) — 끝을 줄인다`);
       if (FMT(c).minutes && d && (d < FMT(c).minutes[0] * 60 - 30 || (FMT(c).minutes[1] != null && d > FMT(c).minutes[1] * 60 + 30))) why.push(`길이 ${d}s — ${FMT(c).minutes[0]}분${FMT(c).minutes[1] != null ? '–' + FMT(c).minutes[1] + '분' : ' 이상'} 형식`); }
     if ((c.cues.ducks || []).length < T.sound.ducks_min) why.push(`숨 멈춤(ducks) ${(c.cues.ducks || []).length}개 < ${T.sound.ducks_min}`);
-    // the score's shape (관리자 2026-11-15 「그리스도」 #48 끝 화면 앞에서 음악이 꺼짐 · #49 "단조로워 — 기승전결·긴장감·전율·고조"): music-arc.mjs on the music alone
+    // the score's size and swells are no longer gated (music-arc.mjs stays a diagnostic): 관리자 2026-12-08 #204 "그리스도 때 피드백 빼자" — the
+    // 「그리스도」 #49/#51 caps (contrast 6–9, ≤ 3 swells, ceiling) pressed a 20-minute score flat; the bar is the first film, judged by ear in
+    // short listening pilots (rules.json sound-listen-small). Kept: no audible duck right before the end card.
     { const cardAt = Math.max(...c.lines.map(l => l.at ?? 0));
-      for (const d of c.cues.ducks || []) if (d.to > cardAt - T.sound.end_duck_window_s && d.from < cardAt + 1) why.push(`끝 화면(${cardAt}초) 앞 숨 멈춤 ${d.from}–${d.to}초 — 배경음악이 줄어든 뒤 끝 화면이 나와 끊긴다(#48): 마지막 말씀에서 끝 화면까지 음악이 이어지게`);
-      const r = node([join(FILMS, 'music-arc.mjs'), c.film, '--json']), m = r.status ? null : JSON.parse((r.stdout || '').trim().split('\n').pop() || 'null');
-      if (!m) why.push('music-arc.mjs 실패 — ' + (r.stderr || '').slice(0, 200));
-      else { if (m.contrast < T.sound.music_contrast_min_db) why.push(`음악 대비 ${m.contrast} dB < ${T.sound.music_contrast_min_db} — 큰 순간이 평소와 같은 크기, 단조롭다(#49): 절정·긴장 자리를 프롬프트로 키우고 큐 db로 맞춘다`);
-        if (m.contrast > T.sound.music_contrast_max_db) why.push(`음악 대비 ${m.contrast} dB > ${T.sound.music_contrast_max_db} — 너무 과격하게 솟는다(#51): bus.music_ceiling으로 누른다`);
-        if (m.swells > T.sound.music_swells_max) why.push(`음악이 크게 솟는 구간 ${m.swells}번(${m.swellAt.join(', ')}초) > ${T.sound.music_swells_max} — "고조되는 구간이 너무 여러 번"(#51): 큰 순간 몇 곳만 남기고 bus.music_ceiling으로 누른다`);
-        if (m.rise < T.sound.music_rise_min_db) why.push(`음악 고조 ${m.rise} dB < ${T.sound.music_rise_min_db} — 마지막 1/3의 절정이 처음 1/3보다 크지 않다(기승전결, #49)`);
-        if (m.endDrop > T.sound.music_end_drop_max_db) why.push(`끝 화면에서 음악이 ${m.endDrop} dB 꺼짐 > ${T.sound.music_end_drop_max_db} — 마지막 고백에서 끝 화면까지 이어 가득하게(#48)`); } }
+      for (const d of c.cues.ducks || []) if (d.to > cardAt - T.sound.end_duck_window_s && d.from < cardAt + 1) why.push(`끝 화면(${cardAt}초) 앞 숨 멈춤 ${d.from}–${d.to}초 — 배경음악이 줄어든 뒤 끝 화면이 나와 끊긴다: 마지막 말씀에서 끝 화면까지 음악이 이어지게`); }
     for (const q of [...(c.cues.music || []), ...sfx]) { const f = q.file ? join(ROOT, q.file) : join(sd, 'audio', q.id + '.mp3'); if (!existsSync(f)) why.push(`소리 ${q.id}: 파일 없음`); }
     const pr = J(join(sd, 'prompts.json')), names = new Set((pr?.entries || []).map(e => e.name));
     for (const q of [...(c.cues.music || []), ...sfx]) if (!q.file && !names.has(q.id)) why.push(`소리 ${q.id}: 프롬프트 기록 없음(sound-prompts.mjs)`);

@@ -5554,6 +5554,174 @@
     "2aZNLaIJuXwJRHoYW82I"
    ],
    "name": "v2 W5b"
+  },
+  {
+   "use": "toolu_014T8XjfsXNETnYCg7QrFjvL",
+   "time": "2026-12-08T06:24:39.621Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v3 A1",
+   "prompt": "Galilean fishing-village film score at grey dawn, small ensemble of oud, frame drum, low strings and wooden flute: begins hushed and empty, a slow searching flute over a soft lapping string ostinato like water against a hull, weary, D dorian, about 72 BPM; at about 8 seconds a quiet pulse of frame drum and plucked oud starts as if something is about to happen; at about 14 seconds the whole ensemble surges with rushing tremolo strings and rising harp glissandi like a net suddenly filling, then cuts off sharply at about 18 seconds on an accented chord, no synths",
+   "params": {
+    "duration_seconds": 22,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "why": "",
+   "node": "XAHsoQnnDZChVnSJ6mKg",
+   "sessions": [
+    "1ETmHfpCY92YZHCeW77k",
+    "OGDXmSWezCr5lAh8B4cj"
+   ],
+   "name": "A1"
+  },
+  {
+   "use": "toolu_015VxgemXd2DfBPEmDFr5Jy7",
+   "time": "2026-12-08T06:24:42.322Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v3 A2",
+   "prompt": "Awestruck sacred film score as the sun rises over the lake: from silence a low held string chord and a soft wordless choir breathing in, like someone falling to their knees; at about 8 seconds the sun breaks — warm horns and a rising string line open into radiant D major with a gentle timpani roll, glowing; at about 25 seconds a calm hopeful walking theme on oboe and harp with pizzicato, like men leaving their boats to follow someone up the beach, about 76 BPM, resolving warmly, no synths, no drum kit",
+   "params": {
+    "duration_seconds": 35.5,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "why": "",
+   "node": "AiZC4b8VVdNAWS1UqOSE",
+   "sessions": [
+    "7dEtC184Acu4ZT2AnF24",
+    "92dp9ATToyAJ4lRX0XLk"
+   ],
+   "name": "A2"
+  },
+  {
+   "use": "toolu_01V3AdNyDsyhcsapJuezjsHi",
+   "time": "2026-12-08T06:24:45.075Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v3 B1",
+   "prompt": "Bustling Middle Eastern market-town film score at bright noon: lively plucked oud and qanun over a light darbuka and frame-drum groove, finger cymbals and a cheeky clarinet line like a small man peeking through leaves, G major with a hijaz colour, about 104 BPM, sunny and crowded; at about 17 seconds everything stops at once on a held warm string chord, like a crowd falling silent when someone calls a name, a solo clarinet rises gently and hangs, ending at 24 seconds, no synths, no drum kit",
+   "params": {
+    "duration_seconds": 29.2,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "why": "",
+   "node": "geEViLbAsPtmyIpQWtDP",
+   "sessions": [
+    "gSejkaRO8T3apsbPyawi",
+    "ArHImAyv0aYt0Zpl92Sy"
+   ],
+   "name": "B1"
+  },
+  {
+   "use": "toolu_016H6u959WADA8vwb252hSdH",
+   "time": "2026-12-08T06:24:47.821Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v3 B2",
+   "prompt": "Warm intimate evening in a lamplit house, Baroque-era chamber score: lute and viola da gamba over soft pizzicato, at first hushed and whispering like neighbours muttering in the street; at about 4 seconds a joyful lilting dance begins as the door opens and lamps come up, D major, about 92 BPM, recorder and harpsichord joining; at about 16 seconds fuller and generous as purses are pushed across a table and coins spill, bright and glad; at about 27 seconds settles onto a held glowing chord, no synths, no drums",
+   "params": {
+    "duration_seconds": 35,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "why": "",
+   "node": "6G7BchkJ4MlAF213OpzK",
+   "sessions": [
+    "KZifZYZmambND5JMMY4k",
+    "5GsicMoCrpDUhjR3KqDP"
+   ],
+   "name": "B2"
+  },
+  {
+   "use": "toolu_01DV5b7pQJKq5xpxH62zLD2v",
+   "time": "2026-12-08T06:24:50.321Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v3 B3",
+   "prompt": "Radiant night film score: light streaming out of an open door into a dark street — shimmering high strings, celesta and harp arpeggios running outward, a soft wordless choir swelling underneath, D major, wonder and tenderness; at about 6 seconds a single high horn line reaches out and lands gently, as if finding someone lost in the dark; ends glowing and hopeful at 12 seconds, no synths, no drum kit",
+   "params": {
+    "duration_seconds": 16,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "why": "",
+   "node": "j9urbrd7ZnjEGIT4brtW",
+   "sessions": [
+    "HklGM8eANyBl5RZj1ejk",
+    "aL8VAnXvRFds5cLRPW43"
+   ],
+   "name": "B3"
+  },
+  {
+   "use": "toolu_01LuGUt5pF5U5QXE772gWAue",
+   "time": "2026-12-08T06:24:52.772Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v3 C1",
+   "prompt": "Night on a still lake, sparse Galilean film score: a low soft drone of bowed strings and a distant ney flute, weary and empty, slow, D minor, as tired men haul up an empty net; at about 13 seconds, far off, a warm held harp and soft horn note like a small fire glimpsed on a misty shore, a quiet question; at about 20 seconds it brightens toward expectation, no synths, no drum kit",
+   "params": {
+    "duration_seconds": 25.5,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "why": "",
+   "node": "A0hekMkmBEwRUGxiznVL",
+   "sessions": [
+    "VxABgC8vBCtJHymH3JU9",
+    "ox2YHHOtDzgREDW8S1Sa"
+   ],
+   "name": "C1"
+  },
+  {
+   "use": "toolu_01KKfUqZ6wg4XnKk6hytJojh",
+   "time": "2026-12-08T06:24:55.271Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v3 C2",
+   "prompt": "Joyful rising orchestral film score: shimmering strings, harp and pizzicato teem like a net filling with fish, D major, about 96 BPM; at about 7 seconds the full orchestra holds strong and steady — horns and low strings pulling together, frame drum and timpani driving forward like a boat dragged through the water, exuberant and unbreakable; at about 14 seconds it bursts into a running theme, no synths",
+   "params": {
+    "duration_seconds": 19,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "why": "",
+   "node": "Pg5dYec7abAIjFi8Sxbs",
+   "sessions": [
+    "34nC6LHz8aBUzep4j5lE",
+    "iu2ePv0W9Wnd893IARgo"
+   ],
+   "name": "C2"
+  },
+  {
+   "use": "toolu_01WuFU9UhFBFLRybb6EmEkC3",
+   "time": "2026-12-08T06:24:57.622Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v3 C3",
+   "prompt": "Exhilarated running film score: fast surging strings and horns at 120 BPM, splashing timpani and frame drum, a heroic soaring violin line like a man leaping into the sea and wading toward the shore with all his strength, D major; at about 8 seconds it slows and opens into a warm glowing chord with harp and soft choir, as if arriving at a charcoal fire at dawn, peaceful and full, ending softly at about 16 seconds, no synths, no drum kit",
+   "params": {
+    "duration_seconds": 20,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "why": "",
+   "node": "1pNkFmYLaorRP49zKJKC",
+   "sessions": [
+    "lPOpP8VZK09dSVpoVqns",
+    "eAfP3S12OkeAJpKjYjdB"
+   ],
+   "name": "C3"
   }
  ],
  "title": "「kingdom」",

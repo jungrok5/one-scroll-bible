@@ -1,70 +1,8 @@
 {
  "dur": 1198,
- "note": "score-cues.mjs ← motion/films/kingdom/sound/plan-score.v2.json (66 pieces, picks in plan.picks)",
+ "note": "score-cues.mjs ← motion/films/kingdom/sound/plan-score.v3.json (63 pieces, picks in plan.picks)",
  "bus": {
-  "sfx_lp": 6500,
-  "music_lp": 8000,
-  "note": "「그리스도」 #50 기준: 효과음 6.5 kHz·음악 8 kHz 위 깎음. 효과음 크기는 sfx-cues.mjs가 큐마다 절대값(spot −30·soft −34 LUFS, 피크 −12/−16 dBFS)으로 맞춘 뒤, 첫 영상 가운데값(−6.4)에 가깝게 버스 −3 dB (sfx-stick 2026-12-06: −2 → ≈−5)",
-  "sfx_db": -3,
-  "music_ceiling": [
-   [
-    0,
-    -21.3
-   ],
-   [
-    790.8,
-    -21.3
-   ],
-   [
-    792.3,
-    -17.3
-   ],
-   [
-    808.7,
-    -17.3
-   ],
-   [
-    810.2,
-    -21.3
-   ],
-   [
-    972,
-    -21.3
-   ],
-   [
-    973.5,
-    -17.3
-   ],
-   [
-    995.2,
-    -17.3
-   ],
-   [
-    996.7,
-    -21.3
-   ],
-   [
-    1172.6,
-    -21.3
-   ],
-   [
-    1174.1,
-    -17.3
-   ],
-   [
-    1197.5,
-    -17.3
-   ],
-   [
-    1199,
-    -21.3
-   ],
-   [
-    1198,
-    -21.3
-   ]
-  ],
-  "music_ceiling_note": "score-cues.mjs: p50 -26.3 + 5 = -21.3 dB, 큰 고조(천장 -17.3 dB) 792–809 · 974–995 · 1174–1198 s만 열림"
+  "note": "#204 관리자 \"그리스도 때 피드백 빼자 … 날카롭게는 긁는 소리, 고음의 문제는 아니라\" — 「그리스도」 #50의 효과음 6.5 kHz·음악 8 kHz 로패스와 버스 −3 dB 없앰. 효과음 크기는 sfx-cues가 큐마다(spot −30·soft −34 LUFS) 맞춘 뒤 sfx-heard.mjs --fit이 음악+목소리 대비 들리게(item.fit) 고친다"
  },
  "music": [
   {
@@ -75,7 +13,7 @@
    "len": 12,
    "fin": 0.3,
    "fout": 2,
-   "db": -2.9,
+   "db": 2.1,
    "part": 1,
    "src": "PT-B-ney-strings"
   },
@@ -87,7 +25,7 @@
    "len": 12.5,
    "fin": 1.5,
    "fout": 1.5,
-   "db": 3.5,
+   "db": 6.5,
    "part": 1,
    "src": "take b"
   },
@@ -99,7 +37,7 @@
    "len": 21.15,
    "fin": 1.5,
    "fout": 2,
-   "db": -8.2,
+   "db": -7.7,
    "part": 1,
    "src": "PT-A-cello",
    "window": true
@@ -112,7 +50,7 @@
    "len": 17.25,
    "fin": 0.7,
    "fout": 1.05,
-   "db": 9.2,
+   "db": 12.2,
    "part": 1,
    "src": "take b"
   },
@@ -124,7 +62,7 @@
    "len": 8.45,
    "fin": 0.8,
    "fout": 1.5,
-   "db": -1.1,
+   "db": 1.9,
    "part": 1,
    "src": "PT-C-piano-strings"
   },
@@ -136,31 +74,31 @@
    "len": 13.45,
    "fin": 0.8,
    "fout": 1.05,
-   "db": -0.9,
+   "db": 2.1,
    "part": 1,
    "src": "take b"
   },
   {
-   "id": "K03a",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K03a-a.mp3",
+   "id": "A1",
+   "file": "motion/films/kingdom/sound/takes-music-v3/A1-b.mp3",
    "at": 77.6,
    "off": 0,
-   "len": 19.3,
+   "len": 18,
    "fin": 0.8,
    "fout": 0.05,
-   "db": -5.2,
+   "db": 10.3,
    "part": 1,
-   "src": "take a"
+   "src": "take b"
   },
   {
-   "id": "K03b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K03b-a.mp3",
-   "at": 96.9,
+   "id": "A2",
+   "file": "motion/films/kingdom/sound/takes-music-v3/A2-a.mp3",
+   "at": 95.6,
    "off": 0,
-   "len": 33.4,
+   "len": 32.35,
    "fin": 0.05,
-   "fout": 2.5,
-   "db": -1,
+   "fout": 1.05,
+   "db": -0.2,
    "part": 1,
    "src": "take a"
   },
@@ -170,9 +108,9 @@
    "at": 126.9,
    "off": 0,
    "len": 48.3,
-   "fin": 2.5,
+   "fin": 0.2,
    "fout": 1.2,
-   "db": -3.4,
+   "db": -0.4,
    "part": 2,
    "src": "take b",
    "intro_s": 7.4
@@ -185,7 +123,7 @@
    "len": 29.5,
    "fin": 1.2,
    "fout": 1.1,
-   "db": -6.9,
+   "db": -3.9,
    "part": 2,
    "src": "take a"
   },
@@ -197,21 +135,21 @@
    "len": 15.1,
    "fin": 1.1,
    "fout": 1.6,
-   "db": -8.8,
+   "db": -5.8,
    "part": 2,
    "src": "take b"
   },
   {
    "id": "K06",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K06-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v2/K06-a.mp3",
    "at": 215.9,
    "off": 0,
    "len": 21.3,
    "fin": 1.6,
    "fout": 1.5,
-   "db": -9.1,
+   "db": -7.7,
    "part": 2,
-   "src": "take b"
+   "src": "take a"
   },
   {
    "id": "K06r",
@@ -221,7 +159,7 @@
    "len": 12.6,
    "fin": 1.5,
    "fout": 1.4,
-   "db": -3.3,
+   "db": -0.3,
    "part": 2,
    "src": "reuse K04"
   },
@@ -233,7 +171,7 @@
    "len": 29.8,
    "fin": 1.4,
    "fout": 0.05,
-   "db": -9.8,
+   "db": -6.8,
    "part": 3,
    "src": "take b",
    "intro_s": 3.3
@@ -246,7 +184,7 @@
    "len": 7.6,
    "fin": 0.05,
    "fout": 1.3,
-   "db": -5.8,
+   "db": -2.8,
    "part": 3,
    "src": "take a"
   },
@@ -258,7 +196,7 @@
    "len": 50.95,
    "fin": 1.3,
    "fout": 1.05,
-   "db": -8.8,
+   "db": -5.8,
    "part": 3,
    "src": "take a"
   },
@@ -270,7 +208,7 @@
    "len": 6,
    "fin": 0.3,
    "fout": 1.3,
-   "db": -12.1,
+   "db": -9.1,
    "part": 3,
    "src": "take b"
   },
@@ -282,7 +220,7 @@
    "len": 41.9,
    "fin": 1.3,
    "fout": 2.5,
-   "db": -2.8,
+   "db": 0.2,
    "part": 3,
    "src": "take a"
   },
@@ -294,60 +232,58 @@
    "len": 29.1,
    "fin": 2.5,
    "fout": 1.2,
-   "db": -9.3,
+   "db": -6.3,
    "part": 4,
    "src": "take b",
    "intro_s": 4.5
   },
   {
    "id": "K10b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K10b-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v2/K10b-a.mp3",
    "at": 404.8,
    "off": 0,
    "len": 31,
    "fin": 1.2,
    "fout": 1.2,
-   "db": -8.3,
+   "db": -0.6,
    "part": 4,
-   "src": "take b"
+   "src": "take a"
   },
   {
-   "id": "K11a",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K11a-b.mp3",
+   "id": "B1",
+   "file": "motion/films/kingdom/sound/takes-music-v3/B1-a.mp3",
    "at": 434.6,
    "off": 0,
    "len": 25.2,
    "fin": 1.2,
    "fout": 0.05,
-   "db": -4.4,
+   "db": -9.2,
    "part": 4,
-   "src": "take b",
-   "intro_s": 7.3
+   "src": "take a"
   },
   {
-   "id": "K11b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K11b-b.mp3",
+   "id": "B2",
+   "file": "motion/films/kingdom/sound/takes-music-v3/B2-a.mp3",
    "at": 459.8,
    "off": 0,
-   "len": 42.6,
+   "len": 31.85,
    "fin": 0.05,
-   "fout": 1.1,
-   "db": -10.5,
+   "fout": 1.05,
+   "db": 0,
    "part": 4,
-   "src": "take b"
+   "src": "take a"
   },
   {
-   "id": "K11e",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K09-a.mp3",
-   "at": 495.3,
-   "off": 19,
-   "len": 6,
-   "fin": 0.5,
-   "fout": 1,
-   "db": -3.9,
+   "id": "B3",
+   "file": "motion/films/kingdom/sound/takes-music-v3/B3-b.mp3",
+   "at": 490.6,
+   "off": 0,
+   "len": 12,
+   "fin": 0.2,
+   "fout": 1.3,
+   "db": -8.8,
    "part": 4,
-   "src": "reuse K09",
-   "layer": true
+   "src": "take b"
   },
   {
    "id": "K12",
@@ -355,9 +291,9 @@
    "at": 501.3,
    "off": 0,
    "len": 18.35,
-   "fin": 1.1,
+   "fin": 1.3,
    "fout": 1.05,
-   "db": -13.7,
+   "db": -10.7,
    "part": 4,
    "src": "take b"
   },
@@ -369,7 +305,7 @@
    "len": 9,
    "fin": 0.7,
    "fout": 1.2,
-   "db": -11.5,
+   "db": -8.5,
    "part": 4,
    "src": "take b"
   },
@@ -381,7 +317,7 @@
    "len": 51.6,
    "fin": 1.2,
    "fout": 1.6,
-   "db": -6,
+   "db": -3,
    "part": 4,
    "src": "take b"
   },
@@ -393,22 +329,22 @@
    "len": 52.25,
    "fin": 1.6,
    "fout": 1.05,
-   "db": -2.4,
+   "db": 0.6,
    "part": 5,
    "src": "take a",
    "intro_s": 3.5
   },
   {
    "id": "K15",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K15-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v2/K15-a.mp3",
    "at": 627.6,
    "off": 0,
    "len": 20.57,
    "fin": 0.7,
    "fout": 0.05,
-   "db": -3,
+   "db": -1.4,
    "part": 5,
-   "src": "take b"
+   "src": "take a"
   },
   {
    "id": "W2a",
@@ -418,7 +354,7 @@
    "len": 8.55,
    "fin": 0.8,
    "fout": 0.6,
-   "db": -6.6,
+   "db": -6.1,
    "part": 5,
    "src": "PT-A-cello",
    "window": true
@@ -431,7 +367,7 @@
    "len": 11.25,
    "fin": 0.5,
    "fout": 1.05,
-   "db": -7.1,
+   "db": -6.6,
    "part": 5,
    "src": "take a",
    "window": true
@@ -444,7 +380,7 @@
    "len": 19.65,
    "fin": 0.3,
    "fout": 1.05,
-   "db": -4.9,
+   "db": -1.9,
    "part": 6,
    "src": "take a"
   },
@@ -456,7 +392,7 @@
    "len": 17.55,
    "fin": 0.7,
    "fout": 1.05,
-   "db": -3.1,
+   "db": -0.1,
    "part": 6,
    "src": "take a"
   },
@@ -468,7 +404,7 @@
    "len": 16.6,
    "fin": 0.7,
    "fout": 0.05,
-   "db": -6.8,
+   "db": -3.8,
    "part": 6,
    "src": "take a"
   },
@@ -480,7 +416,7 @@
    "len": 24.6,
    "fin": 0.3,
    "fout": 0.15,
-   "db": 4,
+   "db": 7,
    "part": 6,
    "src": "take a"
   },
@@ -492,19 +428,19 @@
    "len": 6.75,
    "fin": 0.2,
    "fout": 1.05,
-   "db": 5.1,
+   "db": 8.1,
    "part": 6,
    "src": "take a"
   },
   {
    "id": "K19r",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K10b-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v2/K10b-a.mp3",
    "at": 781,
    "off": 25,
    "len": 5.5,
    "fin": 0.8,
    "fout": 1.2,
-   "db": -9.1,
+   "db": 3.4,
    "part": 6,
    "src": "reuse K10b"
   },
@@ -516,22 +452,22 @@
    "len": 5,
    "fin": 1.2,
    "fout": 1.5,
-   "db": 11,
+   "db": 14,
    "part": 6,
    "src": "take b",
    "intro_s": 3.2
   },
   {
    "id": "W3",
-   "file": "motion/films/kingdom/sound/takes-music-v2/W3-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v2/W3-a.mp3",
    "at": 792.3,
    "off": 0,
    "len": 16.65,
    "fin": 1,
    "fout": 1.05,
-   "db": -4.3,
+   "db": -8.7,
    "part": 6,
-   "src": "take b",
+   "src": "take a",
    "window": true
   },
   {
@@ -542,7 +478,7 @@
    "len": 27.25,
    "fin": 0.8,
    "fout": 1.05,
-   "db": -12.2,
+   "db": -9.2,
    "part": 6,
    "src": "take a"
   },
@@ -554,21 +490,21 @@
    "len": 13.5,
    "fin": 1,
    "fout": 0.05,
-   "db": -3.3,
+   "db": -0.3,
    "part": 6,
    "src": "reuse K04"
   },
   {
    "id": "K21a",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K21a-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v2/K21a-a.mp3",
    "at": 847.5,
    "off": 0,
    "len": 26.95,
    "fin": 0.05,
    "fout": 1.05,
-   "db": -6,
+   "db": 9.1,
    "part": 7,
-   "src": "take b",
+   "src": "take a",
    "intro_s": 2.6
   },
   {
@@ -579,82 +515,45 @@
    "len": 6.5,
    "fin": 0.6,
    "fout": 0.05,
-   "db": -16.4,
+   "db": -10.4,
    "part": 7,
    "src": "PT-A-cello"
   },
   {
-   "id": "K22a",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K22a-a.mp3",
+   "id": "C1",
+   "file": "motion/films/kingdom/sound/takes-music-v3/C1-b.mp3",
    "at": 879.9,
    "off": 0,
-   "len": 10.35,
+   "len": 22.55,
    "fin": 0.05,
    "fout": 1.05,
-   "db": -1.2,
-   "part": 7,
-   "src": "take a"
-  },
-  {
-   "id": "K22r1",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K03a-a.mp3",
-   "at": 889.2,
-   "off": 0,
-   "len": 8,
-   "fin": 0.8,
-   "fout": 1.5,
-   "db": 4,
-   "part": 7,
-   "src": "reuse K03a"
-  },
-  {
-   "id": "K22p",
-   "file": "motion/films/kingdom/sound/theme/PT-B-ney-strings.mp3",
-   "at": 893.5,
-   "off": 0,
-   "len": 8,
-   "fin": 1,
-   "fout": 1.5,
-   "db": -2.5,
-   "part": 7,
-   "src": "PT-B-ney-strings",
-   "layer": true
-  },
-  {
-   "id": "K22r2",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K03a-a.mp3",
-   "at": 900.9,
-   "off": 14,
-   "len": 6.05,
-   "fin": 0.3,
-   "fout": 1.05,
-   "db": -9,
-   "part": 7,
-   "src": "reuse K03a"
-  },
-  {
-   "id": "K22h",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K22h-a.mp3",
-   "at": 905.9,
-   "off": 0,
-   "len": 11.05,
-   "fin": 0.2,
-   "fout": 1.05,
-   "db": -8.8,
-   "part": 7,
-   "src": "take a"
-  },
-  {
-   "id": "K22b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K22b-b.mp3",
-   "at": 915.9,
-   "off": 0,
-   "len": 16.2,
-   "fin": 0.6,
-   "fout": 1,
-   "db": -9.2,
+   "db": -0.4,
    "part": 7,
    "src": "take b"
+  },
+  {
+   "id": "C2",
+   "file": "motion/films/kingdom/sound/takes-music-v3/C2-b.mp3",
+   "at": 901.4,
+   "off": 0,
+   "len": 15.55,
+   "fin": 0.3,
+   "fout": 1.05,
+   "db": -3.4,
+   "part": 7,
+   "src": "take b"
+  },
+  {
+   "id": "C3",
+   "file": "motion/films/kingdom/sound/takes-music-v3/C3-a.mp3",
+   "at": 915.9,
+   "off": 0,
+   "len": 16.25,
+   "fin": 0.5,
+   "fout": 1.05,
+   "db": -8.7,
+   "part": 7,
+   "src": "take a"
   },
   {
    "id": "K23",
@@ -662,21 +561,21 @@
    "at": 931.1,
    "off": 0,
    "len": 43.45,
-   "fin": 1,
+   "fin": 0.8,
    "fout": 1.05,
-   "db": -2.4,
+   "db": 0.6,
    "part": 7,
    "src": "take a"
   },
   {
    "id": "K23e",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K15-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v2/K15-a.mp3",
    "at": 931.9,
    "off": 0,
    "len": 2,
    "fin": 0.3,
    "fout": 1,
-   "db": 9.5,
+   "db": 5.1,
    "part": 7,
    "src": "reuse K15",
    "layer": true
@@ -689,7 +588,7 @@
    "len": 20.8,
    "fin": 0.5,
    "fout": 2,
-   "db": -2.2,
+   "db": -7.7,
    "part": 7,
    "src": "PT-A-cello",
    "window": true
@@ -702,7 +601,7 @@
    "len": 19.3,
    "fin": 0.5,
    "fout": 1,
-   "db": 9.1,
+   "db": 1.1,
    "part": 7,
    "src": "take b",
    "window": true,
@@ -710,13 +609,13 @@
   },
   {
    "id": "W4c",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K15-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v2/K15-a.mp3",
    "at": 992.2,
    "off": 0,
    "len": 3,
    "fin": 0.5,
    "fout": 1,
-   "db": 5.3,
+   "db": 2.8,
    "part": 7,
    "src": "reuse K15",
    "layer": true
@@ -729,7 +628,7 @@
    "len": 43.55,
    "fin": 0.3,
    "fout": 1.05,
-   "db": 9.8,
+   "db": 12.8,
    "part": 8,
    "src": "take b",
    "intro_s": 2.8
@@ -742,21 +641,21 @@
    "len": 25.45,
    "fin": 0.7,
    "fout": 1.05,
-   "db": -8.9,
+   "db": -5.9,
    "part": 8,
    "src": "take a"
   },
   {
    "id": "K26e",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K03b-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v3/A2-a.mp3",
    "at": 1048.7,
-   "off": 13.8,
+   "off": 12,
    "len": 3,
    "fin": 0.5,
    "fout": 1,
-   "db": -0.5,
+   "db": -7.2,
    "part": 8,
-   "src": "reuse K03b",
+   "src": "reuse A2",
    "layer": true
   },
   {
@@ -767,7 +666,7 @@
    "len": 14.3,
    "fin": 0.3,
    "fout": 1,
-   "db": 6.7,
+   "db": 9.7,
    "part": 8,
    "src": "take b"
   },
@@ -779,7 +678,7 @@
    "len": 33.45,
    "fin": 1,
    "fout": 1.05,
-   "db": -2.9,
+   "db": 0.1,
    "part": 8,
    "src": "take b"
   },
@@ -791,7 +690,7 @@
    "len": 13.95,
    "fin": 1,
    "fout": 1.05,
-   "db": -3.2,
+   "db": -0.2,
    "part": 8,
    "src": "reuse K04"
   },
@@ -803,7 +702,7 @@
    "len": 8.55,
    "fin": 0.8,
    "fout": 1.5,
-   "db": -9.1,
+   "db": -6.1,
    "part": 8,
    "src": "PT-A-cello"
   },
@@ -815,7 +714,7 @@
    "len": 13.65,
    "fin": 0.5,
    "fout": 1.05,
-   "db": -6.9,
+   "db": -3.9,
    "part": 8,
    "src": "take b"
   },
@@ -827,7 +726,7 @@
    "len": 14.75,
    "fin": 0.7,
    "fout": 1.05,
-   "db": 9.4,
+   "db": 12.4,
    "part": 8,
    "src": "take a"
   },
@@ -839,7 +738,7 @@
    "len": 11.15,
    "fin": 1,
    "fout": 1,
-   "db": -1,
+   "db": 2,
    "part": 8,
    "src": "PT-C-piano-strings"
   },
@@ -851,7 +750,7 @@
    "len": 9.4,
    "fin": 0.4,
    "fout": 1.6,
-   "db": 7.8,
+   "db": 10.8,
    "part": 8,
    "src": "take a"
   },
@@ -863,7 +762,7 @@
    "len": 23.6,
    "fin": 0.5,
    "fout": 1,
-   "db": -5.8,
+   "db": -11.8,
    "part": 8,
    "src": "take b",
    "window": true,
@@ -877,7 +776,7 @@
    "len": 23.4,
    "fin": 0.5,
    "fout": 1.5,
-   "db": -1.5,
+   "db": -7.5,
    "part": 8,
    "src": "PT-A-cello",
    "window": true
@@ -901,8 +800,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「하나님의 나라」 of Q1"
   },
   {
@@ -913,7 +811,6 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -19.3,
-   "lp": 5000,
    "what": "→ P1W cut"
   },
   {
@@ -923,7 +820,7 @@
    "len": 1.9,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 11,
+   "db": 19.7,
    "what": "title T1: the line drawn under it"
   },
   {
@@ -933,8 +830,7 @@
    "len": 3.15,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.3,
-   "lp": 5000,
+   "db": -2.2,
    "what": "galilee3d: S5: broad shafts of light break through the tear onto a lakeside vill"
   },
   {
@@ -944,8 +840,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -15.8,
    "what": "→ P1 cut"
   },
   {
@@ -955,7 +850,7 @@
    "len": 0.9,
    "fin": 0.03,
    "fout": 0.3,
-   "db": -10.9,
+   "db": -6.7,
    "what": "prayer-room: the kneeling man bows his head a little deeper in prayer"
   },
   {
@@ -965,7 +860,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -14.5,
+   "db": -8.9,
    "what": "LAKE1 lake-peter3d-b: the seated man (Jesus, back view) stretches his arm out to"
   },
   {
@@ -975,7 +870,7 @@
    "len": 1.1,
    "fin": 0.03,
    "fout": 0.3666666666666667,
-   "db": -12.5,
+   "db": -6.8,
    "what": "LAKE1 lake-peter3d-b: the rope parts with a snap; the two men jerk back (rope sn"
   },
   {
@@ -995,8 +890,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「나는 죄인이로소이다」 of Q101"
   },
   {
@@ -1006,8 +900,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.9,
    "what": "gold word 「사람을 취하리라」 of Q102"
   },
   {
@@ -1018,7 +911,6 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -19.3,
-   "lp": 5000,
    "what": "LAKE1 → P2 cut"
   },
   {
@@ -1028,7 +920,7 @@
    "len": 1.03,
    "fin": 0.03,
    "fout": 0.3433333333333333,
-   "db": -2.6,
+   "db": 7.5,
    "lp": 6000,
    "what": "glass-shatter3: the crack runs out across the whole window, rays first, then the"
   },
@@ -1039,7 +931,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": -9.6,
+   "db": -7.6,
    "what": "glass-shatter3: the round sun pane relights in the empty frame"
   },
   {
@@ -1049,7 +941,7 @@
    "len": 1.02,
    "fin": 0.03,
    "fout": 0.34,
-   "db": 3.2,
+   "db": 7.8,
    "what": "heal-village: the King walks up the dusty village road (sandalled steps on dust)"
   },
   {
@@ -1059,7 +951,7 @@
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": 3.3,
+   "db": 9.1,
    "what": "glass-shatter3: the man in the glass turns back to the sun (lead and glass)"
   },
   {
@@ -1069,7 +961,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": 0.4,
+   "db": 1.2,
    "what": "heal-village: the blind man gets up (the eye-line rises)"
   },
   {
@@ -1090,7 +982,6 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -19.3,
-   "lp": 5000,
    "what": "SHORTS short-scenes: room: cut from the empty bed to her walking into the doorwa"
   },
   {
@@ -1100,8 +991,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「맹인이 보며」 of Q41"
   },
   {
@@ -1111,7 +1001,7 @@
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": -13.8,
+   "db": -5.9,
    "what": "heal-village: the wooden crutch tips and falls into the dust (a .7 s fall, a sma"
   },
   {
@@ -1121,7 +1011,7 @@
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -2.5,
+   "db": 8.9,
    "lp": 6000,
    "what": "heal-village: the leper's arms rise into the light (cloth wrappings)"
   },
@@ -1132,7 +1022,7 @@
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": -9.2,
+   "db": 0.2,
    "lp": 6000,
    "what": "heal-village: his hand goes to his ear"
   },
@@ -1143,7 +1033,7 @@
    "len": 2.05,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -16.5,
+   "db": -13.9,
    "what": "heal-village: the camera tilts up to the sun and its light from above fills the "
   },
   {
@@ -1153,7 +1043,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": 2.2,
+   "db": 4.3,
    "what": "roof-table-3d: the stretcher touches down on the earth floor and settles"
   },
   {
@@ -1163,8 +1053,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「네 죄 사함」 of Q42"
   },
   {
@@ -1174,8 +1063,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -15.5,
    "what": "→ P2 cut"
   },
   {
@@ -1185,8 +1073,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「죄인을 영접하고」 of Q43"
   },
   {
@@ -1196,8 +1083,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -20.2,
    "what": "→ P3A cut"
   },
   {
@@ -1207,7 +1093,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": 6.4,
+   "db": 12.5,
    "what": "crowd-evening3d: a ripple of pointing down at the soldiers"
   },
   {
@@ -1217,7 +1103,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": -14.1,
+   "db": -2.1,
    "what": "crowd-evening3d: one man lifts his staff"
   },
   {
@@ -1227,7 +1113,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": -0.8,
+   "db": 9.9,
    "lp": 6000,
    "what": "crowd-evening3d: a wicker basket goes from one pair of hands to the next round t"
   },
@@ -1238,7 +1124,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": -4.8,
+   "db": 7.2,
    "lp": 6000,
    "what": "crowd-evening3d: a wicker basket goes from one pair of hands to the next round t"
   },
@@ -1249,8 +1135,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -16.1,
    "what": "big change in the render (scene score ≥ 0.25)"
   },
   {
@@ -1260,7 +1145,7 @@
    "len": 1,
    "fin": 0.03,
    "fout": 0.3333333333333333,
-   "db": -9,
+   "db": -1.2,
    "lp": 6000,
    "what": "crowd-evening3d: they press in toward him, arms up (feet on grass)"
   },
@@ -1271,7 +1156,7 @@
    "len": 1.3,
    "fin": 0.03,
    "fout": 0.43333333333333335,
-   "db": -8.9,
+   "db": 0.4,
    "lp": 6000,
    "what": "crowd-evening3d: he reaches the top and stops"
   },
@@ -1283,7 +1168,7 @@
    "len": 0.9,
    "fin": 0.03,
    "fout": 0.3,
-   "db": 11.4,
+   "db": 22,
    "what": "mountain-dore: the crossing lines are cut into the deep shadows (finer, quicker "
   },
   {
@@ -1293,7 +1178,7 @@
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -0.1,
+   "db": 1.8,
    "what": "CAES roadCaesarea: Jesus, in front, stops and turns toward them (a robe's rustle"
   },
   {
@@ -1313,8 +1198,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「주는 그리스도시요」 of Q105"
   },
   {
@@ -1324,7 +1208,7 @@
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -8,
+   "db": 1.7,
    "what": "CAES roadCaesarea: a man of the band (3) takes a half-step in toward Peter, turn"
   },
   {
@@ -1334,7 +1218,7 @@
    "len": 2.3,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -3.2,
+   "db": -1.3,
    "what": "CAES roadCaesarea: a man of the band (5) takes a half-step in toward Peter, turn"
   },
   {
@@ -1344,7 +1228,7 @@
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -4,
+   "db": 0.7,
    "what": "CAES roadCaesarea: a man of the band (8) takes a half-step in toward Peter, turn"
   },
   {
@@ -1354,7 +1238,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -4.9,
+   "db": 4.1,
    "what": "CAES roadCaesarea: a man in the band (7) halts, looks aside, and walks on"
   },
   {
@@ -1365,7 +1249,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -7.6,
+   "db": 2.3,
    "what": "CAES roadCaesarea: a man in the band (3) halts, looks aside, and walks on"
   },
   {
@@ -1376,7 +1260,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 3,
+   "db": 8.9,
    "what": "CAES roadCaesarea: a man in the band (10) halts, looks aside, and walks on"
   },
   {
@@ -1386,7 +1270,7 @@
    "len": 2.88,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -11.9,
+   "db": -9.4,
    "what": "CAES roadCaesarea: Peter hurries past Jesus along the road (hurried steps on dus"
   },
   {
@@ -1396,7 +1280,7 @@
    "len": 1.35,
    "fin": 0.03,
    "fout": 0.45,
-   "db": -11.5,
+   "db": -4,
    "what": "CAES roadCaesarea: Peter turns round in the road in front of him (cloth swish)"
   },
   {
@@ -1406,8 +1290,7 @@
    "len": 2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「그리 마옵소서」 of Q106"
   },
   {
@@ -1417,8 +1300,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -14.9,
-   "lp": 5000,
+   "db": -2.9,
    "what": "CAES roadCaesarea: the first star comes out"
   },
   {
@@ -1428,8 +1310,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -15.7,
    "what": "CAES → WOOD cut"
   },
   {
@@ -1439,7 +1320,7 @@
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 10.4,
+   "db": 22.4,
    "lp": 6000,
    "what": "WOOD woodcut-road: the one on his right reaches out to the place at his right ha"
   },
@@ -1450,7 +1331,7 @@
    "len": 7,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -11.9,
+   "db": -2.9,
    "what": "WOOD woodcut-road: the knife cuts the path up the hill, switchback by switchback"
   },
   {
@@ -1460,7 +1341,7 @@
    "len": 1.75,
    "fin": 0.03,
    "fout": 0.5833333333333334,
-   "db": -11.8,
+   "db": -2.8,
    "what": "WOOD woodcut-road: a small man is cut into the path (halo first, then the black)"
   },
   {
@@ -1470,7 +1351,7 @@
    "len": 17,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -9.4,
+   "db": -5.3,
    "what": "WOOD woodcut-road.beats.many — the many cut one by one behind him (N22e: the lin"
   },
   {
@@ -1480,8 +1361,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -21.1,
    "what": "WOOD → P4A cut"
   },
   {
@@ -1491,7 +1371,7 @@
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": -19.3,
+   "db": -18.5,
    "what": "dawn-wall3d: the clouds part on a light; rays break through the gap"
   },
   {
@@ -1501,7 +1381,7 @@
    "len": 1.5,
    "fin": 0.03,
    "fout": 0.5,
-   "db": -10.9,
+   "db": -3.8,
    "what": "puppet-tent: the hand lowers to the soil"
   },
   {
@@ -1511,8 +1391,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「겨자씨 한 알」 of Q7"
   },
   {
@@ -1522,7 +1401,7 @@
    "len": 0.8,
    "fin": 0.03,
    "fout": 0.26666666666666666,
-   "db": -5.8,
+   "db": 3.2,
    "lp": 6000,
    "what": "puppet-tent: the fingertip presses the soil over the seed (tap 1)"
   },
@@ -1533,7 +1412,7 @@
    "len": 1.5,
    "fin": 0.03,
    "fout": 0.5,
-   "db": -10.9,
+   "db": -3.1,
    "what": "puppet-tent: the hand lifts off the cloth"
   },
   {
@@ -1543,7 +1422,7 @@
    "len": 2.5,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 6.7,
+   "db": 15.7,
    "what": "tree3d-mustard: the leather tree grows out of the seedling, branching out to fil"
   },
   {
@@ -1553,7 +1432,7 @@
    "len": 2.5,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -1.8,
+   "db": 10.1,
    "lp": 6000,
    "what": "tree3d-mustard: shadow birds fly in and settle in its branches (wingbeats)"
   },
@@ -1564,7 +1443,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -8.2,
+   "db": -7.9,
    "what": "tree3d-mustard: the cloth gives way to the sunlit 3D world round the still-leath"
   },
   {
@@ -1574,8 +1453,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -15.8,
    "what": "→ PASTEL cut"
   },
   {
@@ -1585,7 +1463,7 @@
    "len": 2.6,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -7.1,
+   "db": -3.6,
    "what": "pastel-children: the families slow and stop, one after another"
   },
   {
@@ -1595,7 +1473,7 @@
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -4,
+   "db": 5,
    "what": "pastel-children: he turns toward them in the road (two small steps)"
   },
   {
@@ -1605,8 +1483,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「어린 아이와 같이」 of Q10"
   },
   {
@@ -1616,8 +1493,7 @@
    "len": 2.5,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -11.1,
-   "lp": 5000,
+   "db": 0.9,
    "what": "pastel-children: warm light pools round the two"
   },
   {
@@ -1627,7 +1503,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": 5.7,
+   "db": 11.8,
    "what": "pastel-children: the girl holds out her two empty hands, palms up"
   },
   {
@@ -1637,8 +1513,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -16.3,
    "what": "→ ZAC cut"
   },
   {
@@ -1648,8 +1523,7 @@
    "len": 3,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -16.3,
-   "lp": 5000,
+   "db": -13.6,
    "what": "ZAC jericho3d: sun shafts open through the gaps in the canopy"
   },
   {
@@ -1659,7 +1533,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -19,
+   "db": -13.5,
    "what": "ZAC jericho3d: Zacchaeus leans out from his limb to see (robe on bark, leaves st"
   },
   {
@@ -1669,7 +1543,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -23,
+   "db": -19.3,
    "what": "ZAC jericho3d: he draws back into the leaves (leaves rustle, robe on bark)"
   },
   {
@@ -1679,7 +1553,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 3.1,
+   "db": 6.6,
    "what": "ZAC jericho3d: he lifts his head and chest to the tree — the call"
   },
   {
@@ -1689,8 +1563,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -4.2,
    "what": "gold word 「네 집에」 of Q18"
   },
   {
@@ -1700,7 +1573,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": -2.9,
+   "db": 0.4,
    "what": "ZAC gouache-house: one of the murmurers turns his head to the door (cloth rustle"
   },
   {
@@ -1710,7 +1583,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -14.4,
+   "db": -12.1,
    "what": "ZAC gouache-house: Zacchaeus opens his arm toward the door, welcoming him in"
   },
   {
@@ -1720,7 +1593,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -7.3,
+   "db": -4.8,
    "what": "ZAC gouache-house: he turns to the door, stepping"
   },
   {
@@ -1730,8 +1603,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -16,
    "what": "ZAC b1 → b2 (ZSC)"
   },
   {
@@ -1741,8 +1613,7 @@
    "len": 2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「절반을 가난한 자들에게」 of Q19"
   },
   {
@@ -1752,7 +1623,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -6.8,
+   "db": 2.3,
    "lp": 6000,
    "what": "ZAC gouache-house: his hands lift back to the big purse by his side"
   },
@@ -1763,8 +1634,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -15.5,
    "what": "ZAC b3 → b4 (ZSC)"
   },
   {
@@ -1774,8 +1644,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「오늘 구원이」 of Q19b"
   },
   {
@@ -1785,7 +1654,7 @@
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": -14.1,
+   "db": -11.4,
    "lp": 6000,
    "what": "ZAC nocturne3d: a shooting star streaks right → left across the night sky"
   },
@@ -1796,8 +1665,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「잃어버린 자를 찾아」 of Q19c"
   },
   {
@@ -1807,7 +1675,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": -6.5,
+   "db": 2.5,
    "lp": 6000,
    "what": "ZAC nocturne3d: Zacchaeus hands a loaf to the old man (the bread changes hands 1"
   },
@@ -1818,7 +1686,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -5.6,
+   "db": 6.4,
    "lp": 6000,
    "what": "ZAC nocturne3d: the old man tears his loaf in half and gives half to the child ("
   },
@@ -1829,7 +1697,7 @@
    "len": 2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 4.1,
+   "db": 4.2,
    "what": "ZAC nocturne3d: the servant hands him the clay lamp (it changes hands 1.0 s in)"
   },
   {
@@ -1839,7 +1707,7 @@
    "len": 1.1,
    "fin": 0.03,
    "fout": 0.3666666666666667,
-   "db": 0.1,
+   "db": 7,
    "what": "ZAC nocturne3d: knock 1 of 3 on the wooden door (knuckles on wood)"
   },
   {
@@ -1849,8 +1717,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -16.3,
    "what": "ZAC → JER cut"
   },
   {
@@ -1860,7 +1727,7 @@
    "len": 2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 0.9,
+   "db": 6,
    "what": "JER jerusalem-weep3d: one shadow slows over two steps and stops — his — while th"
   },
   {
@@ -1870,7 +1737,7 @@
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 4.2,
+   "db": 9.2,
    "what": "JER jerusalem-weep3d: he bows his head slightly (cloth)"
   },
   {
@@ -1880,8 +1747,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「평화에 관한 일」 of Q108"
   },
   {
@@ -1901,8 +1767,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「보살핌 받는 날」 of Q108b"
   },
   {
@@ -1912,7 +1777,7 @@
    "len": 2.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 1.8,
+   "db": 1.7,
    "what": "JER jerusalem-weep3d: a bank of smoke rolls in from the left over the burning ci"
   },
   {
@@ -1922,8 +1787,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -19.5,
    "what": "JER cut 3 (TBJ.cuts)"
   },
   {
@@ -1933,7 +1797,7 @@
    "len": 1.7,
    "fin": 0.03,
    "fout": 0.5666666666666667,
-   "db": 10.3,
+   "db": 16.9,
    "what": "JER jerusalem-weep3d: door 1 of 4 swings open on a dark roof room (wood creak)"
   },
   {
@@ -1943,7 +1807,7 @@
    "len": 1.5,
    "fin": 0.03,
    "fout": 0.5,
-   "db": -16.5,
+   "db": -8.7,
    "what": "JER jerusalem-weep3d: the lamp inside door 4 is lit, warm light in the doorway"
   },
   {
@@ -1953,7 +1817,7 @@
    "len": 1.25,
    "fin": 0.03,
    "fout": 0.4166666666666667,
-   "db": -20,
+   "db": -28,
    "what": "JER → ROOST cut"
   },
   {
@@ -1963,8 +1827,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「죽는 데에도」 of Q109"
   },
   {
@@ -1974,7 +1837,7 @@
    "len": 1.25,
    "fin": 0.03,
    "fout": 0.4166666666666667,
-   "db": -20,
+   "db": -19.5,
    "what": "big change in the render (scene score ≥ 0.25)"
   },
   {
@@ -1984,7 +1847,7 @@
    "len": 1.25,
    "fin": 0.03,
    "fout": 0.4166666666666667,
-   "db": -20,
+   "db": -17.8,
    "what": "big change in the render (scene score ≥ 0.25)"
   },
   {
@@ -2014,7 +1877,7 @@
    "len": 1.25,
    "fin": 0.03,
    "fout": 0.4166666666666667,
-   "db": -20,
+   "db": -20.8,
    "what": "big change in the render (scene score ≥ 0.25)"
   },
   {
@@ -2024,7 +1887,7 @@
    "len": 1.25,
    "fin": 0.03,
    "fout": 0.4166666666666667,
-   "db": -20,
+   "db": -19.5,
    "what": "big change in the render (scene score ≥ 0.25)"
   },
   {
@@ -2034,7 +1897,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": -6.9,
+   "db": 2.1,
    "what": "ROOST bw-rooster-p1: courtyard: the servant girl comes to the fire"
   },
   {
@@ -2044,7 +1907,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -7.7,
+   "db": -5.5,
    "what": "ROOST bw-rooster-p1: courtyard: Peter turns away (the first denial)"
   },
   {
@@ -2054,7 +1917,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -12.9,
+   "db": -9.5,
    "what": "ROOST bw-rooster-p1: S1: on 「두 번」 a shadow on the wall turns"
   },
   {
@@ -2064,7 +1927,7 @@
    "len": 1.25,
    "fin": 0.03,
    "fout": 0.4166666666666667,
-   "db": -20,
+   "db": -18.5,
    "what": "big change in the render (scene score ≥ 0.25)"
   },
   {
@@ -2074,7 +1937,7 @@
    "len": 2.3,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -23.3,
+   "db": -21.1,
    "what": "ROOST bw-rooster-p1: the rooster crows — the yard cut to silence in one frame (K"
   },
   {
@@ -2084,7 +1947,7 @@
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": -15.8,
+   "db": -13.4,
    "what": "ROOST bw-rooster-p1: S3a: Peter's head lifts (over the shoulder)"
   },
   {
@@ -2094,7 +1957,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -6.7,
+   "db": -4,
    "what": "ROOST bw-rooster-p1: S3b: three men walk under the arch (three pairs of sandals "
   },
   {
@@ -2104,7 +1967,7 @@
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": -9.9,
+   "db": -17.9,
    "what": "ROOST bw-rooster-p1: S3e: Peter flinches"
   },
   {
@@ -2114,7 +1977,7 @@
    "len": 3.55,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -7,
+   "db": -15,
    "what": "#197 ⑥ 가장 깊은 고요의 셋째 소리 — 기억의 목소리: N141 「네가 세 번 나를 모른다고 할 것이라고」 메아리(연출안 bw-rooste"
   },
   {
@@ -2124,7 +1987,7 @@
    "len": 1.25,
    "fin": 0.03,
    "fout": 0.4166666666666667,
-   "db": -20,
+   "db": -28,
    "what": "ROOST bw-rooster-p1: hard cut out of the memory to S3g"
   },
   {
@@ -2134,8 +1997,7 @@
    "len": 2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -9.5,
    "what": "gold word 「심히 통곡하니라」 of Q115"
   },
   {
@@ -2145,7 +2007,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": -13.6,
+   "db": -21.6,
    "what": "ROOST bw-rooster-p1: S5 alley: he slides the last part down the wall to his knee"
   },
   {
@@ -2155,7 +2017,7 @@
    "len": 1.5,
    "fin": 0.03,
    "fout": 0.5,
-   "db": -5.5,
+   "db": -13.5,
    "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muff"
   },
   {
@@ -2165,7 +2027,7 @@
    "len": 2.25,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -10.6,
+   "db": -10,
    "what": "ROOST bw-rooster-p1: S5 alley: the deepest sob (a catch of breath, then the coll"
   },
   {
@@ -2195,7 +2057,7 @@
    "len": 1.25,
    "fin": 0.03,
    "fout": 0.4166666666666667,
-   "db": -20,
+   "db": -22.8,
    "what": "ROOST → P3B cut"
   },
   {
@@ -2205,7 +2067,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 6.4,
+   "db": 10.1,
    "what": "rembrandt-praetorium: the governor's hand lifts to his side (its shadow on the w"
   },
   {
@@ -2215,8 +2077,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「이 세상에 속한 것이 아니니라」 of Q5"
   },
   {
@@ -2226,7 +2087,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 2.4,
+   "db": 4.1,
    "what": "rembrandt-praetorium: the governor's hand goes to his chin"
   },
   {
@@ -2236,7 +2097,7 @@
    "len": 3,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -11,
+   "db": -5,
    "what": "rembrandt-praetorium: the brazier sinks to embers (the seat shadow fades)"
   },
   {
@@ -2246,7 +2107,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 6.4,
+   "db": 9.9,
    "what": "rembrandt-praetorium: the governor's hand leaves his chin, his head comes back"
   },
   {
@@ -2266,7 +2127,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": 1.5,
+   "db": 10.5,
    "what": "charcoal-calvary: the one red point is drawn on the title board above the middle"
   },
   {
@@ -2276,8 +2137,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「하나는 그의 우편에, 하나는 좌편에」 of Q131"
   },
   {
@@ -2287,7 +2147,7 @@
    "len": 2.1,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 7.9,
+   "db": 18.3,
    "what": "charcoal-calvary: \"우편에\": a cold eraser rim drawn along the left side cross"
   },
   {
@@ -2297,7 +2157,7 @@
    "len": 2.1,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 7.9,
+   "db": 19.9,
    "what": "charcoal-calvary: \"좌편에\": a cold eraser rim drawn along the right side cross"
   },
   {
@@ -2307,7 +2167,7 @@
    "len": 2.1,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 7.9,
+   "db": 19.9,
    "what": "charcoal-calvary: the ghost erased top → bottom (eraser on paper)"
   },
   {
@@ -2317,7 +2177,7 @@
    "len": 2.5,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -17.9,
+   "db": -5.9,
    "lp": 6000,
    "what": "SHORTS short-scenes: a gust of wind runs down the empty road: the dry grass on i"
   },
@@ -2328,7 +2188,7 @@
    "len": 2.5,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -21.9,
+   "db": -9.9,
    "lp": 6000,
    "what": "SHORTS short-scenes: a second gust: grass bends again, dust blows across the roa"
   },
@@ -2349,8 +2209,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「당신의 나라」 of Q13"
   },
   {
@@ -2360,8 +2219,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「오늘」 of Q14"
   },
   {
@@ -2381,7 +2239,7 @@
    "len": 0.9,
    "fin": 0.03,
    "fout": 0.3,
-   "db": 4,
+   "db": 12.2,
    "what": "VEIL veil-temple: the one red line — the veil — is drawn last, heavier (red ink)"
   },
   {
@@ -2391,8 +2249,7 @@
    "len": 1.45,
    "fin": 0.03,
    "fout": 0.48333333333333334,
-   "db": -16.6,
-   "lp": 5000,
+   "db": -4.6,
    "what": "gold word 「위로부터 아래까지」 of Q14a"
   },
   {
@@ -2402,7 +2259,7 @@
    "len": 2.4,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -13.5,
+   "db": -3.7,
    "lp": 6000,
    "what": "VEIL veil-temple: a short step in through the tear"
   },
@@ -2413,7 +2270,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 11.8,
+   "db": 3.8,
    "what": "film.html tomb(): the first light rises inside the empty tomb"
   },
   {
@@ -2433,8 +2290,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「베드로에게」 of Q130"
   },
   {
@@ -2454,7 +2310,7 @@
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -7.9,
+   "db": -2.4,
    "what": "SHORTS short-scenes: Peter lifts his head a little from his forearm on the wall "
   },
   {
@@ -2464,8 +2320,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -15.9,
    "what": "SHORTS → LAKE2 cut"
   },
   {
@@ -2475,7 +2330,7 @@
    "len": 1.44,
    "fin": 0.03,
    "fout": 0.48,
-   "db": -14.1,
+   "db": -9.2,
    "what": "LAKE2 lake-peter3d-b: the boat heels hard as the full net takes its weight (hull"
   },
   {
@@ -2485,7 +2340,7 @@
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": -20.9,
+   "db": -13.5,
    "what": "LAKE2 lake-peter3d-b: surge 1: the boat lurches and spray bursts at the bow (wat"
   },
   {
@@ -2495,7 +2350,7 @@
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": -20.9,
+   "db": -16.8,
    "what": "LAKE2 lake-peter3d-b: surge 2: the boat lurches and spray bursts at the bow (wat"
   },
   {
@@ -2505,7 +2360,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -8.8,
+   "db": -3.5,
    "what": "LAKE2 lake-peter3d-b: Peter pulls his cloak round himself on the boat (cloth)"
   },
   {
@@ -2525,8 +2380,7 @@
    "len": 1.5,
    "fin": 0.03,
    "fout": 0.5,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「숯불」 of Q117"
   },
   {
@@ -2536,8 +2390,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -1,
    "what": "gold word 「네가 나를 사랑하느냐」 of Q118"
   },
   {
@@ -2547,8 +2400,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -2.2,
    "what": "gold word 「주님께서 아시나이다」 of Q119"
   },
   {
@@ -2558,8 +2410,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「내 양을」 of Q120"
   },
   {
@@ -2569,8 +2420,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -5.3,
    "what": "gold word 「너는 돌이킨 후에」 of Q132"
   },
   {
@@ -2580,8 +2430,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -22.8,
    "what": "LAKE2 → P6A cut"
   },
   {
@@ -2601,8 +2450,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「이스라엘 나라」 of Q6"
   },
   {
@@ -2622,7 +2470,7 @@
    "len": 2.11,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -9,
+   "db": -7.5,
    "what": "olivet3d: Peter's arm points again"
   },
   {
@@ -2632,7 +2480,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": -5.3,
+   "db": 3.7,
    "what": "olivet3d: they turn to him"
   },
   {
@@ -2642,7 +2490,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": -9.3,
+   "db": -0.2,
    "what": "olivet3d: all heads turn to the horizon"
   },
   {
@@ -2652,7 +2500,7 @@
    "len": 3.29,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 2.5,
+   "db": 6.6,
    "what": "olivet3d: four of the men turn to their roads and walk out, one after another (f"
   },
   {
@@ -2662,7 +2510,7 @@
    "len": 2.6,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -15.8,
+   "db": -6.3,
    "what": "olivet3d: twelve lines of light leave Jerusalem one by one (0.1 s apart) and arc"
   },
   {
@@ -2672,8 +2520,7 @@
    "len": 1.5,
    "fin": 0.03,
    "fout": 0.5,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -3.4,
    "what": "gold word 「땅 끝까지」 of Q6a"
   },
   {
@@ -2684,7 +2531,6 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -19.3,
-   "lp": 5000,
    "what": "cut 2 (B6A.cuts)"
   },
   {
@@ -2694,8 +2540,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -16.5,
    "what": "→ PENT cut"
   },
   {
@@ -2705,7 +2550,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": 8.6,
+   "db": 15.5,
    "what": "pentecost3d: small Peter, bowed, straightens up on the platform (cloth)"
   },
   {
@@ -2715,7 +2560,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -6.6,
+   "db": -1.9,
    "what": "pentecost3d: his arms go slowly forward toward the people (sleeves)"
   },
   {
@@ -2725,7 +2570,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -2.6,
+   "db": -1.5,
    "what": "pentecost3d: his arms rise once more, higher, as he speaks on (sleeves)"
   },
   {
@@ -2735,8 +2580,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -18,
    "what": "shot op → p4 (TBP.shots)"
   },
   {
@@ -2746,7 +2590,7 @@
    "len": 1.79,
    "fin": 0.03,
    "fout": 0.5966666666666667,
-   "db": -9.7,
+   "db": -7.9,
    "what": "pentecost3d: far below in the pool, the first man is laid back under the water a"
   },
   {
@@ -2756,7 +2600,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -5.6,
+   "db": 6.4,
    "lp": 6000,
    "what": "BREAD lamp-room3d: the man across the table tears the flat loaf in two (dry crus"
   },
@@ -2767,7 +2611,7 @@
    "len": 1.3,
    "fin": 0.03,
    "fout": 0.43333333333333335,
-   "db": -6.5,
+   "db": 2.5,
    "lp": 6000,
    "what": "BREAD lamp-room3d: the receiver's two hands take the half loaf"
   },
@@ -2778,7 +2622,7 @@
    "len": 4.9,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 3.5,
+   "db": 6.6,
    "what": "lamp-room3d: the old man writes one line right → left with a reed pen (penK: ree"
   },
   {
@@ -2788,8 +2632,7 @@
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": -11.9,
-   "lp": 5000,
+   "db": 0.1,
    "what": "__LampScrollEnd: penScene: the written line wakes to gold right → left (a burst "
   },
   {
@@ -2800,7 +2643,6 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -19.3,
-   "lp": 5000,
    "what": "big change in the render (scene score ≥ 0.25)"
   },
   {
@@ -2810,8 +2652,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -16.8,
    "what": "HILL → P6A cut"
   },
   {
@@ -2821,8 +2662,7 @@
    "len": 3,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -9.5,
-   "lp": 5000,
+   "db": 2.5,
    "what": "illum-world: gold leaf is laid along the frame round the miniature: a bright hea"
   },
   {
@@ -2832,7 +2672,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": -10.5,
+   "db": 1.5,
    "lp": 6000,
    "what": "M25 nocturne25: at the north door a woman hands a loaf to a poor man (bread lift"
   },
@@ -2843,7 +2683,7 @@
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": -10.1,
+   "db": 0.2,
    "lp": 6000,
    "what": "M25 nocturne25: a shooting star streaks right → left across the night sky"
   },
@@ -2854,7 +2694,7 @@
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 6.3,
+   "db": 9.5,
    "what": "M25 nocturne25: the south door swings open (wood creak)"
   },
   {
@@ -2864,8 +2704,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
-   "lp": 5000,
+   "db": -16.1,
    "what": "M25 b → c (S25)"
   },
   {
@@ -2875,7 +2714,7 @@
    "len": 2.6,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 0.9,
+   "db": 6.9,
    "what": "M25 nocturne25: they turn back to the light and look up at it (robes)"
   },
   {
@@ -2885,8 +2724,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -2.2,
    "what": "gold word 「지극히 작은 자 하나에게」 of Q20"
   },
   {
@@ -2896,8 +2734,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「모든 눈물을」 of Q21"
   },
   {
@@ -2908,8 +2745,7 @@
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -14.3,
-   "lp": 5000,
+   "db": -2.3,
    "what": "illum-world: a glint sweeps every gold surface at once (burnished gold leaf: the"
   },
   {
@@ -2920,7 +2756,6 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -19.3,
-   "lp": 5000,
    "what": "illum → world (SC6)"
   },
   {
@@ -2930,7 +2765,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -9.5,
+   "db": -0.5,
    "what": "gold-world3d: a far-shore village (left) lights its lamps, window after window"
   },
   {
@@ -2941,7 +2776,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -8.2,
+   "db": 0.2,
    "what": "gold-world3d: a near village lights its lamps, window after window"
   },
   {
@@ -2951,7 +2786,7 @@
    "len": 2.1,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -16.5,
+   "db": -9.9,
    "what": "gold-world3d: the window we go to lights (\"사람의 삶에\")"
   },
   {
@@ -2961,8 +2796,7 @@
    "len": 1.9,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12.6,
-   "lp": 5000,
+   "db": -0.6,
    "what": "gold word 「나라가 임하시오며」 of Q2"
   },
   {
@@ -2972,7 +2806,7 @@
    "len": 1.1,
    "fin": 0.03,
    "fout": 0.3666666666666667,
-   "db": 10.8,
+   "db": 22.8,
    "what": "end E1: the line drawn under it"
   },
   {
@@ -2992,7 +2826,7 @@
    "len": 26.3,
    "fin": 1.5,
    "fout": 2,
-   "db": -21.7,
+   "db": -29.7,
    "what": "#197 ⑥ 가장 깊은 고요(648.2–674.5 음악 0)의 바닥 — 낮은 공기(실내 울림) −45 dB, 그 밑으로 꺼뜨리지 않음"
   },
   {
@@ -3003,7 +2837,7 @@
    "len": 2.6,
    "fin": 0.4,
    "fout": 0.5,
-   "db": -21.7,
+   "db": -9.7,
    "what": "K03b 두 테이크 다 22–23.5 s(118.9–120.4)에 −70 dB 밑으로 꺼짐 + 해설 쉼 → 완전 무음 −47 dB, 낮은 공기 "
   },
   {
@@ -3025,7 +2859,7 @@
    "len": 1.4,
    "fin": 0.2,
    "fout": 0.3,
-   "db": -21.7,
+   "db": -17.4,
    "what": "낙원 말씀 앞 0.8 s 완전한 쉼(K19 편집 구멍) — 음악은 0, 바닥은 낮은 공기 −45 dB(그 밑으로 꺼뜨리지 않음)"
   },
   {
@@ -3036,7 +2870,7 @@
    "len": 2.8,
    "fin": 0.2,
    "fout": 0.3,
-   "db": -21.7,
+   "db": -9.7,
    "what": "휘장 직전 NS4 — 음악 0, 낮은 공기 −45 dB 바닥 — W3 첫 소리(792.3, fin 1 s)까지 이어 깜"
   },
   {
@@ -3047,7 +2881,7 @@
    "len": 3.6,
    "fin": 0.5,
    "fout": 0.6,
-   "db": -21.7,
+   "db": -23.6,
    "what": "해돋이(W4a·W4b 994.3에 맺음) 뒤 K25(996.9) 전 2.6 s 음악 0 — 그림 +5 s(④)로 생긴 숨, 낮은 공기 −45 d"
   }
  ],

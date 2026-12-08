@@ -45,6 +45,13 @@
    "after": 52620,
    "used": 38753,
    "note": "#197 v2 악보 45큐×2테이크=94 (eleven_music_v2_5)"
+  },
+  {
+   "at": "2026-12-08T06:25",
+   "service": "elevenlabs",
+   "job": "music-pilot-v3",
+   "used": 6064,
+   "note": "파일럿 A1–C3 8큐 × 2가지(#203/#204)"
   }
  ]
 }

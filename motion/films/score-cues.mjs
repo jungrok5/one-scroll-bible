@@ -1,5 +1,5 @@
 // Music cue sheet from a scene-by-scene score plan (「kingdom」 2026-12-07, 관리자 #195/#197 — plan-score.v2.json, ElevenLabs 2 takes a cue).
-//   node motion/films/score-cues.mjs <film> [--plan sound/plan-score.v2.json] [--takes takes-music-v2] [--pick K04=b,…] [--dry]
+//   node motion/films/score-cues.mjs <film> [--plan sound/plan-score.v2.json] [--takes takes-music-v3,takes-music-v2] [--pick K04=b,…] [--dry]
 // 1. Measures every take of every generated cue (0.5 s RMS envelope) and picks one per cue by what the plan asks of it:
 //    it must still sound at the cue's end (a take that dies early leaves a hole), it gives way where the plan says (gives_way,
 //    near_silence quieter than the rest), and no sudden burst the prompt never asked for. Picks + numbers → plan.picks
@@ -16,7 +16,9 @@ const HERE = dirname(fileURLToPath(import.meta.url)), REPO = join(HERE, '..', '.
 const args = process.argv.slice(2), film = args[0], opt = k => { const i = args.indexOf(k); return i > 0 ? args[i + 1] : null; };
 if (!film) { console.error('usage: score-cues.mjs <film> [--plan …] [--takes …] [--pick K04=b,…] [--dry]'); process.exit(2); }
 const F = join(HERE, film), S = join(F, 'sound'), planF = join(F, opt('--plan') || 'sound/plan-score.v2.json');
-const TK = opt('--takes') || 'takes-music-v2', dry = args.includes('--dry');
+// --takes a,b: several take folders, the first that has the file wins (a pilot's new takes over the rest of the film's, 「kingdom」 #203)
+const TKS = (opt('--takes') || 'takes-music-v2').split(','), dry = args.includes('--dry');
+const tk = n => TKS.map(d => join(S, d, n)).find(existsSync) || join(S, TKS[0], n);
 const plan = JSON.parse(readFileSync(planF, 'utf8')), cues = plan.cues;
 // default levels for a new plan: music about 3.5 LU under a line of narration (−18.5) — the voice band is carved in sound.mjs, so the music
 // need not be pulled down as a whole (#203 "나래이션을 나중에 넣으면서 배경음악이 너무 줄어든 것"; was −25 = 6.5 LU under, plus a ceiling)
@@ -50,7 +52,7 @@ function ebur(file, off, len) {
 const gen = cues.filter(c => c.takes > 0);
 const table = [];
 for (const c of gen) {
-  const takes = 'abcd'.slice(0, c.takes).split('').map(t => ({ t, f: join(S, TK, `${c.id}-${t}.mp3`) })).filter(x => existsSync(x.f));
+  const takes = 'abcd'.slice(0, c.takes).split('').map(t => ({ t, f: tk(`${c.id}-${t}.mp3`) })).filter(x => existsSync(x.f));
   if (!takes.length) { console.log('no takes', c.id); continue; }
   const end = c.edit?.stop_at ? c.edit.stop_at - c.at : c.len;
   // the prompt itself asks the music to thin or fade at its end → a quiet tail is right, not a hole
@@ -86,7 +88,7 @@ for (const c of gen) {
 console.log(table.join('\n'));
 
 // ---- the cue sheet ---------------------------------------------------------------------------------------------------------
-const fileOf = c => c.draft ? join(F, c.draft) : join(S, TK, `${c.id}-${picks[c.id]?.take || 'a'}.mp3`);
+const fileOf = c => c.draft ? join(F, c.draft) : tk(`${c.id}-${picks[c.id]?.take || 'a'}.mp3`);
 const hard = (plan.silences?.hard || []).map(h => h[0]);
 const isHard = t => hard.some(h => Math.abs(h - t) < 0.35);
 const byId = Object.fromEntries(cues.map(c => [c.id, c]));
@@ -129,7 +131,7 @@ if (dry) process.exit(0);
 // the ceiling (music-bus.mjs) only when the plan asks for one (plan.mix.ceiling) — no default any more: 관리자 2026-12-08 #204 "그리스도 때
 // 피드백 빼자" (the ceiling came from 「그리스도」 #51 and pressed every swell of 「kingdom」 down)
 delete out.bus.music_ceiling; delete out.bus.music_ceiling_note; writeFileSync(cuesF, JSON.stringify(out, null, 1) + '\n');
-const cl = mix.ceiling; if (!cl) { console.log('no music ceiling (plan.mix.ceiling not set)'); process.exit(0); }
+const cl = mix.ceiling; if (!cl) { writeFileSync(planF, JSON.stringify(plan, null, 1) + '\n'); console.log('no music ceiling (plan.mix.ceiling not set)'); process.exit(0); }
 const arc = JSON.parse(execFileSync(process.execPath, [join(HERE, 'music-arc.mjs'), film, '--json'], { encoding: 'utf8', maxBuffer: 64e6 }).trim().split('\n').pop());
 const C = +(arc.p50 + cl.above_p50).toFixed(1), CX = cl.climax_above_p50 != null ? +(arc.p50 + cl.climax_above_p50).toFixed(1) : 0, D = out.dur || 0, pts = [[0, C]];
 const win = cues.filter(c => c.swell).map(c => [c.at, cues.filter(x => x.layer && x.at >= c.at && x.at < c.at + c.len).reduce((e, x) => Math.max(e, x.at + x.len), c.at + c.len)]).sort((a, b) => a[0] - b[0]);

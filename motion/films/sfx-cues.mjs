@@ -93,7 +93,10 @@ if (cmd === 'build') {
   // beds: sounds that no action asks for — low air under a hole in the music etc. (same shape as items, kept by select)
   [...P.items, ...(P.beds || []).map(b => ({ ...b, bed: true }))].forEach((x, i) => { const s = soundOf(x); if (!s) return; const f = fileOf(s); if (!existsSync(f)) { miss.push(s.new?.id || s.file); return; }
     const len = r2(s.len ?? Math.max(.6, Math.min(x.len + .8, (s.new?.dur ?? 30)))), { I: L, peak: Pk } = lufs(f, s.off, len), soft = s.soft || x.p === 'n';
-    const target = soft ? P.target.soft : P.target.spot, db = s.db ?? r2(Math.max(-30, Math.min(12, target - L, (soft ? SOFTPEAK : PEAK) - Pk)));
+    const target = soft ? P.target.soft : P.target.spot, db0 = s.db ?? r2(Math.max(-30, Math.min(12, target - L, (soft ? SOFTPEAK : PEAK) - Pk)));
+    // x.fit (dB) = what sfx-heard.mjs --fit found the effect needs to be heard over music + voice at that moment (「kingdom」 #202),
+    // never past target.fit_peak (−3 dBFS sample peak before the master loudness)
+    const db = x.fit ? r2(Math.min(db0 + x.fit, (P.target.fit_peak ?? -3) - Pk)) : db0;
     // a new take that measured hissy (energy above 5 kHz within 3 dB of the whole) gets lp 6 kHz unless the plan says otherwise (rule sound-soft-warm)
     const pk = P.picks?.[(s.new?.id) || f.replace(/\\/g, '/').split('/').pop().replace(/(-[ab])?\.mp3$/, '')], hf = pk?.[pk.take]?.hf;
     if (!s.lp && hf > -3) s.lp = 6000;

@@ -5,10 +5,7 @@
  },
  "rotate": {
   "gold": [
-   {
-    "file": "motion/films/messiah/sound/audio/E3.mp3",
-    "lp": 5000
-   }
+   "motion/films/messiah/sound/audio/E3.mp3"
   ]
  },
  "items": [
@@ -31,7 +28,8 @@
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「하나님의 나라」 of Q1"
+   "what": "gold word 「하나님의 나라」 of Q1",
+   "fit": 12
   },
   {
    "t": 28.5,
@@ -43,8 +41,7 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
+    "soft": 1
    }
   },
   {
@@ -56,7 +53,8 @@
    "sound": {
     "file": "motion/pilot/audio/opening__s2.mp3",
     "len": 1.9
-   }
+   },
+   "fit": 8.7
   },
   {
    "t": 52.15,
@@ -65,9 +63,9 @@
    "p": "m",
    "what": "galilee3d: S5: broad shafts of light break through the tear onto a lakeside village",
    "sound": {
-    "file": "motion/films/christ/sound/audio/S20.mp3",
-    "lp": 5000
-   }
+    "file": "motion/films/christ/sound/audio/S20.mp3"
+   },
+   "fit": 10.1
   },
   {
    "t": 58,
@@ -79,9 +77,9 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": 3.5
   },
   {
    "t": 65.1,
@@ -95,7 +93,8 @@
      "dur": 1.2,
      "prompt": "A kneeling man bowing his head a little deeper in prayer in a small quiet room: a faint wool robe settling and one soft slow breath, very close and quiet"
     }
-   }
+   },
+   "fit": 4.2
   },
   {
    "t": 86.6,
@@ -109,7 +108,8 @@
      "dur": 2.2,
      "prompt": "A man seated in a small wooden fishing boat stretching his arm out over the water: a slow sleeve rustle, water lapping gently at the hull"
     }
-   }
+   },
+   "fit": 5.6
   },
   {
    "t": 95.57,
@@ -119,7 +119,8 @@
    "what": "LAKE1 lake-peter3d-b: the rope parts with a snap; the two men jerk back (rope snapping, bodies lurching)",
    "sound": {
     "file": "motion/films/kingdom/sound/audio/K015.mp3"
-   }
+   },
+   "fit": 5.7
   },
   {
    "t": 100.69,
@@ -140,14 +141,16 @@
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「나는 죄인이로소이다」 of Q101"
+   "what": "gold word 「나는 죄인이로소이다」 of Q101",
+   "fit": 12
   },
   {
    "t": 117.71,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「사람을 취하리라」 of Q102"
+   "what": "gold word 「사람을 취하리라」 of Q102",
+   "fit": 11.7
   },
   {
    "t": 132,
@@ -159,8 +162,7 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
+    "soft": 1
    }
   },
   {
@@ -175,7 +177,8 @@
      "dur": 1.2,
      "prompt": "A crack running quickly across a large old stained-glass window: a thin spreading glassy crackle, no shatter, nothing falls, quiet"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 156.32,
@@ -189,7 +192,8 @@
      "dur": 1.6,
      "prompt": "A round stained-glass sun pane glowing back to life in an empty lead frame: a warm soft glassy bloom, delicate and quiet"
     }
-   }
+   },
+   "fit": 2
   },
   {
    "t": 158.58,
@@ -203,7 +207,8 @@
      "dur": 1.8,
      "prompt": "Slow sandalled footsteps walking up a dusty village road in the heat: soft steps in dry dust, a robe swishing, outdoors, quiet"
     }
-   }
+   },
+   "fit": 4.6
   },
   {
    "t": 173.88,
@@ -217,7 +222,8 @@
      "dur": 1.2,
      "prompt": "A stained-glass figure turning in its lead frame: a faint soft creak of lead and a tiny warm glass ring, very quiet"
     }
-   }
+   },
+   "fit": 5.8
   },
   {
    "t": 179.3,
@@ -231,7 +237,8 @@
      "dur": 1.4,
      "prompt": "A man rising to his feet from the dusty ground: a robe rustling and a soft scuff of hands and sandals in dust, outdoors"
     }
-   }
+   },
+   "fit": 0.8
   },
   {
    "t": 182.2,
@@ -253,8 +260,7 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
+    "soft": 1
    }
   },
   {
@@ -262,7 +268,8 @@
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「맹인이 보며」 of Q41"
+   "what": "gold word 「맹인이 보며」 of Q41",
+   "fit": 12
   },
   {
    "t": 190.95,
@@ -276,7 +283,8 @@
      "dur": 1.2,
      "prompt": "A wooden crutch tipping over and falling into soft dust on a village road: a light wooden clatter and one small bounce, outdoors, quiet"
     }
-   }
+   },
+   "fit": 7.9
   },
   {
    "t": 194.63,
@@ -291,7 +299,8 @@
      "prompt": "Foley: two arms wrapped in long dry linen cloth strips lifting slowly upward, a clear papery rustle of loose cloth strips, outdoors in a small village, present and clearly audible",
      "was": "D01"
     }
-   }
+   },
+   "fit": 11.4
   },
   {
    "t": 197.4,
@@ -305,7 +314,8 @@
      "dur": 1.2,
      "prompt": "A man raising his hand to his ear in a dusty village street: a short soft rustle of a coarse linen sleeve, close and quiet"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 201.45,
@@ -315,7 +325,8 @@
    "what": "heal-village: the camera tilts up to the sun and its light from above fills the frame",
    "sound": {
     "file": "motion/films/christ/sound/audio/S62.mp3"
-   }
+   },
+   "fit": 2.6
   },
   {
    "t": 210.1,
@@ -329,14 +340,16 @@
      "dur": 1.6,
      "prompt": "A wooden stretcher lowered on ropes and set down on a packed earth floor: a soft wooden thud and ropes creaking slack, close and quiet"
     }
-   }
+   },
+   "fit": 2.1
   },
   {
    "t": 213.19,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「네 죄 사함」 of Q42"
+   "what": "gold word 「네 죄 사함」 of Q42",
+   "fit": 12
   },
   {
    "t": 216.8,
@@ -348,16 +361,17 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": 3.8
   },
   {
    "t": 223.57,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「죄인을 영접하고」 of Q43"
+   "what": "gold word 「죄인을 영접하고」 of Q43",
+   "fit": 12
   },
   {
    "t": 247.9,
@@ -369,9 +383,9 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": -0.9
   },
   {
    "t": 257.1,
@@ -385,7 +399,8 @@
      "dur": 1.6,
      "prompt": "A seated crowd on a grassy hillside at evening stirring as some point down the slope: a ripple of low murmurs and robe rustles, quiet"
     }
-   }
+   },
+   "fit": 6.1
   },
   {
    "t": 259.6,
@@ -399,7 +414,8 @@
      "dur": 1.6,
      "prompt": "A man lifting a wooden shepherd staff high in a crowd on a hillside: a light wood knock and a sleeve rustle"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 264.3,
@@ -413,7 +429,8 @@
      "dur": 1.6,
      "prompt": "A woven wicker basket of bread passed from one pair of hands to another: a soft wicker creak and rustle, close and quiet"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 266.8,
@@ -427,7 +444,8 @@
      "dur": 1.6,
      "prompt": "A woven wicker basket of bread passed from one pair of hands to another: a soft wicker creak and rustle, close and quiet"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 269.6,
@@ -439,9 +457,9 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": 3.2
   },
   {
    "t": 276.5,
@@ -455,7 +473,8 @@
      "dur": 1.2,
      "prompt": "A crowd pressing in toward one man on a grassy hillside: many shuffling feet on grass, robes brushing, a few murmurs"
     }
-   }
+   },
+   "fit": 7.8
   },
   {
    "t": 279.9,
@@ -469,7 +488,8 @@
      "dur": 1.3,
      "prompt": "A man reaching the top of a grassy hill and stopping: two last sandal steps on dry grass, a robe settling, evening air"
     }
-   }
+   },
+   "fit": 9.3
   },
   {
    "t": 283.3,
@@ -481,7 +501,8 @@
     "file": "motion/pilot/audio/opening__s2.mp3",
     "off": 2,
     "len": 0.9
-   }
+   },
+   "fit": 12
   },
   {
    "t": 286.62,
@@ -495,7 +516,8 @@
      "dur": 1.8,
      "prompt": "A man stopping on a dry dirt road and turning back toward others: a sandal scuff on dust and a robe rustle, heard from a little distance, outdoors"
     }
-   }
+   },
+   "fit": 1.9
   },
   {
    "t": 291.6,
@@ -512,7 +534,8 @@
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「주는 그리스도시요」 of Q105"
+   "what": "gold word 「주는 그리스도시요」 of Q105",
+   "fit": 12
   },
   {
    "t": 297,
@@ -526,7 +549,8 @@
      "dur": 1.8,
      "prompt": "One half step forward on a dry dirt road in a leather sandal, a soft wool robe rustle, outdoors, quiet"
     }
-   }
+   },
+   "fit": 9.7
   },
   {
    "t": 298.8,
@@ -540,7 +564,8 @@
      "dur": 2.3,
      "prompt": "Foley: one man in a wool robe taking a half step forward on a dusty road and turning toward another man, a single sandal scuff on gravel and a robe swish, outdoors, clearly audible"
     }
-   }
+   },
+   "fit": 1.9
   },
   {
    "t": 299.6,
@@ -554,7 +579,8 @@
      "dur": 1.8,
      "prompt": "One half step forward on a dry dirt road in a leather sandal, a soft wool robe rustle, outdoors, quiet"
     }
-   }
+   },
+   "fit": 4.7
   },
   {
    "t": 312.08,
@@ -565,7 +591,8 @@
    "sound": {
     "file": "motion/films/christ/sound/audio/S26.mp3",
     "len": 2.2
-   }
+   },
+   "fit": 10
   },
   {
    "t": 314.13,
@@ -578,7 +605,8 @@
     "off": 1.6,
     "len": 2.2,
     "soft": 1
-   }
+   },
+   "fit": 9.9
   },
   {
    "t": 316.18,
@@ -590,7 +618,8 @@
     "file": "motion/films/christ/sound/audio/S26.mp3",
     "off": 3.2,
     "len": 2.2
-   }
+   },
+   "fit": 5.9
   },
   {
    "t": 321.3,
@@ -600,7 +629,8 @@
    "what": "CAES roadCaesarea: Peter hurries past Jesus along the road (hurried steps on dust)",
    "sound": {
     "file": "motion/films/christ/sound/audio/S27.mp3"
-   }
+   },
+   "fit": 2.5
   },
   {
    "t": 322.88,
@@ -614,14 +644,16 @@
      "dur": 1.4,
      "prompt": "Foley: a man turning round quickly on a dirt road, a sharp linen cloak swish and one sandal pivoting on gravel, outdoors, clearly audible"
     }
-   }
+   },
+   "fit": 7.5
   },
   {
    "t": 326.92,
    "len": 1.2,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「그리 마옵소서」 of Q106"
+   "what": "gold word 「그리 마옵소서」 of Q106",
+   "fit": 12
   },
   {
    "t": 334.4,
@@ -630,9 +662,9 @@
    "p": "m",
    "what": "CAES roadCaesarea: the first star comes out",
    "sound": {
-    "file": "motion/films/christ/sound/audio/S32.mp3",
-    "lp": 5000
-   }
+    "file": "motion/films/christ/sound/audio/S32.mp3"
+   },
+   "fit": 12
   },
   {
    "t": 338.4,
@@ -644,9 +676,9 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": 3.6
   },
   {
    "t": 342,
@@ -660,7 +692,8 @@
      "dur": 1.8,
      "prompt": "A man reaching his hand out to his side: a short soft linen sleeve rustle, close and quiet"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 349.1,
@@ -674,7 +707,8 @@
      "dur": 7,
      "prompt": "A wood carving knife cutting one long winding path into a wooden block: a continuous fibrous scrape turning back and forth in switchbacks with tiny pauses, close and quiet"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 356.75,
@@ -684,7 +718,8 @@
    "what": "WOOD woodcut-road: a small man is cut into the path (halo first, then the black)",
    "sound": {
     "file": "motion/pilot/audio/exile__s1.mp3"
-   }
+   },
+   "fit": 10.1
   },
   {
    "t": 360.8,
@@ -698,7 +733,8 @@
      "dur": 17,
      "prompt": "A small gouge cutting many tiny figures into a woodblock one after another: short quick fibrous chip cuts about every 0.7 seconds, steady and quiet, close"
     }
-   }
+   },
+   "fit": 4.1
   },
   {
    "t": 379.1,
@@ -710,9 +746,9 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": -1.8
   },
   {
    "t": 384.7,
@@ -722,7 +758,8 @@
    "what": "dawn-wall3d: the clouds part on a light; rays break through the gap",
    "sound": {
     "file": "motion/pilot/audio/invite__s3.mp3"
-   }
+   },
+   "fit": 0.8
   },
   {
    "t": 390.17,
@@ -736,14 +773,16 @@
      "dur": 1.5,
      "prompt": "A leather shadow-puppet hand moving down onto a stretched cloth screen and lifting off it again: a soft leather creak and a light papery touch on cloth, close and quiet"
     }
-   }
+   },
+   "fit": 7.1
   },
   {
    "t": 391.09,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「겨자씨 한 알」 of Q7"
+   "what": "gold word 「겨자씨 한 알」 of Q7",
+   "fit": 12
   },
   {
    "t": 392.32,
@@ -758,7 +797,8 @@
      "prompt": "Close-miked foley: a fingertip pressing down into soft moist garden soil over a seed, one clear earthy press and a crumble of loose dirt grains, dry and intimate, clearly audible",
      "was": "N08"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 395,
@@ -772,7 +812,8 @@
      "dur": 1.5,
      "prompt": "A leather shadow-puppet hand moving down onto a stretched cloth screen and lifting off it again: a soft leather creak and a light papery touch on cloth, close and quiet"
     }
-   }
+   },
+   "fit": 7.8
   },
   {
    "t": 397.22,
@@ -786,7 +827,8 @@
      "dur": 2.5,
      "prompt": "A tree made of soft leather growing and branching out quickly: creaking leather stretching, soft rustles, a gentle rising swell, warm and quiet"
     }
-   }
+   },
+   "fit": 11.5
   },
   {
    "t": 399.24,
@@ -800,7 +842,8 @@
      "dur": 2.5,
      "prompt": "Small birds flying into a tree and settling on its branches: quick soft wingbeats, light twig rustles, one or two faint chirps, quiet"
     }
-   }
+   },
+   "fit": 11.9
   },
   {
    "t": 402.45,
@@ -814,7 +857,8 @@
      "dur": 2.4,
      "prompt": "A painted cloth screen falling away to open sunlit air: a soft fabric slide, then a warm airy opening with faint birds far off"
     }
-   }
+   },
+   "fit": 0.3
   },
   {
    "t": 405.3,
@@ -826,9 +870,9 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": 3.5
   },
   {
    "t": 410.28,
@@ -842,7 +886,8 @@
      "dur": 2.6,
      "prompt": "Families walking on a dirt road slowing to a stop one after another: footsteps in dust, small children shuffling, quiet outdoors"
     }
-   }
+   },
+   "fit": 3.5
   },
   {
    "t": 414.79,
@@ -856,14 +901,16 @@
      "dur": 1.8,
      "prompt": "One half step forward on a dry dirt road in a leather sandal, a soft wool robe rustle, outdoors, quiet"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 421.06,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「어린 아이와 같이」 of Q10"
+   "what": "gold word 「어린 아이와 같이」 of Q10",
+   "fit": 12
   },
   {
    "t": 429.5,
@@ -873,9 +920,9 @@
    "what": "pastel-children: warm light pools round the two",
    "sound": {
     "file": "motion/films/christ/sound/audio/S49.mp3",
-    "len": 2.5,
-    "lp": 5000
-   }
+    "len": 2.5
+   },
+   "fit": 12
   },
   {
    "t": 432.36,
@@ -890,7 +937,8 @@
      "prompt": "Foley: two arms in light cotton sleeves stretching forward and opening, palms up, a clear soft fabric rustle that moves and then stops, outdoors on a dirt road, clearly audible",
      "was": "A04"
     }
-   }
+   },
+   "fit": 6.1
   },
   {
    "t": 435.4,
@@ -902,9 +950,9 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": 3
   },
   {
    "t": 440.4,
@@ -913,9 +961,9 @@
    "p": "n",
    "what": "ZAC jericho3d: sun shafts open through the gaps in the canopy",
    "sound": {
-    "file": "motion/films/christ/sound/audio/S20.mp3",
-    "lp": 5000
-   }
+    "file": "motion/films/christ/sound/audio/S20.mp3"
+   },
+   "fit": 2.7
   },
   {
    "t": 443.1,
@@ -929,7 +977,8 @@
      "dur": 2.2,
      "prompt": "A man in a wool robe leaning out along a sycamore branch: rough cloth scraping on bark, leaves rustling, close and quiet"
     }
-   }
+   },
+   "fit": 5.5
   },
   {
    "t": 448.36,
@@ -943,7 +992,8 @@
      "dur": 2.2,
      "prompt": "A man in a wool robe leaning out along a sycamore branch: rough cloth scraping on bark, leaves rustling, close and quiet"
     }
-   }
+   },
+   "fit": 3.7
   },
   {
    "t": 455.1,
@@ -957,14 +1007,16 @@
      "dur": 2.2,
      "prompt": "A man in a wool robe lifting his head and chest to call up into a tree outdoors: a robe rustle and a short breath drawn in, leaves faint above, quiet"
     }
-   }
+   },
+   "fit": 3.5
   },
   {
    "t": 455.65,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「네 집에」 of Q18"
+   "what": "gold word 「네 집에」 of Q18",
+   "fit": 8.4
   },
   {
    "t": 460.8,
@@ -978,7 +1030,8 @@
      "dur": 1.6,
      "prompt": "A man turning his head sharply toward a door in a quiet room: a short wool robe rustle on the shoulder, close"
     }
-   }
+   },
+   "fit": 3.3
   },
   {
    "t": 462.92,
@@ -992,7 +1045,8 @@
      "dur": 2.2,
      "prompt": "A man opening his arm wide in welcome toward a doorway indoors: a soft broad sweep of a rich robe sleeve, warm and quiet"
     }
-   }
+   },
+   "fit": 2.3
   },
   {
    "t": 464.97,
@@ -1006,7 +1060,8 @@
      "dur": 1.4,
      "prompt": "A man turning and stepping toward a door on a packed earth floor indoors: two soft sandal steps and a robe rustle, quiet room"
     }
-   }
+   },
+   "fit": 2.5
   },
   {
    "t": 469.3,
@@ -1018,16 +1073,17 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": 3.3
   },
   {
    "t": 476.51,
    "len": 1.2,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「절반을 가난한 자들에게」 of Q19"
+   "what": "gold word 「절반을 가난한 자들에게」 of Q19",
+   "fit": 12
   },
   {
    "t": 478.2,
@@ -1041,7 +1097,8 @@
      "dur": 2.2,
      "prompt": "Hands lifting a heavy leather purse full of coins: muffled coins chinking inside the leather, a strap creak, close"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 487.2,
@@ -1053,16 +1110,17 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": 3.8
   },
   {
    "t": 490.7,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「오늘 구원이」 of Q19b"
+   "what": "gold word 「오늘 구원이」 of Q19b",
+   "fit": 12
   },
   {
    "t": 493.2,
@@ -1076,14 +1134,16 @@
      "dur": 1.2,
      "prompt": "A shooting star streaking across a still night sky: a faint high airy whoosh with a tiny glassy shimmer trailing off, very soft"
     }
-   }
+   },
+   "fit": 2.7
   },
   {
    "t": 496.74,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「잃어버린 자를 찾아」 of Q19c"
+   "what": "gold word 「잃어버린 자를 찾아」 of Q19c",
+   "fit": 12
   },
   {
    "t": 502.4,
@@ -1098,7 +1158,8 @@
      "prompt": "Close-miked foley: a round flat loaf of bread passed from one hand to another, a clear dry crust crackle as fingers grip it, then a wool sleeve rustle, intimate and clearly audible",
      "was": "N13"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 504.46,
@@ -1112,7 +1173,8 @@
      "dur": 1.4,
      "prompt": "Hands tearing a flat loaf of dry bread in two: a soft crusty tear and a few crumbs falling, close and quiet"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 507.32,
@@ -1126,7 +1188,8 @@
      "dur": 2,
      "prompt": "A lit clay oil lamp handed from one person to another at night: a tiny clay clink and the small flame fluttering, close and quiet"
     }
-   }
+   },
+   "fit": 0.1
   },
   {
    "t": 514.96,
@@ -1140,7 +1203,8 @@
      "dur": 3,
      "prompt": "Three quick soft knuckle knocks on an old wooden door at night, a third of a second apart, a short pause, then the door creaking open wide, quiet"
     }
-   }
+   },
+   "fit": 6.9
   },
   {
    "t": 518.9,
@@ -1152,9 +1216,9 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": 3
   },
   {
    "t": 525.3,
@@ -1168,7 +1232,8 @@
      "dur": 2,
      "prompt": "The last two slow footsteps of a man coming to a stop on a stone path on a hillside: sandals on stone, while other footsteps pass on"
     }
-   }
+   },
+   "fit": 5.1
   },
   {
    "t": 527.5,
@@ -1182,14 +1247,16 @@
      "dur": 1.8,
      "prompt": "A man bowing his head on a windy hillside above a city: a soft cloak rustle stirred by the breeze, quiet"
     }
-   }
+   },
+   "fit": 5
   },
   {
    "t": 532.98,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「평화에 관한 일」 of Q108"
+   "what": "gold word 「평화에 관한 일」 of Q108",
+   "fit": 12
   },
   {
    "t": 541.1,
@@ -1210,7 +1277,8 @@
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「보살핌 받는 날」 of Q108b"
+   "what": "gold word 「보살핌 받는 날」 of Q108b",
+   "fit": 12
   },
   {
    "t": 547.7,
@@ -1222,7 +1290,8 @@
     "file": "motion/pilot/audio/exile__s9.mp3",
     "len": 2.8,
     "soft": 1
-   }
+   },
+   "fit": -0.1
   },
   {
    "t": 549.75,
@@ -1234,9 +1303,9 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": -0.2
   },
   {
    "t": 558.7,
@@ -1250,7 +1319,8 @@
      "dur": 1.8,
      "prompt": "An old wooden door swinging slowly open on iron hinges: a long soft creak, no slam, quiet night"
     }
-   }
+   },
+   "fit": 6.6
   },
   {
    "t": 562.9,
@@ -1260,7 +1330,8 @@
    "what": "JER jerusalem-weep3d: the lamp inside door 4 is lit, warm light in the doorway",
    "sound": {
     "file": "motion/films/christ/sound/audio/S41.mp3"
-   }
+   },
+   "fit": 7.8
   },
   {
    "t": 577.6,
@@ -1273,14 +1344,16 @@
     "lead": 0.6,
     "len": 1.25,
     "soft": 1
-   }
+   },
+   "fit": -8
   },
   {
    "t": 588.4,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「죽는 데에도」 of Q109"
+   "what": "gold word 「죽는 데에도」 of Q109",
+   "fit": 12
   },
   {
    "t": 601.5,
@@ -1293,7 +1366,8 @@
     "lead": 0.6,
     "len": 1.25,
     "soft": 1
-   }
+   },
+   "fit": 0.5
   },
   {
    "t": 608.1,
@@ -1306,7 +1380,8 @@
     "lead": 0.6,
     "len": 1.25,
     "soft": 1
-   }
+   },
+   "fit": 2.2
   },
   {
    "t": 610.72,
@@ -1344,7 +1419,8 @@
     "lead": 0.6,
     "len": 1.25,
     "soft": 1
-   }
+   },
+   "fit": -0.8
   },
   {
    "t": 628,
@@ -1357,7 +1433,8 @@
     "lead": 0.6,
     "len": 1.25,
     "soft": 1
-   }
+   },
+   "fit": 0.5
   },
   {
    "t": 635.1,
@@ -1371,7 +1448,8 @@
      "dur": 1.6,
      "prompt": "Light footsteps of a young woman crossing courtyard stones toward a crackling fire at night: a few soft sandal steps, the fire close"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 639.55,
@@ -1385,7 +1463,8 @@
      "dur": 1.4,
      "prompt": "A man turning away abruptly beside a crackling courtyard fire at night: a quick cloak rustle and one sandal scuff on stone"
     }
-   }
+   },
+   "fit": 2.2
   },
   {
    "t": 642.95,
@@ -1395,7 +1474,8 @@
    "what": "ROOST bw-rooster-p1: S1: on 「두 번」 a shadow on the wall turns",
    "sound": {
     "file": "motion/films/messiah/sound/audio/X9.mp3"
-   }
+   },
+   "fit": 3.4
   },
   {
    "t": 645.4,
@@ -1408,7 +1488,8 @@
     "lead": 0.6,
     "len": 1.25,
     "soft": 1
-   }
+   },
+   "fit": 1.5
   },
   {
    "t": 648.22,
@@ -1418,7 +1499,8 @@
    "what": "ROOST bw-rooster-p1: the rooster crows — the yard cut to silence in one frame (Kurosawa 「란」); one distant rooster, stone reverb",
    "sound": {
     "file": "motion/films/kingdom/sound/audio/K210.mp3"
-   }
+   },
+   "fit": 2.2
   },
   {
    "t": 650.4,
@@ -1433,7 +1515,8 @@
      "prompt": "Close-miked foley: a man in a wool cloak turning his head sharply over his shoulder, a clear cloak rustle and a short caught breath, stone courtyard at night, clearly audible",
      "was": "A09"
     }
-   }
+   },
+   "fit": 2.4
   },
   {
    "t": 652.4,
@@ -1447,7 +1530,8 @@
      "dur": 1.4,
      "prompt": "Three men walking under a stone archway at night: three pairs of sandals on stone, a slight echo, quiet"
     }
-   }
+   },
+   "fit": 2.7
   },
   {
    "t": 656.2,
@@ -1479,7 +1563,8 @@
      "dur": 1.2,
      "prompt": "A man flinching at night: a sharp short intake of breath and a small cloak rustle, close"
     }
-   }
+   },
+   "fit": -8
   },
   {
    "t": 662.4,
@@ -1491,7 +1576,8 @@
     "file": "motion/films/kingdom/sound/audio/MEM141.mp3",
     "soft": 1,
     "lead": 0
-   }
+   },
+   "fit": -8
   },
   {
    "t": 665.2,
@@ -1504,14 +1590,16 @@
     "lead": 0.6,
     "len": 1.25,
     "soft": 1
-   }
+   },
+   "fit": -8
   },
   {
    "t": 667.87,
    "len": 1.2,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「심히 통곡하니라」 of Q115"
+   "what": "gold word 「심히 통곡하니라」 of Q115",
+   "fit": 3.1
   },
   {
    "t": 669.6,
@@ -1525,7 +1613,8 @@
      "dur": 1.6,
      "prompt": "A man sliding slowly down a rough stone wall to his knees in a dark alley: wool robe scraping on stone and a soft settle, no impact, close"
     }
-   }
+   },
+   "fit": -8
   },
   {
    "t": 672.8,
@@ -1539,7 +1628,8 @@
      "dur": 1.5,
      "prompt": "A grown man weeping into his sleeve in a dark alley: one muffled broken sob with a catch of breath, restrained, never wailing, close and quiet"
     }
-   }
+   },
+   "fit": -8
   },
   {
    "t": 676,
@@ -1549,7 +1639,8 @@
    "what": "ROOST bw-rooster-p1: S5 alley: the deepest sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 3 of 6",
    "sound": {
     "file": "motion/films/kingdom/sound/takes-sfx/N18-b.mp3"
-   }
+   },
+   "fit": 0.6
   },
   {
    "t": 679.4,
@@ -1582,7 +1673,8 @@
     "lead": 0.6,
     "len": 1.25,
     "soft": 1
-   }
+   },
+   "fit": -2.8
   },
   {
    "t": 694.67,
@@ -1596,14 +1688,16 @@
      "dur": 2.2,
      "prompt": "A Roman governor slowly moving his hand in a heavy wool toga in a silent stone hall at night: a slow rich fabric rustle of the sleeve, a brazier crackling faintly far off"
     }
-   }
+   },
+   "fit": 3.7
   },
   {
    "t": 700,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「이 세상에 속한 것이 아니니라」 of Q5"
+   "what": "gold word 「이 세상에 속한 것이 아니니라」 of Q5",
+   "fit": 12
   },
   {
    "t": 702.16,
@@ -1617,7 +1711,8 @@
      "dur": 2.2,
      "prompt": "A Roman governor slowly moving his hand in a heavy wool toga in a silent stone hall at night: a slow rich fabric rustle of the sleeve, a brazier crackling faintly far off"
     }
-   }
+   },
+   "fit": 1.7
   },
   {
    "t": 704.51,
@@ -1631,7 +1726,8 @@
      "dur": 3,
      "prompt": "An iron brazier fire sinking to embers in a dark stone hall: soft crackles dying down to faint ticks, very quiet"
     }
-   }
+   },
+   "fit": 6
   },
   {
    "t": 708.76,
@@ -1645,7 +1741,8 @@
      "dur": 2.2,
      "prompt": "A Roman governor slowly moving his hand in a heavy wool toga in a silent stone hall at night: a slow rich fabric rustle of the sleeve, a brazier crackling faintly far off"
     }
-   }
+   },
+   "fit": 3.5
   },
   {
    "t": 711,
@@ -1672,14 +1769,16 @@
      "dur": 1.6,
      "prompt": "A red pastel stick pressed onto thick textured paper to make one small point: a soft dry gritty tap and a short rub, very close"
     }
-   }
+   },
+   "fit": 9.7
   },
   {
    "t": 731.02,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「하나는 그의 우편에, 하나는 좌편에」 of Q131"
+   "what": "gold word 「하나는 그의 우편에, 하나는 좌편에」 of Q131",
+   "fit": 12
   },
   {
    "t": 733.58,
@@ -1689,7 +1788,8 @@
    "what": "charcoal-calvary: \"우편에\": a cold eraser rim drawn along the left side cross",
    "sound": {
     "file": "motion/films/messiah/sound/audio/E8b.mp3"
-   }
+   },
+   "fit": 10.4
   },
   {
    "t": 735.05,
@@ -1699,7 +1799,8 @@
    "what": "charcoal-calvary: \"좌편에\": a cold eraser rim drawn along the right side cross",
    "sound": {
     "file": "motion/films/messiah/sound/audio/E8b.mp3"
-   }
+   },
+   "fit": 12
   },
   {
    "t": 739.28,
@@ -1709,7 +1810,8 @@
    "what": "charcoal-calvary: the ghost erased top → bottom (eraser on paper)",
    "sound": {
     "file": "motion/films/messiah/sound/audio/E8b.mp3"
-   }
+   },
+   "fit": 12
   },
   {
    "t": 744.4,
@@ -1723,7 +1825,8 @@
      "dur": 2.5,
      "prompt": "A gust of dry wind running down an empty dirt road: dry grass hissing as it bends and a light swirl of dust, then easing, outdoors"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 746.6,
@@ -1737,7 +1840,8 @@
      "dur": 2.5,
      "prompt": "A gust of dry wind running down an empty dirt road: dry grass hissing as it bends and a light swirl of dust, then easing, outdoors"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 750.4,
@@ -1757,14 +1861,16 @@
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「당신의 나라」 of Q13"
+   "what": "gold word 「당신의 나라」 of Q13",
+   "fit": 12
   },
   {
    "t": 776.9,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「오늘」 of Q14"
+   "what": "gold word 「오늘」 of Q14",
+   "fit": 12
   },
   {
    "t": 781.9,
@@ -1788,14 +1894,16 @@
    "sound": {
     "file": "motion/pilot/audio/opening__s8.mp3",
     "len": 0.9
-   }
+   },
+   "fit": 8.2
   },
   {
    "t": 790.54,
    "len": 0.65,
    "kind": "gold",
    "p": "n",
-   "what": "gold word 「위로부터 아래까지」 of Q14a"
+   "what": "gold word 「위로부터 아래까지」 of Q14a",
+   "fit": 12
   },
   {
    "t": 816.4,
@@ -1809,7 +1917,8 @@
      "dur": 2.4,
      "prompt": "One quiet step through a torn heavy curtain onto a stone temple floor: a sandal on stone, heavy cloth brushing aside, then a soft warm swell of light"
     }
-   }
+   },
+   "fit": 9.8
   },
   {
    "t": 847.9,
@@ -1823,7 +1932,8 @@
      "dur": 2.2,
      "prompt": "A faint first glow rising in a dark rock-cut tomb: a very soft low airy swell in cool still air, almost silent"
     }
-   }
+   },
+   "fit": -8
   },
   {
    "t": 853.51,
@@ -1840,7 +1950,8 @@
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「베드로에게」 of Q130"
+   "what": "gold word 「베드로에게」 of Q130",
+   "fit": 12
   },
   {
    "t": 871.2,
@@ -1864,7 +1975,8 @@
      "dur": 1.8,
      "prompt": "A man lifting his head a little from his forearm against a rough stone wall: a quiet breath in and a wool sleeve sliding on stone, very close"
     }
-   }
+   },
+   "fit": 5.5
   },
   {
    "t": 880.2,
@@ -1876,9 +1988,9 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": 3.4
   },
   {
    "t": 908.46,
@@ -1888,7 +2000,8 @@
    "what": "LAKE2 lake-peter3d-b: the boat heels hard as the full net takes its weight (hull creak, water against the side)",
    "sound": {
     "file": "motion/films/kingdom/sound/audio/K278.mp3"
-   }
+   },
+   "fit": 4.9
   },
   {
    "t": 910.75,
@@ -1902,7 +2015,8 @@
      "dur": 1.2,
      "prompt": "A small wooden fishing boat lurching in a swell: a hard water slap against the bow and a burst of spray, a hull creak, outdoors"
     }
-   }
+   },
+   "fit": 7.4
   },
   {
    "t": 912.9,
@@ -1916,7 +2030,8 @@
      "dur": 1.2,
      "prompt": "A small wooden fishing boat lurching in a swell: a hard water slap against the bow and a burst of spray, a hull creak, outdoors"
     }
-   }
+   },
+   "fit": 4.1
   },
   {
    "t": 915.75,
@@ -1930,7 +2045,8 @@
      "dur": 1.4,
      "prompt": "A man pulling his wool cloak tight round himself on a wet fishing boat: a firm fabric rustle, water lapping the hull"
     }
-   }
+   },
+   "fit": 5.3
   },
   {
    "t": 917.93,
@@ -1951,35 +2067,40 @@
    "len": 0.7,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「숯불」 of Q117"
+   "what": "gold word 「숯불」 of Q117",
+   "fit": 12
   },
   {
    "t": 952.89,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「네가 나를 사랑하느냐」 of Q118"
+   "what": "gold word 「네가 나를 사랑하느냐」 of Q118",
+   "fit": 11.6
   },
   {
    "t": 961.27,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「주님께서 아시나이다」 of Q119"
+   "what": "gold word 「주님께서 아시나이다」 of Q119",
+   "fit": 10.4
   },
   {
    "t": 965.64,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「내 양을」 of Q120"
+   "what": "gold word 「내 양을」 of Q120",
+   "fit": 12
   },
   {
    "t": 992.85,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「너는 돌이킨 후에」 of Q132"
+   "what": "gold word 「너는 돌이킨 후에」 of Q132",
+   "fit": 7.3
   },
   {
    "t": 997.4,
@@ -1991,9 +2112,9 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": -3.5
   },
   {
    "t": 1002,
@@ -2014,7 +2135,8 @@
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「이스라엘 나라」 of Q6"
+   "what": "gold word 「이스라엘 나라」 of Q6",
+   "fit": 12
   },
   {
    "t": 1009.05,
@@ -2042,7 +2164,8 @@
      "dur": 2.2,
      "prompt": "A man in a heavy mantle raising his arm to point and lowering it on a windy hilltop: a broad mantle rustle in the wind, outdoors"
     }
-   }
+   },
+   "fit": 1.5
   },
   {
    "t": 1019.55,
@@ -2056,7 +2179,8 @@
      "dur": 1.6,
      "prompt": "A small group of men turning together on a stony hilltop: robes rustling, sandals shifting on gravel, wind"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 1022.5,
@@ -2070,7 +2194,8 @@
      "dur": 1.6,
      "prompt": "A small group of men turning together on a stony hilltop: robes rustling, sandals shifting on gravel, wind"
     }
-   }
+   },
+   "fit": 9.1
   },
   {
    "t": 1028.41,
@@ -2084,7 +2209,8 @@
      "dur": 3.3,
      "prompt": "Foley: four men in sandals turning away and walking off one after another on dry earth on a hilltop, footsteps spreading out in different directions and fading, robes swishing, outdoors, clearly audible"
     }
-   }
+   },
+   "fit": 4.1
   },
   {
    "t": 1032.65,
@@ -2098,14 +2224,16 @@
      "dur": 2.6,
      "prompt": "Twelve thin lines of light shooting out one after another a tenth of a second apart, each a soft rising glassy whoosh arcing far away, delicate and quiet"
     }
-   }
+   },
+   "fit": 9.5
   },
   {
    "t": 1033.9,
    "len": 0.7,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「땅 끝까지」 of Q6a"
+   "what": "gold word 「땅 끝까지」 of Q6a",
+   "fit": 9.2
   },
   {
    "t": 1037.27,
@@ -2117,8 +2245,7 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
+    "soft": 1
    }
   },
   {
@@ -2131,9 +2258,9 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": 2.8
   },
   {
    "t": 1041.39,
@@ -2147,7 +2274,8 @@
      "dur": 1.6,
      "prompt": "A man straightening up slowly from a bow in a linen robe outdoors: a soft cloth rustle and a breath in"
     }
-   }
+   },
+   "fit": 6.9
   },
   {
    "t": 1043.69,
@@ -2161,7 +2289,8 @@
      "dur": 2.2,
      "prompt": "A preacher raising his arms in a linen robe in the open air above a large quiet crowd: sleeves rustling, the hush of many people far below"
     }
-   }
+   },
+   "fit": 4.7
   },
   {
    "t": 1045.79,
@@ -2175,7 +2304,8 @@
      "dur": 2.2,
      "prompt": "A preacher raising his arms in a linen robe in the open air above a large quiet crowd: sleeves rustling, the hush of many people far below"
     }
-   }
+   },
+   "fit": 1.1
   },
   {
    "t": 1048.7,
@@ -2187,9 +2317,9 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": 1.3
   },
   {
    "t": 1052.51,
@@ -2199,7 +2329,8 @@
    "what": "pentecost3d: far below in the pool, the first man is laid back under the water and raised (a soft plunge, water streaming, a ring)",
    "sound": {
     "file": "motion/films/kingdom/sound/audio/K317.mp3"
-   }
+   },
+   "fit": 1.8
   },
   {
    "t": 1056.2,
@@ -2213,7 +2344,8 @@
      "dur": 1.4,
      "prompt": "Hands tearing a flat loaf of dry bread in two: a soft crusty tear and a few crumbs falling, close and quiet"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 1059.2,
@@ -2228,7 +2360,8 @@
      "prompt": "Close-miked foley: a round flat loaf of bread passed from one hand to another, a clear dry crust crackle as fingers grip it, then a wool sleeve rustle, intimate and clearly audible",
      "was": "N13"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 1063.7,
@@ -2239,7 +2372,8 @@
    "sound": {
     "file": "motion/pilot/audio/kingdom__s3.mp3",
     "len": 4.9
-   }
+   },
+   "fit": 3.1
   },
   {
    "t": 1072.5,
@@ -2249,9 +2383,9 @@
    "what": "__LampScrollEnd: penScene: the written line wakes to gold right → left (a burst where it starts, 9.3–9.6)",
    "sound": {
     "file": "motion/pilot/audio/kingdom__s2.mp3",
-    "len": 1.2,
-    "lp": 5000
-   }
+    "len": 1.2
+   },
+   "fit": 12
   },
   {
    "t": 1070.03,
@@ -2263,8 +2397,7 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
+    "soft": 1
    }
   },
   {
@@ -2277,9 +2410,9 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": 2.5
   },
   {
    "t": 1084.5,
@@ -2289,9 +2422,9 @@
    "what": "illum-world: gold leaf is laid along the frame round the miniature: a bright head runs round the band",
    "sound": {
     "file": "motion/pilot/audio/kingdom__s2.mp3",
-    "len": 3,
-    "lp": 5000
-   }
+    "len": 3
+   },
+   "fit": 12
   },
   {
    "t": 1090.05,
@@ -2306,7 +2439,8 @@
      "prompt": "Close-miked foley: a round flat loaf of bread passed from one hand to another, a clear dry crust crackle as fingers grip it, then a wool sleeve rustle, intimate and clearly audible",
      "was": "N13"
     }
-   }
+   },
+   "fit": 12
   },
   {
    "t": 1092.5,
@@ -2320,7 +2454,8 @@
      "dur": 1.2,
      "prompt": "A shooting star streaking across a still night sky: a faint high airy whoosh with a tiny glassy shimmer trailing off, very soft"
     }
-   }
+   },
+   "fit": 10.3
   },
   {
    "t": 1094.9,
@@ -2334,7 +2469,8 @@
      "dur": 1.8,
      "prompt": "An old wooden door swinging slowly open on iron hinges: a long soft creak, no slam, quiet night"
     }
-   }
+   },
+   "fit": 3.2
   },
   {
    "t": 1097.9,
@@ -2346,9 +2482,9 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
-   }
+    "soft": 1
+   },
+   "fit": 3.2
   },
   {
    "t": 1101.6,
@@ -2363,21 +2499,24 @@
      "prompt": "Foley: three or four people in long robes turning around together on a stone street at night, a clear rustle of robes and a shuffle of sandals on stone, then stillness, clearly audible",
      "was": "E05"
     }
-   }
+   },
+   "fit": 6
   },
   {
    "t": 1102.74,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「지극히 작은 자 하나에게」 of Q20"
+   "what": "gold word 「지극히 작은 자 하나에게」 of Q20",
+   "fit": 10.4
   },
   {
    "t": 1110.15,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「모든 눈물을」 of Q21"
+   "what": "gold word 「모든 눈물을」 of Q21",
+   "fit": 12
   },
   {
    "t": 1112.48,
@@ -2389,9 +2528,9 @@
     "file": "motion/pilot/audio/kingdom__s2.mp3",
     "off": 0.5,
     "len": 1.8,
-    "lp": 5000,
     "soft": 1
-   }
+   },
+   "fit": 12
   },
   {
    "t": 1120.47,
@@ -2403,8 +2542,7 @@
     "file": "motion/pilot/audio/invite__s3.mp3",
     "lead": 0.6,
     "len": 1.4,
-    "soft": 1,
-    "lp": 5000
+    "soft": 1
    }
   },
   {
@@ -2416,7 +2554,8 @@
    "sound": {
     "file": "motion/films/messiah/sound/audio/E4.mp3",
     "len": 2.2
-   }
+   },
+   "fit": 12
   },
   {
    "t": 1128.48,
@@ -2428,7 +2567,8 @@
     "file": "motion/films/messiah/sound/audio/E4.mp3",
     "off": 2,
     "len": 2.2
-   }
+   },
+   "fit": 8.4
   },
   {
    "t": 1136.94,
@@ -2438,14 +2578,16 @@
    "what": "gold-world3d: the window we go to lights (\"사람의 삶에\")",
    "sound": {
     "file": "motion/films/christ/sound/audio/S41.mp3"
-   }
+   },
+   "fit": 6.6
   },
   {
    "t": 1166.62,
    "len": 1.1,
    "kind": "gold",
    "p": "m",
-   "what": "gold word 「나라가 임하시오며」 of Q2"
+   "what": "gold word 「나라가 임하시오며」 of Q2",
+   "fit": 12
   },
   {
    "t": 1175.2,
@@ -2463,7 +2605,8 @@
    "sound": {
     "file": "motion/pilot/audio/opening__s2.mp3",
     "len": 1.1
-   }
+   },
+   "fit": 12
   }
  ],
  "note": "관리자 #182(2026-12-06): 효과음 「나」안(첫 영상 수준) · 선 긋는 소리 = 첫 영상 펜(opening__s2) · 가진 것 먼저(sfx-library.mjs), 맞는 것이 없을 때만 new. 끝 화면(E1)은 주제가가 받치므로 효과음 없음.",
@@ -3877,7 +4020,8 @@
     "lead": 0,
     "soft": 1,
     "db": -21.7
-   }
+   },
+   "fit": -8
   },
   {
    "id": "B3",
@@ -3895,7 +4039,8 @@
     "lead": 0,
     "soft": 1,
     "db": -21.7
-   }
+   },
+   "fit": 12
   },
   {
    "id": "B4",
@@ -3931,7 +4076,8 @@
     "lead": 0,
     "soft": 1,
     "db": -21.7
-   }
+   },
+   "fit": 4.3
   },
   {
    "id": "B6",
@@ -3949,7 +4095,8 @@
     "lead": 0,
     "soft": 1,
     "db": -21.7
-   }
+   },
+   "fit": 12
   },
   {
    "id": "B7",
@@ -3967,13 +4114,12 @@
     "lead": 0,
     "soft": 1,
     "db": -21.7
-   }
+   },
+   "fit": -1.9
   }
  ],
  "bus": {
-  "sfx_db": -3,
-  "sfx_lp": 6500,
-  "music_lp": 8000
+  "note": "#204 관리자 \"그리스도 때 피드백 빼자 … 날카롭게는 긁는 소리, 고음의 문제는 아니라\" — 「그리스도」 #50의 효과음 6.5 kHz·음악 8 kHz 로패스와 버스 −3 dB 없앰. 효과음 크기는 sfx-cues가 큐마다(spot −30·soft −34 LUFS) 맞춘 뒤 sfx-heard.mjs --fit이 음악+목소리 대비 들리게(item.fit) 고친다"
  },
  "time_inserts_applied": [
   {

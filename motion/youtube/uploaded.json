@@ -1395,6 +1395,22 @@
  "kingdom": {
   "review": [
    {
+    "id": "whC24a0UEW4",
+    "ori": "h",
+    "file": "kingdom-pilot-h-map.mp4",
+    "status": "unlisted",
+    "at": "2026-12-08",
+    "note": "#205 같은 시범 + 화면 아래 음악 큐·효과음 이름 표시 (pilot-reel --map)"
+   },
+   {
+    "id": "J4IBzREJRzU",
+    "ori": "h",
+    "file": "kingdom-pilot-h.mp4",
+    "status": "unlisted",
+    "at": "2026-12-08",
+    "note": "#205 효과음 첫 영상 방식 시범 — 장소 공기 4겹 + 새 행동 16개, 안 맞는 20개 끔 (표시 없는 판)"
+   },
+   {
     "id": "FR4lUSslh_A",
     "ori": "h",
     "file": "kingdom-pilot-h-map.mp4",

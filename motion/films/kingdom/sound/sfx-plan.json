@@ -100,20 +100,46 @@
    "fit": 4.2
   },
   {
+   "t": 78.6,
+   "len": 6.7,
+   "kind": "act",
+   "p": "m",
+   "ko": "빈 그물 끌어올림 — 젖은 밧줄, 그물에서 물 쏟아짐",
+   "what": "PILOT LAKE1: the empty net rises out of the lake, water streaming and dripping (two men haul it hand over hand)",
+   "sound": {
+    "new": {
+     "id": "P02",
+     "dur": 7,
+     "prompt": "Two tired fishermen hauling an empty wet net hand over hand over the wooden rail of a small boat: wet rope sliding through hands, water streaming and dripping from the mesh back into a calm lake, slow and heavy, close and clearly audible"
+    }
+   },
+   "fit": 1.3
+  },
+  {
    "t": 86.6,
    "len": 1.6,
    "kind": "act",
    "p": "m",
    "what": "LAKE1 lake-peter3d-b: the seated man (Jesus, back view) stretches his arm out toward the deep water (sleeve, robe)",
    "sound": {
-    "new": {
-     "id": "C01",
-     "dur": 2.2,
-     "prompt": "A man seated in a small wooden fishing boat stretching his arm out over the water: a slow sleeve rustle, water lapping gently at the hull"
-    }
+    "mute": "#205 작은 몸 소리(팔 뻗음 소매)"
    },
-   "fit": 5.6,
    "ko": "팔 뻗음 — 소매 스침 + 뱃전 물결"
+  },
+  {
+   "t": 92.2,
+   "len": 2.9,
+   "kind": "act",
+   "p": "m",
+   "ko": "물속 — 물고기 떼가 그물로 쏟아짐",
+   "what": "PILOT LAKE1: under the hull, silver fish pour into the net",
+   "sound": {
+    "new": {
+     "id": "P03",
+     "dur": 3,
+     "prompt": "Underwater: a sudden rushing swarm of fish pouring into a net, muffled thrashing and bubbling water, heavy and full, deep and close"
+    }
+   }
   },
   {
    "t": 95.57,
@@ -126,6 +152,23 @@
    },
    "fit": 5.7,
    "ko": "밧줄 끊김 — 툭 + 배 흔들림 + 작은 물소리"
+  },
+  {
+   "t": 96.9,
+   "len": 14.8,
+   "kind": "act",
+   "p": "m",
+   "ko": "배 위에서 퍼덕이는 물고기들",
+   "what": "PILOT LAKE1: silver fish leap and flop all over the boat",
+   "sound": {
+    "new": {
+     "id": "P04",
+     "dur": 14,
+     "prompt": "Dozens of live fish flopping and slapping on the wet wooden deck of a small fishing boat, wet slaps and small splashes, lively at first then slowly settling, close"
+    },
+    "fout": 4
+   },
+   "fit": 0.6
   },
   {
    "t": 100.69,
@@ -148,8 +191,10 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「나는 죄인이로소이다」 of Q101",
-   "fit": 12,
-   "ko": "금빛 글자 반짝임"
+   "ko": "금빛 글자 반짝임",
+   "sound": {
+    "mute": "#205 금빛 반짝임은 구간마다 한 번만"
+   }
   },
   {
    "t": 117.71,
@@ -159,6 +204,22 @@
    "what": "gold word 「사람을 취하리라」 of Q102",
    "fit": 11.7,
    "ko": "금빛 글자 반짝임"
+  },
+  {
+   "t": 121.1,
+   "len": 10.9,
+   "kind": "act",
+   "p": "m",
+   "ko": "바닷가를 걸어 떠나는 사람들 — 모래·자갈 발소리",
+   "what": "PILOT LAKE1: small figures walk away up the beach to the road",
+   "sound": {
+    "new": {
+     "id": "P06",
+     "dur": 11,
+     "prompt": "Several men in sandals walking away up a pebbly lakeshore beach, footsteps on wet sand and small gravel slowly receding, small waves breaking softly on the shore, morning, outdoors"
+    }
+   },
+   "fit": 5
   },
   {
    "t": 132,
@@ -597,7 +658,7 @@
      "prompt": "One half step forward on a dry dirt road in a leather sandal, a soft wool robe rustle, outdoors, quiet"
     }
    },
-   "fit": 4.7
+   "fit": 7.3
   },
   {
    "t": 312.08,
@@ -609,7 +670,7 @@
     "file": "motion/films/christ/sound/audio/S26.mp3",
     "len": 2.2
    },
-   "fit": 10
+   "fit": 11
   },
   {
    "t": 314.13,
@@ -662,7 +723,7 @@
      "prompt": "Foley: a man turning round quickly on a dirt road, a sharp linen cloak swish and one sandal pivoting on gravel, outdoors, clearly audible"
     }
    },
-   "fit": 7.5
+   "fit": 7.7
   },
   {
    "t": 326.92,
@@ -738,7 +799,7 @@
    "sound": {
     "file": "motion/pilot/audio/exile__s1.mp3"
    },
-   "fit": 10.1
+   "fit": 10.9
   },
   {
    "t": 360.8,
@@ -850,7 +911,7 @@
      "prompt": "A tree made of soft leather growing and branching out quickly: creaking leather stretching, soft rustles, a gentle rising swell, warm and quiet"
     }
    },
-   "fit": 11.5
+   "fit": 12
   },
   {
    "t": 399.24,
@@ -865,7 +926,7 @@
      "prompt": "Small birds flying into a tree and settling on its branches: quick soft wingbeats, light twig rustles, one or two faint chirps, quiet"
     }
    },
-   "fit": 11.9
+   "fit": 12
   },
   {
    "t": 402.45,
@@ -971,12 +1032,8 @@
    "p": "n",
    "what": "→ ZAC cut",
    "sound": {
-    "file": "motion/pilot/audio/invite__s3.mp3",
-    "lead": 0.6,
-    "len": 1.4,
-    "soft": 1
+    "mute": "#205 전환 휙 없앰"
    },
-   "fit": 3,
    "ko": "장면 전환 휙"
   },
   {
@@ -986,9 +1043,8 @@
    "p": "n",
    "what": "ZAC jericho3d: sun shafts open through the gaps in the canopy",
    "sound": {
-    "file": "motion/films/christ/sound/audio/S20.mp3"
+    "mute": "#205 햇살 반짝임 — 시장 소리로"
    },
-   "fit": 2.7,
    "ko": "햇살 — 유리 같은 반짝임"
   },
   {
@@ -998,13 +1054,8 @@
    "p": "m",
    "what": "ZAC jericho3d: Zacchaeus leans out from his limb to see (robe on bark, leaves stir)",
    "sound": {
-    "new": {
-     "id": "N11",
-     "dur": 2.2,
-     "prompt": "A man in a wool robe leaning out along a sycamore branch: rough cloth scraping on bark, leaves rustling, close and quiet"
-    }
+    "mute": "#205 작은 몸 소리"
    },
-   "fit": 5.5,
    "ko": "몸 내밂 — 옷이 나무껍질에 쓸림 + 잎"
   },
   {
@@ -1014,14 +1065,25 @@
    "p": "n",
    "what": "ZAC jericho3d: he draws back into the leaves (leaves rustle, robe on bark)",
    "sound": {
+    "mute": "#205 작은 몸 소리"
+   },
+   "ko": "몸 숨김 — 옷이 나무껍질에 쓸림 + 잎"
+  },
+  {
+   "t": 452.1,
+   "len": 2.8,
+   "kind": "act",
+   "p": "m",
+   "ko": "군중이 멈춰 서며 웅성거림이 잦아듦",
+   "what": "PILOT ZAC: the throng slows and comes to a halt, the murmur drops",
+   "sound": {
     "new": {
-     "id": "N11",
-     "dur": 2.2,
-     "prompt": "A man in a wool robe leaning out along a sycamore branch: rough cloth scraping on bark, leaves rustling, close and quiet"
+     "id": "P08",
+     "dur": 3,
+     "prompt": "A murmuring crowd on a dusty road shuffling to a stop, the chatter dying away quickly into a hush, outdoors at noon"
     }
    },
-   "fit": 3.7,
-   "ko": "몸 숨김 — 옷이 나무껍질에 쓸림 + 잎"
+   "fit": 3.4
   },
   {
    "t": 455.1,
@@ -1030,13 +1092,8 @@
    "p": "n",
    "what": "ZAC jericho3d: he lifts his head and chest to the tree — the call",
    "sound": {
-    "new": {
-     "id": "A05",
-     "dur": 2.2,
-     "prompt": "A man in a wool robe lifting his head and chest to call up into a tree outdoors: a robe rustle and a short breath drawn in, leaves faint above, quiet"
-    }
+    "mute": "#205 작은 몸 소리"
    },
-   "fit": 3.5,
    "ko": "고개 듦 — 옷 스침 + 숨 들이쉼"
   },
   {
@@ -1045,8 +1102,10 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「네 집에」 of Q18",
-   "fit": 8.4,
-   "ko": "금빛 글자 반짝임"
+   "ko": "금빛 글자 반짝임",
+   "sound": {
+    "mute": "#205 금빛 반짝임 — 군중이 멈추는 소리로"
+   }
   },
   {
    "t": 460.8,
@@ -1055,13 +1114,8 @@
    "p": "m",
    "what": "ZAC gouache-house: one of the murmurers turns his head to the door (cloth rustle)",
    "sound": {
-    "new": {
-     "id": "A06",
-     "dur": 1.6,
-     "prompt": "A man turning his head sharply toward a door in a quiet room: a short wool robe rustle on the shoulder, close"
-    }
+    "mute": "#205 작은 몸 소리"
    },
-   "fit": 3.3,
    "ko": "고개 돌림 — 옷 스침"
   },
   {
@@ -1071,14 +1125,24 @@
    "p": "n",
    "what": "ZAC gouache-house: Zacchaeus opens his arm toward the door, welcoming him in",
    "sound": {
-    "new": {
-     "id": "D03",
-     "dur": 2.2,
-     "prompt": "A man opening his arm wide in welcome toward a doorway indoors: a soft broad sweep of a rich robe sleeve, warm and quiet"
-    }
+    "mute": "#205 작은 몸 소리"
    },
-   "fit": 2.3,
    "ko": "팔 벌림 — 소매 스침"
+  },
+  {
+   "t": 463.92,
+   "len": 4,
+   "kind": "light",
+   "p": "m",
+   "ko": "문 열림 — 집 안의 환대(잔 부딪힘, 웃음)",
+   "what": "PILOT ZAC: the lamps inside come up as they go in",
+   "sound": {
+    "new": {
+     "id": "P10",
+     "dur": 5,
+     "prompt": "A heavy wooden door swinging open into a lamplit room, then warm welcoming household sounds: clay cups set down, low happy voices and soft laughter, unintelligible, intimate"
+    }
+   }
   },
   {
    "t": 464.97,
@@ -1087,13 +1151,8 @@
    "p": "m",
    "what": "ZAC gouache-house: he turns to the door, stepping",
    "sound": {
-    "new": {
-     "id": "B05",
-     "dur": 1.4,
-     "prompt": "A man turning and stepping toward a door on a packed earth floor indoors: two soft sandal steps and a robe rustle, quiet room"
-    }
+    "mute": "#205 작은 몸 소리"
    },
-   "fit": 2.5,
    "ko": "문 쪽으로 걸음 — 샌들 두 걸음"
   },
   {
@@ -1103,13 +1162,42 @@
    "p": "n",
    "what": "ZAC b1 → b2 (ZSC)",
    "sound": {
-    "file": "motion/pilot/audio/invite__s3.mp3",
-    "lead": 0.6,
-    "len": 1.4,
-    "soft": 1
+    "mute": "#205 전환 휙 없앰"
    },
-   "fit": 3.3,
    "ko": "장면 전환 휙"
+  },
+  {
+   "t": 469.65,
+   "len": 3.2,
+   "kind": "act",
+   "p": "m",
+   "ko": "자리에서 일어섬 — 나무 의자 밀림",
+   "what": "PILOT ZAC: Zacchaeus rises from his stool, a hand pushing on the table",
+   "sound": {
+    "new": {
+     "id": "P11",
+     "dur": 2.5,
+     "prompt": "A man standing up from a low wooden stool at a table: a soft dull wooden knock as the stool is pushed back on an earth floor, a robe settling, warm and quiet, not squeaky"
+    }
+   },
+   "fit": 2.9
+  },
+  {
+   "t": 474.7,
+   "len": 6.3,
+   "kind": "act",
+   "p": "m",
+   "ko": "돈주머니들을 밀어 냄 — 동전이 쏟아져 퍼짐",
+   "what": "PILOT ZAC: he pushes the purses across and coins spill on the lit wood",
+   "sound": {
+    "new": {
+     "id": "P12",
+     "dur": 6.5,
+     "prompt": "Three heavy leather coin purses pushed across a wooden table, then many silver coins spilling out, clinking and spreading across the wood and rolling to rest, bright, generous and clearly audible"
+    },
+    "lp": 0
+   },
+   "fit": 12
   },
   {
    "t": 476.51,
@@ -1117,8 +1205,10 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「절반을 가난한 자들에게」 of Q19",
-   "fit": 12,
-   "ko": "금빛 글자 반짝임"
+   "ko": "금빛 글자 반짝임",
+   "sound": {
+    "mute": "#205 금빛 반짝임 — 동전 쏟아지는 소리로"
+   }
   },
   {
    "t": 478.2,
@@ -1127,14 +1217,26 @@
    "p": "m",
    "what": "ZAC gouache-house: his hands lift back to the big purse by his side",
    "sound": {
-    "new": {
-     "id": "G01",
-     "dur": 2.2,
-     "prompt": "Hands lifting a heavy leather purse full of coins: muffled coins chinking inside the leather, a strap creak, close"
-    }
+    "mute": "#205 돈주머니 — 새 소리로"
    },
-   "fit": 12,
    "ko": "돈주머니 듦 — 가죽 속 동전"
+  },
+  {
+   "t": 479.84,
+   "len": 3.3,
+   "kind": "act",
+   "p": "m",
+   "ko": "가장 큰 돈주머니를 끌어 밀어 냄",
+   "what": "PILOT ZAC: he pushes the big purse across after the others",
+   "sound": {
+    "new": {
+     "id": "P13",
+     "dur": 3.5,
+     "prompt": "A very heavy leather purse full of coins dragged across a wooden table, the coins shifting inside with a deep heavy jingle, close"
+    },
+    "lp": 0
+   },
+   "fit": 12
   },
   {
    "t": 487.2,
@@ -1143,13 +1245,25 @@
    "p": "n",
    "what": "ZAC b3 → b4 (ZSC)",
    "sound": {
-    "file": "motion/pilot/audio/invite__s3.mp3",
-    "lead": 0.6,
-    "len": 1.4,
-    "soft": 1
+    "mute": "#205 전환 휙 없앰"
    },
-   "fit": 3.8,
    "ko": "장면 전환 휙"
+  },
+  {
+   "t": 490.65,
+   "len": 6.9,
+   "kind": "act",
+   "p": "n",
+   "ko": "수군거리던 사람들이 걸어 떠남",
+   "what": "PILOT ZAC: the four murmurers turn away and walk off, still talking",
+   "sound": {
+    "new": {
+     "id": "P14",
+     "dur": 7,
+     "prompt": "At night four men walking away down a packed-earth street in sandals, still muttering to each other in low unintelligible voices, footsteps and voices fading into the distance, crickets"
+    }
+   },
+   "fit": -3.4
   },
   {
    "t": 490.7,
@@ -1182,8 +1296,10 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「잃어버린 자를 찾아」 of Q19c",
-   "fit": 12,
-   "ko": "금빛 글자 반짝임"
+   "ko": "금빛 글자 반짝임",
+   "sound": {
+    "mute": "#205 금빛 반짝임은 구간마다 한 번만"
+   }
   },
   {
    "t": 502.4,
@@ -1818,7 +1934,7 @@
      "prompt": "A red pastel stick pressed onto thick textured paper to make one small point: a soft dry gritty tap and a short rub, very close"
     }
    },
-   "fit": 9.7
+   "fit": 10.3
   },
   {
    "t": 731.02,
@@ -2038,13 +2154,71 @@
    "p": "m",
    "what": "SHORTS → LAKE2 cut",
    "sound": {
-    "file": "motion/pilot/audio/invite__s3.mp3",
-    "lead": 0.6,
-    "len": 1.4,
-    "soft": 1
+    "mute": "#205 전환 휙 없앰"
    },
-   "fit": 3.4,
    "ko": "장면 전환 휙"
+  },
+  {
+   "t": 880.2,
+   "len": 9,
+   "kind": "act",
+   "p": "m",
+   "ko": "밤 호수 — 지친 손으로 그물 줄을 당김",
+   "what": "PILOT LAKE2: night, a man hauls the net line hand over hand",
+   "sound": {
+    "new": {
+     "id": "P15",
+     "dur": 9,
+     "prompt": "A still lake at night: a tired fisherman slowly pulling a wet net line hand over hand in a small wooden boat, water dripping and lapping softly against the hull, faint crickets from a distant shore, very quiet"
+    }
+   },
+   "fit": 6.2
+  },
+  {
+   "t": 889.25,
+   "len": 4.1,
+   "kind": "act",
+   "p": "m",
+   "ko": "또 빈 그물 — 1부와 같은 소리",
+   "what": "PILOT LAKE2: the same empty net rises out of the dark water",
+   "sound": {
+    "file": "motion/films/kingdom/sound/audio/P02.mp3",
+    "len": 4.3
+   },
+   "fit": 4.5
+  },
+  {
+   "t": 893.5,
+   "len": 7.9,
+   "kind": "light",
+   "p": "n",
+   "ko": "멀리 호숫가의 작은 불 — 먼 탁탁 소리",
+   "what": "PILOT LAKE2: far off on the misty shore a lone figure stands by a speck of fire",
+   "sound": {
+    "new": {
+     "id": "P17",
+     "dur": 8,
+     "prompt": "A small charcoal fire crackling far away across misty water at dawn, very distant and faint, soft water lapping close by, wide and quiet"
+    },
+    "lp": 0
+   },
+   "fit": 12
+  },
+  {
+   "t": 901.5,
+   "len": 5.85,
+   "kind": "act",
+   "p": "m",
+   "ko": "물속 — 물고기가 천천히 그물을 채움",
+   "what": "PILOT LAKE2: under the hull, fish pour into the net slowly until it is full",
+   "sound": {
+    "new": {
+     "id": "P18",
+     "dur": 6,
+     "prompt": "Underwater: fish swarming slowly into a net until it is full and heavy, a muffled rising rush and thrash, deep and close"
+    }
+   },
+   "fit": -1.7
   },
   {
    "t": 908.46,
@@ -2057,6 +2231,21 @@
    },
    "fit": 4.9,
    "ko": "배 기욺 — 선체 삐걱 + 물 철썩"
+  },
+  {
+   "t": 908.6,
+   "len": 7.5,
+   "kind": "act",
+   "p": "m",
+   "ko": "밧줄이 버팀 — 배가 그물에 끌려감",
+   "what": "PILOT LAKE2: the rope strains and holds, the boat dragged sideways by the net",
+   "sound": {
+    "new": {
+     "id": "P19",
+     "dur": 7.5,
+     "prompt": "A thick wet rope under heavy load giving a deep low wooden groan but holding, as a small wooden boat is dragged sideways through the water, bow wash rushing and building, strong, not squeaky"
+    }
+   }
   },
   {
    "t": 910.75,
@@ -2091,19 +2280,26 @@
    "ko": "출렁 2 — 같은 소리"
   },
   {
+   "t": 915.05,
+   "len": 0.9,
+   "kind": "act",
+   "p": "n",
+   "ko": "출렁 3 — 뱃머리 물 철썩",
+   "what": "PILOT LAKE2: surge 3, the boat lurches and spray bursts at the bow",
+   "sound": {
+    "file": "motion/films/kingdom/sound/audio/N20.mp3"
+   },
+   "fit": 8.3
+  },
+  {
    "t": 915.75,
    "len": 0.8,
    "kind": "act",
    "p": "m",
    "what": "LAKE2 lake-peter3d-b: Peter pulls his cloak round himself on the boat (cloth)",
    "sound": {
-    "new": {
-     "id": "F05",
-     "dur": 1.4,
-     "prompt": "A man pulling his wool cloak tight round himself on a wet fishing boat: a firm fabric rustle, water lapping the hull"
-    }
+    "mute": "#205 작은 몸 소리"
    },
-   "fit": 5.3,
    "ko": "겉옷 여밈 — 옷 스침"
   },
   {
@@ -2122,13 +2318,48 @@
    "ko": "물에 뛰어듦 — 큰 물소리"
   },
   {
+   "t": 918.23,
+   "len": 5.92,
+   "kind": "act",
+   "p": "m",
+   "ko": "물을 헤치며 뭍으로 달려감",
+   "what": "PILOT LAKE2: he wades ashore toward the light, a splash at every stride",
+   "sound": {
+    "new": {
+     "id": "P21",
+     "dur": 6,
+     "prompt": "A man wading fast through knee-deep lake water toward the shore, a big splash at every stride, breathing hard, eager, outdoors at dawn"
+    }
+   },
+   "fit": 3.6
+  },
+  {
+   "t": 923.7,
+   "len": 8.3,
+   "kind": "act",
+   "p": "m",
+   "ko": "숯불 — 탁탁 타는 소리, 생선 굽는 소리",
+   "what": "PILOT LAKE2: fish and bread lie on a charcoal fire, sparks rising",
+   "sound": {
+    "new": {
+     "id": "P22",
+     "dur": 9,
+     "prompt": "Close: a small charcoal fire on a lakeshore at dawn, glowing coals crackling softly, fish sizzling gently on the fire, a few sparks, small waves behind, warm and peaceful"
+    },
+    "lp": 0
+   },
+   "fit": 10.7
+  },
+  {
    "t": 925.15,
    "len": 0.7,
    "kind": "gold",
    "p": "m",
    "what": "gold word 「숯불」 of Q117",
-   "fit": 12,
-   "ko": "금빛 글자 반짝임"
+   "ko": "금빛 글자 반짝임",
+   "sound": {
+    "mute": "#205 금빛 반짝임 — 숯불 소리로"
+   }
   },
   {
    "t": 952.89,
@@ -2446,18 +2677,6 @@
    "fit": 3.1
   },
   {
-   "t": 1072.5,
-   "len": 0.9,
-   "kind": "line",
-   "p": "m",
-   "what": "__LampScrollEnd: penScene: the written line wakes to gold right → left (a burst where it starts, 9.3–9.6)",
-   "sound": {
-    "file": "motion/pilot/audio/kingdom__s2.mp3",
-    "len": 1.2
-   },
-   "fit": 12
-  },
-  {
    "t": 1070.03,
    "len": 0.3,
    "kind": "flash",
@@ -2470,6 +2689,18 @@
     "soft": 1
    },
    "ko": "장면 전환 휙"
+  },
+  {
+   "t": 1072.5,
+   "len": 0.9,
+   "kind": "line",
+   "p": "m",
+   "what": "__LampScrollEnd: penScene: the written line wakes to gold right → left (a burst where it starts, 9.3–9.6)",
+   "sound": {
+    "file": "motion/pilot/audio/kingdom__s2.mp3",
+    "len": 1.2
+   },
+   "fit": 12
   },
   {
    "t": 1077.7,
@@ -2573,7 +2804,7 @@
      "was": "E05"
     }
    },
-   "fit": 6
+   "fit": 3
   },
   {
    "t": 1102.74,
@@ -4063,6 +4294,326 @@
     "peak": -26.9,
     "onset": 0.07
    }
+  },
+  "P01": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -35.8,
+    "hf": -9.2,
+    "peak": -13.3,
+    "onset": 0
+   },
+   "b": {
+    "I": -37.3,
+    "hf": -17.7,
+    "peak": -9.7,
+    "onset": 0
+   }
+  },
+  "P02": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -20.2,
+    "hf": -4.7,
+    "peak": -0.7,
+    "onset": 0
+   },
+   "b": {
+    "I": -25.7,
+    "hf": -3.5,
+    "peak": -0.7,
+    "onset": 0
+   }
+  },
+  "P03": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -26.4,
+    "hf": -31,
+    "peak": -3.4,
+    "onset": 0
+   },
+   "b": {
+    "I": -19.9,
+    "hf": -30.6,
+    "peak": -0.4,
+    "onset": 0
+   }
+  },
+  "P04": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -34.7,
+    "hf": -6.6,
+    "peak": -7.3,
+    "onset": 0
+   },
+   "b": {
+    "I": -24.5,
+    "hf": -13.1,
+    "peak": -0.8,
+    "onset": 0.09
+   }
+  },
+  "P05": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -36.3,
+    "hf": -18.7,
+    "peak": -15,
+    "onset": 0
+   },
+   "b": {
+    "I": -40.9,
+    "hf": -21.4,
+    "peak": -13.8,
+    "onset": 0
+   }
+  },
+  "P06": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -23.1,
+    "hf": -8.4,
+    "peak": -0.5,
+    "onset": 0.33
+   },
+   "b": {
+    "I": -26.5,
+    "hf": -6.1,
+    "peak": -2.8,
+    "onset": 0
+   }
+  },
+  "P07": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -31.1,
+    "hf": -10.3,
+    "peak": -8.9,
+    "onset": 0
+   },
+   "b": {
+    "I": -29.8,
+    "hf": -7.3,
+    "peak": -3.4,
+    "onset": 0
+   }
+  },
+  "P08": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -19.8,
+    "hf": -12.5,
+    "peak": -3,
+    "onset": 0
+   },
+   "b": {
+    "I": -17.8,
+    "hf": -11.3,
+    "peak": -0.2,
+    "onset": 0
+   }
+  },
+  "P09": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -53.6,
+    "hf": -10.4,
+    "peak": -35.6,
+    "onset": 6.83
+   },
+   "b": {
+    "I": -34.7,
+    "hf": -8.4,
+    "peak": -10,
+    "onset": 0
+   }
+  },
+  "P10": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -22.9,
+    "hf": -21.2,
+    "peak": -2.7,
+    "onset": 0.25
+   },
+   "b": {
+    "I": -20,
+    "hf": -24.8,
+    "peak": -0.1,
+    "onset": 0.59
+   }
+  },
+  "P11": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -33,
+    "hf": -37,
+    "peak": -12.7,
+    "onset": 0.1
+   },
+   "b": {
+    "I": -24.7,
+    "hf": -34,
+    "peak": -3,
+    "onset": 0.33
+   }
+  },
+  "P12": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -19.7,
+    "hf": -0.3,
+    "peak": -2.3,
+    "onset": 0.27
+   },
+   "b": {
+    "I": -20.9,
+    "hf": -0.3,
+    "peak": -2.2,
+    "onset": 0
+   }
+  },
+  "P13": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -17.9,
+    "hf": -0.3,
+    "peak": -2.2,
+    "onset": 0
+   },
+   "b": {
+    "I": -15.1,
+    "hf": -0.3,
+    "peak": -2,
+    "onset": 0
+   }
+  },
+  "P14": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -45.8,
+    "hf": -15.3,
+    "peak": -18.1,
+    "onset": 0
+   },
+   "b": {
+    "I": -46,
+    "hf": -21.8,
+    "peak": -21.2,
+    "onset": 0
+   }
+  },
+  "P15": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -43.9,
+    "hf": -0.7,
+    "peak": -19,
+    "onset": 0.75
+   },
+   "b": {
+    "I": -46.6,
+    "hf": -0.3,
+    "peak": -18.8,
+    "onset": 1.56
+   }
+  },
+  "P17": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -44.8,
+    "hf": -2.4,
+    "peak": -9.7,
+    "onset": 0.6
+   },
+   "b": {
+    "I": -44.4,
+    "hf": -2.9,
+    "peak": -8.5,
+    "onset": 0.14
+   }
+  },
+  "P18": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -20.8,
+    "hf": -46.3,
+    "peak": -1.7,
+    "onset": 0.07
+   },
+   "b": {
+    "I": -29.4,
+    "hf": -38.3,
+    "peak": -10.6,
+    "onset": 0.19
+   }
+  },
+  "P19": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -22.4,
+    "hf": -7,
+    "peak": -0.2,
+    "onset": 0
+   },
+   "b": {
+    "I": -20.1,
+    "hf": -8.1,
+    "peak": -1,
+    "onset": 0
+   }
+  },
+  "P21": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -15.3,
+    "hf": -8.4,
+    "peak": 0.5,
+    "onset": 0
+   },
+   "b": {
+    "I": -18.5,
+    "hf": -6.1,
+    "peak": 0.2,
+    "onset": 0
+   }
+  },
+  "P22": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -25.2,
+    "hf": -0.8,
+    "peak": -4,
+    "onset": 0.51
+   },
+   "b": {
+    "I": -32.2,
+    "hf": -1.2,
+    "peak": -3.1,
+    "onset": 0
+   }
   }
  },
  "beds": [
@@ -4108,14 +4659,7 @@
    "p": "n",
    "what": "K03b 두 테이크 다 22–23.5 s(118.9–120.4)에 −70 dB 밑으로 꺼짐 + 해설 쉼 → 완전 무음 −47 dB, 낮은 공기 −45 dB 바닥(rule sound-soft-warm)",
    "sound": {
-    "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
-    "off": 3,
-    "len": 2.6,
-    "fin": 0.4,
-    "fout": 0.5,
-    "lead": 0,
-    "soft": 1,
-    "db": -21.7
+    "mute": "#205 v2 음악 빈자리용 — 새 음악 A2에는 필요 없음"
    },
    "fit": 12,
    "ko": "낮은 공기 바닥 (음악 빈자리용)"
@@ -4194,6 +4738,85 @@
     "db": -21.7
    },
    "fit": -1.9
+  },
+  {
+   "id": "P01",
+   "t": 77.6,
+   "len": 18,
+   "kind": "bed",
+   "p": "n",
+   "ko": "새벽 호수의 공기 — 뱃전 물결, 먼 갈매기",
+   "what": "PILOT LAKE1 place: still lake at grey dawn",
+   "sound": {
+    "new": {
+     "id": "P01",
+     "dur": 19,
+     "prompt": "Ambience: a still lake at grey dawn, small soft waves lapping against the hull of a wooden fishing boat, an occasional gentle wood creak, a few distant gulls, wide and calm"
+    },
+    "soft": 1,
+    "fin": 1.5,
+    "fout": 1
+   },
+   "fit": -0.2
+  },
+  {
+   "id": "P05",
+   "t": 104,
+   "len": 23,
+   "kind": "bed",
+   "p": "n",
+   "ko": "해 뜬 호수 — 밝아진 물결, 가까운 갈매기",
+   "what": "PILOT LAKE1 place: the lake after sunrise",
+   "sound": {
+    "new": {
+     "id": "P05",
+     "dur": 22,
+     "prompt": "Ambience: a lake just after sunrise, gentle water lapping on a pebble shore and against wooden boats, gulls calling nearer, a light morning breeze, bright and open"
+    },
+    "soft": 1,
+    "fin": 2,
+    "fout": 2
+   },
+   "fit": -3.4
+  },
+  {
+   "id": "P07",
+   "t": 435.4,
+   "len": 17,
+   "kind": "bed",
+   "p": "n",
+   "ko": "한낮 시장 거리 — 군중, 발소리, 큰 나무 잎",
+   "what": "PILOT ZAC place: busy town street at noon",
+   "sound": {
+    "new": {
+     "id": "P07",
+     "dur": 17,
+     "prompt": "Ambience: a busy Middle Eastern town street at noon, a crowd murmuring and walking on dusty ground, sandals shuffling, distant voices calling, a donkey far off, leaves rustling in a big tree overhead, warm and lively, unintelligible voices"
+    },
+    "soft": 1,
+    "fin": 0.8,
+    "fout": 0.4
+   },
+   "fit": 4.8
+  },
+  {
+   "id": "P09",
+   "t": 459.8,
+   "len": 9.5,
+   "kind": "bed",
+   "p": "n",
+   "ko": "밤 거리 — 수군거림, 귀뚜라미, 먼 개 짖음",
+   "what": "PILOT ZAC place: night street, the murmurers whisper",
+   "sound": {
+    "new": {
+     "id": "P09",
+     "dur": 9.5,
+     "prompt": "Ambience: a night street outside a house, a few men muttering and whispering disapprovingly in low unintelligible voices, crickets, a dog barking far away, cool and quiet"
+    },
+    "soft": 1,
+    "fin": 0.3,
+    "fout": 1
+   }
   }
  ],
  "bus": {

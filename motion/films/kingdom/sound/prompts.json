@@ -4579,7 +4579,8 @@
     "enn5JHw3pVwlifjwi0Ct",
     "9LwLgFA1Hm3GTQ6eCrSM",
     "jZcYl5aHH67lOT1d8YlD"
-   ]
+   ],
+   "name": "W1"
   },
   {
    "use": "toolu_01UQJtWFcfmpHxqBpoCCEY1H",
@@ -4604,7 +4605,8 @@
     "iLBF7bdDiuPHoQfpnjJ3",
     "50rCvuoRuFfd0PYtSL5C",
     "xYPgJkAE77vPdROBwphD"
-   ]
+   ],
+   "name": "K04"
   },
   {
    "use": "toolu_01NqRXnsYBEipQjT4fF2T2MD",
@@ -5722,6 +5724,386 @@
     "eAfP3S12OkeAJpKjYjdB"
    ],
    "name": "C3"
+  },
+  {
+   "use": "toolu_013vB14bpnR46VFvfqCbosrM",
+   "time": "2026-12-08T14:20:22.237Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P01",
+   "prompt": "Ambience: a still lake at grey dawn, small soft waves lapping against the hull of a wooden fishing boat, an occasional gentle wood creak, a few distant gulls, wide and calm",
+   "params": {
+    "duration_seconds": 19
+   },
+   "why": "",
+   "node": "VGfmnInSj8V9m15pQooi",
+   "sessions": [
+    "vXZYqWLGa9lKLUtoWsF4",
+    "1RAZPRpVCjGtv5PqCjyp"
+   ],
+   "name": "P01"
+  },
+  {
+   "use": "toolu_01GFL55NdhJzXCjF9HfYtHSv",
+   "time": "2026-12-08T14:20:24.188Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P02",
+   "prompt": "Two tired fishermen hauling an empty wet net hand over hand over the wooden rail of a small boat: wet rope sliding through hands, water streaming and dripping from the mesh back into a calm lake, slow and heavy, close and clearly audible",
+   "params": {
+    "duration_seconds": 7
+   },
+   "why": "",
+   "node": "yBNRmrspNX4V6k8Eon8T",
+   "sessions": [
+    "TBIDI9j4ze2ifNPPdhQA",
+    "N3kvGbq6pgaBcJsczWwr"
+   ],
+   "name": "P02"
+  },
+  {
+   "use": "toolu_01Fjnsf3tRWtnUtJFjjHdWaN",
+   "time": "2026-12-08T14:20:26.041Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P03",
+   "prompt": "Underwater: a sudden rushing swarm of fish pouring into a net, muffled thrashing and bubbling water, heavy and full, deep and close",
+   "params": {
+    "duration_seconds": 3
+   },
+   "why": "",
+   "node": "Q2TvdZIBxNJD5NyTdRdl",
+   "sessions": [
+    "BkpLodR5egD04zrUHR4s",
+    "AwnPUaRCLDaeSd5JYHy9"
+   ],
+   "name": "P03"
+  },
+  {
+   "use": "toolu_01KBcaw6rZTsuLFdTUEbDyLu",
+   "time": "2026-12-08T14:20:27.940Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P04",
+   "prompt": "Dozens of live fish flopping and slapping on the wet wooden deck of a small fishing boat, wet slaps and small splashes, lively at first then slowly settling, close",
+   "params": {
+    "duration_seconds": 14
+   },
+   "why": "",
+   "node": "DHhbhMKZrsBZD4QAC2Wt",
+   "sessions": [
+    "BvMlehNijZk5Irn3Ygwq",
+    "6a1zWlgejCPz6Cx9ycxR"
+   ],
+   "name": "P04"
+  },
+  {
+   "use": "toolu_016LQkxWCnF5zzyDU51nP82m",
+   "time": "2026-12-08T14:20:29.839Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P05",
+   "prompt": "Ambience: a lake just after sunrise, gentle water lapping on a pebble shore and against wooden boats, gulls calling nearer, a light morning breeze, bright and open",
+   "params": {
+    "duration_seconds": 22
+   },
+   "why": "",
+   "node": "7KNaW842tNVbeu6gtCAg",
+   "sessions": [
+    "ASngEjLvlw4HbN0c3AGR",
+    "bT1sCh6OoKdo4EaxDK2F"
+   ],
+   "name": "P05"
+  },
+  {
+   "use": "toolu_01P1JFSqbrPhV8CaScHicx5A",
+   "time": "2026-12-08T14:20:31.690Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P06",
+   "prompt": "Several men in sandals walking away up a pebbly lakeshore beach, footsteps on wet sand and small gravel slowly receding, small waves breaking softly on the shore, morning, outdoors",
+   "params": {
+    "duration_seconds": 11
+   },
+   "why": "",
+   "node": "J9bPyeeoLnA4VQBHloC2",
+   "sessions": [
+    "Rcc9CfzJd9s9EnWpltXT",
+    "Amcv9dFwazYJehGurFJn"
+   ],
+   "name": "P06"
+  },
+  {
+   "use": "toolu_016MYM8skTRLoy5idCZLUMfa",
+   "time": "2026-12-08T14:20:33.839Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P07",
+   "prompt": "Ambience: a busy Middle Eastern town street at noon, a crowd murmuring and walking on dusty ground, sandals shuffling, distant voices calling, a donkey far off, leaves rustling in a big tree overhead, warm and lively, unintelligible voices",
+   "params": {
+    "duration_seconds": 17
+   },
+   "why": "",
+   "node": "vbkZal4vhVraf0l2U3Cp",
+   "sessions": [
+    "ufnrs33zg04Wi9qRyZ3T",
+    "jTBPdkQivcDVFKOAXBMP"
+   ],
+   "name": "P07"
+  },
+  {
+   "use": "toolu_013X2Kz6yPrJbk7pjVbmjJ86",
+   "time": "2026-12-08T14:20:35.592Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P08",
+   "prompt": "A murmuring crowd on a dusty road shuffling to a stop, the chatter dying away quickly into a hush, outdoors at noon",
+   "params": {
+    "duration_seconds": 3
+   },
+   "why": "",
+   "node": "jjHR2eblvb2TeISlUr9o",
+   "sessions": [
+    "Ic92eDXpvSmviGBuOCdG",
+    "QXYgn8qnhpH36Syy8T7R"
+   ],
+   "name": "P08"
+  },
+  {
+   "use": "toolu_017ER7Wn8zy6HBcWhP1MMyYr",
+   "time": "2026-12-08T14:20:37.540Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P09",
+   "prompt": "Ambience: a night street outside a house, a few men muttering and whispering disapprovingly in low unintelligible voices, crickets, a dog barking far away, cool and quiet",
+   "params": {
+    "duration_seconds": 9.5
+   },
+   "why": "",
+   "node": "Z9XSZCNZt8T8keEIwJ0Z",
+   "sessions": [
+    "Sje0OZVSi9bYZJ2dNsas",
+    "o9QFFUqvV3WEHOax3DaH"
+   ],
+   "name": "P09"
+  },
+  {
+   "use": "toolu_01JshBgdXthZPWsETt1M8jvh",
+   "time": "2026-12-08T14:20:39.192Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P10",
+   "prompt": "A heavy wooden door swinging open into a lamplit room, then warm welcoming household sounds: clay cups set down, low happy voices and soft laughter, unintelligible, intimate",
+   "params": {
+    "duration_seconds": 5
+   },
+   "why": "",
+   "node": "voLo0RgoDloMo5XbOs5b",
+   "sessions": [
+    "SW0kWJ3ihWp6BJ7ZC9ku",
+    "ZvzyyrOsHKuyB7cu3dX9"
+   ],
+   "name": "P10"
+  },
+  {
+   "use": "toolu_019P7Xj4GmA8F9xW1W4Xrbd4",
+   "time": "2026-12-08T14:20:54.022Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P11",
+   "prompt": "A man standing up from a low wooden stool at a table: a soft dull wooden knock as the stool is pushed back on an earth floor, a robe settling, warm and quiet, not squeaky",
+   "params": {
+    "duration_seconds": 2.5
+   },
+   "why": "",
+   "node": "3gVtTnI1GAYXZbhhVMoP",
+   "sessions": [
+    "wwG850Z0ZvQdrOViXJNS",
+    "Y6rC8f2Wi6uzKKTWIrul"
+   ],
+   "name": "P11"
+  },
+  {
+   "use": "toolu_01Eyzqt8YYPY7D94VM1H6Chc",
+   "time": "2026-12-08T14:20:55.920Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P12",
+   "prompt": "Three heavy leather coin purses pushed across a wooden table, then many silver coins spilling out, clinking and spreading across the wood and rolling to rest, bright, generous and clearly audible",
+   "params": {
+    "duration_seconds": 6.5
+   },
+   "why": "",
+   "node": "ObJ7ypKr8gAh3RIYc06w",
+   "sessions": [
+    "VXTTgbLOSgbJQdDVRjsH",
+    "yxE2D9unFjaV07eyQGBG"
+   ],
+   "name": "P12"
+  },
+  {
+   "use": "toolu_018jJiwfpYvqJiWQgVwtD7LN",
+   "time": "2026-12-08T14:20:57.770Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P13",
+   "prompt": "A very heavy leather purse full of coins dragged across a wooden table, the coins shifting inside with a deep heavy jingle, close",
+   "params": {
+    "duration_seconds": 3.5
+   },
+   "why": "",
+   "node": "LIlJZBLCnlqWQWeyAVIb",
+   "sessions": [
+    "AtVNudTbODXcaaRkjrAU",
+    "JPOnCykKtXqtZEnFmFbO"
+   ],
+   "name": "P13"
+  },
+  {
+   "use": "toolu_018JC4W8m3Gz7yk93dRvENQJ",
+   "time": "2026-12-08T14:20:59.619Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P14",
+   "prompt": "At night four men walking away down a packed-earth street in sandals, still muttering to each other in low unintelligible voices, footsteps and voices fading into the distance, crickets",
+   "params": {
+    "duration_seconds": 7
+   },
+   "why": "",
+   "node": "2nm0JdM7SfJ6DNPZSAo9",
+   "sessions": [
+    "VuqWTIyirPcJWERB3DFO",
+    "GrU9UKZ4EGj8rL7vEHXH"
+   ],
+   "name": "P14"
+  },
+  {
+   "use": "toolu_01Uzh7F1b6iVYrayZJKKUuRQ",
+   "time": "2026-12-08T14:21:01.619Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P15",
+   "prompt": "A still lake at night: a tired fisherman slowly pulling a wet net line hand over hand in a small wooden boat, water dripping and lapping softly against the hull, faint crickets from a distant shore, very quiet",
+   "params": {
+    "duration_seconds": 9
+   },
+   "why": "",
+   "node": "8xb9gMrUJBMwuczROJA9",
+   "sessions": [
+    "BD7v8iGZfQvsL1uy4zjr",
+    "V7cCpHumcToUfPdmtKAa"
+   ],
+   "name": "P15"
+  },
+  {
+   "use": "toolu_01SG6cGaoRk5R3gTuVEaZcpy",
+   "time": "2026-12-08T14:21:03.418Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P17",
+   "prompt": "A small charcoal fire crackling far away across misty water at dawn, very distant and faint, soft water lapping close by, wide and quiet",
+   "params": {
+    "duration_seconds": 8
+   },
+   "why": "",
+   "node": "FHHRs74Uq82Pltsr5i9H",
+   "sessions": [
+    "noe9CVqCaiFFjuCtNOC2",
+    "skjexHCAixctZX5Cc9Qb"
+   ],
+   "name": "P17"
+  },
+  {
+   "use": "toolu_01Q9mBfNdn2br1vdmQiMMG1n",
+   "time": "2026-12-08T14:21:05.268Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P18",
+   "prompt": "Underwater: fish swarming slowly into a net until it is full and heavy, a muffled rising rush and thrash, deep and close",
+   "params": {
+    "duration_seconds": 6
+   },
+   "why": "",
+   "node": "onq5VOKvDMsw79LTKsjV",
+   "sessions": [
+    "IoA2Hhtrphru4XVfM8kP",
+    "FVDUmBxFc4LhwZwKxv8b"
+   ],
+   "name": "P18"
+  },
+  {
+   "use": "toolu_01S6UahWyGLGv7GSvVttCnv8",
+   "time": "2026-12-08T14:21:07.268Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P19",
+   "prompt": "A thick wet rope under heavy load giving a deep low wooden groan but holding, as a small wooden boat is dragged sideways through the water, bow wash rushing and building, strong, not squeaky",
+   "params": {
+    "duration_seconds": 7.5
+   },
+   "why": "",
+   "node": "oQzk7o0aoVt0F4ZuGYEa",
+   "sessions": [
+    "EMnKq0RrrgtXyfXJDmVC",
+    "ABDEuzCUtPYHNwJpdQpl"
+   ],
+   "name": "P19"
+  },
+  {
+   "use": "toolu_014Uybbde5ZfGF7FeaeX7oRA",
+   "time": "2026-12-08T14:21:09.168Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P21",
+   "prompt": "A man wading fast through knee-deep lake water toward the shore, a big splash at every stride, breathing hard, eager, outdoors at dawn",
+   "params": {
+    "duration_seconds": 6
+   },
+   "why": "",
+   "node": "WP74aKfKpz66Scssu5Yv",
+   "sessions": [
+    "efYQgjsPRlhkFIv8Drrv",
+    "WC5WILEjgJwajaYjfcYT"
+   ],
+   "name": "P21"
+  },
+  {
+   "use": "toolu_018CPGuh2Qhu5gBZGfffogD9",
+   "time": "2026-12-08T14:21:10.872Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "P22",
+   "prompt": "Close: a small charcoal fire on a lakeshore at dawn, glowing coals crackling softly, fish sizzling gently on the fire, a few sparks, small waves behind, warm and peaceful",
+   "params": {
+    "duration_seconds": 9
+   },
+   "why": "",
+   "node": "U0li9WrA0jhzaFOuNDJn",
+   "sessions": [
+    "Np9KPq37eNTfWQxbk6GS",
+    "WRULp1UeBEQ5grvj7REL"
+   ],
+   "name": "P22"
   }
  ],
  "title": "「kingdom」",

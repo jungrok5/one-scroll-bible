@@ -9,7 +9,7 @@
 //        its numbers; id=a|b on the command line overrides — the owner's ear wins)
 //   node motion/films/sfx-cues.mjs build <film>     → cues.json sfx: every chosen action that has a sound
 // sfx-plan.json  { target: { spot: LUFS, soft: LUFS }, rotate: { gold: [file…], cut: [file…], … }, items: [ { t, len, kind, what, p,
-//   sound: { file | new: { id, prompt, dur } , off?, len?, soft?, db?, lp?, lead? } } ] } — a kind listed in rotate gets its files
+//   sound: { file | new: { id, prompt, dur } , off?, len?, soft?, db?, lp?, lead? } | { mute: "why" } } ] } — a kind listed in rotate gets its files
 //   ("path" or { file, lp, … }) in turn
 //   when the item has no sound of its own. Level: db = target − the LUFS of the part of the file used (soft → target.soft), but never
 //   so loud that its sample peak passes target.peak (−12 dBFS; soft −16). beds: [{ id, t, len, what, sound }] — sounds no action asks
@@ -91,15 +91,16 @@ if (cmd === 'build') {
       if (lost.length) console.log(`${lost.length} item(s) match no action now — select again or move by hand:\n  ` + lost.join('\n  ')); } }
   const C = json(join(S, 'cues.json')), sfx = [], miss = [];
   // beds: sounds that no action asks for — low air under a hole in the music etc. (same shape as items, kept by select)
-  [...P.items, ...(P.beds || []).map(b => ({ ...b, bed: true }))].forEach((x, i) => { const s = soundOf(x); if (!s) return; const f = fileOf(s); if (!existsSync(f)) { miss.push(s.new?.id || s.file); return; }
+  [...P.items, ...(P.beds || []).map(b => ({ ...b, bed: true }))].forEach((x, i) => { const s = soundOf(x); if (!s || s.mute) return; const f = fileOf(s); if (!existsSync(f)) { miss.push(s.new?.id || s.file); return; }
     const len = r2(s.len ?? Math.max(.6, Math.min(x.len + .8, (s.new?.dur ?? 30)))), { I: L, peak: Pk } = lufs(f, s.off, len), soft = s.soft || x.p === 'n';
     const target = soft ? P.target.soft : P.target.spot, db0 = s.db ?? r2(Math.max(-30, Math.min(12, target - L, (soft ? SOFTPEAK : PEAK) - Pk)));
     // x.fit (dB) = what sfx-heard.mjs --fit found the effect needs to be heard over music + voice at that moment (「kingdom」 #202),
     // never past target.fit_peak (−3 dBFS sample peak before the master loudness)
     const db = x.fit ? r2(Math.min(db0 + x.fit, (P.target.fit_peak ?? -3) - Pk)) : db0;
-    // a new take that measured hissy (energy above 5 kHz within 3 dB of the whole) gets lp 6 kHz unless the plan says otherwise (rule sound-soft-warm)
+    // a new take that measured hissy (energy above 5 kHz within 3 dB of the whole) gets lp 6 kHz unless the plan says otherwise (rule sound-soft-warm);
+    // lp: 0 = never — sounds whose brightness IS the action (coins clinking, crackling coals) lose themselves under a 6 kHz lowpass (「kingdom」 #205)
     const pk = P.picks?.[(s.new?.id) || f.replace(/\\/g, '/').split('/').pop().replace(/(-[ab])?\.mp3$/, '')], hf = pk?.[pk.take]?.hf;
-    if (!s.lp && hf > -3) s.lp = 6000;
+    if (s.lp === undefined && hf > -3) s.lp = 6000;
     sfx.push({ id: x.bed ? x.id : `X${String(i).padStart(3, '0')}`, ...(s.file ? { file: s.file } : { file: `motion/films/${film}/sound/audio/${s.new.id}.mp3` }),
       at: r2(Math.max(0, x.t - (s.lead ?? .05))), ...(s.off ? { off: s.off } : {}), len, fin: s.fin ?? .03, fout: s.fout ?? Math.min(.6, len / 3), db, ...(s.lp ? { lp: s.lp } : {}), what: x.what.slice(0, 80), ...(x.ko ? { ko: x.ko } : {}) }); });
   // the effects bus lives in the plan too (sfx-plan.json bus: { sfx_db, sfx_lp, … }), so theme-cues.mjs rewriting cues.json cannot lose it

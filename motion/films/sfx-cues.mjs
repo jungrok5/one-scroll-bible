@@ -101,7 +101,7 @@ if (cmd === 'build') {
     const pk = P.picks?.[(s.new?.id) || f.replace(/\\/g, '/').split('/').pop().replace(/(-[ab])?\.mp3$/, '')], hf = pk?.[pk.take]?.hf;
     if (!s.lp && hf > -3) s.lp = 6000;
     sfx.push({ id: x.bed ? x.id : `X${String(i).padStart(3, '0')}`, ...(s.file ? { file: s.file } : { file: `motion/films/${film}/sound/audio/${s.new.id}.mp3` }),
-      at: r2(Math.max(0, x.t - (s.lead ?? .05))), ...(s.off ? { off: s.off } : {}), len, fin: s.fin ?? .03, fout: s.fout ?? Math.min(.6, len / 3), db, ...(s.lp ? { lp: s.lp } : {}), what: x.what.slice(0, 80) }); });
+      at: r2(Math.max(0, x.t - (s.lead ?? .05))), ...(s.off ? { off: s.off } : {}), len, fin: s.fin ?? .03, fout: s.fout ?? Math.min(.6, len / 3), db, ...(s.lp ? { lp: s.lp } : {}), what: x.what.slice(0, 80), ...(x.ko ? { ko: x.ko } : {}) }); });
   // the effects bus lives in the plan too (sfx-plan.json bus: { sfx_db, sfx_lp, … }), so theme-cues.mjs rewriting cues.json cannot lose it
   C.sfx = sfx; if (P.bus) C.bus = { ...C.bus, ...P.bus }; writeFileSync(join(S, 'cues.json'), JSON.stringify(C, null, 1) + '\n');
   console.log(`→ cues.json sfx: ${sfx.length} (${(sfx.length / (C.dur / 60)).toFixed(1)}/min)${miss.length ? ` · missing files: ${[...new Set(miss)].join(' ')}` : ''}`);

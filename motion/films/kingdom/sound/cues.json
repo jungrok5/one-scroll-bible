@@ -801,7 +801,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「하나님의 나라」 of Q1"
+   "what": "gold word 「하나님의 나라」 of Q1",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X002",
@@ -811,7 +812,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -19.3,
-   "what": "→ P1W cut"
+   "what": "→ P1W cut",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X003",
@@ -841,7 +843,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -15.8,
-   "what": "→ P1 cut"
+   "what": "→ P1 cut",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X006",
@@ -861,7 +864,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -8.9,
-   "what": "LAKE1 lake-peter3d-b: the seated man (Jesus, back view) stretches his arm out to"
+   "what": "LAKE1 lake-peter3d-b: the seated man (Jesus, back view) stretches his arm out to",
+   "ko": "팔 뻗음 — 소매 스침 + 뱃전 물결"
   },
   {
    "id": "X008",
@@ -871,7 +875,8 @@
    "fin": 0.03,
    "fout": 0.3666666666666667,
    "db": -6.8,
-   "what": "LAKE1 lake-peter3d-b: the rope parts with a snap; the two men jerk back (rope sn"
+   "what": "LAKE1 lake-peter3d-b: the rope parts with a snap; the two men jerk back (rope sn",
+   "ko": "밧줄 끊김 — 툭 + 배 흔들림 + 작은 물소리"
   },
   {
    "id": "X009",
@@ -881,7 +886,8 @@
    "fin": 0.03,
    "fout": 0.5,
    "db": -1.6,
-   "what": "LAKE1 lake-peter3d-b: Peter drops to his knees on the deck before the seated man"
+   "what": "LAKE1 lake-peter3d-b: Peter drops to his knees on the deck before the seated man",
+   "ko": "무릎 꿇음 — 젖은 갑판에 무릎 두 번"
   },
   {
    "id": "X010",
@@ -891,7 +897,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「나는 죄인이로소이다」 of Q101"
+   "what": "gold word 「나는 죄인이로소이다」 of Q101",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X011",
@@ -901,7 +908,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.9,
-   "what": "gold word 「사람을 취하리라」 of Q102"
+   "what": "gold word 「사람을 취하리라」 of Q102",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X012",
@@ -911,7 +919,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -19.3,
-   "what": "LAKE1 → P2 cut"
+   "what": "LAKE1 → P2 cut",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X013",
@@ -982,7 +991,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -19.3,
-   "what": "SHORTS short-scenes: room: cut from the empty bed to her walking into the doorwa"
+   "what": "SHORTS short-scenes: room: cut from the empty bed to her walking into the doorwa",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X020",
@@ -992,7 +1002,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「맹인이 보며」 of Q41"
+   "what": "gold word 「맹인이 보며」 of Q41",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X021",
@@ -1054,7 +1065,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「네 죄 사함」 of Q42"
+   "what": "gold word 「네 죄 사함」 of Q42",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X027",
@@ -1064,7 +1076,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -15.5,
-   "what": "→ P2 cut"
+   "what": "→ P2 cut",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X028",
@@ -1074,7 +1087,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「죄인을 영접하고」 of Q43"
+   "what": "gold word 「죄인을 영접하고」 of Q43",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X029",
@@ -1084,7 +1098,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -20.2,
-   "what": "→ P3A cut"
+   "what": "→ P3A cut",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X030",
@@ -1136,7 +1151,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -16.1,
-   "what": "big change in the render (scene score ≥ 0.25)"
+   "what": "big change in the render (scene score ≥ 0.25)",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X035",
@@ -1199,7 +1215,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「주는 그리스도시요」 of Q105"
+   "what": "gold word 「주는 그리스도시요」 of Q105",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X041",
@@ -1291,7 +1308,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「그리 마옵소서」 of Q106"
+   "what": "gold word 「그리 마옵소서」 of Q106",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X050",
@@ -1311,7 +1329,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -15.7,
-   "what": "CAES → WOOD cut"
+   "what": "CAES → WOOD cut",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X052",
@@ -1362,7 +1381,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -21.1,
-   "what": "WOOD → P4A cut"
+   "what": "WOOD → P4A cut",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X057",
@@ -1372,7 +1392,8 @@
    "fin": 0.03,
    "fout": 0.39999999999999997,
    "db": -18.5,
-   "what": "dawn-wall3d: the clouds part on a light; rays break through the gap"
+   "what": "dawn-wall3d: the clouds part on a light; rays break through the gap",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X058",
@@ -1392,7 +1413,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「겨자씨 한 알」 of Q7"
+   "what": "gold word 「겨자씨 한 알」 of Q7",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X060",
@@ -1454,7 +1476,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -15.8,
-   "what": "→ PASTEL cut"
+   "what": "→ PASTEL cut",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X066",
@@ -1484,7 +1507,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「어린 아이와 같이」 of Q10"
+   "what": "gold word 「어린 아이와 같이」 of Q10",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X069",
@@ -1514,7 +1538,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -16.3,
-   "what": "→ ZAC cut"
+   "what": "→ ZAC cut",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X072",
@@ -1524,7 +1549,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -13.6,
-   "what": "ZAC jericho3d: sun shafts open through the gaps in the canopy"
+   "what": "ZAC jericho3d: sun shafts open through the gaps in the canopy",
+   "ko": "햇살 — 유리 같은 반짝임"
   },
   {
    "id": "X073",
@@ -1534,7 +1560,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -13.5,
-   "what": "ZAC jericho3d: Zacchaeus leans out from his limb to see (robe on bark, leaves st"
+   "what": "ZAC jericho3d: Zacchaeus leans out from his limb to see (robe on bark, leaves st",
+   "ko": "몸 내밂 — 옷이 나무껍질에 쓸림 + 잎"
   },
   {
    "id": "X074",
@@ -1544,7 +1571,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -19.3,
-   "what": "ZAC jericho3d: he draws back into the leaves (leaves rustle, robe on bark)"
+   "what": "ZAC jericho3d: he draws back into the leaves (leaves rustle, robe on bark)",
+   "ko": "몸 숨김 — 옷이 나무껍질에 쓸림 + 잎"
   },
   {
    "id": "X075",
@@ -1554,7 +1582,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": 6.6,
-   "what": "ZAC jericho3d: he lifts his head and chest to the tree — the call"
+   "what": "ZAC jericho3d: he lifts his head and chest to the tree — the call",
+   "ko": "고개 듦 — 옷 스침 + 숨 들이쉼"
   },
   {
    "id": "X076",
@@ -1564,7 +1593,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -4.2,
-   "what": "gold word 「네 집에」 of Q18"
+   "what": "gold word 「네 집에」 of Q18",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X077",
@@ -1574,7 +1604,8 @@
    "fin": 0.03,
    "fout": 0.5333333333333333,
    "db": 0.4,
-   "what": "ZAC gouache-house: one of the murmurers turns his head to the door (cloth rustle"
+   "what": "ZAC gouache-house: one of the murmurers turns his head to the door (cloth rustle",
+   "ko": "고개 돌림 — 옷 스침"
   },
   {
    "id": "X078",
@@ -1584,7 +1615,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -12.1,
-   "what": "ZAC gouache-house: Zacchaeus opens his arm toward the door, welcoming him in"
+   "what": "ZAC gouache-house: Zacchaeus opens his arm toward the door, welcoming him in",
+   "ko": "팔 벌림 — 소매 스침"
   },
   {
    "id": "X079",
@@ -1594,7 +1626,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -4.8,
-   "what": "ZAC gouache-house: he turns to the door, stepping"
+   "what": "ZAC gouache-house: he turns to the door, stepping",
+   "ko": "문 쪽으로 걸음 — 샌들 두 걸음"
   },
   {
    "id": "X080",
@@ -1604,7 +1637,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -16,
-   "what": "ZAC b1 → b2 (ZSC)"
+   "what": "ZAC b1 → b2 (ZSC)",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X081",
@@ -1614,7 +1648,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「절반을 가난한 자들에게」 of Q19"
+   "what": "gold word 「절반을 가난한 자들에게」 of Q19",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X082",
@@ -1625,7 +1660,8 @@
    "fout": 0.6,
    "db": 2.3,
    "lp": 6000,
-   "what": "ZAC gouache-house: his hands lift back to the big purse by his side"
+   "what": "ZAC gouache-house: his hands lift back to the big purse by his side",
+   "ko": "돈주머니 듦 — 가죽 속 동전"
   },
   {
    "id": "X083",
@@ -1635,7 +1671,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -15.5,
-   "what": "ZAC b3 → b4 (ZSC)"
+   "what": "ZAC b3 → b4 (ZSC)",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X084",
@@ -1645,7 +1682,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「오늘 구원이」 of Q19b"
+   "what": "gold word 「오늘 구원이」 of Q19b",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X085",
@@ -1656,7 +1694,8 @@
    "fout": 0.39999999999999997,
    "db": -11.4,
    "lp": 6000,
-   "what": "ZAC nocturne3d: a shooting star streaks right → left across the night sky"
+   "what": "ZAC nocturne3d: a shooting star streaks right → left across the night sky",
+   "ko": "별똥별 — 높은 바람 휙"
   },
   {
    "id": "X086",
@@ -1666,7 +1705,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「잃어버린 자를 찾아」 of Q19c"
+   "what": "gold word 「잃어버린 자를 찾아」 of Q19c",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X087",
@@ -1677,7 +1717,8 @@
    "fout": 0.5333333333333333,
    "db": 2.5,
    "lp": 6000,
-   "what": "ZAC nocturne3d: Zacchaeus hands a loaf to the old man (the bread changes hands 1"
+   "what": "ZAC nocturne3d: Zacchaeus hands a loaf to the old man (the bread changes hands 1",
+   "ko": "빵 건넴 — 빵 껍질 바스락"
   },
   {
    "id": "X088",
@@ -1718,7 +1759,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -16.3,
-   "what": "ZAC → JER cut"
+   "what": "ZAC → JER cut",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X092",
@@ -1748,7 +1790,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「평화에 관한 일」 of Q108"
+   "what": "gold word 「평화에 관한 일」 of Q108",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X095",
@@ -1768,7 +1811,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「보살핌 받는 날」 of Q108b"
+   "what": "gold word 「보살핌 받는 날」 of Q108b",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X097",
@@ -1788,7 +1832,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -19.5,
-   "what": "JER cut 3 (TBJ.cuts)"
+   "what": "JER cut 3 (TBJ.cuts)",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X099",
@@ -1828,7 +1873,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「죽는 데에도」 of Q109"
+   "what": "gold word 「죽는 데에도」 of Q109",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X103",
@@ -1998,7 +2044,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -9.5,
-   "what": "gold word 「심히 통곡하니라」 of Q115"
+   "what": "gold word 「심히 통곡하니라」 of Q115",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X121",
@@ -2078,7 +2125,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「이 세상에 속한 것이 아니니라」 of Q5"
+   "what": "gold word 「이 세상에 속한 것이 아니니라」 of Q5",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X129",
@@ -2138,7 +2186,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「하나는 그의 우편에, 하나는 좌편에」 of Q131"
+   "what": "gold word 「하나는 그의 우편에, 하나는 좌편에」 of Q131",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X135",
@@ -2210,7 +2259,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「당신의 나라」 of Q13"
+   "what": "gold word 「당신의 나라」 of Q13",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X142",
@@ -2220,7 +2270,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「오늘」 of Q14"
+   "what": "gold word 「오늘」 of Q14",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X143",
@@ -2250,7 +2301,8 @@
    "fin": 0.03,
    "fout": 0.48333333333333334,
    "db": -4.6,
-   "what": "gold word 「위로부터 아래까지」 of Q14a"
+   "what": "gold word 「위로부터 아래까지」 of Q14a",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X146",
@@ -2291,7 +2343,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「베드로에게」 of Q130"
+   "what": "gold word 「베드로에게」 of Q130",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X150",
@@ -2321,7 +2374,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -15.9,
-   "what": "SHORTS → LAKE2 cut"
+   "what": "SHORTS → LAKE2 cut",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X153",
@@ -2331,7 +2385,8 @@
    "fin": 0.03,
    "fout": 0.48,
    "db": -9.2,
-   "what": "LAKE2 lake-peter3d-b: the boat heels hard as the full net takes its weight (hull"
+   "what": "LAKE2 lake-peter3d-b: the boat heels hard as the full net takes its weight (hull",
+   "ko": "배 기욺 — 선체 삐걱 + 물 철썩"
   },
   {
    "id": "X154",
@@ -2341,7 +2396,8 @@
    "fin": 0.03,
    "fout": 0.39999999999999997,
    "db": -13.5,
-   "what": "LAKE2 lake-peter3d-b: surge 1: the boat lurches and spray bursts at the bow (wat"
+   "what": "LAKE2 lake-peter3d-b: surge 1: the boat lurches and spray bursts at the bow (wat",
+   "ko": "출렁 1 — 뱃머리 물 철썩·물보라"
   },
   {
    "id": "X155",
@@ -2351,7 +2407,8 @@
    "fin": 0.03,
    "fout": 0.39999999999999997,
    "db": -16.8,
-   "what": "LAKE2 lake-peter3d-b: surge 2: the boat lurches and spray bursts at the bow (wat"
+   "what": "LAKE2 lake-peter3d-b: surge 2: the boat lurches and spray bursts at the bow (wat",
+   "ko": "출렁 2 — 같은 소리"
   },
   {
    "id": "X156",
@@ -2361,7 +2418,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -3.5,
-   "what": "LAKE2 lake-peter3d-b: Peter pulls his cloak round himself on the boat (cloth)"
+   "what": "LAKE2 lake-peter3d-b: Peter pulls his cloak round himself on the boat (cloth)",
+   "ko": "겉옷 여밈 — 옷 스침"
   },
   {
    "id": "X157",
@@ -2371,7 +2429,8 @@
    "fin": 0.03,
    "fout": 0.5,
    "db": -16,
-   "what": "LAKE2 lake-peter3d-b: he lands in the shallows (body into water, big splash)"
+   "what": "LAKE2 lake-peter3d-b: he lands in the shallows (body into water, big splash)",
+   "ko": "물에 뛰어듦 — 큰 물소리"
   },
   {
    "id": "X158",
@@ -2381,7 +2440,8 @@
    "fin": 0.03,
    "fout": 0.5,
    "db": -0.6,
-   "what": "gold word 「숯불」 of Q117"
+   "what": "gold word 「숯불」 of Q117",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X159",
@@ -2391,7 +2451,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -1,
-   "what": "gold word 「네가 나를 사랑하느냐」 of Q118"
+   "what": "gold word 「네가 나를 사랑하느냐」 of Q118",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X160",
@@ -2401,7 +2462,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -2.2,
-   "what": "gold word 「주님께서 아시나이다」 of Q119"
+   "what": "gold word 「주님께서 아시나이다」 of Q119",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X161",
@@ -2411,7 +2473,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「내 양을」 of Q120"
+   "what": "gold word 「내 양을」 of Q120",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X162",
@@ -2421,7 +2484,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -5.3,
-   "what": "gold word 「너는 돌이킨 후에」 of Q132"
+   "what": "gold word 「너는 돌이킨 후에」 of Q132",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X163",
@@ -2431,7 +2495,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -22.8,
-   "what": "LAKE2 → P6A cut"
+   "what": "LAKE2 → P6A cut",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X164",
@@ -2451,7 +2516,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「이스라엘 나라」 of Q6"
+   "what": "gold word 「이스라엘 나라」 of Q6",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X166",
@@ -2521,7 +2587,8 @@
    "fin": 0.03,
    "fout": 0.5,
    "db": -3.4,
-   "what": "gold word 「땅 끝까지」 of Q6a"
+   "what": "gold word 「땅 끝까지」 of Q6a",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X173",
@@ -2531,7 +2598,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -19.3,
-   "what": "cut 2 (B6A.cuts)"
+   "what": "cut 2 (B6A.cuts)",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X174",
@@ -2541,7 +2609,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -16.5,
-   "what": "→ PENT cut"
+   "what": "→ PENT cut",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X175",
@@ -2581,7 +2650,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -18,
-   "what": "shot op → p4 (TBP.shots)"
+   "what": "shot op → p4 (TBP.shots)",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X179",
@@ -2643,7 +2713,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -19.3,
-   "what": "big change in the render (scene score ≥ 0.25)"
+   "what": "big change in the render (scene score ≥ 0.25)",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X185",
@@ -2653,7 +2724,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -16.8,
-   "what": "HILL → P6A cut"
+   "what": "HILL → P6A cut",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X186",
@@ -2705,7 +2777,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -16.1,
-   "what": "M25 b → c (S25)"
+   "what": "M25 b → c (S25)",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X191",
@@ -2725,7 +2798,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -2.2,
-   "what": "gold word 「지극히 작은 자 하나에게」 of Q20"
+   "what": "gold word 「지극히 작은 자 하나에게」 of Q20",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X193",
@@ -2735,7 +2809,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「모든 눈물을」 of Q21"
+   "what": "gold word 「모든 눈물을」 of Q21",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X194",
@@ -2756,7 +2831,8 @@
    "fin": 0.03,
    "fout": 0.4666666666666666,
    "db": -19.3,
-   "what": "illum → world (SC6)"
+   "what": "illum → world (SC6)",
+   "ko": "장면 전환 휙"
   },
   {
    "id": "X196",
@@ -2797,7 +2873,8 @@
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
-   "what": "gold word 「나라가 임하시오며」 of Q2"
+   "what": "gold word 「나라가 임하시오며」 of Q2",
+   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X201",
@@ -2838,7 +2915,8 @@
    "fin": 0.4,
    "fout": 0.5,
    "db": -9.7,
-   "what": "K03b 두 테이크 다 22–23.5 s(118.9–120.4)에 −70 dB 밑으로 꺼짐 + 해설 쉼 → 완전 무음 −47 dB, 낮은 공기 "
+   "what": "K03b 두 테이크 다 22–23.5 s(118.9–120.4)에 −70 dB 밑으로 꺼짐 + 해설 쉼 → 완전 무음 −47 dB, 낮은 공기 ",
+   "ko": "낮은 공기 바닥 (음악 빈자리용)"
   },
   {
    "id": "B4",

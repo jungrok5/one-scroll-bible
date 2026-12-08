@@ -29,7 +29,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「하나님의 나라」 of Q1",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 28.5,
@@ -42,7 +43,8 @@
     "lead": 0.6,
     "len": 1.4,
     "soft": 1
-   }
+   },
+   "ko": "장면 전환 휙"
   },
   {
    "t": 32.1,
@@ -79,7 +81,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3.5
+   "fit": 3.5,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 65.1,
@@ -109,7 +112,8 @@
      "prompt": "A man seated in a small wooden fishing boat stretching his arm out over the water: a slow sleeve rustle, water lapping gently at the hull"
     }
    },
-   "fit": 5.6
+   "fit": 5.6,
+   "ko": "팔 뻗음 — 소매 스침 + 뱃전 물결"
   },
   {
    "t": 95.57,
@@ -120,7 +124,8 @@
    "sound": {
     "file": "motion/films/kingdom/sound/audio/K015.mp3"
    },
-   "fit": 5.7
+   "fit": 5.7,
+   "ko": "밧줄 끊김 — 툭 + 배 흔들림 + 작은 물소리"
   },
   {
    "t": 100.69,
@@ -134,7 +139,8 @@
      "dur": 1.5,
      "prompt": "A man dropping to his knees on the wooden deck of a small fishing boat: two soft knee thumps on wet boards and a heavy wool robe settling, close and quiet"
     }
-   }
+   },
+   "ko": "무릎 꿇음 — 젖은 갑판에 무릎 두 번"
   },
   {
    "t": 107.65,
@@ -142,7 +148,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「나는 죄인이로소이다」 of Q101",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 117.71,
@@ -150,7 +157,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「사람을 취하리라」 of Q102",
-   "fit": 11.7
+   "fit": 11.7,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 132,
@@ -163,7 +171,8 @@
     "lead": 0.6,
     "len": 1.4,
     "soft": 1
-   }
+   },
+   "ko": "장면 전환 휙"
   },
   {
    "t": 151.74,
@@ -261,7 +270,8 @@
     "lead": 0.6,
     "len": 1.4,
     "soft": 1
-   }
+   },
+   "ko": "장면 전환 휙"
   },
   {
    "t": 188.69,
@@ -269,7 +279,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「맹인이 보며」 of Q41",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 190.95,
@@ -349,7 +360,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「네 죄 사함」 of Q42",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 216.8,
@@ -363,7 +375,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3.8
+   "fit": 3.8,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 223.57,
@@ -371,7 +384,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「죄인을 영접하고」 of Q43",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 247.9,
@@ -385,7 +399,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": -0.9
+   "fit": -0.9,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 257.1,
@@ -459,7 +474,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3.2
+   "fit": 3.2,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 276.5,
@@ -535,7 +551,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「주는 그리스도시요」 of Q105",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 297,
@@ -653,7 +670,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「그리 마옵소서」 of Q106",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 334.4,
@@ -678,7 +696,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3.6
+   "fit": 3.6,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 342,
@@ -748,7 +767,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": -1.8
+   "fit": -1.8,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 384.7,
@@ -759,7 +779,8 @@
    "sound": {
     "file": "motion/pilot/audio/invite__s3.mp3"
    },
-   "fit": 0.8
+   "fit": 0.8,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 390.17,
@@ -782,7 +803,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「겨자씨 한 알」 of Q7",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 392.32,
@@ -872,7 +894,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3.5
+   "fit": 3.5,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 410.28,
@@ -910,7 +933,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「어린 아이와 같이」 of Q10",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 429.5,
@@ -952,7 +976,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3
+   "fit": 3,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 440.4,
@@ -963,7 +988,8 @@
    "sound": {
     "file": "motion/films/christ/sound/audio/S20.mp3"
    },
-   "fit": 2.7
+   "fit": 2.7,
+   "ko": "햇살 — 유리 같은 반짝임"
   },
   {
    "t": 443.1,
@@ -978,7 +1004,8 @@
      "prompt": "A man in a wool robe leaning out along a sycamore branch: rough cloth scraping on bark, leaves rustling, close and quiet"
     }
    },
-   "fit": 5.5
+   "fit": 5.5,
+   "ko": "몸 내밂 — 옷이 나무껍질에 쓸림 + 잎"
   },
   {
    "t": 448.36,
@@ -993,7 +1020,8 @@
      "prompt": "A man in a wool robe leaning out along a sycamore branch: rough cloth scraping on bark, leaves rustling, close and quiet"
     }
    },
-   "fit": 3.7
+   "fit": 3.7,
+   "ko": "몸 숨김 — 옷이 나무껍질에 쓸림 + 잎"
   },
   {
    "t": 455.1,
@@ -1008,7 +1036,8 @@
      "prompt": "A man in a wool robe lifting his head and chest to call up into a tree outdoors: a robe rustle and a short breath drawn in, leaves faint above, quiet"
     }
    },
-   "fit": 3.5
+   "fit": 3.5,
+   "ko": "고개 듦 — 옷 스침 + 숨 들이쉼"
   },
   {
    "t": 455.65,
@@ -1016,7 +1045,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「네 집에」 of Q18",
-   "fit": 8.4
+   "fit": 8.4,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 460.8,
@@ -1031,7 +1061,8 @@
      "prompt": "A man turning his head sharply toward a door in a quiet room: a short wool robe rustle on the shoulder, close"
     }
    },
-   "fit": 3.3
+   "fit": 3.3,
+   "ko": "고개 돌림 — 옷 스침"
   },
   {
    "t": 462.92,
@@ -1046,7 +1077,8 @@
      "prompt": "A man opening his arm wide in welcome toward a doorway indoors: a soft broad sweep of a rich robe sleeve, warm and quiet"
     }
    },
-   "fit": 2.3
+   "fit": 2.3,
+   "ko": "팔 벌림 — 소매 스침"
   },
   {
    "t": 464.97,
@@ -1061,7 +1093,8 @@
      "prompt": "A man turning and stepping toward a door on a packed earth floor indoors: two soft sandal steps and a robe rustle, quiet room"
     }
    },
-   "fit": 2.5
+   "fit": 2.5,
+   "ko": "문 쪽으로 걸음 — 샌들 두 걸음"
   },
   {
    "t": 469.3,
@@ -1075,7 +1108,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3.3
+   "fit": 3.3,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 476.51,
@@ -1083,7 +1117,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「절반을 가난한 자들에게」 of Q19",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 478.2,
@@ -1098,7 +1133,8 @@
      "prompt": "Hands lifting a heavy leather purse full of coins: muffled coins chinking inside the leather, a strap creak, close"
     }
    },
-   "fit": 12
+   "fit": 12,
+   "ko": "돈주머니 듦 — 가죽 속 동전"
   },
   {
    "t": 487.2,
@@ -1112,7 +1148,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3.8
+   "fit": 3.8,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 490.7,
@@ -1120,7 +1157,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「오늘 구원이」 of Q19b",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 493.2,
@@ -1135,7 +1173,8 @@
      "prompt": "A shooting star streaking across a still night sky: a faint high airy whoosh with a tiny glassy shimmer trailing off, very soft"
     }
    },
-   "fit": 2.7
+   "fit": 2.7,
+   "ko": "별똥별 — 높은 바람 휙"
   },
   {
    "t": 496.74,
@@ -1143,7 +1182,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「잃어버린 자를 찾아」 of Q19c",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 502.4,
@@ -1159,7 +1199,8 @@
      "was": "N13"
     }
    },
-   "fit": 12
+   "fit": 12,
+   "ko": "빵 건넴 — 빵 껍질 바스락"
   },
   {
    "t": 504.46,
@@ -1218,7 +1259,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3
+   "fit": 3,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 525.3,
@@ -1256,7 +1298,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「평화에 관한 일」 of Q108",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 541.1,
@@ -1278,7 +1321,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「보살핌 받는 날」 of Q108b",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 547.7,
@@ -1305,7 +1349,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": -0.2
+   "fit": -0.2,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 558.7,
@@ -1353,7 +1398,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「죽는 데에도」 of Q109",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 601.5,
@@ -1599,7 +1645,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「심히 통곡하니라」 of Q115",
-   "fit": 3.1
+   "fit": 3.1,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 669.6,
@@ -1697,7 +1744,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「이 세상에 속한 것이 아니니라」 of Q5",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 702.16,
@@ -1778,7 +1826,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「하나는 그의 우편에, 하나는 좌편에」 of Q131",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 733.58,
@@ -1862,7 +1911,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「당신의 나라」 of Q13",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 776.9,
@@ -1870,7 +1920,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「오늘」 of Q14",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 781.9,
@@ -1903,7 +1954,8 @@
    "kind": "gold",
    "p": "n",
    "what": "gold word 「위로부터 아래까지」 of Q14a",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 816.4,
@@ -1951,7 +2003,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「베드로에게」 of Q130",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 871.2,
@@ -1990,7 +2043,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3.4
+   "fit": 3.4,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 908.46,
@@ -2001,7 +2055,8 @@
    "sound": {
     "file": "motion/films/kingdom/sound/audio/K278.mp3"
    },
-   "fit": 4.9
+   "fit": 4.9,
+   "ko": "배 기욺 — 선체 삐걱 + 물 철썩"
   },
   {
    "t": 910.75,
@@ -2016,7 +2071,8 @@
      "prompt": "A small wooden fishing boat lurching in a swell: a hard water slap against the bow and a burst of spray, a hull creak, outdoors"
     }
    },
-   "fit": 7.4
+   "fit": 7.4,
+   "ko": "출렁 1 — 뱃머리 물 철썩·물보라"
   },
   {
    "t": 912.9,
@@ -2031,7 +2087,8 @@
      "prompt": "A small wooden fishing boat lurching in a swell: a hard water slap against the bow and a burst of spray, a hull creak, outdoors"
     }
    },
-   "fit": 4.1
+   "fit": 4.1,
+   "ko": "출렁 2 — 같은 소리"
   },
   {
    "t": 915.75,
@@ -2046,7 +2103,8 @@
      "prompt": "A man pulling his wool cloak tight round himself on a wet fishing boat: a firm fabric rustle, water lapping the hull"
     }
    },
-   "fit": 5.3
+   "fit": 5.3,
+   "ko": "겉옷 여밈 — 옷 스침"
   },
   {
    "t": 917.93,
@@ -2060,7 +2118,8 @@
      "dur": 1.5,
      "prompt": "A man jumping from a small boat into shallow lake water: one big splash, then water sloshing round his legs as he stands, outdoors"
     }
-   }
+   },
+   "ko": "물에 뛰어듦 — 큰 물소리"
   },
   {
    "t": 925.15,
@@ -2068,7 +2127,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「숯불」 of Q117",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 952.89,
@@ -2076,7 +2136,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「네가 나를 사랑하느냐」 of Q118",
-   "fit": 11.6
+   "fit": 11.6,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 961.27,
@@ -2084,7 +2145,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「주님께서 아시나이다」 of Q119",
-   "fit": 10.4
+   "fit": 10.4,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 965.64,
@@ -2092,7 +2154,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「내 양을」 of Q120",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 992.85,
@@ -2100,7 +2163,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「너는 돌이킨 후에」 of Q132",
-   "fit": 7.3
+   "fit": 7.3,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 997.4,
@@ -2114,7 +2178,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": -3.5
+   "fit": -3.5,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 1002,
@@ -2136,7 +2201,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「이스라엘 나라」 of Q6",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 1009.05,
@@ -2233,7 +2299,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「땅 끝까지」 of Q6a",
-   "fit": 9.2
+   "fit": 9.2,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 1037.27,
@@ -2246,7 +2313,8 @@
     "lead": 0.6,
     "len": 1.4,
     "soft": 1
-   }
+   },
+   "ko": "장면 전환 휙"
   },
   {
    "t": 1039.7,
@@ -2260,7 +2328,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 2.8
+   "fit": 2.8,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 1041.39,
@@ -2319,7 +2388,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 1.3
+   "fit": 1.3,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 1052.51,
@@ -2398,7 +2468,8 @@
     "lead": 0.6,
     "len": 1.4,
     "soft": 1
-   }
+   },
+   "ko": "장면 전환 휙"
   },
   {
    "t": 1077.7,
@@ -2412,7 +2483,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 2.5
+   "fit": 2.5,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 1084.5,
@@ -2484,7 +2556,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3.2
+   "fit": 3.2,
+   "ko": "장면 전환 휙"
   },
   {
    "t": 1101.6,
@@ -2508,7 +2581,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「지극히 작은 자 하나에게」 of Q20",
-   "fit": 10.4
+   "fit": 10.4,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 1110.15,
@@ -2516,7 +2590,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「모든 눈물을」 of Q21",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 1112.48,
@@ -2543,7 +2618,8 @@
     "lead": 0.6,
     "len": 1.4,
     "soft": 1
-   }
+   },
+   "ko": "장면 전환 휙"
   },
   {
    "t": 1123.46,
@@ -2587,7 +2663,8 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「나라가 임하시오며」 of Q2",
-   "fit": 12
+   "fit": 12,
+   "ko": "금빛 글자 반짝임"
   },
   {
    "t": 1175.2,
@@ -4040,7 +4117,8 @@
     "soft": 1,
     "db": -21.7
    },
-   "fit": 12
+   "fit": 12,
+   "ko": "낮은 공기 바닥 (음악 빈자리용)"
   },
   {
    "id": "B4",

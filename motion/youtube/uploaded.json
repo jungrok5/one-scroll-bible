@@ -1395,6 +1395,14 @@
  "kingdom": {
   "review": [
    {
+    "id": "FR4lUSslh_A",
+    "ori": "h",
+    "file": "kingdom-pilot-h-map.mp4",
+    "status": "unlisted",
+    "at": "2026-12-08",
+    "note": "소리 시범 + 화면 아래에 지금 나오는 음악 큐(계획 설명)·효과음(이름·출처·재사용 횟수) 표시 — pilot-reel.mjs --map, 관리자 #205"
+   },
+   {
     "id": "eyyzyGcN6cg",
     "ori": "h",
     "file": "kingdom-pilot-h.mp4",

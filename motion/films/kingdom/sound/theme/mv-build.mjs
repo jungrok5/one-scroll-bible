@@ -28,6 +28,34 @@ if (opt('--loop')) {
 }
 
 const W = join(OUT, 'binson-mv'), X = E.xfade, S = E.shots;
+const t = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = (s % 60).toFixed(2).padStart(5, '0'); return `${h}:${String(m).padStart(2, '0')}:${x}`; };
+const fontReady = () => { rmSync(join(W, 'NotoSerifKR.ttf'), { force: true }); copyFileSync(join(OUT, 'fonts/BinsonSerif-600.ttf'), join(W, 'BinsonSerif-600.ttf')); };
+
+// --short <이름> → 세로 Shorts(1080×1920): mv-edit.json shorts[이름] = { render(세로 클린 렌더), render_a(그 렌더가 시작하는 노래 시각), a, b, label }
+//   노래 a–b 구간 그대로(한 컷), 가사는 Shorts 화면 아래 UI를 피해 가운데 아래, 위에 작은 꼬리표 한 줄(곡 이름)
+if (opt('--short')) {
+  const name = opt('--short'), C = E.shorts?.[name]; if (!C) { console.error(`mv-edit.json shorts.${name} 없음`); process.exit(1); }
+  const len = C.b - C.a, out = opt('--out') || join(OUT, `binson-short-${name}.mp4`); fontReady();
+  const ass = [`[Script Info]`, `ScriptType: v4.00+`, `PlayResX: 1080`, `PlayResY: 1920`, `WrapStyle: 2`, ``,
+    `[V4+ Styles]`, `Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding`,
+    `Style: Lyric,Binson Serif,80,&H00E0ECF3,&H00E0ECF3,&H28000000,&H70000000,0,0,0,0,100,100,1,0,1,5,2,5,60,60,0,1`,
+    `Style: Tag,Binson Serif,50,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.6,0,5,60,60,0,1`, ``,
+    `[Events]`, `Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text`];
+  for (const l of LY) { if (l.a < C.a - .05 || l.a >= C.b) continue;
+    ass.push(`Dialogue: 0,${t(l.a - C.a)},${t(Math.min(l.b, C.b) - C.a)},Lyric,,0,0,0,,{\\fad(350,350)\\blur7\\pos(540,${C.lyric_y || 1240})}${l.text}`); }
+  ass.push(`Dialogue: 1,${t(.3)},${t(len)},Tag,,0,0,0,,{\\fad(900,900)\\blur5\\pos(540,${C.tag_y || 250})}${C.label}`);
+  writeFileSync(join(W, 'short.ass'), '﻿' + ass.join('\r\n') + '\r\n');
+  // 가사 뒤 부드러운 어둠 띠 (밝은 모래·하늘 위에서도 읽히게): 가사 줄 ±260 px, 가운데 최대 45%
+  const SHADE = ['import sys', 'from PIL import Image', 'y0 = int(sys.argv[2]); im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); px = im.load()',
+    'for y in range(1920):', '    d = abs(y - y0) / 260; a = int(115 * max(0, 1 - d * d))', '    for x in range(1080): px[x, y] = (0, 0, 0, a)', 'im.save(sys.argv[1])'].join('\n');
+  spawnSync('py', ['-c', SHADE, join(W, 'short-shade.png'), String(C.lyric_y || 1240)]);
+  ff(['-ss', String(C.a - (C.render_a ?? C.a)), '-i', `${C.render}.mp4`, '-ss', String(C.a), '-t', len.toFixed(3), '-i', join(ROOT, E.song), '-i', 'short-shade.png', '-filter_complex',
+    `[0:v]fps=30,setsar=1,trim=duration=${len.toFixed(3)}[b];[b][2:v]overlay=0:0,format=yuv420p,subtitles=short.ass:fontsdir=.,fade=t=in:st=0:d=0.5,fade=t=out:st=${(len - 1.5).toFixed(2)}:d=1.5[v];` +
+    `[1:a]afade=t=in:st=0:d=0.6,afade=t=out:st=${(len - 2).toFixed(2)}:d=2[a]`, '-map', '[v]', '-map', '[a]', '-t', len.toFixed(3),
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-g', '60', '-bf', '0', '-r', '30',
+    '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-movflags', '+faststart', out], W);
+  console.log('→', out, `(${len.toFixed(1)}초)`); process.exit(0);
+}
 // 가변 글꼴(NotoSerifKR.ttf)은 libass가 기본 인스턴스 ExtraLight로 읽는다 → 본편 자막 굵기 600으로 고정한 사본(motion/out/fonts/BinsonSerif-600.ttf, fontTools instancer)
 const PYFONT = [
   'from fontTools.ttLib import TTFont', 'from fontTools.varLib import instancer', 'import sys',
@@ -38,7 +66,7 @@ const PYFONT = [
   "    if n.nameID in (2, 17): n.string = 'Regular'",
   's.save(sys.argv[2])'].join('\n');
 if (!existsSync(join(OUT, 'fonts/BinsonSerif-600.ttf'))) spawnSync('py', ['-c', PYFONT, join(OUT, 'fonts/NotoSerifKR.ttf'), join(OUT, 'fonts/BinsonSerif-600.ttf')]);
-rmSync(join(W, 'NotoSerifKR.ttf'), { force: true }); copyFileSync(join(OUT, 'fonts/BinsonSerif-600.ttf'), join(W, 'BinsonSerif-600.ttf'));
+fontReady();
 // 1. 장면마다 입력 하나: 렌더 구간에서 [본편 시작, + 길이(+ 디졸브)]
 const inputs = [], parts = [];
 S.forEach(([s0, s1, src], i) => {
@@ -52,7 +80,6 @@ S.forEach(([s0, s1, src], i) => {
 let last = 's0';
 for (let k = 1; k < S.length; k++) { const o = `x${k}`; parts.push(`[${last}][s${k}]xfade=transition=fade:duration=${X}:offset=${S[k][0].toFixed(3)}[${o}]`); last = o; }
 // 3. 가사·제목 (ASS)
-const t = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = (s % 60).toFixed(2).padStart(5, '0'); return `${h}:${String(m).padStart(2, '0')}:${x}`; };
 const ass = [`[Script Info]`, `ScriptType: v4.00+`, `PlayResX: 1920`, `PlayResY: 1080`, `WrapStyle: 2`, ``,
   `[V4+ Styles]`, `Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding`,
   `Style: Lyric,Binson Serif,58,&H00E0ECF3,&H00E0ECF3,&H50000000,&H00000000,0,0,0,0,100,100,1,0,1,3.2,0,2,80,80,86,1`,

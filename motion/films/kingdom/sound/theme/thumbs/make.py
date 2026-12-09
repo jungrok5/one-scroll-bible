@@ -55,3 +55,19 @@ ims.append(make('L-boat-1h', *PICS[0][1:], badge='1시간 반복 듣기'))
 sheet = Image.new('RGB', (len(ims) * 350 + 10, 211), (24, 24, 24))   # 휴대폰 피드 크기로 한눈에
 for i, im in enumerate(ims): sheet.paste(im.convert('RGB').resize((340, 191), Image.LANCZOS), (10 + i * 350, 10))
 sheet.save(os.path.join(HERE, 'sheet.jpg'), quality=90)
+
+# 세로 표지 (후렴 Shorts · 인스타 릴스 · 스레드, 관리자 「인스타랑 스레드에도」 2026-12-10): 1080×1920, 인스타 격자는 가운데 3:4(1080×1440)만
+# 보이므로 글은 y 240–1680 안. 그림 = 세로 클린 렌더 v-chorus1 2.2 s(노래 45.4 s, 본편 106.7 s)
+def make_v(name, src, top, big, tail):
+    VW, VH = 1080, 1920
+    im = Image.open(os.path.join(HERE, 'src', src)).convert('RGB').resize((VW, VH), Image.LANCZOS)
+    im = ImageEnhance.Brightness(im).enhance(1.05).convert('RGBA')
+    shade = Image.new('RGBA', (VW, VH)); d = ImageDraw.Draw(shade)
+    for y in range(VH): d.line([(0, y), (VW, y)], fill=(6, 4, 2, int(200 * max(0, 1 - abs(y - 560) / 420) ** 1.2)))
+    im.alpha_composite(shade)
+    def centered(y, s, f, fill, stroke):
+        w = ImageDraw.Draw(im).textbbox((0, 0), s, font=f, stroke_width=stroke)[2]; text(im, ((VW - w) // 2, y), s, f, fill, stroke)
+    centered(330, top, font(96), WHITE, 8); centered(450, big, fit(big, 200, 980, 16), GOLD, 16); centered(1560, tail, font(52, 'Bold'), WHITE, 6)
+    out = os.path.join(HERE, name + '.jpg'); im.convert('RGB').save(out, quality=92); print(out)
+
+make_v('V-boat', 'v-chorus1-2.jpg', '오늘도', '빈손인가요', TAG)

@@ -1466,6 +1466,24 @@
     "at": "2026-12-07",
     "note": "확인용(관리자 #185) — 피드백 반영본이 나오면 지울지 관리자에게 묻는다"
    }
+  ],
+  "theme": [
+   {
+    "id": "TMJbAr0E1jE",
+    "ori": "h",
+    "file": "binson-mv.mp4",
+    "status": "private",
+    "at": "2026-12-10",
+    "note": "주제곡 「빈손」 노래 영상 한 번짜리 (#216·#217, motion/films/kingdom/sound/theme/youtube.json single) — 공개는 관리자 OK 뒤"
+   },
+   {
+    "id": "WZBy-s5uTnk",
+    "ori": "h",
+    "file": "binson-mv-60min.mp4",
+    "status": "private",
+    "at": "2026-12-10",
+    "note": "「빈손」 1시간 반복 듣기 (18번, 60.9분, CRF 24로 다시 인코딩해 이음 1.39 GB; youtube.json loop60) — 공개는 관리자 OK 뒤"
+   }
   ]
  }
 }

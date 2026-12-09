@@ -3124,15 +3124,19 @@
    "at": "2026-12-09 23:02 KST",
    "who": "관리자",
    "said": "지금 효과음 사운드 하던거 마무리가 되면 영상을 너무 오래안올려서 우리 주제곡을 유튜브에 먼저 올려야할것 같아 재생목록이름 ost가 나은지 주제곡모음이 나은지 모르겠고 영상은 지금 만든것중 주제곡 내용에 맞게 추려서 편집해서 이거 먼저 올려놓고 영상 만들던거 계속 이어서하자",
-   "status": "open",
-   "round": 7
+   "status": "applied",
+   "round": 7,
+   "applied": "주제곡 「빈손」 노래 영상: 본편 장면 16컷(자막 없는 렌더) + 가사 자막, 재생목록 「주제곡 모아 보기」(관리자가 이름 정함) — TMJbAr0E1jE 공개",
+   "applied_at": "2026-12-10 00:19 KST"
   },
   {
    "at": "2026-12-09 23:26 KST",
    "who": "관리자",
    "said": "후보는 A. 여기서 하자. 노래는 썸네일이 진짜 중요해. 그리고 1시간반복 이런것도 많잖아 1개짜리랑 1시간반복듣기도 같이 올려줘",
-   "status": "open",
-   "round": 7
+   "status": "applied",
+   "round": 7,
+   "applied": "이 세션에서 만듦 · 썸네일 「오늘도 빈손인가요」(A·B·C 중 A) · 한 번짜리 + 1시간 반복(18번, WZBy-s5uTnk) 둘 다 일부 공개 확인 뒤 공개",
+   "applied_at": "2026-12-10 00:19 KST"
   }
  ],
  "process_changes": [
@@ -3171,6 +3175,10 @@
   {
    "date": "2026-12-09",
    "what": "#212–#214 CLAP 거름망(sfx-clap.py)이 고르기(sfx-cues pick)에 들어감 — 관리자 \"AI가 제대로 잘 듣네\". 걸린 12개 → R06–R18, REMAKE 4개 → R20·R21·R23·R24, 이 영상은 VARCO 시험본 없이 ElevenLabs 바로(#213). 배움: 17초 이어지는 긁힘 = 낚싯줄(R22) → 한 획씩·쉼(R24 통과); \"soft\" → −49 LUFS 거의 무음(R19) → \"clear\"(R23 −38). SOUND.md 11·12. 크레딧 ElevenLabs 144(#213) + 267(#214)."
+  },
+  {
+   "date": "2026-12-10",
+   "what": "주제곡 노래 영상 도구: theme/mv-lyrics.mjs(가사 정렬 → 줄 시각) · mv-build.mjs(장면 컷 + 가사 ASS, --loop 60 = CRF 24 다시 인코딩 후 이음 1.4 GB) · thumbs/make.py · youtube.json → studio-upload.js. Studio에서 eval이 막혀(Trusted Types) 도우미 함수를 javascript 도구에 직접 붙여 넣음. yt-api.mjs에 playlist-new / playlist-privacy 추가"
   }
  ],
  "pipeline": {

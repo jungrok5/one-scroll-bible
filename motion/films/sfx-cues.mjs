@@ -18,6 +18,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, copyFileSync, mkd
 import { spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ratchet, lintPrompt, REPEATS } from './sfx-audit.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, '..', '..');
 const [cmd, film, ...rest] = process.argv.slice(2), opt = (k, d) => { const i = rest.indexOf('--' + k); return i >= 0 ? +rest[i + 1] : d; };
 if (!cmd || !film) { console.error('usage: sfx-cues.mjs select|new|build <film>'); process.exit(2); }
@@ -48,7 +49,10 @@ if (cmd === 'new') {
     // it counts as not made yet, so the gate stays red until the prompt is rewritten under a new id and generated again
     const pk = P.picks?.[s.new.id], tk = pk?.[pk.take];
     if (existsSync(fileOf(s)) && !(tk && tk.I < -45)) continue; secs += s.new.dur;
-    console.log(`${s.new.id}\t${s.new.dur}\t${tk && tk.I < -45 ? `TOO QUIET (${tk.I} LUFS) — rewrite without "quiet", new id\t` : ''}${s.new.prompt}`); }
+    // the prompt rules (ElevenLabs guide + 「kingdom」 #206): one sound per prompt, name the sound and its transient, enough seconds,
+    // no tension/creak words, never name the sound you do not want ("not squeaky")
+    const lint = lintPrompt(s.new.prompt, s.new.dur);
+    console.log(`${s.new.id}\t${s.new.dur}\t${tk && tk.I < -45 ? `TOO QUIET (${tk.I} LUFS) — rewrite without "quiet", new id\t` : ''}${lint.length ? `PROMPT: ${lint.join(' · ')}\t` : ''}${s.new.prompt}`); }
   console.error(`${seen.size} new sounds in the plan; ${secs.toFixed(1)} s still to generate`); process.exit(0);
 }
 if (cmd === 'pick') {
@@ -60,12 +64,18 @@ if (cmd === 'pick') {
     const h = run('highpass=f=5000,ebur128=framelog=quiet'), H = +(h.slice(h.lastIndexOf('Summary')).match(/I:\s+(-?[\d.]+) LUFS/)?.[1] ?? -70);
     const sd = run('silencedetect=noise=-38dB:d=0.05'), m = sd.match(/silence_start: (-?[\d.]+)[\s\S]*?silence_end: ([\d.]+)/);
     const onset = m && +m[1] <= 0.01 ? +m[2] : 0;
-    return { I: r2(I), hf: r2(H - I), peak: r2(peak), onset: r2(onset) }; };
-  const score = x => (x.I < -45 ? 100 : 0) + x.onset * 6 + Math.max(0, x.hf + 12) * .5 + Math.max(0, x.peak + 3) * .5;
+    const au = ratchet(f);
+    return { I: r2(I), hf: r2(H - I), peak: r2(peak), onset: r2(onset), ...(au.ratchet_n ? { ratchet: au.ratchet_n } : {}), ...(au.repeat_n ? { repeat: au.repeat_n } : {}) }; };
+  // what each id was asked to be — a run of even hits is a fault only when the prompt/action asked for one action
+  const asked = id => { const x = [...P.items, ...(P.beds || [])].find(x => x.sound?.new?.id === id); return x ? `${x.sound.new.prompt} ${x.what || ''}` : ''; };
+  const fault = (x, id) => !!x.ratchet || (!!x.repeat && !REPEATS.test(asked(id)));
+  // a take that ticks like a reel/clockwork or repeats one hit evenly when one action was asked (sfx-audit.mjs) loses to any take that does not
+  const score = (x, id) => (x.I < -45 ? 100 : 0) + (fault(x, id) ? 200 : 0) + x.onset * 6 + Math.max(0, x.hf + 12) * .5 + Math.max(0, x.peak + 3) * .5;
   const ids = [...new Set(readdirSync(T).filter(f => /-[ab]\.mp3$/.test(f)).map(f => f.replace(/-[ab]\.mp3$/, '')))].sort();
   P.picks ??= {};
   for (const id of ids) { const a = meas(join(T, id + '-a.mp3')), b = existsSync(join(T, id + '-b.mp3')) ? meas(join(T, id + '-b.mp3')) : null;
-    const k = force[id] || (!b || score(a) <= score(b) ? 'a' : 'b');
+    const k = force[id] || (!b || score(a, id) <= score(b, id) ? 'a' : 'b');
+    if (!force[id] && asked(id) && fault(k === 'a' ? a : b, id)) console.log(`  ${id}: REMAKE — every take ${(k === 'a' ? a : b).ratchet ? 'ticks like a reel (딸깍 반복)' : 'repeats one hit evenly'}; rewrite the prompt (one sound, its transient, enough seconds) and generate under a new id`);
     copyFileSync(join(T, `${id}-${k}.mp3`), join(A, id + '.mp3'));
     P.picks[id] = { take: k, why: force[id] ? 'owner' : 'measured', a, ...(b ? { b } : {}) };
     console.log(id, k, 'a', JSON.stringify(a), b ? 'b ' + JSON.stringify(b) : ''); }

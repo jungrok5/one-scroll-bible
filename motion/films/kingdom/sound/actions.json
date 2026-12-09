@@ -3,8 +3,8 @@
  "dur": 1198,
  "ori": "h",
  "read": "page",
- "made": "2026-12-07T13:31",
- "cover": 1,
+ "made": "2026-12-09T00:39",
+ "cover": 0.92,
  "cover_of": "must",
  "need": 537,
  "need_kinds": [
@@ -1120,7 +1120,10 @@
    "what": "LAKE1 shot a1 → a2 (TB_L1.shots)",
    "src": "block",
    "covered": true,
-   "sfx": [],
+   "sfx": [
+    "X007",
+    "P01"
+   ],
    "part": 1
   },
   {
@@ -1129,8 +1132,11 @@
    "kind": "sub",
    "what": "sub N103 «어느 날, 베드로는 밤새 그물을 내렸지만 한 마리도»",
    "src": "text",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X007",
+    "P01"
+   ],
    "part": 1
   },
   {
@@ -1139,8 +1145,11 @@
    "kind": "act",
    "what": "LAKE1 lake-peter3d-b: two men haul the net up over the rail hand over hand (wet rope through hands, wooden rail; a pull about every 0.9 s)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X007",
+    "P01"
+   ],
    "as": "bed",
    "part": 1
   },
@@ -1150,8 +1159,10 @@
    "kind": "act",
    "what": "LAKE1 lake-peter3d-b: the empty net rises out of the lake, water streaming and dripping from its mesh back into the water (trickle, drips)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X007"
+   ],
    "as": "bed",
    "part": 1
   },
@@ -1181,10 +1192,8 @@
    "kind": "act",
    "what": "LAKE1 lake-peter3d-b: the seated man (Jesus, back view) stretches his arm out toward the deep water (sleeve, robe)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X007"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 1
@@ -1206,8 +1215,10 @@
    "kind": "scene",
    "what": "LAKE1 shot a3 → uwA (TB_L1.shots)",
    "src": "block",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X009"
+   ],
    "part": 1
   },
   {
@@ -1216,8 +1227,10 @@
    "kind": "sub",
    "what": "sub N105 «그물이 찢어질 만큼 고기가 올라왔습니다.»",
    "src": "text",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X009"
+   ],
    "part": 1
   },
   {
@@ -1226,8 +1239,10 @@
    "kind": "act",
    "what": "LAKE1 lake-peter3d-b: under the hull: silver fish pour into the net, it bellies and the hull above heels (muffled underwater rush, many bodies in water)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X009"
+   ],
    "as": "bed",
    "part": 1
   },
@@ -1237,7 +1252,7 @@
    "kind": "scene",
    "what": "LAKE1 shot uwA → tA (TB_L1.shots)",
    "src": "block",
-   "covered": false,
+   "covered": true,
    "sfx": [],
    "part": 1
   },
@@ -1283,7 +1298,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X008"
+    "X010"
    ],
    "part": 1
   },
@@ -1295,7 +1310,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X008"
+    "X010"
    ],
    "as": "spot",
    "priority": "must",
@@ -1309,7 +1324,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X008"
+    "X010"
    ],
    "as": "spot",
    "priority": "nice",
@@ -1323,7 +1338,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X008"
+    "X010"
    ],
    "as": "spot",
    "priority": "nice",
@@ -1337,7 +1352,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X008"
+    "X010"
    ],
    "as": "spot",
    "priority": "nice",
@@ -1351,7 +1366,8 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X008"
+    "X010",
+    "X011"
    ],
    "part": 1
   },
@@ -1361,8 +1377,10 @@
    "kind": "sub",
    "what": "sub N106 «그런데 베드로는 그 고기를 붙들지 않았습니다. 그분»",
    "src": "text",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X011"
+   ],
    "part": 1
   },
   {
@@ -1371,8 +1389,10 @@
    "kind": "act",
    "what": "LAKE1 lake-peter3d-b: silver fish leap and flop all over the boat (wet slaps on wood, splashes)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X011"
+   ],
    "as": "bed",
    "part": 1
   },
@@ -1384,7 +1404,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X009"
+    "X012"
    ],
    "as": "spot",
    "priority": "must",
@@ -1398,7 +1418,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X009"
+    "X012"
    ],
    "as": "spot",
    "priority": "nice",
@@ -1410,8 +1430,10 @@
    "kind": "light",
    "what": "LAKE1 lake-peter3d-b: the sun lifts and spreads gold over the lake and the boat",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "P05"
+   ],
    "as": "bed",
    "part": 1
   },
@@ -1441,10 +1463,8 @@
    "kind": "gold",
    "what": "gold word 「나는 죄인이로소이다」 of Q101",
    "src": "text",
-   "covered": true,
-   "sfx": [
-    "X010"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 1
@@ -1499,7 +1519,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X011"
+    "X014"
    ],
    "as": "spot",
    "priority": "must",
@@ -1511,8 +1531,10 @@
    "kind": "scene",
    "what": "LAKE1 shot a7 → a8 (TB_L1.shots)",
    "src": "block",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X015"
+   ],
    "part": 1
   },
   {
@@ -1521,8 +1543,10 @@
    "kind": "move",
    "what": "LAKE1 lake-peter3d-b: the camera cranes slowly up over the beach, the boats drawn up and the torn net on the sand",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X015"
+   ],
    "as": "bed",
    "part": 1
   },
@@ -1532,8 +1556,10 @@
    "kind": "sub",
    "what": "sub N108 «베드로는 모든 것을 버려 두고, 그분을 따라나섰습니»",
    "src": "text",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X015"
+   ],
    "part": 1
   },
   {
@@ -1542,8 +1568,10 @@
    "kind": "act",
    "what": "LAKE1 lake-peter3d-b: small figures walk away up the beach to the road (footsteps on sand and gravel)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X015"
+   ],
    "as": "bed",
    "part": 1
   },
@@ -1555,7 +1583,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X012"
+    "X016"
    ],
    "as": "spot",
    "priority": "must",
@@ -1569,7 +1597,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X012"
+    "X016"
    ],
    "part": 2
   },
@@ -1581,7 +1609,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X012"
+    "X016"
    ],
    "part": 2
   },
@@ -1655,7 +1683,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X013"
+    "X017"
    ],
    "part": 2
   },
@@ -1667,7 +1695,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X013"
+    "X017"
    ],
    "as": "bed",
    "part": 2
@@ -1680,7 +1708,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X013"
+    "X017"
    ],
    "part": 2
   },
@@ -1692,7 +1720,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X013"
+    "X017"
    ],
    "as": "spot",
    "priority": "must",
@@ -1706,7 +1734,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X013"
+    "X017"
    ],
    "as": "bed",
    "part": 2
@@ -1719,7 +1747,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X013"
+    "X017"
    ],
    "as": "bed",
    "part": 2
@@ -1743,7 +1771,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X014"
+    "X018"
    ],
    "part": 2
   },
@@ -1755,7 +1783,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X014"
+    "X018"
    ],
    "as": "spot",
    "priority": "nice",
@@ -1801,7 +1829,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X015"
+    "X019"
    ],
    "part": 2
   },
@@ -1813,7 +1841,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X015"
+    "X019"
    ],
    "part": 2
   },
@@ -1825,7 +1853,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X015"
+    "X019"
    ],
    "part": 2
   },
@@ -1838,7 +1866,7 @@
    "cont": true,
    "covered": true,
    "sfx": [
-    "X015"
+    "X019"
    ],
    "as": "bed",
    "part": 2
@@ -1852,7 +1880,7 @@
    "cont": true,
    "covered": true,
    "sfx": [
-    "X015"
+    "X019"
    ],
    "as": "bed",
    "part": 2
@@ -1866,7 +1894,7 @@
    "cont": true,
    "covered": true,
    "sfx": [
-    "X015"
+    "X019"
    ],
    "as": "bed",
    "part": 2
@@ -1880,7 +1908,7 @@
    "cont": true,
    "covered": true,
    "sfx": [
-    "X015"
+    "X019"
    ],
    "as": "bed",
    "part": 2
@@ -1893,7 +1921,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X015"
+    "X019"
    ],
    "as": "spot",
    "priority": "must",
@@ -1907,7 +1935,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X015"
+    "X019"
    ],
    "as": "spot",
    "priority": "nice",
@@ -1931,7 +1959,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X016"
+    "X020"
    ],
    "as": "spot",
    "priority": "must",
@@ -2012,7 +2040,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X017"
+    "X021"
    ],
    "part": 2
   },
@@ -2024,7 +2052,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X017"
+    "X021"
    ],
    "as": "spot",
    "priority": "must",
@@ -2038,7 +2066,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X017"
+    "X021"
    ],
    "as": "spot",
    "priority": "nice",
@@ -2052,7 +2080,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X017"
+    "X021"
    ],
    "part": 2
   },
@@ -2064,7 +2092,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X017"
+    "X021"
    ],
    "part": 2
   },
@@ -2076,7 +2104,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X017"
+    "X021"
    ],
    "part": 2
   },
@@ -2108,8 +2136,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X018",
-    "X019"
+    "X022",
+    "X023"
    ],
    "as": "spot",
    "priority": "nice",
@@ -2123,8 +2151,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X018",
-    "X019"
+    "X022",
+    "X023"
    ],
    "as": "spot",
    "priority": "nice",
@@ -2138,8 +2166,8 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X018",
-    "X019"
+    "X022",
+    "X023"
    ],
    "part": 2
   },
@@ -2151,8 +2179,8 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X018",
-    "X019"
+    "X022",
+    "X023"
    ],
    "part": 2
   },
@@ -2164,8 +2192,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X018",
-    "X019"
+    "X022",
+    "X023"
    ],
    "as": "spot",
    "priority": "nice",
@@ -2179,8 +2207,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X018",
-    "X019"
+    "X022",
+    "X023"
    ],
    "as": "bed",
    "part": 2
@@ -2235,7 +2263,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X020"
+    "X024"
    ],
    "as": "spot",
    "priority": "nice",
@@ -2249,7 +2277,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X020"
+    "X024"
    ],
    "part": 2
   },
@@ -2261,7 +2289,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X020"
+    "X024"
    ],
    "part": 2
   },
@@ -2274,7 +2302,7 @@
    "cont": true,
    "covered": true,
    "sfx": [
-    "X020"
+    "X024"
    ],
    "as": "bed",
    "part": 2
@@ -2287,7 +2315,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X020"
+    "X024"
    ],
    "part": 2
   },
@@ -2299,7 +2327,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X020"
+    "X024"
    ],
    "as": "spot",
    "priority": "must",
@@ -2335,7 +2363,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X021"
+    "X025"
    ],
    "part": 2
   },
@@ -2347,7 +2375,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X021"
+    "X025"
    ],
    "as": "spot",
    "priority": "nice",
@@ -2361,7 +2389,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X021"
+    "X025"
    ],
    "part": 2
   },
@@ -2373,7 +2401,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X021"
+    "X025"
    ],
    "as": "spot",
    "priority": "nice",
@@ -2387,7 +2415,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X021"
+    "X025"
    ],
    "as": "spot",
    "priority": "nice",
@@ -2423,7 +2451,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X022"
+    "X026"
    ],
    "as": "spot",
    "priority": "nice",
@@ -2437,7 +2465,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X023"
+    "X027"
    ],
    "part": 2
   },
@@ -2449,7 +2477,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X023"
+    "X027"
    ],
    "as": "spot",
    "priority": "nice",
@@ -2463,7 +2491,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X023"
+    "X027"
    ],
    "part": 2
   },
@@ -2475,7 +2503,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X023"
+    "X027"
    ],
    "as": "spot",
    "priority": "must",
@@ -2489,7 +2517,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X023"
+    "X027"
    ],
    "part": 2
   },
@@ -2501,7 +2529,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X023"
+    "X027"
    ],
    "as": "spot",
    "priority": "nice",
@@ -2515,7 +2543,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X023"
+    "X027"
    ],
    "part": 2
   },
@@ -2572,7 +2600,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X024"
+    "X028"
    ],
    "part": 2
   },
@@ -2584,7 +2612,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X024"
+    "X028"
    ],
    "as": "spot",
    "priority": "must",
@@ -2679,7 +2707,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X025"
+    "X029"
    ],
    "part": 2
   },
@@ -2691,7 +2719,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X025"
+    "X029"
    ],
    "as": "spot",
    "priority": "nice",
@@ -2705,7 +2733,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X025"
+    "X029"
    ],
    "part": 2
   },
@@ -2717,7 +2745,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X025"
+    "X029"
    ],
    "as": "bed",
    "part": 2
@@ -2784,7 +2812,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X026"
+    "X030"
    ],
    "as": "spot",
    "priority": "must",
@@ -2798,7 +2826,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X027"
+    "X031"
    ],
    "as": "spot",
    "priority": "nice",
@@ -2812,7 +2840,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X027"
+    "X031"
    ],
    "part": 2
   },
@@ -2824,7 +2852,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X027"
+    "X031"
    ],
    "part": 2
   },
@@ -2836,7 +2864,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X027"
+    "X031"
    ],
    "part": 2
   },
@@ -2848,7 +2876,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X027"
+    "X031"
    ],
    "as": "bed",
    "part": 2
@@ -2861,7 +2889,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X027"
+    "X031"
    ],
    "as": "bed",
    "part": 2
@@ -2958,7 +2986,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X028"
+    "X032"
    ],
    "as": "spot",
    "priority": "must",
@@ -2972,7 +3000,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X028"
+    "X032"
    ],
    "part": 2
   },
@@ -2984,7 +3012,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X028"
+    "X032"
    ],
    "as": "spot",
    "priority": "nice",
@@ -3124,7 +3152,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X029"
+    "X033"
    ],
    "as": "spot",
    "priority": "must",
@@ -3138,7 +3166,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X029"
+    "X033"
    ],
    "part": 3
   },
@@ -3150,7 +3178,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X029"
+    "X033"
    ],
    "part": 3
   },
@@ -3162,7 +3190,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X029"
+    "X033"
    ],
    "part": 3
   },
@@ -3175,7 +3203,7 @@
    "cont": true,
    "covered": true,
    "sfx": [
-    "X029"
+    "X033"
    ],
    "as": "bed",
    "part": 3
@@ -3270,7 +3298,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X030"
+    "X034"
    ],
    "part": 3
   },
@@ -3282,7 +3310,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X030"
+    "X034"
    ],
    "as": "spot",
    "priority": "must",
@@ -3296,7 +3324,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X030"
+    "X034"
    ],
    "part": 3
   },
@@ -3308,7 +3336,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X030"
+    "X034"
    ],
    "as": "bed",
    "part": 3
@@ -3333,7 +3361,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X031"
+    "X035"
    ],
    "part": 3
   },
@@ -3345,7 +3373,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X031"
+    "X035"
    ],
    "as": "spot",
    "priority": "nice",
@@ -3359,7 +3387,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X032"
+    "X036"
    ],
    "as": "spot",
    "priority": "must",
@@ -3373,7 +3401,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X032"
+    "X036"
    ],
    "part": 3
   },
@@ -3385,7 +3413,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X032"
+    "X036"
    ],
    "part": 3
   },
@@ -3397,7 +3425,7 @@
    "src": "flash",
    "covered": true,
    "sfx": [
-    "X032"
+    "X036"
    ],
    "as": "spot",
    "priority": "nice",
@@ -3423,7 +3451,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X033"
+    "X037"
    ],
    "part": 3
   },
@@ -3435,7 +3463,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X033"
+    "X037"
    ],
    "as": "spot",
    "priority": "nice",
@@ -3461,7 +3489,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X034"
+    "X038"
    ],
    "part": 3
   },
@@ -3473,7 +3501,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X034"
+    "X038"
    ],
    "as": "bed",
    "part": 3
@@ -3486,7 +3514,7 @@
    "src": "flash",
    "covered": true,
    "sfx": [
-    "X034"
+    "X038"
    ],
    "as": "spot",
    "priority": "must",
@@ -3551,7 +3579,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X035"
+    "X039"
    ],
    "part": 3
   },
@@ -3563,7 +3591,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X035"
+    "X039"
    ],
    "as": "spot",
    "priority": "must",
@@ -3577,7 +3605,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X035"
+    "X039"
    ],
    "as": "spot",
    "priority": "nice",
@@ -3591,7 +3619,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X035"
+    "X039"
    ],
    "part": 3
   },
@@ -3603,7 +3631,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X035"
+    "X039"
    ],
    "part": 3
   },
@@ -3616,7 +3644,7 @@
    "cont": true,
    "covered": true,
    "sfx": [
-    "X035"
+    "X039"
    ],
    "as": "bed",
    "part": 3
@@ -3629,7 +3657,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X035"
+    "X039"
    ],
    "part": 3
   },
@@ -3641,7 +3669,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X035"
+    "X039"
    ],
    "as": "bed",
    "part": 3
@@ -3654,7 +3682,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X035"
+    "X039"
    ],
    "part": 3
   },
@@ -3666,7 +3694,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X035"
+    "X039"
    ],
    "as": "bed",
    "part": 3
@@ -3690,7 +3718,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X036"
+    "X040"
    ],
    "part": 3
   },
@@ -3702,7 +3730,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X036"
+    "X040"
    ],
    "as": "bed",
    "part": 3
@@ -3715,7 +3743,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X036"
+    "X040"
    ],
    "part": 3
   },
@@ -3727,7 +3755,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X036"
+    "X040"
    ],
    "as": "spot",
    "priority": "nice",
@@ -3741,7 +3769,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X036"
+    "X040"
    ],
    "part": 3
   },
@@ -3753,7 +3781,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X036"
+    "X040"
    ],
    "as": "bed",
    "part": 3
@@ -3766,7 +3794,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X036"
+    "X040"
    ],
    "part": 3
   },
@@ -3800,7 +3828,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X037"
+    "X041"
    ],
    "as": "spot",
    "priority": "must",
@@ -3814,7 +3842,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X037"
+    "X041"
    ],
    "as": "spot",
    "priority": "nice",
@@ -3828,7 +3856,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X037"
+    "X041"
    ],
    "part": 3
   },
@@ -3840,7 +3868,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X037"
+    "X041"
    ],
    "as": "bed",
    "part": 3
@@ -3853,7 +3881,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X038"
+    "X042"
    ],
    "as": "spot",
    "priority": "nice",
@@ -3867,7 +3895,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X039"
+    "X043"
    ],
    "part": 3
   },
@@ -3879,7 +3907,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X039"
+    "X043"
    ],
    "as": "spot",
    "priority": "nice",
@@ -3893,7 +3921,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X039"
+    "X043"
    ],
    "as": "spot",
    "priority": "nice",
@@ -3907,7 +3935,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X040"
+    "X044"
    ],
    "part": 3
   },
@@ -3919,7 +3947,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X040"
+    "X044"
    ],
    "part": 3
   },
@@ -3931,7 +3959,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X040"
+    "X044"
    ],
    "as": "spot",
    "priority": "must",
@@ -3945,7 +3973,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X040"
+    "X044"
    ],
    "as": "spot",
    "priority": "nice",
@@ -3971,7 +3999,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X041"
+    "X045"
    ],
    "as": "spot",
    "priority": "nice",
@@ -3985,7 +4013,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X041"
+    "X045"
    ],
    "as": "spot",
    "priority": "nice",
@@ -3999,7 +4027,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X042"
+    "X046"
    ],
    "as": "spot",
    "priority": "must",
@@ -4013,8 +4041,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X042",
-    "X043"
+    "X046",
+    "X047"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4092,7 +4120,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X044"
+    "X048"
    ],
    "as": "spot",
    "priority": "must",
@@ -4106,7 +4134,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X045"
+    "X049"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4120,7 +4148,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X045"
+    "X049"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4134,7 +4162,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X046"
+    "X050"
    ],
    "as": "spot",
    "priority": "must",
@@ -4148,7 +4176,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X046"
+    "X050"
    ],
    "as": "bed",
    "part": 3
@@ -4161,7 +4189,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X047"
+    "X051"
    ],
    "part": 3
   },
@@ -4173,7 +4201,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X047"
+    "X051"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4187,7 +4215,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X048"
+    "X052"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4201,7 +4229,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X048"
+    "X052"
    ],
    "as": "spot",
    "priority": "must",
@@ -4215,7 +4243,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X048"
+    "X052"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4229,7 +4257,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X048"
+    "X052"
    ],
    "as": "bed",
    "part": 3
@@ -4276,7 +4304,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X049"
+    "X053"
    ],
    "as": "spot",
    "priority": "must",
@@ -4290,7 +4318,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X049"
+    "X053"
    ],
    "as": "bed",
    "part": 3
@@ -4336,7 +4364,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X050"
+    "X054"
    ],
    "as": "spot",
    "priority": "must",
@@ -4350,7 +4378,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X051"
+    "X055"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4364,7 +4392,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X051"
+    "X055"
    ],
    "part": 3
   },
@@ -4376,7 +4404,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X051"
+    "X055"
    ],
    "part": 3
   },
@@ -4389,7 +4417,7 @@
    "cont": true,
    "covered": true,
    "sfx": [
-    "X051"
+    "X055"
    ],
    "as": "bed",
    "part": 3
@@ -4403,7 +4431,7 @@
    "cont": true,
    "covered": true,
    "sfx": [
-    "X051"
+    "X055"
    ],
    "as": "bed",
    "part": 3
@@ -4448,7 +4476,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X052"
+    "X056"
    ],
    "part": 3
   },
@@ -4460,7 +4488,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X052"
+    "X056"
    ],
    "as": "spot",
    "priority": "must",
@@ -4527,7 +4555,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X053"
+    "X057"
    ],
    "part": 3
   },
@@ -4539,7 +4567,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X053"
+    "X057"
    ],
    "as": "bed",
    "part": 3
@@ -4552,7 +4580,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X053"
+    "X057"
    ],
    "part": 3
   },
@@ -4564,7 +4592,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X053"
+    "X057"
    ],
    "as": "spot",
    "priority": "must",
@@ -4578,7 +4606,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X054"
+    "X058"
    ],
    "part": 3
   },
@@ -4590,7 +4618,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X054"
+    "X058"
    ],
    "part": 3
   },
@@ -4602,7 +4630,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X054"
+    "X058"
    ],
    "part": 3
   },
@@ -4614,7 +4642,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X054"
+    "X058"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4628,7 +4656,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X054"
+    "X058"
    ],
    "as": "bed",
    "part": 3
@@ -4641,7 +4669,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X054"
+    "X058"
    ],
    "as": "bed",
    "part": 3
@@ -4654,7 +4682,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X054"
+    "X058"
    ],
    "part": 3
   },
@@ -4666,7 +4694,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X054"
+    "X058"
    ],
    "as": "bed",
    "part": 3
@@ -4679,7 +4707,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X055"
+    "X059"
    ],
    "as": "spot",
    "priority": "must",
@@ -4693,7 +4721,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X055"
+    "X059"
    ],
    "part": 3
   },
@@ -4705,7 +4733,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X055"
+    "X059"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4729,7 +4757,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X056"
+    "X060"
    ],
    "as": "spot",
    "priority": "must",
@@ -4743,7 +4771,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X056"
+    "X060"
    ],
    "part": 4
   },
@@ -4786,7 +4814,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X057"
+    "X061"
    ],
    "part": 4
   },
@@ -4798,7 +4826,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X057"
+    "X061"
    ],
    "part": 4
   },
@@ -4810,7 +4838,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X057"
+    "X061"
    ],
    "part": 4
   },
@@ -4822,7 +4850,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X057"
+    "X061"
    ],
    "as": "spot",
    "priority": "must",
@@ -4836,7 +4864,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X057"
+    "X061"
    ],
    "part": 4
   },
@@ -4848,7 +4876,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X057"
+    "X061"
    ],
    "part": 4
   },
@@ -4903,7 +4931,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X058"
+    "X062"
    ],
    "part": 4
   },
@@ -4915,7 +4943,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X058"
+    "X062"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4929,8 +4957,8 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X058",
-    "X059"
+    "X062",
+    "X063"
    ],
    "as": "spot",
    "priority": "must",
@@ -4944,7 +4972,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X059"
+    "X063"
    ],
    "part": 4
   },
@@ -4956,7 +4984,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X059"
+    "X063"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4970,7 +4998,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X060"
+    "X064"
    ],
    "part": 4
   },
@@ -4982,7 +5010,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X060"
+    "X064"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4996,7 +5024,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X060"
+    "X064"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5010,7 +5038,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X061"
+    "X065"
    ],
    "part": 4
   },
@@ -5022,7 +5050,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X061"
+    "X065"
    ],
    "part": 4
   },
@@ -5034,7 +5062,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X061"
+    "X065"
    ],
    "as": "bed",
    "part": 4
@@ -5047,7 +5075,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X061"
+    "X065"
    ],
    "part": 4
   },
@@ -5059,7 +5087,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X061"
+    "X065"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5073,7 +5101,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X061"
+    "X065"
    ],
    "part": 4
   },
@@ -5085,7 +5113,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X061"
+    "X065"
    ],
    "part": 4
   },
@@ -5097,7 +5125,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X061"
+    "X065"
    ],
    "as": "spot",
    "priority": "must",
@@ -5121,7 +5149,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X062"
+    "X066"
    ],
    "part": 4
   },
@@ -5133,7 +5161,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X062"
+    "X066"
    ],
    "part": 4
   },
@@ -5145,7 +5173,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X062"
+    "X066"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5159,7 +5187,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X062"
+    "X066"
    ],
    "part": 4
   },
@@ -5171,7 +5199,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X063"
+    "X067"
    ],
    "part": 4
   },
@@ -5183,7 +5211,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X063"
+    "X067"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5197,7 +5225,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X064"
+    "X068"
    ],
    "part": 4
   },
@@ -5209,7 +5237,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X064"
+    "X068"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5223,7 +5251,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X064"
+    "X068"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5237,7 +5265,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X064"
+    "X068"
    ],
    "part": 4
   },
@@ -5249,7 +5277,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X064"
+    "X068"
    ],
    "part": 4
   },
@@ -5261,7 +5289,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X064"
+    "X068"
    ],
    "as": "bed",
    "part": 4
@@ -5274,7 +5302,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X064"
+    "X068"
    ],
    "part": 4
   },
@@ -5286,7 +5314,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X064"
+    "X068"
    ],
    "as": "spot",
    "priority": "must",
@@ -5300,7 +5328,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X064"
+    "X068"
    ],
    "part": 4
   },
@@ -5312,7 +5340,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X064"
+    "X068"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5338,7 +5366,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X065"
+    "X069"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5352,7 +5380,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X065"
+    "X069"
    ],
    "part": 4
   },
@@ -5364,7 +5392,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X065"
+    "X069"
    ],
    "as": "bed",
    "part": 4
@@ -5398,7 +5426,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X066"
+    "X070"
    ],
    "as": "spot",
    "priority": "must",
@@ -5424,7 +5452,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X067"
+    "X071"
    ],
    "part": 4
   },
@@ -5436,7 +5464,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X067"
+    "X071"
    ],
    "part": 4
   },
@@ -5448,7 +5476,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X067"
+    "X071"
    ],
    "part": 4
   },
@@ -5460,7 +5488,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X067"
+    "X071"
    ],
    "as": "spot",
    "priority": "must",
@@ -5474,7 +5502,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X067"
+    "X071"
    ],
    "part": 4
   },
@@ -5486,7 +5514,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X067"
+    "X071"
    ],
    "as": "bed",
    "part": 4
@@ -5519,7 +5547,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X068"
+    "X072"
    ],
    "as": "spot",
    "priority": "must",
@@ -5533,7 +5561,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X068"
+    "X072"
    ],
    "part": 4
   },
@@ -5545,7 +5573,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X068"
+    "X072"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5559,7 +5587,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X068"
+    "X072"
    ],
    "part": 4
   },
@@ -5571,7 +5599,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X068"
+    "X072"
    ],
    "as": "bed",
    "part": 4
@@ -5584,7 +5612,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X068"
+    "X072"
    ],
    "part": 4
   },
@@ -5596,7 +5624,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X068"
+    "X072"
    ],
    "as": "bed",
    "part": 4
@@ -5609,7 +5637,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X069"
+    "X073"
    ],
    "part": 4
   },
@@ -5621,7 +5649,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X069"
+    "X073"
    ],
    "part": 4
   },
@@ -5633,7 +5661,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X069"
+    "X073"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5647,7 +5675,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X069"
+    "X073"
    ],
    "part": 4
   },
@@ -5659,7 +5687,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X070"
+    "X074"
    ],
    "as": "spot",
    "priority": "must",
@@ -5673,7 +5701,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X070"
+    "X074"
    ],
    "part": 4
   },
@@ -5697,7 +5725,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X071"
+    "P07"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5711,7 +5739,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X071"
+    "P07"
    ],
    "part": 4
   },
@@ -5723,7 +5751,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X071"
+    "P07"
    ],
    "part": 4
   },
@@ -5735,7 +5763,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X071"
+    "P07"
    ],
    "as": "bed",
    "part": 4
@@ -5748,7 +5776,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X071"
+    "P07"
    ],
    "as": "bed",
    "part": 4
@@ -5759,10 +5787,8 @@
    "kind": "light",
    "what": "ZAC jericho3d: sun shafts open through the gaps in the canopy",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X072"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 4
@@ -5804,10 +5830,8 @@
    "kind": "beat",
    "what": "ZAC TJ.peek",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X073"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -5816,10 +5840,8 @@
    "kind": "act",
    "what": "ZAC jericho3d: Zacchaeus leans out from his limb to see (robe on bark, leaves stir)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X073"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 4
@@ -5830,10 +5852,8 @@
    "kind": "beat",
    "what": "ZAC TJ.shaft",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X073"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -5842,10 +5862,8 @@
    "kind": "light",
    "what": "ZAC jericho3d: the sun shafts in the crown strengthen on him, the motes lit",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X073"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 4
@@ -5866,10 +5884,8 @@
    "kind": "beat",
    "what": "ZAC TJ.shrink — 「죄인이라」: he draws back into the leaves",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X074"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -5878,10 +5894,8 @@
    "kind": "act",
    "what": "ZAC jericho3d: he draws back into the leaves (leaves rustle, robe on bark)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X074"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 4
@@ -5892,8 +5906,10 @@
    "kind": "beat",
    "what": "ZAC TJ.cslow — (#134) the crowd slows and stops round him",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X079"
+   ],
    "part": 4
   },
   {
@@ -5902,8 +5918,10 @@
    "kind": "act",
    "what": "ZAC jericho3d: the throng round him slows and comes to a halt (many feet shuffle to a stop, the murmur drops)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X079"
+   ],
    "as": "bed",
    "part": 4
   },
@@ -5913,8 +5931,10 @@
    "kind": "sub",
    "what": "label L12 «누가복음 19장 · 예수님을 보려고 나무에 오른 세»",
    "src": "text",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X079"
+   ],
    "part": 4
   },
   {
@@ -5923,8 +5943,10 @@
    "kind": "beat",
    "what": "ZAC TJ.a2 — (round 2) WA · WB",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X079"
+   ],
    "part": 4
   },
   {
@@ -5933,8 +5955,10 @@
    "kind": "act",
    "what": "ZAC jericho3d: Jesus walks down the dusty road toward the tree and eases to a stop under the limb (sandals on dust)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X079"
+   ],
    "as": "spot",
    "priority": "nice",
    "part": 4
@@ -5945,8 +5969,10 @@
    "kind": "flash",
    "what": "big change in the render (scene score ≥ 0.25)",
    "src": "flash",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X079"
+   ],
    "as": "spot",
    "priority": "nice",
    "part": 4
@@ -5957,8 +5983,10 @@
    "kind": "quote",
    "what": "quote Q18 «삭개오야 속히 내려오라 내가 오늘 네 집에 유하여야»",
    "src": "text",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X079"
+   ],
    "part": 4
   },
   {
@@ -5967,8 +5995,10 @@
    "kind": "beat",
    "what": "ZAC TJ.pour — the light pours through the branches",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X079"
+   ],
    "part": 4
   },
   {
@@ -5977,8 +6007,10 @@
    "kind": "light",
    "what": "ZAC jericho3d: the sunlight pours through the branches onto the road round him",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X079"
+   ],
    "as": "bed",
    "part": 4
   },
@@ -6010,11 +6042,8 @@
    "kind": "beat",
    "what": "ZAC TJ.look — (#135: a beat after he stops, then the slow look up: 1.8 s) // … and lifts his head (the c",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X075",
-    "X076"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6023,11 +6052,8 @@
    "kind": "act",
    "what": "ZAC jericho3d: he lifts his head and chest to the tree — the call",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X075",
-    "X076"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 4
@@ -6038,11 +6064,8 @@
    "kind": "gold",
    "what": "gold word 「네 집에」 of Q18",
    "src": "text",
-   "covered": true,
-   "sfx": [
-    "X075",
-    "X076"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 4
@@ -6073,8 +6096,10 @@
    "kind": "sub",
    "what": "sub N33 «사람들은 죄인의 집에 들어갔다며 수군거렸지만, 삭개»",
    "src": "text",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "P09"
+   ],
    "part": 4
   },
   {
@@ -6083,8 +6108,10 @@
    "kind": "cut",
    "what": "ZAC wj → b1 (ZSC)",
    "src": "block",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "P09"
+   ],
    "as": "spot",
    "priority": "nice",
    "part": 4
@@ -6095,8 +6122,10 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.b1",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "P09"
+   ],
    "part": 4
   },
   {
@@ -6105,8 +6134,10 @@
    "kind": "act",
    "what": "ZAC gouache-house: the murmurers at the low walls lean together and whisper (a hushed mutter, one behind his hand)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "P09"
+   ],
    "as": "bed",
    "part": 4
   },
@@ -6116,8 +6147,10 @@
    "kind": "act",
    "what": "ZAC gouache-house: Zacchaeus at the wall by the door beckons the guest on (sleeve rustle)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "P09"
+   ],
    "as": "bed",
    "part": 4
   },
@@ -6127,8 +6160,10 @@
    "kind": "act",
    "what": "ZAC gouache-house: the guest walks up the night street to the open door and over the threshold (sandals on packed earth)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "P09"
+   ],
    "as": "bed",
    "part": 4
   },
@@ -6138,10 +6173,8 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.turnLook — one of them turns his head to the door",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X077"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6150,10 +6183,8 @@
    "kind": "act",
    "what": "ZAC gouache-house: one of the murmurers turns his head to the door (cloth rustle)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X077"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 4
@@ -6164,10 +6195,8 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.welcome — the open arm toward the door (it takes over from the beckoning in the same 0.9 s)",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X078"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6176,10 +6205,8 @@
    "kind": "act",
    "what": "ZAC gouache-house: Zacchaeus opens his arm toward the door, welcoming him in",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X078"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 4
@@ -6190,10 +6217,8 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.n33b — 「삭개오는 기뻐하며 그 왕을 모셔 들였습니다」",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X078"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6202,8 +6227,10 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.lampUp — the light inside comes up as they go in",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X084"
+   ],
    "part": 4
   },
   {
@@ -6212,8 +6239,10 @@
    "kind": "light",
    "what": "ZAC gouache-house: the lamps inside come up and their warm light spills out onto the street",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X084"
+   ],
    "as": "bed",
    "part": 4
   },
@@ -6225,7 +6254,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X079"
+    "X084"
    ],
    "part": 4
   },
@@ -6235,10 +6264,8 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.zTurn — he turns (stepping) to the door …",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X079"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6247,10 +6274,8 @@
    "kind": "act",
    "what": "ZAC gouache-house: he turns to the door, stepping",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X079"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 4
@@ -6261,10 +6286,8 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.zWalk — … and follows him in",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X079"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6273,10 +6296,8 @@
    "kind": "act",
    "what": "ZAC gouache-house: he follows the guest in (small quick steps on earth, then the threshold)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X079"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "bed",
    "part": 4
   },
@@ -6288,7 +6309,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X080"
+    "X087"
    ],
    "part": 4
   },
@@ -6300,7 +6321,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X080"
+    "X087"
    ],
    "as": "spot",
    "priority": "must",
@@ -6314,7 +6335,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X080"
+    "X087"
    ],
    "part": 4
   },
@@ -6326,7 +6347,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X080"
+    "X087"
    ],
    "part": 4
   },
@@ -6338,7 +6359,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X080"
+    "X087"
    ],
    "part": 4
   },
@@ -6350,7 +6371,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X080"
+    "X087"
    ],
    "part": 4
   },
@@ -6362,7 +6383,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X080"
+    "X087"
    ],
    "as": "bed",
    "part": 4
@@ -6448,8 +6469,10 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.ip1",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X088"
+   ],
    "part": 4
   },
   {
@@ -6458,8 +6481,10 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.push1 — they push them across",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X088"
+   ],
    "part": 4
   },
   {
@@ -6468,8 +6493,10 @@
    "kind": "act",
    "what": "ZAC gouache-house: he pushes the three purses across the table toward the guest (leather sliding on wood, coins shifting inside)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X088"
+   ],
    "as": "bed",
    "part": 4
   },
@@ -6479,10 +6506,8 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.spill1 — coins slide out of the tipped purse (until the second half: no still stretch)",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X081"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6491,10 +6516,8 @@
    "kind": "act",
    "what": "ZAC gouache-house: coins slide out of the lying purse and spread on the lit wood (coin clinks, sliding to rest)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X081"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "bed",
    "part": 4
   },
@@ -6504,10 +6527,8 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.ispill1",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X081"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6516,10 +6537,8 @@
    "kind": "gold",
    "what": "gold word 「절반을 가난한 자들에게」 of Q19",
    "src": "text",
-   "covered": true,
-   "sfx": [
-    "X081"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 4
@@ -6530,10 +6549,8 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.back1 — the hands go back to the big purse by his side",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X082"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6542,10 +6559,8 @@
    "kind": "act",
    "what": "ZAC gouache-house: his hands lift back to the big purse by his side",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X082"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 4
@@ -6556,10 +6571,8 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.ib",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X082"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6568,8 +6581,10 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.q19b — 「만일 누구의 것을 속여 빼앗은 일이 있으면 네 갑절이나 갚겠나이다」",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X091"
+   ],
    "part": 4
   },
   {
@@ -6578,8 +6593,10 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.push2 — and push it across after the rest",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X091"
+   ],
    "part": 4
   },
   {
@@ -6588,8 +6605,10 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.ip2",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X091"
+   ],
    "part": 4
   },
   {
@@ -6598,8 +6617,10 @@
    "kind": "act",
    "what": "ZAC gouache-house: he pushes the big purse across after the others (heavy leather dragged on wood, coins inside)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X091"
+   ],
    "as": "bed",
    "part": 4
   },
@@ -6629,10 +6650,8 @@
    "kind": "sub",
    "what": "sub N33c «예수님이 말씀하셨습니다.»",
    "src": "text",
-   "covered": true,
-   "sfx": [
-    "X083"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6641,10 +6660,8 @@
    "kind": "cut",
    "what": "ZAC b3 → b4 (ZSC)",
    "src": "block",
-   "covered": true,
-   "sfx": [
-    "X083"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 4
@@ -6655,10 +6672,8 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.b4",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X083"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6667,10 +6682,8 @@
    "kind": "act",
    "what": "ZAC gouache-house: Zacchaeus, standing in the lamplight, opens his hands before him",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X083"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 4
@@ -6681,10 +6694,8 @@
    "kind": "beat",
    "what": "ZAC gouache-house.beats.look — the guest raises his head",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X083"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6693,10 +6704,8 @@
    "kind": "act",
    "what": "ZAC gouache-house: the guest in the doorway lifts his head to him (cloth rustle)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X083"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 4
@@ -6707,10 +6716,8 @@
    "kind": "light",
    "what": "ZAC gouache-house: the light on Zacchaeus grows",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X083"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "bed",
    "part": 4
   },
@@ -6722,7 +6729,8 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X084"
+    "X093",
+    "X094"
    ],
    "part": 4
   },
@@ -6734,7 +6742,8 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X084"
+    "X093",
+    "X094"
    ],
    "part": 4
   },
@@ -6746,7 +6755,8 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X084"
+    "X093",
+    "X094"
    ],
    "as": "spot",
    "priority": "nice",
@@ -6760,7 +6770,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X084"
+    "X093",
+    "X094"
    ],
    "as": "spot",
    "priority": "nice",
@@ -6774,7 +6785,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X084"
+    "X093",
+    "X094"
    ],
    "as": "bed",
    "part": 4
@@ -6787,7 +6799,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X084"
+    "X093",
+    "X094"
    ],
    "as": "bed",
    "part": 4
@@ -6800,7 +6813,8 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X084"
+    "X093",
+    "X094"
    ],
    "as": "spot",
    "priority": "must",
@@ -6814,7 +6828,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X084"
+    "X093",
+    "X094"
    ],
    "as": "bed",
    "part": 4
@@ -6827,7 +6842,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X085"
+    "X095"
    ],
    "as": "spot",
    "priority": "nice",
@@ -6849,10 +6864,8 @@
    "kind": "light",
    "what": "ZAC nocturne3d: the running light reaches the man sitting in the dark doorway and rests on him",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X086"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 4
@@ -6863,10 +6876,8 @@
    "kind": "gold",
    "what": "gold word 「잃어버린 자를 찾아」 of Q19c",
    "src": "text",
-   "covered": true,
-   "sfx": [
-    "X086"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 4
@@ -6877,10 +6888,8 @@
    "kind": "beat",
    "what": "ZAC nocturne3d.beats.reach — the light reaches the man in the dark; he lifts his head",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X086"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6889,10 +6898,8 @@
    "kind": "act",
    "what": "ZAC nocturne3d: the man in the dark lifts his head (cloth rustle, a breath)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X086"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 4
@@ -6905,7 +6912,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X087"
+    "X097"
    ],
    "part": 4
   },
@@ -6917,7 +6924,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X087"
+    "X097"
    ],
    "as": "spot",
    "priority": "nice",
@@ -6931,7 +6938,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X087"
+    "X097"
    ],
    "part": 4
   },
@@ -6943,7 +6950,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X087"
+    "X097"
    ],
    "as": "bed",
    "part": 4
@@ -6956,7 +6963,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X087"
+    "X097"
    ],
    "part": 4
   },
@@ -6968,7 +6975,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X087"
+    "X097"
    ],
    "part": 4
   },
@@ -6980,7 +6987,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X087"
+    "X097"
    ],
    "as": "spot",
    "priority": "must",
@@ -7016,7 +7023,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X088"
+    "X098"
    ],
    "part": 4
   },
@@ -7028,7 +7035,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X088"
+    "X098"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7042,7 +7049,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X088"
+    "X098"
    ],
    "part": 4
   },
@@ -7054,7 +7061,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X088"
+    "X098"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7078,7 +7085,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X089"
+    "X099"
    ],
    "part": 4
   },
@@ -7090,7 +7097,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X089"
+    "X099"
    ],
    "as": "spot",
    "priority": "must",
@@ -7157,7 +7164,8 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X090"
+    "X100",
+    "X101"
    ],
    "part": 4
   },
@@ -7169,7 +7177,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X090"
+    "X100",
+    "X101"
    ],
    "as": "spot",
    "priority": "must",
@@ -7183,7 +7192,9 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X090"
+    "X100",
+    "X101",
+    "X102"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7197,7 +7208,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X090"
+    "X101",
+    "X102"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7255,7 +7267,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X091"
+    "X103"
    ],
    "part": 4
   },
@@ -7267,7 +7279,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X091"
+    "X103"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7281,7 +7293,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X091"
+    "X103"
    ],
    "part": 4
   },
@@ -7293,7 +7305,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X091"
+    "X103"
    ],
    "part": 4
   },
@@ -7305,7 +7317,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X091"
+    "X103"
    ],
    "part": 4
   },
@@ -7317,7 +7329,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X091"
+    "X103"
    ],
    "as": "bed",
    "part": 4
@@ -7330,7 +7342,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X091"
+    "X103"
    ],
    "as": "bed",
    "part": 4
@@ -7343,7 +7355,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X092"
+    "X104"
    ],
    "as": "spot",
    "priority": "must",
@@ -7377,7 +7389,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X093"
+    "X105"
    ],
    "part": 4
   },
@@ -7389,7 +7401,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X093"
+    "X105"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7403,7 +7415,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X093"
+    "X105"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7480,7 +7492,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X094"
+    "X106"
    ],
    "as": "spot",
    "priority": "must",
@@ -7494,7 +7506,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X095"
+    "X107"
    ],
    "part": 4
   },
@@ -7506,7 +7518,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X095"
+    "X107"
    ],
    "part": 4
   },
@@ -7518,7 +7530,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X095"
+    "X107"
    ],
    "part": 4
   },
@@ -7530,7 +7542,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X095"
+    "X107"
    ],
    "as": "spot",
    "priority": "must",
@@ -7544,7 +7556,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X095"
+    "X107"
    ],
    "as": "bed",
    "part": 4
@@ -7567,7 +7579,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X096"
+    "X108"
    ],
    "as": "spot",
    "priority": "must",
@@ -7581,7 +7593,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X097"
+    "X109"
    ],
    "part": 4
   },
@@ -7593,7 +7605,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X097"
+    "X109"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7607,7 +7619,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X097"
+    "X109"
    ],
    "part": 4
   },
@@ -7619,7 +7631,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X097"
+    "X109"
    ],
    "as": "bed",
    "part": 4
@@ -7632,7 +7644,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X098"
+    "X110"
    ],
    "part": 4
   },
@@ -7644,7 +7656,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X098"
+    "X110"
    ],
    "part": 4
   },
@@ -7656,7 +7668,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X098"
+    "X110"
    ],
    "as": "spot",
    "priority": "must",
@@ -7670,7 +7682,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X098"
+    "X110"
    ],
    "as": "bed",
    "part": 4
@@ -7683,7 +7695,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X098"
+    "X110"
    ],
    "as": "bed",
    "part": 4
@@ -7812,7 +7824,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X099"
+    "X111"
    ],
    "as": "bed",
    "part": 4
@@ -7825,7 +7837,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X099"
+    "X111"
    ],
    "part": 4
   },
@@ -7837,7 +7849,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X099"
+    "X111"
    ],
    "as": "spot",
    "priority": "must",
@@ -7851,7 +7863,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X099"
+    "X111"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7935,7 +7947,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X100"
+    "X112"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7949,7 +7961,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X100"
+    "X112"
    ],
    "part": 4
   },
@@ -7961,7 +7973,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X100"
+    "X112"
    ],
    "as": "bed",
    "part": 4
@@ -7974,7 +7986,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X100"
+    "X112"
    ],
    "as": "spot",
    "priority": "must",
@@ -8039,7 +8051,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X101"
+    "X113"
    ],
    "as": "spot",
    "priority": "must",
@@ -8053,7 +8065,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X101"
+    "X113"
    ],
    "part": 5
   },
@@ -8137,7 +8149,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X102"
+    "X114"
    ],
    "as": "spot",
    "priority": "must",
@@ -8181,7 +8193,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X103"
+    "X115"
    ],
    "part": 5
   },
@@ -8193,7 +8205,7 @@
    "src": "flash",
    "covered": true,
    "sfx": [
-    "X103"
+    "X115"
    ],
    "as": "spot",
    "priority": "must",
@@ -8207,7 +8219,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X104"
+    "X116"
    ],
    "part": 5
   },
@@ -8219,7 +8231,7 @@
    "src": "flash",
    "covered": true,
    "sfx": [
-    "X104"
+    "X116"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8233,7 +8245,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X104"
+    "X116"
    ],
    "part": 5
   },
@@ -8245,7 +8257,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X104"
+    "X116"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8281,7 +8293,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X105"
+    "X117"
    ],
    "part": 5
   },
@@ -8294,7 +8306,7 @@
    "priority": "must",
    "covered": true,
    "sfx": [
-    "X105"
+    "X117"
    ],
    "as": "spot",
    "part": 5
@@ -8307,7 +8319,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X105"
+    "X117"
    ],
    "part": 5
   },
@@ -8319,7 +8331,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X105"
+    "X117"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8374,7 +8386,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X106"
+    "X118"
    ],
    "part": 5
   },
@@ -8386,7 +8398,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X106"
+    "X118"
    ],
    "as": "spot",
    "priority": "must",
@@ -8400,7 +8412,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X107"
+    "X119"
    ],
    "part": 5
   },
@@ -8412,7 +8424,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X107"
+    "X119"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8426,7 +8438,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X107"
+    "X119"
    ],
    "part": 5
   },
@@ -8438,7 +8450,7 @@
    "src": "flash",
    "covered": true,
    "sfx": [
-    "X107"
+    "X119"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8452,7 +8464,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X108"
+    "X120"
    ],
    "part": 5
   },
@@ -8464,7 +8476,7 @@
    "src": "flash",
    "covered": true,
    "sfx": [
-    "X108"
+    "X120"
    ],
    "as": "spot",
    "priority": "must",
@@ -8478,7 +8490,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X109"
+    "X121"
    ],
    "part": 5
   },
@@ -8490,7 +8502,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X109"
+    "X121"
    ],
    "as": "spot",
    "priority": "must",
@@ -8504,7 +8516,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X109"
+    "X121"
    ],
    "part": 5
   },
@@ -8516,7 +8528,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X109"
+    "X121"
    ],
    "part": 5
   },
@@ -8528,7 +8540,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X109"
+    "X121"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8542,7 +8554,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X110"
+    "X122"
    ],
    "part": 5
   },
@@ -8554,7 +8566,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X110"
+    "X122"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8568,7 +8580,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X111"
+    "X123"
    ],
    "part": 5
   },
@@ -8580,7 +8592,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X111"
+    "X123"
    ],
    "part": 5
   },
@@ -8592,7 +8604,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X111"
+    "X123"
    ],
    "as": "spot",
    "priority": "must",
@@ -8606,7 +8618,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X111"
+    "X123"
    ],
    "part": 5
   },
@@ -8640,7 +8652,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X112"
+    "X124"
    ],
    "part": 5
   },
@@ -8652,7 +8664,7 @@
    "src": "flash",
    "covered": true,
    "sfx": [
-    "X112"
+    "X124"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8666,7 +8678,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X113",
+    "X125",
     "B2"
    ],
    "part": 5
@@ -8680,7 +8692,7 @@
    "priority": "must",
    "covered": true,
    "sfx": [
-    "X113",
+    "X125",
     "B2"
    ],
    "as": "spot",
@@ -8694,7 +8706,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X114"
+    "X126"
    ],
    "part": 5
   },
@@ -8706,7 +8718,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X114"
+    "X126"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8720,7 +8732,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X114"
+    "X126"
    ],
    "part": 5
   },
@@ -8732,7 +8744,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X114"
+    "X126"
    ],
    "part": 5
   },
@@ -8744,7 +8756,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X114"
+    "X126"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8758,7 +8770,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X114"
+    "X126"
    ],
    "part": 5
   },
@@ -8770,7 +8782,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X114"
+    "X126"
    ],
    "part": 5
   },
@@ -8782,7 +8794,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X114"
+    "X126"
    ],
    "as": "bed",
    "part": 5
@@ -8795,7 +8807,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X114"
+    "X126"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8809,7 +8821,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X115"
+    "X127"
    ],
    "part": 5
   },
@@ -8821,7 +8833,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X115"
+    "X127"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8835,7 +8847,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X115"
+    "X127"
    ],
    "as": "spot",
    "priority": "must",
@@ -8849,7 +8861,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X115"
+    "X127"
    ],
    "as": "bed",
    "part": 5
@@ -8862,7 +8874,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X115"
+    "X127"
    ],
    "part": 5
   },
@@ -8874,7 +8886,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X115"
+    "X127"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9024,7 +9036,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X117"
+    "X129"
    ],
    "part": 5
   },
@@ -9036,7 +9048,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X117"
+    "X129"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9050,7 +9062,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X117"
+    "X129"
    ],
    "part": 5
   },
@@ -9062,7 +9074,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X117"
+    "X129"
    ],
    "as": "spot",
    "priority": "must",
@@ -9076,8 +9088,8 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X117",
-    "X118"
+    "X129",
+    "X130"
    ],
    "part": 5
   },
@@ -9089,8 +9101,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X117",
-    "X118"
+    "X129",
+    "X130"
    ],
    "part": 5
   },
@@ -9102,7 +9114,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X119"
+    "X131"
    ],
    "part": 5
   },
@@ -9114,7 +9126,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X119"
+    "X131"
    ],
    "part": 5
   },
@@ -9126,7 +9138,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X119"
+    "X131"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9140,7 +9152,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X119"
+    "X131"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9154,7 +9166,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X119"
+    "X131"
    ],
    "part": 5
   },
@@ -9166,7 +9178,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X119"
+    "X131"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9224,7 +9236,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X120"
+    "X132"
    ],
    "part": 5
   },
@@ -9236,7 +9248,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X120"
+    "X132"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9250,7 +9262,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X120"
+    "X132"
    ],
    "as": "spot",
    "priority": "must",
@@ -9264,7 +9276,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X121"
+    "X133"
    ],
    "part": 5
   },
@@ -9276,7 +9288,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X121"
+    "X133"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9290,7 +9302,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X121"
+    "X133"
    ],
    "part": 5
   },
@@ -9302,7 +9314,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X121"
+    "X133"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9316,7 +9328,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X121"
+    "X133"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9330,7 +9342,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X121"
+    "X133"
    ],
    "as": "bed",
    "part": 5
@@ -9343,7 +9355,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X121"
+    "X133"
    ],
    "part": 5
   },
@@ -9365,7 +9377,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X122"
+    "X134"
    ],
    "part": 5
   },
@@ -9377,7 +9389,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X122"
+    "X134"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9413,7 +9425,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X123"
+    "X135"
    ],
    "part": 5
   },
@@ -9426,7 +9438,7 @@
    "priority": "must",
    "covered": true,
    "sfx": [
-    "X123"
+    "X135"
    ],
    "as": "spot",
    "part": 5
@@ -9461,7 +9473,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X124"
+    "X136"
    ],
    "part": 5
   },
@@ -9473,7 +9485,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X124"
+    "X136"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9509,7 +9521,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X125"
+    "X137"
    ],
    "part": 5
   },
@@ -9521,7 +9533,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X125"
+    "X137"
    ],
    "as": "spot",
    "priority": "must",
@@ -9535,7 +9547,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X125"
+    "X137"
    ],
    "part": 5
   },
@@ -9547,7 +9559,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X125"
+    "X137"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9561,7 +9573,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X125"
+    "X137"
    ],
    "part": 5
   },
@@ -9573,7 +9585,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X126"
+    "X138"
    ],
    "part": 5
   },
@@ -9586,7 +9598,7 @@
    "as": "bed",
    "covered": true,
    "sfx": [
-    "X126"
+    "X138"
    ],
    "part": 5
   },
@@ -9598,7 +9610,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X126"
+    "X138"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9612,7 +9624,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X126"
+    "X138"
    ],
    "part": 6
   },
@@ -9634,7 +9646,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X127"
+    "X139"
    ],
    "part": 6
   },
@@ -9646,7 +9658,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X127"
+    "X139"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9660,7 +9672,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X127"
+    "X139"
    ],
    "part": 6
   },
@@ -9672,7 +9684,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X127"
+    "X139"
    ],
    "as": "spot",
    "priority": "must",
@@ -9748,7 +9760,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X128"
+    "X140"
    ],
    "part": 6
   },
@@ -9760,7 +9772,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X128"
+    "X140"
    ],
    "as": "bed",
    "part": 6
@@ -9773,7 +9785,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X128"
+    "X140"
    ],
    "as": "spot",
    "priority": "must",
@@ -9787,7 +9799,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X129"
+    "X141"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9801,7 +9813,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X129"
+    "X141"
    ],
    "as": "bed",
    "part": 6
@@ -9814,7 +9826,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X130"
+    "X142"
    ],
    "part": 6
   },
@@ -9826,7 +9838,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X130"
+    "X142"
    ],
    "part": 6
   },
@@ -9838,7 +9850,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X130"
+    "X142"
    ],
    "as": "spot",
    "priority": "must",
@@ -9852,7 +9864,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X131"
+    "X143"
    ],
    "part": 6
   },
@@ -9864,7 +9876,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X131"
+    "X143"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9878,7 +9890,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X131"
+    "X143"
    ],
    "as": "spot",
    "priority": "must",
@@ -9892,7 +9904,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X132"
+    "X144"
    ],
    "part": 6
   },
@@ -9904,7 +9916,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X132"
+    "X144"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9918,7 +9930,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X132"
+    "X144"
    ],
    "part": 6
   },
@@ -9930,7 +9942,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X132"
+    "X144"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9944,7 +9956,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X132"
+    "X144"
    ],
    "part": 6
   },
@@ -10017,7 +10029,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X133"
+    "X145"
    ],
    "part": 6
   },
@@ -10029,7 +10041,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X133"
+    "X145"
    ],
    "as": "spot",
    "priority": "must",
@@ -10156,7 +10168,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X134"
+    "X146"
    ],
    "as": "bed",
    "part": 6
@@ -10169,7 +10181,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X134"
+    "X146"
    ],
    "part": 6
   },
@@ -10181,7 +10193,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X134"
+    "X146"
    ],
    "as": "spot",
    "priority": "must",
@@ -10195,7 +10207,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X135"
+    "X147"
    ],
    "part": 6
   },
@@ -10207,7 +10219,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X135"
+    "X147"
    ],
    "as": "spot",
    "priority": "nice",
@@ -10221,7 +10233,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X136"
+    "X148"
    ],
    "part": 6
   },
@@ -10233,7 +10245,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X136"
+    "X148"
    ],
    "as": "spot",
    "priority": "must",
@@ -10319,7 +10331,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X137"
+    "X149"
    ],
    "part": 6
   },
@@ -10331,7 +10343,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X137"
+    "X149"
    ],
    "as": "spot",
    "priority": "must",
@@ -10345,7 +10357,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X137"
+    "X149"
    ],
    "part": 6
   },
@@ -10357,7 +10369,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X137"
+    "X149"
    ],
    "as": "bed",
    "part": 6
@@ -10390,7 +10402,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X138"
+    "X150"
    ],
    "as": "spot",
    "priority": "nice",
@@ -10404,7 +10416,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X138"
+    "X150"
    ],
    "part": 6
   },
@@ -10416,7 +10428,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X138"
+    "X150"
    ],
    "part": 6
   },
@@ -10428,7 +10440,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X138"
+    "X150"
    ],
    "part": 6
   },
@@ -10440,7 +10452,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X138"
+    "X150"
    ],
    "as": "spot",
    "priority": "must",
@@ -10454,7 +10466,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X139"
+    "X151"
    ],
    "part": 6
   },
@@ -10466,7 +10478,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X139"
+    "X151"
    ],
    "as": "spot",
    "priority": "nice",
@@ -10480,7 +10492,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X140"
+    "X152"
    ],
    "as": "spot",
    "priority": "must",
@@ -10494,7 +10506,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X140"
+    "X152"
    ],
    "part": 6
   },
@@ -10721,7 +10733,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X141"
+    "X153"
    ],
    "as": "spot",
    "priority": "must",
@@ -10747,7 +10759,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X142"
+    "X154"
    ],
    "part": 6
   },
@@ -10759,7 +10771,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X142"
+    "X154"
    ],
    "part": 6
   },
@@ -10771,7 +10783,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X142"
+    "X154"
    ],
    "as": "spot",
    "priority": "must",
@@ -10785,7 +10797,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X142"
+    "X154"
    ],
    "part": 6
   },
@@ -10797,7 +10809,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X142"
+    "X154"
    ],
    "as": "bed",
    "part": 6
@@ -10810,7 +10822,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X143"
+    "X155"
    ],
    "as": "spot",
    "priority": "nice",
@@ -10824,7 +10836,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X143"
+    "X155"
    ],
    "part": 6
   },
@@ -10836,7 +10848,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X143"
+    "X155"
    ],
    "part": 6
   },
@@ -10892,7 +10904,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X144"
+    "X156"
    ],
    "part": 6
   },
@@ -10904,7 +10916,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X144"
+    "X156"
    ],
    "part": 6
   },
@@ -10916,7 +10928,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X144"
+    "X156"
    ],
    "as": "spot",
    "priority": "must",
@@ -10930,7 +10942,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X144"
+    "X156"
    ],
    "part": 6
   },
@@ -10942,7 +10954,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X144"
+    "X156"
    ],
    "as": "bed",
    "part": 6
@@ -10955,7 +10967,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X144"
+    "X156"
    ],
    "part": 6
   },
@@ -10967,7 +10979,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X144"
+    "X156"
    ],
    "part": 6
   },
@@ -10979,7 +10991,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X144"
+    "X156"
    ],
    "as": "bed",
    "part": 6
@@ -10992,7 +11004,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X144"
+    "X156"
    ],
    "part": 6
   },
@@ -11078,7 +11090,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X145",
+    "X157",
     "B6"
    ],
    "as": "spot",
@@ -11093,7 +11105,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X145"
+    "X157"
    ],
    "part": 6
   },
@@ -11105,7 +11117,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X145"
+    "X157"
    ],
    "as": "bed",
    "part": 6
@@ -11118,7 +11130,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X145"
+    "X157"
    ],
    "as": "bed",
    "part": 6
@@ -11131,7 +11143,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X145"
+    "X157"
    ],
    "part": 6
   },
@@ -11143,7 +11155,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X145"
+    "X157"
    ],
    "as": "bed",
    "part": 6
@@ -11156,7 +11168,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X145"
+    "X157"
    ],
    "part": 6
   },
@@ -11220,7 +11232,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X146"
+    "X158"
    ],
    "as": "spot",
    "priority": "must",
@@ -11399,7 +11411,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X147"
+    "X159"
    ],
    "as": "spot",
    "priority": "nice",
@@ -11413,7 +11425,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X147"
+    "X159"
    ],
    "part": 7
   },
@@ -11425,7 +11437,7 @@
    "src": "manual",
    "covered": true,
    "sfx": [
-    "X147"
+    "X159"
    ],
    "as": "spot",
    "priority": "must",
@@ -11449,7 +11461,7 @@
    "src": "manual",
    "covered": true,
    "sfx": [
-    "X148"
+    "X160"
    ],
    "as": "spot",
    "priority": "must",
@@ -11505,7 +11517,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X149"
+    "X161"
    ],
    "as": "spot",
    "priority": "must",
@@ -11519,7 +11531,7 @@
    "src": "manual",
    "covered": true,
    "sfx": [
-    "X150"
+    "X162"
    ],
    "as": "spot",
    "priority": "must",
@@ -11607,7 +11619,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X151"
+    "X163"
    ],
    "part": 7
   },
@@ -11619,7 +11631,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X151"
+    "X163"
    ],
    "as": "spot",
    "priority": "nice",
@@ -11633,7 +11645,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X151"
+    "X163"
    ],
    "part": 7
   },
@@ -11645,7 +11657,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X151"
+    "X163"
    ],
    "as": "spot",
    "priority": "must",
@@ -11659,7 +11671,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X151"
+    "X163"
    ],
    "part": 7
   },
@@ -11671,7 +11683,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X152"
+    "X165"
    ],
    "as": "spot",
    "priority": "must",
@@ -11685,7 +11697,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X152"
+    "X165"
    ],
    "part": 7
   },
@@ -11697,7 +11709,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X152"
+    "X165"
    ],
    "as": "bed",
    "part": 7
@@ -11710,7 +11722,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X152"
+    "X165"
    ],
    "as": "bed",
    "part": 7
@@ -11722,7 +11734,9 @@
    "what": "LAKE2 shot b1 → b2 (TB_L2.shots)",
    "src": "block",
    "covered": true,
-   "sfx": [],
+   "sfx": [
+    "X166"
+   ],
    "part": 7
   },
   {
@@ -11732,7 +11746,9 @@
    "what": "LAKE2 shot b1 → b2 (lake-peter3d-b.beats.shots)",
    "src": "block",
    "covered": true,
-   "sfx": [],
+   "sfx": [
+    "X166"
+   ],
    "part": 7
   },
   {
@@ -11741,8 +11757,10 @@
    "kind": "sub",
    "what": "sub N161 «그날 밤도, 한 마리도 잡지 못했습니다.»",
    "src": "text",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X166"
+   ],
    "part": 7
   },
   {
@@ -11751,8 +11769,10 @@
    "kind": "act",
    "what": "LAKE2 lake-peter3d-b: two men haul the net up over the rail hand over hand (wet rope through hands, wooden rail; a pull about every 0.9 s)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X166"
+   ],
    "as": "bed",
    "part": 7
   },
@@ -11762,8 +11782,10 @@
    "kind": "act",
    "what": "LAKE2 lake-peter3d-b: the same empty net rises out of the dark water, water streaming and dripping from it (trickle, drips)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X166"
+   ],
    "as": "bed",
    "part": 7
   },
@@ -11774,7 +11796,9 @@
    "what": "LAKE2 shot b2 → b3 (TB_L2.shots)",
    "src": "block",
    "covered": true,
-   "sfx": [],
+   "sfx": [
+    "X167"
+   ],
    "part": 7
   },
   {
@@ -11784,7 +11808,9 @@
    "what": "LAKE2 shot b2 → b3 (lake-peter3d-b.beats.shots)",
    "src": "block",
    "covered": true,
-   "sfx": [],
+   "sfx": [
+    "X167"
+   ],
    "part": 7
   },
   {
@@ -11793,8 +11819,10 @@
    "kind": "sub",
    "what": "sub N162 «날이 새어 갈 때, 바닷가에 선 누군가가 그물을 배»",
    "src": "text",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X167"
+   ],
    "part": 7
   },
   {
@@ -11803,8 +11831,10 @@
    "kind": "light",
    "what": "LAKE2 lake-peter3d-b: far off on the misty shore a lone figure stands by a speck of fire (a small fire, distant crackle)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X167"
+   ],
    "as": "bed",
    "part": 7
   },
@@ -11815,7 +11845,9 @@
    "what": "LAKE2 shot b3 → uwB (TB_L2.shots)",
    "src": "block",
    "covered": true,
-   "sfx": [],
+   "sfx": [
+    "X168"
+   ],
    "part": 7
   },
   {
@@ -11825,7 +11857,9 @@
    "what": "LAKE2 shot b3 → uwB (lake-peter3d-b.beats.shots)",
    "src": "block",
    "covered": true,
-   "sfx": [],
+   "sfx": [
+    "X168"
+   ],
    "part": 7
   },
   {
@@ -11834,8 +11868,10 @@
    "kind": "sub",
    "what": "sub N163 «그물을 들 수 없을 만큼 고기가 올라왔습니다. 처음»",
    "src": "text",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X168"
+   ],
    "part": 7
   },
   {
@@ -11844,8 +11880,10 @@
    "kind": "act",
    "what": "LAKE2 lake-peter3d-b: under the hull: fish pour into the net slowly until it is full and heavy (muffled underwater rush)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X168"
+   ],
    "as": "bed",
    "part": 7
   },
@@ -11869,7 +11907,8 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X153"
+    "X169",
+    "X170"
    ],
    "part": 7
   },
@@ -11881,7 +11920,8 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X153"
+    "X169",
+    "X170"
    ],
    "part": 7
   },
@@ -11893,7 +11933,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X153"
+    "X169",
+    "X170"
    ],
    "as": "spot",
    "priority": "must",
@@ -11907,7 +11948,8 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X153"
+    "X169",
+    "X170"
    ],
    "part": 7
   },
@@ -11919,7 +11961,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X153"
+    "X169",
+    "X170"
    ],
    "as": "bed",
    "part": 7
@@ -11932,7 +11975,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X153"
+    "X169",
+    "X170"
    ],
    "as": "bed",
    "part": 7
@@ -11945,7 +11989,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X154"
+    "X171"
    ],
    "as": "spot",
    "priority": "nice",
@@ -11959,7 +12003,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X155"
+    "X172"
    ],
    "as": "spot",
    "priority": "nice",
@@ -11971,8 +12015,10 @@
    "kind": "act",
    "what": "LAKE2 lake-peter3d-b: surge 3: the boat lurches and spray bursts at the bow (water slap, spray)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X173"
+   ],
    "as": "spot",
    "priority": "nice",
    "part": 7
@@ -11985,7 +12031,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X156"
+    "X173"
    ],
    "part": 7
   },
@@ -11997,7 +12043,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X156"
+    "X173"
    ],
    "part": 7
   },
@@ -12009,7 +12055,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X156"
+    "X173"
    ],
    "as": "spot",
    "priority": "must",
@@ -12021,10 +12067,8 @@
    "kind": "sub",
    "what": "sub N164 «'주님이시라'는 말을 듣자, 베드로는 겉옷을 두르고»",
    "src": "text",
-   "covered": true,
-   "sfx": [
-    "X156"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 7
   },
   {
@@ -12047,7 +12091,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X157"
+    "X175",
+    "X176"
    ],
    "as": "spot",
    "priority": "nice",
@@ -12061,7 +12106,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X157"
+    "X175",
+    "X176"
    ],
    "as": "bed",
    "part": 7
@@ -12072,8 +12118,10 @@
    "kind": "scene",
    "what": "LAKE2 shot b5 → b6 (TB_L2.shots)",
    "src": "block",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X177"
+   ],
    "part": 7
   },
   {
@@ -12082,8 +12130,10 @@
    "kind": "scene",
    "what": "LAKE2 shot b5 → b6 (lake-peter3d-b.beats.shots)",
    "src": "block",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X177"
+   ],
    "part": 7
   },
   {
@@ -12092,8 +12142,10 @@
    "kind": "sub",
    "what": "label L106 «요한복음 21장 · 갈릴리 바닷가의 아침»",
    "src": "text",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X177"
+   ],
    "part": 7
   },
   {
@@ -12102,8 +12154,10 @@
    "kind": "act",
    "what": "LAKE2 lake-peter3d-b: fish and bread lie on a charcoal fire, sparks rising (charcoal crackle, sizzle)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X177"
+   ],
    "as": "bed",
    "part": 7
   },
@@ -12113,8 +12167,10 @@
    "kind": "quote",
    "what": "quote Q117 «육지에 올라보니 숯불이 있는데 그 위에 생선이 놓였»",
    "src": "text",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X177"
+   ],
    "part": 7
   },
   {
@@ -12123,10 +12179,8 @@
    "kind": "gold",
    "what": "gold word 「숯불」 of Q117",
    "src": "text",
-   "covered": true,
-   "sfx": [
-    "X158"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 7
@@ -12241,7 +12295,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X159"
+    "X179"
    ],
    "as": "spot",
    "priority": "must",
@@ -12297,7 +12351,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X160"
+    "X180"
    ],
    "as": "spot",
    "priority": "must",
@@ -12322,7 +12376,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X161"
+    "X181"
    ],
    "part": 7
   },
@@ -12334,7 +12388,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X161"
+    "X181"
    ],
    "as": "spot",
    "priority": "must",
@@ -12410,7 +12464,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X162"
+    "X182"
    ],
    "part": 7
   },
@@ -12422,7 +12476,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X162"
+    "X182"
    ],
    "as": "spot",
    "priority": "must",
@@ -12436,7 +12490,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X163"
+    "X183"
    ],
    "as": "spot",
    "priority": "must",
@@ -12450,7 +12504,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X163"
+    "X183"
    ],
    "part": 8
   },
@@ -12462,7 +12516,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X163"
+    "X183"
    ],
    "part": 8
   },
@@ -12505,7 +12559,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X164"
+    "X184"
    ],
    "part": 8
   },
@@ -12517,7 +12571,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X164"
+    "X184"
    ],
    "as": "spot",
    "priority": "nice",
@@ -12531,7 +12585,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X164"
+    "X184"
    ],
    "part": 8
   },
@@ -12543,7 +12597,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X164"
+    "X184"
    ],
    "as": "spot",
    "priority": "must",
@@ -12599,7 +12653,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X165"
+    "X185"
    ],
    "as": "spot",
    "priority": "must",
@@ -12613,7 +12667,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X166"
+    "X186"
    ],
    "part": 8
   },
@@ -12625,7 +12679,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X166"
+    "X186"
    ],
    "as": "spot",
    "priority": "nice",
@@ -12690,7 +12744,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X167"
+    "X187"
    ],
    "part": 8
   },
@@ -12702,7 +12756,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X167"
+    "X187"
    ],
    "part": 8
   },
@@ -12714,7 +12768,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X167"
+    "X187"
    ],
    "as": "bed",
    "part": 8
@@ -12727,7 +12781,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X167"
+    "X187"
    ],
    "as": "spot",
    "priority": "nice",
@@ -12741,7 +12795,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X167"
+    "X187"
    ],
    "part": 8
   },
@@ -12753,7 +12807,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X167"
+    "X187"
    ],
    "as": "spot",
    "priority": "must",
@@ -12767,7 +12821,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X167"
+    "X187"
    ],
    "part": 8
   },
@@ -12779,7 +12833,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X168"
+    "X188"
    ],
    "part": 8
   },
@@ -12791,7 +12845,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X168"
+    "X188"
    ],
    "part": 8
   },
@@ -12803,7 +12857,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X168"
+    "X188"
    ],
    "part": 8
   },
@@ -12815,7 +12869,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X168"
+    "X188"
    ],
    "as": "bed",
    "part": 8
@@ -12828,7 +12882,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X168"
+    "X188"
    ],
    "part": 8
   },
@@ -12840,7 +12894,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X168"
+    "X188"
    ],
    "as": "spot",
    "priority": "nice",
@@ -12854,7 +12908,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X168"
+    "X188"
    ],
    "part": 8
   },
@@ -12866,7 +12920,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X168"
+    "X188"
    ],
    "as": "spot",
    "priority": "must",
@@ -12880,7 +12934,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X168"
+    "X188"
    ],
    "part": 8
   },
@@ -12892,7 +12946,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X168"
+    "X188"
    ],
    "as": "spot",
    "priority": "nice",
@@ -12906,7 +12960,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X168"
+    "X188"
    ],
    "as": "bed",
    "part": 8
@@ -12919,7 +12973,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X168"
+    "X188"
    ],
    "part": 8
   },
@@ -12931,7 +12985,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X168"
+    "X188"
    ],
    "as": "bed",
    "part": 8
@@ -12965,7 +13019,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X169"
+    "X189"
    ],
    "part": 8
   },
@@ -12977,7 +13031,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X169"
+    "X189"
    ],
    "as": "spot",
    "priority": "nice",
@@ -12991,7 +13045,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X169"
+    "X189"
    ],
    "part": 8
   },
@@ -13003,7 +13057,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X169"
+    "X189"
    ],
    "as": "bed",
    "part": 8
@@ -13069,7 +13123,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X170"
+    "X190"
    ],
    "part": 8
   },
@@ -13081,7 +13135,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X170"
+    "X190"
    ],
    "as": "spot",
    "priority": "must",
@@ -13117,7 +13171,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X171"
+    "X191"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13131,7 +13185,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X171"
+    "X191"
    ],
    "part": 8
   },
@@ -13143,7 +13197,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X171"
+    "X191"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13157,7 +13211,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X171"
+    "X191"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13171,7 +13225,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X171"
+    "X191"
    ],
    "as": "bed",
    "part": 8
@@ -13184,7 +13238,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X171"
+    "X191"
    ],
    "as": "bed",
    "part": 8
@@ -13197,7 +13251,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X172"
+    "X192"
    ],
    "as": "spot",
    "priority": "must",
@@ -13211,7 +13265,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X173"
+    "X193"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13225,7 +13279,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X173"
+    "X193"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13239,7 +13293,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X173"
+    "X193"
    ],
    "part": 8
   },
@@ -13251,7 +13305,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X174"
+    "X194"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13265,7 +13319,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X174"
+    "X194"
    ],
    "part": 8
   },
@@ -13277,7 +13331,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X174"
+    "X194"
    ],
    "part": 8
   },
@@ -13289,7 +13343,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X174"
+    "X194"
    ],
    "part": 8
   },
@@ -13301,7 +13355,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X174"
+    "X194"
    ],
    "as": "bed",
    "part": 8
@@ -13314,7 +13368,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X174"
+    "X194"
    ],
    "as": "bed",
    "part": 8
@@ -13327,7 +13381,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X174"
+    "X194"
    ],
    "part": 8
   },
@@ -13339,7 +13393,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X175"
+    "X195"
    ],
    "part": 8
   },
@@ -13351,7 +13405,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X175"
+    "X195"
    ],
    "as": "spot",
    "priority": "must",
@@ -13365,7 +13419,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X175"
+    "X195"
    ],
    "part": 8
   },
@@ -13377,7 +13431,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X175"
+    "X195"
    ],
    "as": "bed",
    "part": 8
@@ -13434,7 +13488,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X176"
+    "X196"
    ],
    "as": "bed",
    "part": 8
@@ -13447,7 +13501,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X176"
+    "X196"
    ],
    "part": 8
   },
@@ -13459,7 +13513,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X176"
+    "X196"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13473,7 +13527,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X177"
+    "X197"
    ],
    "part": 8
   },
@@ -13485,7 +13539,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X177"
+    "X197"
    ],
    "as": "spot",
    "priority": "must",
@@ -13499,7 +13553,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X178"
+    "X198"
    ],
    "part": 8
   },
@@ -13511,7 +13565,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X178"
+    "X198"
    ],
    "part": 8
   },
@@ -13523,7 +13577,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X178"
+    "X198"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13537,7 +13591,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X178"
+    "X198"
    ],
    "as": "bed",
    "part": 8
@@ -13581,7 +13635,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X179"
+    "X199"
    ],
    "part": 8
   },
@@ -13593,7 +13647,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X179"
+    "X199"
    ],
    "as": "spot",
    "priority": "must",
@@ -13607,7 +13661,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X179"
+    "X199"
    ],
    "as": "bed",
    "part": 8
@@ -13620,7 +13674,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X180"
+    "X200"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13634,7 +13688,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X180"
+    "X200"
    ],
    "part": 8
   },
@@ -13646,7 +13700,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X180"
+    "X200"
    ],
    "as": "bed",
    "part": 8
@@ -13659,7 +13713,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X180"
+    "X200"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13697,7 +13751,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X181"
+    "X201"
    ],
    "as": "spot",
    "priority": "must",
@@ -13711,7 +13765,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X181"
+    "X201"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13737,7 +13791,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X182"
+    "X202"
    ],
    "part": 8
   },
@@ -13749,7 +13803,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X182"
+    "X202"
    ],
    "as": "spot",
    "priority": "must",
@@ -13763,7 +13817,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X182"
+    "X202"
    ],
    "part": 8
   },
@@ -13799,7 +13853,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X184"
+    "X203"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13813,7 +13867,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X184"
+    "X203"
    ],
    "as": "bed",
    "part": 8
@@ -13826,7 +13880,7 @@
    "src": "flash",
    "covered": true,
    "sfx": [
-    "X184"
+    "X203"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13840,7 +13894,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X183"
+    "X204"
    ],
    "part": 8
   },
@@ -13852,7 +13906,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X183"
+    "X204"
    ],
    "part": 8
   },
@@ -13864,7 +13918,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X183"
+    "X204"
    ],
    "as": "spot",
    "priority": "must",
@@ -13878,7 +13932,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X183"
+    "X204"
    ],
    "as": "bed",
    "part": 8
@@ -13891,7 +13945,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X183"
+    "X204"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13962,7 +14016,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X185"
+    "X205"
    ],
    "part": 8
   },
@@ -13974,7 +14028,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X185"
+    "X205"
    ],
    "as": "spot",
    "priority": "must",
@@ -13988,7 +14042,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X185"
+    "X205"
    ],
    "part": 8
   },
@@ -14000,7 +14054,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X185"
+    "X205"
    ],
    "part": 8
   },
@@ -14013,7 +14067,7 @@
    "cont": true,
    "covered": true,
    "sfx": [
-    "X185"
+    "X205"
    ],
    "as": "bed",
    "part": 8
@@ -14027,7 +14081,7 @@
    "cont": true,
    "covered": true,
    "sfx": [
-    "X185"
+    "X205"
    ],
    "as": "bed",
    "part": 8
@@ -14085,7 +14139,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X186"
+    "X206"
    ],
    "as": "spot",
    "priority": "must",
@@ -14099,7 +14153,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X187"
+    "X207"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14113,7 +14167,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X187"
+    "X207"
    ],
    "part": 8
   },
@@ -14125,7 +14179,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X187"
+    "X207"
    ],
    "part": 8
   },
@@ -14137,7 +14191,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X187"
+    "X207"
    ],
    "part": 8
   },
@@ -14149,7 +14203,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X187"
+    "X207"
    ],
    "as": "bed",
    "part": 8
@@ -14162,7 +14216,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X187"
+    "X207"
    ],
    "part": 8
   },
@@ -14174,7 +14228,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X187"
+    "X207"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14199,7 +14253,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X188"
+    "X208"
    ],
    "as": "spot",
    "priority": "must",
@@ -14213,7 +14267,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X188"
+    "X208"
    ],
    "part": 8
   },
@@ -14225,7 +14279,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X188"
+    "X208"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14239,7 +14293,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X189"
+    "X209"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14253,7 +14307,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X189"
+    "X209"
    ],
    "part": 8
   },
@@ -14265,7 +14319,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X189"
+    "X209"
    ],
    "part": 8
   },
@@ -14277,7 +14331,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X189"
+    "X209"
    ],
    "part": 8
   },
@@ -14289,7 +14343,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X189"
+    "X209"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14303,7 +14357,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X189"
+    "X209"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14317,7 +14371,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X190"
+    "X210"
    ],
    "as": "spot",
    "priority": "must",
@@ -14331,7 +14385,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X190"
+    "X210"
    ],
    "part": 8
   },
@@ -14343,7 +14397,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X190"
+    "X210"
    ],
    "as": "bed",
    "part": 8
@@ -14356,7 +14410,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X190"
+    "X210"
    ],
    "part": 8
   },
@@ -14368,7 +14422,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X190"
+    "X210"
    ],
    "part": 8
   },
@@ -14380,7 +14434,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X190"
+    "X210"
    ],
    "as": "bed",
    "part": 8
@@ -14457,7 +14511,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X191"
+    "X211"
    ],
    "part": 8
   },
@@ -14469,7 +14523,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X191"
+    "X211"
    ],
    "part": 8
   },
@@ -14481,7 +14535,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X191"
+    "X211"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14495,7 +14549,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X191"
+    "X211"
    ],
    "as": "bed",
    "part": 8
@@ -14508,8 +14562,8 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X191",
-    "X192"
+    "X211",
+    "X212"
    ],
    "part": 8
   },
@@ -14521,8 +14575,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X191",
-    "X192"
+    "X211",
+    "X212"
    ],
    "as": "bed",
    "part": 8
@@ -14535,7 +14589,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X192"
+    "X212"
    ],
    "as": "spot",
    "priority": "must",
@@ -14571,7 +14625,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X193"
+    "X213"
    ],
    "part": 8
   },
@@ -14583,7 +14637,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X193"
+    "X213"
    ],
    "part": 8
   },
@@ -14595,7 +14649,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X193"
+    "X213"
    ],
    "as": "spot",
    "priority": "must",
@@ -14609,7 +14663,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X194"
+    "X214"
    ],
    "part": 8
   },
@@ -14621,7 +14675,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X194"
+    "X214"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14740,7 +14794,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X195"
+    "X215"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14816,7 +14870,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X196"
+    "X216"
    ],
    "part": 8
   },
@@ -14828,7 +14882,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X196"
+    "X216"
    ],
    "as": "spot",
    "priority": "must",
@@ -14866,7 +14920,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X197"
+    "X217"
    ],
    "as": "spot",
    "priority": "must",
@@ -14923,7 +14977,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X198"
+    "X218"
    ],
    "part": 8
   },
@@ -14935,7 +14989,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X198"
+    "X218"
    ],
    "as": "spot",
    "priority": "must",
@@ -15074,7 +15128,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X199"
+    "X219"
    ],
    "part": 8
   },
@@ -15086,7 +15140,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X199"
+    "X219"
    ],
    "part": 8
   },
@@ -15098,7 +15152,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X199"
+    "X219"
    ],
    "part": 8
   },
@@ -15110,7 +15164,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X199"
+    "X219"
    ],
    "as": "bed",
    "part": 8
@@ -15123,7 +15177,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X199"
+    "X219"
    ],
    "as": "spot",
    "priority": "must",
@@ -15137,7 +15191,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X199"
+    "X219"
    ],
    "part": 8
   },
@@ -15149,7 +15203,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X199"
+    "X219"
    ],
    "as": "spot",
    "priority": "nice",
@@ -15272,7 +15326,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X201"
+    "X221"
    ],
    "as": "spot",
    "priority": "must",

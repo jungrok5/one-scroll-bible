@@ -283,11 +283,13 @@ const G = {
     // harsh highs (관리자 2026-11-05 「메시아」 S9 제비 소리: "끼긱끼긱 날카로운 불편한 소리, 칠판 긁는 소리 같은"): an effect whose energy above
     // 3.5 kHz is high reads as a screech on a phone speaker — the first film's effects sit under −30 dB there
     // (until 2026-11-15 the pattern read [d.] and never matched — the gate was silent; now with the cues.json "bus" and a cue's own lowpass)
-    const BUS = c.cues.bus || {};
+    // since #204 (관리자 2026-12-08 "날카롭게는 … 고음의 문제는 아니라 뭔가 거슬리게 만드는 소리") this is shown, not failed: the bright-by-design
+    // sounds (gold shimmer, the first film's pen scratch) measured over −38 once #202 made effects heard. What grates is caught by sfx-audit below (#206)
+    const BUS = c.cues.bus || {}, bright = [];
     for (const q of sfx) { const fp = q.file ? join(ROOT, q.file) : join(sd, 'audio', q.id + '.mp3'); if (!existsSync(fp)) continue;
       const lp = q.lp ?? BUS.sfx_lp, g = (q.db || 0) + (BUS.sfx_db || 0);
       const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', fp, '-af', `${lp ? `lowpass=f=${lp},` : ''}highpass=f=3500,volumedetect`, '-f', 'null', '-'], { encoding: 'utf8' }), m = (r.stderr || '').match(/mean_volume: (-?[\d.]+)/);
-      if (m && +m[1] + g > T.sound.harsh_hf_max) why.push(`효과음 ${q.id}: 3.5 kHz 위 ${(+m[1] + g).toFixed(1)} dB > ${T.sound.harsh_hf_max} — 휴대폰에서 날카롭게 들린다(새소리·긁는 소리를 로우패스하거나 바꾼다)`); }
+      if (m && +m[1] + g > T.sound.harsh_hf_max) bright.push(`${q.id} ${(+m[1] + g).toFixed(1)}`); }
     // heard, not just placed (관리자 2026-12-08 「kingdom」 #202 "효과음 거의 안 들려 … 배치가 안 된 게 아닌가 싶을 정도"): sfx-heard.mjs measures every
     // effect against the music + voice playing at that moment, and the music against the voice (#203 "나래이션 넣으며 배경음악이 너무 줄어든 것").
     // Replaces sfx-stick (effects against the music alone, from 「그리스도」 #50 — dropped with #204 "그리스도 때 피드백 빼자")
@@ -297,6 +299,11 @@ const G = {
         if (m.margin[1] < T.sound.sfx_margin_p50_min_db) why.push(`효과음 가운데값이 음악+목소리보다 ${m.margin[1]} dB — ${T.sound.sfx_margin_p50_min_db} dB 위로(#202)`);
         if (m.music_under_voice != null && m.music_under_voice > T.sound.music_under_voice_max_db) why.push(`목소리가 나올 때 음악이 ${m.music_under_voice} dB 아래 > ${T.sound.music_under_voice_max_db} — 해설 때문에 음악이 통째로 줄었다(#203): 음악은 목소리 음역만 비켜 준다`); }
     }
+    // sounds like what was asked (관리자 2026-12-09 「kingdom」 #206 "끼리리릭은 낚시줄 감는 소리나 태엽 감는 소리에 가까운데 이상하다"):
+    // sfx-audit.mjs finds a reel/clockwork tick (7+ even clicks 10–150 ms apart) and one hit repeated evenly where one action was asked
+    { const r = node([join(FILMS, 'sfx-audit.mjs'), c.film, '--json']), rows = r.status ? null : JSON.parse(r.stdout || 'null');
+      if (!rows) why.push('sfx-audit.mjs 실패 — ' + (r.stderr || '').slice(0, 200));
+      else for (const x of rows.filter(x => x.flags.some(s => /^(ratchet|repeat)/.test(s)))) why.push(`효과음 ${x.id} (${x.ko || x.what}): ${x.flags.filter(s => /^(ratchet|repeat)/.test(s)).join(' · ')} — 프롬프트를 소리 하나로 다시 써서 새로(#206)`); }
     // music as movements, not one cue per scene (SOUND.md 「메시아」에서 배운 것, 2026-11-05): few long cues that overlap ≥ 1 s, no duck on a joint.
     // The same take split in two (a softer second half, 「그리스도」 #50) is one cue to the ear — count takes, not entries
     { const M = [...(c.cues.music || [])].sort((p, q) => p.at - q.at), mpm = new Set(M.map(q => q.file || q.id)).size / (dur / 60), mx = c.review.music_cues_exception;
@@ -338,7 +345,8 @@ const G = {
       if (!(T.sound.word_sync_published || []).includes(c.film)) for (const o of arr) { if (o.note) { if (o.hl) why.push(`${o.id} 「${o.hl}」 ${o.note}`); continue; }
         if (o.drawn === null) why.push(`${o.id} 「${o.hl}」 그림에 금빛 순간이 없다(actions.json) — film.html이 Film.hlk를 쓰는지, actions.mjs 다시`);
         else if (o.delta != null && Math.abs(o.delta) > T.sound.word_tol_s) why.push(`${o.id} 「${o.hl}」 금빛이 말과 ${o.delta > 0 ? '+' : ''}${o.delta}s 어긋남 — word-sync.mjs ${c.film} → actions.mjs`); } }
-    return why.length ? { ok: false, why } : pass(); },
+    const info = bright.length ? { bright_hf: `${bright.length}개 3.5 kHz 위 > ${T.sound.harsh_hf_max} dB (참고, #204): ${bright.slice(0, 6).join(' · ')}` } : undefined;
+    return why.length ? { ok: false, why, info } : { ok: true, why: [], info }; },
   // YouTube chapters: first 0:00, at least 3, each ≥ 10 s — one short chapter hides them all (README "챕터" row)
   // (inner helper: kept next to the gate that uses it)
   sheet: c => { const chapterWhy = (d, who) => { const ts = [...d.matchAll(/^(\d+):(\d\d) /gm)].map(m => +m[1] * 60 + +m[2]); if (!ts.length) return [];

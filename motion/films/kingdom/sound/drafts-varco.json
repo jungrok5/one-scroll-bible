@@ -1,0 +1,35 @@
+{
+ "about": "VARCO 시험본(테스트는 VARCO, 확정본만 ElevenLabs) — 프롬프트·fileId 보관",
+ "items": [
+  {
+   "at": "2026-12-09",
+   "for": "K015 밧줄 끊김 (영화 1:35) 다시 — 관리자 #206 끼리리릭",
+   "service": "varco",
+   "prompts": [
+    {
+     "n": "1-5",
+     "prompt": "One single heavy dull thump of a thick wet rope suddenly going slack on a wooden fishing boat, then the boat rocks hard and water slaps against the hull, close, outdoors on a lake",
+     "fileIds": [
+      "79b0b182-3c49-4735-9f7e-d413004e198e",
+      "91886b85-b903-460c-87e6-9fd4c9504fa0",
+      "e7f27269-47e1-41f5-9551-c99d13005ac9",
+      "e00a7f7c-eb72-46ed-806d-33ef1a9d147b",
+      "f171255a-d7fa-49fe-9f92-70b3a2d0dc5c"
+     ]
+    },
+    {
+     "n": "6-10",
+     "prompt": "A taut rope breaks with one short sharp crack like a whip, two men fall back onto the wooden deck of a small boat with a heavy thud, a big splash of water",
+     "fileIds": [
+      "130c7442-77c2-49a0-84b2-b76a17df17ff",
+      "1e279ee6-c718-4141-bd9b-4136f6eafa4f",
+      "ffde4038-fa6b-473b-aa4b-d57e4bb9303c",
+      "5515ff66-45cc-46ca-a42d-40e83643dce4",
+      "4739dfd1-86ad-41c4-86ab-c61321dc3796"
+     ]
+    }
+   ],
+   "review": "motion/out/kingdom-rope-snap-test.mp4"
+  }
+ ]
+}

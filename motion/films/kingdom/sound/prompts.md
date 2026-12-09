@@ -319,3 +319,7 @@
 | P19 | add_flow_node:sfx | eleven_text_to_sound_v2 | 7.5 | A thick wet rope under heavy load giving a deep low wooden groan but holding, as a small wooden boat is dragged sideways through the water, bow wash rushing and building, strong, not squeaky |
 | P21 | add_flow_node:sfx | eleven_text_to_sound_v2 | 6 | A man wading fast through knee-deep lake water toward the shore, a big splash at every stride, breathing hard, eager, outdoors at dawn |
 | P22 | add_flow_node:sfx | eleven_text_to_sound_v2 | 9 | Close: a small charcoal fire on a lakeshore at dawn, glowing coals crackling softly, fish sizzling gently on the fire, a few sparks, small waves behind, warm and peaceful |
+| R01 | add_flow_node:sfx | eleven_text_to_sound_v2 | 2.5 | Heavy wet rope suddenly going slack on a wooden fishing boat, one deep dull thud, the hull rocks and lake water slaps against it, close-mic |
+| R02 | add_flow_node:sfx | eleven_text_to_sound_v3 | 2.5 | Heavy wet rope suddenly going slack on a wooden fishing boat, one deep dull thud, the hull rocks and lake water slaps against it, close-mic |
+| R03 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.5 | Low wooden stool pushed back once on a packed dirt floor, a single soft dull thud, close-mic |
+| R04 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.5 | Three soft knuckle knocks on a thick old wooden door, slow and evenly spaced, close-mic |

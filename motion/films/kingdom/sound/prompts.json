@@ -6104,6 +6104,86 @@
     "WRULp1UeBEQ5grvj7REL"
    ],
    "name": "P22"
+  },
+  {
+   "use": "toolu_015M96egnEPFT5Xnc18VCpTq",
+   "time": "2026-12-09T00:15:45.638Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "R01 rope goes slack (v2)",
+   "prompt": "Heavy wet rope suddenly going slack on a wooden fishing boat, one deep dull thud, the hull rocks and lake water slaps against it, close-mic",
+   "params": {
+    "duration_seconds": 2.5,
+    "prompt_influence": 0.5
+   },
+   "why": "",
+   "node": "H8WddUdT5WQBQLVY1nu0",
+   "sessions": [
+    "EopKxbG8olLRhZdaRmbE",
+    "fGuiQSbPXFx9Cr7pULdx"
+   ],
+   "name": "R01"
+  },
+  {
+   "use": "toolu_016BWeTkDYpDk7wLpTR6P2DA",
+   "time": "2026-12-09T00:15:47.542Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R02 rope goes slack (v3)",
+   "prompt": "Heavy wet rope suddenly going slack on a wooden fishing boat, one deep dull thud, the hull rocks and lake water slaps against it, close-mic",
+   "params": {
+    "duration_seconds": 2.5,
+    "prompt_influence": 0.5
+   },
+   "why": "",
+   "node": "Zn6uw0JEX0L8xJmklqfW",
+   "sessions": [
+    "7JqUcsiG2cagFsFiKtbE",
+    "oO1HulyzNXWzdwr0wXx4"
+   ],
+   "name": "R02"
+  },
+  {
+   "use": "toolu_01WEYKgdh551cKAG7c4MNkxo",
+   "time": "2026-12-09T00:21:59.829Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R03 stool pushed back (v3)",
+   "prompt": "Low wooden stool pushed back once on a packed dirt floor, a single soft dull thud, close-mic",
+   "params": {
+    "duration_seconds": 1.5,
+    "prompt_influence": 0.5
+   },
+   "why": "",
+   "node": "IXQvtUgeArdvLLM2EBdq",
+   "sessions": [
+    "qhXnbq8YrwApJd3oELJt",
+    "mYPfENmBDK98clJV97PS"
+   ],
+   "name": "R03"
+  },
+  {
+   "use": "toolu_01JVrXM43igL5KsHZ6YU52NC",
+   "time": "2026-12-09T00:22:01.583Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R04 three knocks (v3)",
+   "prompt": "Three soft knuckle knocks on a thick old wooden door, slow and evenly spaced, close-mic",
+   "params": {
+    "duration_seconds": 1.5,
+    "prompt_influence": 0.5
+   },
+   "why": "",
+   "node": "tvTuzGn2TnFbnbv4tryg",
+   "sessions": [
+    "7MHkJoGAvQS755OaAHQW",
+    "5WvemeP4wjCAlUBCl7en"
+   ],
+   "name": "R04"
   }
  ],
  "title": "「kingdom」",

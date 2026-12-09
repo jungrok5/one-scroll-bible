@@ -6205,6 +6205,405 @@
     "Y5wV48VOyKnO4XyQjPMW"
    ],
    "name": "R05"
+  },
+  {
+   "use": "toolu_01SipNVLhHKTQ4yok8FpRDoR",
+   "time": "2026-12-09T13:07:14.460Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R06",
+   "prompt": "A charcoal fire in an iron brazier quietly settling into embers, a soft low crackle slowly fading away, close-mic",
+   "params": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "OxyZ0v9b5Y500jiajZBs",
+   "sessions": [
+    "twbDEaK30TuJIFgPmIe2",
+    "6JcLHbQmmkz0qh1PlsRE"
+   ],
+   "name": "R06"
+  },
+  {
+   "use": "toolu_016iZ5mNL2vM3Q9XZMa9H1aj",
+   "time": "2026-12-09T13:07:14.478Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R07",
+   "prompt": "A heavy wool robe softly settling as a kneeling man bows his head, a single quiet cloth rustle, close-mic",
+   "params": {
+    "duration_seconds": 1.5,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "Nvvw039wkMRvFgcMg4IX",
+   "sessions": [
+    "ePMZXf5uwIpd9bNriww4",
+    "fajhaLh3TCcuoGiDkf4C"
+   ],
+   "name": "R07"
+  },
+  {
+   "use": "toolu_01RxPU2W5tuUevuos75mNiHJ",
+   "time": "2026-12-09T13:07:14.484Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R08",
+   "prompt": "A small clay oil lamp placed into an open palm, one soft dull clay tap, close-mic",
+   "params": {
+    "duration_seconds": 1.5,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "lMUz6uM38q1uwj5GhzZf",
+   "sessions": [
+    "H2OFQBzYWq18xmyfAXxd",
+    "Li28I1dTQphY5I1TrhUq"
+   ],
+   "name": "R08"
+  },
+  {
+   "use": "toolu_017bgTxYZ66TuKncpZ7kso1o",
+   "time": "2026-12-09T13:07:14.490Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R09",
+   "prompt": "A soft warm airy swell slowly rising and fading, smooth and gentle, like a breath of morning air filling a stone room",
+   "params": {
+    "duration_seconds": 2.5,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "7iYgUAoePXpyplRQkqCI",
+   "sessions": [
+    "E3bjWnohun3xAJ2dKlOf",
+    "K8SACfkzVktn6UiqCSB6"
+   ],
+   "name": "R09"
+  },
+  {
+   "use": "toolu_01Ct5xiFHsu14h1Pijy8MXCb",
+   "time": "2026-12-09T13:07:14.497Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R10",
+   "prompt": "A wooden stretcher set down on a packed earth floor, one soft dull wooden thump, close-mic",
+   "params": {
+    "duration_seconds": 1.6,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "GYA44iyrb7zXSwJI9HbU",
+   "sessions": [
+    "h3NsKImye41IoeU0vmww",
+    "UJALWhjNpO8qqU198xKF"
+   ],
+   "name": "R10"
+  },
+  {
+   "use": "toolu_01FRvTC3bngndFCuDEkzRpD3",
+   "time": "2026-12-09T13:07:15.043Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R11",
+   "prompt": "An old window pane cracking, one clean quick glass crack spreading across the pane, close",
+   "params": {
+    "duration_seconds": 1.2,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "thYPKC1sLFrKFX7BD1z6",
+   "sessions": [
+    "oHJBAIHIsY16CWXLA4f9",
+    "aFnucrM930JnsW0khuIK"
+   ],
+   "name": "R11"
+  },
+  {
+   "use": "toolu_01QiADPCp1Xg38kDAtw8HdAW",
+   "time": "2026-12-09T13:07:16.896Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R12",
+   "prompt": "A round loaf of dry flat bread handed from one hand to another, a single soft crust crackle, close-mic",
+   "params": {
+    "duration_seconds": 1.2,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "8jDTXkzwQTF6InbXbGD5",
+   "sessions": [
+    "itYwcyNEV3sJSZYNCWoK",
+    "s6AjiIV4p0RI71kUViHf"
+   ],
+   "name": "R12"
+  },
+  {
+   "use": "toolu_01BkvEzaphSkEvcKK55zmR1G",
+   "time": "2026-12-09T13:07:18.844Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R13",
+   "prompt": "A soft high airy whoosh passing quickly across a still night sky, smooth and quiet",
+   "params": {
+    "duration_seconds": 1.2,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "Sv22jKAaZBe0rFUuyz8T",
+   "sessions": [
+    "McO0B3FnC5nxDDCG0p3T",
+    "gOFeOT8kpOr2bUf8wstM"
+   ],
+   "name": "R13"
+  },
+  {
+   "use": "toolu_01BdkUp2CFf9MAu8quYac5Lm",
+   "time": "2026-12-09T13:07:20.792Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R14",
+   "prompt": "A coarse linen sleeve brushing past a man's face as he raises his hand, one short soft cloth swish, close-mic",
+   "params": {
+    "duration_seconds": 1.2,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "QwIHYUx0iaJUYoZqe31j",
+   "sessions": [
+    "WruKOYPcUljzZYnJ22py",
+    "0LWLT0l5OHzr3UlPqefg"
+   ],
+   "name": "R14"
+  },
+  {
+   "use": "toolu_01AZWb1Jji7Uutxzf84EfqjY",
+   "time": "2026-12-09T13:07:22.644Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R15",
+   "prompt": "A flat loaf of dry bread torn in two by hand, one soft crusty tear, close-mic",
+   "params": {
+    "duration_seconds": 1.4,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "fEY9k2pGpaV4KLyCa2gD",
+   "sessions": [
+    "UGf2G3kWAu6tvuRiD363",
+    "4nIquOBxwMtVGehgQzXy"
+   ],
+   "name": "R15"
+  },
+  {
+   "use": "toolu_01Ff1iuCfYkxAtJZdymWEMd6",
+   "time": "2026-12-09T13:07:24.644Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R16",
+   "prompt": "A wool cloak sliding slowly down a rough stone wall as a man sinks to his knees, one long soft cloth rub against stone, close-mic",
+   "params": {
+    "duration_seconds": 1.8,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "nEvpajNoftdpgHDS9ZhJ",
+   "sessions": [
+    "cFGuvhYAWhx39ArqVEIb",
+    "sKKwTuLKv3yvwxMWdOHS"
+   ],
+   "name": "R16"
+  },
+  {
+   "use": "toolu_01Bw2kKSPg6fAeYMa6kiBAao",
+   "time": "2026-12-09T13:07:26.348Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R17",
+   "prompt": "A murmuring crowd on an open village road falling quiet, the many voices fading quickly into a hush",
+   "params": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "p7dz3ScSrMKMiSD5tReX",
+   "sessions": [
+    "xfAUtoP1qg47amoOqIO2",
+    "RVRC1RXtMDQbgR9bitKv"
+   ],
+   "name": "R17"
+  },
+  {
+   "use": "toolu_013TwcgvhBSLR2BkNWcpVWgo",
+   "time": "2026-12-09T13:10:22.771Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R18",
+   "prompt": "A round loaf of soft bread passed from one open hand into another, a single soft dry brush of bread against palms, close-mic",
+   "params": {
+    "duration_seconds": 1.2,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "esWCF1Xb4uVpkYaFiYWI",
+   "sessions": [
+    "U1oILFXSYLicsJOyMzz9",
+    "cvfdRHwAjMMel70qZ9Rj"
+   ],
+   "name": "R18"
+  },
+  {
+   "use": "toolu_011pFHfXArvVCwHn8jxNtKXs",
+   "time": "2026-12-09T13:24:44.868Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R19",
+   "prompt": "Several linen robes swishing together as a small group of men turn at once on a hilltop, a single soft cloth swish, outdoors, close",
+   "params": {
+    "duration_seconds": 1.4,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "5kwdGCATpL0rCXa5Czus",
+   "sessions": [
+    "xUfirWFJfQiTS92TD9c9",
+    "43nqvV5JJ12x3G45qS0t"
+   ],
+   "name": "R19"
+  },
+  {
+   "use": "toolu_01Ao2LQ6maHR8j9VjVT1EV5E",
+   "time": "2026-12-09T13:24:46.774Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R20",
+   "prompt": "A single soft warm glass shimmer swelling once and fading, gentle and bell-like, like a stained-glass window lighting up",
+   "params": {
+    "duration_seconds": 1.8,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "wRTLkPSS5tL7kD7l1OBi",
+   "sessions": [
+    "J5M99eogcTmw86TGoPS3",
+    "LFvJ9uXsK5xfCNmNyGHp"
+   ],
+   "name": "R20"
+  },
+  {
+   "use": "toolu_018tuWdK39Zmkc6Z6q7jvUG4",
+   "time": "2026-12-09T13:24:48.676Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R21",
+   "prompt": "A linen cloak swishing as a man turns round quickly, one sharp soft cloth swish, close-mic",
+   "params": {
+    "duration_seconds": 1.2,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "27HqYMFyvp28PoeSCrS8",
+   "sessions": [
+    "X2DdwGS1Itu9Gf4Y9P8a",
+    "ko9qS71SiiV3q08d7qHC"
+   ],
+   "name": "R21"
+  },
+  {
+   "use": "toolu_01UWVnxU47JkqFyb7KcYzzpM",
+   "time": "2026-12-09T13:26:00.735Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R22",
+   "prompt": "A small gouge slowly carving shallow curls from a soft woodblock, a long gentle flow of wood shavings, close-mic",
+   "params": {
+    "duration_seconds": 17,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "T2rHc2nJY7X974lXYgF6",
+   "sessions": [
+    "9jclZAdjU7WdYO9pvdPO",
+    "VzEiRorMmH5AlMmkYeSe"
+   ],
+   "name": "R22"
+  },
+  {
+   "use": "toolu_01BM42h45s4NmGJLjGjnNdyG",
+   "time": "2026-12-09T13:35:17.282Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R23",
+   "prompt": "Several linen robes swishing together as a small group of men turn at once on a hilltop, one clear cloth swish, outdoors, close-mic",
+   "params": {
+    "duration_seconds": 1.4,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "0L8PGoNQxdvyu4qa4Yp6",
+   "sessions": [
+    "aeWlwCUfWfgEmiqJC4PE",
+    "sduwjkWQKmmjfIrvUsSD"
+   ],
+   "name": "R23"
+  },
+  {
+   "use": "toolu_01MGZrBBmeYZw6253rK8Qnyy",
+   "time": "2026-12-09T13:35:27.335Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R24",
+   "prompt": "A woodcarver's knife slicing thin curls from a block of lime wood, slow unhurried single strokes with short pauses between them, each stroke one dry soft hiss of wood, close-mic",
+   "params": {
+    "duration_seconds": 17,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "Lzuqfcu9EopM2H2iGAJx",
+   "sessions": [
+    "A54z0i3tf7XDPSx6XTGM",
+    "X7n4FDYIHSeQujwNgGNy"
+   ],
+   "name": "R24"
   }
  ],
  "title": "「kingdom」",

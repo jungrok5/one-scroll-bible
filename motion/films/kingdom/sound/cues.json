@@ -848,13 +848,15 @@
   },
   {
    "id": "X006",
-   "file": "motion/films/kingdom/sound/audio/A01.mp3",
+   "file": "motion/films/kingdom/sound/audio/R07.mp3",
    "at": 65.05,
+   "off": 0.24,
    "len": 0.9,
    "fin": 0.03,
    "fout": 0.3,
-   "db": -6.7,
-   "what": "prayer-room: the kneeling man bows his head a little deeper in prayer"
+   "db": 13,
+   "what": "prayer-room: the kneeling man bows his head a little deeper in prayer",
+   "ko": "고개를 더 숙임 — 옷자락"
   },
   {
    "id": "X007",
@@ -863,7 +865,7 @@
    "len": 7,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -10,
+   "db": -9.9,
    "what": "PILOT LAKE1: the empty net rises out of the lake, water streaming and dripping (",
    "ko": "빈 그물 끌어올림 — 젖은 밧줄, 그물에서 물 쏟아짐"
   },
@@ -947,24 +949,26 @@
   },
   {
    "id": "X017",
-   "file": "motion/films/kingdom/sound/audio/N03.mp3",
+   "file": "motion/films/kingdom/sound/audio/R11.mp3",
    "at": 151.69,
    "len": 1.03,
    "fin": 0.03,
    "fout": 0.3433333333333333,
-   "db": 7.5,
-   "lp": 6000,
-   "what": "glass-shatter3: the crack runs out across the whole window, rays first, then the"
+   "db": 3.7,
+   "what": "glass-shatter3: the crack runs out across the whole window, rays first, then the",
+   "ko": "유리창에 금"
   },
   {
    "id": "X018",
-   "file": "motion/films/kingdom/sound/audio/F07.mp3",
+   "file": "motion/films/kingdom/sound/audio/R20.mp3",
    "at": 156.27,
-   "len": 1.6,
+   "off": 0.36,
+   "len": 1.8,
    "fin": 0.03,
-   "fout": 0.5333333333333333,
-   "db": -7.6,
-   "what": "glass-shatter3: the round sun pane relights in the empty frame"
+   "fout": 0.6,
+   "db": 2,
+   "what": "glass-shatter3: the round sun pane relights in the empty frame",
+   "ko": "해 모양 유리가 빈 틀에서 다시 빛남"
   },
   {
    "id": "X019",
@@ -993,7 +997,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": 1.2,
+   "db": 4.6,
    "what": "heal-village: the blind man gets up (the eye-line rises)"
   },
   {
@@ -1051,14 +1055,15 @@
   },
   {
    "id": "X027",
-   "file": "motion/films/kingdom/sound/audio/A02.mp3",
+   "file": "motion/films/kingdom/sound/audio/R14.mp3",
    "at": 197.35,
+   "off": 0.31,
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": 0.2,
-   "lp": 6000,
-   "what": "heal-village: his hand goes to his ear"
+   "db": 20.7,
+   "what": "heal-village: his hand goes to his ear",
+   "ko": "손을 귀에 — 소매 스침"
   },
   {
    "id": "X028",
@@ -1072,13 +1077,15 @@
   },
   {
    "id": "X029",
-   "file": "motion/films/kingdom/sound/audio/N06.mp3",
+   "file": "motion/films/kingdom/sound/audio/R10.mp3",
    "at": 210.05,
+   "off": 0.39,
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": 4.3,
-   "what": "roof-table-3d: the stretcher touches down on the earth floor and settles"
+   "db": -11.2,
+   "what": "roof-table-3d: the stretcher touches down on the earth floor and settles",
+   "ko": "들것 내려놓음 — 나무 퉁"
   },
   {
    "id": "X030",
@@ -1131,7 +1138,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": 12.5,
+   "db": 13.2,
    "what": "crowd-evening3d: a ripple of pointing down at the soldiers"
   },
   {
@@ -1141,7 +1148,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": -2.1,
+   "db": -4.5,
    "what": "crowd-evening3d: one man lifts his staff"
   },
   {
@@ -1151,7 +1158,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": 9.9,
+   "db": 4.1,
    "lp": 6000,
    "what": "crowd-evening3d: a wicker basket goes from one pair of hands to the next round t"
   },
@@ -1162,7 +1169,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": 7.2,
+   "db": 2.1,
    "lp": 6000,
    "what": "crowd-evening3d: a wicker basket goes from one pair of hands to the next round t"
   },
@@ -1195,7 +1202,7 @@
    "len": 1.3,
    "fin": 0.03,
    "fout": 0.43333333333333335,
-   "db": 0.4,
+   "db": 6.8,
    "lp": 6000,
    "what": "crowd-evening3d: he reaches the top and stops"
   },
@@ -1248,7 +1255,7 @@
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 1.7,
+   "db": 16.3,
    "what": "CAES roadCaesarea: a man of the band (3) takes a half-step in toward Peter, turn"
   },
   {
@@ -1258,7 +1265,7 @@
    "len": 2.3,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -1.3,
+   "db": 10.6,
    "what": "CAES roadCaesarea: a man of the band (5) takes a half-step in toward Peter, turn"
   },
   {
@@ -1268,7 +1275,7 @@
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 4,
+   "db": 18.6,
    "what": "CAES roadCaesarea: a man of the band (8) takes a half-step in toward Peter, turn"
   },
   {
@@ -1315,13 +1322,15 @@
   },
   {
    "id": "X052",
-   "file": "motion/films/kingdom/sound/audio/I02.mp3",
+   "file": "motion/films/kingdom/sound/audio/R21.mp3",
    "at": 322.83,
-   "len": 1.35,
+   "off": 0.34,
+   "len": 1.2,
    "fin": 0.03,
-   "fout": 0.45,
-   "db": -3.8,
-   "what": "CAES roadCaesarea: Peter turns round in the road in front of him (cloth swish)"
+   "fout": 0.39999999999999997,
+   "db": 3.3,
+   "what": "CAES roadCaesarea: Peter turns round in the road in front of him (cloth swish)",
+   "ko": "베드로가 길에서 홱 돌아섬"
   },
   {
    "id": "X053",
@@ -1388,13 +1397,15 @@
   },
   {
    "id": "X059",
-   "file": "motion/films/kingdom/sound/audio/N23.mp3",
+   "file": "motion/films/kingdom/sound/audio/R24.mp3",
    "at": 360.75,
+   "off": 0.28,
    "len": 17,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -5.3,
-   "what": "WOOD woodcut-road.beats.many — the many cut one by one behind him (N22e: the lin"
+   "db": 11.6,
+   "what": "WOOD woodcut-road.beats.many — the many cut one by one behind him (N22e: the lin",
+   "ko": "사람들이 하나씩 새겨짐(17.7초)"
   },
   {
    "id": "X060",
@@ -1425,7 +1436,7 @@
    "len": 1.5,
    "fin": 0.03,
    "fout": 0.5,
-   "db": -3.8,
+   "db": 2.7,
    "what": "puppet-tent: the hand lowers to the soil"
   },
   {
@@ -1457,7 +1468,7 @@
    "len": 1.5,
    "fin": 0.03,
    "fout": 0.5,
-   "db": -3.1,
+   "db": 7,
    "what": "puppet-tent: the hand lifts off the cloth"
   },
   {
@@ -1509,7 +1520,7 @@
    "len": 2.6,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -3.6,
+   "db": -3.7,
    "what": "pastel-children: the families slow and stop, one after another"
   },
   {
@@ -1519,7 +1530,7 @@
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 5,
+   "db": 19.6,
    "what": "pastel-children: he turns toward them in the road (two small steps)"
   },
   {
@@ -1555,14 +1566,14 @@
   },
   {
    "id": "X079",
-   "file": "motion/films/kingdom/sound/audio/P08.mp3",
+   "file": "motion/films/kingdom/sound/audio/R17.mp3",
    "at": 452.05,
    "len": 3,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -6.6,
+   "db": 7.3,
    "what": "PILOT ZAC: the throng slows and comes to a halt, the murmur drops",
-   "ko": "군중이 멈춰 서며 웅성거림이 잦아듦"
+   "ko": "군중이 멈춰 섬 — 웅성거림 잦아듦"
   },
   {
    "id": "X084",
@@ -1594,7 +1605,7 @@
    "len": 6.5,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -0.3,
+   "db": -0.6,
    "what": "PILOT ZAC: he pushes the purses across and coins spill on the lit wood",
    "ko": "돈주머니들을 밀어 냄 — 동전이 쏟아져 퍼짐"
   },
@@ -1605,7 +1616,7 @@
    "len": 3.5,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -0.2,
+   "db": -2.9,
    "what": "PILOT ZAC: he pushes the big purse across after the others",
    "ko": "가장 큰 돈주머니를 끌어 밀어 냄"
   },
@@ -1616,7 +1627,7 @@
    "len": 7,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -4.3,
+   "db": -5.9,
    "what": "PILOT ZAC: the four murmurers turn away and walk off, still talking",
    "ko": "수군거리던 사람들이 걸어 떠남"
   },
@@ -1633,48 +1644,53 @@
   },
   {
    "id": "X095",
-   "file": "motion/films/kingdom/sound/audio/N12.mp3",
+   "file": "motion/films/kingdom/sound/audio/R13.mp3",
    "at": 493.15,
+   "off": 0.38,
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": -11.4,
-   "lp": 6000,
+   "db": -0.8,
    "what": "ZAC nocturne3d: a shooting star streaks right → left across the night sky",
    "ko": "별똥별 — 높은 바람 휙"
   },
   {
    "id": "X097",
-   "file": "motion/films/kingdom/sound/audio/H03.mp3",
-   "at": 502.35,
-   "len": 1.6,
+   "file": "motion/films/kingdom/sound/audio/R18.mp3",
+   "at": 503.45,
+   "off": 0.28,
+   "len": 1.2,
    "fin": 0.03,
-   "fout": 0.5333333333333333,
-   "db": 2.5,
+   "fout": 0.39999999999999997,
+   "db": 22.5,
    "lp": 6000,
    "what": "ZAC nocturne3d: Zacchaeus hands a loaf to the old man (the bread changes hands 1",
-   "ko": "빵 건넴 — 빵 껍질 바스락"
+   "ko": "빵 건넴 — 손에 빵 스침"
   },
   {
    "id": "X098",
-   "file": "motion/films/kingdom/sound/audio/N14.mp3",
-   "at": 504.41,
+   "file": "motion/films/kingdom/sound/audio/R15.mp3",
+   "at": 505.61,
+   "off": 0.5,
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": 6.4,
+   "db": 7.4,
    "lp": 6000,
-   "what": "ZAC nocturne3d: the old man tears his loaf in half and gives half to the child ("
+   "what": "ZAC nocturne3d: the old man tears his loaf in half and gives half to the child (",
+   "ko": "빵 찢음"
   },
   {
    "id": "X099",
-   "file": "motion/films/kingdom/sound/audio/G02.mp3",
-   "at": 507.27,
-   "len": 2,
+   "file": "motion/films/kingdom/sound/audio/R08.mp3",
+   "at": 508.27,
+   "off": 0.51,
+   "len": 1.5,
    "fin": 0.03,
-   "fout": 0.6,
-   "db": 4.2,
-   "what": "ZAC nocturne3d: the servant hands him the clay lamp (it changes hands 1.0 s in)"
+   "fout": 0.5,
+   "db": 2,
+   "what": "ZAC nocturne3d: the servant hands him the clay lamp (it changes hands 1.0 s in)",
+   "ko": "등잔 건넴 — 토기 톡"
   },
   {
    "id": "X100",
@@ -1684,7 +1700,7 @@
    "len": 0.24,
    "fin": 0.03,
    "fout": 0.08,
-   "db": 14.5,
+   "db": 15.3,
    "what": "ZAC nocturne3d: knock 1 of 3 on the wooden door (knuckles on wood)",
    "ko": "문 두드림 1/3 — 손가락 마디로 나무 문"
   },
@@ -1696,7 +1712,7 @@
    "len": 0.24,
    "fin": 0.03,
    "fout": 0.08,
-   "db": 11.9,
+   "db": 9,
    "what": "ZAC nocturne3d: knock 2 of 3 on the wooden door (knuckles on wood)",
    "ko": "문 두드림 2/3"
   },
@@ -1708,7 +1724,7 @@
    "len": 0.5,
    "fin": 0.03,
    "fout": 0.16666666666666666,
-   "db": 7.4,
+   "db": 5.7,
    "what": "ZAC nocturne3d: knock 3 of 3 on the wooden door (knuckles on wood)",
    "ko": "문 두드림 3/3"
   },
@@ -1803,7 +1819,7 @@
    "len": 1.7,
    "fin": 0.03,
    "fout": 0.5666666666666667,
-   "db": 16.9,
+   "db": -5.7,
    "what": "JER jerusalem-weep3d: door 1 of 4 swings open on a dark roof room (wood creak)"
   },
   {
@@ -1944,7 +1960,7 @@
    "len": 2.3,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -21.1,
+   "db": -20.7,
    "what": "ROOST bw-rooster-p1: the rooster crows — the yard cut to silence in one frame (K"
   },
   {
@@ -1954,7 +1970,7 @@
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": -13.4,
+   "db": 15.7,
    "what": "ROOST bw-rooster-p1: S3a: Peter's head lifts (over the shoulder)"
   },
   {
@@ -2010,13 +2026,15 @@
   },
   {
    "id": "X133",
-   "file": "motion/films/kingdom/sound/audio/N17.mp3",
+   "file": "motion/films/kingdom/sound/audio/R16.mp3",
    "at": 669.55,
-   "len": 1.6,
+   "off": 0.26,
+   "len": 1.8,
    "fin": 0.03,
-   "fout": 0.5333333333333333,
-   "db": -21.6,
-   "what": "ROOST bw-rooster-p1: S5 alley: he slides the last part down the wall to his knee"
+   "fout": 0.6,
+   "db": -5.3,
+   "what": "ROOST bw-rooster-p1: S5 alley: he slides the last part down the wall to his knee",
+   "ko": "벽에 기대 무릎 꿇음 — 옷이 돌에 쓸림"
   },
   {
    "id": "X134",
@@ -2075,7 +2093,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 10.1,
+   "db": 9.3,
    "what": "rembrandt-praetorium: the governor's hand lifts to his side (its shadow on the w"
   },
   {
@@ -2096,18 +2114,20 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 4.1,
+   "db": 3.4,
    "what": "rembrandt-praetorium: the governor's hand goes to his chin"
   },
   {
    "id": "X142",
-   "file": "motion/films/kingdom/sound/audio/G05.mp3",
+   "file": "motion/films/kingdom/sound/audio/R06.mp3",
    "at": 704.46,
+   "off": 0.27,
    "len": 3,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -5,
-   "what": "rembrandt-praetorium: the brazier sinks to embers (the seat shadow fades)"
+   "db": 14.3,
+   "what": "rembrandt-praetorium: the brazier sinks to embers (the seat shadow fades)",
+   "ko": "화로 불이 숯불로 잦아듦"
   },
   {
    "id": "X143",
@@ -2116,7 +2136,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 9.9,
+   "db": 9.2,
    "what": "rembrandt-praetorium: the governor's hand leaves his chin, his head comes back"
   },
   {
@@ -2288,13 +2308,15 @@
   },
   {
    "id": "X160",
-   "file": "motion/films/christ/sound/audio/S55.mp3",
+   "file": "motion/films/kingdom/sound/audio/R09.mp3",
    "at": 853.46,
-   "len": 2.8,
+   "off": 0.6,
+   "len": 2.5,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -8.2,
-   "what": "film.html tomb(): the sun pours into the tomb (TP5D)"
+   "db": 8.3,
+   "what": "film.html tomb(): the sun pours into the tomb (TP5D)",
+   "ko": "새벽빛이 무덤 안으로 — 따뜻한 공기"
   },
   {
    "id": "X161",
@@ -2334,7 +2356,7 @@
    "len": 9,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 13.3,
+   "db": 13,
    "lp": 6000,
    "what": "PILOT LAKE2: night, a man hauls the net line hand over hand",
    "ko": "밤 호수 — 지친 손으로 그물 줄을 당김"
@@ -2368,7 +2390,7 @@
    "len": 6,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -12,
+   "db": -3.1,
    "what": "PILOT LAKE2: under the hull, fish pour into the net slowly until it is full",
    "ko": "물속 — 물고기가 천천히 그물을 채움"
   },
@@ -2558,23 +2580,27 @@
   },
   {
    "id": "X188",
-   "file": "motion/films/kingdom/sound/audio/E04.mp3",
+   "file": "motion/films/kingdom/sound/audio/R23.mp3",
    "at": 1019.5,
-   "len": 1.6,
+   "off": 0.43,
+   "len": 1.4,
    "fin": 0.03,
-   "fout": 0.5333333333333333,
-   "db": 3.7,
-   "what": "olivet3d: they turn to him"
+   "fout": 0.4666666666666666,
+   "db": 13.5,
+   "what": "olivet3d: they turn to him",
+   "ko": "제자들이 그분께 돌아섬"
   },
   {
    "id": "X189",
-   "file": "motion/films/kingdom/sound/audio/E04.mp3",
+   "file": "motion/films/kingdom/sound/audio/R23.mp3",
    "at": 1022.45,
-   "len": 1.6,
+   "off": 0.43,
+   "len": 1.4,
    "fin": 0.03,
-   "fout": 0.5333333333333333,
-   "db": -0.2,
-   "what": "olivet3d: all heads turn to the horizon"
+   "fout": 0.4666666666666666,
+   "db": 6.1,
+   "what": "olivet3d: all heads turn to the horizon",
+   "ko": "모두 지평선 쪽으로 고개를 돌림"
   },
   {
    "id": "X190",
@@ -2636,7 +2662,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": 15.5,
+   "db": 10.5,
    "what": "pentecost3d: small Peter, bowed, straightens up on the platform (cloth)"
   },
   {
@@ -2646,7 +2672,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -1.9,
+   "db": 5.7,
    "what": "pentecost3d: his arms go slowly forward toward the people (sleeves)"
   },
   {
@@ -2656,7 +2682,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -1.5,
+   "db": 6.1,
    "what": "pentecost3d: his arms rise once more, higher, as he speaks on (sleeves)"
   },
   {
@@ -2682,25 +2708,29 @@
   },
   {
    "id": "X200",
-   "file": "motion/films/kingdom/sound/audio/N14.mp3",
+   "file": "motion/films/kingdom/sound/audio/R15.mp3",
    "at": 1056.15,
+   "off": 0.5,
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": 6.4,
+   "db": 7.4,
    "lp": 6000,
-   "what": "BREAD lamp-room3d: the man across the table tears the flat loaf in two (dry crus"
+   "what": "BREAD lamp-room3d: the man across the table tears the flat loaf in two (dry crus",
+   "ko": "빵 찢음"
   },
   {
    "id": "X201",
-   "file": "motion/films/kingdom/sound/audio/H03.mp3",
+   "file": "motion/films/kingdom/sound/audio/R18.mp3",
    "at": 1059.15,
-   "len": 1.3,
+   "off": 0.28,
+   "len": 1.2,
    "fin": 0.03,
-   "fout": 0.43333333333333335,
-   "db": 2.5,
+   "fout": 0.39999999999999997,
+   "db": 21.1,
    "lp": 6000,
-   "what": "BREAD lamp-room3d: the receiver's two hands take the half loaf"
+   "what": "BREAD lamp-room3d: the receiver's two hands take the half loaf",
+   "ko": "빵 건넴 — 손에 빵 스침"
   },
   {
    "id": "X202",
@@ -2756,25 +2786,28 @@
   },
   {
    "id": "X207",
-   "file": "motion/films/kingdom/sound/audio/H03.mp3",
-   "at": 1090,
-   "len": 1.6,
-   "fin": 0.03,
-   "fout": 0.5333333333333333,
-   "db": 1.5,
-   "lp": 6000,
-   "what": "M25 nocturne25: at the north door a woman hands a loaf to a poor man (bread lift"
-  },
-  {
-   "id": "X208",
-   "file": "motion/films/kingdom/sound/audio/N12.mp3",
-   "at": 1092.45,
+   "file": "motion/films/kingdom/sound/audio/R18.mp3",
+   "at": 1091.3,
+   "off": 0.28,
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": 0.2,
+   "db": 18.1,
    "lp": 6000,
-   "what": "M25 nocturne25: a shooting star streaks right → left across the night sky"
+   "what": "M25 nocturne25: at the north door a woman hands a loaf to a poor man (bread lift",
+   "ko": "빵 건넴 — 손에 빵 스침"
+  },
+  {
+   "id": "X208",
+   "file": "motion/films/kingdom/sound/audio/R13.mp3",
+   "at": 1092.45,
+   "off": 0.38,
+   "len": 1.2,
+   "fin": 0.03,
+   "fout": 0.39999999999999997,
+   "db": 6.7,
+   "what": "M25 nocturne25: a shooting star streaks right → left across the night sky",
+   "ko": "별똥별 — 높은 바람 휙"
   },
   {
    "id": "X209",
@@ -2783,7 +2816,7 @@
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 9.5,
+   "db": -13.1,
    "what": "M25 nocturne25: the south door swings open (wood creak)"
   },
   {
@@ -2804,7 +2837,8 @@
    "len": 2.6,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 1.6,
+   "db": 2,
+   "lp": 6000,
    "what": "M25 nocturne25: they turn back to the light and look up at it (robes)"
   },
   {
@@ -2974,7 +3008,7 @@
    "len": 18.8,
    "fin": 1.5,
    "fout": 1,
-   "db": -6.7,
+   "db": -8.7,
    "what": "PILOT LAKE1 place: still lake at grey dawn",
    "ko": "새벽 호수의 공기 — 뱃전 물결, 먼 갈매기"
   },
@@ -2985,7 +3019,7 @@
    "len": 22,
    "fin": 2,
    "fout": 2,
-   "db": -7.8,
+   "db": -9,
    "what": "PILOT LAKE1 place: the lake after sunrise",
    "ko": "해 뜬 호수 — 밝아진 물결, 가까운 갈매기"
   },
@@ -2996,7 +3030,7 @@
    "len": 17,
    "fin": 0.8,
    "fout": 0.4,
-   "db": -0.7,
+   "db": 3.8,
    "what": "PILOT ZAC place: busy town street at noon",
    "ko": "한낮 시장 거리 — 군중, 발소리, 큰 나무 잎"
   },

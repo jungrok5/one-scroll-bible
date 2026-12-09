@@ -1,0 +1,1106 @@
+{
+ "A03-a:41828": {
+  "want": 0.418,
+  "wrong": "footsteps",
+  "wrong_s": 0.214,
+  "suspect": false
+ },
+ "A03-b:41828": {
+  "want": 0.276,
+  "wrong": "footsteps",
+  "wrong_s": 0.207,
+  "suspect": false
+ },
+ "A07-a:46426": {
+  "want": 0.15,
+  "wrong": "a door creaking",
+  "wrong_s": 0.07,
+  "suspect": false
+ },
+ "A07-b:46426": {
+  "want": 0.194,
+  "wrong": "footsteps",
+  "wrong_s": 0.116,
+  "suspect": false
+ },
+ "A08-a:40156": {
+  "want": 0.209,
+  "wrong": "footsteps",
+  "wrong_s": 0.141,
+  "suspect": false
+ },
+ "A08-b:40156": {
+  "want": 0.223,
+  "wrong": "footsteps",
+  "wrong_s": 0.182,
+  "suspect": false
+ },
+ "A10-a:53531": {
+  "want": 0.27,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.106,
+  "suspect": false
+ },
+ "A10-b:53531": {
+  "want": 0.325,
+  "wrong": "footsteps",
+  "wrong_s": 0.036,
+  "suspect": false
+ },
+ "A11-a:46426": {
+  "want": 0.277,
+  "wrong": "paper rustling",
+  "wrong_s": 0.019,
+  "suspect": false
+ },
+ "A11-b:46426": {
+  "want": 0.232,
+  "wrong": "footsteps",
+  "wrong_s": -0.049,
+  "suspect": false
+ },
+ "A12-a:53531": {
+  "want": 0.009,
+  "wrong": "footsteps",
+  "wrong_s": -0.025,
+  "suspect": false
+ },
+ "A12-b:53531": {
+  "want": 0.437,
+  "wrong": "footsteps",
+  "wrong_s": 0.084,
+  "suspect": false
+ },
+ "B01-a:46426": {
+  "want": 0.281,
+  "wrong": "a dull thud",
+  "wrong_s": 0.125,
+  "suspect": false
+ },
+ "B01-b:46426": {
+  "want": 0.323,
+  "wrong": "a dull thud",
+  "wrong_s": 0.121,
+  "suspect": false
+ },
+ "B02-a:38484": {
+  "want": 0.287,
+  "wrong": "a ratchet clicking fast",
+  "wrong_s": 0.071,
+  "suspect": false
+ },
+ "B02-b:38484": {
+  "want": 0.335,
+  "wrong": "a machine buzzing",
+  "wrong_s": 0.017,
+  "suspect": false
+ },
+ "B03-a:46426": {
+  "want": 0.339,
+  "wrong": "footsteps",
+  "wrong_s": 0.217,
+  "suspect": false
+ },
+ "B03-b:46426": {
+  "want": 0.226,
+  "wrong": "footsteps",
+  "wrong_s": 0.236,
+  "suspect": true
+ },
+ "B04-a:46426": {
+  "want": 0.309,
+  "wrong": "a dull thud",
+  "wrong_s": 0.135,
+  "suspect": false
+ },
+ "B04-b:46426": {
+  "want": 0.303,
+  "wrong": "a dull thud",
+  "wrong_s": 0.055,
+  "suspect": false
+ },
+ "B06-a:50187": {
+  "want": 0.425,
+  "wrong": "a dull thud",
+  "wrong_s": 0.119,
+  "suspect": false
+ },
+ "B06-b:50187": {
+  "want": 0.365,
+  "wrong": "a dull thud",
+  "wrong_s": 0.151,
+  "suspect": false
+ },
+ "B07-a:43918": {
+  "want": 0.127,
+  "wrong": "a dull thud",
+  "wrong_s": 0.169,
+  "suspect": true
+ },
+ "B07-b:43918": {
+  "want": 0.122,
+  "wrong": "paper rustling",
+  "wrong_s": 0.057,
+  "suspect": false
+ },
+ "C02-a:40156": {
+  "want": 0.172,
+  "wrong": "knocking on wood",
+  "wrong_s": 0.139,
+  "suspect": false
+ },
+ "C02-b:40156": {
+  "want": 0.311,
+  "wrong": "a dull thud",
+  "wrong_s": 0.157,
+  "suspect": false
+ },
+ "C03-a:46426": {
+  "want": 0.413,
+  "wrong": "footsteps",
+  "wrong_s": 0.101,
+  "suspect": false
+ },
+ "C03-b:46426": {
+  "want": 0.171,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.059,
+  "suspect": false
+ },
+ "D02-a:43918": {
+  "want": 0.189,
+  "wrong": "a dull thud",
+  "wrong_s": 0.104,
+  "suspect": false
+ },
+ "D02-b:43918": {
+  "want": 0.136,
+  "wrong": "footsteps",
+  "wrong_s": 0.139,
+  "suspect": true
+ },
+ "D04-a:53531": {
+  "want": 0.048,
+  "wrong": "footsteps",
+  "wrong_s": 0.051,
+  "suspect": true
+ },
+ "D04-b:53531": {
+  "want": 0.286,
+  "wrong": "footsteps",
+  "wrong_s": 0.197,
+  "suspect": false
+ },
+ "E01-a:43918": {
+  "want": 0.084,
+  "wrong": "footsteps",
+  "wrong_s": 0.083,
+  "suspect": false
+ },
+ "E01-b:43918": {
+  "want": 0.267,
+  "wrong": "footsteps",
+  "wrong_s": 0.036,
+  "suspect": false
+ },
+ "E02-a:37231": {
+  "want": 0.152,
+  "wrong": "static noise",
+  "wrong_s": 0.028,
+  "suspect": false
+ },
+ "E02-b:37231": {
+  "want": 0.095,
+  "wrong": "static noise",
+  "wrong_s": -0.021,
+  "suspect": false
+ },
+ "E03-a:40156": {
+  "want": 0.187,
+  "wrong": "a dull thud",
+  "wrong_s": 0.113,
+  "suspect": false
+ },
+ "E03-b:40156": {
+  "want": 0.323,
+  "wrong": "paper rustling",
+  "wrong_s": 0.046,
+  "suspect": false
+ },
+ "E04-a:43918": {
+  "want": 0.152,
+  "wrong": "footsteps",
+  "wrong_s": 0.158,
+  "suspect": true
+ },
+ "E04-b:43918": {
+  "want": 0.188,
+  "wrong": "footsteps",
+  "wrong_s": 0.221,
+  "suspect": true
+ },
+ "F01-a:58964": {
+  "want": 0.285,
+  "wrong": "paper rustling",
+  "wrong_s": 0.186,
+  "suspect": false
+ },
+ "F01-b:58964": {
+  "want": 0.286,
+  "wrong": "paper rustling",
+  "wrong_s": 0.122,
+  "suspect": false
+ },
+ "F02-a:56457": {
+  "want": 0.078,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.072,
+  "suspect": false
+ },
+ "F02-b:56457": {
+  "want": 0.129,
+  "wrong": "a rattling scrape",
+  "wrong_s": -0.041,
+  "suspect": false
+ },
+ "F03-a:53531": {
+  "want": 0.179,
+  "wrong": "a machine buzzing",
+  "wrong_s": 0.168,
+  "suspect": false
+ },
+ "F03-b:53531": {
+  "want": 0.153,
+  "wrong": "a machine buzzing",
+  "wrong_s": 0.398,
+  "suspect": true
+ },
+ "F04-a:56457": {
+  "want": 0.313,
+  "wrong": "footsteps",
+  "wrong_s": 0.109,
+  "suspect": false
+ },
+ "F04-b:56457": {
+  "want": 0.248,
+  "wrong": "footsteps",
+  "wrong_s": 0.048,
+  "suspect": false
+ },
+ "F06-a:43918": {
+  "want": 0.278,
+  "wrong": "footsteps",
+  "wrong_s": 0.092,
+  "suspect": false
+ },
+ "F06-b:43918": {
+  "want": 0.31,
+  "wrong": "footsteps",
+  "wrong_s": 0.038,
+  "suspect": false
+ },
+ "F07-a:43918": {
+  "want": 0.06,
+  "wrong": "static noise",
+  "wrong_s": 0.092,
+  "suspect": true
+ },
+ "F07-b:43918": {
+  "want": 0.049,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.05,
+  "suspect": true
+ },
+ "G04-a:37231": {
+  "want": 0.143,
+  "wrong": "footsteps",
+  "wrong_s": -0.036,
+  "suspect": false
+ },
+ "G04-b:37231": {
+  "want": 0.225,
+  "wrong": "a dull thud",
+  "wrong_s": 0.027,
+  "suspect": false
+ },
+ "G06-a:58964": {
+  "want": 0.196,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.059,
+  "suspect": false
+ },
+ "G06-b:58964": {
+  "want": 0.237,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.056,
+  "suspect": false
+ },
+ "G07-a:43918": {
+  "want": 0.172,
+  "wrong": "a ratchet clicking fast",
+  "wrong_s": 0.234,
+  "suspect": true
+ },
+ "G07-b:43918": {
+  "want": 0.341,
+  "wrong": "a ratchet clicking fast",
+  "wrong_s": 0.163,
+  "suspect": false
+ },
+ "H01-a:30961": {
+  "want": 0.361,
+  "wrong": "paper rustling",
+  "wrong_s": 0.15,
+  "suspect": false
+ },
+ "H01-b:30961": {
+  "want": 0.322,
+  "wrong": "paper rustling",
+  "wrong_s": 0.126,
+  "suspect": false
+ },
+ "H02-a:40156": {
+  "want": 0.167,
+  "wrong": "footsteps",
+  "wrong_s": 0.01,
+  "suspect": false
+ },
+ "H02-b:40156": {
+  "want": 0.28,
+  "wrong": "footsteps",
+  "wrong_s": 0.053,
+  "suspect": false
+ },
+ "H05-a:37231": {
+  "want": 0.063,
+  "wrong": "footsteps",
+  "wrong_s": 0.093,
+  "suspect": true
+ },
+ "H05-b:37231": {
+  "want": 0.197,
+  "wrong": "a dull thud",
+  "wrong_s": 0.142,
+  "suspect": false
+ },
+ "H06-a:58964": {
+  "want": 0.201,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.099,
+  "suspect": false
+ },
+ "H06-b:58964": {
+  "want": 0.124,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.107,
+  "suspect": false
+ },
+ "H07-a:56457": {
+  "want": 0.407,
+  "wrong": "footsteps",
+  "wrong_s": 0.104,
+  "suspect": false
+ },
+ "H07-b:56457": {
+  "want": 0.314,
+  "wrong": "footsteps",
+  "wrong_s": 0.058,
+  "suspect": false
+ },
+ "H08-a:46426": {
+  "want": 0.225,
+  "wrong": "footsteps",
+  "wrong_s": 0.051,
+  "suspect": false
+ },
+ "H08-b:46426": {
+  "want": 0.239,
+  "wrong": "footsteps",
+  "wrong_s": 0.02,
+  "suspect": false
+ },
+ "I01-a:54785": {
+  "want": 0.296,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.037,
+  "suspect": false
+ },
+ "I01-b:54785": {
+  "want": 0.244,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.061,
+  "suspect": false
+ },
+ "I02-a:40156": {
+  "want": 0.154,
+  "wrong": "footsteps",
+  "wrong_s": 0.205,
+  "suspect": true
+ },
+ "I02-b:40156": {
+  "want": 0.137,
+  "wrong": "footsteps",
+  "wrong_s": 0.232,
+  "suspect": true
+ },
+ "I03-a:66070": {
+  "want": 0.253,
+  "wrong": "footsteps",
+  "wrong_s": 0.037,
+  "suspect": false
+ },
+ "I03-b:66070": {
+  "want": 0.209,
+  "wrong": "footsteps",
+  "wrong_s": 0.006,
+  "suspect": false
+ },
+ "I04-a:70667": {
+  "want": 0.232,
+  "wrong": "a dull thud",
+  "wrong_s": 0.138,
+  "suspect": false
+ },
+ "I04-b:70667": {
+  "want": 0.321,
+  "wrong": "a dull thud",
+  "wrong_s": 0.184,
+  "suspect": false
+ },
+ "N01-a:50187": {
+  "want": 0.178,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.015,
+  "suspect": false
+ },
+ "N01-b:50187": {
+  "want": 0.207,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.08,
+  "suspect": false
+ },
+ "N02-a:41828": {
+  "want": 0.186,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.062,
+  "suspect": false
+ },
+ "N02-b:41828": {
+  "want": 0.155,
+  "wrong": "footsteps",
+  "wrong_s": 0.144,
+  "suspect": false
+ },
+ "N04-a:37231": {
+  "want": 0.206,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.103,
+  "suspect": false
+ },
+ "N04-b:37231": {
+  "want": 0.102,
+  "wrong": "static noise",
+  "wrong_s": 0.044,
+  "suspect": false
+ },
+ "N05-a:37231": {
+  "want": 0.275,
+  "wrong": "footsteps",
+  "wrong_s": 0.072,
+  "suspect": false
+ },
+ "N05-b:37231": {
+  "want": 0.284,
+  "wrong": "a clockwork mechanism ticking",
+  "wrong_s": 0.082,
+  "suspect": false
+ },
+ "N07-a:43918": {
+  "want": 0.229,
+  "wrong": "a ratchet clicking fast",
+  "wrong_s": 0.238,
+  "suspect": true
+ },
+ "N07-b:43918": {
+  "want": 0.307,
+  "wrong": "a ratchet clicking fast",
+  "wrong_s": 0.302,
+  "suspect": false
+ },
+ "N09-a:57711": {
+  "want": 0.328,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.2,
+  "suspect": false
+ },
+ "N09-b:57711": {
+  "want": 0.327,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.195,
+  "suspect": false
+ },
+ "N10-a:57711": {
+  "want": 0.207,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.162,
+  "suspect": false
+ },
+ "N10-b:57711": {
+  "want": 0.251,
+  "wrong": "footsteps",
+  "wrong_s": 0.05,
+  "suspect": false
+ },
+ "N16-a:46426": {
+  "want": 0.191,
+  "wrong": "footsteps",
+  "wrong_s": 0.064,
+  "suspect": false
+ },
+ "N16-b:46426": {
+  "want": 0.334,
+  "wrong": "footsteps",
+  "wrong_s": 0.15,
+  "suspect": false
+ },
+ "N18-a:41828": {
+  "want": 0.128,
+  "wrong": "a clockwork mechanism ticking",
+  "wrong_s": -0.047,
+  "suspect": false
+ },
+ "N18-b:41828": {
+  "want": 0.165,
+  "wrong": "footsteps",
+  "wrong_s": 0.019,
+  "suspect": false
+ },
+ "N19-a:57711": {
+  "want": 0.155,
+  "wrong": "paper rustling",
+  "wrong_s": 0.02,
+  "suspect": false
+ },
+ "N19-b:57711": {
+  "want": 0.142,
+  "wrong": "paper rustling",
+  "wrong_s": 0.077,
+  "suspect": false
+ },
+ "N20-a:37231": {
+  "want": 0.185,
+  "wrong": "footsteps",
+  "wrong_s": 0.171,
+  "suspect": false
+ },
+ "N20-b:37231": {
+  "want": 0.086,
+  "wrong": "footsteps",
+  "wrong_s": 0.102,
+  "suspect": true
+ },
+ "N21-a:41828": {
+  "want": 0.365,
+  "wrong": "footsteps",
+  "wrong_s": 0.075,
+  "suspect": false
+ },
+ "N21-b:41828": {
+  "want": 0.4,
+  "wrong": "footsteps",
+  "wrong_s": 0.093,
+  "suspect": false
+ },
+ "N22-a:130018": {
+  "want": 0.315,
+  "wrong": "a ratchet clicking fast",
+  "wrong_s": 0.151,
+  "suspect": false
+ },
+ "N22-b:130018": {
+  "want": 0.158,
+  "wrong": "a ratchet clicking fast",
+  "wrong_s": 0.246,
+  "suspect": true
+ },
+ "N23-a:290096": {
+  "want": 0.111,
+  "wrong": "a clockwork mechanism ticking",
+  "wrong_s": 0.158,
+  "suspect": true
+ },
+ "N23-b:290096": {
+  "want": 0.113,
+  "wrong": "a clockwork mechanism ticking",
+  "wrong_s": 0.188,
+  "suspect": true
+ },
+ "P01-a:322279": {
+  "want": 0.362,
+  "wrong": "paper rustling",
+  "wrong_s": 0.136,
+  "suspect": false
+ },
+ "P01-b:322279": {
+  "want": 0.436,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.122,
+  "suspect": false
+ },
+ "P02-a:130018": {
+  "want": 0.191,
+  "wrong": "footsteps",
+  "wrong_s": 0.168,
+  "suspect": false
+ },
+ "P02-b:130018": {
+  "want": 0.006,
+  "wrong": "paper rustling",
+  "wrong_s": 0.196,
+  "suspect": true
+ },
+ "P03-a:66070": {
+  "want": 0.369,
+  "wrong": "footsteps",
+  "wrong_s": 0.065,
+  "suspect": false
+ },
+ "P03-b:66070": {
+  "want": 0.354,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.141,
+  "suspect": false
+ },
+ "P04-a:242031": {
+  "want": 0.361,
+  "wrong": "footsteps",
+  "wrong_s": 0.123,
+  "suspect": false
+ },
+ "P04-b:242031": {
+  "want": 0.372,
+  "wrong": "footsteps",
+  "wrong_s": 0.146,
+  "suspect": false
+ },
+ "P05-a:370344": {
+  "want": 0.409,
+  "wrong": "paper rustling",
+  "wrong_s": 0.052,
+  "suspect": false
+ },
+ "P05-b:370344": {
+  "want": 0.479,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.157,
+  "suspect": false
+ },
+ "P06-a:194383": {
+  "want": 0.373,
+  "wrong": "paper rustling",
+  "wrong_s": 0.082,
+  "suspect": false
+ },
+ "P06-b:194383": {
+  "want": 0.398,
+  "wrong": "paper rustling",
+  "wrong_s": 0.159,
+  "suspect": false
+ },
+ "P07-a:290096": {
+  "want": 0.49,
+  "wrong": "water splashing",
+  "wrong_s": 0.063,
+  "suspect": false
+ },
+ "P07-b:290096": {
+  "want": 0.362,
+  "wrong": "metal clanking",
+  "wrong_s": 0.036,
+  "suspect": false
+ },
+ "P09-a:169724": {
+  "want": 0.314,
+  "wrong": "a bird chirping",
+  "wrong_s": 0.13,
+  "suspect": false
+ },
+ "P09-b:169724": {
+  "want": 0.219,
+  "wrong": "a door creaking",
+  "wrong_s": 0.058,
+  "suspect": false
+ },
+ "P10-a:98253": {
+  "want": 0.228,
+  "wrong": "a dull thud",
+  "wrong_s": 0.112,
+  "suspect": false
+ },
+ "P10-b:98253": {
+  "want": 0.279,
+  "wrong": "metal clanking",
+  "wrong_s": 0.176,
+  "suspect": false
+ },
+ "P12-a:122076": {
+  "want": 0.431,
+  "wrong": "paper rustling",
+  "wrong_s": 0.12,
+  "suspect": false
+ },
+ "P12-b:122076": {
+  "want": 0.311,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.122,
+  "suspect": false
+ },
+ "P13-a:74011": {
+  "want": 0.321,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.219,
+  "suspect": false
+ },
+ "P13-b:74011": {
+  "want": 0.341,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.165,
+  "suspect": false
+ },
+ "P14-a:130018": {
+  "want": 0.263,
+  "wrong": "a dull thud",
+  "wrong_s": 0.113,
+  "suspect": false
+ },
+ "P14-b:130018": {
+  "want": 0.253,
+  "wrong": "wind blowing",
+  "wrong_s": 0.16,
+  "suspect": false
+ },
+ "P15-a:162200": {
+  "want": 0.222,
+  "wrong": "paper rustling",
+  "wrong_s": 0.283,
+  "suspect": true
+ },
+ "P15-b:162200": {
+  "want": 0.371,
+  "wrong": "metal clanking",
+  "wrong_s": 0.201,
+  "suspect": false
+ },
+ "P17-a:146318": {
+  "want": 0.346,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.249,
+  "suspect": false
+ },
+ "P17-b:146318": {
+  "want": 0.403,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.234,
+  "suspect": false
+ },
+ "P18-a:114135": {
+  "want": 0.43,
+  "wrong": "a dull thud",
+  "wrong_s": 0.1,
+  "suspect": false
+ },
+ "P18-b:114135": {
+  "want": 0.443,
+  "wrong": "a dull thud",
+  "wrong_s": 0.077,
+  "suspect": false
+ },
+ "P19-a:137959": {
+  "want": 0.283,
+  "wrong": "footsteps",
+  "wrong_s": 0.2,
+  "suspect": false
+ },
+ "P19-b:137959": {
+  "want": 0.361,
+  "wrong": "footsteps",
+  "wrong_s": 0.169,
+  "suspect": false
+ },
+ "P21-a:114135": {
+  "want": 0.349,
+  "wrong": "paper rustling",
+  "wrong_s": -0.059,
+  "suspect": false
+ },
+ "P21-b:114135": {
+  "want": 0.371,
+  "wrong": "static noise",
+  "wrong_s": -0.049,
+  "suspect": false
+ },
+ "P22-a:162200": {
+  "want": 0.212,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.147,
+  "suspect": false
+ },
+ "P22-b:162200": {
+  "want": 0.353,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.181,
+  "suspect": false
+ },
+ "R02-a:57711": {
+  "want": 0.362,
+  "wrong": "footsteps",
+  "wrong_s": 0.043,
+  "suspect": false
+ },
+ "R02-b:57711": {
+  "want": 0.393,
+  "wrong": "paper rustling",
+  "wrong_s": 0.087,
+  "suspect": false
+ },
+ "R04-a:41828": {
+  "want": 0.46,
+  "wrong": "a dull thud",
+  "wrong_s": 0.188,
+  "suspect": false
+ },
+ "R04-b:41828": {
+  "want": 0.478,
+  "wrong": "a dull thud",
+  "wrong_s": 0.183,
+  "suspect": false
+ },
+ "R05-a:50187": {
+  "want": 0.315,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.091,
+  "suspect": false
+ },
+ "R05-b:50187": {
+  "want": 0.352,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.137,
+  "suspect": false
+ },
+ "R06-a:66070": {
+  "want": 0.395,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.267,
+  "suspect": false
+ },
+ "R06-b:66070": {
+  "want": 0.461,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.158,
+  "suspect": false
+ },
+ "R07-a:41828": {
+  "want": 0.393,
+  "wrong": "footsteps",
+  "wrong_s": 0.032,
+  "suspect": false
+ },
+ "R07-b:41828": {
+  "want": 0.401,
+  "wrong": "wind blowing",
+  "wrong_s": -0.012,
+  "suspect": false
+ },
+ "R08-a:41828": {
+  "want": 0.317,
+  "wrong": "a clockwork mechanism ticking",
+  "wrong_s": -0.006,
+  "suspect": false
+ },
+ "R08-b:41828": {
+  "want": 0.323,
+  "wrong": "a dull thud",
+  "wrong_s": 0.084,
+  "suspect": false
+ },
+ "R09-a:57711": {
+  "want": 0.215,
+  "wrong": "paper rustling",
+  "wrong_s": 0.16,
+  "suspect": false
+ },
+ "R09-b:57711": {
+  "want": 0.224,
+  "wrong": "paper rustling",
+  "wrong_s": 0.131,
+  "suspect": false
+ },
+ "R10-a:43918": {
+  "want": 0.28,
+  "wrong": "footsteps",
+  "wrong_s": 0.035,
+  "suspect": false
+ },
+ "R10-b:43918": {
+  "want": 0.335,
+  "wrong": "footsteps",
+  "wrong_s": 0.031,
+  "suspect": false
+ },
+ "R11-a:37231": {
+  "want": 0.284,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.161,
+  "suspect": false
+ },
+ "R11-b:37231": {
+  "want": 0.296,
+  "wrong": "metal clanking",
+  "wrong_s": 0.112,
+  "suspect": false
+ },
+ "R13-a:37231": {
+  "want": 0.312,
+  "wrong": "paper rustling",
+  "wrong_s": 0.015,
+  "suspect": false
+ },
+ "R13-b:37231": {
+  "want": 0.329,
+  "wrong": "paper rustling",
+  "wrong_s": 0.013,
+  "suspect": false
+ },
+ "R14-a:37231": {
+  "want": 0.425,
+  "wrong": "footsteps",
+  "wrong_s": 0.098,
+  "suspect": false
+ },
+ "R14-b:37231": {
+  "want": 0.371,
+  "wrong": "footsteps",
+  "wrong_s": 0.063,
+  "suspect": false
+ },
+ "R15-a:40156": {
+  "want": 0.342,
+  "wrong": "paper rustling",
+  "wrong_s": 0.357,
+  "suspect": true
+ },
+ "R15-b:40156": {
+  "want": 0.375,
+  "wrong": "paper rustling",
+  "wrong_s": 0.252,
+  "suspect": false
+ },
+ "R16-a:46426": {
+  "want": 0.108,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.097,
+  "suspect": false
+ },
+ "R16-b:46426": {
+  "want": 0.133,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.064,
+  "suspect": false
+ },
+ "R17-a:66070": {
+  "want": 0.224,
+  "wrong": "footsteps",
+  "wrong_s": 0.063,
+  "suspect": false
+ },
+ "R17-b:66070": {
+  "want": 0.207,
+  "wrong": "footsteps",
+  "wrong_s": 0.125,
+  "suspect": false
+ },
+ "R18-a:37231": {
+  "want": 0.343,
+  "wrong": "paper rustling",
+  "wrong_s": 0.187,
+  "suspect": false
+ },
+ "R18-b:37231": {
+  "want": 0.331,
+  "wrong": "paper rustling",
+  "wrong_s": 0.198,
+  "suspect": false
+ },
+ "R19-a:40156": {
+  "want": 0.444,
+  "wrong": "footsteps",
+  "wrong_s": 0.141,
+  "suspect": false
+ },
+ "R19-b:40156": {
+  "want": 0.382,
+  "wrong": "footsteps",
+  "wrong_s": 0.089,
+  "suspect": false
+ },
+ "R20-a:46426": {
+  "want": 0.289,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.118,
+  "suspect": false
+ },
+ "R20-b:46426": {
+  "want": 0.323,
+  "wrong": "a door creaking",
+  "wrong_s": 0.088,
+  "suspect": false
+ },
+ "R21-a:37231": {
+  "want": 0.357,
+  "wrong": "wind blowing",
+  "wrong_s": 0.03,
+  "suspect": false
+ },
+ "R21-b:37231": {
+  "want": 0.4,
+  "wrong": "wind blowing",
+  "wrong_s": 0.091,
+  "suspect": false
+ },
+ "R22-a:290096": {
+  "want": 0.175,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.194,
+  "suspect": true
+ },
+ "R22-b:290096": {
+  "want": 0.186,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.263,
+  "suspect": true
+ },
+ "R23-a:40156": {
+  "want": 0.411,
+  "wrong": "footsteps",
+  "wrong_s": 0.06,
+  "suspect": false
+ },
+ "R23-b:40156": {
+  "want": 0.389,
+  "wrong": "footsteps",
+  "wrong_s": 0.04,
+  "suspect": false
+ },
+ "R24-a:290096": {
+  "want": 0.203,
+  "wrong": "paper rustling",
+  "wrong_s": 0.254,
+  "suspect": true
+ },
+ "R24-b:290096": {
+  "want": 0.359,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.134,
+  "suspect": false
+ }
+}

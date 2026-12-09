@@ -14,8 +14,9 @@
 //   when the item has no sound of its own. Level: db = target − the LUFS of the part of the file used (soft → target.soft), but never
 //   so loud that its sample peak passes target.peak (−12 dBFS; soft −16). beds: [{ id, t, len, what, sound }] — sounds no action asks
 //   for (low air under a dead-silent hole in the music before a big entry, rule sound-soft-warm); select keeps them.
-import { readFileSync, writeFileSync, existsSync, readdirSync, copyFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, copyFileSync, mkdirSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ratchet, lintPrompt, REPEATS } from './sfx-audit.mjs';
@@ -52,7 +53,7 @@ if (cmd === 'new') {
     // the prompt rules (ElevenLabs guide + 「kingdom」 #206): one sound per prompt, name the sound and its transient, enough seconds,
     // no tension/creak words, never name the sound you do not want ("not squeaky")
     const lint = lintPrompt(s.new.prompt, s.new.dur);
-    console.log(`${s.new.id}\t${s.new.dur}\t${tk && tk.I < -45 ? `TOO QUIET (${tk.I} LUFS) — rewrite without "quiet", new id\t` : ''}${lint.length ? `PROMPT: ${lint.join(' · ')}\t` : ''}${s.new.prompt}`); }
+    console.log(`${s.new.id}\t${s.new.dur}\t${tk && tk.I < -45 ? `TOO QUIET (${tk.I} LUFS) — rewrite without "quiet"/"soft" (SOUND.md 12), new id\t` : ''}${lint.length ? `PROMPT: ${lint.join(' · ')}\t` : ''}${s.new.prompt}`); }
   console.error(`${seen.size} new sounds in the plan; ${secs.toFixed(1)} s still to generate`); process.exit(0);
 }
 if (cmd === 'pick') {
@@ -70,14 +71,30 @@ if (cmd === 'pick') {
   const asked = id => { const x = [...P.items, ...(P.beds || [])].find(x => x.sound?.new?.id === id); return x ? `${x.sound.new.prompt} ${x.what || ''}` : ''; };
   const fault = (x, id) => !!x.ratchet || (!!x.repeat && !REPEATS.test(asked(id)));
   // a take that ticks like a reel/clockwork or repeats one hit evenly when one action was asked (sfx-audit.mjs) loses to any take that does not
-  const score = (x, id) => (x.I < -45 ? 100 : 0) + (fault(x, id) ? 200 : 0) + x.onset * 6 + Math.max(0, x.hf + 12) * .5 + Math.max(0, x.peak + 3) * .5;
   const ids = [...new Set(readdirSync(T).filter(f => /-[ab]\.mp3$/.test(f)).map(f => f.replace(/-[ab]\.mp3$/, '')))].sort();
+  // does it sound like what was asked (관리자 2026-12-09 #213 "AI가 제대로 잘 듣네 — 이상하다고 한 거 이상함"): sfx-clap.py (CLAP) scores each
+  // take against its prompt and against the sounds it is mistaken for; a SUSPECT take loses to one that is not, then the wider margin wins.
+  // Cached in takes-sfx/clap.json by file + size (the model over every take costs minutes). Skipped when the CLAP venv is absent.
+  const CPY = join(homedir(), '.venvs', 'clap', 'Scripts', 'python.exe'), CF = join(T, 'clap.json'), clap = existsSync(CF) ? json(CF) : {};
+  const keyOf = (id, t) => { const fp = join(T, `${id}-${t}.mp3`); return existsSync(fp) ? `${id}-${t}:${statSync(fp).size}` : null; };
+  if (existsSync(CPY)) { const need = [];
+    for (const id of ids) { const pr = [...P.items, ...(P.beds || [])].find(x => x.sound?.new?.id === id)?.sound.new.prompt; if (!pr) continue;
+      for (const t of 'ab') { const k = keyOf(id, t); if (k && !clap[k]) need.push({ id: k, file: join(T, `${id}-${t}.mp3`), want: pr }); } }
+    if (need.length) { const lf = join(T, '.clap-in.json'); writeFileSync(lf, JSON.stringify(need));
+      const r = spawnSync(CPY, [join(HERE, 'sfx-clap.py'), lf, '--json'], { encoding: 'utf8', maxBuffer: 1 << 26, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+      try { for (const x of JSON.parse(r.stdout.trim().split('\n').pop())) clap[x.id] = { want: x.want, wrong: x.wrong, wrong_s: x.wrong_s, suspect: x.suspect };
+        writeFileSync(CF, JSON.stringify(clap, null, 1) + '\n'); } catch { console.log('  sfx-clap.py 실패 — ' + (r.stderr || '').slice(-200)); } } }
+  const score = (x, id) => (x.I < -45 ? 100 : 0) + (fault(x, id) ? 200 : 0) + (x.clap?.suspect ? 150 : 0) - (x.clap ? (x.clap.want - x.clap.wrong_s) * 20 : 0)
+    + x.onset * 6 + Math.max(0, x.hf + 12) * .5 + Math.max(0, x.peak + 3) * .5;
   P.picks ??= {};
   for (const id of ids) { const a = meas(join(T, id + '-a.mp3')), b = existsSync(join(T, id + '-b.mp3')) ? meas(join(T, id + '-b.mp3')) : null;
-    const k = force[id] || (!b || score(a, id) <= score(b, id) ? 'a' : 'b');
+    for (const [t, x] of [['a', a], ['b', b]]) if (x && clap[keyOf(id, t)]) x.clap = clap[keyOf(id, t)];
+    if (!force[id] && P.picks[id]?.why !== 'owner' && [a, b].filter(Boolean).every(x => x.clap?.suspect)) console.log(`  ${id}: REMAKE — every take sounds more like "${a.clap.wrong}" than its prompt (sfx-clap.py)`);
+    // the owner's ear wins and stays won: a take the owner chose earlier is kept on later runs (before 2026-12-09 a plain re-run re-measured it away)
+    const k = force[id] || (P.picks[id]?.why === 'owner' ? P.picks[id].take : null) || (!b || score(a, id) <= score(b, id) ? 'a' : 'b');
     if (!force[id] && asked(id) && fault(k === 'a' ? a : b, id)) console.log(`  ${id}: REMAKE — every take ${(k === 'a' ? a : b).ratchet ? 'ticks like a reel (딸깍 반복)' : 'repeats one hit evenly'}; rewrite the prompt (one sound, its transient, enough seconds) and generate under a new id`);
     copyFileSync(join(T, `${id}-${k}.mp3`), join(A, id + '.mp3'));
-    P.picks[id] = { take: k, why: force[id] ? 'owner' : 'measured', a, ...(b ? { b } : {}) };
+    P.picks[id] = { take: k, why: force[id] || P.picks[id]?.why === 'owner' && P.picks[id].take === k ? 'owner' : 'measured', a, ...(b ? { b } : {}) };
     console.log(id, k, 'a', JSON.stringify(a), b ? 'b ' + JSON.stringify(b) : ''); }
   writeFileSync(PF, JSON.stringify(P, null, 1) + '\n'); process.exit(0);
 }

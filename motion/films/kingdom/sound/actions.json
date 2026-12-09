@@ -3,8 +3,8 @@
  "dur": 1198,
  "ori": "h",
  "read": "page",
- "made": "2026-12-09T12:42",
- "cover": 0.92,
+ "made": "2026-12-09T13:49",
+ "cover": 0.91,
  "cover_of": "must",
  "need": 537,
  "need_kinds": [
@@ -6910,10 +6910,8 @@
    "kind": "sub",
    "what": "sub N34 «아무도 시키지 않았습니다. 착해져서 왕을 만난 것이»",
    "src": "text",
-   "covered": true,
-   "sfx": [
-    "X097"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6922,10 +6920,8 @@
    "kind": "cut",
    "what": "ZAC c1 → c2 (ZSC)",
    "src": "block",
-   "covered": true,
-   "sfx": [
-    "X097"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 4
@@ -6936,10 +6932,8 @@
    "kind": "beat",
    "what": "ZAC nocturne3d.beats.c2",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X097"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6948,10 +6942,8 @@
    "kind": "act",
    "what": "ZAC nocturne3d: two poor people come down lane A to the door (footsteps on packed earth)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X097"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "bed",
    "part": 4
   },
@@ -6961,10 +6953,8 @@
    "kind": "beat",
    "what": "ZAC nocturne3d.beats.hb1 — cb: bread, hand A → hand B (reach, meet, back)",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X097"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6973,10 +6963,8 @@
    "kind": "beat",
    "what": "ZAC nocturne3d.beats.give1 — Zacchaeus → the old man: reach, meet, back",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X097"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -6985,10 +6973,8 @@
    "kind": "act",
    "what": "ZAC nocturne3d: Zacchaeus hands a loaf to the old man (the bread changes hands 1.1 s in)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X097"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 4
@@ -6999,8 +6985,10 @@
    "kind": "beat",
    "what": "ZAC nocturne3d.beats.give2 — the servant → the woman (coins)",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X097"
+   ],
    "part": 4
   },
   {
@@ -7009,8 +6997,10 @@
    "kind": "act",
    "what": "ZAC nocturne3d: the servant puts coins into the woman's palm (coins clink 1.1 s in)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X097"
+   ],
    "as": "spot",
    "priority": "nice",
    "part": 4
@@ -7021,10 +7011,8 @@
    "kind": "beat",
    "what": "ZAC nocturne3d.beats.give3 — the old man halves his loaf for the child (light hand to hand)",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X098"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -7033,10 +7021,8 @@
    "kind": "act",
    "what": "ZAC nocturne3d: the old man tears his loaf in half and gives half to the child (crust tears, 1.2 s in)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X098"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 4
@@ -7073,8 +7059,10 @@
    "kind": "beat",
    "what": "ZAC nocturne3d.beats.hb2 — cb: hand B breaks it and gives half to a small hand C",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X098"
+   ],
    "part": 4
   },
   {
@@ -7083,10 +7071,8 @@
    "kind": "beat",
    "what": "ZAC nocturne3d.beats.lamp — the servant hands him the lamp",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X099"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -7095,10 +7081,8 @@
    "kind": "act",
    "what": "ZAC nocturne3d: the servant hands him the clay lamp (it changes hands 1.0 s in)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X099"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 4
@@ -7109,8 +7093,10 @@
    "kind": "move",
    "what": "ZAC nocturne3d: the camera pans right and follows him into the alley",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X099"
+   ],
    "as": "bed",
    "part": 4
   },
@@ -7120,8 +7106,10 @@
    "kind": "beat",
    "what": "ZAC nocturne3d.beats.walk — into alley B, to the door (#138: round 1's c2)",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X099"
+   ],
    "part": 4
   },
   {
@@ -7130,8 +7118,10 @@
    "kind": "act",
    "what": "ZAC nocturne3d: Zacchaeus walks with the lamp into dark alley B to a door (small quick steps on packed earth)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X099"
+   ],
    "as": "bed",
    "part": 4
   },
@@ -7141,8 +7131,10 @@
    "kind": "light",
    "what": "ZAC nocturne3d: his hand lamp lights the dark alley round him as he goes",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X099"
+   ],
    "as": "bed",
    "part": 4
   },
@@ -14151,10 +14143,8 @@
    "kind": "cut",
    "what": "P6B → M25 cut",
    "src": "clip",
-   "covered": true,
-   "sfx": [
-    "X207"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 8
@@ -14165,10 +14155,8 @@
    "kind": "sub",
    "what": "sub N36 «그날 왕은 그 나라 사람들에게 이렇게 말씀하실 것입»",
    "src": "text",
-   "covered": true,
-   "sfx": [
-    "X207"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 8
   },
   {
@@ -14177,10 +14165,8 @@
    "kind": "beat",
    "what": "M25 nocturne25.beats.walk",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X207"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 8
   },
   {
@@ -14189,10 +14175,8 @@
    "kind": "beat",
    "what": "M25 nocturne25.beats.b0",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X207"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 8
   },
   {
@@ -14201,10 +14185,8 @@
    "kind": "move",
    "what": "M25 nocturne25: the camera trucks diagonally down the street of doors, panning from door to door",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X207"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "bed",
    "part": 8
   },
@@ -14214,10 +14196,8 @@
    "kind": "beat",
    "what": "M25 nocturne25.beats.bread",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X207"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 8
   },
   {
@@ -14226,10 +14206,8 @@
    "kind": "act",
    "what": "M25 nocturne25: at the north door a woman hands a loaf to a poor man (bread lifted, taken 1.3 s in, cloth rustle)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X207"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 8
@@ -14240,8 +14218,10 @@
    "kind": "act",
    "what": "M25 nocturne25: a stranger with a staff walks up the street to the south door and stops on the threshold stone (steps, staff taps)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X207"
+   ],
    "as": "bed",
    "part": 8
   },

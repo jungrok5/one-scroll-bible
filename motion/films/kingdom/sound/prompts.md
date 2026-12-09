@@ -324,3 +324,22 @@
 | R03 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.5 | Low wooden stool pushed back once on a packed dirt floor, a single soft dull thud, close-mic |
 | R04 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.5 | Three soft knuckle knocks on a thick old wooden door, slow and evenly spaced, close-mic |
 | R05 | add_flow_node:sfx | eleven_text_to_sound_v3 | 2 | An old wooden stool creaking once as a heavy man slowly rises from it, a single low wooden creak, quiet room, close |
+| R06 | add_flow_node:sfx | eleven_text_to_sound_v3 | 3 | A charcoal fire in an iron brazier quietly settling into embers, a soft low crackle slowly fading away, close-mic |
+| R07 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.5 | A heavy wool robe softly settling as a kneeling man bows his head, a single quiet cloth rustle, close-mic |
+| R08 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.5 | A small clay oil lamp placed into an open palm, one soft dull clay tap, close-mic |
+| R09 | add_flow_node:sfx | eleven_text_to_sound_v3 | 2.5 | A soft warm airy swell slowly rising and fading, smooth and gentle, like a breath of morning air filling a stone room |
+| R10 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.6 | A wooden stretcher set down on a packed earth floor, one soft dull wooden thump, close-mic |
+| R11 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.2 | An old window pane cracking, one clean quick glass crack spreading across the pane, close |
+| R12 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.2 | A round loaf of dry flat bread handed from one hand to another, a single soft crust crackle, close-mic |
+| R13 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.2 | A soft high airy whoosh passing quickly across a still night sky, smooth and quiet |
+| R14 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.2 | A coarse linen sleeve brushing past a man's face as he raises his hand, one short soft cloth swish, close-mic |
+| R15 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.4 | A flat loaf of dry bread torn in two by hand, one soft crusty tear, close-mic |
+| R16 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.8 | A wool cloak sliding slowly down a rough stone wall as a man sinks to his knees, one long soft cloth rub against stone, close-mic |
+| R17 | add_flow_node:sfx | eleven_text_to_sound_v3 | 3 | A murmuring crowd on an open village road falling quiet, the many voices fading quickly into a hush |
+| R18 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.2 | A round loaf of soft bread passed from one open hand into another, a single soft dry brush of bread against palms, close-mic |
+| R19 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.4 | Several linen robes swishing together as a small group of men turn at once on a hilltop, a single soft cloth swish, outdoors, close |
+| R20 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.8 | A single soft warm glass shimmer swelling once and fading, gentle and bell-like, like a stained-glass window lighting up |
+| R21 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.2 | A linen cloak swishing as a man turns round quickly, one sharp soft cloth swish, close-mic |
+| R22 | add_flow_node:sfx | eleven_text_to_sound_v3 | 17 | A small gouge slowly carving shallow curls from a soft woodblock, a long gentle flow of wood shavings, close-mic |
+| R23 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.4 | Several linen robes swishing together as a small group of men turn at once on a hilltop, one clear cloth swish, outdoors, close-mic |
+| R24 | add_flow_node:sfx | eleven_text_to_sound_v3 | 17 | A woodcarver's knife slicing thin curls from a block of lime wood, slow unhurried single strokes with short pauses between them, each stroke one dry soft hiss of wood, close-mic |

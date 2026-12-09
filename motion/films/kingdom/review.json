@@ -3092,6 +3092,24 @@
    "round": 7,
    "applied": "CLAP(sfx-clap.py) 설치·검증(문제 4/4 걸림, 좋은 것 4/5 통과) → 116개 중 의심 24 → 상위 12개 장면 영상 kingdom-clap-suspects.mp4; sfx-audit 프롬프트 찾기 버그(다른 영상 해설 N02…를 집음) 고침 — 프롬프트 경고 47→61",
    "applied_at": "2026-12-09 21:55 KST"
+  },
+  {
+   "at": "2026-12-09 22:06 KST",
+   "who": "관리자",
+   "said": "Ai가 제대로 잘듣네. 이상하다고 한거 이상함. 바르코 시험본 이 영상에선 별도 요청 전엔 하지 말고 일레븐랩스로 바로 해 (kingdom-clap-suspects 12개)",
+   "status": "applied",
+   "round": 7,
+   "applied": "CLAP이 이상하다고 한 12개(G05·A01·G02·S55·N06·N03·H03·N12·A02·N14·N17·P08) → R06–R18 ElevenLabs 바로(VARCO 시험본 없이), pick이 CLAP으로 고름, 섞기·게이트 통과, kingdom-213-before-after 보냄; rules drafts-on-varco에 이 영상 예외",
+   "applied_at": "2026-12-09 22:52 KST"
+  },
+  {
+   "at": "2026-12-09 22:23 KST",
+   "who": "관리자",
+   "said": "응 (AI가 다시 만들라고 한 4개 E04·F07·I02·N23도 ElevenLabs로 바로)",
+   "status": "applied",
+   "round": 7,
+   "applied": "REMAKE 4개 E04·F07·I02·N23 → R23·R20·R21·R24(R19 거의 무음·R22 '낚싯줄' → 다시), 섞기·게이트 통과, kingdom-214-before-after 보냄; SOUND.md 11·12(긴 결은 한 획씩·soft는 크기를 낮춤)",
+   "applied_at": "2026-12-09 22:52 KST"
   }
  ],
  "process_changes": [
@@ -3126,6 +3144,10 @@
   {
    "date": "2026-12-09",
    "what": "#206·#207 효과음 프롬프트 원인 찾기 — K015 밧줄이 릴·태엽 소리(딸깍 10–11번 0.6초): 1초에 소리 3개 + 긴장 단어 + 크기로만 고름. sfx-audit.mjs 새로(소리: 딸깍 반복·고른 되풀이 / 프롬프트: 소리 개수·길이·위험 단어·부정어), sfx-cues pick이 이상한 컷 +200 벌점·REMAKE 표시, sound 게이트, rules sfx-prompt-one-sound, SOUND.md 절. 전체 116개 검토 → K015·P11·N15를 R02·R03·R04(v3, 소리 하나)로, 노크는 그림 3번에 하나씩. harsh_hf는 #204(고음 문제 아님)에 따라 실패 → 참고(info). 크레딧 ElevenLabs 53(추정)·VARCO 시험 10개"
+  },
+  {
+   "date": "2026-12-09",
+   "what": "#212–#214 CLAP 거름망(sfx-clap.py)이 고르기(sfx-cues pick)에 들어감 — 관리자 \"AI가 제대로 잘 듣네\". 걸린 12개 → R06–R18, REMAKE 4개 → R20·R21·R23·R24, 이 영상은 VARCO 시험본 없이 ElevenLabs 바로(#213). 배움: 17초 이어지는 긁힘 = 낚싯줄(R22) → 한 획씩·쉼(R24 통과); \"soft\" → −49 LUFS 거의 무음(R19) → \"clear\"(R23 −38). SOUND.md 11·12. 크레딧 ElevenLabs 144(#213) + 267(#214)."
   }
  ],
  "pipeline": {

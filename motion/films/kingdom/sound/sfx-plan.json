@@ -92,12 +92,16 @@
    "what": "prayer-room: the kneeling man bows his head a little deeper in prayer",
    "sound": {
     "new": {
-     "id": "A01",
-     "dur": 1.2,
-     "prompt": "A kneeling man bowing his head a little deeper in prayer in a small quiet room: a faint wool robe settling and one soft slow breath, very close and quiet"
-    }
+     "id": "R07",
+     "dur": 1.5,
+     "prompt": "A heavy wool robe softly settling as a kneeling man bows his head, a single quiet cloth rustle, close-mic",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.24
    },
-   "fit": 4.2
+   "ko": "고개를 더 숙임 — 옷자락",
+   "note": "#213 A01 → R07 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
+   "fit": 2.4
   },
   {
    "t": 78.6,
@@ -113,7 +117,7 @@
      "prompt": "Two tired fishermen hauling an empty wet net hand over hand over the wooden rail of a small boat: wet rope sliding through hands, water streaming and dripping from the mesh back into a calm lake, slow and heavy, close and clearly audible"
     }
    },
-   "fit": 1.3
+   "fit": 1.4
   },
   {
    "t": 86.6,
@@ -251,11 +255,14 @@
    "what": "glass-shatter3: the crack runs out across the whole window, rays first, then the rings (a sharp spreading glass crack)",
    "sound": {
     "new": {
-     "id": "N03",
+     "id": "R11",
      "dur": 1.2,
-     "prompt": "A crack running quickly across a large old stained-glass window: a thin spreading glassy crackle, no shatter, nothing falls, quiet"
+     "prompt": "An old window pane cracking, one clean quick glass crack spreading across the pane, close",
+     "model": "eleven_text_to_sound_v3"
     }
    },
+   "ko": "유리창에 금",
+   "note": "#213 N03 → R11 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
    "fit": 12
   },
   {
@@ -266,12 +273,16 @@
    "what": "glass-shatter3: the round sun pane relights in the empty frame",
    "sound": {
     "new": {
-     "id": "F07",
-     "dur": 1.6,
-     "prompt": "A round stained-glass sun pane glowing back to life in an empty lead frame: a warm soft glassy bloom, delicate and quiet"
-    }
+     "id": "R20",
+     "dur": 1.8,
+     "prompt": "A single soft warm glass shimmer swelling once and fading, gentle and bell-like, like a stained-glass window lighting up",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.36
    },
-   "fit": 2
+   "ko": "해 모양 유리가 빈 틀에서 다시 빛남",
+   "note": "#214 F07 → R20 (pick이 REMAKE — 두 테이크 모두 CLAP 의심; ElevenLabs 바로)",
+   "fit": 4.5
   },
   {
    "t": 158.58,
@@ -316,7 +327,7 @@
      "prompt": "A man rising to his feet from the dusty ground: a robe rustling and a soft scuff of hands and sandals in dust, outdoors"
     }
    },
-   "fit": 0.8
+   "fit": 3.3
   },
   {
    "t": 182.2,
@@ -390,12 +401,16 @@
    "what": "heal-village: his hand goes to his ear",
    "sound": {
     "new": {
-     "id": "A02",
+     "id": "R14",
      "dur": 1.2,
-     "prompt": "A man raising his hand to his ear in a dusty village street: a short soft rustle of a coarse linen sleeve, close and quiet"
-    }
+     "prompt": "A coarse linen sleeve brushing past a man's face as he raises his hand, one short soft cloth swish, close-mic",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.31
    },
-   "fit": 12
+   "ko": "손을 귀에 — 소매 스침",
+   "note": "#213 A02 → R14 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
+   "fit": 8.7
   },
   {
    "t": 201.45,
@@ -416,12 +431,15 @@
    "what": "roof-table-3d: the stretcher touches down on the earth floor and settles",
    "sound": {
     "new": {
-     "id": "N06",
+     "id": "R10",
      "dur": 1.6,
-     "prompt": "A wooden stretcher lowered on ropes and set down on a packed earth floor: a soft wooden thud and ropes creaking slack, close and quiet"
-    }
+     "prompt": "A wooden stretcher set down on a packed earth floor, one soft dull wooden thump, close-mic",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.39
    },
-   "fit": 2.1
+   "ko": "들것 내려놓음 — 나무 퉁",
+   "note": "#213 N06 → R10 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)"
   },
   {
    "t": 213.19,
@@ -726,12 +744,15 @@
    "what": "CAES roadCaesarea: Peter turns round in the road in front of him (cloth swish)",
    "sound": {
     "new": {
-     "id": "I02",
-     "dur": 1.4,
-     "prompt": "Foley: a man turning round quickly on a dirt road, a sharp linen cloak swish and one sandal pivoting on gravel, outdoors, clearly audible"
-    }
+     "id": "R21",
+     "dur": 1.2,
+     "prompt": "A linen cloak swishing as a man turns round quickly, one sharp soft cloth swish, close-mic",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.34
    },
-   "fit": 7.7
+   "ko": "베드로가 길에서 홱 돌아섬",
+   "note": "#214 I02 → R21 (pick이 REMAKE — 두 테이크 모두 CLAP 의심; ElevenLabs 바로)"
   },
   {
    "t": 326.92,
@@ -807,7 +828,7 @@
    "sound": {
     "file": "motion/pilot/audio/exile__s1.mp3"
    },
-   "fit": 11.7
+   "fit": 12
   },
   {
    "t": 360.8,
@@ -817,12 +838,16 @@
    "what": "WOOD woodcut-road.beats.many — the many cut one by one behind him (N22e: the line grows down the road)",
    "sound": {
     "new": {
-     "id": "N23",
+     "id": "R24",
      "dur": 17,
-     "prompt": "A small gouge cutting many tiny figures into a woodblock one after another: short quick fibrous chip cuts about every 0.7 seconds, steady and quiet, close"
-    }
+     "prompt": "A woodcarver's knife slicing thin curls from a block of lime wood, slow unhurried single strokes with short pauses between them, each stroke one dry soft hiss of wood, close-mic",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.28
    },
-   "fit": 4.1
+   "ko": "사람들이 하나씩 새겨짐(17.7초)",
+   "note": "#214 N23 → R22 (pick이 REMAKE — 두 테이크 모두 CLAP 의심; ElevenLabs 바로) · R22 → R24: R22 두 테이크 CLAP \"낚싯줄 감는 소리\" — 이어지는 긁힘 대신 쉼 있는 한 획씩",
+   "fit": 2.1
   },
   {
    "t": 379.1,
@@ -904,7 +929,7 @@
      "prompt": "A leather shadow-puppet hand moving down onto a stretched cloth screen and lifting off it again: a soft leather creak and a light papery touch on cloth, close and quiet"
     }
    },
-   "fit": 7.8
+   "fit": 11.4
   },
   {
    "t": 397.22,
@@ -979,7 +1004,7 @@
      "prompt": "Families walking on a dirt road slowing to a stop one after another: footsteps in dust, small children shuffling, quiet outdoors"
     }
    },
-   "fit": 3.5
+   "fit": 4.6
   },
   {
    "t": 414.79,
@@ -1082,16 +1107,18 @@
    "len": 2.8,
    "kind": "act",
    "p": "m",
-   "ko": "군중이 멈춰 서며 웅성거림이 잦아듦",
+   "ko": "군중이 멈춰 섬 — 웅성거림 잦아듦",
    "what": "PILOT ZAC: the throng slows and comes to a halt, the murmur drops",
    "sound": {
     "new": {
-     "id": "P08",
+     "id": "R17",
      "dur": 3,
-     "prompt": "A murmuring crowd on a dusty road shuffling to a stop, the chatter dying away quickly into a hush, outdoors at noon"
+     "prompt": "A murmuring crowd on an open village road falling quiet, the many voices fading quickly into a hush",
+     "model": "eleven_text_to_sound_v3"
     }
    },
-   "fit": 3.4
+   "note": "#213 P08 → R17 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
+   "fit": 3.8
   },
   {
    "t": 455.1,
@@ -1275,7 +1302,7 @@
      "prompt": "At night four men walking away down a packed-earth street in sandals, still muttering to each other in low unintelligible voices, footsteps and voices fading into the distance, crickets"
     }
    },
-   "fit": -6.4
+   "fit": -8
   },
   {
    "t": 490.7,
@@ -1294,13 +1321,15 @@
    "what": "ZAC nocturne3d: a shooting star streaks right → left across the night sky",
    "sound": {
     "new": {
-     "id": "N12",
+     "id": "R13",
      "dur": 1.2,
-     "prompt": "A shooting star streaking across a still night sky: a faint high airy whoosh with a tiny glassy shimmer trailing off, very soft"
-    }
+     "prompt": "A soft high airy whoosh passing quickly across a still night sky, smooth and quiet",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.38
    },
-   "fit": 2.7,
-   "ko": "별똥별 — 높은 바람 휙"
+   "ko": "별똥별 — 높은 바람 휙",
+   "note": "#213 N12 → R13 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)"
   },
   {
    "t": 496.74,
@@ -1321,14 +1350,17 @@
    "what": "ZAC nocturne3d: Zacchaeus hands a loaf to the old man (the bread changes hands 1.1 s in)",
    "sound": {
     "new": {
-     "id": "H03",
-     "dur": 1.6,
-     "prompt": "Close-miked foley: a round flat loaf of bread passed from one hand to another, a clear dry crust crackle as fingers grip it, then a wool sleeve rustle, intimate and clearly audible",
-     "was": "N13"
-    }
+     "id": "R18",
+     "dur": 1.2,
+     "prompt": "A round loaf of soft bread passed from one open hand into another, a single soft dry brush of bread against palms, close-mic",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.28,
+    "lead": -1.05
    },
-   "fit": 12,
-   "ko": "빵 건넴 — 빵 껍질 바스락"
+   "ko": "빵 건넴 — 손에 빵 스침",
+   "note": "#213 H03 → R18 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
+   "fit": 12
   },
   {
    "t": 504.46,
@@ -1338,11 +1370,16 @@
    "what": "ZAC nocturne3d: the old man tears his loaf in half and gives half to the child (crust tears, 1.2 s in)",
    "sound": {
     "new": {
-     "id": "N14",
+     "id": "R15",
      "dur": 1.4,
-     "prompt": "Hands tearing a flat loaf of dry bread in two: a soft crusty tear and a few crumbs falling, close and quiet"
-    }
+     "prompt": "A flat loaf of dry bread torn in two by hand, one soft crusty tear, close-mic",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.5,
+    "lead": -1.15
    },
+   "ko": "빵 찢음",
+   "note": "#213 N14 → R15 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
    "fit": 12
   },
   {
@@ -1353,12 +1390,17 @@
    "what": "ZAC nocturne3d: the servant hands him the clay lamp (it changes hands 1.0 s in)",
    "sound": {
     "new": {
-     "id": "G02",
-     "dur": 2,
-     "prompt": "A lit clay oil lamp handed from one person to another at night: a tiny clay clink and the small flame fluttering, close and quiet"
-    }
+     "id": "R08",
+     "dur": 1.5,
+     "prompt": "A small clay oil lamp placed into an open palm, one soft dull clay tap, close-mic",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.51,
+    "lead": -0.95
    },
-   "fit": 0.1
+   "ko": "등잔 건넴 — 토기 톡",
+   "note": "#213 G02 → R08 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
+   "fit": 0.3
   },
   {
    "t": 514.96,
@@ -1393,7 +1435,7 @@
     "len": 0.24
    },
    "note": "#206 그림의 노크마다 한 번씩",
-   "fit": 10.2
+   "fit": 12
   },
   {
    "t": 515.68,
@@ -1408,7 +1450,7 @@
     "len": 0.5
    },
    "note": "#206 그림의 노크마다 한 번씩",
-   "fit": 4.5
+   "fit": 5.7
   },
   {
    "t": 518.9,
@@ -1528,7 +1570,7 @@
      "prompt": "An old wooden door swinging slowly open on iron hinges: a long soft creak, no slam, quiet night"
     }
    },
-   "fit": 6.6
+   "fit": 7.5
   },
   {
    "t": 562.9,
@@ -1709,7 +1751,7 @@
    "sound": {
     "file": "motion/films/kingdom/sound/audio/K210.mp3"
    },
-   "fit": 2.2
+   "fit": 2.6
   },
   {
    "t": 650.4,
@@ -1725,7 +1767,7 @@
      "was": "A09"
     }
    },
-   "fit": 2.4
+   "fit": 3.7
   },
   {
    "t": 652.4,
@@ -1819,11 +1861,15 @@
    "what": "ROOST bw-rooster-p1: S5 alley: he slides the last part down the wall to his knees (cloth on stone; no impact)",
    "sound": {
     "new": {
-     "id": "N17",
-     "dur": 1.6,
-     "prompt": "A man sliding slowly down a rough stone wall to his knees in a dark alley: wool robe scraping on stone and a soft settle, no impact, close"
-    }
+     "id": "R16",
+     "dur": 1.8,
+     "prompt": "A wool cloak sliding slowly down a rough stone wall as a man sinks to his knees, one long soft cloth rub against stone, close-mic",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.26
    },
+   "ko": "벽에 기대 무릎 꿇음 — 옷이 돌에 쓸림",
+   "note": "#213 N17 → R16 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
    "fit": -8
   },
   {
@@ -1899,7 +1945,7 @@
      "prompt": "A Roman governor slowly moving his hand in a heavy wool toga in a silent stone hall at night: a slow rich fabric rustle of the sleeve, a brazier crackling faintly far off"
     }
    },
-   "fit": 3.7
+   "fit": 5.2
   },
   {
    "t": 700,
@@ -1923,7 +1969,7 @@
      "prompt": "A Roman governor slowly moving his hand in a heavy wool toga in a silent stone hall at night: a slow rich fabric rustle of the sleeve, a brazier crackling faintly far off"
     }
    },
-   "fit": 1.7
+   "fit": 3.3
   },
   {
    "t": 704.51,
@@ -1933,12 +1979,16 @@
    "what": "rembrandt-praetorium: the brazier sinks to embers (the seat shadow fades)",
    "sound": {
     "new": {
-     "id": "G05",
+     "id": "R06",
      "dur": 3,
-     "prompt": "An iron brazier fire sinking to embers in a dark stone hall: soft crackles dying down to faint ticks, very quiet"
-    }
+     "prompt": "A charcoal fire in an iron brazier quietly settling into embers, a soft low crackle slowly fading away, close-mic",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.27
    },
-   "fit": 6
+   "ko": "화로 불이 숯불로 잦아듦",
+   "note": "#213 G05 → R06 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
+   "fit": 12
   },
   {
    "t": 708.76,
@@ -1953,7 +2003,7 @@
      "prompt": "A Roman governor slowly moving his hand in a heavy wool toga in a silent stone hall at night: a slow rich fabric rustle of the sleeve, a brazier crackling faintly far off"
     }
    },
-   "fit": 3.5
+   "fit": 5.1
   },
   {
    "t": 711,
@@ -1981,7 +2031,7 @@
      "prompt": "A red pastel stick pressed onto thick textured paper to make one small point: a soft dry gritty tap and a short rub, very close"
     }
    },
-   "fit": 10.9
+   "fit": 11.5
   },
   {
    "t": 731.02,
@@ -2157,8 +2207,17 @@
    "p": "m",
    "what": "film.html tomb(): the sun pours into the tomb (TP5D)",
    "sound": {
-    "file": "motion/films/christ/sound/audio/S55.mp3"
-   }
+    "new": {
+     "id": "R09",
+     "dur": 2.5,
+     "prompt": "A soft warm airy swell slowly rising and fading, smooth and gentle, like a breath of morning air filling a stone room",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.6
+   },
+   "ko": "새벽빛이 무덤 안으로 — 따뜻한 공기",
+   "note": "#213 S55 → R09 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
+   "fit": 8.1
   },
   {
    "t": 860.18,
@@ -2519,12 +2578,16 @@
    "what": "olivet3d: they turn to him",
    "sound": {
     "new": {
-     "id": "E04",
-     "dur": 1.6,
-     "prompt": "A small group of men turning together on a stony hilltop: robes rustling, sandals shifting on gravel, wind"
-    }
+     "id": "R23",
+     "dur": 1.4,
+     "prompt": "Several linen robes swishing together as a small group of men turn at once on a hilltop, one clear cloth swish, outdoors, close-mic",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.43
    },
-   "fit": 12
+   "ko": "제자들이 그분께 돌아섬",
+   "note": "#214 E04 → R19 (pick이 REMAKE — 두 테이크 모두 CLAP 의심; ElevenLabs 바로) · R19 → R23: R19 두 테이크 −49·−51 LUFS(거의 무음) — soft 뺌",
+   "fit": 6.2
   },
   {
    "t": 1022.5,
@@ -2534,12 +2597,16 @@
    "what": "olivet3d: all heads turn to the horizon",
    "sound": {
     "new": {
-     "id": "E04",
-     "dur": 1.6,
-     "prompt": "A small group of men turning together on a stony hilltop: robes rustling, sandals shifting on gravel, wind"
-    }
+     "id": "R23",
+     "dur": 1.4,
+     "prompt": "Several linen robes swishing together as a small group of men turn at once on a hilltop, one clear cloth swish, outdoors, close-mic",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.43
    },
-   "fit": 9.1
+   "ko": "모두 지평선 쪽으로 고개를 돌림",
+   "note": "#214 E04 → R19 (pick이 REMAKE — 두 테이크 모두 CLAP 의심; ElevenLabs 바로) · R19 → R23: R19 두 테이크 −49·−51 LUFS(거의 무음) — soft 뺌",
+   "fit": 2.8
   },
   {
    "t": 1028.41,
@@ -2688,11 +2755,15 @@
    "what": "BREAD lamp-room3d: the man across the table tears the flat loaf in two (dry crust, crumbs)",
    "sound": {
     "new": {
-     "id": "N14",
+     "id": "R15",
      "dur": 1.4,
-     "prompt": "Hands tearing a flat loaf of dry bread in two: a soft crusty tear and a few crumbs falling, close and quiet"
-    }
+     "prompt": "A flat loaf of dry bread torn in two by hand, one soft crusty tear, close-mic",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.5
    },
+   "ko": "빵 찢음",
+   "note": "#213 N14 → R15 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
    "fit": 12
   },
   {
@@ -2703,13 +2774,16 @@
    "what": "BREAD lamp-room3d: the receiver's two hands take the half loaf",
    "sound": {
     "new": {
-     "id": "H03",
-     "dur": 1.6,
-     "prompt": "Close-miked foley: a round flat loaf of bread passed from one hand to another, a clear dry crust crackle as fingers grip it, then a wool sleeve rustle, intimate and clearly audible",
-     "was": "N13"
-    }
+     "id": "R18",
+     "dur": 1.2,
+     "prompt": "A round loaf of soft bread passed from one open hand into another, a single soft dry brush of bread against palms, close-mic",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.28
    },
-   "fit": 12
+   "ko": "빵 건넴 — 손에 빵 스침",
+   "note": "#213 H03 → R18 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
+   "fit": 10.6
   },
   {
    "t": 1063.7,
@@ -2784,13 +2858,17 @@
    "what": "M25 nocturne25: at the north door a woman hands a loaf to a poor man (bread lifted, taken 1.3 s in, cloth rustle)",
    "sound": {
     "new": {
-     "id": "H03",
-     "dur": 1.6,
-     "prompt": "Close-miked foley: a round flat loaf of bread passed from one hand to another, a clear dry crust crackle as fingers grip it, then a wool sleeve rustle, intimate and clearly audible",
-     "was": "N13"
-    }
+     "id": "R18",
+     "dur": 1.2,
+     "prompt": "A round loaf of soft bread passed from one open hand into another, a single soft dry brush of bread against palms, close-mic",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.28,
+    "lead": -1.25
    },
-   "fit": 12
+   "ko": "빵 건넴 — 손에 빵 스침",
+   "note": "#213 H03 → R18 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
+   "fit": 11.6
   },
   {
    "t": 1092.5,
@@ -2800,12 +2878,16 @@
    "what": "M25 nocturne25: a shooting star streaks right → left across the night sky",
    "sound": {
     "new": {
-     "id": "N12",
+     "id": "R13",
      "dur": 1.2,
-     "prompt": "A shooting star streaking across a still night sky: a faint high airy whoosh with a tiny glassy shimmer trailing off, very soft"
-    }
+     "prompt": "A soft high airy whoosh passing quickly across a still night sky, smooth and quiet",
+     "model": "eleven_text_to_sound_v3"
+    },
+    "off": 0.38
    },
-   "fit": 10.3
+   "ko": "별똥별 — 높은 바람 휙",
+   "note": "#213 N12 → R13 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
+   "fit": 3.5
   },
   {
    "t": 1094.9,
@@ -2820,7 +2902,7 @@
      "prompt": "An old wooden door swinging slowly open on iron hinges: a long soft creak, no slam, quiet night"
     }
    },
-   "fit": 3.2
+   "fit": 4.1
   },
   {
    "t": 1097.9,
@@ -2851,7 +2933,7 @@
      "was": "E05"
     }
    },
-   "fit": 0.7
+   "fit": -1.1
   },
   {
    "t": 1102.74,
@@ -3055,13 +3137,25 @@
     "I": -32.5,
     "hf": -14.1,
     "peak": -14.3,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.178,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.015,
+     "suspect": false
+    }
    },
    "b": {
     "I": -45,
     "hf": -16.1,
     "peak": -30.3,
-    "onset": 0.17
+    "onset": 0.17,
+    "clap": {
+     "want": 0.207,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.08,
+     "suspect": false
+    }
    }
   },
   "N02": {
@@ -3071,13 +3165,25 @@
     "I": -27.9,
     "hf": -30.3,
     "peak": -12.1,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.186,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.062,
+     "suspect": false
+    }
    },
    "b": {
     "I": -22.8,
     "hf": -25.6,
     "peak": -4,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.155,
+     "wrong": "footsteps",
+     "wrong_s": 0.144,
+     "suspect": false
+    }
    }
   },
   "N03": {
@@ -3103,13 +3209,25 @@
     "I": -36.2,
     "hf": -4.1,
     "peak": -22.1,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.206,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.103,
+     "suspect": false
+    }
    },
    "b": {
     "I": -33.3,
     "hf": -14.4,
     "peak": -24.1,
-    "onset": 0.07
+    "onset": 0.07,
+    "clap": {
+     "want": 0.102,
+     "wrong": "static noise",
+     "wrong_s": 0.044,
+     "suspect": false
+    }
    }
   },
   "N05": {
@@ -3119,13 +3237,25 @@
     "I": -28.5,
     "hf": -21.3,
     "peak": -2.2,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.275,
+     "wrong": "footsteps",
+     "wrong_s": 0.072,
+     "suspect": false
+    }
    },
    "b": {
     "I": -27.2,
     "hf": -19,
     "peak": -0.3,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.284,
+     "wrong": "a clockwork mechanism ticking",
+     "wrong_s": 0.082,
+     "suspect": false
+    }
    }
   },
   "N06": {
@@ -3145,19 +3275,31 @@
    }
   },
   "N07": {
-   "take": "a",
+   "take": "b",
    "why": "measured",
    "a": {
     "I": -29.2,
     "hf": -0.7,
     "peak": -12.9,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.229,
+     "wrong": "a ratchet clicking fast",
+     "wrong_s": 0.238,
+     "suspect": true
+    }
    },
    "b": {
     "I": -24.1,
     "hf": -0.7,
     "peak": -6.3,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.307,
+     "wrong": "a ratchet clicking fast",
+     "wrong_s": 0.302,
+     "suspect": false
+    }
    }
   },
   "N08": {
@@ -3183,14 +3325,26 @@
     "I": -38.2,
     "hf": -7.6,
     "peak": -18.4,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.328,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.2,
+     "suspect": false
+    }
    },
    "b": {
     "I": -37.8,
     "hf": -5.5,
     "peak": -13.9,
     "onset": 0,
-    "ratchet": 7
+    "ratchet": 7,
+    "clap": {
+     "want": 0.327,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.195,
+     "suspect": false
+    }
    }
   },
   "N10": {
@@ -3200,13 +3354,25 @@
     "I": -40.2,
     "hf": -1.3,
     "peak": -13,
-    "onset": 0.14
+    "onset": 0.14,
+    "clap": {
+     "want": 0.207,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.162,
+     "suspect": false
+    }
    },
    "b": {
     "I": -39,
     "hf": -0.4,
     "peak": -13.4,
-    "onset": 0.66
+    "onset": 0.66,
+    "clap": {
+     "want": 0.251,
+     "wrong": "footsteps",
+     "wrong_s": 0.05,
+     "suspect": false
+    }
    }
   },
   "N11": {
@@ -3291,19 +3457,31 @@
    }
   },
   "N16": {
-   "take": "a",
+   "take": "b",
    "why": "measured",
    "a": {
     "I": -42.9,
     "hf": -4.9,
     "peak": -22,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.191,
+     "wrong": "footsteps",
+     "wrong_s": 0.064,
+     "suspect": false
+    }
    },
    "b": {
     "I": -16.6,
     "hf": -6.2,
     "peak": -0.4,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.334,
+     "wrong": "footsteps",
+     "wrong_s": 0.15,
+     "suspect": false
+    }
    }
   },
   "N17": {
@@ -3329,13 +3507,25 @@
     "I": -28.5,
     "hf": -27.3,
     "peak": -14.1,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.128,
+     "wrong": "a clockwork mechanism ticking",
+     "wrong_s": -0.047,
+     "suspect": false
+    }
    },
    "b": {
     "I": -18.9,
     "hf": -30.8,
     "peak": -11.9,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.165,
+     "wrong": "footsteps",
+     "wrong_s": 0.019,
+     "suspect": false
+    }
    }
   },
   "N19": {
@@ -3345,13 +3535,25 @@
     "I": -12.1,
     "hf": -0.9,
     "peak": -0.6,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.155,
+     "wrong": "paper rustling",
+     "wrong_s": 0.02,
+     "suspect": false
+    }
    },
    "b": {
     "I": -10.6,
     "hf": -1.1,
     "peak": 0,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.142,
+     "wrong": "paper rustling",
+     "wrong_s": 0.077,
+     "suspect": false
+    }
    }
   },
   "N20": {
@@ -3361,13 +3563,25 @@
     "I": -13.1,
     "hf": -7.9,
     "peak": -0.2,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.185,
+     "wrong": "footsteps",
+     "wrong_s": 0.171,
+     "suspect": false
+    }
    },
    "b": {
     "I": -11.5,
     "hf": -6.5,
     "peak": 0.5,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.086,
+     "wrong": "footsteps",
+     "wrong_s": 0.102,
+     "suspect": true
+    }
    }
   },
   "N21": {
@@ -3377,13 +3591,25 @@
     "I": -21.1,
     "hf": -12.4,
     "peak": 0.1,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.365,
+     "wrong": "footsteps",
+     "wrong_s": 0.075,
+     "suspect": false
+    }
    },
    "b": {
     "I": -18.6,
     "hf": -7.3,
     "peak": -0.5,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.4,
+     "wrong": "footsteps",
+     "wrong_s": 0.093,
+     "suspect": false
+    }
    }
   },
   "N22": {
@@ -3393,13 +3619,25 @@
     "I": -28.3,
     "hf": -6.5,
     "peak": 0,
-    "onset": 0.08
+    "onset": 0.08,
+    "clap": {
+     "want": 0.315,
+     "wrong": "a ratchet clicking fast",
+     "wrong_s": 0.151,
+     "suspect": false
+    }
    },
    "b": {
     "I": -21.8,
     "hf": -3.8,
     "peak": -0.8,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.158,
+     "wrong": "a ratchet clicking fast",
+     "wrong_s": 0.246,
+     "suspect": true
+    }
    }
   },
   "N23": {
@@ -3410,14 +3648,26 @@
     "hf": -13.7,
     "peak": -0.1,
     "onset": 0.15,
-    "repeat": 7
+    "repeat": 7,
+    "clap": {
+     "want": 0.111,
+     "wrong": "a clockwork mechanism ticking",
+     "wrong_s": 0.158,
+     "suspect": true
+    }
    },
    "b": {
     "I": -29.9,
     "hf": -17.6,
     "peak": -2.6,
     "onset": 0.15,
-    "repeat": 8
+    "repeat": 8,
+    "clap": {
+     "want": 0.113,
+     "wrong": "a clockwork mechanism ticking",
+     "wrong_s": 0.188,
+     "suspect": true
+    }
    }
   },
   "A01": {
@@ -3453,19 +3703,31 @@
    }
   },
   "A03": {
-   "take": "b",
+   "take": "a",
    "why": "measured",
    "a": {
     "I": -34.4,
     "hf": -9.5,
     "peak": -11.6,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.418,
+     "wrong": "footsteps",
+     "wrong_s": 0.214,
+     "suspect": false
+    }
    },
    "b": {
     "I": -25.7,
     "hf": -15.5,
     "peak": -5.1,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.276,
+     "wrong": "footsteps",
+     "wrong_s": 0.207,
+     "suspect": false
+    }
    }
   },
   "A04": {
@@ -3523,13 +3785,25 @@
     "I": -38.5,
     "hf": -12.1,
     "peak": -20.2,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.15,
+     "wrong": "a door creaking",
+     "wrong_s": 0.07,
+     "suspect": false
+    }
    },
    "b": {
     "I": -35.4,
     "hf": -4.1,
     "peak": -18.8,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.194,
+     "wrong": "footsteps",
+     "wrong_s": 0.116,
+     "suspect": false
+    }
    }
   },
   "A08": {
@@ -3539,13 +3813,25 @@
     "I": -22,
     "hf": -12.4,
     "peak": -1.6,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.209,
+     "wrong": "footsteps",
+     "wrong_s": 0.141,
+     "suspect": false
+    }
    },
    "b": {
     "I": -31.4,
     "hf": -13.6,
     "peak": -8.3,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.223,
+     "wrong": "footsteps",
+     "wrong_s": 0.182,
+     "suspect": false
+    }
    }
   },
   "A09": {
@@ -3565,19 +3851,31 @@
    }
   },
   "A10": {
-   "take": "a",
+   "take": "b",
    "why": "measured",
    "a": {
     "I": -38.1,
     "hf": -10.2,
     "peak": -18.4,
-    "onset": 0.54
+    "onset": 0.54,
+    "clap": {
+     "want": 0.27,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.106,
+     "suspect": false
+    }
    },
    "b": {
     "I": -34.1,
     "hf": -4.1,
     "peak": -20.5,
-    "onset": 0.39
+    "onset": 0.39,
+    "clap": {
+     "want": 0.325,
+     "wrong": "footsteps",
+     "wrong_s": 0.036,
+     "suspect": false
+    }
    }
   },
   "A11": {
@@ -3587,13 +3885,25 @@
     "I": -22.4,
     "hf": -6.3,
     "peak": -11.4,
-    "onset": 0.9
+    "onset": 0.9,
+    "clap": {
+     "want": 0.277,
+     "wrong": "paper rustling",
+     "wrong_s": 0.019,
+     "suspect": false
+    }
    },
    "b": {
     "I": -22.1,
     "hf": -6.5,
     "peak": -8,
-    "onset": 0.15
+    "onset": 0.15,
+    "clap": {
+     "want": 0.232,
+     "wrong": "footsteps",
+     "wrong_s": -0.049,
+     "suspect": false
+    }
    }
   },
   "A12": {
@@ -3603,13 +3913,25 @@
     "I": -12.9,
     "hf": -23,
     "peak": -0.4,
-    "onset": 0.24
+    "onset": 0.24,
+    "clap": {
+     "want": 0.009,
+     "wrong": "footsteps",
+     "wrong_s": -0.025,
+     "suspect": false
+    }
    },
    "b": {
     "I": -23.7,
     "hf": -23.3,
     "peak": -3,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.437,
+     "wrong": "footsteps",
+     "wrong_s": 0.084,
+     "suspect": false
+    }
    }
   },
   "B01": {
@@ -3619,30 +3941,54 @@
     "I": -24.3,
     "hf": -31.2,
     "peak": -1,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.281,
+     "wrong": "a dull thud",
+     "wrong_s": 0.125,
+     "suspect": false
+    }
    },
    "b": {
     "I": -34.5,
     "hf": -14.4,
     "peak": -10.8,
     "onset": 0.07,
-    "repeat": 5
+    "repeat": 5,
+    "clap": {
+     "want": 0.323,
+     "wrong": "a dull thud",
+     "wrong_s": 0.121,
+     "suspect": false
+    }
    }
   },
   "B02": {
-   "take": "a",
+   "take": "b",
    "why": "measured",
    "a": {
     "I": -25,
     "hf": -1.2,
     "peak": -7.1,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.287,
+     "wrong": "a ratchet clicking fast",
+     "wrong_s": 0.071,
+     "suspect": false
+    }
    },
    "b": {
     "I": -31.3,
     "hf": -1,
     "peak": -12.7,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.335,
+     "wrong": "a machine buzzing",
+     "wrong_s": 0.017,
+     "suspect": false
+    }
    }
   },
   "B03": {
@@ -3652,29 +3998,53 @@
     "I": -32.3,
     "hf": -12,
     "peak": -11.8,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.339,
+     "wrong": "footsteps",
+     "wrong_s": 0.217,
+     "suspect": false
+    }
    },
    "b": {
     "I": -28.2,
     "hf": -8.2,
     "peak": -13,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.226,
+     "wrong": "footsteps",
+     "wrong_s": 0.236,
+     "suspect": true
+    }
    }
   },
   "B04": {
-   "take": "a",
+   "take": "b",
    "why": "measured",
    "a": {
     "I": -34.6,
     "hf": -14.6,
     "peak": -8,
-    "onset": 0.16
+    "onset": 0.16,
+    "clap": {
+     "want": 0.309,
+     "wrong": "a dull thud",
+     "wrong_s": 0.135,
+     "suspect": false
+    }
    },
    "b": {
     "I": -44.3,
     "hf": -10.4,
     "peak": -22.6,
-    "onset": 0.15
+    "onset": 0.15,
+    "clap": {
+     "want": 0.303,
+     "wrong": "a dull thud",
+     "wrong_s": 0.055,
+     "suspect": false
+    }
    }
   },
   "B05": {
@@ -3700,13 +4070,25 @@
     "I": -34.3,
     "hf": -13.5,
     "peak": -12.9,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.425,
+     "wrong": "a dull thud",
+     "wrong_s": 0.119,
+     "suspect": false
+    }
    },
    "b": {
     "I": -27.8,
     "hf": -19.2,
     "peak": -0.4,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.365,
+     "wrong": "a dull thud",
+     "wrong_s": 0.151,
+     "suspect": false
+    }
    }
   },
   "B07": {
@@ -3716,13 +4098,25 @@
     "I": -35.4,
     "hf": -17.4,
     "peak": -9.4,
-    "onset": 0.06
+    "onset": 0.06,
+    "clap": {
+     "want": 0.127,
+     "wrong": "a dull thud",
+     "wrong_s": 0.169,
+     "suspect": true
+    }
    },
    "b": {
     "I": -30.5,
     "hf": -11.5,
     "peak": -5,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.122,
+     "wrong": "paper rustling",
+     "wrong_s": 0.057,
+     "suspect": false
+    }
    }
   },
   "C01": {
@@ -3742,19 +4136,31 @@
    }
   },
   "C02": {
-   "take": "a",
+   "take": "b",
    "why": "measured",
    "a": {
     "I": -30.4,
     "hf": -21.8,
     "peak": -12.8,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.172,
+     "wrong": "knocking on wood",
+     "wrong_s": 0.139,
+     "suspect": false
+    }
    },
    "b": {
     "I": -36.6,
     "hf": -11.9,
     "peak": -13.3,
-    "onset": 0.1
+    "onset": 0.1,
+    "clap": {
+     "want": 0.311,
+     "wrong": "a dull thud",
+     "wrong_s": 0.157,
+     "suspect": false
+    }
    }
   },
   "C03": {
@@ -3764,13 +4170,25 @@
     "I": -40.4,
     "hf": -1.5,
     "peak": -25.5,
-    "onset": 0.62
+    "onset": 0.62,
+    "clap": {
+     "want": 0.413,
+     "wrong": "footsteps",
+     "wrong_s": 0.101,
+     "suspect": false
+    }
    },
    "b": {
     "I": -47.3,
     "hf": -0.8,
     "peak": -32.6,
-    "onset": 0.23
+    "onset": 0.23,
+    "clap": {
+     "want": 0.171,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.059,
+     "suspect": false
+    }
    }
   },
   "C04": {
@@ -3806,19 +4224,31 @@
    }
   },
   "D02": {
-   "take": "b",
+   "take": "a",
    "why": "measured",
    "a": {
     "I": -17.5,
     "hf": -20.1,
     "peak": 0.1,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.189,
+     "wrong": "a dull thud",
+     "wrong_s": 0.104,
+     "suspect": false
+    }
    },
    "b": {
     "I": -30.1,
     "hf": -21.7,
     "peak": -1.9,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.136,
+     "wrong": "footsteps",
+     "wrong_s": 0.139,
+     "suspect": true
+    }
    }
   },
   "D03": {
@@ -3838,35 +4268,59 @@
    }
   },
   "D04": {
-   "take": "a",
+   "take": "b",
    "why": "measured",
    "a": {
     "I": -27.4,
     "hf": -20.2,
     "peak": -14.4,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.048,
+     "wrong": "footsteps",
+     "wrong_s": 0.051,
+     "suspect": true
+    }
    },
    "b": {
     "I": -34.8,
     "hf": -22.4,
     "peak": -23.3,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.286,
+     "wrong": "footsteps",
+     "wrong_s": 0.197,
+     "suspect": false
+    }
    }
   },
   "E01": {
-   "take": "a",
+   "take": "b",
    "why": "measured",
    "a": {
     "I": -36.4,
     "hf": -13.9,
     "peak": -25.9,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.084,
+     "wrong": "footsteps",
+     "wrong_s": 0.083,
+     "suspect": false
+    }
    },
    "b": {
     "I": -36.7,
     "hf": -15.4,
     "peak": -23.7,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.267,
+     "wrong": "footsteps",
+     "wrong_s": 0.036,
+     "suspect": false
+    }
    }
   },
   "E02": {
@@ -3876,13 +4330,25 @@
     "I": -21,
     "hf": -2.2,
     "peak": -5,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.152,
+     "wrong": "static noise",
+     "wrong_s": 0.028,
+     "suspect": false
+    }
    },
    "b": {
     "I": -19.8,
     "hf": -1.6,
     "peak": -8.7,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.095,
+     "wrong": "static noise",
+     "wrong_s": -0.021,
+     "suspect": false
+    }
    }
   },
   "E03": {
@@ -3892,13 +4358,25 @@
     "I": -49.1,
     "hf": -13.4,
     "peak": -27.5,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.187,
+     "wrong": "a dull thud",
+     "wrong_s": 0.113,
+     "suspect": false
+    }
    },
    "b": {
     "I": -28.8,
     "hf": -15,
     "peak": -5.2,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.323,
+     "wrong": "paper rustling",
+     "wrong_s": 0.046,
+     "suspect": false
+    }
    }
   },
   "E04": {
@@ -3908,13 +4386,25 @@
     "I": -31.1,
     "hf": -8.9,
     "peak": -6.7,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.152,
+     "wrong": "footsteps",
+     "wrong_s": 0.158,
+     "suspect": true
+    }
    },
    "b": {
     "I": -28.7,
     "hf": -8.1,
     "peak": -9,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.188,
+     "wrong": "footsteps",
+     "wrong_s": 0.221,
+     "suspect": true
+    }
    }
   },
   "E05": {
@@ -3934,19 +4424,31 @@
    }
   },
   "F01": {
-   "take": "a",
+   "take": "b",
    "why": "measured",
    "a": {
     "I": -25.8,
     "hf": -6.5,
     "peak": -4.9,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.285,
+     "wrong": "paper rustling",
+     "wrong_s": 0.186,
+     "suspect": false
+    }
    },
    "b": {
     "I": -26.8,
     "hf": -5.7,
     "peak": -3.6,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.286,
+     "wrong": "paper rustling",
+     "wrong_s": 0.122,
+     "suspect": false
+    }
    }
   },
   "F02": {
@@ -3956,13 +4458,25 @@
     "I": -19.1,
     "hf": -1.2,
     "peak": -5.7,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.078,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.072,
+     "suspect": false
+    }
    },
    "b": {
     "I": -16.5,
     "hf": -2.5,
     "peak": -5.6,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.129,
+     "wrong": "a rattling scrape",
+     "wrong_s": -0.041,
+     "suspect": false
+    }
    }
   },
   "F03": {
@@ -3972,13 +4486,25 @@
     "I": -42.2,
     "hf": -27.8,
     "peak": -23.8,
-    "onset": 0.51
+    "onset": 0.51,
+    "clap": {
+     "want": 0.179,
+     "wrong": "a machine buzzing",
+     "wrong_s": 0.168,
+     "suspect": false
+    }
    },
    "b": {
     "I": -54.6,
     "hf": -15.4,
     "peak": -37.8,
-    "onset": 2.04
+    "onset": 2.04,
+    "clap": {
+     "want": 0.153,
+     "wrong": "a machine buzzing",
+     "wrong_s": 0.398,
+     "suspect": true
+    }
    }
   },
   "F04": {
@@ -3988,13 +4514,25 @@
     "I": -22.5,
     "hf": -8.1,
     "peak": -9.8,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.313,
+     "wrong": "footsteps",
+     "wrong_s": 0.109,
+     "suspect": false
+    }
    },
    "b": {
     "I": -40.7,
     "hf": -8.5,
     "peak": -21.5,
-    "onset": 0.16
+    "onset": 0.16,
+    "clap": {
+     "want": 0.248,
+     "wrong": "footsteps",
+     "wrong_s": 0.048,
+     "suspect": false
+    }
    }
   },
   "F05": {
@@ -4014,35 +4552,59 @@
    }
   },
   "F06": {
-   "take": "a",
+   "take": "b",
    "why": "measured",
    "a": {
     "I": -38.6,
     "hf": -4.5,
     "peak": -23.3,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.278,
+     "wrong": "footsteps",
+     "wrong_s": 0.092,
+     "suspect": false
+    }
    },
    "b": {
     "I": -33.6,
     "hf": -3.5,
     "peak": -19.4,
-    "onset": 0.13
+    "onset": 0.13,
+    "clap": {
+     "want": 0.31,
+     "wrong": "footsteps",
+     "wrong_s": 0.038,
+     "suspect": false
+    }
    }
   },
   "F07": {
-   "take": "a",
+   "take": "b",
    "why": "measured",
    "a": {
     "I": -23.9,
     "hf": -45.6,
     "peak": -14.5,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.06,
+     "wrong": "static noise",
+     "wrong_s": 0.092,
+     "suspect": true
+    }
    },
    "b": {
     "I": -15.7,
     "hf": -48.6,
     "peak": -4.4,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.049,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.05,
+     "suspect": true
+    }
    }
   },
   "G01": {
@@ -4100,13 +4662,25 @@
     "I": -22.3,
     "hf": -13.7,
     "peak": -2.1,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.143,
+     "wrong": "footsteps",
+     "wrong_s": -0.036,
+     "suspect": false
+    }
    },
    "b": {
     "I": -31.1,
     "hf": -9.8,
     "peak": -11.4,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.225,
+     "wrong": "a dull thud",
+     "wrong_s": 0.027,
+     "suspect": false
+    }
    }
   },
   "G05": {
@@ -4132,13 +4706,25 @@
     "I": -14.2,
     "hf": -5.9,
     "peak": -2,
-    "onset": 0.5
+    "onset": 0.5,
+    "clap": {
+     "want": 0.196,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.059,
+     "suspect": false
+    }
    },
    "b": {
     "I": -14.2,
     "hf": -0.9,
     "peak": -3.3,
-    "onset": 0.66
+    "onset": 0.66,
+    "clap": {
+     "want": 0.237,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.056,
+     "suspect": false
+    }
    }
   },
   "G07": {
@@ -4148,13 +4734,25 @@
     "I": -46.5,
     "hf": -3.3,
     "peak": -23,
-    "onset": 0.21
+    "onset": 0.21,
+    "clap": {
+     "want": 0.172,
+     "wrong": "a ratchet clicking fast",
+     "wrong_s": 0.234,
+     "suspect": true
+    }
    },
    "b": {
     "I": -35.8,
     "hf": -4.5,
     "peak": -13.1,
-    "onset": 0.14
+    "onset": 0.14,
+    "clap": {
+     "want": 0.341,
+     "wrong": "a ratchet clicking fast",
+     "wrong_s": 0.163,
+     "suspect": false
+    }
    }
   },
   "H01": {
@@ -4164,13 +4762,25 @@
     "I": -29.4,
     "hf": -1.2,
     "peak": -6.2,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.361,
+     "wrong": "paper rustling",
+     "wrong_s": 0.15,
+     "suspect": false
+    }
    },
    "b": {
     "I": -32.3,
     "hf": -1,
     "peak": -12,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.322,
+     "wrong": "paper rustling",
+     "wrong_s": 0.126,
+     "suspect": false
+    }
    }
   },
   "H02": {
@@ -4180,13 +4790,25 @@
     "I": -37.9,
     "hf": -2.8,
     "peak": -26.4,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.167,
+     "wrong": "footsteps",
+     "wrong_s": 0.01,
+     "suspect": false
+    }
    },
    "b": {
     "I": -35.7,
     "hf": -4.1,
     "peak": -23.7,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.28,
+     "wrong": "footsteps",
+     "wrong_s": 0.053,
+     "suspect": false
+    }
    }
   },
   "H03": {
@@ -4222,35 +4844,59 @@
    }
   },
   "H05": {
-   "take": "a",
+   "take": "b",
    "why": "measured",
    "a": {
     "I": -23,
     "hf": -17,
     "peak": -0.1,
-    "onset": 0.05
+    "onset": 0.05,
+    "clap": {
+     "want": 0.063,
+     "wrong": "footsteps",
+     "wrong_s": 0.093,
+     "suspect": true
+    }
    },
    "b": {
     "I": -53,
     "hf": -10.4,
     "peak": -32.4,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.197,
+     "wrong": "a dull thud",
+     "wrong_s": 0.142,
+     "suspect": false
+    }
    }
   },
   "H06": {
-   "take": "b",
+   "take": "a",
    "why": "measured",
    "a": {
     "I": -36.9,
     "hf": -2.3,
     "peak": -22.9,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.201,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.099,
+     "suspect": false
+    }
    },
    "b": {
     "I": -34.7,
     "hf": -3.4,
     "peak": -20.3,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.124,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.107,
+     "suspect": false
+    }
    }
   },
   "H07": {
@@ -4260,13 +4906,25 @@
     "I": -29.3,
     "hf": -3.8,
     "peak": -15.9,
-    "onset": 0.05
+    "onset": 0.05,
+    "clap": {
+     "want": 0.407,
+     "wrong": "footsteps",
+     "wrong_s": 0.104,
+     "suspect": false
+    }
    },
    "b": {
     "I": -27,
     "hf": -5.5,
     "peak": -9.5,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.314,
+     "wrong": "footsteps",
+     "wrong_s": 0.058,
+     "suspect": false
+    }
    }
   },
   "H08": {
@@ -4276,29 +4934,53 @@
     "I": -30.4,
     "hf": -2.3,
     "peak": -15.4,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.225,
+     "wrong": "footsteps",
+     "wrong_s": 0.051,
+     "suspect": false
+    }
    },
    "b": {
     "I": -33.6,
     "hf": -2.6,
     "peak": -13.5,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.239,
+     "wrong": "footsteps",
+     "wrong_s": 0.02,
+     "suspect": false
+    }
    }
   },
   "I01": {
-   "take": "b",
+   "take": "a",
    "why": "measured",
    "a": {
     "I": -38.7,
     "hf": -7.8,
     "peak": -22.5,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.296,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.037,
+     "suspect": false
+    }
    },
    "b": {
     "I": -31.8,
     "hf": -12.9,
     "peak": -8.8,
-    "onset": 0.17
+    "onset": 0.17,
+    "clap": {
+     "want": 0.244,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.061,
+     "suspect": false
+    }
    }
   },
   "I02": {
@@ -4308,13 +4990,25 @@
     "I": -26.8,
     "hf": -16.3,
     "peak": -0.5,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.154,
+     "wrong": "footsteps",
+     "wrong_s": 0.205,
+     "suspect": true
+    }
    },
    "b": {
     "I": -32.8,
     "hf": -9.2,
     "peak": -9,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.137,
+     "wrong": "footsteps",
+     "wrong_s": 0.232,
+     "suspect": true
+    }
    }
   },
   "I03": {
@@ -4324,13 +5018,25 @@
     "I": -15.7,
     "hf": -50.9,
     "peak": -0.6,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.253,
+     "wrong": "footsteps",
+     "wrong_s": 0.037,
+     "suspect": false
+    }
    },
    "b": {
     "I": -19.9,
     "hf": -37.7,
     "peak": -2.2,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.209,
+     "wrong": "footsteps",
+     "wrong_s": 0.006,
+     "suspect": false
+    }
    }
   },
   "I04": {
@@ -4340,14 +5046,26 @@
     "I": -36.3,
     "hf": -20.7,
     "peak": -14.5,
-    "onset": 0.07
+    "onset": 0.07,
+    "clap": {
+     "want": 0.232,
+     "wrong": "a dull thud",
+     "wrong_s": 0.138,
+     "suspect": false
+    }
    },
    "b": {
     "I": -48.2,
     "hf": -8.6,
     "peak": -26.9,
     "onset": 0.07,
-    "repeat": 8
+    "repeat": 8,
+    "clap": {
+     "want": 0.321,
+     "wrong": "a dull thud",
+     "wrong_s": 0.184,
+     "suspect": false
+    }
    }
   },
   "P01": {
@@ -4357,13 +5075,25 @@
     "I": -35.8,
     "hf": -9.2,
     "peak": -13.3,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.362,
+     "wrong": "paper rustling",
+     "wrong_s": 0.136,
+     "suspect": false
+    }
    },
    "b": {
     "I": -37.3,
     "hf": -17.7,
     "peak": -9.7,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.436,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.122,
+     "suspect": false
+    }
    }
   },
   "P02": {
@@ -4373,13 +5103,25 @@
     "I": -20.2,
     "hf": -4.7,
     "peak": -0.7,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.191,
+     "wrong": "footsteps",
+     "wrong_s": 0.168,
+     "suspect": false
+    }
    },
    "b": {
     "I": -25.7,
     "hf": -3.5,
     "peak": -0.7,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.006,
+     "wrong": "paper rustling",
+     "wrong_s": 0.196,
+     "suspect": true
+    }
    }
   },
   "P03": {
@@ -4389,13 +5131,25 @@
     "I": -26.4,
     "hf": -31,
     "peak": -3.4,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.369,
+     "wrong": "footsteps",
+     "wrong_s": 0.065,
+     "suspect": false
+    }
    },
    "b": {
     "I": -19.9,
     "hf": -30.6,
     "peak": -0.4,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.354,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.141,
+     "suspect": false
+    }
    }
   },
   "P04": {
@@ -4405,13 +5159,25 @@
     "I": -34.7,
     "hf": -6.6,
     "peak": -7.3,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.361,
+     "wrong": "footsteps",
+     "wrong_s": 0.123,
+     "suspect": false
+    }
    },
    "b": {
     "I": -24.5,
     "hf": -13.1,
     "peak": -0.8,
-    "onset": 0.09
+    "onset": 0.09,
+    "clap": {
+     "want": 0.372,
+     "wrong": "footsteps",
+     "wrong_s": 0.146,
+     "suspect": false
+    }
    }
   },
   "P05": {
@@ -4421,13 +5187,25 @@
     "I": -36.3,
     "hf": -18.7,
     "peak": -15,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.409,
+     "wrong": "paper rustling",
+     "wrong_s": 0.052,
+     "suspect": false
+    }
    },
    "b": {
     "I": -40.9,
     "hf": -21.4,
     "peak": -13.8,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.479,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.157,
+     "suspect": false
+    }
    }
   },
   "P06": {
@@ -4437,13 +5215,25 @@
     "I": -23.1,
     "hf": -8.4,
     "peak": -0.5,
-    "onset": 0.33
+    "onset": 0.33,
+    "clap": {
+     "want": 0.373,
+     "wrong": "paper rustling",
+     "wrong_s": 0.082,
+     "suspect": false
+    }
    },
    "b": {
     "I": -26.5,
     "hf": -6.1,
     "peak": -2.8,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.398,
+     "wrong": "paper rustling",
+     "wrong_s": 0.159,
+     "suspect": false
+    }
    }
   },
   "P07": {
@@ -4453,13 +5243,25 @@
     "I": -31.1,
     "hf": -10.3,
     "peak": -8.9,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.49,
+     "wrong": "water splashing",
+     "wrong_s": 0.063,
+     "suspect": false
+    }
    },
    "b": {
     "I": -29.8,
     "hf": -7.3,
     "peak": -3.4,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.362,
+     "wrong": "metal clanking",
+     "wrong_s": 0.036,
+     "suspect": false
+    }
    }
   },
   "P08": {
@@ -4485,13 +5287,25 @@
     "I": -53.6,
     "hf": -10.4,
     "peak": -35.6,
-    "onset": 6.83
+    "onset": 6.83,
+    "clap": {
+     "want": 0.314,
+     "wrong": "a bird chirping",
+     "wrong_s": 0.13,
+     "suspect": false
+    }
    },
    "b": {
     "I": -34.7,
     "hf": -8.4,
     "peak": -10,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.219,
+     "wrong": "a door creaking",
+     "wrong_s": 0.058,
+     "suspect": false
+    }
    }
   },
   "P10": {
@@ -4501,13 +5315,25 @@
     "I": -22.9,
     "hf": -21.2,
     "peak": -2.7,
-    "onset": 0.25
+    "onset": 0.25,
+    "clap": {
+     "want": 0.228,
+     "wrong": "a dull thud",
+     "wrong_s": 0.112,
+     "suspect": false
+    }
    },
    "b": {
     "I": -20,
     "hf": -24.8,
     "peak": -0.1,
-    "onset": 0.59
+    "onset": 0.59,
+    "clap": {
+     "want": 0.279,
+     "wrong": "metal clanking",
+     "wrong_s": 0.176,
+     "suspect": false
+    }
    }
   },
   "P11": {
@@ -4528,35 +5354,59 @@
    }
   },
   "P12": {
-   "take": "b",
+   "take": "a",
    "why": "measured",
    "a": {
     "I": -19.7,
     "hf": -0.3,
     "peak": -2.3,
-    "onset": 0.27
+    "onset": 0.27,
+    "clap": {
+     "want": 0.431,
+     "wrong": "paper rustling",
+     "wrong_s": 0.12,
+     "suspect": false
+    }
    },
    "b": {
     "I": -20.9,
     "hf": -0.3,
     "peak": -2.2,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.311,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.122,
+     "suspect": false
+    }
    }
   },
   "P13": {
-   "take": "a",
+   "take": "b",
    "why": "measured",
    "a": {
     "I": -17.9,
     "hf": -0.3,
     "peak": -2.2,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.321,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.219,
+     "suspect": false
+    }
    },
    "b": {
     "I": -15.1,
     "hf": -0.3,
     "peak": -2,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.341,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.165,
+     "suspect": false
+    }
    }
   },
   "P14": {
@@ -4566,29 +5416,53 @@
     "I": -45.8,
     "hf": -15.3,
     "peak": -18.1,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.263,
+     "wrong": "a dull thud",
+     "wrong_s": 0.113,
+     "suspect": false
+    }
    },
    "b": {
     "I": -46,
     "hf": -21.8,
     "peak": -21.2,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.253,
+     "wrong": "wind blowing",
+     "wrong_s": 0.16,
+     "suspect": false
+    }
    }
   },
   "P15": {
-   "take": "a",
+   "take": "b",
    "why": "measured",
    "a": {
     "I": -43.9,
     "hf": -0.7,
     "peak": -19,
-    "onset": 0.75
+    "onset": 0.75,
+    "clap": {
+     "want": 0.222,
+     "wrong": "paper rustling",
+     "wrong_s": 0.283,
+     "suspect": true
+    }
    },
    "b": {
     "I": -46.6,
     "hf": -0.3,
     "peak": -18.8,
-    "onset": 1.56
+    "onset": 1.56,
+    "clap": {
+     "want": 0.371,
+     "wrong": "metal clanking",
+     "wrong_s": 0.201,
+     "suspect": false
+    }
    }
   },
   "P17": {
@@ -4598,29 +5472,53 @@
     "I": -44.8,
     "hf": -2.4,
     "peak": -9.7,
-    "onset": 0.6
+    "onset": 0.6,
+    "clap": {
+     "want": 0.346,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.249,
+     "suspect": false
+    }
    },
    "b": {
     "I": -44.4,
     "hf": -2.9,
     "peak": -8.5,
-    "onset": 0.14
+    "onset": 0.14,
+    "clap": {
+     "want": 0.403,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.234,
+     "suspect": false
+    }
    }
   },
   "P18": {
-   "take": "a",
+   "take": "b",
    "why": "measured",
    "a": {
     "I": -20.8,
     "hf": -46.3,
     "peak": -1.7,
-    "onset": 0.07
+    "onset": 0.07,
+    "clap": {
+     "want": 0.43,
+     "wrong": "a dull thud",
+     "wrong_s": 0.1,
+     "suspect": false
+    }
    },
    "b": {
     "I": -29.4,
     "hf": -38.3,
     "peak": -10.6,
-    "onset": 0.19
+    "onset": 0.19,
+    "clap": {
+     "want": 0.443,
+     "wrong": "a dull thud",
+     "wrong_s": 0.077,
+     "suspect": false
+    }
    }
   },
   "P19": {
@@ -4630,13 +5528,25 @@
     "I": -22.4,
     "hf": -7,
     "peak": -0.2,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.283,
+     "wrong": "footsteps",
+     "wrong_s": 0.2,
+     "suspect": false
+    }
    },
    "b": {
     "I": -20.1,
     "hf": -8.1,
     "peak": -1,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.361,
+     "wrong": "footsteps",
+     "wrong_s": 0.169,
+     "suspect": false
+    }
    }
   },
   "P21": {
@@ -4646,13 +5556,25 @@
     "I": -15.3,
     "hf": -8.4,
     "peak": 0.5,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.349,
+     "wrong": "paper rustling",
+     "wrong_s": -0.059,
+     "suspect": false
+    }
    },
    "b": {
     "I": -18.5,
     "hf": -6.1,
     "peak": 0.2,
-    "onset": 0
+    "onset": 0,
+    "clap": {
+     "want": 0.371,
+     "wrong": "static noise",
+     "wrong_s": -0.049,
+     "suspect": false
+    }
    }
   },
   "P22": {
@@ -4662,14 +5584,26 @@
     "I": -25.2,
     "hf": -0.8,
     "peak": -4,
-    "onset": 0.51
+    "onset": 0.51,
+    "clap": {
+     "want": 0.212,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.147,
+     "suspect": false
+    }
    },
    "b": {
     "I": -32.2,
     "hf": -1.2,
     "peak": -3.1,
     "onset": 0,
-    "repeat": 6
+    "repeat": 6,
+    "clap": {
+     "want": 0.353,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.181,
+     "suspect": false
+    }
    }
   },
   "R01": {
@@ -4690,19 +5624,31 @@
    }
   },
   "R02": {
-   "take": "b",
+   "take": "a",
    "why": "measured",
    "a": {
     "I": -22.6,
     "hf": -15.2,
     "peak": -0.9,
-    "onset": 0.65
+    "onset": 0.65,
+    "clap": {
+     "want": 0.362,
+     "wrong": "footsteps",
+     "wrong_s": 0.043,
+     "suspect": false
+    }
    },
    "b": {
     "I": -24.2,
     "hf": -16,
     "peak": -0.8,
-    "onset": 0.61
+    "onset": 0.61,
+    "clap": {
+     "want": 0.393,
+     "wrong": "paper rustling",
+     "wrong_s": 0.087,
+     "suspect": false
+    }
    }
   },
   "R03": {
@@ -4722,19 +5668,31 @@
    }
   },
   "R04": {
-   "take": "a",
+   "take": "b",
    "why": "measured",
    "a": {
     "I": -35.8,
     "hf": -32.4,
     "peak": -14.9,
-    "onset": 0.35
+    "onset": 0.35,
+    "clap": {
+     "want": 0.46,
+     "wrong": "a dull thud",
+     "wrong_s": 0.188,
+     "suspect": false
+    }
    },
    "b": {
     "I": -35.1,
     "hf": -32.1,
     "peak": -11.9,
-    "onset": 0.39
+    "onset": 0.39,
+    "clap": {
+     "want": 0.478,
+     "wrong": "a dull thud",
+     "wrong_s": 0.183,
+     "suspect": false
+    }
    }
   },
   "R05": {
@@ -4745,13 +5703,544 @@
     "hf": -13.1,
     "peak": -8.7,
     "onset": 0.72,
-    "ratchet": 9
+    "clap": {
+     "want": 0.315,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.091,
+     "suspect": false
+    }
    },
    "b": {
     "I": -38.4,
     "hf": -13.9,
     "peak": -22.7,
-    "onset": 0.53
+    "onset": 0.53,
+    "clap": {
+     "want": 0.352,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.137,
+     "suspect": false
+    }
+   }
+  },
+  "R06": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -45.8,
+    "hf": -3.8,
+    "peak": -19.2,
+    "onset": 0.12,
+    "clap": {
+     "want": 0.395,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.267,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -43.8,
+    "hf": -4.4,
+    "peak": -17,
+    "onset": 0.3,
+    "clap": {
+     "want": 0.461,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.158,
+     "suspect": false
+    }
+   }
+  },
+  "R07": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -40.5,
+    "hf": -8.9,
+    "peak": -25.5,
+    "onset": 0.29,
+    "clap": {
+     "want": 0.393,
+     "wrong": "footsteps",
+     "wrong_s": 0.032,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -39.8,
+    "hf": -8.4,
+    "peak": -22.9,
+    "onset": 0.27,
+    "clap": {
+     "want": 0.401,
+     "wrong": "wind blowing",
+     "wrong_s": -0.012,
+     "suspect": false
+    }
+   }
+  },
+  "R08": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -31.6,
+    "hf": -12.5,
+    "peak": -13.6,
+    "onset": 0.54,
+    "clap": {
+     "want": 0.317,
+     "wrong": "a clockwork mechanism ticking",
+     "wrong_s": -0.006,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -34.3,
+    "hf": -7.9,
+    "peak": -12.9,
+    "onset": 0.72,
+    "clap": {
+     "want": 0.323,
+     "wrong": "a dull thud",
+     "wrong_s": 0.084,
+     "suspect": false
+    }
+   }
+  },
+  "R09": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -30.8,
+    "hf": -24.3,
+    "peak": -16.2,
+    "onset": 0.6,
+    "clap": {
+     "want": 0.215,
+     "wrong": "paper rustling",
+     "wrong_s": 0.16,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -31.2,
+    "hf": -26.1,
+    "peak": -16.8,
+    "onset": 0.63,
+    "clap": {
+     "want": 0.224,
+     "wrong": "paper rustling",
+     "wrong_s": 0.131,
+     "suspect": false
+    }
+   }
+  },
+  "R10": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -24.7,
+    "hf": -32.5,
+    "peak": -3.7,
+    "onset": 0.56,
+    "clap": {
+     "want": 0.28,
+     "wrong": "footsteps",
+     "wrong_s": 0.035,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -23.7,
+    "hf": -32.5,
+    "peak": -4.8,
+    "onset": 0.42,
+    "clap": {
+     "want": 0.335,
+     "wrong": "footsteps",
+     "wrong_s": 0.031,
+     "suspect": false
+    }
+   }
+  },
+  "R11": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -28.9,
+    "hf": -4.6,
+    "peak": -6.6,
+    "onset": 0,
+    "clap": {
+     "want": 0.284,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.161,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -21.1,
+    "hf": -5.6,
+    "peak": -0.7,
+    "onset": 0.22,
+    "clap": {
+     "want": 0.296,
+     "wrong": "metal clanking",
+     "wrong_s": 0.112,
+     "suspect": false
+    }
+   }
+  },
+  "R12": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -42.4,
+    "hf": -2.6,
+    "peak": -23.2,
+    "onset": 0.33
+   },
+   "b": {
+    "I": -34.4,
+    "hf": -2.6,
+    "peak": -13,
+    "onset": 0.39
+   }
+  },
+  "R13": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -38.1,
+    "hf": -19.5,
+    "peak": -24.4,
+    "onset": 0.51,
+    "clap": {
+     "want": 0.312,
+     "wrong": "paper rustling",
+     "wrong_s": 0.015,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -32.9,
+    "hf": -29.4,
+    "peak": -20.4,
+    "onset": 0.41,
+    "clap": {
+     "want": 0.329,
+     "wrong": "paper rustling",
+     "wrong_s": 0.013,
+     "suspect": false
+    }
+   }
+  },
+  "R14": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -43.4,
+    "hf": -6.7,
+    "peak": -30.6,
+    "onset": 0.34,
+    "clap": {
+     "want": 0.425,
+     "wrong": "footsteps",
+     "wrong_s": 0.098,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -45,
+    "hf": -4.7,
+    "peak": -32.4,
+    "onset": 0.45,
+    "clap": {
+     "want": 0.371,
+     "wrong": "footsteps",
+     "wrong_s": 0.063,
+     "suspect": false
+    }
+   }
+  },
+  "R15": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -29.7,
+    "hf": -2,
+    "peak": -7.2,
+    "onset": 0.25,
+    "clap": {
+     "want": 0.342,
+     "wrong": "paper rustling",
+     "wrong_s": 0.357,
+     "suspect": true
+    }
+   },
+   "b": {
+    "I": -31.4,
+    "hf": -2.5,
+    "peak": -11.4,
+    "onset": 0.53,
+    "clap": {
+     "want": 0.375,
+     "wrong": "paper rustling",
+     "wrong_s": 0.252,
+     "suspect": false
+    }
+   }
+  },
+  "R16": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -37,
+    "hf": -10.4,
+    "peak": -20.7,
+    "onset": 0.29,
+    "clap": {
+     "want": 0.108,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.097,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -39,
+    "hf": -9.1,
+    "peak": -24.7,
+    "onset": 0.41,
+    "clap": {
+     "want": 0.133,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.064,
+     "suspect": false
+    }
+   }
+  },
+  "R17": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -33.4,
+    "hf": -11.4,
+    "peak": -19.4,
+    "onset": 0,
+    "clap": {
+     "want": 0.224,
+     "wrong": "footsteps",
+     "wrong_s": 0.063,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -37.8,
+    "hf": -7.4,
+    "peak": -23.8,
+    "onset": 0.07,
+    "clap": {
+     "want": 0.207,
+     "wrong": "footsteps",
+     "wrong_s": 0.125,
+     "suspect": false
+    }
+   }
+  },
+  "R18": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -42.4,
+    "hf": -1.5,
+    "peak": -30.8,
+    "onset": 0.49,
+    "clap": {
+     "want": 0.343,
+     "wrong": "paper rustling",
+     "wrong_s": 0.187,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -41,
+    "hf": -1.7,
+    "peak": -28.6,
+    "onset": 0.31,
+    "clap": {
+     "want": 0.331,
+     "wrong": "paper rustling",
+     "wrong_s": 0.198,
+     "suspect": false
+    }
+   }
+  },
+  "R19": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -50.8,
+    "hf": -13.5,
+    "peak": -32.2,
+    "onset": 0.52,
+    "clap": {
+     "want": 0.444,
+     "wrong": "footsteps",
+     "wrong_s": 0.141,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -48.7,
+    "hf": -14.1,
+    "peak": -32.2,
+    "onset": 0.29,
+    "clap": {
+     "want": 0.382,
+     "wrong": "footsteps",
+     "wrong_s": 0.089,
+     "suspect": false
+    }
+   }
+  },
+  "R20": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -27.7,
+    "hf": -15.8,
+    "peak": -19.4,
+    "onset": 0.18,
+    "clap": {
+     "want": 0.289,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.118,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -32.2,
+    "hf": -19,
+    "peak": -23,
+    "onset": 0.39,
+    "clap": {
+     "want": 0.323,
+     "wrong": "a door creaking",
+     "wrong_s": 0.088,
+     "suspect": false
+    }
+   }
+  },
+  "R21": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -35.4,
+    "hf": -23.2,
+    "peak": -15.3,
+    "onset": 0.37,
+    "clap": {
+     "want": 0.357,
+     "wrong": "wind blowing",
+     "wrong_s": 0.03,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -29.9,
+    "hf": -22.6,
+    "peak": -9.8,
+    "onset": 0.35,
+    "clap": {
+     "want": 0.4,
+     "wrong": "wind blowing",
+     "wrong_s": 0.091,
+     "suspect": false
+    }
+   }
+  },
+  "R22": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -45.1,
+    "hf": -4.3,
+    "peak": -17.2,
+    "onset": 0.34,
+    "clap": {
+     "want": 0.175,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.194,
+     "suspect": true
+    }
+   },
+   "b": {
+    "I": -45.8,
+    "hf": -4.4,
+    "peak": -23.5,
+    "onset": 2.08,
+    "clap": {
+     "want": 0.186,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.263,
+     "suspect": true
+    }
+   }
+  },
+  "R23": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -41.2,
+    "hf": -13.4,
+    "peak": -23.4,
+    "onset": 0.6,
+    "clap": {
+     "want": 0.411,
+     "wrong": "footsteps",
+     "wrong_s": 0.06,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -37.8,
+    "hf": -14.8,
+    "peak": -19.3,
+    "onset": 0.46,
+    "clap": {
+     "want": 0.389,
+     "wrong": "footsteps",
+     "wrong_s": 0.04,
+     "suspect": false
+    }
+   }
+  },
+  "R24": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -49.1,
+    "hf": -3.8,
+    "peak": -29.1,
+    "onset": 2.54,
+    "clap": {
+     "want": 0.203,
+     "wrong": "paper rustling",
+     "wrong_s": 0.254,
+     "suspect": true
+    }
+   },
+   "b": {
+    "I": -43.8,
+    "hf": -4.4,
+    "peak": -21.5,
+    "onset": 0.31,
+    "clap": {
+     "want": 0.359,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.134,
+     "suspect": false
+    }
    }
   }
  },
@@ -4896,7 +6385,7 @@
     "fin": 1.5,
     "fout": 1
    },
-   "fit": -0.4
+   "fit": -2.4
   },
   {
    "id": "P05",
@@ -4916,7 +6405,7 @@
     "fin": 2,
     "fout": 2
    },
-   "fit": -6.8
+   "fit": -8
   },
   {
    "id": "P07",
@@ -4936,7 +6425,7 @@
     "fin": 0.8,
     "fout": 0.4
    },
-   "fit": 6.2
+   "fit": 10.7
   },
   {
    "id": "P09",

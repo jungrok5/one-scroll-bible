@@ -1,6 +1,5 @@
 {
- "_about": "「빈손」 노래 영상 편집표 (관리자 #216·#217, 2026-12-09). shots: [노래 시작 s, 노래 끝 s, 본편 시작 s, 메모] — 본편 시각은 kingdom film.html 시간. 화면은 RENDER_QUERY=clean=1로 뽑은 구간(renders: [이름, 본편 from, to]). 컷마다 xfade 디졸브. mv-build.mjs가 조립한다.",
- "song": "motion/films/kingdom/sound/theme/audio/binson-song.mp3",
+ "_about": "「빈손」 노래 영상 편집표 (관리자 #216·#217, 2026-12-09). shots: [노래 시작 s, 노래 끝 s, 본편 시작 s, 메모] — 본편 시각은 kingdom film.html 시간. 화면은 RENDER_QUERY=clean=1로 뽑은 구간(renders: [이름, 본편 from, to]). 컷마다 xfade 디졸브. motion/films/song/build.mjs가 조립한다.",
  "duration": 203.16,
  "xfade": 0.8,
  "renders": [
@@ -168,17 +167,26 @@
  },
  "shorts": {
   "chorus1": {
-   "render": "v-chorus1",
-   "render_film": [
-    104.5,
-    131.5
-   ],
    "a": 44.6,
    "b": 70.2,
-   "label": "「하나님 나라」 주제곡 · 빈손",
-   "note": "후렴1 — 해 뜨는 배 → 두고 간 배 (본편 = 노래 + 61.3). 세로 클린 렌더: RENDER_QUERY=clean=1 render.mjs v --page films/kingdom/mvclean.html --from 104.5 --to 131.5 → binson-mv/v-chorus1.mp4",
-   "render_a": 43.2,
-   "lyric_y": 1430
+   "hook": "L08",
+   "cover": "V-boat",
+   "note": "후렴1 — 해 뜨는 배 → 두고 간 배. 2026-12-10 게시(유튜브 eYlMn77IrNA·인스타·스레드)"
+  },
+  "verse2": {
+   "a": 74.8,
+   "b": 105.6,
+   "hook": "L20",
+   "cover": "V-fire",
+   "note": "2절 — 죽는 데라도 → 세 번 부인 → 돌이켜 보심 → 날 위해 기도하신 → 후렴 첫 줄"
+  },
+  "final": {
+   "a": 130.6,
+   "b": 172.5,
+   "hook": "L25",
+   "cover": "V-shore",
+   "note": "브리지+마지막 후렴 — 숯불 바닷가, 사랑하느냐 → 빈손 그대로 나아가요 → 그분을 따라가요"
   }
- }
+ },
+ "shorts_label": "「하나님 나라」 주제곡 · 빈손"
 }

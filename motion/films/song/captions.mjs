@@ -1,0 +1,34 @@
+// 가사 자막 파일 — 영상마다 · 언어마다 .vtt (가사 시각 mv-lyrics.json + 줄 id lyrics.json sung + 번역 i18n/<code>.json lines)
+//   node motion/films/song/captions.mjs <film> [code…]   → motion/out/<work>/captions/<영상>/<code>.vtt   (영상 = single · loop · short-<이름>)
+// 한국어(ko)도 만든다: 화면에 새긴 가사는 검색이 못 읽는다 — 자막 트랙이 있어야 검색·자동 번역이 된다(본편 자막과 같은 이유).
+// 화면 아래(가로)·가운데 아래(세로)에 한국어 가사가 새겨져 있으므로 번역 자막은 화면 위쪽(line:8%)에 둔다.
+// 원어민 검수에서 HIGH/MED가 남은 언어는 만들지 않는다 — song.json captions.blocked[code] = "이유".
+import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { join } from 'node:path';
+import { song, J, OUT } from './lib.mjs';
+
+const [film, ...want] = process.argv.slice(2), C = song(film), E = C.edit, T = C.timing, ids = C.lyrics.sung;
+const langs = want.length ? want : J(join(C.dir, '../../../pipeline/targets.json')).captions.langs;
+const blocked = C.S.captions?.blocked || {};
+const ts = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = (s % 60).toFixed(3).padStart(6, '0'); return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${x}`; };
+const dur = f => +spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], { encoding: 'utf8' }).stdout.trim();
+const single = join(OUT, `${C.S.work}.mp4`), one = existsSync(single) ? dur(single) : E.duration;
+const loopN = Math.ceil((C.S.loop_minutes || 60) * 60 / E.duration);
+// 영상마다 [노래 시각 a, b, 영상 시각 = 노래 시각 + shift] 목록
+const videos = { single: [[0, E.duration, 0]], loop: Array.from({ length: loopN }, (_, k) => [0, E.duration, k * one]) };
+for (const [name, S] of Object.entries(E.shorts || {})) videos['short-' + name] = [[S.a, S.b, -S.a]];
+let made = 0;
+for (const code of langs) {
+  if (blocked[code]) { console.log(`${code}: 막음 — ${blocked[code]}`); continue; }
+  const P = J(C.path(`i18n/${code}.json`)); if (!P) { console.log(`${code}: i18n/${code}.json 없음`); continue; }
+  const miss = C.lyrics.lines.filter(l => !P.lines?.[l.id]).map(l => l.id); if (miss.length) { console.log(`${code}: 줄 빠짐 ${miss.join(' ')}`); continue; }
+  for (const [v, spans] of Object.entries(videos)) {
+    const cues = [];
+    for (const [a, b, shift] of spans) T.forEach((l, i) => { if (l.a < a - .05 || l.a >= b) return;
+      const s = Math.max(l.a, a) + shift, e = Math.min(l.b, b) + shift; cues.push(`${ts(s)} --> ${ts(e)}${code === 'ko' ? '' : ' line:8%'}\n${P.lines[ids[i]]}`); });
+    const dir = join(C.work, 'captions', v); mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, `${code}.vtt`), 'WEBVTT\n\n' + cues.join('\n\n') + '\n'); made++;
+  }
+}
+console.log(`${made}개 → ${join(C.work, 'captions')}  (영상: ${Object.keys(videos).join(' · ')})`);

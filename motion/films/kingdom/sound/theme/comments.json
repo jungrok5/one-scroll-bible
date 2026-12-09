@@ -1,0 +1,22 @@
+{
+ "single": {
+  "id": "TMJbAr0E1jE",
+  "ko": "🔁 1시간 반복 듣기 👉 https://youtu.be/WZBy-s5uTnk\n🎵 주제곡 모아 보기 👉 https://www.youtube.com/playlist?list=PLDmQG6JQXMdo"
+ },
+ "loop60": {
+  "id": "WZBy-s5uTnk",
+  "ko": "▶ 전곡 듣기 👉 https://youtu.be/TMJbAr0E1jE\n🎵 주제곡 모아 보기 👉 https://www.youtube.com/playlist?list=PLDmQG6JQXMdo"
+ },
+ "short-chorus1": {
+  "id": "eYlMn77IrNA",
+  "ko": "🎧 전곡 듣기 👉 https://youtu.be/TMJbAr0E1jE\n🔁 1시간 반복 듣기 👉 https://youtu.be/WZBy-s5uTnk"
+ },
+ "short-verse2": {
+  "id": null,
+  "ko": "🎧 전곡 듣기 👉 https://youtu.be/TMJbAr0E1jE\n🔁 1시간 반복 듣기 👉 https://youtu.be/WZBy-s5uTnk"
+ },
+ "short-final": {
+  "id": null,
+  "ko": "🎧 전곡 듣기 👉 https://youtu.be/TMJbAr0E1jE\n🔁 1시간 반복 듣기 👉 https://youtu.be/WZBy-s5uTnk"
+ }
+}

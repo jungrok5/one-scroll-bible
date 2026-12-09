@@ -1,26 +1,58 @@
 {
- "_about": "「빈손」 후렴 세로 Shorts — 인스타 릴스·스레드 글 (관리자 「2번 하자 … 인스타랑 스레드에도 올려줘」 2026-12-10). out/insta/reels-binson/plan.json·threads.json으로 복사해 meta-reels.js / threads-reels.js (__osbLang='binson')",
+ "_about": "쇼츠 — 인스타 릴스·스레드 글. sheet.mjs가 만든다. 게시한 것(published)은 그대로 둔다. out/insta/reels-<work>/plan.json·threads.json으로 복사해 meta-reels.js / threads-reels.js (__osbLang = work)",
  "instagram": [
   {
    "n": 1,
-   "scene": "binson-chorus1",
-   "at": "2026-12-09T15:32:16.102Z",
-   "video": "motion/out/binson-short-chorus1.mp4",
+   "scene": "chorus1",
+   "at": "2026-12-10T00:38:00+09:00",
+   "video": "motion/out/binson-mv-short-chorus1.mp4",
    "cover": "motion/films/kingdom/sound/theme/thumbs/V-boat.jpg",
-   "caption": "오늘도 빈손인가요\n\n밤새 애썼지만 빈손이었던 베드로. 그 빈 배에 그분이 오르셨습니다.\n「한눈에 보는 성경 이야기」 새 영상 「하나님 나라」의 주제곡 「빈손」 후렴입니다.\n\n오늘 읽어 볼 말씀: 누가복음 5장 · 요한복음 21장\n노래는 AI로 만들었습니다.\n전곡은 유튜브 「한눈에 보는 성경 이야기」 채널에서, 성경 전체 이야기는 프로필 링크에서.\n\n#빈손 #찬양 #CCM #성경 #베드로",
+   "caption": "오늘도 빈손인가요\n\n밤새 애썼지만 빈손이었던 베드로. 그 빈 배에 오르신 분, 세 번 모른다 한 그를 끝까지 떠나지 않으신 분.\n「하나님 나라」 주제곡 「빈손」 중에서.\n\n오늘 읽어 볼 말씀: 누가복음 5장 · 22장 · 요한복음 21장\n노래는 AI로 만들었습니다.\n전곡과 1시간 반복 듣기는 유튜브 「한눈에 보는 성경 이야기」에서 「빈손」을 찾아 주세요. 성경 전체 이야기는 프로필 링크에서.\n\n#빈손 #찬양 #CCM #성경 #베드로",
    "published": "2026-12-10 00:38 KST (Business Suite 바로 게시)"
+  },
+  {
+   "n": 2,
+   "scene": "verse2",
+   "at": "2026-12-11T19:00:00+09:00",
+   "video": "motion/out/binson-mv-short-verse2.mp4",
+   "cover": "motion/films/kingdom/sound/theme/thumbs/V-fire.jpg",
+   "caption": "날 위해 기도하신 줄도 모르고\n\n밤새 애썼지만 빈손이었던 베드로. 그 빈 배에 오르신 분, 세 번 모른다 한 그를 끝까지 떠나지 않으신 분.\n「하나님 나라」 주제곡 「빈손」 중에서.\n\n오늘 읽어 볼 말씀: 누가복음 5장 · 22장 · 요한복음 21장\n노래는 AI로 만들었습니다.\n전곡과 1시간 반복 듣기는 유튜브 「한눈에 보는 성경 이야기」에서 「빈손」을 찾아 주세요. 성경 전체 이야기는 프로필 링크에서.\n\n#빈손 #찬양 #CCM #성경 #베드로"
+  },
+  {
+   "n": 3,
+   "scene": "final",
+   "at": "2026-12-12T19:00:00+09:00",
+   "video": "motion/out/binson-mv-short-final.mp4",
+   "cover": "motion/films/kingdom/sound/theme/thumbs/V-shore.jpg",
+   "caption": "빈손 그대로 나아가요\n\n밤새 애썼지만 빈손이었던 베드로. 그 빈 배에 오르신 분, 세 번 모른다 한 그를 끝까지 떠나지 않으신 분.\n「하나님 나라」 주제곡 「빈손」 중에서.\n\n오늘 읽어 볼 말씀: 누가복음 5장 · 22장 · 요한복음 21장\n노래는 AI로 만들었습니다.\n전곡과 1시간 반복 듣기는 유튜브 「한눈에 보는 성경 이야기」에서 「빈손」을 찾아 주세요. 성경 전체 이야기는 프로필 링크에서.\n\n#빈손 #찬양 #CCM #성경 #베드로"
   }
  ],
  "threads": [
   {
    "n": 1,
-   "scene": "binson-chorus1",
-   "at": "2026-12-09T15:32:16.102Z",
-   "video": "motion/out/binson-short-chorus1.mp4",
+   "scene": "chorus1",
+   "at": "2026-12-10T00:38:00+09:00",
+   "video": "motion/out/binson-mv-short-chorus1.mp4",
    "cover": "motion/films/kingdom/sound/theme/thumbs/V-boat.jpg",
-   "caption": "오늘도 빈손인가요\n\n밤새 애썼지만 빈손이었던 베드로. 그 빈 배에 그분이 오르셨습니다.\n「한눈에 보는 성경 이야기」 새 영상 「하나님 나라」의 주제곡 「빈손」 후렴입니다.\n\n오늘 읽어 볼 말씀: 누가복음 5장 · 요한복음 21장\n노래는 AI로 만들었습니다.\n전곡 듣기 👉 https://youtu.be/TMJbAr0E1jE\n\n#성경",
+   "caption": "오늘도 빈손인가요\n\n밤새 애썼지만 빈손이었던 베드로. 그 빈 배에 오르신 분, 세 번 모른다 한 그를 끝까지 떠나지 않으신 분.\n「하나님 나라」 주제곡 「빈손」 중에서.\n\n오늘 읽어 볼 말씀: 누가복음 5장 · 22장 · 요한복음 21장\n노래는 AI로 만들었습니다.\n🎧 전곡 듣기 👉 https://youtu.be/TMJbAr0E1jE\n🔁 1시간 반복 듣기 👉 https://youtu.be/WZBy-s5uTnk\n\n#성경",
    "published": "2026-12-10 KST",
    "url": "https://www.threads.com/@one.scroll.bible/post/Dgu69qyEuG1"
+  },
+  {
+   "n": 2,
+   "scene": "verse2",
+   "at": "2026-12-11T19:00:00+09:00",
+   "video": "motion/out/binson-mv-short-verse2.mp4",
+   "cover": "motion/films/kingdom/sound/theme/thumbs/V-fire.jpg",
+   "caption": "날 위해 기도하신 줄도 모르고\n\n밤새 애썼지만 빈손이었던 베드로. 그 빈 배에 오르신 분, 세 번 모른다 한 그를 끝까지 떠나지 않으신 분.\n「하나님 나라」 주제곡 「빈손」 중에서.\n\n오늘 읽어 볼 말씀: 누가복음 5장 · 22장 · 요한복음 21장\n노래는 AI로 만들었습니다.\n🎧 전곡 듣기 👉 https://youtu.be/TMJbAr0E1jE\n🔁 1시간 반복 듣기 👉 https://youtu.be/WZBy-s5uTnk\n\n#성경"
+  },
+  {
+   "n": 3,
+   "scene": "final",
+   "at": "2026-12-12T19:00:00+09:00",
+   "video": "motion/out/binson-mv-short-final.mp4",
+   "cover": "motion/films/kingdom/sound/theme/thumbs/V-shore.jpg",
+   "caption": "빈손 그대로 나아가요\n\n밤새 애썼지만 빈손이었던 베드로. 그 빈 배에 오르신 분, 세 번 모른다 한 그를 끝까지 떠나지 않으신 분.\n「하나님 나라」 주제곡 「빈손」 중에서.\n\n오늘 읽어 볼 말씀: 누가복음 5장 · 22장 · 요한복음 21장\n노래는 AI로 만들었습니다.\n🎧 전곡 듣기 👉 https://youtu.be/TMJbAr0E1jE\n🔁 1시간 반복 듣기 👉 https://youtu.be/WZBy-s5uTnk\n\n#성경"
   }
  ]
 }

@@ -1,0 +1,61 @@
+{
+ "_about": "주제곡 한 곡의 정보 — motion/films/song/ 공정이 읽는다 (node motion/films/song/song.mjs status kingdom)",
+ "title": "빈손",
+ "film_title": "하나님 나라",
+ "clip": "27438897-cbff-4fad-a88e-1bacdf94d13d",
+ "audio": "motion/films/kingdom/sound/theme/audio/binson-song.mp3",
+ "duration": 203.16,
+ "work": "binson-mv",
+ "playlist": "PLDmQG6JQXMdo",
+ "loop_minutes": 60,
+ "tags": [
+  "빈손",
+  "주제곡",
+  "OST",
+  "CCM",
+  "찬양",
+  "찬양 가사",
+  "베드로",
+  "갈릴리",
+  "누가복음 5장",
+  "요한복음 21장",
+  "성경",
+  "성경이야기",
+  "한눈에 보는 성경 이야기",
+  "하나님 나라"
+ ],
+ "schedule": {
+  "start": "2026-12-11",
+  "time": "19:00",
+  "_source": "관리자 2026-12-10 「하루에 하나씩 예약 걸고 각 플랫폼에」 — 주일(KST) 건너뜀"
+ },
+ "shorts": {
+  "chorus1": {
+   "at": "2026-12-10T00:38:00+09:00"
+  }
+ },
+ "captions": {
+  "ok": [
+   "es",
+   "pt-BR",
+   "it",
+   "de"
+  ],
+  "blocked": {},
+  "reviews": {
+   "es pt-BR fr it de": "motion/reviews/song-kingdom-es-pt-fr-it-de.md — HIGH 0, MED 1 (fr title_short 100자 초과, 관리자 확인 대기)",
+   "ar fa hi bn ta ne": "motion/reviews/song-kingdom-ar-fa-hi-bn-ta-ne.md — HIGH 0, MED 5 (ar·hi·ta L03, bn·ta L17)",
+   "zh-Hans zh-Hant ja vi th": "motion/reviews/song-kingdom-zh-ja-vi-th.md — HIGH 0, MED 6"
+  }
+ },
+ "approvals": {
+  "upload": {
+   "said": "관리자: 공개가주아!! (일부 공개 링크를 보고, 2026-12-09)",
+   "at": "2026-12-10 07:54 KST"
+  },
+  "publish": {
+   "said": "관리자: 공개가주아!! (2026-12-09)",
+   "at": "2026-12-10 07:54 KST"
+  }
+ }
+}

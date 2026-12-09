@@ -1,0 +1,98 @@
+// 올릴 글 — 제목·설명·태그·고정 댓글·인스타·스레드 글을 영상마다, 서로 촘촘히 가리키게 (관리자 2026-12-10 「숏츠에는 노래 전체 듣기 링크,
+// 주제곡에는 1시간 반복 듣기 링크 — 서로서로 촘촘하게 가리키도록, 1시간 반복 듣기가 제일 좋아」 · 「첫 댓글이나 설명 같은 거 활용해줘 영상처럼」)
+//   node motion/films/song/sheet.mjs <film>                → theme/youtube.json · comments.json · social.json (한국어 + 검수 통과한 언어의 localizations)
+//   node motion/films/song/sheet.mjs <film> api [키…] [--dry] → 올린 영상의 제목·설명·태그·localizations를 유튜브에 (한국어 채널, 50단위/편)
+// 가리키는 길 (모든 길은 1시간 반복으로 모인다):
+//   쇼츠 → 설명 첫 줄 전곡 · 둘째 줄 1시간, 관련 동영상 = 전곡(스튜디오), 고정 댓글 전곡 + 1시간
+//   한 번 듣기 → 설명 첫 줄 1시간, 고정 댓글 1시간 + 재생목록, 최종 화면 = 1시간 + 재생목록(스튜디오)
+//   1시간 → 설명 첫 줄 한 번 듣기(가사) + 재생목록, 고정 댓글 같은 것, 최종 화면 = 한 번 듣기
+//   스레드 → 본문 전곡 + 1시간 · 인스타 → 링크가 안 눌리므로 「유튜브에서 '<곡> 1시간 반복 듣기'」 글
+// 번역 언어: song.json captions.ok(원어민 검수 HIGH/MED 정리 끝난 언어)만 localizations에 넣는다.
+import { join } from 'node:path';
+import { song, J, W, ROOT, MOTION, kst, isSundayKST } from './lib.mjs';
+import { accessToken } from '../../youtube/yt-token.mjs';
+
+const argv = process.argv.slice(2), dry = argv.includes('--dry'), [film, cmd, ...keys] = argv.filter(a => a !== '--dry');
+const C = song(film), E = C.edit, S = C.S, L = C.lyrics;
+const I = code => J(C.path(`i18n/${code}.json`));
+const ok = ['ko', ...(S.captions?.ok || [])].filter(c => I(c));
+const id = key => C.up.find(u => u.key === key)?.id;
+const yt = v => v ? `https://youtu.be/${v}` : '(올린 뒤 채워짐)', PL = S.playlist ? `https://www.youtube.com/playlist?list=${S.playlist}` : '';
+const YV = { en: 59 }, yv = code => YV[code] ?? J(join(ROOT, 'i18n', `${code}.json`))?.yv;
+const bible = code => code === 'ko' ? 'https://bible.bskorea.or.kr/bible/NKRV/LUK.5.1-11' : `https://www.bible.com/bible/${yv(code)}/LUK.5.1-11`;
+const site = (code, medium) => code === 'ko' ? `https://one-scroll-bible.com/?lang=ko&utm_source=youtube&utm_medium=${medium}&utm_campaign=song_${film}`
+  : `https://one-scroll-bible.com/${code}/?utm_source=youtube&utm_medium=${medium}&utm_campaign=song_${film}`;
+const PLAY = { ko: '주제곡 모아 보기', en: 'Theme songs' };
+const lyricsBlock = P => { const out = []; let prev = -1;
+  C.timing.forEach((l, i) => { if (prev >= 0 && l.a - prev > 3) out.push(''); out.push(P.lines[L.sung[i]]); prev = l.b; }); return out.join('\n'); };
+const HASH = '#빈손 #찬양 #CCM #베드로 #성경';
+const tail = code => code === 'ko' ? `\n\n성경 인용: 「성경전서 개역개정판」 © 대한성서공회.\n\n${HASH}` : '';
+const shorts = Object.keys(E.shorts || {});
+
+function text(code, key) {
+  const P = I(code), t = P.text, single = yt(id('single')), loop = yt(id('loop60')), pl = PL ? `🎵 ${PLAY[code] || ''}${PLAY[code] ? ': ' : ''}${PL}` : '';
+  const read = `${t.read_head}\n${t.read_refs}\n${t.read_link}: ${bible(code)}`;
+  if (key === 'single') return { title: t.title_single, description: [`🔁 ${t.loop}: ${loop}`, pl, '', t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code) };
+  if (key === 'loop60') return { title: t.title_loop, description: [`▶ ${t.full}: ${single}`, pl, '', t.loop_intro, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace('#빈손', '#빈손 #1시간반복') };
+  const name = key.slice(6), sh = E.shorts[name], hook = P.lines[sh.hook];
+  const title = t.title_short.replace('{hook}', hook.charAt(0).toLocaleUpperCase(code) + hook.slice(1)); // 훅이 소문자로 시작하면 제목이 덜 끝난 듯 보인다 (검수 2026-12-10)
+  if ([...title].length > 100) console.warn(`⚠ ${code} ${key} 제목 ${[...title].length}자 > 100 — 유튜브가 거절한다: ${title}`);
+  return { title, description: [`🎧 ${t.full}: ${single}`, `🔁 ${t.loop}: ${loop}`, '', t.blurb, t.short_from, '', read, `${t.site}: ${site(code, 'shorts')}`].join('\n') + (code === 'ko' ? `\n\n${HASH}` : '') };
+}
+function comment(code, key) {
+  const t = I(code).text, single = yt(id('single')), loop = yt(id('loop60'));
+  if (key === 'single') return `🔁 ${t.loop} 👉 ${loop}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
+  if (key === 'loop60') return `▶ ${t.full} 👉 ${single}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
+  return `🎧 ${t.full} 👉 ${single}\n🔁 ${t.loop} 👉 ${loop}`;
+}
+// 쇼츠 게시 시각: song.json shorts[이름].at 이 있으면 그대로, 없으면 schedule.start부터 하루 하나(주일 KST 건너뜀) schedule.time
+function schedule() {
+  const sc = S.schedule || {}, out = {}; let day = sc.start ? new Date(`${sc.start}T${sc.time || '19:00'}:00+09:00`) : null;
+  for (const n of shorts) { const fixed = S.shorts?.[n]?.at; if (fixed) { out[n] = fixed; continue; }
+    if (!day) { out[n] = null; continue; } while (isSundayKST(day)) day = new Date(+day + 864e5);
+    out[n] = kst(day).toISOString().replace('Z', '+09:00').replace(/\.\d+/, ''); day = new Date(+day + 864e5); }
+  return out;
+}
+
+const KEYS = ['single', 'loop60', ...shorts.map(n => 'short-' + n)];
+if (!cmd) {
+  const at = schedule(), Y = { _about: '올릴 글 — motion/films/song/sheet.mjs가 만든다(손으로 고치지 말 것: i18n/<code>.json·song.json을 고치고 다시 돌린다)' };
+  for (const k of KEYS) {
+    const ko = text('ko', k), loc = {}; for (const c of ok) if (c !== 'ko') loc[c] = text(c, k);
+    const short = k.startsWith('short-'), n = k.slice(6);
+    Y[k] = { id: id(k) || null, path: short ? `out/${S.work}-short-${n}.mp4` : k === 'single' ? `out/${S.work}.mp4` : `out/${S.work}-${S.loop_minutes || 60}min.mp4`,
+      file: short ? `${S.work}-short-${n}.mp4` : k === 'single' ? `${S.work}.mp4` : `${S.work}-${S.loop_minutes || 60}min.mp4`,
+      ...(short ? { publish_at: at[n], related: 'single' } : { thumbnail: `films/${film}/sound/theme/thumbs/${k === 'single' ? 'A-boat' : 'L-boat-1h'}.jpg` }),
+      title: ko.title, description: ko.description, tags: S.tags || [], localizations: loc };
+  }
+  W(C.path('youtube.json'), Y);
+  W(C.path('comments.json'), Object.fromEntries(KEYS.map(k => [k, { id: id(k) || null, ko: comment('ko', k) }])));
+  const ig = [], th = []; const t = I('ko').text;
+  shorts.forEach((n, i) => { const sh = E.shorts[n], hook = I('ko').lines[sh.hook], base = { n: i + 1, scene: n, at: at[n], video: `motion/out/${S.work}-short-${n}.mp4`, cover: `motion/films/${film}/sound/theme/thumbs/${sh.cover}.jpg` };
+    const head = `${hook}\n\n${t.blurb}\n${t.short_from}\n\n오늘 읽어 볼 말씀: 누가복음 5장 · 22장 · 요한복음 21장\n${t.ai_note}\n`;
+    ig.push({ ...base, caption: `${head}전곡과 1시간 반복 듣기는 유튜브 「${t.channel}」에서 「${t.song}」을 찾아 주세요. 성경 전체 이야기는 프로필 링크에서.\n\n#빈손 #찬양 #CCM #성경 #베드로` });
+    th.push({ ...base, caption: `${head}🎧 ${t.full} 👉 ${yt(id('single'))}\n🔁 ${t.loop} 👉 ${yt(id('loop60'))}\n\n#성경` }); });
+  const old = J(C.path('social.json')) || {};
+  const keep = (arr, prev = []) => arr.map(p => { const o = prev.find(x => x.scene === p.scene || x.scene?.endsWith('-' + p.scene)); return o?.published ? { ...p, published: o.published, ...(o.url ? { url: o.url } : {}) } : p; }); // 옛 이름(binson-chorus1)도 찾는다
+  W(C.path('social.json'), { _about: '쇼츠 — 인스타 릴스·스레드 글. sheet.mjs가 만든다. 게시한 것(published)은 그대로 둔다. out/insta/reels-<work>/plan.json·threads.json으로 복사해 meta-reels.js / threads-reels.js (__osbLang = work)',
+    instagram: keep(ig, old.instagram), threads: keep(th, old.threads) });
+  console.log(`youtube.json · comments.json · social.json — 영상 ${KEYS.length}개, 언어 ${ok.length}개 (${ok.join(' ')})`);
+  for (const n of shorts) console.log(`  쇼츠 ${n}: ${at[n] || '(시각 없음 — song.json schedule.start)'}`);
+} else if (cmd === 'api') {
+  const Y = J(C.path('youtube.json')), tok = await accessToken('ko');
+  const api = async (p, o = {}) => { const r = await fetch('https://www.googleapis.com/youtube/v3/' + p, { ...o, headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json', ...(o.headers || {}) } });
+    const j = await r.json(); if (!r.ok) throw new Error(`${r.status} ${j.error?.message}`); return j; };
+  const YT_LANG = { tl: 'fil' };
+  for (const k of keys.length ? keys : KEYS) {
+    const e = Y[k]; if (!e?.id) { console.log(`${k}: 아직 안 올림`); continue; }
+    const v = (await api(`videos?part=snippet,localizations&id=${e.id}`)).items?.[0]; if (!v) { console.log(`${k}: ${e.id} 없음`); continue; }
+    const loc = Object.fromEntries(Object.entries(e.localizations).map(([c, x]) => [YT_LANG[c] || c, x]));
+    const body = { id: e.id, snippet: { title: e.title, description: e.description, tags: e.tags.length ? e.tags : v.snippet.tags, categoryId: '27', defaultLanguage: 'ko', defaultAudioLanguage: 'ko' }, localizations: loc };
+    console.log(`${k} ${e.id}: ${e.title} + ${Object.keys(loc).length}개 언어${dry ? ' (dry)' : ''}`);
+    if (dry) continue;
+    await api('videos?part=snippet,localizations', { method: 'PUT', body: JSON.stringify(body) });
+    // 기록 — 관문(links·captions)이 이것을 본다
+    const UP = join(MOTION, 'youtube/uploaded.json'), U = J(UP), r = U[film].theme.find(u => u.id === e.id);
+    if (r) { r.desc_at = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' KST'; r.localizations = Object.keys(e.localizations); W(UP, U); }
+  }
+}

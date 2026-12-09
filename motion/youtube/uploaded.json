@@ -1474,7 +1474,8 @@
     "file": "binson-mv.mp4",
     "status": "public",
     "at": "2026-12-10",
-    "note": "주제곡 「빈손」 노래 영상 한 번짜리 (#216·#217, motion/films/kingdom/sound/theme/youtube.json single) — 2026-12-10 일부 공개(관리자 「일부공개로 해서 올려줘봐 썸네일은 오늘도 빈손인가요로」) · 2026-12-10 공개(관리자 「공개가주아!!」)"
+    "note": "주제곡 「빈손」 노래 영상 한 번짜리 (#216·#217, motion/films/kingdom/sound/theme/youtube.json single) — 2026-12-10 일부 공개(관리자 「일부공개로 해서 올려줘봐 썸네일은 오늘도 빈손인가요로」) · 2026-12-10 공개(관리자 「공개가주아!!」)",
+    "key": "single"
    },
    {
     "id": "WZBy-s5uTnk",
@@ -1482,7 +1483,8 @@
     "file": "binson-mv-60min.mp4",
     "status": "public",
     "at": "2026-12-10",
-    "note": "「빈손」 1시간 반복 듣기 (18번, 60.9분, CRF 24로 다시 인코딩해 이음 1.39 GB; youtube.json loop60) — 2026-12-10 일부 공개(관리자 「일부공개로 해서 올려줘봐 썸네일은 오늘도 빈손인가요로」) · 2026-12-10 공개(관리자 「공개가주아!!」)"
+    "note": "「빈손」 1시간 반복 듣기 (18번, 60.9분, CRF 24로 다시 인코딩해 이음 1.39 GB; youtube.json loop60) — 2026-12-10 일부 공개(관리자 「일부공개로 해서 올려줘봐 썸네일은 오늘도 빈손인가요로」) · 2026-12-10 공개(관리자 「공개가주아!!」)",
+    "key": "loop60"
    },
    {
     "id": "eYlMn77IrNA",
@@ -1490,7 +1492,8 @@
     "file": "binson-short-chorus1.mp4",
     "status": "public",
     "at": "2026-12-10",
-    "note": "「빈손」 후렴 세로 Shorts 25.6초 (관리자 「2번 하자」) · 관련 동영상 = TMJbAr0E1jE · 재생목록 주제곡 모아 보기"
+    "note": "「빈손」 후렴 세로 Shorts 25.6초 (관리자 「2번 하자」) · 관련 동영상 = TMJbAr0E1jE · 재생목록 주제곡 모아 보기",
+    "key": "short-chorus1"
    }
   ],
   "theme_playlist": {

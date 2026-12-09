@@ -1,6 +1,6 @@
 {
  "_about": "주제곡 한 곡의 정보 — motion/films/song/ 공정이 읽는다 (node motion/films/song/song.mjs status kingdom)",
- "title": "빈손",
+ "title": "오늘도 빈손인가요",
  "film_title": "하나님 나라",
  "clip": "27438897-cbff-4fad-a88e-1bacdf94d13d",
  "audio": "motion/films/kingdom/sound/theme/audio/binson-song.mp3",
@@ -9,6 +9,7 @@
  "playlist": "PLDmQG6JQXMdo",
  "loop_minutes": 60,
  "tags": [
+  "오늘도 빈손인가요",
   "빈손",
   "주제곡",
   "OST",
@@ -57,5 +58,15 @@
    "said": "관리자: 공개가주아!! (2026-12-09)",
    "at": "2026-12-10 07:54 KST"
   }
- }
+ },
+ "title_was": "빈손",
+ "title_note": "관리자 2026-12-10 「영상 다시 안 올리고 바꿀 수 있는 모든 곳은 오늘도 빈손인가요로 제목을 바꿔줘」 — 영상에 구운 글자(한 번·1시간·후렴 쇼츠)는 그대로",
+ "hashtags": [
+  "#오늘도빈손인가요",
+  "#빈손",
+  "#찬양",
+  "#CCM",
+  "#베드로",
+  "#성경"
+ ]
 }

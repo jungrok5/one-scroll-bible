@@ -323,3 +323,4 @@
 | R02 | add_flow_node:sfx | eleven_text_to_sound_v3 | 2.5 | Heavy wet rope suddenly going slack on a wooden fishing boat, one deep dull thud, the hull rocks and lake water slaps against it, close-mic |
 | R03 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.5 | Low wooden stool pushed back once on a packed dirt floor, a single soft dull thud, close-mic |
 | R04 | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.5 | Three soft knuckle knocks on a thick old wooden door, slow and evenly spaced, close-mic |
+| R05 | add_flow_node:sfx | eleven_text_to_sound_v3 | 2 | An old wooden stool creaking once as a heavy man slowly rises from it, a single low wooden creak, quiet room, close |

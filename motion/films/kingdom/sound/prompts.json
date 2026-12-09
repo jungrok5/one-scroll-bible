@@ -6184,6 +6184,27 @@
     "5WvemeP4wjCAlUBCl7en"
    ],
    "name": "R04"
+  },
+  {
+   "use": "toolu_01CPjEQSdRf8ofEQRHFASfzV",
+   "time": "2026-12-09T12:22:18.229Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R05",
+   "prompt": "An old wooden stool creaking once as a heavy man slowly rises from it, a single low wooden creak, quiet room, close",
+   "params": {
+    "duration_seconds": 2,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "dYYNxIwJb9dZM7z4pqgf",
+   "sessions": [
+    "99cMAtmbosf7uYDM5kAx",
+    "Y5wV48VOyKnO4XyQjPMW"
+   ],
+   "name": "R05"
   }
  ],
  "title": "「kingdom」",

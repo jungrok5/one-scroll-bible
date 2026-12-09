@@ -37,7 +37,8 @@ export function ratchet(file) {
     if (e[i] - w[w.length >> 1] >= 6 && e[i] >= top - 10 && (!on.length || i - on[on.length - 1] >= 4)) on.push(i);
   }
   // a ratchet = 7+ strong clicks in a row, 10–150 ms apart, the spacing changing smoothly (×0.8–1.25 from one gap to the next — a reel
-  // or clockwork slowing down still counts); random crackle (fire, coins, water) changes its spacing at random, so such a run is rare there
+  // or clockwork slowing down still counts) and lasting ≥ 0.25 s (one creak is a 0.1 s burst of such clicks — 「kingdom」 R05-a, a real
+  // stool creak; K015 ran 0.6 s); random crackle (fire, coins, water) changes its spacing at random, so such a run is rare there
   const t = on.map(i => i * HOP / R);
   const runs = (lo, hi) => { let best = [0, 0], run = 1, start = 0, prev = 0;
     for (let k = 1; k < t.length; k++) {
@@ -65,7 +66,7 @@ export function ratchet(file) {
     if (E[i] - w[w.length >> 1] >= 10 && E[i] >= top - 10) hit.push(i * F * HOP / R);
   }
   t.length = 0; t.push(...hit); const rep = runs(.15, .6);
-  return { dur: +(x.length / R).toFixed(2), clicks: on.length, ratchet_n: best[0] >= 7 ? best[0] : 0, ratchet_s: best[0] >= 7 ? +best[1].toFixed(2) : 0, run_max: best[0],
+  return { dur: +(x.length / R).toFixed(2), clicks: on.length, ratchet_n: best[0] >= 7 && best[1] >= .25 ? best[0] : 0, ratchet_s: best[0] >= 7 && best[1] >= .25 ? +best[1].toFixed(2) : 0, run_max: best[0],
     repeat_n: rep[0] >= 5 ? rep[0] : 0, repeat_s: rep[0] >= 5 ? +rep[1].toFixed(2) : 0, dense };
 }
 

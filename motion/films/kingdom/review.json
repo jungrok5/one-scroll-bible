@@ -3052,15 +3052,37 @@
    "at": "2026-12-09 21:14 KST",
    "who": "관리자",
    "said": "삭개오 일어날때 의자 밀리는 소리가 의자 밀리는 소리 같진 않음 (kingdom-206-listen 2번 = 영화 7:49, R03)",
-   "status": "open",
-   "round": 7
+   "status": "applied",
+   "round": 7,
+   "applied": "R03(끄르르륵) → VARCO 시험 10개 → 관리자 10번 → ElevenLabs R05 B(낡은 나무 의자 삐걱 한 번), 본편 믹스 kingdom-stool-in-film.mp4 — 관리자 '소리 잘 들려'",
+   "applied_at": "2026-12-09 21:43 KST"
   },
   {
    "at": "2026-12-09 21:19 KST",
    "who": "관리자",
    "said": "퉁 한번이아니라 먼가 끄는소리가 끄르르르륵 나는데 / 방금 테스트 영상도 소리가 여러번 겹쳐서 나와 (kingdom-stool-test: VARCO 파일마다 2–4번)",
-   "status": "open",
-   "round": 7
+   "status": "applied",
+   "round": 7,
+   "applied": "sfx-try.mjs: 후보마다 가장 센 한 번만 잘라 그림 동작 시각에 (kingdom-stool-test2)",
+   "applied_at": "2026-12-09 21:43 KST"
+  },
+  {
+   "at": "2026-12-09 21:22 KST",
+   "who": "관리자",
+   "said": "10번 (kingdom-stool-test2 10번 = VARCO 삐걱 10 'old wooden stool creaking once as a heavy man slowly rises')",
+   "status": "applied",
+   "round": 7,
+   "applied": "10번 프롬프트로 ElevenLabs R05 a·b(14크레딧), 10번과 나란히 비교",
+   "applied_at": "2026-12-09 21:43 KST"
+  },
+  {
+   "at": "2026-12-09 21:24 KST",
+   "who": "관리자",
+   "said": "B (kingdom-stool-final 3번 = ElevenLabs R05-b)",
+   "status": "applied",
+   "round": 7,
+   "applied": "R05-b 본편(off 0.45·len 1.45), fit·믹스 다시; sfx-audit 고른 딸깍은 0.25초 이상만",
+   "applied_at": "2026-12-09 21:43 KST"
   }
  ],
  "process_changes": [

@@ -7,6 +7,7 @@
 //   node motion/youtube/yt-api.mjs status [<lang…>]           → public / scheduled / private + views per language (film, Shorts)
 //   node motion/youtube/yt-api.mjs stats [<lang…>] [--from D] [--each]  → YouTube Analytics per language: views, minutes, avg % viewed (--each: per video)
 //   node motion/youtube/yt-api.mjs playlist-add <playlistId> <videoId…> → append (playlist ids in uploaded.json "playlists")
+//   node motion/youtube/yt-api.mjs playlist-new <public|unlisted|private> <title> [description] → create one, prints its id
 //   node motion/youtube/yt-api.mjs privacy public|private|unlisted <id…>  (owner's OK first) · delete <id…> [--yes] (owner's OK, irreversible)
 //   node motion/youtube/yt-api.mjs upload <lang> film|<n…> [--publish-at ISO] [--dry] → videos.insert from the upload sheet
 //        (locked private until the API audit passes — motion/youtube/API-AUDIT.md)
@@ -126,6 +127,13 @@ if (cmd === 'whoami') {
   console.log(`${pl} "${p.snippet.title}" (${p.status.privacyStatus})`); let tokn = '', n = 0;
   do { const j = await api(`playlistItems?part=snippet,contentDetails,status&maxResults=50&playlistId=${pl}${tokn ? '&pageToken=' + tokn : ''}`);
     for (const it of j.items || []) console.log(`  ${++n}. ${it.contentDetails.videoId} · ${it.status?.privacyStatus || '?'} · ${it.snippet.title}`); tokn = j.nextPageToken || ''; } while (tokn);
+} else if (cmd === 'playlist-new') {
+  // playlist-new <public|unlisted|private> <title> [description] → creates it (50 units), prints the id (record it in uploaded.json)
+  const [privacyStatus, title, description = ''] = rest;
+  if (!['public', 'unlisted', 'private'].includes(privacyStatus) || !title) { console.log('usage: playlist-new <public|unlisted|private> <title> [description]'); process.exit(1); }
+  const p = await api('playlists?part=snippet,status', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ snippet: { title, description, defaultLanguage: 'ko' }, status: { privacyStatus } }) });
+  console.log(p.id, privacyStatus, title);
 } else if (cmd === 'playlist-add') {
   // playlist-add <playlistId> <videoId…>: append videos in the given order (50 units each); skips ones already in it
   const [pl, ...ids] = rest; if (!pl || !ids.length) { console.log('usage: playlist-add <playlistId> <videoId…>'); process.exit(1); }

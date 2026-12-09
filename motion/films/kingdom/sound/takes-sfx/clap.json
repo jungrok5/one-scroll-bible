@@ -1102,5 +1102,29 @@
   "wrong": "a rattling scrape",
   "wrong_s": 0.134,
   "suspect": false
+ },
+ "R25-a:98253": {
+  "want": 0.488,
+  "wrong": "metal clanking",
+  "wrong_s": 0.162,
+  "suspect": false
+ },
+ "R25-b:98253": {
+  "want": 0.502,
+  "wrong": "metal clanking",
+  "wrong_s": 0.155,
+  "suspect": false
+ },
+ "R26-a:210266": {
+  "want": 0.285,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.181,
+  "suspect": false
+ },
+ "R26-b:210266": {
+  "want": 0.362,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.243,
+  "suspect": false
  }
 }

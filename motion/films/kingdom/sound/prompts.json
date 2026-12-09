@@ -6604,6 +6604,48 @@
     "X7n4FDYIHSeQujwNgGNy"
    ],
    "name": "R24"
+  },
+  {
+   "use": "toolu_01HbRtbPSZAPZ1nnGt3RPqGi",
+   "time": "2026-12-09T14:07:17.387Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R25",
+   "prompt": "Large panes of stained glass falling from a tall window and shattering on a stone church floor, one long heavy cascade of breaking glass, the first crash then many shards scattering and settling, reverberant stone nave",
+   "params": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "vnaiwtMwmy7o5IKw5rXt",
+   "sessions": [
+    "OPQI2jbkPEGPZXh9XpJn",
+    "TRTo2i6FzHmw4pL2IQtu"
+   ],
+   "name": "R25"
+  },
+  {
+   "use": "toolu_01XxSoaZDfqgmhRxRD59GWdY",
+   "time": "2026-12-09T14:07:19.688Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R26",
+   "prompt": "A shattered glass window played in reverse: scattered shards sliding and lifting off a stone floor, gathering back together in a slow rising reverse swell of glass, ending as one whole pane with a soft bright glass chime, reverberant stone nave",
+   "params": {
+    "duration_seconds": 12,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "UuM1UQZ6j7lyFlI84cDY",
+   "sessions": [
+    "Be5Jrcm8bshjujfpxfSV",
+    "ThPCOjwrJh1mlQ5OAjYa"
+   ],
+   "name": "R26"
   }
  ],
  "title": "「kingdom」",

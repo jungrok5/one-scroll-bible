@@ -88,12 +88,15 @@ export function lintPrompt(p, dur) {
 }
 
 // ---- prompts of every effect we own (this film, earlier films, the first film) ----------------------------------------------
+// keyed by where the file lives ("<film>/<name>", "pilot/<name>"): names repeat across films and kinds — 「kingdom」 effect N02 took a
+// narration line N02 of another film as its prompt until 2026-12-09 (#208). Speech-model entries are voices, not effects: skipped
 function promptIndex() {
-  const idx = new Map(), add = f => { if (!existsSync(f)) return; for (const e of json(f).entries || []) if (e.name && e.prompt) idx.set(e.name, e); };
-  for (const d of readdirSync(HERE, { withFileTypes: true })) if (d.isDirectory()) add(join(HERE, d.name, 'sound', 'prompts.json'));
-  const pd = join(ROOT, 'motion', 'pilot', 'audio', 'prompts'); if (existsSync(pd)) for (const f of readdirSync(pd)) if (f.endsWith('.json')) add(join(pd, f));
+  const idx = new Map(), add = (f, k) => { if (!existsSync(f)) return; for (const e of json(f).entries || []) if (e.name && e.prompt && !/^eleven_(v\d|multilingual|flash|turbo)/.test(e.model || '')) idx.set(k + '/' + e.name, e); };
+  for (const d of readdirSync(HERE, { withFileTypes: true })) if (d.isDirectory()) add(join(HERE, d.name, 'sound', 'prompts.json'), d.name);
+  const pd = join(ROOT, 'motion', 'pilot', 'audio', 'prompts'); if (existsSync(pd)) for (const f of readdirSync(pd)) if (f.endsWith('.json')) add(join(pd, f), 'pilot');
   return idx;
 }
+const ownerOf = f => (f.replace(/\\/g, '/').match(/motion\/films\/([^/]+)\/sound\//) || [, 'pilot'])[1];
 
 // run as a command only when called directly — sfx-cues.mjs imports ratchet / lintPrompt / REPEATS
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) main();
@@ -110,7 +113,7 @@ for (const x of [...(P.items || []), ...(P.beds || [])]) if (x.sound?.new) planP
 const byFile = new Map(); for (const c of C.sfx || []) { const k = c.file; if (!byFile.has(k)) byFile.set(k, []); byFile.get(k).push(c); }
 const rows = [];
 for (const [f, cs] of byFile) {
-  const id = basename(f).replace(/\.\w+$/, ''), e = idx.get(id), pp = planPrompt.get(id), prompt = e?.prompt || pp?.prompt || '', dur = e?.params?.duration_seconds ?? pp?.dur;
+  const id = basename(f).replace(/\.\w+$/, ''), e = idx.get(ownerOf(f) + '/' + id), pp = planPrompt.get(id), prompt = e?.prompt || pp?.prompt || '', dur = e?.params?.duration_seconds ?? pp?.dur;
   const au = ratchet(join(ROOT, f)), lint = lintPrompt(prompt, dur), flags = [...(au.ratchet_n ? [`ratchet: 딸깍 ${au.ratchet_n}번이 ${au.ratchet_s} s 동안 고르게`] : []),
     ...(au.repeat_n && !REPEATS.test(prompt + ' ' + (cs[0].what || '')) ? [`repeat: 같은 타격 ${au.repeat_n}번이 ${au.repeat_s} s 동안 고르게 — 프롬프트는 한 번의 동작`] : []), ...lint];
   rows.push({ id, file: f, uses: cs.length, at: cs.map(c => c.at), ko: cs[0].ko || '', what: (cs[0].what || '').slice(0, 60), prompt, dur, ...au, flags });

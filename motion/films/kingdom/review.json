@@ -3083,6 +3083,15 @@
    "round": 7,
    "applied": "R05-b 본편(off 0.45·len 1.45), fit·믹스 다시; sfx-audit 고른 딸깍은 0.25초 이상만",
    "applied_at": "2026-12-09 21:43 KST"
+  },
+  {
+   "at": "2026-12-09 21:55 KST",
+   "who": "관리자",
+   "said": "2번(AI로 먼저 걸러 보기) — 하드디스크 남아 있으면 설치 OK",
+   "status": "applied",
+   "round": 7,
+   "applied": "CLAP(sfx-clap.py) 설치·검증(문제 4/4 걸림, 좋은 것 4/5 통과) → 116개 중 의심 24 → 상위 12개 장면 영상 kingdom-clap-suspects.mp4; sfx-audit 프롬프트 찾기 버그(다른 영상 해설 N02…를 집음) 고침 — 프롬프트 경고 47→61",
+   "applied_at": "2026-12-09 21:55 KST"
   }
  ],
  "process_changes": [

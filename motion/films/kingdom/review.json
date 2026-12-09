@@ -3047,6 +3047,20 @@
    "round": 7,
    "applied": "원인: 1초에 소리 3개 + 'under strain·fibrous' 긴장 단어 + 크기 숫자만 보고 고름. 고침: sfx-audit.mjs(딸깍 반복·고른 되풀이·프롬프트 경고), sfx-cues pick이 이상한 컷을 버림, sound 게이트, 규칙 sfx-prompt-one-sound, SOUND.md. 전체 116개 검토 — 이상 3개(K015·P11·N15) 새로(R02·R03·R04), 듣기 부탁 2개(K278·A03); 3.5 kHz 고음 검사는 #204에 따라 참고 표시로",
    "applied_at": "2026-12-09 09:40 KST"
+  },
+  {
+   "at": "2026-12-09 21:14 KST",
+   "who": "관리자",
+   "said": "삭개오 일어날때 의자 밀리는 소리가 의자 밀리는 소리 같진 않음 (kingdom-206-listen 2번 = 영화 7:49, R03)",
+   "status": "open",
+   "round": 7
+  },
+  {
+   "at": "2026-12-09 21:19 KST",
+   "who": "관리자",
+   "said": "퉁 한번이아니라 먼가 끄는소리가 끄르르르륵 나는데 / 방금 테스트 영상도 소리가 여러번 겹쳐서 나와 (kingdom-stool-test: VARCO 파일마다 2–4번)",
+   "status": "open",
+   "round": 7
   }
  ],
  "process_changes": [

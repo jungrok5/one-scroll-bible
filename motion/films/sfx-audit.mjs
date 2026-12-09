@@ -50,6 +50,9 @@ export function ratchet(file) {
   // a repeat = 5+ like hits 150–600 ms apart, evenly spaced: right for steps, knocks, hammering — wrong when one action was asked
   // (「kingdom」 P11 "standing up from a stool" came back as eight even knocks)
   const best = runs(.01, .15);
+  // judder = the most strong clicks inside any 0.5 s, spacing ignored: a stool dragged in stutters (끄르르륵, 「kingdom」 #208 R03, 18 clicks
+  // in 1.5 s at random spacing) is not even, so the ratchet run misses it
+  let dense = 0; for (let k = 0, j = 0; k < t.length; k++) { while (t[k] - t[j] > .5) j++; dense = Math.max(dense, k - j + 1); }
   // hits for the repeat check: 10 ms frames (a knock rises over 20–40 ms, too slow for the 2 ms click finder), a local maximum over
   // ±60 ms, ≥ 10 dB over the median of the 300 ms around it and within 10 dB of the loudest frame in the 600 ms around it
   const F = 5, m = Math.floor(n / F), E = new Float32Array(m); for (let i = 0; i < m; i++) { let s = -1e9; for (let k = i * F; k < (i + 1) * F; k++) s = Math.max(s, e[k]); E[i] = s; }
@@ -63,7 +66,7 @@ export function ratchet(file) {
   }
   t.length = 0; t.push(...hit); const rep = runs(.15, .6);
   return { dur: +(x.length / R).toFixed(2), clicks: on.length, ratchet_n: best[0] >= 7 ? best[0] : 0, ratchet_s: best[0] >= 7 ? +best[1].toFixed(2) : 0, run_max: best[0],
-    repeat_n: rep[0] >= 5 ? rep[0] : 0, repeat_s: rep[0] >= 5 ? +rep[1].toFixed(2) : 0 };
+    repeat_n: rep[0] >= 5 ? rep[0] : 0, repeat_s: rep[0] >= 5 ? +rep[1].toFixed(2) : 0, dense };
 }
 
 // ---- prompt: the guide's rules -----------------------------------------------------------------------------------------------

@@ -30,6 +30,38 @@
     }
    ],
    "review": "motion/out/kingdom-rope-snap-test.mp4"
+  },
+  {
+   "at": "2026-12-09",
+   "for": "R03 삭개오 일어섬 의자 (영화 7:49) 다시 — 관리자 #208 \"의자 밀리는 소리 같진 않음\"",
+   "service": "varco",
+   "files": "takes-varco/stool-1..10.wav",
+   "test": "motion/out/kingdom-stool-test.mp4",
+   "prompts": [
+    {
+     "n": "1-5",
+     "prompt": "A small wooden stool dragged back a short distance across a packed earth floor as a man stands up, one low soft wooden scrape, indoors, close",
+     "fileIds": [
+      "1d2420c7-97b4-40c2-9de0-b8943061b6fe",
+      "4fc02b5d-67d1-4f36-963f-6d5d8a5dd377",
+      "e0d00886-f875-4144-8166-57f35d06cacc",
+      "1f5373ba-fd02-4bdd-961c-b27569b6c5f3",
+      "c2da7b63-5886-4303-8117-9dad01a0c1d3"
+     ]
+    },
+    {
+     "n": "6-10",
+     "prompt": "An old wooden stool creaking once as a heavy man slowly rises from it, a single low wooden creak, quiet room, close",
+     "fileIds": [
+      "200102a1-7676-4e11-92e5-e434a7a98298",
+      "0f067a55-8b61-4e6d-89be-8b625690de02",
+      "eab95c83-c16e-47fa-8047-d0303d700b59",
+      "deb8bf29-308d-4191-8bba-4e0919928fb5",
+      "196ba2d0-4da0-4aa2-b62e-07293c271db0"
+     ]
+    }
+   ],
+   "why_r03_failed": "R03 프롬프트가 \"a single soft dull thud\"로 끝나 의자 움직임 대신 둔탁한 타격이 나왔다 — 동작(끌림·삐걱)이 아니라 결과음(퉁)을 적었다"
   }
  ]
 }

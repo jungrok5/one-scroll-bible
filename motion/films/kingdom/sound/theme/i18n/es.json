@@ -10,7 +10,7 @@
   "L06": "y ante la red repleta caí de rodillas",
   "L07": "y confesé: «Soy hombre pecador»",
   "L08": "¿Hoy también tienes las manos vacías?",
-  "L09": "¿Por más que te esfuerces, nunca es suficiente?",
+  "L09": "Por más que te esfuerces, ¿nunca es suficiente?",
   "L10": "Allí, en la barca vacía,",
   "L11": "él estaba sentado",
   "L12": "Dejándolo todo,",
@@ -31,23 +31,24 @@
   "L27": "lo llamó el Rey de aquel reino"
  },
  "text": {
-  "song": "Manos vacías",
+  "song": "¿Hoy también tienes las manos vacías?",
   "film": "El reino de Dios",
   "channel": "La Biblia de un vistazo",
-  "title_single": "Manos vacías | Canción tema de «El reino de Dios» (OST) · Letra",
-  "title_loop": "Manos vacías — 1 hora en bucle | Canción tema de «El reino de Dios» (OST) · Letra",
-  "title_short": "{hook} | Manos vacías — canción tema de «El reino de Dios»",
+  "title_single": "¿Hoy también tienes las manos vacías? | Canción tema de «El reino de Dios» (OST) · Letra",
+  "title_loop": "¿Hoy también tienes las manos vacías? — 1 hora en bucle | «El reino de Dios» (OST) · Letra",
+  "title_short": "{hook} | Canción tema de «El reino de Dios» (OST)",
   "blurb": "Pedro trabajó toda la noche y nada pescó. Jesús entró en esa barca vacía, y nunca dejó al hombre que lo negó tres veces.",
-  "intro": "«Manos vacías» es la canción tema de «El reino de Dios», el nuevo video de «La Biblia de un vistazo».",
+  "intro": "«¿Hoy también tienes las manos vacías?» es la canción tema de «El reino de Dios», el nuevo video de «La Biblia de un vistazo».",
   "read_head": "📖 Lee en la Biblia la historia detrás de la canción",
   "read_refs": "Lucas 5:1–11 (las redes vacías; Jesús entra en la barca) → Lucas 22:31–34, 54–62 (Pedro lo niega tres veces) → Juan 21:1–19 (el desayuno en la orilla; la pregunta tres veces)",
   "read_link": "Leer en la Reina-Valera 1960",
   "site": "Toda la historia de la Biblia de una vez",
   "full": "Escucha la canción completa",
   "loop": "1 hora en bucle",
-  "loop_intro": "«Manos vacías» durante una hora: 18 veces seguidas, con la letra.",
+  "loop_intro": "«¿Hoy también tienes las manos vacías?» durante una hora: 18 veces seguidas, con la letra.",
   "lyrics_head": "[Letra — traducción al español]",
-  "short_from": "De «Manos vacías», la canción tema de «El reino de Dios».",
-  "ai_note": "La canción fue creada con IA."
+  "short_from": "De «¿Hoy también tienes las manos vacías?», la canción tema de «El reino de Dios».",
+  "ai_note": "La canción fue creada con IA.",
+  "title_short_self": "¿Hoy también tienes las manos vacías? | Canción tema de «El reino de Dios» · Estribillo"
  }
 }

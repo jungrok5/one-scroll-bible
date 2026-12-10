@@ -37,16 +37,43 @@
  },
  "captions": {
   "ok": [
+   "en",
    "es",
    "pt-BR",
+   "de",
+   "fr",
    "it",
-   "de"
+   "pl",
+   "ru",
+   "tr",
+   "zh-Hans",
+   "zh-Hant",
+   "ja",
+   "ar",
+   "fa",
+   "hi",
+   "bn",
+   "ta",
+   "id",
+   "vi",
+   "th",
+   "tl",
+   "sw",
+   "uz",
+   "ne",
+   "km",
+   "mn",
+   "my"
   ],
   "blocked": {},
   "reviews": {
    "es pt-BR fr it de": "motion/reviews/song-kingdom-es-pt-fr-it-de.md — HIGH 0, MED 1 (fr title_short 100자 초과, 관리자 확인 대기)",
    "ar fa hi bn ta ne": "motion/reviews/song-kingdom-ar-fa-hi-bn-ta-ne.md — HIGH 0, MED 5 (ar·hi·ta L03, bn·ta L17)",
    "zh-Hans zh-Hant ja vi th": "motion/reviews/song-kingdom-zh-ja-vi-th.md — HIGH 0, MED 6"
+  },
+  "approved": {
+   "said": "관리자: 응 (2026-12-10 — 원어민 검수 HIGH/MED 26개 언어 반영 + 다른 언어 곡 제목을 각 언어 L08로)",
+   "at": "2026-12-10 KST"
   }
  },
  "approvals": {
@@ -68,5 +95,10 @@
   "#CCM",
   "#베드로",
   "#성경"
- ]
+ ],
+ "authorship": {
+  "lyrics": "관리자가 주제를 정하고 그 주제로 영상(「하나님 나라」)을 만들었고, 가사는 그 영상의 이야기에서 썼다(AI 초안 → 관리자가 고름·다듬음; 초안 lyrics-v1~v3.md 보관)",
+  "music": "Suno v6 Pro로 생성 (theme-song.json)",
+  "note": "관리자 2026-12-10 「주제를 주고 영상 만들고 그걸로 가사 쓴 거잖아」 — 저작권 등록·음저협 판단에 쓰는 기록. 초안→수정 이력은 git에 남아 있다"
+ }
 }

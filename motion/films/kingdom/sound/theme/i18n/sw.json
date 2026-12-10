@@ -4,7 +4,7 @@
  "lines": {
   "L01": "Usiku kucha nilijitahidi na kuvumilia,",
   "L02": "na kilichobaki ni wavu mmoja uliolowa",
-  "L03": "Alfajiri, nilipotaka kuacha yote na kurudi nyumbani,",
+  "L03": "Alfajiri, nilipokata tamaa nikataka kurudi,",
   "L04": "aliingia katika mashua yangu",
   "L05": "Kwa neno lake nilizishusha nyavu",
   "L06": "nikaanguka magotini mbele ya nyavu zilizojaa",
@@ -31,23 +31,24 @@
   "L27": "Mfalme wa ufalme ule aliniita"
  },
  "text": {
-  "song": "Mikono Mitupu",
+  "song": "Je, leo pia mikono yako ni mitupu?",
   "film": "Ufalme wa Mungu",
   "channel": "Biblia kwa Mkunjo Mmoja",
-  "title_single": "Mikono Mitupu | Wimbo Mkuu wa “Ufalme wa Mungu” (OST) · Maneno ya Wimbo",
-  "title_loop": "Mikono Mitupu — Saa 1 Mfululizo | Wimbo Mkuu wa “Ufalme wa Mungu” (OST) · Maneno",
-  "title_short": "{hook} | Mikono Mitupu — Wimbo Mkuu wa “Ufalme wa Mungu”",
+  "title_single": "Je, leo pia mikono yako ni mitupu? | Wimbo Rasmi wa “Ufalme wa Mungu” (OST) · Maneno",
+  "title_loop": "Je, leo pia mikono yako ni mitupu? — Saa 1 Mfululizo | “Ufalme wa Mungu” · Maneno",
+  "title_short": "{hook} | Wimbo Rasmi wa “Ufalme wa Mungu” (OST)",
   "blurb": "Petro alifanya kazi usiku kucha asipate kitu. Yesu aliingia katika mashua ile tupu — wala hakumwacha yule aliyemkana mara tatu.",
-  "intro": "“Mikono Mitupu” ni wimbo mkuu wa “Ufalme wa Mungu,” video mpya ya Biblia kwa Mkunjo Mmoja.",
+  "intro": "“Je, leo pia mikono yako ni mitupu?” ni wimbo rasmi wa “Ufalme wa Mungu,” video mpya ya Biblia kwa Mkunjo Mmoja.",
   "read_head": "📖 Soma katika Biblia hadithi iliyo nyuma ya wimbo huu",
   "read_refs": "Luka 5:1–11 (nyavu tupu; Yesu aingia katika mashua) → Luka 22:31–34, 54–62 (alimkana mara tatu) → Yohana 21:1–19 (kifungua kinywa pwani; aliulizwa mara tatu)",
   "read_link": "Soma katika Swahili Revised Union Version (SRUV)",
   "site": "Hadithi yote ya Biblia kwa mara moja",
   "full": "Sikiliza wimbo wote",
   "loop": "Saa 1 mfululizo",
-  "loop_intro": "“Mikono Mitupu” kwa saa moja — mara 18 mfululizo, pamoja na maneno.",
+  "loop_intro": "“Je, leo pia mikono yako ni mitupu?” kwa saa moja — mara 18 mfululizo, pamoja na maneno.",
   "lyrics_head": "[Maneno ya wimbo — tafsiri ya Kiswahili]",
-  "short_from": "Kutoka “Mikono Mitupu,” wimbo mkuu wa “Ufalme wa Mungu.”",
-  "ai_note": "Wimbo huu umetengenezwa kwa AI."
+  "short_from": "Kutoka “Je, leo pia mikono yako ni mitupu?” — wimbo rasmi wa “Ufalme wa Mungu.”",
+  "ai_note": "Wimbo huu umetengenezwa kwa AI.",
+  "title_short_self": "Je, leo pia mikono yako ni mitupu? | Wimbo Rasmi wa “Ufalme wa Mungu” (OST) · Kiitikio"
  }
 }

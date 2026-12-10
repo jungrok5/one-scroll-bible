@@ -31,23 +31,24 @@
   "L27": "le Roi de ce royaume l'a appelé"
  },
  "text": {
-  "song": "Les mains vides",
+  "song": "Aujourd'hui encore, as-tu les mains vides ?",
   "film": "Le Royaume de Dieu",
   "channel": "La Bible en un coup d'œil",
-  "title_single": "Les mains vides | Chanson du film « Le Royaume de Dieu » (OST) · Paroles",
-  "title_loop": "Les mains vides — 1 heure en boucle | Chanson du film « Le Royaume de Dieu » · Paroles",
-  "title_short": "{hook} | Les mains vides — chanson du film « Le Royaume de Dieu »",
+  "title_single": "Aujourd'hui encore, as-tu les mains vides ? | « Le Royaume de Dieu » (OST) · Paroles",
+  "title_loop": "Aujourd'hui encore, as-tu les mains vides ? — 1 heure en boucle | « Le Royaume de Dieu »",
+  "title_short": "{hook} | Chanson du film « Le Royaume de Dieu »",
   "blurb": "Pierre avait travaillé toute la nuit sans rien prendre. Jésus est monté dans cette barque vide — et n'a jamais abandonné l'homme qui l'avait renié trois fois.",
-  "intro": "« Les mains vides » est la chanson du film « Le Royaume de Dieu », la nouvelle vidéo de « La Bible en un coup d'œil ».",
+  "intro": "« Aujourd'hui encore, as-tu les mains vides ? » est la chanson du film « Le Royaume de Dieu », la nouvelle vidéo de « La Bible en un coup d'œil ».",
   "read_head": "📖 Lisez dans la Bible l'histoire derrière la chanson",
   "read_refs": "Luc 5:1–11 (les filets vides ; Jésus monte dans la barque) → Luc 22:31–34, 54–62 (Pierre le renie trois fois) → Jean 21:1–19 (le repas sur le rivage ; trois fois la question)",
   "read_link": "Lire dans la Bible Louis Segond",
   "site": "Toute l'histoire de la Bible d'un seul coup d'œil",
   "full": "Écouter la chanson en entier",
   "loop": "1 heure en boucle",
-  "loop_intro": "« Les mains vides » pendant une heure — 18 fois de suite, avec les paroles.",
+  "loop_intro": "« Aujourd'hui encore, as-tu les mains vides ? » pendant une heure — 18 fois de suite, avec les paroles.",
   "lyrics_head": "[Paroles — traduction française]",
-  "short_from": "Extrait de « Les mains vides », la chanson du film « Le Royaume de Dieu ».",
-  "ai_note": "La chanson a été créée avec l'IA."
+  "short_from": "Extrait de la chanson « Aujourd'hui encore, as-tu les mains vides ? », du film « Le Royaume de Dieu ».",
+  "ai_note": "La chanson a été créée avec l'IA.",
+  "title_short_self": "Aujourd'hui encore, as-tu les mains vides ? | « Le Royaume de Dieu » (OST) · Refrain"
  }
 }

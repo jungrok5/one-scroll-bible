@@ -31,23 +31,24 @@
   "L27": "rief der König jenes Reiches"
  },
  "text": {
-  "song": "Leere Hände",
+  "song": "Sind deine Hände heute wieder leer?",
   "film": "Das Reich Gottes",
   "channel": "Die Bibel auf einen Blick",
-  "title_single": "Leere Hände | Titellied zu „Das Reich Gottes“ (OST) · Liedtext",
-  "title_loop": "Leere Hände – 1 Stunde Dauerschleife | Titellied zu „Das Reich Gottes“ (OST) · Liedtext",
-  "title_short": "{hook} | Leere Hände – Titellied zu „Das Reich Gottes“",
+  "title_single": "Sind deine Hände heute wieder leer? | Titellied zu „Das Reich Gottes“ (OST) · Liedtext",
+  "title_loop": "Sind deine Hände heute wieder leer? – 1 Stunde Dauerschleife | „Das Reich Gottes“ (OST)",
+  "title_short": "{hook} | Titellied zu „Das Reich Gottes“ (OST)",
   "blurb": "Petrus hatte die ganze Nacht gearbeitet und nichts gefangen. Jesus stieg in dieses leere Boot – und verließ den Mann nie, der ihn dreimal verleugnet hatte.",
-  "intro": "„Leere Hände“ ist das Titellied zu „Das Reich Gottes“, dem neuen Video von „Die Bibel auf einen Blick“.",
+  "intro": "„Sind deine Hände heute wieder leer?“ ist das Titellied zu „Das Reich Gottes“, dem neuen Video von „Die Bibel auf einen Blick“.",
   "read_head": "📖 Lies die Geschichte hinter dem Lied selbst in der Bibel",
   "read_refs": "Lukas 5,1–11 (die leeren Netze; Jesus steigt ins Boot) → Lukas 22,31–34.54–62 (Petrus verleugnet ihn dreimal) → Johannes 21,1–19 (das Mahl am Ufer; dreimal gefragt)",
   "read_link": "In der Lutherbibel 1912 lesen",
   "site": "Die ganze Geschichte der Bibel auf einen Blick",
   "full": "Das ganze Lied hören",
   "loop": "1 Stunde Dauerschleife",
-  "loop_intro": "„Leere Hände“ eine Stunde lang – 18-mal hintereinander, mit Liedtext.",
+  "loop_intro": "„Sind deine Hände heute wieder leer?“ eine Stunde lang – 18-mal hintereinander, mit Liedtext.",
   "lyrics_head": "[Liedtext – deutsche Übersetzung]",
-  "short_from": "Aus „Leere Hände“, dem Titellied zu „Das Reich Gottes“.",
-  "ai_note": "Das Lied wurde mit KI erstellt."
+  "short_from": "Aus „Sind deine Hände heute wieder leer?“, dem Titellied zu „Das Reich Gottes“.",
+  "ai_note": "Das Lied wurde mit KI erstellt.",
+  "title_short_self": "Sind deine Hände heute wieder leer? | Titellied zu „Das Reich Gottes“ (OST) · Refrain"
  }
 }

@@ -4,7 +4,7 @@
  "lines": {
   "L01": "I held on all through the night",
   "L02": "and all I had left was one wet net",
-  "L03": "At dawn, about to give up and go home,",
+  "L03": "At dawn, as I packed up to go home,",
   "L04": "he stepped into my boat",
   "L05": "At his word I let down the nets",
   "L06": "and fell to my knees before the bursting nets",
@@ -31,23 +31,24 @@
   "L27": "was called by the King of that kingdom"
  },
  "text": {
-  "song": "Empty Hands",
+  "song": "Are your hands empty again today?",
   "film": "The Kingdom of God",
   "channel": "Bible in One Scroll",
-  "title_single": "Empty Hands | Theme Song of “The Kingdom of God” (OST) · Lyrics",
-  "title_loop": "Empty Hands — 1-Hour Loop | Theme Song of “The Kingdom of God” (OST) · Lyrics",
-  "title_short": "{hook} | Empty Hands — Theme Song of “The Kingdom of God”",
+  "title_single": "Are your hands empty again today? | Theme Song of “The Kingdom of God” (OST) · Lyrics",
+  "title_loop": "Are your hands empty again today? — 1-Hour Loop | “The Kingdom of God” (OST) · Lyrics",
+  "title_short": "{hook} | Theme Song of “The Kingdom of God” (OST)",
   "blurb": "Peter worked all night and caught nothing. Jesus stepped into that empty boat — and never left the man who denied him three times.",
-  "intro": "“Empty Hands” is the theme song of “The Kingdom of God,” the new film from Bible in One Scroll.",
+  "intro": "“Are your hands empty again today?” is the theme song of “The Kingdom of God,” the new film from Bible in One Scroll.",
   "read_head": "📖 Read the story behind the song in the Bible",
   "read_refs": "Luke 5:1–11 (the empty nets; Jesus steps into the boat) → Luke 22:31–34, 54–62 (denied three times) → John 21:1–19 (breakfast on the shore; asked three times)",
   "read_link": "Read it in the ESV",
   "site": "The whole Bible story at once",
   "full": "Listen to the full song",
   "loop": "1-hour loop",
-  "loop_intro": "“Empty Hands” for one hour — 18 times in a row, with lyrics.",
+  "loop_intro": "“Are your hands empty again today?” for one hour — 18 times in a row, with lyrics.",
   "lyrics_head": "[Lyrics — English translation]",
-  "short_from": "From “Empty Hands,” the theme song of “The Kingdom of God.”",
-  "ai_note": "The song was made with AI."
+  "short_from": "From “Are your hands empty again today?” — the theme song of “The Kingdom of God.”",
+  "ai_note": "The song was made with AI.",
+  "title_short_self": "Are your hands empty again today? | Theme Song of “The Kingdom of God” (OST) · Chorus"
  }
 }

@@ -4,7 +4,7 @@
  "lines": {
   "L01": "Bütün gece çabaladım,",
   "L02": "elimde kalan tek şey ıslak bir ağdı",
-  "L03": "Şafakta her şeyi bırakıp dönecekken",
+  "L03": "Şafakta artık pes edip dönecekken",
   "L04": "O, tekneme bindi",
   "L05": "O'nun sözü üzerine ağları attım",
   "L06": "dolu ağların önünde diz çöktüm",
@@ -31,23 +31,24 @@
   "L27": "o Egemenliğin Kralı çağırdı"
  },
  "text": {
-  "song": "Boş Eller",
+  "song": "Bugün de ellerin boş mu?",
   "film": "Tanrı'nın Egemenliği",
   "channel": "Tek Bakışta Kutsal Kitap",
-  "title_single": "Boş Eller | “Tanrı'nın Egemenliği” Filminin Tema Şarkısı (OST) · Sözler",
-  "title_loop": "Boş Eller — 1 Saat Kesintisiz | “Tanrı'nın Egemenliği” Tema Şarkısı (OST) · Sözler",
-  "title_short": "{hook} | Boş Eller — “Tanrı'nın Egemenliği” filminin tema şarkısı",
+  "title_single": "Bugün de ellerin boş mu? | “Tanrı'nın Egemenliği” Filminin Tema Şarkısı (OST) · Sözler",
+  "title_loop": "Bugün de ellerin boş mu? — 1 Saat Kesintisiz | “Tanrı'nın Egemenliği” (OST) · Sözler",
+  "title_short": "{hook} | “Tanrı'nın Egemenliği” filminin tema şarkısı (OST)",
   "blurb": "Petrus bütün gece çabaladı, hiçbir şey tutamadı. İsa o boş tekneye bindi — ve O'nu üç kez inkâr eden adamı hiç bırakmadı.",
-  "intro": "“Boş Eller”, “Tek Bakışta Kutsal Kitap” kanalının yeni filmi “Tanrı'nın Egemenliği” için yapılan tema şarkısıdır.",
+  "intro": "“Bugün de ellerin boş mu?”, “Tek Bakışta Kutsal Kitap” kanalının yeni filmi “Tanrı'nın Egemenliği” için yapılan tema şarkısıdır.",
   "read_head": "📖 Şarkının anlattığı öyküyü Kutsal Kitap'tan okuyun",
   "read_refs": "Luka 5:1–11 (boş ağlar; İsa tekneye biniyor) → Luka 22:31–34, 54–62 (üç kez inkâr) → Yuhanna 21:1–19 (kıyıda sabah; üç kez soruyor)",
   "read_link": "Kutsal Kitap Yeni Çeviri'de okuyun",
   "site": "Kutsal Kitap'ın bütün öyküsü tek seferde",
   "full": "Şarkının tamamını dinleyin",
   "loop": "1 saat kesintisiz",
-  "loop_intro": "“Boş Eller” bir saat boyunca — art arda 18 kez, sözleriyle.",
+  "loop_intro": "“Bugün de ellerin boş mu?” bir saat boyunca — art arda 18 kez, sözleriyle.",
   "lyrics_head": "[Sözler — Türkçe çeviri]",
-  "short_from": "“Tanrı'nın Egemenliği” filminin tema şarkısı “Boş Eller”den.",
-  "ai_note": "Bu şarkı yapay zekâ ile yapıldı."
+  "short_from": "“Tanrı'nın Egemenliği” filminin tema şarkısından: “Bugün de ellerin boş mu?”",
+  "ai_note": "Bu şarkı yapay zekâ ile yapıldı.",
+  "title_short_self": "Bugün de ellerin boş mu? | “Tanrı'nın Egemenliği” Filminin Tema Şarkısı (OST) · Nakarat"
  }
 }

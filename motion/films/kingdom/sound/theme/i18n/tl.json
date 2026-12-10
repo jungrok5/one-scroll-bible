@@ -31,23 +31,24 @@
   "L27": "ay tinawag ng Hari ng kahariang iyon"
  },
  "text": {
-  "song": "Walang Dala",
+  "song": "Ngayon ba’y wala ka na namang dala?",
   "film": "Ang Kaharian ng Diyos",
   "channel": "Ang Bibliya sa Isang Pag-scroll",
-  "title_single": "Walang Dala | Theme Song ng “Ang Kaharian ng Diyos” (OST) · Lyrics",
-  "title_loop": "Walang Dala — 1 Oras na Paulit-ulit | Theme Song ng “Ang Kaharian ng Diyos” · Lyrics",
-  "title_short": "{hook} | Walang Dala — Theme Song ng “Ang Kaharian ng Diyos”",
+  "title_single": "Ngayon ba’y wala ka na namang dala? | Theme Song ng “Ang Kaharian ng Diyos” (OST) · Lyrics",
+  "title_loop": "Ngayon ba’y wala ka na namang dala? — 1 Oras na Paulit-ulit | “Ang Kaharian ng Diyos”",
+  "title_short": "{hook} | Theme Song ng “Ang Kaharian ng Diyos” (OST)",
   "blurb": "Magdamag na nagpagod si Pedro ngunit walang nahuli. Sumakay si Jesus sa bangkang iyon na walang laman — at hindi niya iniwan ang taong tatlong beses na nagkaila sa kanya.",
-  "intro": "Ang “Walang Dala” ay ang theme song ng “Ang Kaharian ng Diyos,” ang bagong video ng Ang Bibliya sa Isang Pag-scroll.",
+  "intro": "Ang “Ngayon ba’y wala ka na namang dala?” ay ang theme song ng “Ang Kaharian ng Diyos,” ang bagong video ng Ang Bibliya sa Isang Pag-scroll.",
   "read_head": "📖 Basahin sa Bibliya ang kuwento sa likod ng awit",
   "read_refs": "Lucas 5:1–11 (ang walang lamang lambat; sumakay si Jesus sa bangka) → Lucas 22:31–34, 54–62 (tatlong beses na ikinaila) → Juan 21:1–19 (almusal sa pampang; tatlong beses na tinanong)",
   "read_link": "Basahin sa Magandang Balita Biblia (MBB)",
   "site": "Ang buong kuwento ng Bibliya sa isang tingin",
   "full": "Pakinggan ang buong awit",
   "loop": "1 oras na paulit-ulit",
-  "loop_intro": "Ang “Walang Dala” sa loob ng isang oras — 18 ulit nang sunud-sunod, may liriko.",
+  "loop_intro": "Ang “Ngayon ba’y wala ka na namang dala?” sa loob ng isang oras — 18 ulit nang sunud-sunod, may liriko.",
   "lyrics_head": "[Liriko — salin sa Tagalog]",
-  "short_from": "Mula sa “Walang Dala,” ang theme song ng “Ang Kaharian ng Diyos.”",
-  "ai_note": "Ang awit ay ginawa gamit ang AI."
+  "short_from": "Mula sa “Ngayon ba’y wala ka na namang dala?” — ang theme song ng “Ang Kaharian ng Diyos.”",
+  "ai_note": "Ang awit ay ginawa gamit ang AI.",
+  "title_short_self": "Ngayon ba’y wala ka na namang dala? | Theme Song ng “Ang Kaharian ng Diyos” (OST) · Chorus"
  }
 }

@@ -31,23 +31,24 @@
   "L27": "dipanggil oleh Raja Kerajaan itu"
  },
  "text": {
-  "song": "Tangan Hampa",
+  "song": "Apakah hari ini pun tanganmu hampa?",
   "film": "Kerajaan Allah",
   "channel": "Alkitab Sekilas",
-  "title_single": "Tangan Hampa | Lagu Tema Film “Kerajaan Allah” (OST) · Lirik",
-  "title_loop": "Tangan Hampa — Diputar 1 Jam | Lagu Tema Film “Kerajaan Allah” (OST) · Lirik",
-  "title_short": "{hook} | Tangan Hampa — Lagu Tema Film “Kerajaan Allah”",
+  "title_single": "Apakah hari ini pun tanganmu hampa? | Lagu Tema Film “Kerajaan Allah” (OST) · Lirik",
+  "title_loop": "Apakah hari ini pun tanganmu hampa? — Diputar 1 Jam | “Kerajaan Allah” (OST) · Lirik",
+  "title_short": "{hook} | Lagu Tema Film “Kerajaan Allah” (OST)",
   "blurb": "Petrus bekerja keras sepanjang malam dan tidak menangkap apa-apa. Yesus naik ke perahu yang kosong itu — dan tidak pernah meninggalkan orang yang tiga kali menyangkal Dia.",
-  "intro": "“Tangan Hampa” adalah lagu tema “Kerajaan Allah”, film baru dari Alkitab Sekilas.",
+  "intro": "“Apakah hari ini pun tanganmu hampa?” adalah lagu tema “Kerajaan Allah”, film baru dari Alkitab Sekilas.",
   "read_head": "📖 Baca sendiri kisah di balik lagu ini dalam Alkitab",
   "read_refs": "Lukas 5:1–11 (jala yang kosong; Yesus naik ke perahu) → Lukas 22:31–34, 54–62 (tiga kali menyangkal) → Yohanes 21:1–19 (sarapan di pantai; tiga kali bertanya)",
   "read_link": "Baca dalam Terjemahan Baru (TB)",
   "site": "Seluruh kisah Alkitab sekaligus",
   "full": "Dengarkan lagu lengkapnya",
   "loop": "Diputar 1 jam",
-  "loop_intro": "“Tangan Hampa” selama satu jam — 18 kali berturut-turut, dengan lirik.",
+  "loop_intro": "“Apakah hari ini pun tanganmu hampa?” selama satu jam — 18 kali berturut-turut, dengan lirik.",
   "lyrics_head": "[Lirik — terjemahan bahasa Indonesia]",
-  "short_from": "Dari “Tangan Hampa”, lagu tema film “Kerajaan Allah”.",
-  "ai_note": "Lagu ini dibuat dengan AI."
+  "short_from": "Dari “Apakah hari ini pun tanganmu hampa?”, lagu tema film “Kerajaan Allah”.",
+  "ai_note": "Lagu ini dibuat dengan AI.",
+  "title_short_self": "Apakah hari ini pun tanganmu hampa? | Lagu Tema Film “Kerajaan Allah” (OST) · Reff"
  }
 }

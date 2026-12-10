@@ -1,6 +1,6 @@
 {
  "lang": "pt-BR",
- "bible": "Almeida",
+ "bible": "Almeida Revista e Corrigida",
  "lines": {
   "L01": "Toda a noite trabalhei e resisti",
   "L02": "e só me restou uma rede molhada",
@@ -31,23 +31,24 @@
   "L27": "foi chamado pelo Rei daquele reino"
  },
  "text": {
-  "song": "Mãos Vazias",
+  "song": "Hoje, de novo, suas mãos estão vazias?",
   "film": "O Reino de Deus",
   "channel": "A Bíblia num relance",
-  "title_single": "Mãos Vazias | Música-tema de “O Reino de Deus” (OST) · Letra",
-  "title_loop": "Mãos Vazias — 1 hora em loop | Música-tema de “O Reino de Deus” (OST) · Letra",
-  "title_short": "{hook} | Mãos Vazias — música-tema de “O Reino de Deus”",
+  "title_single": "Hoje, de novo, suas mãos estão vazias? | Música-tema de “O Reino de Deus” (OST) · Letra",
+  "title_loop": "Hoje, de novo, suas mãos estão vazias? — 1 hora em loop | “O Reino de Deus” (OST) · Letra",
+  "title_short": "{hook} | Música-tema de “O Reino de Deus” (OST)",
   "blurb": "Pedro trabalhou a noite toda e nada apanhou. Jesus entrou naquele barco vazio — e nunca abandonou o homem que o negou três vezes.",
-  "intro": "“Mãos Vazias” é a música-tema de “O Reino de Deus”, o novo vídeo de “A Bíblia num relance”.",
+  "intro": "“Hoje, de novo, suas mãos estão vazias?” é a música-tema de “O Reino de Deus”, o novo vídeo de “A Bíblia num relance”.",
   "read_head": "📖 Leia na Bíblia a história por trás da música",
   "read_refs": "Lucas 5:1–11 (as redes vazias; Jesus entra no barco) → Lucas 22:31–34, 54–62 (Pedro o nega três vezes) → João 21:1–19 (a refeição na praia; a pergunta feita três vezes)",
-  "read_link": "Ler na Almeida",
+  "read_link": "Ler na Almeida Revista e Corrigida",
   "site": "Toda a história da Bíblia de uma vez",
   "full": "Ouça a música completa",
   "loop": "1 hora em loop",
-  "loop_intro": "“Mãos Vazias” durante uma hora — 18 vezes seguidas, com a letra.",
+  "loop_intro": "“Hoje, de novo, suas mãos estão vazias?” durante uma hora — 18 vezes seguidas, com a letra.",
   "lyrics_head": "[Letra — tradução em português]",
-  "short_from": "De “Mãos Vazias”, a música-tema de “O Reino de Deus”.",
-  "ai_note": "A música foi feita com IA."
+  "short_from": "De “Hoje, de novo, suas mãos estão vazias?”, a música-tema de “O Reino de Deus”.",
+  "ai_note": "A música foi feita com IA.",
+  "title_short_self": "Hoje, de novo, suas mãos estão vazias? | Música-tema de “O Reino de Deus” (OST) · Refrão"
  }
 }

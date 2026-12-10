@@ -4,7 +4,7 @@
  "lines": {
   "L01": "Tun boʻyi astoydil harakat qildim,",
   "L02": "qoʻlimda faqat hoʻl toʻr qoldi",
-  "L03": "Tongda hammasini tashlab, qaytmoqchi boʻlganimda,",
+  "L03": "Tongda umidni uzib, qaytmoqchi boʻlganimda,",
   "L04": "U qayigʻimga tushdi",
   "L05": "U aytgani uchun toʻr tashladim",
   "L06": "toʻla toʻr oldida tiz choʻkdim",
@@ -15,7 +15,7 @@
   "L11": "U yonimda oʻtirardi",
   "L12": "Hamma narsani qoldirib,",
   "L13": "Unga ergashaman",
-  "L14": "“U bilan oʻlimga ham borishga tayyorman”, degan edim,",
+  "L14": "“Siz bilan oʻlimga ham tayyorman”, degan edim,",
   "L15": "biroq xoʻroz qichqirmasdan oldin uch marta,",
   "L16": "gulxanda isinib oʻtirib,",
   "L17": "“Men Uni tanimayman”, dedim",
@@ -31,23 +31,24 @@
   "L27": "oʻsha Shohlikning Shohi chaqirdi"
  },
  "text": {
-  "song": "Boʻsh qoʻllar",
+  "song": "Bugun ham qoʻllaringiz boʻshmi?",
   "film": "Xudoning Shohligi",
   "channel": "Bir qarashda Muqaddas Kitob",
-  "title_single": "Boʻsh qoʻllar | “Xudoning Shohligi” filmi qoʻshigʻi (OST) · Soʻzlari",
-  "title_loop": "Boʻsh qoʻllar — 1 soat takror | “Xudoning Shohligi” filmi qoʻshigʻi (OST) · Soʻzlari",
-  "title_short": "{hook} | Boʻsh qoʻllar — “Xudoning Shohligi” filmi qoʻshigʻi",
+  "title_single": "Bugun ham qoʻllaringiz boʻshmi? | “Xudoning Shohligi” filmi qoʻshigʻi (OST) · Soʻzlari",
+  "title_loop": "Bugun ham qoʻllaringiz boʻshmi? — 1 soat takror | “Xudoning Shohligi” (OST) · Soʻzlari",
+  "title_short": "{hook} | “Xudoning Shohligi” filmi qoʻshigʻi (OST)",
   "blurb": "Butrus tun boʻyi mehnat qildi, lekin hech narsa tutolmadi. Iso oʻsha boʻsh qayiqqa tushdi — va Uni uch marta tanimayman degan odamni tashlab ketmadi.",
-  "intro": "“Boʻsh qoʻllar” — “Bir qarashda Muqaddas Kitob” kanalining yangi filmi “Xudoning Shohligi” uchun yaratilgan asosiy qoʻshiq.",
+  "intro": "“Bugun ham qoʻllaringiz boʻshmi?” — “Bir qarashda Muqaddas Kitob” kanalining yangi filmi “Xudoning Shohligi” uchun yaratilgan asosiy qoʻshiq.",
   "read_head": "📖 Qoʻshiqdagi voqeani Muqaddas Kitobdan oʻzingiz oʻqing",
   "read_refs": "Luqo 5:1–11 (boʻsh toʻrlar; Iso qayiqqa tushadi) → Luqo 22:31–34, 54–62 (uch marta tondi) → Yuhanno 21:1–19 (qirgʻoqdagi tong; uch marta soʻradi)",
   "read_link": "Muqaddas Kitobda (OʻzbMK) oʻqing",
   "site": "Muqaddas Kitobning butun hikoyasi bir joyda",
   "full": "Qoʻshiqni toʻliq tinglang",
   "loop": "1 soat takror",
-  "loop_intro": "“Boʻsh qoʻllar” bir soat davomida — ketma-ket 18 marta, soʻzlari bilan.",
+  "loop_intro": "“Bugun ham qoʻllaringiz boʻshmi?” bir soat davomida — ketma-ket 18 marta, soʻzlari bilan.",
   "lyrics_head": "[Qoʻshiq soʻzlari — oʻzbekcha tarjima]",
-  "short_from": "“Xudoning Shohligi” filmining asosiy qoʻshigʻi “Boʻsh qoʻllar”dan.",
-  "ai_note": "Qoʻshiq sunʼiy intellekt yordamida yaratilgan."
+  "short_from": "“Xudoning Shohligi” filmining asosiy qoʻshigʻidan: “Bugun ham qoʻllaringiz boʻshmi?”",
+  "ai_note": "Qoʻshiq sunʼiy intellekt yordamida yaratilgan.",
+  "title_short_self": "Bugun ham qoʻllaringiz boʻshmi? | “Xudoning Shohligi” filmi qoʻshigʻi (OST) · Naqarot"
  }
 }

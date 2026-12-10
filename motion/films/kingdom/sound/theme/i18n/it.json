@@ -31,23 +31,24 @@
   "L27": "l'ha chiamato il Re di quel regno"
  },
  "text": {
-  "song": "Mani vuote",
+  "song": "Anche oggi hai le mani vuote?",
   "film": "Il regno di Dio",
   "channel": "La Bibbia in un solo scorrimento",
-  "title_single": "Mani vuote | Canzone del film «Il regno di Dio» (OST) · Testo",
-  "title_loop": "Mani vuote — 1 ora in loop | Canzone del film «Il regno di Dio» (OST) · Testo",
-  "title_short": "{hook} | Mani vuote — canzone del film «Il regno di Dio»",
+  "title_single": "Anche oggi hai le mani vuote? | Canzone del film «Il regno di Dio» (OST) · Testo",
+  "title_loop": "Anche oggi hai le mani vuote? — 1 ora in loop | «Il regno di Dio» (OST) · Testo",
+  "title_short": "{hook} | Canzone del film «Il regno di Dio» (OST)",
   "blurb": "Pietro aveva faticato tutta la notte senza prendere nulla. Gesù è salito su quella barca vuota — e non ha mai lasciato l'uomo che lo aveva rinnegato tre volte.",
-  "intro": "«Mani vuote» è la canzone del film «Il regno di Dio», il nuovo video de «La Bibbia in un solo scorrimento».",
+  "intro": "«Anche oggi hai le mani vuote?» è la canzone del film «Il regno di Dio», il nuovo video de «La Bibbia in un solo scorrimento».",
   "read_head": "📖 Leggi nella Bibbia la storia dietro la canzone",
   "read_refs": "Luca 5:1–11 (le reti vuote; Gesù sale sulla barca) → Luca 22:31–34, 54–62 (Pietro lo rinnega tre volte) → Giovanni 21:1–19 (la colazione sulla riva; tre volte la domanda)",
   "read_link": "Leggi nella Nuova Riveduta",
   "site": "Tutta la storia della Bibbia in un colpo d'occhio",
   "full": "Ascolta la canzone completa",
   "loop": "1 ora in loop",
-  "loop_intro": "«Mani vuote» per un'ora — 18 volte di seguito, con il testo.",
+  "loop_intro": "«Anche oggi hai le mani vuote?» per un'ora — 18 volte di seguito, con il testo.",
   "lyrics_head": "[Testo — traduzione italiana]",
-  "short_from": "Da «Mani vuote», la canzone del film «Il regno di Dio».",
-  "ai_note": "La canzone è stata realizzata con l'IA."
+  "short_from": "Da «Anche oggi hai le mani vuote?», la canzone del film «Il regno di Dio».",
+  "ai_note": "La canzone è stata realizzata con l'IA.",
+  "title_short_self": "Anche oggi hai le mani vuote? | Canzone del film «Il regno di Dio» (OST) · Ritornello"
  }
 }

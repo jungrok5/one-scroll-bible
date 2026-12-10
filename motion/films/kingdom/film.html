@@ -334,7 +334,9 @@ function buildClips() {
     ['P2', [[A('N47', .1), EG(232.5)], [A('C11'), EG(237.6)]]],
     // 3부 — 베드로가 기다린 왕
     S1('P3A', A('C11'), EG(238.9), A('N119')),                        // C11 N10 N11 N12 N12c: the legion → the crowd → baskets → the field
-    S1('P3A', A('N119'), EG(277.7), A('N120')),                       // N119: alone up the hill (Doré engraving)
+    // N119: alone up the hill (Doré engraving). 1.44×: the old page had 10.6 s for the hill, N119 has 7 — at slope 1 the cut came
+    // 1.7 s into the 3.6 s etch (관리자 2026-12-11 #224 「판화로 바뀌다 마는거」); now the print finishes and holds ≈1 s before N120
+    ['P3A', [[A('N119'), EG(277.7)], [A('N120'), EG(287.8)]]],
     id('CAES', A('N120'), A('N126')),                                 // N120–N124 (sample-r10-caesarea)
     id('WOOD', A('N126'), A('C12')),                                  // N126 N22d L7a Q11 N22e: the woodcut road on the current times (B from script.json)
     // 4부 — 예수님이 꿈꾸신 나라: wall → tent → seed → tree, re-fit on W4 (film time). Both orientations play the develop (#160: the

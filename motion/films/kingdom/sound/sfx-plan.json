@@ -53,10 +53,11 @@
    "p": "m",
    "what": "title T1: the line drawn under it",
    "sound": {
-    "file": "motion/pilot/audio/opening__s2.mp3",
-    "len": 1.9
+    "file": "motion/pilot/audio/kingdom__s8.mp3",
+    "len": 2.2,
+    "why": "#225 관리자 2026-12-11 「첫 영상은 검은 화면에 굵은 금색 선, 이건 그냥 밑줄 — 안 어울림」→ 1번(소리를 그림에): 펜 긁는 소리(opening__s2, +8.7 dB) 대신 첫 영상의 얇은 금빛 반짝임(kingdom__s8), 작게"
    },
-   "fit": 8.7
+   "fit": 12
   },
   {
    "t": 52.15,
@@ -625,8 +626,8 @@
    "fit": 7.8
   },
   {
-   "t": 279.9,
-   "len": 0.6,
+   "t": 278.92,
+   "len": 0.42,
    "kind": "act",
    "p": "n",
    "what": "crowd-evening3d: he reaches the top and stops",
@@ -637,20 +638,32 @@
      "prompt": "A man reaching the top of a grassy hill and stopping: two last sandal steps on dry grass, a robe settling, evening air"
     }
    },
-   "fit": 9.3
+   "fit": 9.8
   },
   {
-   "t": 283.3,
-   "len": 0.4,
+   "t": 280.75,
+   "len": 2.1,
+   "kind": "line",
+   "p": "m",
+   "what": "mountain-dore: a burin cuts the engraving line by line into the night picture (#224: the etch now finishes before N120)",
+   "sound": {
+    "file": "motion/pilot/audio/opening__s2.mp3",
+    "len": 2.1
+   },
+   "fit": 11.2
+  },
+  {
+   "t": 281.27,
+   "len": 1.52,
    "kind": "line",
    "p": "m",
    "what": "mountain-dore: the crossing lines are cut into the deep shadows (finer, quicker strokes)",
    "sound": {
     "file": "motion/pilot/audio/opening__s2.mp3",
     "off": 2,
-    "len": 0.9
+    "len": 1.5
    },
-   "fit": 12
+   "fit": 8.6
   },
   {
    "t": 286.62,
@@ -935,7 +948,7 @@
      "prompt": "A leather shadow-puppet hand moving down onto a stretched cloth screen and lifting off it again: a soft leather creak and a light papery touch on cloth, close and quiet"
     }
    },
-   "fit": 4
+   "fit": -0.5
   },
   {
    "t": 391.09,
@@ -1516,6 +1529,19 @@
    "ko": "장면 전환 휙"
   },
   {
+   "t": 519.3,
+   "len": 6.5,
+   "kind": "act",
+   "p": "m",
+   "what": "JER jerusalem-weep3d: the crowd on the road toward the city cheer the King far off (#227: Luke 19:37–38 — they praised God with a loud voice; John 12:13 palm branches)",
+   "sound": {
+    "file": "motion/films/kingdom/sound/audio/R30.mp3",
+    "len": 6.5,
+    "why": "#227 관리자 2026-12-11 「사람들이 예수님 맞이할 때 환호 같은 효과음」 — 멀리서 들리는 환호, 「우셨습니다」 앞에서 잦아듦"
+   },
+   "fit": 9.7
+  },
+  {
    "t": 525.3,
    "len": 1.6,
    "kind": "act",
@@ -1528,7 +1554,7 @@
      "prompt": "The last two slow footsteps of a man coming to a stop on a stone path on a hillside: sandals on stone, while other footsteps pass on"
     }
    },
-   "fit": 5.4
+   "fit": 9.4
   },
   {
    "t": 527.5,
@@ -1556,16 +1582,14 @@
   },
   {
    "t": 541.1,
-   "len": 1.6,
+   "len": 5.5,
    "kind": "act",
    "p": "m",
    "what": "JER jerusalem-weep3d: in the same frame the city falls to ruin — the sun goes out, the Temple a heap, the walls broken (a deep collapse, rumble)",
    "sound": {
-    "new": {
-     "id": "I03",
-     "dur": 3,
-     "prompt": "A distant ancient stone city collapsing all at once: a deep low rumble of falling walls and great stone blocks, dust rolling outward, heavy and dark, then settling, no music"
-    }
+    "file": "motion/films/kingdom/sound/audio/R29.mp3",
+    "len": 5.5,
+    "why": "#226 관리자 2026-12-11 「성벽 무너지는 거 그때 무너지는 효과음」 — I03 1.6 s가 안 들림 → R29 b 5.5 s(무너짐 1.5 s + 긴 울림·불)"
    }
   },
   {
@@ -1629,7 +1653,7 @@
    "sound": {
     "file": "motion/films/christ/sound/audio/S41.mp3"
    },
-   "fit": 7.8
+   "fit": 9.4
   },
   {
    "t": 577.6,
@@ -1680,7 +1704,7 @@
     "len": 1.25,
     "soft": 1
    },
-   "fit": 2.2
+   "fit": 0.6
   },
   {
    "t": 610.72,
@@ -1706,7 +1730,7 @@
      "was": "C04>H04"
     }
    },
-   "fit": 1
+   "fit": 2.2
   },
   {
    "t": 625.67,
@@ -1775,7 +1799,7 @@
    "sound": {
     "file": "motion/films/messiah/sound/audio/X9.mp3"
    },
-   "fit": 5.7
+   "fit": 8.5
   },
   {
    "t": 645.4,
@@ -1800,7 +1824,7 @@
    "sound": {
     "file": "motion/films/kingdom/sound/audio/K210.mp3"
    },
-   "fit": 3.4
+   "fit": 7.4
   },
   {
    "t": 650.4,
@@ -1849,7 +1873,8 @@
       "prompt": "Guards lowering their burning torches and walking out of a stone courtyard at night: torch flames fluttering and a few footsteps on stone fading"
      }
     }
-   }
+   },
+   "fit": -8
   },
   {
    "t": 661.75,
@@ -1945,7 +1970,7 @@
    "sound": {
     "file": "motion/films/kingdom/sound/takes-sfx/N18-b.mp3"
    },
-   "fit": 1.2
+   "fit": 5.2
   },
   {
    "t": 679.4,
@@ -2019,7 +2044,7 @@
      "prompt": "A Roman governor slowly moving his hand in a heavy wool toga in a silent stone hall at night: a slow rich fabric rustle of the sleeve, a brazier crackling faintly far off"
     }
    },
-   "fit": 3.3
+   "fit": 3.6
   },
   {
    "t": 704.51,
@@ -2053,7 +2078,7 @@
      "prompt": "A Roman governor slowly moving his hand in a heavy wool toga in a silent stone hall at night: a slow rich fabric rustle of the sleeve, a brazier crackling faintly far off"
     }
    },
-   "fit": 6.3
+   "fit": 9.5
   },
   {
    "t": 711,
@@ -2198,7 +2223,8 @@
     "lead": 0.6,
     "len": 1.25,
     "soft": 1
-   }
+   },
+   "fit": -0.9
   },
   {
    "t": 785.85,
@@ -2218,7 +2244,7 @@
    "kind": "gold",
    "p": "n",
    "what": "gold word 「위로부터 아래까지」 of Q14a",
-   "fit": 12,
+   "fit": 11.7,
    "ko": "금빛 글자 반짝임"
   },
   {
@@ -2234,7 +2260,7 @@
      "prompt": "One quiet step through a torn heavy curtain onto a stone temple floor: a sandal on stone, heavy cloth brushing aside, then a soft warm swell of light"
     }
    },
-   "fit": 9.8
+   "fit": 9.2
   },
   {
    "t": 847.9,
@@ -2342,7 +2368,7 @@
     "file": "motion/films/kingdom/sound/audio/P02.mp3",
     "len": 4.3
    },
-   "fit": 4.5
+   "fit": 12
   },
   {
    "t": 893.5,
@@ -2402,7 +2428,8 @@
      "dur": 7.5,
      "prompt": "A thick wet rope under heavy load giving a deep low wooden groan but holding, as a small wooden boat is dragged sideways through the water, bow wash rushing and building, strong, not squeaky"
     }
-   }
+   },
+   "fit": 3.3
   },
   {
    "t": 910.75,
@@ -2457,7 +2484,8 @@
    "sound": {
     "mute": "#205 작은 몸 소리"
    },
-   "ko": "겉옷 여밈 — 옷 스침"
+   "ko": "겉옷 여밈 — 옷 스침",
+   "fit": 3.4
   },
   {
    "t": 917.93,
@@ -2551,7 +2579,7 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「너는 돌이킨 후에」 of Q132",
-   "fit": 7.3,
+   "fit": 6.6,
    "ko": "금빛 글자 반짝임"
   },
   {
@@ -2638,7 +2666,7 @@
    },
    "ko": "제자들이 그분께 돌아섬",
    "note": "#214 E04 → R19 (pick이 REMAKE — 두 테이크 모두 CLAP 의심; ElevenLabs 바로) · R19 → R23: R19 두 테이크 −49·−51 LUFS(거의 무음) — soft 뺌",
-   "fit": 6.2
+   "fit": 10.2
   },
   {
    "t": 1022.5,
@@ -2741,7 +2769,7 @@
      "prompt": "A man straightening up slowly from a bow in a linen robe outdoors: a soft cloth rustle and a breath in"
     }
    },
-   "fit": 6.9
+   "fit": 10
   },
   {
    "t": 1043.69,
@@ -2771,7 +2799,7 @@
      "prompt": "A preacher raising his arms in a linen robe in the open air above a large quiet crowd: sleeves rustling, the hush of many people far below"
     }
    },
-   "fit": 1.3
+   "fit": 4.4
   },
   {
    "t": 1048.7,
@@ -2797,7 +2825,7 @@
    "sound": {
     "file": "motion/films/kingdom/sound/audio/K317.mp3"
    },
-   "fit": 2.5
+   "fit": 8.9
   },
   {
    "t": 1056.2,
@@ -2847,7 +2875,7 @@
     "file": "motion/pilot/audio/kingdom__s3.mp3",
     "len": 4.9
    },
-   "fit": 3.6
+   "fit": 5
   },
   {
    "t": 1070.03,
@@ -2887,7 +2915,7 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3.6,
+   "fit": 3,
    "ko": "장면 전환 휙"
   },
   {
@@ -2920,7 +2948,7 @@
    },
    "ko": "빵 건넴 — 손에 빵 스침",
    "note": "#213 H03 → R18 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
-   "fit": 11.6
+   "fit": 10
   },
   {
    "t": 1092.5,
@@ -2985,7 +3013,7 @@
      "was": "E05"
     }
    },
-   "fit": -5.1
+   "fit": -6.5
   },
   {
    "t": 1102.74,
@@ -3084,7 +3112,8 @@
    "len": 24.3,
    "kind": "end",
    "p": "n",
-   "what": "end E1 «영상 속 주요 말씀 · 마가복음 1장 · 누가복음 »"
+   "what": "end E1 «영상 속 주요 말씀 · 마가복음 1장 · 누가복음 »",
+   "fit": -4
   },
   {
    "t": 1177.6,
@@ -6535,7 +6564,7 @@
     "fin": 0.8,
     "fout": 0.4
    },
-   "fit": -1.3
+   "fit": -8
   },
   {
    "id": "P09",

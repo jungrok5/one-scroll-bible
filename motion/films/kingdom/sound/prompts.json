@@ -6648,6 +6648,46 @@
    "name": "R26"
   },
   {
+   "use": "toolu_01349XxpkVckWQTBmSSvrEa8",
+   "time": "2026-12-10T13:16:49.187Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R27",
+   "prompt": "A wooden chair pushed back across a wooden floor as a man stands up from a table, one short smooth slide of the wooden chair legs on the floorboards, about one second, close, quiet room",
+   "params": {
+    "duration_seconds": 2,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "JCeX99uxqR7gXSVlPTB9",
+   "sessions": [
+    "NreWfEF5xwcIWKVKIUVx",
+    "mC9aubRUr0DKGjp0ZvN3"
+   ]
+  },
+  {
+   "use": "toolu_019zTLzkPvBxbM2DVCeVkGGp",
+   "time": "2026-12-10T13:16:57.100Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R28",
+   "prompt": "A heavy wooden stool sliding back on a packed earth floor as someone rises from a low table, one soft dry wooden scrape, close, quiet room",
+   "params": {
+    "duration_seconds": 2,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "3vM8zlB9d6cTLJ1vSrl8",
+   "sessions": [
+    "GAm1UxwqyaXo8yAmb91e",
+    "Z2NOpax9HVbQVWWLI0hH"
+   ]
+  },
+  {
    "use": "",
    "time": "2026-12-10T13:17:00.000Z",
    "flow": "ZZzcz1sZv7wDwYT49sj2",
@@ -7653,6 +7693,46 @@
     "Ergg2UNx2QEf1yKoNcsJ"
    ],
    "name": "v4 W5a-a"
+  },
+  {
+   "use": "toolu_016ebQAtWD57sCajGws2R2g7",
+   "time": "2026-12-10T22:42:29.925Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R29",
+   "prompt": "A great ancient stone city falling to ruin seen from a hill: massive stone walls cracking and crashing down, huge temple blocks tumbling and smashing, a long deep rolling rumble with debris raining down, then fire crackling in the dust as it settles, powerful but heard from a distance, no music",
+   "params": {
+    "duration_seconds": 6,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "05p1QLF1ojxYMdTEwWmx",
+   "sessions": [
+    "7dgkv0g4gGNaXeeBykvu",
+    "iwFW2a9biCQ45QbHnTX6"
+   ]
+  },
+  {
+   "use": "toolu_01McpoEaY6GMvAd3AofEgwLy",
+   "time": "2026-12-10T22:42:32.618Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R30",
+   "prompt": "A large joyful crowd far away across a desert valley welcoming a king: distant cheering and wordless jubilant shouts rising and falling, ululation, clapping, branches rustling as they are waved, heard from far off in open air, no clear words, gradually fading away at the end",
+   "params": {
+    "duration_seconds": 7,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "",
+   "node": "CaKEbJpEdWZrvgWexfLS",
+   "sessions": [
+    "O0kbqMVmG1YdIBKtWlk1",
+    "fpkPo3AdX9s2dhTyoLDM"
+   ]
   }
  ],
  "title": "「kingdom」",

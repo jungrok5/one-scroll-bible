@@ -3,7 +3,7 @@
  "dur": 1198,
  "ori": "h",
  "read": "page",
- "made": "2026-12-09T14:23",
+ "made": "2026-12-10T22:40",
  "cover": 0.91,
  "cover_of": "must",
  "need": 537,
@@ -18,9 +18,9 @@
   "light",
   "title"
  ],
- "spot": 364,
- "must": 131,
- "bed": 241,
+ "spot": 365,
+ "must": 132,
+ "bed": 240,
  "ranked": true,
  "spot_rule": {
   "spot_kinds": [
@@ -38,7 +38,7 @@
  },
  "per_min": {
   "need": 26.9,
-  "spot": 18.2,
+  "spot": 18.3,
   "must": 6.6,
   "all": 56.2
  },
@@ -110,9 +110,9 @@
    "from": 247.9,
    "to": 379.1,
    "need": 68,
-   "spot": 47,
-   "must": 16,
-   "bed": 28,
+   "spot": 48,
+   "must": 17,
+   "bed": 27,
    "all": 114,
    "kinds": {
     "cut": 4,
@@ -127,8 +127,8 @@
     "gold": 3
    },
    "per_min": 31.1,
-   "spot_per_min": 21.5,
-   "must_per_min": 7.3
+   "spot_per_min": 22,
+   "must_per_min": 7.8
   },
   "4": {
    "from": 379.1,
@@ -3645,7 +3645,7 @@
   },
   {
    "t": 276.7,
-   "len": 0.1,
+   "len": 0.07,
    "kind": "act",
    "what": "P3A crowd-evening3d: he steps away from them (solemn steps)",
    "src": "module",
@@ -3658,7 +3658,7 @@
    "part": 3
   },
   {
-   "t": 276.8,
+   "t": 276.77,
    "len": 0,
    "kind": "beat",
    "what": "P3A crowd-evening3d.beats.q4b",
@@ -3670,8 +3670,8 @@
    "part": 3
   },
   {
-   "t": 276.8,
-   "len": 3.1,
+   "t": 276.77,
+   "len": 2.15,
    "kind": "act",
    "what": "P3A crowd-evening3d: he climbs the last of the hill against the low sun, slow and weighted, slowing to the top (steps on stony grass)",
    "src": "module",
@@ -3679,12 +3679,13 @@
    "sfx": [
     "X041"
    ],
-   "as": "bed",
+   "as": "spot",
+   "priority": "nice",
    "part": 3
   },
   {
-   "t": 277.3,
-   "len": 6.4,
+   "t": 277.12,
+   "len": 5.47,
    "kind": "beat",
    "what": "P3A crowd-evening3d.beats.night — S3 the sun goes under, night comes down",
    "src": "beat",
@@ -3695,8 +3696,8 @@
    "part": 3
   },
   {
-   "t": 277.3,
-   "len": 6.4,
+   "t": 277.12,
+   "len": 5.47,
    "kind": "light",
    "what": "P3A crowd-evening3d: the sun goes under the horizon; night comes down",
    "src": "module",
@@ -3708,8 +3709,8 @@
    "part": 3
   },
   {
-   "t": 279.3,
-   "len": 3.9,
+   "t": 278.5,
+   "len": 2.7,
    "kind": "light",
    "what": "P3A crowd-evening3d: the crowd's fires come up in the field below",
    "src": "module",
@@ -3719,83 +3720,71 @@
    "part": 3
   },
   {
-   "t": 279.6,
-   "len": 4.1,
+   "t": 278.71,
+   "len": 4.64,
    "kind": "beat",
    "what": "P3A crowd-evening3d.beats.dolly — S3 the dolly out from the moment he stops (17 -> 47 m, ≈ 0.15/s in size, then a slow drift",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X042"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 3
   },
   {
-   "t": 279.6,
-   "len": 4.1,
+   "t": 278.71,
+   "len": 4.64,
    "kind": "move",
    "what": "P3A crowd-evening3d: the camera dollies out from him (17 → 47 m)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X042"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "bed",
    "part": 3
   },
   {
-   "t": 279.9,
+   "t": 278.92,
    "len": 0,
    "kind": "beat",
    "what": "P3A crowd-evening3d.beats.top — S3 he reaches the top and stops",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X042"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 3
   },
   {
-   "t": 279.9,
-   "len": 0.6,
+   "t": 278.92,
+   "len": 0.42,
    "kind": "act",
    "what": "P3A crowd-evening3d: he reaches the top and stops",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X042"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 3
   },
   {
-   "t": 280.2,
-   "len": 3.5,
+   "t": 279.13,
+   "len": 3.26,
    "kind": "beat",
    "what": "P3A crowd-evening3d.beats.stars",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X042"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 3
   },
   {
-   "t": 280.2,
-   "len": 3.5,
+   "t": 279.13,
+   "len": 3.26,
    "kind": "light",
    "what": "P3A crowd-evening3d: the stars come out",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X042"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "bed",
    "part": 3
   },
   {
-   "t": 280.7,
+   "t": 279.47,
    "len": 0,
    "kind": "beat",
    "what": "P3A crowd-evening3d.beats.n13",
@@ -3807,30 +3796,36 @@
    "part": 3
   },
   {
-   "t": 281.9,
-   "len": 1.8,
+   "t": 280.3,
+   "len": 2.91,
    "kind": "beat",
    "what": "P3A crowd-evening3d.beats.etch — S3 the engraving is cut into the picture (mountain-dore.js)",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X042",
+    "X043"
+   ],
    "part": 3
   },
   {
-   "t": 281.9,
-   "len": 1.8,
+   "t": 280.3,
+   "len": 2.11,
    "kind": "line",
    "what": "P3A mountain-dore: a burin cuts the engraving line by line into the night picture, top of the plate first, each line across in .9 s (steel on copper)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X042",
+    "X043"
+   ],
    "as": "spot",
    "priority": "nice",
    "part": 3
   },
   {
-   "t": 283.3,
-   "len": 0.4,
+   "t": 281.27,
+   "len": 1.52,
    "kind": "line",
    "what": "P3A mountain-dore: the crossing lines are cut into the deep shadows (finer, quicker strokes)",
    "src": "module",
@@ -3850,7 +3845,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X043"
+    "X044"
    ],
    "as": "spot",
    "priority": "nice",
@@ -3864,7 +3859,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X043"
+    "X044"
    ],
    "part": 3
   },
@@ -3876,7 +3871,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X043"
+    "X044"
    ],
    "as": "bed",
    "part": 3
@@ -3889,10 +3884,10 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X044"
+    "X045"
    ],
    "as": "spot",
-   "priority": "nice",
+   "priority": "must",
    "part": 3
   },
   {
@@ -3903,7 +3898,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X045"
+    "X046"
    ],
    "part": 3
   },
@@ -3915,7 +3910,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X045"
+    "X046"
    ],
    "as": "spot",
    "priority": "nice",
@@ -3929,7 +3924,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X045"
+    "X046"
    ],
    "as": "spot",
    "priority": "nice",
@@ -3943,7 +3938,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X046"
+    "X047"
    ],
    "part": 3
   },
@@ -3955,7 +3950,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X046"
+    "X047"
    ],
    "part": 3
   },
@@ -3967,7 +3962,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X046"
+    "X047"
    ],
    "as": "spot",
    "priority": "must",
@@ -3981,7 +3976,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X046"
+    "X047"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4007,7 +4002,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X047"
+    "X048"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4021,7 +4016,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X047"
+    "X048"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4035,7 +4030,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X048"
+    "X049"
    ],
    "as": "spot",
    "priority": "must",
@@ -4049,8 +4044,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X048",
-    "X049"
+    "X049",
+    "X050"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4128,7 +4123,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X050"
+    "X051"
    ],
    "as": "spot",
    "priority": "must",
@@ -4142,7 +4137,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X051"
+    "X052"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4156,7 +4151,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X051"
+    "X052"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4170,7 +4165,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X052"
+    "X053"
    ],
    "as": "spot",
    "priority": "must",
@@ -4184,7 +4179,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X052"
+    "X053"
    ],
    "as": "bed",
    "part": 3
@@ -4197,7 +4192,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X053"
+    "X054"
    ],
    "part": 3
   },
@@ -4209,7 +4204,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X053"
+    "X054"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4223,7 +4218,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X054"
+    "X055"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4237,7 +4232,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X054"
+    "X055"
    ],
    "as": "spot",
    "priority": "must",
@@ -4251,7 +4246,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X054"
+    "X055"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4265,7 +4260,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X054"
+    "X055"
    ],
    "as": "bed",
    "part": 3
@@ -4312,7 +4307,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X055"
+    "X056"
    ],
    "as": "spot",
    "priority": "must",
@@ -4326,7 +4321,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X055"
+    "X056"
    ],
    "as": "bed",
    "part": 3
@@ -4372,7 +4367,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X056"
+    "X057"
    ],
    "as": "spot",
    "priority": "must",
@@ -4386,7 +4381,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X057"
+    "X058"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4400,7 +4395,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X057"
+    "X058"
    ],
    "part": 3
   },
@@ -4412,7 +4407,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X057"
+    "X058"
    ],
    "part": 3
   },
@@ -4425,7 +4420,7 @@
    "cont": true,
    "covered": true,
    "sfx": [
-    "X057"
+    "X058"
    ],
    "as": "bed",
    "part": 3
@@ -4439,7 +4434,7 @@
    "cont": true,
    "covered": true,
    "sfx": [
-    "X057"
+    "X058"
    ],
    "as": "bed",
    "part": 3
@@ -4484,7 +4479,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X058"
+    "X059"
    ],
    "part": 3
   },
@@ -4496,7 +4491,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X058"
+    "X059"
    ],
    "as": "spot",
    "priority": "must",
@@ -4563,7 +4558,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X059"
+    "X060"
    ],
    "part": 3
   },
@@ -4575,7 +4570,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X059"
+    "X060"
    ],
    "as": "bed",
    "part": 3
@@ -4588,7 +4583,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X059"
+    "X060"
    ],
    "part": 3
   },
@@ -4600,7 +4595,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X059"
+    "X060"
    ],
    "as": "spot",
    "priority": "must",
@@ -4614,7 +4609,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X060"
+    "X061"
    ],
    "part": 3
   },
@@ -4626,7 +4621,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X060"
+    "X061"
    ],
    "part": 3
   },
@@ -4638,7 +4633,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X060"
+    "X061"
    ],
    "part": 3
   },
@@ -4650,7 +4645,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X060"
+    "X061"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4664,7 +4659,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X060"
+    "X061"
    ],
    "as": "bed",
    "part": 3
@@ -4677,7 +4672,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X060"
+    "X061"
    ],
    "as": "bed",
    "part": 3
@@ -4690,7 +4685,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X060"
+    "X061"
    ],
    "part": 3
   },
@@ -4702,7 +4697,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X060"
+    "X061"
    ],
    "as": "bed",
    "part": 3
@@ -4715,7 +4710,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X061"
+    "X062"
    ],
    "as": "spot",
    "priority": "must",
@@ -4729,7 +4724,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X061"
+    "X062"
    ],
    "part": 3
   },
@@ -4741,7 +4736,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X061"
+    "X062"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4765,7 +4760,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X062"
+    "X063"
    ],
    "as": "spot",
    "priority": "must",
@@ -4779,7 +4774,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X062"
+    "X063"
    ],
    "part": 4
   },
@@ -4822,7 +4817,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X063"
+    "X064"
    ],
    "part": 4
   },
@@ -4834,7 +4829,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X063"
+    "X064"
    ],
    "part": 4
   },
@@ -4846,7 +4841,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X063"
+    "X064"
    ],
    "part": 4
   },
@@ -4858,7 +4853,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X063"
+    "X064"
    ],
    "as": "spot",
    "priority": "must",
@@ -4872,7 +4867,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X063"
+    "X064"
    ],
    "part": 4
   },
@@ -4884,7 +4879,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X063"
+    "X064"
    ],
    "part": 4
   },
@@ -4939,7 +4934,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X064"
+    "X065"
    ],
    "part": 4
   },
@@ -4951,7 +4946,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X064"
+    "X065"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4965,8 +4960,8 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X064",
-    "X065"
+    "X065",
+    "X066"
    ],
    "as": "spot",
    "priority": "must",
@@ -4980,7 +4975,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X065"
+    "X066"
    ],
    "part": 4
   },
@@ -4992,7 +4987,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X065"
+    "X066"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5006,7 +5001,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X066"
+    "X067"
    ],
    "part": 4
   },
@@ -5018,7 +5013,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X066"
+    "X067"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5032,7 +5027,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X066"
+    "X067"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5046,7 +5041,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X067"
+    "X068"
    ],
    "part": 4
   },
@@ -5058,7 +5053,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X067"
+    "X068"
    ],
    "part": 4
   },
@@ -5070,7 +5065,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X067"
+    "X068"
    ],
    "as": "bed",
    "part": 4
@@ -5083,7 +5078,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X067"
+    "X068"
    ],
    "part": 4
   },
@@ -5095,7 +5090,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X067"
+    "X068"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5109,7 +5104,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X067"
+    "X068"
    ],
    "part": 4
   },
@@ -5121,7 +5116,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X067"
+    "X068"
    ],
    "part": 4
   },
@@ -5133,7 +5128,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X067"
+    "X068"
    ],
    "as": "spot",
    "priority": "must",
@@ -5157,7 +5152,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X068"
+    "X069"
    ],
    "part": 4
   },
@@ -5169,7 +5164,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X068"
+    "X069"
    ],
    "part": 4
   },
@@ -5181,7 +5176,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X068"
+    "X069"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5195,7 +5190,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X068"
+    "X069"
    ],
    "part": 4
   },
@@ -5207,7 +5202,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X069"
+    "X070"
    ],
    "part": 4
   },
@@ -5219,7 +5214,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X069"
+    "X070"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5233,7 +5228,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X070"
+    "X071"
    ],
    "part": 4
   },
@@ -5245,7 +5240,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X070"
+    "X071"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5259,7 +5254,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X070"
+    "X071"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5273,7 +5268,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X070"
+    "X071"
    ],
    "part": 4
   },
@@ -5285,7 +5280,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X070"
+    "X071"
    ],
    "part": 4
   },
@@ -5297,7 +5292,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X070"
+    "X071"
    ],
    "as": "bed",
    "part": 4
@@ -5310,7 +5305,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X070"
+    "X071"
    ],
    "part": 4
   },
@@ -5322,7 +5317,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X070"
+    "X071"
    ],
    "as": "spot",
    "priority": "must",
@@ -5336,7 +5331,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X070"
+    "X071"
    ],
    "part": 4
   },
@@ -5348,7 +5343,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X070"
+    "X071"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5374,7 +5369,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X071"
+    "X072"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5388,7 +5383,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X071"
+    "X072"
    ],
    "part": 4
   },
@@ -5400,7 +5395,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X071"
+    "X072"
    ],
    "as": "bed",
    "part": 4
@@ -5434,7 +5429,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X072"
+    "X073"
    ],
    "as": "spot",
    "priority": "must",
@@ -5460,7 +5455,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X073"
+    "X074"
    ],
    "part": 4
   },
@@ -5472,7 +5467,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X073"
+    "X074"
    ],
    "part": 4
   },
@@ -5484,7 +5479,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X073"
+    "X074"
    ],
    "part": 4
   },
@@ -5496,7 +5491,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X073"
+    "X074"
    ],
    "as": "spot",
    "priority": "must",
@@ -5510,7 +5505,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X073"
+    "X074"
    ],
    "part": 4
   },
@@ -5522,7 +5517,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X073"
+    "X074"
    ],
    "as": "bed",
    "part": 4
@@ -5555,7 +5550,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X074"
+    "X075"
    ],
    "as": "spot",
    "priority": "must",
@@ -5569,7 +5564,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X074"
+    "X075"
    ],
    "part": 4
   },
@@ -5581,7 +5576,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X074"
+    "X075"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5595,7 +5590,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X074"
+    "X075"
    ],
    "part": 4
   },
@@ -5607,7 +5602,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X074"
+    "X075"
    ],
    "as": "bed",
    "part": 4
@@ -5620,7 +5615,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X074"
+    "X075"
    ],
    "part": 4
   },
@@ -5632,7 +5627,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X074"
+    "X075"
    ],
    "as": "bed",
    "part": 4
@@ -5645,7 +5640,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X075"
+    "X076"
    ],
    "part": 4
   },
@@ -5657,7 +5652,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X075"
+    "X076"
    ],
    "part": 4
   },
@@ -5669,7 +5664,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X075"
+    "X076"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5683,7 +5678,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X075"
+    "X076"
    ],
    "part": 4
   },
@@ -5695,7 +5690,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X076"
+    "X077"
    ],
    "as": "spot",
    "priority": "must",
@@ -5709,7 +5704,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X076"
+    "X077"
    ],
    "part": 4
   },
@@ -5916,7 +5911,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X081"
+    "X082"
    ],
    "part": 4
   },
@@ -5928,7 +5923,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X081"
+    "X082"
    ],
    "as": "bed",
    "part": 4
@@ -5941,7 +5936,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X081"
+    "X082"
    ],
    "part": 4
   },
@@ -5953,7 +5948,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X081"
+    "X082"
    ],
    "part": 4
   },
@@ -5965,7 +5960,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X081"
+    "X082"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5979,7 +5974,7 @@
    "src": "flash",
    "covered": true,
    "sfx": [
-    "X081"
+    "X082"
    ],
    "as": "spot",
    "priority": "nice",
@@ -5993,7 +5988,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X081"
+    "X082"
    ],
    "part": 4
   },
@@ -6005,7 +6000,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X081"
+    "X082"
    ],
    "part": 4
   },
@@ -6017,7 +6012,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X081"
+    "X082"
    ],
    "as": "bed",
    "part": 4
@@ -6237,7 +6232,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X086"
+    "X087"
    ],
    "part": 4
   },
@@ -6249,7 +6244,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X086"
+    "X087"
    ],
    "as": "bed",
    "part": 4
@@ -6262,7 +6257,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X086"
+    "X087"
    ],
    "part": 4
   },
@@ -6317,7 +6312,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X089"
+    "X090"
    ],
    "part": 4
   },
@@ -6329,7 +6324,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X089"
+    "X090"
    ],
    "as": "spot",
    "priority": "must",
@@ -6343,7 +6338,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X089"
+    "X090"
    ],
    "part": 4
   },
@@ -6355,7 +6350,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X089"
+    "X090"
    ],
    "part": 4
   },
@@ -6367,7 +6362,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X089"
+    "X090"
    ],
    "part": 4
   },
@@ -6379,7 +6374,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X089"
+    "X090"
    ],
    "part": 4
   },
@@ -6391,7 +6386,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X089"
+    "X090"
    ],
    "as": "bed",
    "part": 4
@@ -6479,7 +6474,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X090"
+    "X091"
    ],
    "part": 4
   },
@@ -6491,7 +6486,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X090"
+    "X091"
    ],
    "part": 4
   },
@@ -6503,7 +6498,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X090"
+    "X091"
    ],
    "as": "bed",
    "part": 4
@@ -6591,7 +6586,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X093"
+    "X094"
    ],
    "part": 4
   },
@@ -6603,7 +6598,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X093"
+    "X094"
    ],
    "part": 4
   },
@@ -6615,7 +6610,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X093"
+    "X094"
    ],
    "part": 4
   },
@@ -6627,7 +6622,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X093"
+    "X094"
    ],
    "as": "bed",
    "part": 4
@@ -6737,8 +6732,8 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X095",
-    "X096"
+    "X096",
+    "X097"
    ],
    "part": 4
   },
@@ -6750,8 +6745,8 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X095",
-    "X096"
+    "X096",
+    "X097"
    ],
    "part": 4
   },
@@ -6763,8 +6758,8 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X095",
-    "X096"
+    "X096",
+    "X097"
    ],
    "as": "spot",
    "priority": "nice",
@@ -6778,8 +6773,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X095",
-    "X096"
+    "X096",
+    "X097"
    ],
    "as": "spot",
    "priority": "nice",
@@ -6793,8 +6788,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X095",
-    "X096"
+    "X096",
+    "X097"
    ],
    "as": "bed",
    "part": 4
@@ -6807,8 +6802,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X095",
-    "X096"
+    "X096",
+    "X097"
    ],
    "as": "bed",
    "part": 4
@@ -6821,8 +6816,8 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X095",
-    "X096"
+    "X096",
+    "X097"
    ],
    "as": "spot",
    "priority": "must",
@@ -6836,8 +6831,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X095",
-    "X096"
+    "X096",
+    "X097"
    ],
    "as": "bed",
    "part": 4
@@ -6850,7 +6845,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X097"
+    "X098"
    ],
    "as": "spot",
    "priority": "nice",
@@ -6995,7 +6990,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X099"
+    "X100"
    ],
    "part": 4
   },
@@ -7007,7 +7002,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X099"
+    "X100"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7043,7 +7038,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X100"
+    "X101"
    ],
    "part": 4
   },
@@ -7055,7 +7050,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X100"
+    "X101"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7069,7 +7064,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X100"
+    "X101"
    ],
    "part": 4
   },
@@ -7103,7 +7098,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X101"
+    "X102"
    ],
    "as": "bed",
    "part": 4
@@ -7116,7 +7111,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X101"
+    "X102"
    ],
    "part": 4
   },
@@ -7128,7 +7123,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X101"
+    "X102"
    ],
    "as": "bed",
    "part": 4
@@ -7141,7 +7136,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X101"
+    "X102"
    ],
    "as": "bed",
    "part": 4
@@ -7164,8 +7159,8 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X102",
-    "X103"
+    "X103",
+    "X104"
    ],
    "part": 4
   },
@@ -7177,8 +7172,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X102",
-    "X103"
+    "X103",
+    "X104"
    ],
    "as": "spot",
    "priority": "must",
@@ -7192,9 +7187,9 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X102",
     "X103",
-    "X104"
+    "X104",
+    "X105"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7208,8 +7203,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X103",
-    "X104"
+    "X104",
+    "X105"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7267,7 +7262,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X105"
+    "X106"
    ],
    "part": 4
   },
@@ -7279,7 +7274,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X105"
+    "X106"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7293,7 +7288,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X105"
+    "X106"
    ],
    "part": 4
   },
@@ -7305,7 +7300,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X105"
+    "X106"
    ],
    "part": 4
   },
@@ -7317,7 +7312,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X105"
+    "X106"
    ],
    "part": 4
   },
@@ -7329,7 +7324,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X105"
+    "X106"
    ],
    "as": "bed",
    "part": 4
@@ -7342,7 +7337,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X105"
+    "X106"
    ],
    "as": "bed",
    "part": 4
@@ -7355,7 +7350,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X106"
+    "X107"
    ],
    "as": "spot",
    "priority": "must",
@@ -7389,7 +7384,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X107"
+    "X108"
    ],
    "part": 4
   },
@@ -7401,7 +7396,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X107"
+    "X108"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7415,7 +7410,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X107"
+    "X108"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7492,7 +7487,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X108"
+    "X109"
    ],
    "as": "spot",
    "priority": "must",
@@ -7506,7 +7501,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X109"
+    "X110"
    ],
    "part": 4
   },
@@ -7518,7 +7513,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X109"
+    "X110"
    ],
    "part": 4
   },
@@ -7530,7 +7525,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X109"
+    "X110"
    ],
    "part": 4
   },
@@ -7542,7 +7537,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X109"
+    "X110"
    ],
    "as": "spot",
    "priority": "must",
@@ -7556,7 +7551,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X109"
+    "X110"
    ],
    "as": "bed",
    "part": 4
@@ -7579,7 +7574,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X110"
+    "X111"
    ],
    "as": "spot",
    "priority": "must",
@@ -7593,7 +7588,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X111"
+    "X112"
    ],
    "part": 4
   },
@@ -7605,7 +7600,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X111"
+    "X112"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7619,7 +7614,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X111"
+    "X112"
    ],
    "part": 4
   },
@@ -7631,7 +7626,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X111"
+    "X112"
    ],
    "as": "bed",
    "part": 4
@@ -7644,7 +7639,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X112"
+    "X113"
    ],
    "part": 4
   },
@@ -7656,7 +7651,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X112"
+    "X113"
    ],
    "part": 4
   },
@@ -7668,7 +7663,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X112"
+    "X113"
    ],
    "as": "spot",
    "priority": "must",
@@ -7682,7 +7677,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X112"
+    "X113"
    ],
    "as": "bed",
    "part": 4
@@ -7695,7 +7690,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X112"
+    "X113"
    ],
    "as": "bed",
    "part": 4
@@ -7824,7 +7819,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X113"
+    "X114"
    ],
    "as": "bed",
    "part": 4
@@ -7837,7 +7832,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X113"
+    "X114"
    ],
    "part": 4
   },
@@ -7849,7 +7844,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X113"
+    "X114"
    ],
    "as": "spot",
    "priority": "must",
@@ -7863,7 +7858,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X113"
+    "X114"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7947,7 +7942,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X114"
+    "X115"
    ],
    "as": "spot",
    "priority": "nice",
@@ -7961,7 +7956,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X114"
+    "X115"
    ],
    "part": 4
   },
@@ -7973,7 +7968,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X114"
+    "X115"
    ],
    "as": "bed",
    "part": 4
@@ -7986,7 +7981,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X114"
+    "X115"
    ],
    "as": "spot",
    "priority": "must",
@@ -8051,7 +8046,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X115"
+    "X116"
    ],
    "as": "spot",
    "priority": "must",
@@ -8065,7 +8060,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X115"
+    "X116"
    ],
    "part": 5
   },
@@ -8149,7 +8144,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X116"
+    "X117"
    ],
    "as": "spot",
    "priority": "must",
@@ -8193,7 +8188,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X117"
+    "X118"
    ],
    "part": 5
   },
@@ -8205,7 +8200,7 @@
    "src": "flash",
    "covered": true,
    "sfx": [
-    "X117"
+    "X118"
    ],
    "as": "spot",
    "priority": "must",
@@ -8219,7 +8214,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X118"
+    "X119"
    ],
    "part": 5
   },
@@ -8231,7 +8226,7 @@
    "src": "flash",
    "covered": true,
    "sfx": [
-    "X118"
+    "X119"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8245,7 +8240,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X118"
+    "X119"
    ],
    "part": 5
   },
@@ -8257,7 +8252,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X118"
+    "X119"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8293,7 +8288,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X119"
+    "X120"
    ],
    "part": 5
   },
@@ -8306,7 +8301,7 @@
    "priority": "must",
    "covered": true,
    "sfx": [
-    "X119"
+    "X120"
    ],
    "as": "spot",
    "part": 5
@@ -8319,7 +8314,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X119"
+    "X120"
    ],
    "part": 5
   },
@@ -8331,7 +8326,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X119"
+    "X120"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8386,7 +8381,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X120"
+    "X121"
    ],
    "part": 5
   },
@@ -8398,7 +8393,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X120"
+    "X121"
    ],
    "as": "spot",
    "priority": "must",
@@ -8412,7 +8407,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X121"
+    "X122"
    ],
    "part": 5
   },
@@ -8424,7 +8419,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X121"
+    "X122"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8438,7 +8433,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X121"
+    "X122"
    ],
    "part": 5
   },
@@ -8450,7 +8445,7 @@
    "src": "flash",
    "covered": true,
    "sfx": [
-    "X121"
+    "X122"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8464,7 +8459,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X122"
+    "X123"
    ],
    "part": 5
   },
@@ -8476,7 +8471,7 @@
    "src": "flash",
    "covered": true,
    "sfx": [
-    "X122"
+    "X123"
    ],
    "as": "spot",
    "priority": "must",
@@ -8490,7 +8485,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X123"
+    "X124"
    ],
    "part": 5
   },
@@ -8502,7 +8497,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X123"
+    "X124"
    ],
    "as": "spot",
    "priority": "must",
@@ -8516,7 +8511,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X123"
+    "X124"
    ],
    "part": 5
   },
@@ -8528,7 +8523,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X123"
+    "X124"
    ],
    "part": 5
   },
@@ -8540,7 +8535,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X123"
+    "X124"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8554,7 +8549,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X124"
+    "X125"
    ],
    "part": 5
   },
@@ -8566,7 +8561,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X124"
+    "X125"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8580,7 +8575,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X125"
+    "X126"
    ],
    "part": 5
   },
@@ -8592,7 +8587,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X125"
+    "X126"
    ],
    "part": 5
   },
@@ -8604,7 +8599,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X125"
+    "X126"
    ],
    "as": "spot",
    "priority": "must",
@@ -8618,7 +8613,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X125"
+    "X126"
    ],
    "part": 5
   },
@@ -8652,7 +8647,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X126"
+    "X127"
    ],
    "part": 5
   },
@@ -8664,7 +8659,7 @@
    "src": "flash",
    "covered": true,
    "sfx": [
-    "X126"
+    "X127"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8678,7 +8673,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X127",
+    "X128",
     "B2"
    ],
    "part": 5
@@ -8692,7 +8687,7 @@
    "priority": "must",
    "covered": true,
    "sfx": [
-    "X127",
+    "X128",
     "B2"
    ],
    "as": "spot",
@@ -8706,7 +8701,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X128"
+    "X129"
    ],
    "part": 5
   },
@@ -8718,7 +8713,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X128"
+    "X129"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8732,7 +8727,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X128"
+    "X129"
    ],
    "part": 5
   },
@@ -8744,7 +8739,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X128"
+    "X129"
    ],
    "part": 5
   },
@@ -8756,7 +8751,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X128"
+    "X129"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8770,7 +8765,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X128"
+    "X129"
    ],
    "part": 5
   },
@@ -8782,7 +8777,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X128"
+    "X129"
    ],
    "part": 5
   },
@@ -8794,7 +8789,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X128"
+    "X129"
    ],
    "as": "bed",
    "part": 5
@@ -8807,7 +8802,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X128"
+    "X129"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8821,7 +8816,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X129"
+    "X130"
    ],
    "part": 5
   },
@@ -8833,7 +8828,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X129"
+    "X130"
    ],
    "as": "spot",
    "priority": "nice",
@@ -8847,7 +8842,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X129"
+    "X130"
    ],
    "as": "spot",
    "priority": "must",
@@ -8861,7 +8856,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X129"
+    "X130"
    ],
    "as": "bed",
    "part": 5
@@ -8874,7 +8869,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X129"
+    "X130"
    ],
    "part": 5
   },
@@ -8886,7 +8881,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X129"
+    "X130"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9036,7 +9031,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X131"
+    "X132"
    ],
    "part": 5
   },
@@ -9048,7 +9043,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X131"
+    "X132"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9062,7 +9057,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X131"
+    "X132"
    ],
    "part": 5
   },
@@ -9074,7 +9069,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X131"
+    "X132"
    ],
    "as": "spot",
    "priority": "must",
@@ -9088,8 +9083,8 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X131",
-    "X132"
+    "X132",
+    "X133"
    ],
    "part": 5
   },
@@ -9101,8 +9096,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X131",
-    "X132"
+    "X132",
+    "X133"
    ],
    "part": 5
   },
@@ -9114,7 +9109,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X133"
+    "X134"
    ],
    "part": 5
   },
@@ -9126,7 +9121,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X133"
+    "X134"
    ],
    "part": 5
   },
@@ -9138,7 +9133,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X133"
+    "X134"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9152,7 +9147,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X133"
+    "X134"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9166,7 +9161,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X133"
+    "X134"
    ],
    "part": 5
   },
@@ -9178,7 +9173,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X133"
+    "X134"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9236,7 +9231,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X134"
+    "X135"
    ],
    "part": 5
   },
@@ -9248,7 +9243,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X134"
+    "X135"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9262,7 +9257,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X134"
+    "X135"
    ],
    "as": "spot",
    "priority": "must",
@@ -9276,7 +9271,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X135"
+    "X136"
    ],
    "part": 5
   },
@@ -9288,7 +9283,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X135"
+    "X136"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9302,7 +9297,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X135"
+    "X136"
    ],
    "part": 5
   },
@@ -9314,7 +9309,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X135"
+    "X136"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9328,7 +9323,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X135"
+    "X136"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9342,7 +9337,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X135"
+    "X136"
    ],
    "as": "bed",
    "part": 5
@@ -9355,7 +9350,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X135"
+    "X136"
    ],
    "part": 5
   },
@@ -9377,7 +9372,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X136"
+    "X137"
    ],
    "part": 5
   },
@@ -9389,7 +9384,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X136"
+    "X137"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9425,7 +9420,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X137"
+    "X138"
    ],
    "part": 5
   },
@@ -9438,7 +9433,7 @@
    "priority": "must",
    "covered": true,
    "sfx": [
-    "X137"
+    "X138"
    ],
    "as": "spot",
    "part": 5
@@ -9473,7 +9468,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X138"
+    "X139"
    ],
    "part": 5
   },
@@ -9485,7 +9480,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X138"
+    "X139"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9521,7 +9516,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X139"
+    "X140"
    ],
    "part": 5
   },
@@ -9533,7 +9528,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X139"
+    "X140"
    ],
    "as": "spot",
    "priority": "must",
@@ -9547,7 +9542,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X139"
+    "X140"
    ],
    "part": 5
   },
@@ -9559,7 +9554,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X139"
+    "X140"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9573,7 +9568,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X139"
+    "X140"
    ],
    "part": 5
   },
@@ -9585,7 +9580,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X140"
+    "X141"
    ],
    "part": 5
   },
@@ -9598,7 +9593,7 @@
    "as": "bed",
    "covered": true,
    "sfx": [
-    "X140"
+    "X141"
    ],
    "part": 5
   },
@@ -9610,7 +9605,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X140"
+    "X141"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9624,7 +9619,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X140"
+    "X141"
    ],
    "part": 6
   },
@@ -9646,7 +9641,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X141"
+    "X142"
    ],
    "part": 6
   },
@@ -9658,7 +9653,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X141"
+    "X142"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9672,7 +9667,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X141"
+    "X142"
    ],
    "part": 6
   },
@@ -9684,7 +9679,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X141"
+    "X142"
    ],
    "as": "spot",
    "priority": "must",
@@ -9760,7 +9755,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X142"
+    "X143"
    ],
    "part": 6
   },
@@ -9772,7 +9767,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X142"
+    "X143"
    ],
    "as": "bed",
    "part": 6
@@ -9785,7 +9780,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X142"
+    "X143"
    ],
    "as": "spot",
    "priority": "must",
@@ -9799,7 +9794,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X143"
+    "X144"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9813,7 +9808,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X143"
+    "X144"
    ],
    "as": "bed",
    "part": 6
@@ -9826,7 +9821,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X144"
+    "X145"
    ],
    "part": 6
   },
@@ -9838,7 +9833,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X144"
+    "X145"
    ],
    "part": 6
   },
@@ -9850,7 +9845,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X144"
+    "X145"
    ],
    "as": "spot",
    "priority": "must",
@@ -9864,7 +9859,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X145"
+    "X146"
    ],
    "part": 6
   },
@@ -9876,7 +9871,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X145"
+    "X146"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9890,7 +9885,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X145"
+    "X146"
    ],
    "as": "spot",
    "priority": "must",
@@ -9904,7 +9899,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X146"
+    "X147"
    ],
    "part": 6
   },
@@ -9916,7 +9911,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X146"
+    "X147"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9930,7 +9925,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X146"
+    "X147"
    ],
    "part": 6
   },
@@ -9942,7 +9937,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X146"
+    "X147"
    ],
    "as": "spot",
    "priority": "nice",
@@ -9956,7 +9951,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X146"
+    "X147"
    ],
    "part": 6
   },
@@ -10029,7 +10024,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X147"
+    "X148"
    ],
    "part": 6
   },
@@ -10041,7 +10036,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X147"
+    "X148"
    ],
    "as": "spot",
    "priority": "must",
@@ -10168,7 +10163,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X148"
+    "X149"
    ],
    "as": "bed",
    "part": 6
@@ -10181,7 +10176,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X148"
+    "X149"
    ],
    "part": 6
   },
@@ -10193,7 +10188,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X148"
+    "X149"
    ],
    "as": "spot",
    "priority": "must",
@@ -10207,7 +10202,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X149"
+    "X150"
    ],
    "part": 6
   },
@@ -10219,7 +10214,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X149"
+    "X150"
    ],
    "as": "spot",
    "priority": "nice",
@@ -10233,7 +10228,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X150"
+    "X151"
    ],
    "part": 6
   },
@@ -10245,7 +10240,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X150"
+    "X151"
    ],
    "as": "spot",
    "priority": "must",
@@ -10331,7 +10326,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X151"
+    "X152"
    ],
    "part": 6
   },
@@ -10343,7 +10338,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X151"
+    "X152"
    ],
    "as": "spot",
    "priority": "must",
@@ -10357,7 +10352,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X151"
+    "X152"
    ],
    "part": 6
   },
@@ -10369,7 +10364,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X151"
+    "X152"
    ],
    "as": "bed",
    "part": 6
@@ -10402,7 +10397,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X152"
+    "X153"
    ],
    "as": "spot",
    "priority": "nice",
@@ -10416,7 +10411,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X152"
+    "X153"
    ],
    "part": 6
   },
@@ -10428,7 +10423,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X152"
+    "X153"
    ],
    "part": 6
   },
@@ -10440,7 +10435,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X152"
+    "X153"
    ],
    "part": 6
   },
@@ -10452,7 +10447,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X152"
+    "X153"
    ],
    "as": "spot",
    "priority": "must",
@@ -10466,7 +10461,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X153"
+    "X154"
    ],
    "part": 6
   },
@@ -10478,7 +10473,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X153"
+    "X154"
    ],
    "as": "spot",
    "priority": "nice",
@@ -10492,7 +10487,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X154"
+    "X155"
    ],
    "as": "spot",
    "priority": "must",
@@ -10506,7 +10501,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X154"
+    "X155"
    ],
    "part": 6
   },
@@ -10733,7 +10728,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X155"
+    "X156"
    ],
    "as": "spot",
    "priority": "must",
@@ -10759,7 +10754,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X156"
+    "X157"
    ],
    "part": 6
   },
@@ -10771,7 +10766,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X156"
+    "X157"
    ],
    "part": 6
   },
@@ -10783,7 +10778,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X156"
+    "X157"
    ],
    "as": "spot",
    "priority": "must",
@@ -10797,7 +10792,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X156"
+    "X157"
    ],
    "part": 6
   },
@@ -10809,7 +10804,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X156"
+    "X157"
    ],
    "as": "bed",
    "part": 6
@@ -10822,7 +10817,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X157"
+    "X158"
    ],
    "as": "spot",
    "priority": "nice",
@@ -10836,7 +10831,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X157"
+    "X158"
    ],
    "part": 6
   },
@@ -10848,7 +10843,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X157"
+    "X158"
    ],
    "part": 6
   },
@@ -10904,7 +10899,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X158"
+    "X159"
    ],
    "part": 6
   },
@@ -10916,7 +10911,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X158"
+    "X159"
    ],
    "part": 6
   },
@@ -10928,7 +10923,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X158"
+    "X159"
    ],
    "as": "spot",
    "priority": "must",
@@ -10942,7 +10937,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X158"
+    "X159"
    ],
    "part": 6
   },
@@ -10954,7 +10949,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X158"
+    "X159"
    ],
    "as": "bed",
    "part": 6
@@ -10967,7 +10962,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X158"
+    "X159"
    ],
    "part": 6
   },
@@ -10979,7 +10974,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X158"
+    "X159"
    ],
    "part": 6
   },
@@ -10991,7 +10986,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X158"
+    "X159"
    ],
    "as": "bed",
    "part": 6
@@ -11004,7 +10999,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X158"
+    "X159"
    ],
    "part": 6
   },
@@ -11090,7 +11085,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X159",
+    "X160",
     "B6"
    ],
    "as": "spot",
@@ -11105,7 +11100,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X159"
+    "X160"
    ],
    "part": 6
   },
@@ -11117,7 +11112,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X159"
+    "X160"
    ],
    "as": "bed",
    "part": 6
@@ -11130,7 +11125,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X159"
+    "X160"
    ],
    "as": "bed",
    "part": 6
@@ -11143,7 +11138,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X159"
+    "X160"
    ],
    "part": 6
   },
@@ -11155,7 +11150,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X159"
+    "X160"
    ],
    "as": "bed",
    "part": 6
@@ -11168,7 +11163,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X159"
+    "X160"
    ],
    "part": 6
   },
@@ -11232,7 +11227,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X160"
+    "X161"
    ],
    "as": "spot",
    "priority": "must",
@@ -11411,7 +11406,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X161"
+    "X162"
    ],
    "as": "spot",
    "priority": "nice",
@@ -11425,7 +11420,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X161"
+    "X162"
    ],
    "part": 7
   },
@@ -11437,7 +11432,7 @@
    "src": "manual",
    "covered": true,
    "sfx": [
-    "X161"
+    "X162"
    ],
    "as": "spot",
    "priority": "must",
@@ -11461,7 +11456,7 @@
    "src": "manual",
    "covered": true,
    "sfx": [
-    "X162"
+    "X163"
    ],
    "as": "spot",
    "priority": "must",
@@ -11517,7 +11512,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X163"
+    "X164"
    ],
    "as": "spot",
    "priority": "must",
@@ -11531,7 +11526,7 @@
    "src": "manual",
    "covered": true,
    "sfx": [
-    "X164"
+    "X165"
    ],
    "as": "spot",
    "priority": "must",
@@ -11619,7 +11614,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X165"
+    "X166"
    ],
    "part": 7
   },
@@ -11631,7 +11626,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X165"
+    "X166"
    ],
    "as": "spot",
    "priority": "nice",
@@ -11645,7 +11640,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X165"
+    "X166"
    ],
    "part": 7
   },
@@ -11657,7 +11652,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X165"
+    "X166"
    ],
    "as": "spot",
    "priority": "must",
@@ -11671,7 +11666,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X165"
+    "X166"
    ],
    "part": 7
   },
@@ -11683,7 +11678,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X167"
+    "X168"
    ],
    "as": "spot",
    "priority": "must",
@@ -11697,7 +11692,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X167"
+    "X168"
    ],
    "part": 7
   },
@@ -11709,7 +11704,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X167"
+    "X168"
    ],
    "as": "bed",
    "part": 7
@@ -11722,7 +11717,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X167"
+    "X168"
    ],
    "as": "bed",
    "part": 7
@@ -11735,7 +11730,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X168"
+    "X169"
    ],
    "part": 7
   },
@@ -11747,7 +11742,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X168"
+    "X169"
    ],
    "part": 7
   },
@@ -11759,7 +11754,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X168"
+    "X169"
    ],
    "part": 7
   },
@@ -11771,7 +11766,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X168"
+    "X169"
    ],
    "as": "bed",
    "part": 7
@@ -11784,7 +11779,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X168"
+    "X169"
    ],
    "as": "bed",
    "part": 7
@@ -11797,7 +11792,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X169"
+    "X170"
    ],
    "part": 7
   },
@@ -11809,7 +11804,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X169"
+    "X170"
    ],
    "part": 7
   },
@@ -11821,7 +11816,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X169"
+    "X170"
    ],
    "part": 7
   },
@@ -11833,7 +11828,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X169"
+    "X170"
    ],
    "as": "bed",
    "part": 7
@@ -11846,7 +11841,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X170"
+    "X171"
    ],
    "part": 7
   },
@@ -11858,7 +11853,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X170"
+    "X171"
    ],
    "part": 7
   },
@@ -11870,7 +11865,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X170"
+    "X171"
    ],
    "part": 7
   },
@@ -11882,7 +11877,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X170"
+    "X171"
    ],
    "as": "bed",
    "part": 7
@@ -11907,8 +11902,8 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X171",
-    "X172"
+    "X172",
+    "X173"
    ],
    "part": 7
   },
@@ -11920,8 +11915,8 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X171",
-    "X172"
+    "X172",
+    "X173"
    ],
    "part": 7
   },
@@ -11933,8 +11928,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X171",
-    "X172"
+    "X172",
+    "X173"
    ],
    "as": "spot",
    "priority": "must",
@@ -11948,8 +11943,8 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X171",
-    "X172"
+    "X172",
+    "X173"
    ],
    "part": 7
   },
@@ -11961,8 +11956,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X171",
-    "X172"
+    "X172",
+    "X173"
    ],
    "as": "bed",
    "part": 7
@@ -11975,8 +11970,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X171",
-    "X172"
+    "X172",
+    "X173"
    ],
    "as": "bed",
    "part": 7
@@ -11989,7 +11984,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X173"
+    "X174"
    ],
    "as": "spot",
    "priority": "nice",
@@ -12003,7 +11998,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X174"
+    "X175"
    ],
    "as": "spot",
    "priority": "nice",
@@ -12017,7 +12012,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X175"
+    "X176"
    ],
    "as": "spot",
    "priority": "nice",
@@ -12031,7 +12026,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X175"
+    "X176"
    ],
    "part": 7
   },
@@ -12043,7 +12038,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X175"
+    "X176"
    ],
    "part": 7
   },
@@ -12055,7 +12050,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X175"
+    "X176"
    ],
    "as": "spot",
    "priority": "must",
@@ -12091,8 +12086,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X177",
-    "X178"
+    "X178",
+    "X179"
    ],
    "as": "spot",
    "priority": "nice",
@@ -12106,8 +12101,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X177",
-    "X178"
+    "X178",
+    "X179"
    ],
    "as": "bed",
    "part": 7
@@ -12120,7 +12115,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X179"
+    "X180"
    ],
    "part": 7
   },
@@ -12132,7 +12127,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X179"
+    "X180"
    ],
    "part": 7
   },
@@ -12144,7 +12139,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X179"
+    "X180"
    ],
    "part": 7
   },
@@ -12156,7 +12151,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X179"
+    "X180"
    ],
    "as": "bed",
    "part": 7
@@ -12169,7 +12164,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X179"
+    "X180"
    ],
    "part": 7
   },
@@ -12295,7 +12290,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X181"
+    "X182"
    ],
    "as": "spot",
    "priority": "must",
@@ -12351,7 +12346,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X182"
+    "X183"
    ],
    "as": "spot",
    "priority": "must",
@@ -12376,7 +12371,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X183"
+    "X184"
    ],
    "part": 7
   },
@@ -12388,7 +12383,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X183"
+    "X184"
    ],
    "as": "spot",
    "priority": "must",
@@ -12464,7 +12459,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X184"
+    "X185"
    ],
    "part": 7
   },
@@ -12476,7 +12471,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X184"
+    "X185"
    ],
    "as": "spot",
    "priority": "must",
@@ -12490,7 +12485,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X185"
+    "X186"
    ],
    "as": "spot",
    "priority": "must",
@@ -12504,7 +12499,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X185"
+    "X186"
    ],
    "part": 8
   },
@@ -12516,7 +12511,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X185"
+    "X186"
    ],
    "part": 8
   },
@@ -12559,7 +12554,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X186"
+    "X187"
    ],
    "part": 8
   },
@@ -12571,7 +12566,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X186"
+    "X187"
    ],
    "as": "spot",
    "priority": "nice",
@@ -12585,7 +12580,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X186"
+    "X187"
    ],
    "part": 8
   },
@@ -12597,7 +12592,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X186"
+    "X187"
    ],
    "as": "spot",
    "priority": "must",
@@ -12653,7 +12648,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X187"
+    "X188"
    ],
    "as": "spot",
    "priority": "must",
@@ -12667,7 +12662,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X188"
+    "X189"
    ],
    "part": 8
   },
@@ -12679,7 +12674,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X188"
+    "X189"
    ],
    "as": "spot",
    "priority": "nice",
@@ -12744,7 +12739,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X189"
+    "X190"
    ],
    "part": 8
   },
@@ -12756,7 +12751,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X189"
+    "X190"
    ],
    "part": 8
   },
@@ -12768,7 +12763,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X189"
+    "X190"
    ],
    "as": "bed",
    "part": 8
@@ -12781,7 +12776,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X189"
+    "X190"
    ],
    "as": "spot",
    "priority": "nice",
@@ -12795,7 +12790,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X189"
+    "X190"
    ],
    "part": 8
   },
@@ -12807,7 +12802,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X189"
+    "X190"
    ],
    "as": "spot",
    "priority": "must",
@@ -12821,7 +12816,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X189"
+    "X190"
    ],
    "part": 8
   },
@@ -12833,7 +12828,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X190"
+    "X191"
    ],
    "part": 8
   },
@@ -12845,7 +12840,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X190"
+    "X191"
    ],
    "part": 8
   },
@@ -12857,7 +12852,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X190"
+    "X191"
    ],
    "part": 8
   },
@@ -12869,7 +12864,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X190"
+    "X191"
    ],
    "as": "bed",
    "part": 8
@@ -12882,7 +12877,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X190"
+    "X191"
    ],
    "part": 8
   },
@@ -12894,7 +12889,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X190"
+    "X191"
    ],
    "as": "spot",
    "priority": "nice",
@@ -12908,7 +12903,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X190"
+    "X191"
    ],
    "part": 8
   },
@@ -12920,7 +12915,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X190"
+    "X191"
    ],
    "as": "spot",
    "priority": "must",
@@ -12934,7 +12929,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X190"
+    "X191"
    ],
    "part": 8
   },
@@ -12946,7 +12941,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X190"
+    "X191"
    ],
    "as": "spot",
    "priority": "nice",
@@ -12960,7 +12955,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X190"
+    "X191"
    ],
    "as": "bed",
    "part": 8
@@ -12973,7 +12968,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X190"
+    "X191"
    ],
    "part": 8
   },
@@ -12985,7 +12980,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X190"
+    "X191"
    ],
    "as": "bed",
    "part": 8
@@ -13019,7 +13014,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X191"
+    "X192"
    ],
    "part": 8
   },
@@ -13031,7 +13026,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X191"
+    "X192"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13045,7 +13040,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X191"
+    "X192"
    ],
    "part": 8
   },
@@ -13057,7 +13052,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X191"
+    "X192"
    ],
    "as": "bed",
    "part": 8
@@ -13123,7 +13118,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X192"
+    "X193"
    ],
    "part": 8
   },
@@ -13135,7 +13130,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X192"
+    "X193"
    ],
    "as": "spot",
    "priority": "must",
@@ -13171,7 +13166,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X193"
+    "X194"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13185,7 +13180,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X193"
+    "X194"
    ],
    "part": 8
   },
@@ -13197,7 +13192,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X193"
+    "X194"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13211,7 +13206,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X193"
+    "X194"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13225,7 +13220,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X193"
+    "X194"
    ],
    "as": "bed",
    "part": 8
@@ -13238,7 +13233,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X193"
+    "X194"
    ],
    "as": "bed",
    "part": 8
@@ -13251,7 +13246,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X194"
+    "X195"
    ],
    "as": "spot",
    "priority": "must",
@@ -13265,7 +13260,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X195"
+    "X196"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13279,7 +13274,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X195"
+    "X196"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13293,7 +13288,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X195"
+    "X196"
    ],
    "part": 8
   },
@@ -13305,7 +13300,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X196"
+    "X197"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13319,7 +13314,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X196"
+    "X197"
    ],
    "part": 8
   },
@@ -13331,7 +13326,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X196"
+    "X197"
    ],
    "part": 8
   },
@@ -13343,7 +13338,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X196"
+    "X197"
    ],
    "part": 8
   },
@@ -13355,7 +13350,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X196"
+    "X197"
    ],
    "as": "bed",
    "part": 8
@@ -13368,7 +13363,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X196"
+    "X197"
    ],
    "as": "bed",
    "part": 8
@@ -13381,7 +13376,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X196"
+    "X197"
    ],
    "part": 8
   },
@@ -13393,7 +13388,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X197"
+    "X198"
    ],
    "part": 8
   },
@@ -13405,7 +13400,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X197"
+    "X198"
    ],
    "as": "spot",
    "priority": "must",
@@ -13419,7 +13414,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X197"
+    "X198"
    ],
    "part": 8
   },
@@ -13431,7 +13426,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X197"
+    "X198"
    ],
    "as": "bed",
    "part": 8
@@ -13488,7 +13483,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X198"
+    "X199"
    ],
    "as": "bed",
    "part": 8
@@ -13501,7 +13496,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X198"
+    "X199"
    ],
    "part": 8
   },
@@ -13513,7 +13508,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X198"
+    "X199"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13527,7 +13522,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X199"
+    "X200"
    ],
    "part": 8
   },
@@ -13539,7 +13534,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X199"
+    "X200"
    ],
    "as": "spot",
    "priority": "must",
@@ -13553,7 +13548,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X200"
+    "X201"
    ],
    "part": 8
   },
@@ -13565,7 +13560,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X200"
+    "X201"
    ],
    "part": 8
   },
@@ -13577,7 +13572,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X200"
+    "X201"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13591,7 +13586,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X200"
+    "X201"
    ],
    "as": "bed",
    "part": 8
@@ -13635,7 +13630,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X201"
+    "X202"
    ],
    "part": 8
   },
@@ -13647,7 +13642,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X201"
+    "X202"
    ],
    "as": "spot",
    "priority": "must",
@@ -13661,7 +13656,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X201"
+    "X202"
    ],
    "as": "bed",
    "part": 8
@@ -13674,7 +13669,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X202"
+    "X203"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13688,7 +13683,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X202"
+    "X203"
    ],
    "part": 8
   },
@@ -13700,7 +13695,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X202"
+    "X203"
    ],
    "as": "bed",
    "part": 8
@@ -13713,7 +13708,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X202"
+    "X203"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13751,7 +13746,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X203"
+    "X204"
    ],
    "as": "spot",
    "priority": "must",
@@ -13765,7 +13760,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X203"
+    "X204"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13791,7 +13786,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X204"
+    "X205"
    ],
    "part": 8
   },
@@ -13803,7 +13798,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X204"
+    "X205"
    ],
    "as": "spot",
    "priority": "must",
@@ -13817,7 +13812,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X204"
+    "X205"
    ],
    "part": 8
   },
@@ -13853,7 +13848,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X205"
+    "X206"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13867,7 +13862,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X205"
+    "X206"
    ],
    "as": "bed",
    "part": 8
@@ -13880,7 +13875,7 @@
    "src": "flash",
    "covered": true,
    "sfx": [
-    "X205"
+    "X206"
    ],
    "as": "spot",
    "priority": "nice",
@@ -13894,7 +13889,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X206"
+    "X207"
    ],
    "part": 8
   },
@@ -13906,7 +13901,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X206"
+    "X207"
    ],
    "part": 8
   },
@@ -13918,7 +13913,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X206"
+    "X207"
    ],
    "as": "spot",
    "priority": "must",
@@ -13932,7 +13927,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X206"
+    "X207"
    ],
    "as": "bed",
    "part": 8
@@ -13945,7 +13940,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X206"
+    "X207"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14016,7 +14011,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X207"
+    "X208"
    ],
    "part": 8
   },
@@ -14028,7 +14023,7 @@
    "src": "clip",
    "covered": true,
    "sfx": [
-    "X207"
+    "X208"
    ],
    "as": "spot",
    "priority": "must",
@@ -14042,7 +14037,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X207"
+    "X208"
    ],
    "part": 8
   },
@@ -14054,7 +14049,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X207"
+    "X208"
    ],
    "part": 8
   },
@@ -14067,7 +14062,7 @@
    "cont": true,
    "covered": true,
    "sfx": [
-    "X207"
+    "X208"
    ],
    "as": "bed",
    "part": 8
@@ -14081,7 +14076,7 @@
    "cont": true,
    "covered": true,
    "sfx": [
-    "X207"
+    "X208"
    ],
    "as": "bed",
    "part": 8
@@ -14139,7 +14134,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X208"
+    "X209"
    ],
    "as": "spot",
    "priority": "must",
@@ -14228,7 +14223,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X209"
+    "X210"
    ],
    "as": "bed",
    "part": 8
@@ -14241,7 +14236,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X210"
+    "X211"
    ],
    "as": "spot",
    "priority": "must",
@@ -14255,7 +14250,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X210"
+    "X211"
    ],
    "part": 8
   },
@@ -14267,7 +14262,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X210"
+    "X211"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14281,7 +14276,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X211"
+    "X212"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14295,7 +14290,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X211"
+    "X212"
    ],
    "part": 8
   },
@@ -14307,7 +14302,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X211"
+    "X212"
    ],
    "part": 8
   },
@@ -14319,7 +14314,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X211"
+    "X212"
    ],
    "part": 8
   },
@@ -14331,7 +14326,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X211"
+    "X212"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14345,7 +14340,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X211"
+    "X212"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14359,7 +14354,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X212"
+    "X213"
    ],
    "as": "spot",
    "priority": "must",
@@ -14373,7 +14368,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X212"
+    "X213"
    ],
    "part": 8
   },
@@ -14385,7 +14380,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X212"
+    "X213"
    ],
    "as": "bed",
    "part": 8
@@ -14398,7 +14393,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X212"
+    "X213"
    ],
    "part": 8
   },
@@ -14410,7 +14405,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X212"
+    "X213"
    ],
    "part": 8
   },
@@ -14422,7 +14417,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X212"
+    "X213"
    ],
    "as": "bed",
    "part": 8
@@ -14499,7 +14494,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X213"
+    "X214"
    ],
    "part": 8
   },
@@ -14511,7 +14506,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X213"
+    "X214"
    ],
    "part": 8
   },
@@ -14523,7 +14518,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X213"
+    "X214"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14537,7 +14532,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X213"
+    "X214"
    ],
    "as": "bed",
    "part": 8
@@ -14550,8 +14545,8 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X213",
-    "X214"
+    "X214",
+    "X215"
    ],
    "part": 8
   },
@@ -14563,8 +14558,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X213",
-    "X214"
+    "X214",
+    "X215"
    ],
    "as": "bed",
    "part": 8
@@ -14577,7 +14572,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X214"
+    "X215"
    ],
    "as": "spot",
    "priority": "must",
@@ -14613,7 +14608,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X215"
+    "X216"
    ],
    "part": 8
   },
@@ -14625,7 +14620,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X215"
+    "X216"
    ],
    "part": 8
   },
@@ -14637,7 +14632,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X215"
+    "X216"
    ],
    "as": "spot",
    "priority": "must",
@@ -14651,7 +14646,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X216"
+    "X217"
    ],
    "part": 8
   },
@@ -14663,7 +14658,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X216"
+    "X217"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14782,7 +14777,7 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X217"
+    "X218"
    ],
    "as": "spot",
    "priority": "nice",
@@ -14858,7 +14853,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X218"
+    "X219"
    ],
    "part": 8
   },
@@ -14870,7 +14865,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X218"
+    "X219"
    ],
    "as": "spot",
    "priority": "must",
@@ -14908,7 +14903,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X219"
+    "X220"
    ],
    "as": "spot",
    "priority": "must",
@@ -14965,7 +14960,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X220"
+    "X221"
    ],
    "part": 8
   },
@@ -14977,7 +14972,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X220"
+    "X221"
    ],
    "as": "spot",
    "priority": "must",
@@ -15116,7 +15111,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X221"
+    "X222"
    ],
    "part": 8
   },
@@ -15128,7 +15123,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X221"
+    "X222"
    ],
    "part": 8
   },
@@ -15140,7 +15135,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X221"
+    "X222"
    ],
    "part": 8
   },
@@ -15152,7 +15147,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X221"
+    "X222"
    ],
    "as": "bed",
    "part": 8
@@ -15165,7 +15160,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X221"
+    "X222"
    ],
    "as": "spot",
    "priority": "must",
@@ -15179,7 +15174,7 @@
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X221"
+    "X222"
    ],
    "part": 8
   },
@@ -15191,7 +15186,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X221"
+    "X222"
    ],
    "as": "spot",
    "priority": "nice",
@@ -15314,7 +15309,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X223"
+    "X224"
    ],
    "as": "spot",
    "priority": "must",

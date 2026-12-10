@@ -1,0 +1,3199 @@
+{
+ "_about": "「kingdom」 배경음악 = ElevenLabs 영화 음악 계획 v2(2026-12-07 라운드 3: 사운드 감독 + 연출 감독 합의안에 연출 검토 score-talk/3-director-review.md의 must 4·should 14·nit 8 반영, score-talk/2-joint.md). plan-score.json과 같은 틀(cues[].id·at·len·intro_s·draft·prompt·takes·cost) — shorts-music-check.mjs --plan plan-score.v2.json으로 읽힌다. 음악 단위 = 장면(연출 장면 지도 40개, scenes 칸), 큐 경계 = 장면 경계 ∪ 하드 사건(닭 648.17 · 휘장 789.55 · 해돋이 W4 · 하드 컷 276.7·459.8·743.9). 프롬프트는 첫 영상 방식(악기 이름·선법·BPM·그림 비유·at about N s·끝나는 모양·no drums), 공통 머리말 없음. draft = 이미 있는 녹음(PT-A·B·C) 구간, reuse = 이 계획의 다른 큐에서 고른 테이크의 구간(같은 음을 다시 들려주는 유일한 방법 — ElevenLabs는 같은 선율을 다시 못 부른다), layer = 다른 큐 위에 겹침. 생성 전 VARCO Sound 스케치(drafts-on-varco) → 관리자 OK → ElevenLabs.",
+ "model": "eleven_music_v2_5",
+ "rate_credits_per_s": 7.5,
+ "budget": {
+  "date": "2026-12-10",
+  "formula": "cost = gen_len × 2가지 × 7.5크레딧/s (ElevenLabs eleven_music_v2_5 잰 값 2026-12-10), gen_len = len + 4 반올림",
+  "generate_cues": 44,
+  "generate_seconds_in_film": 983.2,
+  "generate_seconds_gen": 1160,
+  "estimate": 17400,
+  "reuse_cues": [
+   "K06r",
+   "K19r",
+   "K20r",
+   "K23e",
+   "W4c",
+   "K29b"
+  ],
+  "pilot_kept": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "B3",
+   "C1",
+   "C2",
+   "C3"
+  ],
+  "dropped": [
+   "W2b",
+   "W4b",
+   "K26e",
+   "W5b"
+  ],
+  "balance_note": "생성 전에 credits.mjs kingdom로 잔액을 잰다(v3 기준 잔액 약 42,800은 2026-12-07 값 — 시범·B2 다시 받기로 줄었음)",
+  "reserve_note": "두 가지가 다 그림과 어긋나는 큐만 다시 받기(paid-generation-economy). 남길 몫 = 추정의 약 10%",
+  "v3_estimate": 38768
+ },
+ "drafts": {
+  "_v4": "PT-A·PT-B·PT-C 녹음은 v4에서 쓰지 않음(주제 선율 없음 #203, 펠트 피아노·첼로 기본 없앰 #202). 파일은 sound/theme/에 남김",
+  "v3": {
+   "PT-A-cello": "부르심의 주제(같은 음이 필요한 여섯 자리): W1 제목 0–20.8 · W2a 통곡 0–8(현이 들어오기 전까지) · K21b 골목 6–12.5 · W4a 해돋이 0–20.8(맺는 음까지) · K28b 우리에게 0–8 · W5a 끝 0–23.4",
+   "PT-B-ney-strings": "새벽 호수의 피리: K01a 영화 첫 소리 0–12 · K22p 바닷가의 누군가 0–8 (같은 녹음 = 운)",
+   "PT-C-piano-strings": "흙벽 방: K02c 58 s 0–8.2 · K29b 1149.7 s 0–10.5 (같은 녹음 = 수미)"
+  }
+ },
+ "motifs": {
+  "_v4": "주제 선율 없음(#203). 대신 장면의 의미를 잇는 「색」과 같은 녹음의 운 몇 개",
+  "peter_voice": "베드로의 악기 = 두둑(선율은 매번 다름): K02d 소개 1:05 · W2a 통곡 11:14 · K21a 「베드로에게」 두 음 14:20 · K21b 이름 불림 14:33 · K23 대답 15:57 · K26b 늙은 베드로 17:44 · K28b 「베드로처럼 … 부르십니다」 18:42. 처음 지침 → 통곡 → 답 → 평안 → 우리를 부름",
+  "zacchaeus_clarinet": "삭개오 = 클라리넷: B1(나무 위 엿봄, 시범) → K12(남을 찾아가는 걸음)",
+  "table": "식탁의 소리 = 류트·감바(시대 실내악): K06 세리의 식탁 → B2 삭개오 집(시범) → K13b 등불 켜지는 지붕(감바) → K26a 초대교회 식탁",
+  "glass_window": "고쳐진 창 = K04 끝(합창이 돌아오는 F장조) → K06r(3:56)·K20r(13:54) 같은 녹음",
+  "empty_hands": "빈손 = K10b 끝 플라갈 맺음 → K19r(13:01) 같은 녹음",
+  "prayer_room": "처음의 방 = K02c(오르간 + 흥얼거리는 알토) → K29b(19:16) 같은 녹음, K29c가 같은 오르간으로 이어 받음",
+  "that_night": "그 밤의 숨 = K15 앞 2.7–3 s → K23e(15:37 매치 컷)·W4c(16:32)",
+  "sword": "칼의 나라 = 낮은 금관의 규칙적 걸음(한 가지 선율 아님): K07 로마 행진 → K14 비틀거림 → K17 흐려짐 → K25 기억처럼; 야심의 팡파르 K09 → K18b 일그러짐",
+  "crowd": "군중의 들뜸 = 손북·손뼉·밝은 현: K07(4:25) → K13a(8:39)"
+ },
+ "silences": {
+  "hard": [
+   [
+    276.7,
+    "하드 컷 — K07 뚝"
+   ],
+   [
+    459.8,
+    "하드 컷 — K11a 뚝"
+   ],
+   [
+    648.17,
+    "닭 울음 — K15 뚝, W2a(674.5)까지 음악 0"
+   ],
+   [
+    743.9,
+    "하드 컷 — 빈 길 743.9–748.9 바람만"
+   ],
+   [
+    847.8,
+    "하드 컷 — 휘장 → 사흘 뒤 무덤(큐 경계 K20r/K21a)"
+   ],
+   [
+    880.2,
+    "하드 컷 — 골목 → 밤 호수(큐 경계 K21b/K22a)"
+   ]
+  ],
+  "near": [
+   [
+    109.7,
+    110.7,
+    "NS1"
+   ],
+   [
+    332.2,
+    333.2,
+    "NS2"
+   ],
+   [
+    652.4,
+    661.6,
+    "가장 깊은 고요(음악 0, 바닥 −45 dB)"
+   ],
+   [
+    776,
+    776.8,
+    "낙원 앞 0.8 s"
+   ],
+   [
+    790.1,
+    791,
+    "NS4 휘장 직전"
+   ],
+   [
+    972.7,
+    973.3,
+    "NS5"
+   ]
+  ],
+  "rule": "정적은 음악 파일 안(또는 그 시각의 편집)으로 — 섞기 덕 없음(#43·#48), −45 dB 밑으로 꺼뜨리지 않음"
+ },
+ "cues": [
+  {
+   "id": "K01a",
+   "at": 0,
+   "len": 12,
+   "part": 1,
+   "scenes": [
+    1
+   ],
+   "short": "S01",
+   "fout": 2,
+   "theme": "none",
+   "scene_ko": "0:00–0:12 물안개 낀 갈릴리 호수 위를 낮게 날고(새 떼가 날아오름 0:03), 언덕 위 한 사람과 무리 쪽으로 돈다. 해설: 「예수님이 가장 많이 하신 말은 무엇이었을까요?」 「여든 번 넘게 돌아오는 한 낱말」.",
+   "role": "영화의 첫 숨 — 물 위의 빛과 공기를 산투르가 만들고, 니 피리가 질문을 함께 던진다. 0:07 언덕의 무리가 보일 때 프레임 드럼 심장박동이 「곧 무슨 말이 들린다」를 먼저 알린다.",
+   "family": "새벽 호수의 영화 음악: 니 피리·산투르(반짝임)·낮은 현 드론·프레임 드럼",
+   "does": "안개 0 · 새 떼 2.7 · 언덕 7.4(맥박 시작) · 빛이 호수를 건너는 11 직전 열린 화음",
+   "prompt": "Opening of a sweeping Holy Land film score at dawn over a misty lake: a solo ney flute breathes a slow, open, questioning line over a soft low string drone, with a santur glinting like sunlight on water, D dorian, free tempo; at about 2.7 seconds birds lift off the water and the santur ripples upward; at about 7.5 seconds a soft frame-drum heartbeat begins, as if something is about to be said to a waiting crowd; it ends at about 12 seconds holding an open chord.",
+   "takes": 2,
+   "gen_len": 16,
+   "cost": 240,
+   "v3": {
+    "family": "PT-B 니 피리 + 낮은 현 (새벽 호수)",
+    "draft": "sound/theme/PT-B-ney-strings.mp3"
+   }
+  },
+  {
+   "id": "K01b",
+   "at": 10.5,
+   "len": 12.5,
+   "part": 1,
+   "scenes": [
+    1
+   ],
+   "short": "S01",
+   "gives_way": [
+    [
+     11.6,
+     19.4,
+     "Q1"
+    ]
+   ],
+   "theme": "none",
+   "scene_ko": "0:10–0:23 아침 빛이 호수를 건너 무리에게 닿고, 금빛 「하나님의 나라」. 예수님의 첫 말씀 「때가 찼고 하나님의 나라가 가까이 왔으니」(Q1) → 해설 「하나님 나라입니다」.",
+   "role": "예수님의 첫 말씀 밑에서 음악은 노래하지 않고 「빛」이 된다 — 그림의 따뜻한 빛 앞자락이 호수를 건너는 속도로 합창이 차오르고, 「하나님 나라」라는 이름에서 기대의 걸린 화음으로 제목에 넘긴다.",
+   "family": "말 없는 여성 합창·나눈 현(빛의 앞자락)",
+   "does": "빛 0.5–6 · 말씀 동안 화음 하나 · 이름 8.9 작은 부풂 · 11 걸린 화음 → W1",
+   "prompt": "Continuing the same dawn: the ney falls silent as morning light crosses the lake — warm divided strings and a soft wordless women's choir rise like a warm front of sunlight, D major; at about 1.5 seconds the warmth reaches the crowd on the shore and simply holds one glowing chord, with no melody, while words are spoken; at about 8.5 seconds a gentle swell; at about 11 seconds it lifts into an expectant open suspension, ready for a main title.",
+   "takes": 2,
+   "gen_len": 17,
+   "cost": 255,
+   "v3": {
+    "family": "낮은 현 열린 5도 + 하프 하모닉스",
+    "prompt": "Dawn over a still lake, a held breath of music: very soft open fifths on low divided strings and a few harp harmonics glinting like the first light running across the water. At about 1 second the harmony slowly opens from D to a luminous F major with a raised fourth, then simply holds, unmoving, with no melody at all. At about 9 seconds everything thins to a single low D on a cello, left hanging, waiting for a theme to begin. Free tempo, no pulse. No drums, no synths, no piano."
+   }
+  },
+  {
+   "id": "W1",
+   "at": 21.5,
+   "len": 20.8,
+   "part": 1,
+   "scenes": [
+    1,
+    2
+   ],
+   "short": "S01",
+   "window": true,
+   "fout": 2,
+   "theme": "none",
+   "scene_ko": "0:21–0:42 두루마리 위 같은 낱말이 하나씩 빛나고, 카메라가 하늘로 솟아(0:28) 하늘 한가운데 제목 「하나님 나라」(0:31, 밑줄 0:32). 0:36 구름이 지나며 빛이 가라앉는다. 해설 없음(음악이 앞에 서는 자리).",
+   "role": "음악이 주인공인 자리(W1) — 「하나님 나라」가 무엇인지 말로 하기 전에 음악이 그 크기와 따뜻함을 먼저 들려준다. 크레인과 함께 오르다 제목에서 가장 높은 음, 구름이 지날 때 가라앉아 다음 질문(천국 = 하나님 나라)으로 비켜 준다.",
+   "family": "와이드스크린 성서 영화의 메인 타이틀: 하프·현·프렌치 호른·부드러운 팀파니·합창(중간 크기)",
+   "does": "크레인 7 · 제목 9.5(가장 높은 음) · 구름 14.9 · 맺음 20",
+   "prompt": "Main title of a widescreen biblical epic, noble and warm, not loud: harp arpeggios and strings lift as the camera rises into the sky; at about 7 seconds horns and strings state one broad, simple, hopeful melody, D major, 66 BPM, over a soft timpani roll; at about 9.5 seconds, as the title appears, its highest note with a wordless choir; at about 15 seconds a cloud passes and it softens to high strings and harp, resolving gently at 20 seconds.",
+   "takes": 2,
+   "gen_len": 25,
+   "cost": 375,
+   "v3": {
+    "family": "PT-A 첼로 + 현 (주제 원형)",
+    "draft": "sound/theme/PT-A-cello.mp3"
+   }
+  },
+  {
+   "id": "K02",
+   "at": 41.6,
+   "len": 17,
+   "part": 1,
+   "scenes": [
+    3
+   ],
+   "short": null,
+   "theme": "none",
+   "scene_ko": "0:42–0:58 구름 사이 먼 빛 한 점(0:46) — 해설 「천국이라 하면 죽어서 가는 곳만 떠올리기 쉽습니다」. 빛이 열려 호숫가 마을·들판으로 쏟아진다(0:52) — 「하나님 나라는 하나님이 왕으로 다스리시는 것입니다」.",
+   "role": "오해와 정의를 소리의 높이로 — 처음엔 닿지 않는 높고 가는 「그림 속 천국」 소리, 빛이 내려오는 0:51에 음악도 땅으로 내려와 마을의 살아 있는 소리(카눈·손북)가 된다: 「저 멀리」가 「바로 여기」로.",
+   "family": "「멀리 있는 천국」(첼레스타·높은 플루트) → 땅의 마을(클라리넷·카눈·낮은 현·손북)",
+   "does": "먼 빛 4.9 · 내려옴 9 · 마을에 빛 10.5 · 맺음 16.5",
+   "prompt": "Two worlds in one cue. First a faraway painted heaven: very high and thin, a celesta and a solo flute floating in the clouds, no bass, unreachable, about 60 BPM. At about 9 seconds the music follows the light down through warm clarinets; at about 10.5 seconds it lands in a sunlit lakeside village: plucked kanun, low strings and a soft hand-drum pulse, G major, alive and close; it ends lightly at about 16.5 seconds.",
+   "takes": 2,
+   "gen_len": 21,
+   "cost": 315,
+   "v3": {
+    "family": "하모닉스 바이올린·첼레스타 → 비올라·첼로",
+    "prompt": "High, distant and thin: violins in harmonics and a soft celesta far above, like a single point of light in the clouds that cannot be reached, D dorian, no pulse. At about 10 seconds the sound comes down, slowly, through the violas into warm low cellos, as if that light were settling onto village roofs and fields; the harmony opens and settles low. It ends on a quiet low D chord, fading at about 16 seconds. No drums, no synths."
+   }
+  },
+  {
+   "id": "K02c",
+   "at": 57.8,
+   "len": 8.2,
+   "part": 1,
+   "scenes": [
+    3
+   ],
+   "short": null,
+   "fout": 1.5,
+   "theme": "none",
+   "scene_ko": "0:58–1:06 흙벽 방, 창빛이 바닥을 미끄러져 무릎 꿇은 사람에게 닿는다(1:04). 해설 「주기도문으로 늘 ‘나라가 임하시오며’ 하고 구하는, 바로 그 나라입니다」.",
+   "role": "이 방의 소리는 「기도」다 — 주기도문을 입 속으로 부르듯 한 목소리가 흥얼거린다. 이 녹음이 19:16(K29b) 같은 방에 그대로 돌아와 「아, 처음의 방」이 된다(펠트 피아노 PT-C 대신 새로 만듦).",
+   "family": "창빛 방(페르메이르): 작은 체임버 오르간 + 말 없이 흥얼거리는 알토 한 목소리",
+   "does": "창빛 0.5–6.9 · 빛이 닿음 6.9(으뜸음에 앉음) · 12 s까지 고요히(K29b 재사용 10.5 s)",
+   "prompt": "A quiet clay-walled room with one window, in the still light of a Vermeer painting: a small chamber organ holds a soft warm chord and a single wordless alto voice hums a simple, prayerful line under the breath, like the Lord's Prayer sung to oneself, D major, slow and still; at about 6.5 seconds, as the window light reaches a kneeling man, the voice settles onto its home note; it rests there, very soft, until about 12 seconds.",
+   "takes": 2,
+   "gen_len": 12,
+   "cost": 180,
+   "v3": {
+    "family": "PT-C 펠트 피아노 혼자 (흙벽 방)",
+    "draft": "sound/theme/PT-C-piano-strings.mp3"
+   }
+  },
+  {
+   "id": "K02d",
+   "at": 65.2,
+   "len": 13.2,
+   "part": 1,
+   "scenes": [
+    4
+   ],
+   "short": null,
+   "theme": "none",
+   "scene_ko": "1:05–1:18 동트기 전 보랏빛 호수, 작은 배에서 한 사람이 그물 줄을 손으로 당긴다. 해설 「이 말을 삼 년 동안 가장 가까이에서 들은 사람도 십자가 앞에서까지 잘못 알아들었습니다」 → 「갈릴리의 어부, 베드로입니다」(1:15).",
+   "role": "베드로의 소개 — 그의 악기(두둑)가 처음 나온다(이 영화엔 주제 선율 대신 「베드로의 목소리」 악기 하나). 그물 당기는 박자를 낮은 현이 받고, 이름이 불리는 1:15에 두둑이 작게 위로 돌아 「이 사람」을 가리킨 뒤 열린 채 A1의 빈 그물로 넘긴다. 슬픔이 아니라 지친 정직함.",
+   "family": "두둑(베드로의 목소리) + 낮은 드론 + 젖은 밧줄을 당기듯 뜯는 낮은 현",
+   "does": "줄 당김 0–13 · 이름 9.7 위로 돎 · 13 열린 음",
+   "prompt": "Before dawn on a dark violet lake, one fisherman in a small boat: a solo duduk plays a low, warm, searching line over a soft drone and a slow, regular pluck of low strings like a wet rope pulled hand over hand, D dorian, about 56 BPM — tired and honest rather than sad; at about 9.5 seconds, as his name is spoken, the duduk turns upward on a small warm phrase, like a man being noticed; it stops on an open, unresolved note at about 13 seconds.",
+   "takes": 2,
+   "gen_len": 17,
+   "cost": 255,
+   "v3": {
+    "family": "첼로 독주(작게)",
+    "prompt": "A solo cello alone, close and small, on a violet dawn lake: one short tender phrase that rises and turns back toward home but does not arrive, as if introducing a single fisherman in his boat; underneath only a faint bowed contrabass harmonic like lapping water. Around 60 BPM, D minor. At about 9 seconds the cello repeats its opening notes a little closer and stops on an unresolved note. No other instruments, no drums."
+   }
+  },
+  {
+   "takes": 2,
+   "theme": "none",
+   "id": "A1",
+   "at": 77.6,
+   "len": 18,
+   "part": 1,
+   "scenes": [
+    5
+   ],
+   "short": "C1",
+   "pilot": "A",
+   "family": "갈릴리 어촌: 우드·프레임 드럼·낮은 현·나무 피리",
+   "role": "빈 그물의 지친 새벽을 음악이 먼저 말하고(그림은 고요), 8 s부터 무언가 일어날 듯한 맥박, 14 s 그물이 차는 순간을 온 합주가 덮친 뒤 밧줄이 끊기는 95.6에서 뚝 — 침묵이 다음 장면을 연다",
+   "does": "빈 그물 → 깊은 데로 → 그물 가득 → 밧줄 끊김 95.6 하드 스톱",
+   "prompt": "Galilean fishing-village film score at grey dawn, small ensemble of oud, frame drum, low strings and wooden flute: begins hushed and empty, a slow searching flute over a soft lapping string ostinato like water against a hull, weary, D dorian, about 72 BPM; at about 8 seconds a quiet pulse of frame drum and plucked oud starts as if something is about to happen; at about 14 seconds the whole ensemble surges with rushing tremolo strings and rising harp glissandi like a net suddenly filling, then cuts off sharply at about 18 seconds on an accented chord, no synths",
+   "edit": {
+    "stop_at": 95.6,
+    "why": "밧줄 끊김 — 하드 스톱"
+   },
+   "gen_len": 22,
+   "cost": 660
+  },
+  {
+   "takes": 2,
+   "theme": "none",
+   "id": "A2",
+   "at": 95.6,
+   "len": 31.5,
+   "part": 1,
+   "scenes": [
+    5
+   ],
+   "short": "C1",
+   "pilot": "A",
+   "family": "숨 쉬는 낮은 현·말 없는 합창 → 호른·현의 D장조 → 오보에·하프 걷는 선율",
+   "role": "엎드리는 사람의 두려움을 합창의 숨이 받고, 해가 뜨는 104에 음악이 빛이 되며(그림보다 먼저 따뜻해짐), 120.7부터 배를 두고 따라 걷는 걸음을 오보에가 걷는다",
+   "does": "Q101 밑 숨, 해돋이 104 열림, Q102 머묾, 120.7 걷기, 127 맺음",
+   "prompt": "Awestruck sacred film score as the sun rises over the lake: from silence a low held string chord and a soft wordless choir breathing in, like someone falling to their knees; at about 8 seconds the sun breaks — warm horns and a rising string line open into radiant D major with a gentle timpani roll, glowing; at about 25 seconds a calm hopeful walking theme on oboe and harp with pizzicato, like men leaving their boats to follow someone up the beach, about 76 BPM, resolving warmly, no synths, no drum kit",
+   "gen_len": 35.5,
+   "cost": 1065
+  },
+  {
+   "id": "K04",
+   "at": 130.5,
+   "len": 44.7,
+   "part": 2,
+   "scenes": [
+    6
+   ],
+   "short": "S02",
+   "intro_s": 3.5,
+   "theme": "none",
+   "scene_ko": "2:11–2:55 어두운 성당의 스테인드글라스(해·동산·사람). 2:12 장 제목 「왕이 오신 곳」. 2:26 유리 속 사람이 해에서 등을 돌리고, 2:29 금이 가고 2:32 유리가 깨져 떨어진다. 2:38 빈 틀에 해 조각이 다시 빛나고 테이프를 되감듯 조각들이 금빛 이음선으로 돌아온다. 해설: 왜 기쁜 소식인가 → 거역 → 「세상은 아파졌습니다」 → 「사람이 밀어낸 그 왕이 친히 오셨다」(2:49 「그 왕으로 오신 것」).",
+   "role": "1부와 전혀 다른 「시간 밖」의 세계 — 질서와 아름다움을 합창의 화음이 만들고, 등 돌림에서 목소리들이 흩어지며, 깨지는 순간 합창이 끊기고 유리 소리만(효과음이 앞). 한 소년 목소리 한 음이 남아 희망을 지키고, 조각이 돌아오는 속도로 목소리가 하나씩 돌아와 F장조로 「고쳐짐」. 끝 12–13 s는 3:56·13:54에 같은 녹음으로 돌아온다.",
+   "family": "성당의 르네상스 다성 합창(말 없음) + 오르간 페달 + 글라스 하모니카(유리빛)",
+   "does": "장 제목 밑 오르간만 0–3.5 · 등 돌림 15.3 흩어짐 · 깨짐 21.2 합창 끊김 · 한 음 26 · 되감기 28 목소리 하나씩 · 그 왕 38.5 가득 · 맺음 44",
+   "changed": "126.9 → 130.5(길이 48.3 → 44.7): 장면 6은 132.0 컷에서 시작 — v3 K04는 A2(시범) 꼬리 위 127.1부터 오르간을 깔았다. A2 테이크 a는 35.5 s로 131.1까지 자연히 잦아듦(잰 값) → C1 쇼츠 끝(132) 맺음은 A2가 맡게(아래 boundary_notes), K04는 장 제목 1.5 s 앞에서 오르간 페달만으로 들어옴. S02 시작(134.3)은 intro_s 3.5 바닥 위",
+   "prompt": "Renaissance-style sacred polyphony in a dark cathedral of stained glass: a small wordless choir over an organ pedal, with glass-harmonica glints, D major, slow. The first 3.5 seconds organ pedal only. At about 15 seconds the voices drift into an uneasy suspension; at about 21 seconds the choir breaks off, leaving cold scattered glassy notes; at about 26 seconds one clear boy-soprano note survives; from about 28 seconds voices return one by one, mending into warm F major, resolved at 44.",
+   "takes": 2,
+   "gen_len": 49,
+   "cost": 735,
+   "v3": {
+    "family": "오르간 페달 울림 + 글라스 하모니카·크로탈·현 하모닉스(유리) → 낮은 현",
+    "prompt": "A dark cathedral nave with stained glass: a long reverberant organ-pedal hum, glass harmonica tones, bowed crotales and high string harmonics like coloured light falling through a window; unmetred, D major, luminous and ordered. The first 7 seconds are only the hum, with no melody. Then a slow, radiant, glassy line. At about 17 seconds the harmony twists and darkens. At about 25 seconds it is left as a cracked, unresolved dissonance, thin and cold. At about 31 seconds only one high clear note survives. At about 42 seconds warm low strings gather under it, piece by piece, like gold mending broken glass, and it resolves into F major, glowing and settled by about 47 seconds. No drums, no synths, no piano."
+   }
+  },
+  {
+   "id": "K05a",
+   "at": 174,
+   "len": 29.5,
+   "part": 2,
+   "scenes": [
+    7
+   ],
+   "short": "S03",
+   "gives_way": [
+    [
+     188.5,
+     202.7,
+     "Q41 (낮게)"
+    ]
+   ],
+   "theme": "none",
+   "scene_ko": "2:54–3:23 세피아 먼지 마을 길로 왕이 걸어오고, 맹인의 흐린 눈이 초점을 찾는다. 2:59 베드로의 집 어두운 방 — 장모가 일어나 문빛 속으로 걸어간다. 3:08 말씀 Q41 「맹인이 보며 못 걷는 사람이 걸으며 …죽은 자가 살아나며」에 맞춰 길 위 치유 다섯(지팡이가 떨어짐, 나병이 씻김, 귀먹은 이가 고개를 듦, 상여의 청년이 일어남), 3:21 해를 향해 오름.",
+   "role": "왕이 온 곳의 공기 — 마을이 다시 사는 소리. 걷는 그루브가 「무슨 일이 일어날까」를 들뜨게 하고, 방에서는 케멘체 한 줄이 「일어남」을, 말씀 밑에서는 다섯 기적마다 작은 소리 하나씩(플루트·나무 소리·하프·먹먹 → 맑음·밝은 화음) — 그림보다 반 박 먼저 기쁨을 쌓는다.",
+   "family": "햇빛 마을의 갈릴리 민속: 리라·리크 탬버린(걷는 그루브)·케멘체·플루트·하프",
+   "does": "길 0–5.9 · 방 5.9 일어남 · 빛 8.2 그루브 돌아옴 · 다섯 기적 14.7–24.5 · 해 27.4 열림 · 29 맺음",
+   "mix_note": "말씀 Q41(188.5–202.7)과 해설 밑 — 뜯는 리라·리크가 목소리 음역을 채우면 이 큐만 낮춘다(mix.cue_lufs, voice-over-bed)",
+   "prompt": "Sunlit Galilean village folk music, joy arriving step by step: plucked lyre and riq tambourine on a light walking groove, 92 BPM, G mixolydian, never a march. At about 6 seconds it pauses in a dark room and one kemenche line rises, like a woman getting up from her sickbed; at about 8 seconds sunlight floods in and the groove returns brighter. From about 14 seconds five small lifts, each warmer. At about 27 seconds a joyful held chord as the camera rises to the sun.",
+   "takes": 2,
+   "gen_len": 34,
+   "cost": 510,
+   "v3": {
+    "family": "뜯는 우드·리라 + 손가락 프레임 드럼(걸음) + 첼로 한 줄",
+    "prompt": "A dusty village road at noon, sepia and warm: a softly plucked oud and lyre over a light walking pulse on a frame drum played with the fingers, 92 BPM, F major, gentle, never a march. At about 6 seconds the walk stops: in a dark room only a cello line rises once, like someone getting up from a sickbed. At about 14 seconds the walk returns, out on the road, and the texture stays low and light while five small brightenings come one after another, each a little warmer: eyes clearing, a walking stick dropped, skin washed clean, hearing returning (the fourth begins muffled and turns clear), the dead raised. It ends lightly at about 29 seconds. No drum kit, no synths, no brass."
+   }
+  },
+  {
+   "id": "K05b",
+   "at": 202.4,
+   "len": 15.1,
+   "part": 2,
+   "scenes": [
+    8
+   ],
+   "short": "S03",
+   "gives_way": [
+    [
+     211.9,
+     216.8,
+     "Q42"
+    ]
+   ],
+   "theme": "none",
+   "scene_ko": "3:22–3:37 지붕을 뜯은 틈의 빛줄기, 네 사람이 줄을 풀어 들것을 천천히 내린다(3:23–3:30). 빛이 그 사람에게 내려앉고 그가 왕을 향해 고개를 돌린다. 말씀 Q42 「작은 자야 네 죄 사함을 받았느니라」(3:32).",
+   "role": "들것이 내려오는 무게를 밧줄 한 번에 북 한 번으로 — 조심스러운 하강. 바닥에 닿으면 북이 멎고, 빛이 앉는 순간 위에서 열리는 화음 하나가 용서의 말씀을 받친다(선율 없이 머묾).",
+   "family": "지붕 뚫린 방: 베이스 클라리넷·낮은 클라리넷의 하행 + 깊은 프레임 드럼(밧줄) → 높은 현·하프의 열린 화음",
+   "does": "줄 0.8–7.7 · 닿음 7.7 북 멎음 · 빛 9.3 화음 열림(말씀 동안 머묾) · 14 맺음",
+   "prompt": "A dark room lit through a hole torn in the roof: a slow descending line on bass clarinet and low clarinets over a deep frame drum, one stroke per pull of the ropes, 54 BPM, E minor, careful. At about 7.7 seconds the stretcher touches the floor and the drum stops. At about 9.3 seconds a warm G major chord of high strings and harp opens above, like light settling on a man, held completely still; it resolves softly at about 14 seconds.",
+   "takes": 2,
+   "gen_len": 19,
+   "cost": 285,
+   "v3": {
+    "family": "비올라·첼로 하행 → 높은 현 화음",
+    "prompt": "In a dark room lit only through a hole torn in the roof: a slow descending line on violas and cellos, step by step, like a stretcher lowered on ropes, 54 BPM, D minor. At about 9 seconds the line stops and a single warm chord is held, high strings opening into F major like light settling on a man, completely still. It resolves softly at about 14 seconds. No drums, no synths."
+   }
+  },
+  {
+   "id": "K06",
+   "at": 215.9,
+   "len": 21.3,
+   "part": 2,
+   "scenes": [
+    9
+   ],
+   "short": "R1",
+   "theme": "none",
+   "scene_ko": "3:36–3:57 카라바조풍 창빛 속 세리의 식탁, 왕이 떡을 건넨다. 문간에 세 사람이 들어와 수군거리고 손가락질 — 말씀 Q43 「이 사람이 죄인을 영접하고 음식을 같이 먹는다」. 그들이 돌아가고(3:49) 문이 닫힌다. 해설 「흉보려고 한 말이, 그 나라가 어떤 나라인지 가장 잘 보여 주었습니다」 → 3:56 다시 온전한 스테인드글라스로.",
+   "role": "식탁의 따뜻함과 작은 웃음 — 수군거림을 피치카토 몇 개가 엿듣듯 흉내 내지만 류트는 개의치 않고 식탁에 머문다. 흉이 칭찬이 되는 아이러니를 감바의 미소 띤 선율이 먼저 말한다. 이 「식탁의 소리」(감바·류트)는 삭개오의 집(B2)과 초대교회 식탁(K26a)에서 다시.",
+   "family": "카라바조 시대 이탈리아 초기 바로크 실내악: 테오르보·비올라 다 감바·바로크 기타(「식탁의 소리」)",
+   "does": "덧문 1.2 · 수군거림 6.4 피치카토 · 돌아감 12.8 감바 선율 · 디졸브 19.9 머묾",
+   "prompt": "Early-Baroque Italian chamber music for a tax collector's table in Caravaggio window light: theorbo, viola da gamba and a softly strummed baroque guitar, warm friendly table music, 66 BPM, D dorian. At about 6.5 seconds sly pizzicato notes creep in like whispering at the door; the lute answers, unbothered. At about 13 seconds, as the gossips leave, the gamba sings a broad, gently smiling tune. At about 20 seconds it settles on a held chord.",
+   "takes": 2,
+   "gen_len": 25,
+   "cost": 375,
+   "v3": {
+    "family": "류트 + 비올라 다 감바(카라바조 시대) — 「식탁의 소리」",
+    "prompt": "Early seventeenth-century chamber music for a dim tax collector's house lit by a single shaft of window light, as in a Caravaggio painting: a lute and a viola da gamba play a warm, quietly smiling dance at 66 BPM in D dorian, intimate, people sharing one table. It stays warm and unbothered, as if it cannot hear the gossip outside the window. At about 13 seconds the gamba relaxes into a broad tune. At about 19 seconds it settles onto a held chord and fades away by about 21 seconds. No drums, no synths, no string section."
+   }
+  },
+  {
+   "id": "K06r",
+   "at": 235.7,
+   "len": 12.6,
+   "part": 2,
+   "scenes": [
+    9
+   ],
+   "short": "R1",
+   "fin": 1.5,
+   "theme": "none",
+   "scene_ko": "3:56–4:08 디졸브로 다시 온전한 스테인드글라스, 색빛이 바닥에 돌아오고 카메라가 고쳐진 창 전체로 물러난다. 해설 「왕이 다스리시는 곳에서, 세상이 원래대로 돌아가기 시작한 것입니다」.",
+   "role": "2부를 닫는 운(韻) — 깨졌다 고쳐진 그 창이 다시 보일 때, 고쳐질 때의 그 합창이 같은 음으로 돌아와 「원래대로 돌아감」을 귀로 확인시킨다.",
+   "family": "K04의 끝(합창이 돌아와 고쳐진 F장조) 다시",
+   "reuse": {
+    "cue": "K04",
+    "from_s": 32.1
+   },
+   "keep_reuse_why": "같은 창(그림이 같은 유리창으로 디졸브) — 2부 시작의 「고쳐짐」과 같은 음이어야 「원래대로」가 들린다. ElevenLabs는 같은 선율을 다시 못 만든다.",
+   "takes": 0,
+   "gen_len": 0,
+   "cost": 0,
+   "v3": {
+    "family": "K04의 끝(유리 음색 다시)",
+    "reuse": {
+     "cue": "K04",
+     "from_s": 35.7
+    }
+   }
+  },
+  {
+   "id": "K07",
+   "at": 246.9,
+   "len": 29.8,
+   "part": 3,
+   "scenes": [
+    10
+   ],
+   "short": "R2",
+   "intro_s": 3.3,
+   "edit": {
+    "stop_at": 276.7,
+    "why": "하드 컷(N119) — 함성과 같은 프레임"
+   },
+   "motif": "sword-1",
+   "theme": "none",
+   "scene_ko": "4:07–4:37 장 제목 「베드로가 기다린 왕」. 뙤약볕 길을 로마 창 행렬이 발맞춰 지나가고 언덕 위 무리가 내려다본다 — 「로마를 몰아낼 왕」. 4:25 오천 명, 바구니가 손에서 손으로. 4:31 무리가 일어나 술렁이고 4:37 하드 컷.",
+   "role": "「칼의 나라」 첫 등장 — 화면의 로마 행렬보다 음악의 금관과 북이 제국의 무게를 더 크게 느끼게 하고, 그 밑의 빠른 현이 베드로의 뛰는 가슴. 떡에서 군중의 들뜬 춤으로 바뀌어 「조금 과한」 기대를 만들고, 함성과 같은 프레임에 뚝 끊겨 그 기대가 틀렸음을 침묵으로 말한다.",
+   "family": "1950년대 로마 서사극 행진(낮은 금관·필드 드럼) → 갈릴리 군중의 민속 춤(다르부카·프레임 드럼·손뼉 리듬·밝은 현)",
+   "does": "장 제목 밑 드론 0–3.3 · 행진 3.5 · 가슴 박동 · 떡 18 춤 · 일어남 24.5 더 들뜸 · 29.8 하드 컷",
+   "mix_note": "군중 춤(18 s부터)은 해설 N12·N12c 밑 — 다르부카·손뼉이 바쁘면 이 큐를 낮춘다",
+   "prompt": "1950s Roman-epic film score. The first 3 seconds a low drone; then a heavy, regular march of low brass and deep field drums, 76 BPM, A minor, weight not fanfare, with a quick hopeful heartbeat in the strings beneath. At about 18 seconds it turns into a crowd's eager Galilean folk dance: darbukas, frame drums, clapping rhythm, bright strings, A major. At about 24.5 seconds the crowd stands and it pushes higher. Cut off dead mid-bar at 29.8 seconds.",
+   "takes": 2,
+   "gen_len": 34,
+   "cost": 510,
+   "v3": {
+    "family": "낮은 호른 둘의 규칙적 걸음 + 아주 약한 낮은 북(칼의 나라 ①) → 현·프레임 드럼의 들뜬 춤(중간에서 멈춤)",
+    "prompt": "A dusty hillside at sunset, long shadows, the soldiers tiny and far away. The first 3 seconds are only a low string drone. Then a measured, regular tread: two low horns in repeated notes over a very soft low drum, 76 BPM, A minor — weight, not fanfare; beneath it a quicker, hopeful heartbeat pulse in the cellos. At about 18 seconds the hope turns into a crowd's eager, slightly too excited dance on strings and frame drum, bright and restless, A major, and it stays at that level. At about 29.8 seconds it is cut off dead in the middle of a bar. No trombones, no timpani, no drum kit, no synths."
+   }
+  },
+  {
+   "id": "K07b",
+   "at": 276.7,
+   "len": 7.6,
+   "part": 3,
+   "scenes": [
+    10
+   ],
+   "short": "R2",
+   "theme": "none",
+   "scene_ko": "4:37–4:44 하드 컷 — 무리를 떠나 혼자 언덕 꼭대기에 오르시고, 해가 지고 아래 들판에 무리의 불, 별이 뜬다(도레 판화로 새겨짐). 해설 「억지로 임금으로 삼으려 하자, 예수님은 혼자 산으로 떠나셨습니다」.",
+   "role": "함성이 끊긴 뒤의 고독 — 바람 같은 현 위에 기도하는 사람의 목소리 하나. 별이 뜰 때 작은 점 몇 개. 군중의 음악과 정반대의 크기로 「이분은 그 왕이 아니다」를 말한다.",
+   "family": "홀로 산 위: 멀리서 말 없이 부르는 남자 목소리 하나 + 바람 같은 높은 현 하모닉스 + 첼레스타(별)",
+   "does": "하드 컷 0 · 목소리 · 별 3.5 · 7.5 열린 5도",
+   "prompt": "Night falls on a lonely hilltop after the crowd is gone: a single distant wordless male voice, like a man praying alone, sings five or six slow notes over a faint, wind-like high string harmonic, free tempo, A minor; at about 3.5 seconds the stars come out as a few soft celesta points; it ends on an open fifth at about 7.5 seconds.",
+   "takes": 2,
+   "gen_len": 12,
+   "cost": 180,
+   "v3": {
+    "family": "콘트라베이스 하모닉스(바람) + 비올라 한 줄",
+    "prompt": "A hilltop at dusk after the crowd has gone: only a soft, wind-like bowed contrabass harmonic and one lonely solo viola line of five or six slow notes, free tempo, A minor, ending on an open fifth. No other instruments."
+   }
+  },
+  {
+   "id": "K08a",
+   "at": 283,
+   "len": 49.4,
+   "part": 3,
+   "scenes": [
+    11
+   ],
+   "short": "S04",
+   "theme": "none",
+   "scene_ko": "4:43–5:32 실크스크린풍 보랏빛 노을의 밀밭 길. 「너희는 나를 누구라 하느냐」, 베드로가 한 걸음 나서 Q105 「주는 그리스도시요 살아 계신 하나님의 아들이시니이다」(4:55) — 금빛이 언덕 전체로 번진다. 5:10 고난 예고, 예수님은 성 쪽으로 걸어가시고 제자들은 머뭇. 베드로가 달려가 길을 막고 팔을 붙든다 — Q106 「주여 그리 마옵소서」(5:26).",
+   "role": "베드로의 가장 자랑스러운 날과 첫 꺾임 — 걸음 박자가 제자들의 길이고, 고백에서 플뤼겔호른이 「당당함」을 먼저 노래해 금빛이 번지는 그림을 키운다. 고난 예고에서 같은 구절이 단조로 꺾이고, 막아서는 베드로를 다급한 음형이, 붙드는 손을 한 음에 매달린 비올라가 말한 뒤 거의 무음(5:32)으로 떨어진다.",
+   "family": "1960년대 와이드스크린의 해질녘 길: 피치카토 베이스·뜯는 류트의 걸음 + 플뤼겔호른(고백) + 현",
+   "does": "걸음 0 · 멈춤 3.6 · 고백 11.5 플뤼겔호른 · 금빛 18 · 단조 27 · 달려감 34 · 붙듦 43 매달림 · 48.5 거의 무음",
+   "mix_note": "플뤼겔호른은 목소리 음역 — 해설 N121b(5:01)·N122 밑에선 낮게, 고백 직후(4:55–5:01)만 앞으로",
+   "prompt": "Golden-hour road music from a 1960s widescreen epic: walking pizzicato basses and a strummed lute, 66 BPM, D major. At about 4 seconds it waits on a held chord. At about 11.5 seconds a bright solo flugelhorn sings a proud phrase that rises and comes home as gold light spreads over the hills. At about 27 seconds the phrase bends into D minor and the pulse slows. At about 34 seconds an urgent ostinato; at about 43 seconds violas cling to one note; at 48.5 almost silence.",
+   "takes": 2,
+   "gen_len": 53,
+   "cost": 795,
+   "v3": {
+    "family": "피치카토 베이스 걸음 + 호른 페달 + 첼로(고백 = 주제 몸짓, 밝게)",
+    "prompt": "A wheat-field road at violet sunset, flat bright colours like a silkscreen print: a steady walking pulse of pizzicato basses and a warm horn pedal, 66 BPM, D major. At about 8 seconds a solo cello steps forward. At about 12 seconds the cello sings a short phrase that rises and comes home, bright and proud, the horn joining it: confident, the best day of his life. At about 27 seconds the same phrase bends into D minor as the sun goes down and the road darkens. At about 38 seconds the cello clings to one note, repeating it, unwilling to move on, and keeps clinging until about 48.5 seconds, when everything falls away almost to silence. No drums, no synths."
+   }
+  },
+  {
+   "id": "K08b",
+   "at": 332.9,
+   "len": 6,
+   "part": 3,
+   "scenes": [
+    11
+   ],
+   "short": "S04",
+   "near_silence": [
+    332.2,
+    333.2
+   ],
+   "theme": "none",
+   "scene_ko": "5:33–5:39 보랏빛 땅거미, 무리는 길을 따라 멀어지고 베드로만 혼자 남는다. 첫 별이 뜬다. 해설 「베드로가 기다린 왕은, 죽는 왕이 아니었습니다」.",
+   "role": "거의 무음(5:32) 뒤 한 문장을 떠받치는 무게 하나 — 낮은 탐탐이 「죽는 왕」의 무게를, 첫 별의 첼레스타 한 점이 그래도 꺼지지 않은 빛을. 선율 없이.",
+   "family": "낮은 탐탐 한 번 + 콘트라베이스 한 음 + 첼레스타 한 점(첫 별)",
+   "does": "탐탐 0 · 첫 별 1.5 · 6 사라짐",
+   "prompt": "A single soft stroke on a low tam-tam with one deep bowed contrabass note beneath it, dark and slowly dying away, free tempo, D minor; at about 1.5 seconds one tiny high celesta note, like the first star at dusk; nothing else; it fades out at about 6 seconds.",
+   "takes": 2,
+   "gen_len": 10,
+   "cost": 150,
+   "v3": {
+    "family": "낮은 첼로 한 음",
+    "prompt": "One low cello note, a deep D, very soft and dark, free tempo, sustained and slowly dying away. Nothing else."
+   }
+  },
+  {
+   "id": "K09",
+   "at": 337.6,
+   "len": 41.9,
+   "part": 3,
+   "scenes": [
+    12
+   ],
+   "short": "S05",
+   "gives_way": [
+    [
+     356.6,
+     368.4,
+     "Q11"
+    ]
+   ],
+   "motif": "sword (야심의 색)",
+   "theme": "none",
+   "scene_ko": "5:38–6:20 흑백 목판. 두 제자가 달려와 무릎 꿇고 오른편·왼편 자리를 구한다. 그분은 그들을 두고 걸어가시고 칼끝이 언덕길을 새긴다. 5:57 말씀 Q11 「인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고 자기 목숨을 많은 사람의 대속물로 주려 함이니라」 — 오르는 한 사람 뒤로 많은 사람이 하나씩 새겨져 줄을 잇는다(6:01–6:19).",
+   "role": "야심과 섬김의 뒤집힘 — 오른편·왼편에 「칼의 나라」식 금관 팡파르가 잠깐 번쩍였다 잘린다. 말씀 「섬기려」에서 걸음이 멈추고 낮은 남성 합창의 겸손한 화음 하나. 그 뒤로 사람이 하나 새겨질 때마다 목소리 하나·북 한 걸음씩 늘어 장엄한 행렬 찬가가 된다 — 그림의 「많은 사람」을 소리로 센다.",
+   "family": "목판화의 어두운 민속(첫 영상 목판 언어): 허디거디 드론·낮은 피치카토·행렬 프레임 드럼 + 짧은 금관 팡파르 + 낮은 남성 합창(허밍 → 찬가)",
+   "does": "무릎 2.3 · 오른편·왼편 4.4–7 팡파르 잘림 · 길 새김 11.5 걸음 · 말씀 19 겸손한 화음 · 사람들 23.2부터 하나씩 · 38 찬가 · 41 맺음",
+   "prompt": "Dark folk woodcut score: hurdy-gurdy drone, low pizzicato and a slow processional frame drum like footsteps, D phrygian, 58 BPM. At about 4.5 seconds a proud brass fanfare flares and is cut short. At about 11 seconds a steady climbing walk. At about 19 seconds one deep humble chord, a low male choir humming an open fifth. From about 23 seconds voices and drum steps join one by one, a procession building into a grave, noble hymn by 38 seconds, resolving at 41.",
+   "takes": 2,
+   "gen_len": 46,
+   "cost": 690,
+   "v3": {
+    "family": "허디거디 드론 + 콘트라베이스 + 피치카토 첼로 걸음(첫 영상 목판 언어)",
+    "prompt": "A black-and-white woodcut being carved: a hurdy-gurdy drone and low bowed contrabass, slow pizzicato cellos like footsteps on a path cut into wood, 58 BPM, D Phrygian, sparse and grave. At about 6 seconds a short, proud horn call flickers and is gone. At about 19 seconds the footsteps stop and one deep, humble chord is held — low strings on an open fifth, with a soft viola falling a minor third onto it — completely still for about 11 seconds. At about 31 seconds the footsteps resume and one instrument after another joins, like a long line of shadows following, building slowly but never loud. It resolves gravely at about 40 seconds. No drums, no synths."
+   }
+  },
+  {
+   "id": "K10a",
+   "at": 376.9,
+   "len": 29.1,
+   "part": 4,
+   "scenes": [
+    13
+   ],
+   "short": "S06",
+   "intro_s": 4.5,
+   "theme": "none",
+   "scene_ko": "6:17–6:46 장 제목 「예수님이 꿈꾸신 나라」. 새벽 성벽 → 촛불 천막 그림자 무대. 가죽 손이 겨자씨 하나를 심고(Q7 6:27 「천국은 마치 … 겨자씨 한 알 같으니」) 손끝으로 두 번 눌러 덮는다. 씨가 터져 싹이 나고 나무가 되어 새가 깃들고, 천막이 열리며 햇빛 속 진짜 나무로(6:42).",
+   "role": "「작은 것에서 큰 것으로」를 소리로 — 씨 하나 = 금속 실로폰 한 음, 흙을 누르는 두 번 = 딱딱이 두 번, 싹이 트면 악기가 가지처럼 하나씩 갈라져 넓어지고 새는 피리 떨림. 천막이 열려 3D 세계가 될 때 합주 전체가 밝게 피어난다 — 경이와 놀이.",
+   "family": "그림자 인형극 합주(첫 영상 그림자극 언어): 작은 징·나무 딱딱이·대나무 피리·금속 실로폰 → 뜯는 쟁·두 줄 깽깽이·통북",
+   "does": "장 제목 밑 드론 0–4.5 · 씨 10.3 한 음 · 누름 15.4·16 · 싹 18.8 갈라짐 · 새 22.3 · 천막 열림 25.5 피어남 · 28.5 맺음",
+   "prompt": "Shadow-puppet theatre ensemble by candlelight: the first 4.5 seconds a soft drone and one small gong. At about 10 seconds one glowing metallophone note, like a seed. At about 15 seconds two soft woodblock taps. At about 19 seconds the ensemble branches outward: plucked zither, two-string fiddle, a gentle barrel-drum pulse, pentatonic on D; at about 22 seconds bamboo-flute trills like birds; at about 25.5 seconds it blooms into a bright open chord.",
+   "takes": 2,
+   "gen_len": 33,
+   "cost": 495,
+   "v3": {
+    "family": "대나무 피리 + 작은 징 → 뜯는 쟁·두 줄 활 깽깽이(첫 영상 그림자극 언어)",
+    "prompt": "A candle-lit shadow-puppet theatre inside a tent. The first 4 seconds are only a soft low drone. Then a small shadow-theatre ensemble: a breathy bamboo flute and a small hand gong. At about 10 seconds a single soft note on the flute, like one tiny seed glowing. At about 18 seconds the line branches into two, then three — a plucked zither and a bowed two-string fiddle open outward like the branches of a growing tree, widening rather than getting louder; pentatonic on D, unmetred and gentle. It ends on an open chord at about 28 seconds. No drums, no synths."
+   }
+  },
+  {
+   "id": "K10b",
+   "at": 404.8,
+   "len": 31,
+   "part": 4,
+   "scenes": [
+    14
+   ],
+   "short": "S06",
+   "gives_way": [
+    [
+     419,
+     429.5,
+     "Q10"
+    ]
+   ],
+   "echo_out": {
+    "from_s": 25,
+    "len": 5.5,
+    "to": 781,
+    "what": "빈손의 맺음 → K19r"
+   },
+   "theme": "none",
+   "scene_ko": "6:45–7:16 파스텔 노을의 마을길, 아이들이 앞서 달린다. 네 어른이 팔을 벌려 막고 가족들이 멈춘다. 6:55 「그것을 보신 예수님은 노하셨습니다」 — 그분이 돌아서신다. Q10 「누구든지 하나님의 나라를 어린 아이와 같이 받들지 않는 자는…」, 무릎 꿇으시자 막던 팔이 내려가고 아이들이 달려온다. 7:09 「힘으로 얻는 나라가 아니라, 빈손으로 받는 나라입니다」 — 소녀가 빈 두 손을 내밀고 그분이 잡으신다.",
+   "role": "아이들의 달음박질을 플루트·클라리넷이 함께 뛰고, 막아설 때 음악도 툭툭 끊겨 「막힘」을 몸으로 느끼게 한다. 노하심엔 낮은 한 음, 말씀 동안은 현의 화음 하나로 비켜 주고, 아이들이 달려올 때 다시 뛰고, 빈손에서 영화에서 가장 부드러운 맺음 — 이 맺음은 13:01 강도의 「빈손으로」에서 같은 녹음으로.",
+   "family": "프랑스 인상주의 실내악(파스텔): 플루트·클라리넷·하프 + 피치카토 베이스·팀파니 한 번 + 현",
+   "does": "달음박질 0.5 · 막음 5–9 끊김 · 노하심 10 낮은 한 음 · 말씀 14 화음 · 아이들 17 다시 뜀 · 빈손 25–30.5 플라갈 맺음",
+   "mix_note": "플루트·클라리넷은 목소리 음역 — 해설 N20(6:45)·N21 밑이라 뛰는 결을 가볍게",
+   "prompt": "French impressionist chamber music in pastel colours, like Debussy for children: flute, clarinet and harp skip along with running children, 104 BPM, F major. At about 5 seconds it stops short in broken fragments. At about 10 seconds one firm low pizzicato note and a soft timpani tap. From about 14 seconds strings hold a warm, still chord. At about 17 seconds the skipping returns, softer. At about 25 seconds a gentle plagal close on harp and clarinet, fading at 30.5.",
+   "takes": 2,
+   "gen_len": 35,
+   "cost": 525,
+   "v3": {
+    "family": "클라리넷 + 하프, 낮은 현",
+    "prompt": "A pastel village lane at late-afternoon sunset, rose and violet: a clarinet and a harp try to begin a tender phrase but are stopped short again and again, in small broken fragments, 60 BPM, F major. At about 10 seconds one firm low note on cellos and basses. From about 14 seconds a warm, still chord is held by the strings while the clarinet is silent. At about 25 seconds the clarinet and harp return for the softest possible close, like two empty open hands — a plagal cadence in F major — fading to silence at about 30 seconds. No drums, no synths, no piano."
+   }
+  },
+  {
+   "takes": 2,
+   "theme": "none",
+   "id": "B1",
+   "at": 434.6,
+   "len": 25.2,
+   "part": 4,
+   "scenes": [
+    15
+   ],
+   "short": "S07",
+   "pilot": "B",
+   "family": "시장 도시: 우드·카눈·다르부카·핑거 심벌·클라리넷",
+   "role": "화면 밖 군중과 시장의 공기를 음악이 만들고, 나무 위 작은 사람을 클라리넷이 엿보며, 「삭개오야」에서 모두 멈춰 이름 하나가 들리게 한다",
+   "does": "한낮의 바쁜 결, Q18에서 뚝 멈추고 따뜻한 화음 하나, 459.8 하드 컷",
+   "prompt": "Bustling Middle Eastern market-town film score at bright noon: lively plucked oud and qanun over a light darbuka and frame-drum groove, finger cymbals and a cheeky clarinet line like a small man peeking through leaves, G major with a hijaz colour, about 104 BPM, sunny and crowded; at about 17 seconds everything stops at once on a held warm string chord, like a crowd falling silent when someone calls a name, a solo clarinet rises gently and hangs, ending at 24 seconds, no synths, no drum kit",
+   "gives_way": [
+    [
+     452.7,
+     459.8,
+     "Q18"
+    ]
+   ],
+   "edit": {
+    "stop_at": 459.8,
+    "why": "하드 컷 — 한낮 → 그날 밤"
+   },
+   "gen_len": 29.2,
+   "cost": 876
+  },
+  {
+   "takes": 2,
+   "theme": "none",
+   "id": "B2",
+   "at": 459.8,
+   "len": 31,
+   "part": 4,
+   "scenes": [
+    16
+   ],
+   "short": "S07",
+   "pilot": "B",
+   "family": "등불 켠 집: 비올라 다 감바·류트(느린 고음악, 춤 없음)",
+   "role": "바깥의 수군거림에서 문이 열리고, 마음이 바뀐 사람의 겸손하고 따뜻한 고백을 감바가 길게 노래한다 — 잔치의 흥겨움이 아니라 감동과 감사",
+   "does": "수군거림 → 문 열림·등불 463.9 → 돈주머니 474–482 → 머묾",
+   "prompt": "Intimate lamplit room at night, early-music chamber score, slow and earnest, never a dance: at first a hushed low viola da gamba with a few soft pizzicato notes, like neighbours whispering in the street; at about 4 seconds the door opens and a warm lute enters with slow open chords, rubato, about 60 BPM, D major with a gentle modal colour; at about 10 seconds the viola da gamba sings a long humble, tender melody over the lute, like a man whose heart has turned; at about 16 seconds, as purses are pushed across the table, a second gamba joins and the harmony warms and widens, moved and grateful rather than cheerful; at about 27 seconds it settles onto a held glowing chord. No percussion, no synths",
+   "gen_len": 35,
+   "cost": 525,
+   "prev": {
+    "prompt": "Warm intimate evening in a lamplit house, Baroque-era chamber score: lute and viola da gamba over soft pizzicato, at first hushed and whispering like neighbours muttering in the street; at about 4 seconds a joyful lilting dance begins as the door opens and lamps come up, D major, about 92 BPM, recorder and harpsichord joining; at about 16 seconds fuller and generous as purses are pushed across a table and coins spill, bright and glad; at about 27 seconds settles onto a held glowing chord, no synths, no drums",
+    "family": "등불 켠 집: 류트·비올라 다 감바·리코더·하프시코드(바로크 실내악)",
+    "role": "바깥의 수군거림(4 s)에서 문이 열리며 잔치가 되고, 돈주머니를 내놓는 기쁨을 음악이 먼저 터뜨린다 — 그림은 식탁, 음악은 바뀐 마음",
+    "takes_moved": "takes-music-v3/B2v1-a·b.mp3",
+    "why": "#221 관리자 2026-12-10 「B2 삭개오 집 배경음악 너무 경쾌한 느낌이라서 어색해」"
+   }
+  },
+  {
+   "takes": 2,
+   "theme": "none",
+   "id": "B3",
+   "at": 490.6,
+   "len": 12,
+   "part": 4,
+   "scenes": [
+    16
+   ],
+   "short": "S07",
+   "pilot": "B",
+   "family": "문빛: 높은 현·첼레스타·하프 아르페지오·말 없는 합창·높은 호른",
+   "role": "문에서 흘러나온 빛이 어둠 속 잃어버린 사람에게 닿는 것을 호른 한 줄이 「찾아냄」으로 말한다(인자가 온 것은)",
+   "does": "문빛 490.6, 빛이 닿음 496.7, 502 맺음",
+   "prompt": "Radiant night film score: light streaming out of an open door into a dark street — shimmering high strings, celesta and harp arpeggios running outward, a soft wordless choir swelling underneath, D major, wonder and tenderness; at about 6 seconds a single high horn line reaches out and lands gently, as if finding someone lost in the dark; ends glowing and hopeful at 12 seconds, no synths, no drum kit",
+   "gen_len": 16,
+   "cost": 480
+  },
+  {
+   "id": "K12",
+   "at": 501.3,
+   "len": 18,
+   "part": 4,
+   "scenes": [
+    17
+   ],
+   "short": null,
+   "theme": "none",
+   "scene_ko": "8:21–8:39 그날 밤 골목, 삭개오의 집 앞에서 떡과 돈이 손에서 손으로 건네지고, 그가 등잔을 받아 들고 어두운 골목으로 종종걸음, 한 문을 세 번 두드리자(8:35) 문이 열리며 따뜻한 빛. 해설 「착해져서 왕을 만난 것이 아니라, 왕을 만나서 달라진 것입니다」 「이제 그도 다른 사람을 찾아가게 된 것입니다」.",
+   "role": "한낮 시장에서 나무 위를 엿보던 클라리넷(B1)이 이번엔 남을 찾아가는 사람의 걸음이 된다 — 악기로 「달라진 사람」을 말함. 두드리는 세 번 동안 음악이 멈춰 노크가 들리게 하고, 문이 열리면 따뜻한 화음 — 다음 장면의 환호로 열린 채 넘긴다.",
+   "family": "밤 골목의 세레나데: 클라리넷(삭개오 — B1의 그 악기) + 피치카토 콘트라베이스 + 하프 → 현·하프의 따뜻한 화음(문이 열림)",
+   "does": "나눔 0.7–7.5 · 등잔 들고 골목 7.7 걸음 빨라짐 · 노크 13.7–14.4 멈춤 · 문 열림 15 화음 · 17.6 컷",
+   "mix_note": "클라리넷은 목소리 음역 — 해설 N34·N35 밑에선 낮은 음역으로",
+   "prompt": "A night-alley serenade after a feast: a solo clarinet sings a kind, light-footed tune over a soft pizzicato double bass, 72 BPM, F major. At about 7.5 seconds a man hurries with a lamp into a dark alley and quick harp steps join. At about 13.5 seconds the music stops for three knocks on a door. At about 15 seconds the door opens and a warm chord of strings and harp blooms, held until 17.5 seconds, then breaks off.",
+   "takes": 2,
+   "gen_len": 22,
+   "cost": 330,
+   "v3": {
+    "family": "비올라 독주",
+    "prompt": "A night alley with one lamp: a solo viola continues a small, kind phrase, slow and quiet, D major, free tempo, like bread passed from hand to hand. At about 10 seconds, after a knock on a door, it stops on an open, unresolved note and waits. No other instruments."
+   }
+  },
+  {
+   "id": "K13a",
+   "at": 518.6,
+   "len": 9,
+   "part": 4,
+   "scenes": [
+    18
+   ],
+   "short": "S08",
+   "theme": "none",
+   "scene_ko": "8:39–8:48 예루살렘이 보이는 언덕길, 종려가지를 든 사람들의 긴 그림자가 강처럼 흘러간다. 해설 「사람들이 왕이 오신다고 환호하던 그때」 — 그 가운데 한 그림자가 걸음을 늦추고 멈춘다(8:45). 8:47 「그런데 예수님은, 그 성을 보며 우셨습니다」.",
+   "role": "오천 명 때와 같은 들뜸(같은 오해) — 화면엔 그림자뿐인데 음악이 환호하는 군중을 만든다. 그분이 멈추는 순간 행렬이 앞으로 지나가 버리듯 멀어지고, 「우셨습니다」 직전 1초 안에 소리가 다 빠진다.",
+   "family": "예루살렘 길의 축제 행렬: 프레임 드럼·다르부카·탬버린·손뼉·밝은 줄나(태평소류)·현 (4:25 군중 춤과 같은 색)",
+   "does": "행렬 0.3 · 멈춤 6.7 멀어짐 · 8 1초 안에 빠짐",
+   "mix_note": "해설 N133 밑의 축제 — 손뼉·탬버린·줄나가 바쁘면 이 큐를 낮춘다",
+   "prompt": "A festive procession on the road to Jerusalem: a crowd's eager, slightly too excited celebration — frame drums, darbuka, tambourines, hand claps and a bright shawm over bright strings, 112 BPM, A major, palm branches waving. At about 6.5 seconds the band seems to pass on ahead, a little farther away. At about 8 seconds the whole sound drains away within one second, as if hearing were lost.",
+   "takes": 2,
+   "gen_len": 13,
+   "cost": 195,
+   "v3": {
+    "family": "밝은 현 + 프레임 드럼 + 탬버린 반짝임(장면 10 군중과 같은 색)",
+    "prompt": "A hot golden afternoon, crowds waving palm branches on the road to a great city: the same eager, slightly too excited festive dance of a crowd hoping for a king — bright strings, frame drum, a shimmer of tambourine, 112 BPM, A major. At about 8 seconds the whole sound drains away within one second, as if all hearing were lost. No drum kit, no synths."
+   }
+  },
+  {
+   "id": "K13b",
+   "at": 526.4,
+   "len": 51.6,
+   "part": 4,
+   "scenes": [
+    18,
+    19
+   ],
+   "short": "S08",
+   "gives_way": [
+    [
+     531.8,
+     541.1,
+     "Q108"
+    ]
+   ],
+   "theme": "none",
+   "scene_ko": "8:46–9:38 컷 없는 한 호흡. 그분이 고개를 숙이고 한숨, 금빛 성으로 다가간다 — Q108 「너도 오늘 평화에 관한 일을 알았더라면…」. 9:01 같은 화면에서 성이 무너지고 연기(40년 뒤의 예언, Q108b). 연기가 걷히면 저녁 지붕들: 아이가 뛰고 빨래를 걷고, 문마다 등불이 켜진다(9:19–9:23). 해설 「예수님이 꿈꾸신 나라는 삭개오처럼 잃어버린 사람들이 하나님께 돌아오는 나라」 → 그분이 성문으로 걸어 들어가신다 — 「그 꿈을 이루시려고, 그분은 그 성으로 들어가셨습니다」.",
+   "role": "이 영화에서 슬픔이 맞는 자리 — 왕이 우신다. 바이올린 독주가 그분의 눈물을, 불타는 성엔 북 없이 먼 남성 합창의 애도(심판의 쾅이 아님). 연기가 걷혀 평범한 저녁 지붕이 되면 삭개오 집의 그 감바가 자장가처럼 등불을 켜고, 성으로 들어가실 때 조용하고 단단한 걸음 — 슬픔 → 따뜻함 → 결의를 한 호흡으로.",
+   "family": "우는 왕의 애가(유대 칸토르풍 바이올린 독주, 프라이기시 선법) → 낮은 남성 합창(불타는 성) → 감바·하프 자장가(등불 켜지는 지붕) → 낮은 현·프레임 드럼의 결의",
+   "does": "고개 숙임 1.1 바이올린 · 말씀 5.4 긴 음 · 불타는 성 14.7 남성 합창 · 지붕 23.4 감바 자장가 · 등불 32–36.5 · 걸어 들어가심 38.5 걸음 · 50 맺음",
+   "prompt": "One unbroken breath for a king weeping over a city: a solo violin laments in Jewish cantorial style, freygish mode on D, very slow, over a low drone; at about 5 seconds one long held note. At about 14.5 seconds the city burns in a vision: no percussion, a distant wordless men's choir mourning. At about 23.5 seconds dusk rooftops: a tender cradle-song on viola da gamba and harp as lamps are lit. At about 38.5 seconds a firm walking pulse, low strings and frame drum, D major, resolving at 50.",
+   "takes": 2,
+   "gen_len": 56,
+   "cost": 840,
+   "v3": {
+    "family": "바이올린 독주 탄식 → 첼로·베이스의 낮은 애도 → 류트·감바(식탁의 소리 = 삭개오 집의 등불) → 조용한 걸음",
+    "prompt": "One unbroken breath of music. A solo violin alone weeps over a city, very slowly, D minor, over a low string pedal. At about 5 seconds it holds a single long note, almost still. At about 15 seconds a vision of the city burning far in the future: the music does not become violent — only a very low, slow, mourning chord on cellos and basses, like a king's sad gaze across the smoke. At about 31 seconds, as lamps are lit in dark doorways, the warmth of a lute and a viola da gamba returns — the same table music as the house of the tax collector that night. At about 40 seconds a quiet, firm walking pulse on low strings, 52 BPM, resolute but not triumphant, resolving in D major at about 49 seconds. No percussion at all, no synths, no brass, no piano."
+   }
+  },
+  {
+   "id": "K14",
+   "at": 576.4,
+   "len": 51.9,
+   "part": 5,
+   "scenes": [
+    20,
+    21
+   ],
+   "short": "S09",
+   "intro_s": 3.5,
+   "motif": "sword-2",
+   "theme": "none",
+   "scene_ko": "9:36–10:28 흑백 그림자의 세계. 장 제목 「닭이 울 때」. 마지막 밤 다락방, 베드로가 일어나 주먹을 쥐고 Q109 「주여 내가 주와 함께 옥에도, 죽는 데에도 가기를 각오하였나이다」. 「오늘 닭이 울기 전에 네가 세 번…」. 10:01 올리브 숲에 횃불 — 무리가 칼과 몽둥이를 들고 온다. 10:08 베드로가 칼을 뽑아 종의 귀를 벤다. 「그는 아직도 칼로 세우는 나라를 생각하고 있었습니다」. 칼이 내려가고 그분이 귀를 만져 고치신 뒤 끌려가신다.",
+   "role": "색이 빠진 세계엔 색 빠진 악기 — 약음 트럼펫의 다짐은 용감하지만 밑바닥 트레몰로가 흔들려 이미 무너질 것을 안다. 경고에서 바닥이 꺼지고, 횃불엔 둔한 심장박동, 칼이 번쩍이는 순간 현의 찌름(효과음이 앞), 「칼로 세우는 나라」에 낮은 호른의 칼 걸음이 시작하려다 비틀거림, 귀가 고쳐질 때 따뜻한 한 음. 끝은 맺지 않고 닫힌 쉼.",
+   "family": "흑백 표현주의 무성영화 실내악(1920년대): 베이스 클라리넷·약음 트럼펫·트레몰로 현·둔한 팀파니 심장박동·낮은 호른(칼의 나라 ②)·비올라 한 음",
+   "does": "장 제목 밑 0–3.5 · 다짐 9 약음 트럼펫 · 경고 16.6 바닥 꺼짐 · 횃불 25 심장박동 · 칼 32–34.5 찌름 · 칼의 나라 37.5 비틀 · 귀 48.6 한 음 · 51 닫힌 쉼",
+   "prompt": "1920s silent-film expressionist score, black and white: the first 3.5 seconds a low bass-clarinet breath. At about 9 seconds a brave muted-trumpet phrase over trembling tremolo strings. At about 17 seconds the floor drops to one low note. At about 25 seconds torches: a muffled timpani heartbeat, 48 BPM, creeping pizzicato. At about 34 seconds a sharp string stab; at about 37.5 seconds low horns try a march and falter. At about 48.5 seconds one warm viola note; it ends unresolved at 51.",
+   "takes": 2,
+   "gen_len": 56,
+   "cost": 840,
+   "v3": {
+    "family": "색을 뺀 소리: sul tasto 첼로·콘트라베이스, 비브라토 없음, 높은 현·하프 없음 + 둔한 프레임 드럼 심장박동",
+    "prompt": "Black and white, with all colour taken away: no vibrato, strings played sul tasto, no high strings, no harp. The first 3 seconds are one low contrabass breath. In a candle-lit upper room, at about 9 seconds, a solo cello plays a short, brave phrase that rises and turns home — bold, but over a shaking, uneasy tremolo floor. At about 17 seconds the floor gives way and only a low sustained note remains. From about 25 seconds a slow, low heartbeat on a muffled frame drum, 48 BPM, as torches come through the olive trees. At about 37 seconds a distant muted horn sounds the tread of a kingdom of swords, once, and fades. At about 43 seconds one warm note on a viola, as a wound is healed. It ends in a held, closed silence — not resolved — at about 51 seconds. No synths, no drum kit."
+   }
+  },
+  {
+   "id": "K15",
+   "at": 627.6,
+   "len": 20.6,
+   "part": 5,
+   "scenes": [
+    22
+   ],
+   "short": "C2",
+   "edit": {
+    "stop_at": 648.17,
+    "why": "닭 울음(N149 쉼표, 그림은 한 프레임에 마당 소리가 끊김)"
+   },
+   "deepest_quiet": {
+    "at": [
+     648.2,
+     674.5
+    ],
+    "music": 0,
+    "floor_db": -45,
+    "holds": "낮은 공기(실내 울림)만 바닥으로, 그 위에 그림이 움직이는 소리 셋 — 그분의 발걸음이 멈춤(≈653.0), 베드로의 숨 들이쉼(≈661.6), 기억의 목소리 N141 메아리(≈662.4, 연출안 bw-rooster-p1). 바람·숯불·횃불은 뺀다"
+   },
+   "theme": "none",
+   "scene_ko": "10:28–10:48 대제사장 집 뜰의 숯불 둘레 그림자. 10:35 여종이 와서 베드로를 가리키고, 그가 돌아선다 — 「내가 그를 알지 못하노라」. 「두 번, 그리고 세 번」(10:43–10:44) 벽의 그림자가 돌아서고 고개를 젓는다. 「세 번째 말이 끝나기도 전에, 닭이 울었습니다」 → 10:48 닭 울음에서 모든 소리가 끊긴다.",
+   "role": "숯불 소리가 주인공 — 음악은 숨만 쉰다. 부인할 때마다 금속의 떨림이 하나씩 오고 소리의 폭이 한 단계씩 좁아져 마음이 오그라드는 것을 들려준다. 닭 울음(648.17)에서 뚝 — 그 뒤 26 s 음악 0. 이 큐의 앞 2–3 s(「그 밤의 숨」)는 15:37 숯불이 겹칠 때와 16:32 「너는 돌이킨 후에」에서 다시 들린다.",
+   "family": "숯불 곁의 숨: 낮은 콘트라베이스 활 + 베이스 클라리넷의 숨 + 부인할 때마다 떨리는 활 켠 금속(워터폰)",
+   "does": "숨 0 · 첫 부인 11.9 떨림·좁아짐 · 두 번 15.4 · 세 번 16.6 실 한 가닥 · 20.57 뚝",
+   "prompt": "Night by a charcoal fire, almost no music, only breath: a very low bowed contrabass and a bass clarinet breathing slow, dark air, about 48 BPM, barely felt, B minor. At about 12 seconds a faint bowed-metal shiver, and the sound narrows. At about 15.5 seconds another shiver, narrower; at about 16.5 seconds a third — now only a single thread. At about 20.5 seconds it stops dead, as if cut, and nothing follows. No synths, no melody.",
+   "takes": 2,
+   "gen_len": 25,
+   "cost": 375,
+   "v3": {
+    "family": "콘트라베이스 숨 + sul tasto 첼로 드론(선율 없음)",
+    "prompt": "A night courtyard by a charcoal fire, in black and white: only a very low contrabass breath and a faint cello drone played sul tasto, no vibrato, no melody, about 48 BPM, barely felt. At about 8 seconds the sound narrows, thinner and more pressed. At about 15 seconds it narrows again — almost nothing, a single thread. At about 20.5 seconds it stops dead, as if cut, and nothing follows. No drums, no synths, no high strings."
+   }
+  },
+  {
+   "id": "W2a",
+   "at": 674.5,
+   "len": 18,
+   "part": 5,
+   "scenes": [
+    23
+   ],
+   "short": "C2",
+   "window": true,
+   "fin": 0.8,
+   "fout": 0.6,
+   "theme": "none",
+   "scene_ko": "11:14–11:32 동트기 전 어두운 골목, 베드로가 벽에 기대 무너지며 소매에 막힌 흐느낌, 주저앉는다. 11:23 차가운 새벽빛이 그의 머리 위에서 멈추고, 11:30 골목이 검게 닫힌다. 해설 없음(음악이 앞에 서는 자리 W2) → 11:31 장 제목 「십자가 위의 왕」.",
+   "role": "이 영화에서 가장 깊은 슬픔이 맞는 자리 — 1:15에 처음 들린 베드로의 악기(두둑)가 혼자, 흐느낌 사이사이에 숨을 두며 운다. 커지지 않는다. 장 제목 위에서 으뜸음에 앉아 끝을 맺어 「여기서 끝이 아니다」를 남긴다. (W2a+W2b 두 파일 이음 대신 한 파일 — v3의 W2-alt)",
+   "family": "두둑 독주(베드로의 통곡) — 반주 없음",
+   "does": "흐느낌 사이 숨 · 새벽빛 8.6 낮은 A · 14 으뜸음 D에 앉아 끝까지",
+   "changed": "W2a(PT-A 앞 8 s)+W2b(이어 받는 첼로) → 새 두둑 한 파일 18 s(674.5–692.5). PT-A 주제 없음(#203), 이음새(M1) 위험 제거 — v3의 W2-alt 자리",
+   "prompt": "In a dark alley before dawn a man weeps: a solo duduk alone, close and quiet, sings one slow lament with long breaths between its phrases, so that muffled sobbing can be heard in the gaps, D minor, free tempo, tender, never swelling. At about 8.5 seconds a cold grey light stops above him and the duduk lingers on a low A. At about 14 seconds it settles onto a long low D, the home note, and holds it without fading until the end at 18 seconds.",
+   "takes": 2,
+   "gen_len": 22,
+   "cost": 330,
+   "v3": {
+    "family": "PT-A 첼로 혼자(파일 앞 약 8 s — 현이 들어오기 전까지)",
+    "draft": "sound/theme/PT-A-cello.mp3"
+   }
+  },
+  {
+   "id": "K17",
+   "at": 692.2,
+   "len": 19.3,
+   "part": 6,
+   "scenes": [
+    24
+   ],
+   "short": "R3",
+   "gives_way": [
+    [
+     698.9,
+     704.3,
+     "Q5"
+    ]
+   ],
+   "motif": "sword-3",
+   "theme": "none",
+   "scene_ko": "11:32–11:52 「날이 밝자, 예수님은 총독 빌라도 앞에 서셨습니다」. 렘브란트풍 돌방, 총독이 몸을 숙이자 왕좌 그림자가 벽을 타고 커진다. Q5 「내 나라는 이 세상에 속한 것이 아니니라」(11:39) — 해가 언덕을 넘어 창빛이 금색으로 바뀌고 총독의 그림자가 작아진다. 「몇 시간 전 베드로가 뽑았던 그 칼로는, 세울 수 없는 나라였습니다」 — 횃불이 꺼지며 창 그림자들이 사라진다.",
+   "role": "세상 권력의 무게를 화면보다 크게 — 낮은 금관과 오르간의 사라반드가 거대한 그림자. 「이 세상에 속하지 않은 나라」에서 위로부터 맑은 현의 화음이 들어와 무게가 물러나고, 칼의 나라 걸음이 한 번 더 나왔다 흐려져 사라진다(세 번째 해체). 끝엔 고요한 높은 화음만.",
+   "family": "렘브란트의 관정: 무거운 바로크 사라반드(낮은 색벗·바순·오르간) → 고요한 높은 현의 화음, 약음 색벗(칼의 나라 ③)",
+   "does": "그림자 2 사라반드 · 말씀·해 6.8 높은 현 · 칼 12 흐려짐 · 횃불 16.3 꺼짐 · 19 높은 화음만",
+   "prompt": "A governor's stone hall at dawn, painted by Rembrandt: a heavy Baroque sarabande for low sackbuts, bassoons and organ, D minor, 50 BPM, a throne's shadow on the wall. At about 7 seconds the sun clears the hills: a pure, calm high string chord enters as the low brass sits back. At about 12 seconds muted sackbuts try the tread of a kingdom of swords once more and it blurs away. It ends at about 19 seconds on the calm high chord alone.",
+   "takes": 2,
+   "gen_len": 23,
+   "cost": 345,
+   "v3": {
+    "family": "콘트라베이스·콘트라바순 + 낮은 팀파니 롤(권력의 무게), 약음 호른(칼의 나라 ③)",
+    "prompt": "A stone judgment hall at first light, the first cold grey of dawn at a high window, a brazier low in the dark: a heavy, low weight of contrabasses, contrabassoon and a slow, soft timpani roll, like the enormous shadow of a throne on the wall, 50 BPM, D minor. At about 7 seconds the weight lifts slightly and holds one quiet open chord, still. At about 12 seconds a faint muted horn plays the tread of a kingdom of swords, and it blurs and dissolves like a shadow fading from a wall. It ends on a thin, cold low hum at about 19 seconds. No drum kit, no synths, no high strings."
+   }
+  },
+  {
+   "id": "K18a",
+   "at": 710.8,
+   "len": 17.2,
+   "part": 6,
+   "scenes": [
+    25
+   ],
+   "short": "R3",
+   "theme": "none",
+   "scene_ko": "11:51–12:08 목탄 잿빛 언덕, 멀리 세 십자가. 하늘이 목탄으로 문질러 어두워지고(11:53), 가운데 죄패에 붉은 점 하나(11:57). 해설 「십자가 위 죄패에는 ‘유대인의 왕’이라 쓰여 있었습니다」 「죄목으로 써 붙인 그 패가, 사실은 맞는 말이었습니다」 — 붉은 점만 남기고 더 어두워진다.",
+   "role": "가장 무거운 자리는 가장 단순하게 — 느린 종소리가 시간이 멈춘 대낮의 어둠을, 회색 그림의 붉은 점 하나를 바이올린 한 음이. 반음 가라앉음이 「더 어두워짐」. 탄식하는 선율은 넣지 않는다.",
+   "family": "아르보 패르트풍 성음악 미니멀리즘: 느리게 울리는 낮은 종 + 창백한 현 드론 + 바이올린 한 음(붉은 점)",
+   "does": "어두워짐 1.8 · 붉은 점 5.9 한 음 · 11.3 반음 가라앉음 · 16.5 종 한 번",
+   "prompt": "Stark sacred minimalism in the manner of Arvo Pärt, for a charcoal drawing of three crosses in a noon darkness: a soft low bell tolls slowly over a still, pale drone of strings, A aeolian, no pulse. At about 6 seconds one single high note on a solo violin, like a red point in a grey drawing, held. At about 11 seconds the drone sinks a semitone darker. At about 16.5 seconds the bell tolls once more and everything stays still. No synths.",
+   "takes": 2,
+   "gen_len": 21,
+   "cost": 315,
+   "v3": {
+    "family": "나눈 첼로·베이스 드론 + 낮은 클라리넷 한 음",
+    "prompt": "Charcoal-grey darkness at midday, three crosses far away: a near-silent low drone of divided cellos and basses, unmoving, no pulse, D minor. At about 5 seconds one single soft note on a low clarinet, like one red point in a grey drawing, then nothing but the drone. At about 11 seconds it grows darker, sinking a semitone. It ends still. No drums, no synths, no melody."
+   }
+  },
+  {
+   "id": "K18b",
+   "at": 727.3,
+   "len": 16.6,
+   "part": 6,
+   "scenes": [
+    25
+   ],
+   "short": null,
+   "edit": {
+    "stop_at": 743.9,
+    "why": "하드 컷 — 「베드로는 없었습니다」 빈 길(743.9–748.9)은 바람만, 음악 0"
+   },
+   "theme": "none",
+   "scene_ko": "12:07–12:24 카메라가 언덕 아래를 옆으로 미끄러지며 양쪽 십자가가 어둠에서 다시 나온다 — Q131 「하나는 그의 우편에, 하나는 좌편에 있더라」. 「제자들이 구했던 오른편과 왼편, 그곳에는 십자가가 서 있었습니다」 — 제자들의 그림자가 겹쳤다 지워지고, 영화에 한 번뿐인 돌리 줌(12:20). 12:24 하드 컷.",
+   "role": "오른편·왼편의 아이러니 — 종 두 음이 두 십자가를 왼쪽·오른쪽에 세우고, 5:42 목판에서 번쩍였던 야심의 팡파르가 음이 틀어진 채 유령처럼 지나간다. 돌리 줌에서 숨을 들이쉬듯 넓어지되 커지지 않고, 하드 컷에서 뚝 — 「베드로는 없었습니다」 빈 길은 바람만.",
+   "family": "같은 종·드론 + 두 십자가의 종 두 음 + 일그러진 금관 팡파르 메아리(5:42의 야심)",
+   "does": "두 십자가 0.6 종 두 음 · 유령 10 틀어진 팡파르 · 돌리 줌 12.9 넓어짐 · 16.6 뚝",
+   "prompt": "The same stark bell and pale string drone continue, no pulse: at about half a second two quiet bell notes, one low on the left and one on the right. At about 10 seconds a faint, bent echo of a proud brass fanfare — muted, out of tune, dissolving like a ghost being rubbed out. At about 13 seconds the sound breathes in and widens without getting any louder. At about 16.5 seconds it stops at once.",
+   "takes": 2,
+   "gen_len": 21,
+   "cost": 315,
+   "v3": {
+    "family": "같은 드론 + 일그러진 호른 메아리",
+    "prompt": "Still the grey hill: the low drone continues, no pulse. At about half a second, two quiet low notes, one on the left and one on the right. At about 9.5 seconds the sound breathes in and widens without getting louder, and a faint, bent echo of a proud horn call — an old wish for places of honour — is heard distorted and out of tune. At about 16.5 seconds it stops at once. No drums, no synths."
+   }
+  },
+  {
+   "id": "K19",
+   "at": 749.9,
+   "len": 31.2,
+   "part": 6,
+   "scenes": [
+    26
+   ],
+   "short": "S10",
+   "gives_way": [
+    [
+     776.8,
+     781.9,
+     "Q14"
+    ]
+   ],
+   "edit": {
+    "silence": [
+     776,
+     776.8
+    ],
+    "why": "낙원 말씀(Q14 776.8) 앞 0.8 s 완전히 쉼 — v3의 [774.5,775.3]은 옛 시각(silences.near [776,776.8]과 맞춤)"
+   },
+   "theme": "none",
+   "scene_ko": "12:30–13:01 한 십자가 가까이. 「두 강도는 처음엔 다 예수님을 욕했습니다. 그런데 그 가운데 한 사람이 달라졌습니다」 — 빛이 한 십자가 쪽으로 기운다. 「착한 일을 할 시간도, 갚을 것도 없었습니다」 — 어둠이 사방에서 좁혀 온다. Q13 「예수여 당신의 나라에 임하실 때에 나를 기억하소서」(12:50). 0.8 s 정적. Q14 「오늘 네가 나와 함께 낙원에 있으리라」(12:57) — 구름 틈에서 가는 빛 한 줄기가 십자가 발치에 닿는다.",
+   "role": "아주 작은 빛엔 아주 작은 소리 — 하프 한 음씩이 희미한 빛, 강도 위에 높은 목소리 하나가 머문다. 간청 밑에 낮은 허밍, 낙원 말씀 앞 0.8 s 완전한 정적, 빛 한 줄기에 화음이 열린다(크기가 아니라 화성으로). 슬픔에서 은혜로 넘어가는 문.",
+   "family": "한 줄기 빛의 은혜: 하프 한 음씩 + 높은 소년 목소리 + 낮은 남성 허밍(간청) → 현·합창의 F장조",
+   "does": "빛 기움 3.9 하프 · 강도 위 빛 9.5 높은 목소리 · 간청 20.4 허밍 · 정적 26.1–26.9 · 빛 27.7 F장조 열림",
+   "prompt": "Grace from one ray of light, in stark sacred stillness: single soft harp notes, one at a time and far apart, over a faint drone, A minor, free tempo. At about 9.5 seconds a high wordless treble voice holds one note. At about 20.5 seconds a low men's voice hums a quiet five-note plea. At about 26 seconds silence for under a second. At about 27 seconds a soft, luminous F major chord of strings and choir opens like a ray of light and holds to the end.",
+   "takes": 2,
+   "gen_len": 35,
+   "cost": 525,
+   "v3": {
+    "family": "첼로·베이스 피치카토의 한 음씩 → 높은 바이올린 하모닉스 → 첼로 간청 → 현의 F장조(열림)",
+    "prompt": "Close to one cross in the grey: single soft pizzicato notes on cellos and basses, one at a time and far apart, like a very small light; D minor, free tempo. At about 15 seconds a faint high violin harmonic appears and stays. At about 20 seconds a low solo cello line, a quiet plea of five notes. At about 26 seconds complete silence for one second. At about 27 seconds the harmony opens into a soft, luminous F major chord on the strings, unmoving, like one ray of light through clouds, and holds to the end. No drums, no synths, no piano."
+   }
+  },
+  {
+   "id": "K19r",
+   "at": 781,
+   "len": 5.5,
+   "part": 6,
+   "scenes": [
+    26
+   ],
+   "short": "S10",
+   "fin": 0.8,
+   "theme": "none",
+   "scene_ko": "13:01–13:06 「빈손으로, 그 나라에 들어갔습니다」 → 목탄 종이가 책장처럼 넘어가 성전 도면이 그려지기 시작한다.",
+   "role": "7:09 아이의 빈손과 같은 음 — 「빈손」이 두 번 같은 소리로 들려 강도와 아이가 같은 방식으로 나라에 들어감을 귀로 잇는다.",
+   "family": "K10b의 「빈손」 맺음(하프·클라리넷 플라갈) 다시",
+   "reuse": {
+    "cue": "K10b",
+    "from_s": 25
+   },
+   "keep_reuse_why": "「빈손」의 운 — 아이의 빈손(7:09)과 강도의 「빈손으로」(13:01)가 같은 음이어야 짝이 들린다(연출 운 표). ElevenLabs로는 같은 맺음을 다시 못 만든다.",
+   "takes": 0,
+   "gen_len": 0,
+   "cost": 0,
+   "v3": {
+    "family": "K10b의 「빈손」 맺음 다시",
+    "reuse": {
+     "cue": "K10b",
+     "from_s": 25
+    }
+   }
+  },
+  {
+   "id": "K20",
+   "at": 785.3,
+   "len": 5,
+   "part": 6,
+   "scenes": [
+    27
+   ],
+   "short": "S11",
+   "intro_s": 3.2,
+   "near_silence": [
+    790.1,
+    791
+   ],
+   "theme": "none",
+   "scene_ko": "13:05–13:10 쇠갈색 잉크로 성전 도면이 그려지고 붉은 선 하나(휘장)가 마지막에 그어진다. 잉크 선이 돌벽으로 솟고 성소의 등잔이 켜진다. Q14a 「이에 성소 휘장이 위로부터 아래까지 찢어져 둘이 되니라」(13:09) — 휘장 직전 거의 무음(13:10).",
+   "role": "숨을 참게 하는 5초 — 펜 소리 위에 낮은 화음을 촘촘히 쌓아 긴장을 올리고, 찢어지기 직전 거의 무음으로 떨어져 찢어짐 효과음이 먼저 들리게 비운다.",
+   "family": "르네상스 코덱스 도면: 낮은 체임버 오르간 페달 + 비올 콘소트가 쌓는 긴장",
+   "does": "도면 0 · 벽이 솟음 0.9 쌓임 · 등잔 2.1 · 4.5 거의 무음",
+   "prompt": "A Renaissance codex drawing coming to life, ink turning into stone: a low chamber-organ pedal and a consort of viols quietly stacking a tense, hushed chord, D minor, no pulse, tighter and tighter as lamps are lit; at about 4.5 seconds it drops away almost to silence.",
+   "takes": 2,
+   "gen_len": 9,
+   "cost": 135,
+   "v3": {
+    "family": "낮은 오르간 페달 + 낮은 현 쌓기",
+    "prompt": "Iron-gall ink drawing a temple plan on old paper: a low organ pedal and quiet low strings slowly stacking, tense and hushed, no pulse, D minor. At about 4.5 seconds it drops away almost to silence. No drums, no synths."
+   }
+  },
+  {
+   "id": "W3",
+   "at": 792.3,
+   "len": 16.4,
+   "part": 6,
+   "scenes": [
+    27
+   ],
+   "short": "S11",
+   "window": true,
+   "swell": "SW1",
+   "fin": 1,
+   "theme": "none",
+   "scene_ko": "13:12–13:29 휘장이 위에서 아래로 찢어지고 흰 금빛이 쏟아진다. 카메라가 찢어진 틈으로 다가가 지성소 문턱에 선다(13:28). 해설 없음 → 13:28 「하나님과 사람 사이를 가로막던 그 휘장이었습니다」.",
+   "role": "영화의 첫 큰 고조(W3) — 찢어지는 소리(효과음) 1–1.5 s 뒤에 음악이 터진다. 그림의 빛보다 음악이 「막힌 것이 열렸다」의 크기를 말한다: 합창·오르간·팀파니로 경외와 해방, 폭력은 아님. 해설이 들어올 때쯤 밝은 화음으로 내려앉는다.",
+   "family": "와이드스크린 성서 영화의 계시 장면: 전체 관현악·큰 무언 합창·깊은 오르간 페달·팀파니 롤·밝은 트럼펫",
+   "does": "들어옴(부푸는 중) 0 · 다 참 2 · 정점 5–9 · 내려옴 10 · 밝은 지속 15",
+   "prompt": "Revelation scene of a widescreen biblical epic, a temple curtain torn and white-gold light pouring through: full orchestra, a large wordless choir, deep organ pedal and rolling timpani, D major, broad, 60 BPM. It enters already rising and is full at about 2 seconds; greatest height at about 5 to 9 seconds with bright trumpets over the choir — awe and release, never violence. From about 10 seconds it lowers gently; at about 15 seconds a soft, luminous sustained chord.",
+   "takes": 2,
+   "gen_len": 20,
+   "cost": 300,
+   "v3": {
+    "family": "현 전체 + 가사 없는 합창 + 깊은 오르간 페달 (하프·첼레스타는 아직 없음)",
+    "prompt": "The temple curtain torn from top to bottom and white-gold light pouring through. It enters already rising but clearly below full — full strings, a wordless choir on \"ah\" and a deep organ pedal, D major, broad, about 60 BPM — swelling through the first 1.5 seconds and reaching full strength only at about 2 seconds. It rises to its greatest height at about 5 to 9 seconds: awe and release, never violence. From about 10 seconds it lowers gently, still bright, and at about 15 seconds it is a soft, luminous sustained chord. No drums, no synths, no percussion, no harp."
+   }
+  },
+  {
+   "id": "K20b",
+   "at": 807.9,
+   "len": 26.6,
+   "part": 6,
+   "scenes": [
+    28
+   ],
+   "short": "S11",
+   "theme": "none",
+   "scene_ko": "13:28–13:55 빈 지성소가 빛으로 가득 찬다. 「이제 예수님을 믿는 사람은 누구든지, 그분의 피를 힘입어 하나님 앞에 나아갈 수 있습니다」 — 빛의 앞자락이 성소를 지나 문밖 뜰의 사람들에게 흘러간다(13:38). 「우리 죄로 닫혀 있던 그 나라의 문을, 왕이 자기 목숨으로 여셨습니다」 — 어둠이 닫히며 빛이 열린 문 모양이 된다(13:47).",
+   "role": "고조가 가라앉아도 빛은 꺼지지 않게 — 처음엔 선율 없는 밝은 지속, 빛이 사람들에게 흘러가는 속도로 하프·플루트가 바깥으로 흐르고, 문 모양의 빛에서 호른이 「들어오라」는 따뜻한 화음. 해설(복음의 핵심) 밑이라 목소리 자리를 비운다.",
+   "family": "빛이 흘러나감: 높은 현의 밝은 지속 → 하프 아르페지오·플루트의 흐르는 선율 → 호른의 따뜻한 F장조(문 모양의 빛)",
+   "does": "빛 가득 1.7 지속 · 흘러감 10.5 하프·플루트 · 문 모양 19.5 호른 F장조 · 26 맺음",
+   "prompt": "After a great climax, light filling an empty holy room: a bright sustained chord of high strings, D major, 56 BPM, spacious, no melody for the first 10 seconds. At about 10.5 seconds the light flows out to people in a courtyard: harp arpeggios and a warm flute line pass outward. At about 19.5 seconds the light becomes an open door: a soft horn and the strings move to a warm, welcoming F major and hold, ending at about 26 seconds.",
+   "takes": 2,
+   "gen_len": 31,
+   "cost": 465,
+   "v3": {
+    "family": "현 + 부드러운 오르간의 밝은 지속 → 비올라의 오르는 음형",
+    "prompt": "After a great swell, light filling an empty holy room: a bright, sustained chord of strings and soft organ, D major, about 56 BPM, still and spacious, with no melody for the first 10 seconds. At about 10 seconds the light flows outward: a slow rising figure on the violas passes from instrument to instrument, like light reaching people standing in an outer court. At about 19 seconds a door-shaped opening of light — the harmony moves to a warm, open F major and holds, ending at about 26 seconds. No drums, no synths."
+   }
+  },
+  {
+   "id": "K20r",
+   "at": 834.1,
+   "len": 13.5,
+   "part": 6,
+   "scenes": [
+    28
+   ],
+   "short": "S11",
+   "fin": 1,
+   "theme": "none",
+   "scene_ko": "13:54–14:08 문 모양의 빛 너머로 2부의 동산(창)이 희미하게 겹쳐 보인다. 해설 「우리 죗값을 대신 치르셔서, 하나님을 밀어냈던 우리가 다시 그 왕께 돌아갈 수 있도록」. 14:08 하드 컷.",
+   "role": "2부의 질문(왜 기쁜 소식인가)에 대한 답을 귀로 — 깨진 창이 고쳐질 때의 그 합창이 같은 음으로 돌아와 「돌아갈 수 있도록」을 2:38–2:55와 잇는다.",
+   "family": "K04의 끝(합창이 돌아와 고쳐진 F장조) 다시",
+   "reuse": {
+    "cue": "K04",
+    "from_s": 31.2
+   },
+   "keep_reuse_why": "2부 동산의 창이 문 너머로 다시 보이는 자리 — 「밀어냈던 왕께 돌아감」은 2부 「고쳐짐」과 같은 음이어야 답이 된다.",
+   "takes": 0,
+   "gen_len": 0,
+   "cost": 0,
+   "v3": {
+    "family": "K04의 끝 13.5 s(유리 음색 — 높은 음 하나 → 금 이음 → F장조)",
+    "reuse": {
+     "cue": "K04",
+     "from_s": 34.8
+    }
+   }
+  },
+  {
+   "id": "K21a",
+   "at": 847.5,
+   "len": 26.2,
+   "part": 7,
+   "scenes": [
+    29
+   ],
+   "short": "S12",
+   "intro_s": 2.6,
+   "theme": "none",
+   "scene_ko": "14:08–14:34 장 제목 「다시 부르신 아침」. 빈 무덤 안에 첫 빛, 햇빛이 쏟아져 개켜진 세마포가 빛난다. 「사흘 만에 … 다시 살아나셨습니다」, Q130 「가서 그의 제자들과 베드로에게 이르기를…」(14:19, 금빛 「베드로에게」). 14:31 문빛이 화면을 채운다.",
+   "role": "긴 밤 뒤 처음 돌아오는 밝은 색 — 단조가 장조로 바뀌는 것은 크기가 아니라 화성으로(고조 아님). 햇빛이 쏟아질 때 합창의 빛, 「베드로에게」에서 그의 악기 두둑이 두 음만 아주 희미하게 — 이름이 불리는 것을 음악이 먼저 안다.",
+   "family": "부활 새벽: 하프·첼레스타·높은 현 하모닉스·알토 플루트 → 말 없는 여성 합창, 두둑 두 음(이름)",
+   "does": "장 제목 밑 0–2.6 · 3 장조 · 해 6 합창 · 베드로에게 12.7 두둑 두 음 · 문빛 23.7 한 음",
+   "prompt": "Easter dawn in an empty tomb, hushed: from silence, harp, celesta and high strings in pure harmonics with a soft alto flute; D minor turns to D major at about 3 seconds without getting louder, 58 BPM. At about 6 seconds the sun pours in and a soft wordless women's choir glows. At about 12.5 seconds a solo duduk plays just two faint notes, like a name being called. At about 23.5 seconds it thins to one high note as light fills everything.",
+   "takes": 2,
+   "gen_len": 30,
+   "cost": 450,
+   "v3": {
+    "family": "하모닉스 바이올린 + 하프 + 알토 플루트 — 5부 이후 처음 돌아오는 밝은 색",
+    "prompt": "Three days later, the first light of dawn falling into an empty tomb. From silence come high violins in pure harmonics and a harp — the first time such bright colours are heard since that night — with a soft alto flute, slow and wondering; D minor turning, at about 3 seconds, into D major without growing any louder; still and hushed, 58 BPM. At about 13 seconds a solo cello plays only the first two notes of a familiar phrase, very faint, then waits. At about 25 seconds it thins to a single high note. No drums, no synths, no brass."
+   }
+  },
+  {
+   "id": "K21b",
+   "at": 873.4,
+   "len": 6.5,
+   "part": 7,
+   "scenes": [
+    29
+   ],
+   "short": "S12",
+   "fin": 0.6,
+   "theme": "none",
+   "scene_ko": "14:33–14:40 장면 23의 그 골목 벽, 웅크린 베드로 위로 새벽빛이 미끄러져 내려와 머리에 닿고, 그가 팔에서 고개를 조금 든다. 해설 「제자들과, 베드로. 세 번 부인한 그 사람의 이름이 따로 불렸습니다」. 14:40 하드 컷.",
+   "role": "11:14에 혼자 울던 두둑이 같은 자리에서 다시 — 이번엔 현이 처음으로 대답하고, 그때 맺지 못한 구절이 집으로 돌아온다. 화면의 빛이 그에게 닿는 것을 소리가 「답」으로 들려준다.",
+   "family": "두둑(통곡의 그 골목) + 처음으로 대답하는 따뜻한 현",
+   "does": "빛 0 두둑 혼자 · 1.9 머리에 빛, 현이 대답 · 5 맺음 · 6.5 컷",
+   "changed": "PT-A 녹음 구간(draft) → 새 생성(같은 길이·시각). S12 end_cue 그대로",
+   "prompt": "The same dark alley where a man once wept, now touched by dawn: the solo duduk returns alone for a moment; at about 2 seconds warm strings answer it for the first time, and its short phrase rises and this time comes all the way home, D major; it resolves at about 5 seconds and holds a warm chord to the end at 6.5 seconds.",
+   "takes": 2,
+   "gen_len": 11,
+   "cost": 165,
+   "v3": {
+    "family": "PT-A — 정점이 든 6–12.5 s, 악구 끝(≤878.4)을 귀로",
+    "draft": "sound/theme/PT-A-cello.mp3"
+   }
+  },
+  {
+   "takes": 2,
+   "theme": "none",
+   "id": "C1",
+   "at": 879.9,
+   "len": 21.5,
+   "part": 7,
+   "scenes": [
+    30
+   ],
+   "short": "S13",
+   "pilot": "C",
+   "family": "밤 호수: 낮은 현 드론·먼 니 피리 → 하프·호른(숯불)",
+   "role": "밤새 빈 그물의 피로를 드론이, 안개 속 호숫가의 누군가를 먼 하프·호른이 「질문」으로 — 그림에선 아직 누군지 모르지만 음악은 이미 안다",
+   "does": "빈 그물 889, 호숫가 사람 893.5, 밝아짐",
+   "prompt": "Night on a still lake, sparse Galilean film score: a low soft drone of bowed strings and a distant ney flute, weary and empty, slow, D minor, as tired men haul up an empty net; at about 13 seconds, far off, a warm held harp and soft horn note like a small fire glimpsed on a misty shore, a quiet question; at about 20 seconds it brightens toward expectation, no synths, no drum kit",
+   "gen_len": 25.5,
+   "cost": 765
+  },
+  {
+   "takes": 2,
+   "theme": "none",
+   "id": "C2",
+   "at": 901.4,
+   "len": 15,
+   "part": 7,
+   "scenes": [
+    30
+   ],
+   "short": "S13",
+   "pilot": "C",
+   "family": "기쁜 관현악: 현·하프·피치카토 → 호른·낮은 현·프레임 드럼·팀파니",
+   "role": "1부에서 끊겼던 그물이 이번엔 버틴다 — 음악이 끊기지 않고 버티는 것 자체가 뜻",
+   "does": "고기 쏟아짐 901.5, 밧줄 버팀 908.6, 끌어당김 910.8–915",
+   "prompt": "Joyful rising orchestral film score: shimmering strings, harp and pizzicato teem like a net filling with fish, D major, about 96 BPM; at about 7 seconds the full orchestra holds strong and steady — horns and low strings pulling together, frame drum and timpani driving forward like a boat dragged through the water, exuberant and unbreakable; at about 14 seconds it bursts into a running theme, no synths",
+   "gen_len": 19,
+   "cost": 570
+  },
+  {
+   "takes": 2,
+   "theme": "none",
+   "id": "C3",
+   "at": 915.9,
+   "len": 16,
+   "part": 7,
+   "scenes": [
+    30
+   ],
+   "short": "S13",
+   "pilot": "C",
+   "family": "달리는 현·호른·팀파니 → 하프·합창의 따뜻한 화음(숯불)",
+   "role": "베드로가 뛰어드는 마음을 음악이 함께 달리고, 숯불 앞에서 멈춰 평안으로 — 같은 숯불(부인의 밤)이 이제 회복의 자리",
+   "does": "뛰어듦 917, 물 헤침 918.2, 숯불 923.7, 931.9 맺음",
+   "prompt": "Exhilarated running film score: fast surging strings and horns at 120 BPM, splashing timpani and frame drum, a heroic soaring violin line like a man leaping into the sea and wading toward the shore with all his strength, D major; at about 8 seconds it slows and opens into a warm glowing chord with harp and soft choir, as if arriving at a charcoal fire at dawn, peaceful and full, ending softly at about 16 seconds, no synths, no drum kit",
+   "gen_len": 20,
+   "cost": 600
+  },
+  {
+   "id": "K23",
+   "at": 931.1,
+   "len": 42.2,
+   "part": 7,
+   "scenes": [
+    31
+   ],
+   "short": "C3",
+   "gives_way": [
+    [
+     951.1,
+     956.6,
+     "Q118"
+    ],
+    [
+     965.5,
+     968.6,
+     "Q120"
+    ]
+   ],
+   "near_silence": [
+    972.7,
+    973.3
+   ],
+   "theme": "none",
+   "scene_ko": "15:31–16:13 같은 숯불, 호숫가 새벽. 「‘숯불’, 원어로 이 낱말은 신약 성경에 딱 두 번 나옵니다」 — 15:37 불꽃이 2초 동안 흑백의 그 밤 뜰의 불로 겹쳤다 돌아온다. 「본래 이름 시몬을 부르시며 세 번 물으셨습니다」, Q118 「요한의 아들 시몬아 네가 나를 사랑하느냐」, 베드로가 고개를 들고 Q119 「주님 모든 것을 아시오매…」, 해가 언덕을 넘어 호숫가를 채우고 Q120 「내 양을 먹이라」. 「꾸짖지 않으셨습니다. 그 일을, 다시 맡기셨습니다」 — 두 사람이 나란히, 카메라가 물러나며 오른다.",
+   "role": "부인의 밤과 대칭 — 그때는 소리가 세 번 좁아졌고 지금은 세 번 넓어진다. 처음엔 숯불 소리가 주인공이 되게 아주 작게(15:37 그 밤의 숨은 K23e가 겹침), 베드로의 대답에서 그의 악기 두둑이 정직한 한 구절, 「내 양을 먹이라」에선 해가 호수를 채우는 것을 화성의 열림으로. 끝은 거의 무음 — 다음 고조(W4)의 숨.",
+   "family": "호숫가 숯불의 아침 실내악: 카눈·알토 플루트·부드러운 현 + 두둑(베드로의 대답)",
+   "does": "숯불 0–10 아주 작게(6.5 그 밤 겹침=K23e) · 넓어짐 ① 20 ② 26 ③ 34 · 베드로 26 두둑 · 해 31 F장조 · 41 거의 무음",
+   "prompt": "Morning by a lakeside charcoal fire, tender chamber music: a softly plucked kanun and a warm alto flute over soft strings, D major, 54 BPM, very quiet for the first 10 seconds. Three times the music steps wider and warmer — at about 20, 26 and 34 seconds. At about 26 seconds a solo duduk sings a small, honest phrase that rises and comes home. At about 31 seconds the sun floods the shore and the strings open into F major, held without melody. At about 41 seconds almost silence.",
+   "takes": 2,
+   "gen_len": 46,
+   "cost": 690,
+   "v3": {
+    "family": "그 밤의 숨(K15 녹음, 겹침) → 첼로·비올라 이중주",
+    "prompt": "A charcoal fire on the shore at dawn, the morning air coming in: a cello and a viola in a quiet duet, intimate, 54 BPM, D minor. Three times the music takes a step and widens — at about 11, 19 and 26 seconds — each wider and warmer than the last; after the second step it stays still for about 6 seconds. At about 26 seconds the cello sings a small, honest phrase that rises and comes home. At about 34 seconds the harmony opens into F major as the sun fills the lake, held still without melody. At about 41 seconds it falls almost to silence. No drums, no synths."
+   }
+  },
+  {
+   "id": "K23e",
+   "at": 937.6,
+   "len": 2.7,
+   "part": 7,
+   "scenes": [
+    31
+   ],
+   "short": "C3",
+   "layer": true,
+   "fin": 0.3,
+   "fout": 1,
+   "theme": "none",
+   "scene_ko": "15:37–15:40 숯불 불꽃이 흑백의 대제사장 뜰 불로 2초쯤 겹쳤다 돌아온다(매치 컷).",
+   "role": "그림이 그 밤으로 겹치는 2초 동안 그 밤의 음악(숨)도 같이 — 부인의 기억이 아침 속으로 잠깐 스민다(뜰의 숯불 효과음과 함께).",
+   "family": "K15 앞 2.7 s(그 밤 숯불 곁의 숨) 다시 — 겹침",
+   "changed": "931.9 → 937.6, 길이 2 → 2.7: 매치 컷(actions 937.6, 2.7 s)이 v3 시각보다 5.7 s 뒤에 있음",
+   "reuse": {
+    "cue": "K15",
+    "from_s": 0
+   },
+   "keep_reuse_why": "매치 컷(그림이 그 밤의 불로 돌아감) — 그 밤에 들린 바로 그 소리여야 기억이 된다.",
+   "takes": 0,
+   "gen_len": 0,
+   "cost": 0,
+   "v3": {
+    "family": "K15 앞 2 s(그 밤의 숯불 곁 숨) 다시",
+    "reuse": {
+     "cue": "K15",
+     "from_s": 0
+    }
+   }
+  },
+  {
+   "id": "W4a",
+   "at": 973.5,
+   "len": 20.8,
+   "part": 7,
+   "scenes": [
+    32
+   ],
+   "short": null,
+   "gives_way": [],
+   "window": true,
+   "swell": "SW2",
+   "fin": 0.5,
+   "fout": 2,
+   "theme": "none",
+   "scene_ko": "16:13–16:34 넓은 아침 물가를 나란히 걷는 두 사람, 숯불 연기, 카메라가 뒤로 빠지며 높이 오른다. 해설 없음(W4). 16:32 그 밤의 차가운 등불 하나가 두 사람 위로 겹치고 「누가복음 22장 · 그 밤, 닭이 울기 전에 하신 말씀」 → Q132 「내가 너를 위하여 네 믿음이 떨어지지 않기를 기도하였노니 너는 돌이킨 후에 네 형제를 굳게 하라」(읽는 글자).",
+   "role": "영화의 두 번째 큰 고조(W4) — 베드로의 회복이 받는 보답. 처음으로 온 합주가 크게, 단순하고 솟는 선율로 해방과 기쁨. 그 밤의 등불이 겹치는 16:32엔 높은 현 한 음과 하프만 남아 글을 읽게 비켜 주고, 「그 밤에 이미 기도하셨다」는 깨달음을 고요가 받는다(K15 숨은 W4c가 겹침).",
+   "family": "와이드스크린 성서 영화의 해방: 전체 관현악(호른·트럼펫·현)·팀파니·무언 혼성 합창·하프 → 높은 현 한 음(그 밤의 등불)",
+   "does": "거의 무음에서 오름 0 · 정점 5–10 · 내려옴 12 · 등불 18.2 높은 한 음 · 20.5 맺음",
+   "changed": "W4a(PT-A 녹음)+W4b(열린 5도 바닥 겹침) → 새 생성 한 파일. 같은 시각·길이. bus_ceiling 내림 대신 프롬프트로 18 s에 내려옴",
+   "prompt": "Release and joy at sunrise on a lake shore, the second great climax of a widescreen biblical score: full orchestra with horns, trumpets, timpani, harp and a wordless mixed choir, D major, broad 72 BPM, a simple soaring melody. It rises quickly from near silence to its greatest height at about 5 to 10 seconds. At about 12 seconds it begins to come down, still warm. At about 18 seconds a hush — one high string note and soft harp — ending quietly at 20.5.",
+   "takes": 2,
+   "gen_len": 25,
+   "cost": 375,
+   "v3": {
+    "family": "PT-A 주제 전체(첼로 + 현)",
+    "draft": "sound/theme/PT-A-cello.mp3"
+   }
+  },
+  {
+   "id": "W4c",
+   "at": 992.2,
+   "len": 3,
+   "part": 7,
+   "scenes": [
+    32
+   ],
+   "short": null,
+   "layer": true,
+   "fin": 0.5,
+   "fout": 1,
+   "theme": "none",
+   "scene_ko": "16:32–16:35 그 밤의 등불이 겹치고 「너는 돌이킨 후에」가 금빛으로 뜬다.",
+   "role": "그 밤의 소리 한 조각 — 해방의 음악이 내려앉은 고요 속에서 닭 울기 전의 그 밤이 들려 「그때 이미 기도하셨다」가 기억으로 닿는다.",
+   "family": "K15 앞 3 s(그 밤의 숨) 다시 — 겹침",
+   "reuse": {
+    "cue": "K15",
+    "from_s": 0
+   },
+   "keep_reuse_why": "그 밤(10:28)에 들린 바로 그 숨이어야 「그 밤에 하신 말씀」이 기억으로 들린다.",
+   "takes": 0,
+   "gen_len": 0,
+   "cost": 0,
+   "v3": {
+    "family": "K15 앞 3 s(그 밤의 숨) 다시",
+    "reuse": {
+     "cue": "K15",
+     "from_s": 0
+    }
+   }
+  },
+  {
+   "id": "K25",
+   "at": 996.9,
+   "len": 43.2,
+   "part": 8,
+   "scenes": [
+    33
+   ],
+   "short": "R4",
+   "intro_s": 2.8,
+   "gives_way": [
+    [
+     1027,
+     1039.7,
+     "Q6a"
+    ]
+   ],
+   "motif": "sword-4",
+   "theme": "none",
+   "scene_ko": "16:37–17:20 장 제목 「땅 끝까지」. 밝고 뿌연 감람산, 베드로가 성을 가리키고 Q6 「주께서 이스라엘 나라를 회복하심이 이 때니이까」. 렌즈가 안토니아 성채의 붉은 깃발로, 바람에 깃발이 날린다(16:53). 「그때까지도 … 이스라엘 나라를 기다린 것입니다」. 손이 내려가고 모두 지평선 쪽으로 돌아선다(17:00). Q6a 「…땅 끝까지 이르러 내 증인이 되리라」 — 네 사람이 각자 길로 걸어 나가고, 카메라가 하늘로 올라 밤의 지구, 예루살렘에서 빛줄기 열둘이 퍼져 도시에서 도시로, 지구가 한국 쪽으로 돈다(17:13).",
+   "role": "마지막 오해와 방향 전환 — 칼의 나라가 기억처럼 아련하게 한 번(네 번째, 가장 흐림), 돌아설 때 지평선 쪽으로 풀린다. 「땅 끝까지」에서 음악이 높이가 아니라 옆으로 넓어진다: 빛이 도시에서 도시로 갈 때 여러 땅의 악기가 하나씩 같은 화음에 들어오고, 지구가 한국 쪽으로 돌 때 대금 한 줄 — 「이 이야기가 우리에게까지 왔다」를 소리로.",
+   "family": "감람산의 열린 하늘: 부드러운 현·목관 + 멀리 흐릿한 칼의 나라(약음 호른·먼 북) → 땅 끝까지 — 여러 나라 악기(우드·얼후·코라·대금)가 한 화음에",
+   "does": "장 제목 밑 0–2.8 · 칼의 나라 9 흐릿 · 깃발 15.8 걸림 · 돌아섬 23 풀림 · 땅 끝까지 30 넓어짐 · 빛줄기 35.8 악기들 · 한국 36 대금 · 43 머묾",
+   "mix_note": "Q6a(1027–1039.7) 말씀 밑 — 악기가 늘어도 선율은 짧은 한두 마디씩, 넓어지기만",
+   "flag": "대금(한국 피리)은 제안 — 지구가 한국으로 도는 그림(actions 1033.1)에 맞춤. 관리자가 원하지 않으면 빼고 「a bamboo flute from the far east」로",
+   "prompt": "A bright, hazy hilltop forty days later, open-air film score: soft sustained strings and warm woodwinds, D major, 72 BPM, a calm held chord for the first 3 seconds. At about 9 seconds, faint as a memory, a measured tread of muted horns and a distant drum; at about 23 seconds it dissolves toward the horizon. From about 30 seconds the music spreads across the world: an oud, an erhu and a kora join the same warm chord one by one, then at about 36 seconds a Korean daegeum flute — wider, not louder.",
+   "takes": 2,
+   "gen_len": 47,
+   "cost": 705,
+   "v3": {
+    "family": "현 지속 + 조용한 호른, 흐릿한 칼의 나라 ④",
+    "prompt": "A bright, hazy hilltop forty days later: soft sustained strings and a quiet horn, 72 BPM, D major, open air. At about 9 seconds, faint and far away as if remembered, the measured tread of a kingdom of swords — low horns in repeated notes — blurred and without weight. At about 22 seconds it dissolves, its notes drifting apart toward the horizon. From about 30 seconds the harmony spreads sideways, wider and wider across the orchestra rather than higher, held calmly to the end. No drums, no synths."
+   }
+  },
+  {
+   "id": "K26a",
+   "at": 1039.4,
+   "len": 24.7,
+   "part": 8,
+   "scenes": [
+    34
+   ],
+   "short": "S14",
+   "theme": "none",
+   "scene_ko": "17:20–17:44 예루살렘 계단 거리에 바람 같은 빛이 쏟아지고, 단 위의 작은 베드로가 허리를 펴고 두 팔을 벌린다 — 「여종 앞에서 떨던 그 베드로가 일어나 예수님을 전했습니다」. 17:29 카메라가 거리를 스치며 도시와 못 위로 올라가고, 못에서 세례가 잇달아(17:33) — 「삼천 명이 세례를 받았습니다. 사람을 취하리라던 그 말씀대로」. 17:36 등불 식탁, 떡을 찢어 건네고 잔이 손에서 손으로 — 「서로의 필요를 따라 자기 것을 나누었습니다」.",
+   "role": "영화에서 가장 힘찬 걸음(중간 크기) — 떨던 사람이 일어서는 것을 북과 호른이 먼저 일으킨다. 「사람을 취하리라」에서 1부 해돋이(A2)의 호른·팀파니·합창 색이 돌아와 부르심이 이루어졌음을 들려주고, 세례는 하프의 물결. 식탁에선 3:36 세리의 식탁·8:00 삭개오 집의 그 「식탁의 소리」(류트·감바)로 작아지고 따뜻해진다. (v3 K26e = A2 녹음 겹침은 빼고 프롬프트로 그 색을 부름 — 다른 곡 위에 겹치면 조·박자가 부딪침)",
+   "family": "오순절의 축제 걸음: 6/8 손북 그루브(다르부카·리크·프레임 드럼)·밝은 현·호른·합창(1부 해돋이의 빛) → 류트·감바(식탁의 소리)",
+   "does": "빛 0.3 · 일어섬 2 호른 · 거리·도시 9.3 합창(해돋이 색) · 세례 13.1 하프 물결 · 식탁 16.3 류트·감바 · 24 페이드",
+   "mix_note": "해설 N170·N172·N173 내내 — 손북·손뼉이 바쁘니 이 큐를 낮춘다(voice-over-bed)",
+   "prompt": "Joyful festival score for a street full of rushing light: a driving 6/8 groove of darbuka, riq and frame drums with bright strings and horns, D major, 112 BPM, the boldest stride of the film. At about 2 seconds a man stands and the horns lift. At about 9.3 seconds a wordless choir and a timpani roll rise like a sunrise. At about 13 seconds harp glissandi like rings on water. At about 16.3 seconds it turns small: lute and viola da gamba at a lamplit table, 66 BPM, fading at 24.",
+   "takes": 2,
+   "gen_len": 29,
+   "cost": 435,
+   "v3": {
+    "family": "힘찬 현의 걸음 + 첼로(담대함) → 류트·감바(식탁의 소리)",
+    "prompt": "Pentecost in the city streets, light moving like wind: the boldest walk of the film — strings in a strong, striding rhythm, 96 BPM, D major, with a solo cello carrying a confident phrase that rises and comes home, at medium strength. At about 9 seconds it drops to one held low note for 3 seconds. At about 12 seconds the stride returns, joyful, as crowds gather by the water. At about 16 seconds it turns small and warm: a lute and a viola da gamba at a shared table, 66 BPM. It fades at about 24 seconds. No drums, no synths."
+   }
+  },
+  {
+   "id": "K26b",
+   "at": 1063.8,
+   "len": 14.3,
+   "part": 8,
+   "scenes": [
+    35
+   ],
+   "short": "S14",
+   "theme": "none",
+   "scene_ko": "17:44–17:58 여러 해 뒤, 등잔 아래 늙은 손이 갈대 펜으로 한 줄을 쓰고 펜을 내려놓는다. 카메라가 창밖 밤 호수로, 쓴 줄이 금빛으로 깨어나고 Q140 「너희 중에 있는 하나님의 양 무리를 치되」, 그 빛이 언덕의 무리 위로 번진다(17:55).",
+   "role": "베드로 이야기의 결말 — 1:05에 처음 들린 그의 악기가 세월만큼 느리고 낮게, 이제 슬픔 없이 평안하게 돌아와 처음으로 끝까지 맺는다. 창밖 호수엔 1부의 물빛이 아주 멀리. 금빛 줄이 깨어날 때 현이 따뜻하게 받친다.",
+   "family": "늙은 베드로: 두둑(더 느리고 낮게, 평안) + 멀리 높은 현 하모닉스(창밖 호수) + 따뜻한 현",
+   "does": "쓰기 0–4.8 두둑 · 창 6.2 물빛 하모닉스 · 금빛 8.7 현 · 언덕 10.7 부풂 · 13.5 맺음",
+   "prompt": "Many years later, an old fisherman writing by an oil lamp: a solo duduk, slower and lower, about 50 BPM, D major, warm and at peace — a short phrase that rises and comes all the way home, with a faint glint of high string harmonics like a lake beyond the window. At about 8.7 seconds, as the written line turns gold, warm strings glow beneath; at about 10.7 seconds a gentle swell; it resolves quietly at about 13.5 seconds.",
+   "takes": 2,
+   "gen_len": 18,
+   "cost": 270,
+   "v3": {
+    "family": "첼로 독주(늙은 소리) + 멀리 하프 하모닉스(창밖 호수)",
+    "prompt": "Many years later, an old man writing by an oil lamp at night: the same small solo cello as the fisherman's first appearance, now slower and lower, around 50 BPM, D minor — a short phrase that rises and this time comes all the way home. Far away, a faint glint of harp harmonics, like a lake seen through a window. At about 9 seconds a soft, warm string chord glows beneath it. It resolves quietly at about 13.5 seconds. No drums, no synths."
+   }
+  },
+  {
+   "id": "K27",
+   "at": 1077.1,
+   "len": 33,
+   "part": 8,
+   "scenes": [
+    36
+   ],
+   "short": "R5",
+   "gives_way": [
+    [
+     1098.2,
+     1109.8,
+     "Q20"
+    ]
+   ],
+   "theme": "none",
+   "scene_ko": "17:57–18:30 밤 지구 위로 빛이 도시에서 도시로. 「그 나라는 지금도 겨자씨처럼 자라고 있습니다」. 18:03 채색 필사본에 촛불, 금박이 테두리를 따라 깔린다 — 「예수님이 다시 오시는 그날, 그 나라는 다 이루어집니다」. 18:09 밤 골목의 문들: 떡을 건네고, 나그네를 맞고, 물 한 그릇. Q20 「…지극히 작은 자 하나에게 한 것이 곧 내게 한 것이니라」 — 문마다 등불빛이 길 한가운데로 나와 하나의 빛의 강이 되어 낮은 해처럼 지붕 위로 오른다.",
+   "role": "확장 → 약속 → 작은 손길 — 지구에선 넓게, 필사본엔 금빛 악구 한 번, 문마다 작은 악기 하나씩(떡·물·나그네마다 한 목소리), 등불이 이어질 때 그 목소리들이 한 화음으로 모여 오른다. 크기는 중간 — 끝을 위해 아낀다.",
+   "family": "밤 지구의 넓은 현·글로켄슈필 → 중세 채색 필사본(리라 하프·비엘·리코더, 첫 영상 왕국 언어) → 문마다 한 목소리(리코더·류트·하프·클라리넷) → 한 화음",
+   "does": "지구 0.6 · 필사본 5.8 리라 하프 · 문들 12.4 한 목소리씩 · 등불의 강 21.4 한 화음 · 오름 25 · 33 머묾",
+   "mix_note": "해설 N36·말씀 Q20 밑 — 문마다의 악기는 몇 음씩만",
+   "prompt": "Night over the whole earth, then an illuminated manuscript: wide, soft high strings and a glockenspiel shimmer, D major, 66 BPM. At about 6 seconds a medieval lyre-harp and a vielle play one golden phrase, a recorder answering. At about 12.5 seconds a night street of open doors: a recorder, a lute, a harp, a clarinet, a few gentle notes each, one at a time. At about 21.5 seconds they gather into one shared chord, rising slowly like a low sun, held to the end at 33 seconds.",
+   "takes": 2,
+   "gen_len": 37,
+   "cost": 555,
+   "v3": {
+    "family": "넓고 높은 현 → 리라 하프·비엘(채색 필사본, 첫 영상 왕국 언어) → 문마다 리코더·비올라·하프·클라리넷 한 목소리씩",
+    "prompt": "Night over the whole earth, threads of light spreading: wide, high, soft sustained strings, 66 BPM, D major. At about 6 seconds a medieval lyre-harp and a vielle play one golden phrase, like a page of an illuminated manuscript. At about 12 seconds, along a night alley of lit doorways, single instruments appear one at a time — a recorder, a viola, a harp, a clarinet — each with a few gentle notes. At about 20 seconds they gather into one shared chord, and from there it holds, still, without rising, at medium strength, until the end. No drums, no synths."
+   }
+  },
+  {
+   "id": "K28a",
+   "at": 1109.5,
+   "len": 13.5,
+   "part": 8,
+   "scenes": [
+    37
+   ],
+   "short": "R5",
+   "fin": 1,
+   "theme": "none",
+   "scene_ko": "18:30–18:43 Q21 「모든 눈물을 그 눈에서 닦아 주시니 다시는 사망이 없고…」(요한계시록 21장). 금박 표면마다 반짝임이 쓸고 지나가고(18:32), 그림 속 세상이 3D 땅으로 솟아오르며 금빛이 지평선까지 번진다(18:36). 18:42 해가 지며 땅거미.",
+   "role": "2부 「그날부터 세상은 아파졌습니다」의 반대편 — 그림이 살아 있는 세상이 되는 것을 음악이 「새로 지어짐」으로 키운다. 반짝임 한 번, 땅이 솟을 때 넓고 평안한 개화, 해 질 때 따뜻한 화음으로 가라앉아 다음 부르심에 넘긴다.",
+   "family": "새 창조: 하프·첼레스타의 금빛 반짝임 → 따뜻한 현·부드러운 호른·무언 합창의 넓은 D장조",
+   "does": "반짝임 3 · 땅이 솟음 6.6 개화 · 금빛 지평선 7.4 · 해 짐 12.5 가라앉음",
+   "changed": "K04 끝 재사용(유리 음색 세 번째) → 새 생성: 이 자리의 그림은 창이 아니라 필사본이 살아 있는 땅이 되는 장면. 같은 13 s 녹음이 세 번이면 반복으로 들림 — 창이 실제로 보이는 K06r·K20r 두 곳만 재사용",
+   "prompt": "Radiant new-creation music as a painted page becomes a living world: at about 3 seconds a glint of harp and celesta sweeps across every gold surface; at about 6.5 seconds the land rises out of the page and full warm strings, soft horns and a gentle wordless choir bloom in D major, broad and peaceful, about 60 BPM — every tear wiped away. At about 12 seconds the sun begins to set and it settles into a glowing dusk chord, held softly to the end at 13.5 seconds.",
+   "takes": 2,
+   "gen_len": 18,
+   "cost": 270,
+   "v3": {
+    "family": "K04의 끝 13.5 s(유리 음색) 다시",
+    "reuse": {
+     "cue": "K04",
+     "from_s": 34.8
+    }
+   }
+  },
+  {
+   "id": "K28b",
+   "at": 1122.4,
+   "len": 8,
+   "part": 8,
+   "scenes": [
+    37
+   ],
+   "short": null,
+   "fin": 0.8,
+   "fout": 1.5,
+   "theme": "none",
+   "scene_ko": "18:42–18:50 해 질 녘 호숫가 마을들이 창마다 하나씩 등불을 켠다. 해설 「그날까지, 베드로처럼 잘못 알아듣고 넘어져 우는 사람을, 왕은 다시 찾아와 돌아오라 부르십니다」.",
+   "role": "부르심이 이제 「우리」에게 — 골목에서 울던 베드로의 그 악기가 부드럽게 부르는 목소리가 되어 화면 밖의 우리를 향한다. 창마다 켜지는 등불은 카눈 한 음씩.",
+   "family": "두둑(넘어져 우는 사람을 부르는 목소리) + 따뜻한 낮은 현 + 카눈(창마다 켜지는 등불)",
+   "does": "마을 등불 1.1·2.7·4.4·6.1 카눈 한 음씩 · 두둑 부름 · 8 열린 음",
+   "changed": "PT-A 녹음 구간(draft) → 새 생성(같은 시각·길이)",
+   "prompt": "Dusk over a lakeside land, villages lighting their lamps window after window: a solo duduk — gentle, warm and inviting, like someone calling a friend home — sings a short phrase over warm low strings, D major, slow; soft kanun notes ring out one by one like windows lighting; it ends on an open, welcoming note at about 8 seconds.",
+   "takes": 2,
+   "gen_len": 12,
+   "cost": 180,
+   "v3": {
+    "family": "PT-A 첼로 혼자(파일 앞 8 s, 「처음의 소리」)",
+    "draft": "sound/theme/PT-A-cello.mp3"
+   }
+  },
+  {
+   "id": "K28c",
+   "at": 1129.9,
+   "len": 13.3,
+   "part": 8,
+   "scenes": [
+    37
+   ],
+   "short": null,
+   "theme": "none",
+   "scene_ko": "18:50–19:03 금빛 저녁 호숫가 마을, 창마다 등불이 하나씩 켜지고 카메라가 한 창으로 천천히 다가간다(18:57 그 창이 켜짐). 해설 「그 부르심에 붙들려 내 삶의 왕좌에서 내려와 예수님을 왕으로 믿고 따르는 자리, 그 나라는 지금 거기에 임합니다」.",
+   "role": "영화의 핵심 질문에 답하는 문장 밑 — 선율 없이 카메라 속도로 부푸는 화음 하나, 창이 켜질 때마다 첼레스타 한 점. 「그 창」이 켜질 때 작은 꽃핌. 말을 위해 비운다.",
+   "family": "저녁 금빛 마을: 하프·첼레스타·부드러운 현의 따뜻한 화음 하나(선율 없음)",
+   "does": "창들 2.4–12.5 첼레스타 · 그 창 7 꽃핌 · 13 열린 화음",
+   "prompt": "Evening gold over a lakeside village, a lamp in every window: harp, celesta and soft strings hold one warm F major chord with no melody at all, celesta notes ringing like windows lighting one by one, swelling very slowly at the speed of a camera drifting toward one window; at about 7 seconds that window lights with a soft, warm bloom; it ends open at about 13 seconds.",
+   "takes": 2,
+   "gen_len": 17,
+   "cost": 255,
+   "v3": {
+    "family": "현 + 하프(선율 없음)",
+    "prompt": "Evening gold over a lakeside village, a lamp in every window: soft strings and a harp hold one warm chord, F major, with no melody at all, swelling very slowly at the speed of a camera drifting toward one glowing window; 60 BPM barely felt. It ends on a warm, open chord at about 13 seconds. No drums, no synths, no piano."
+   }
+  },
+  {
+   "id": "K29a",
+   "at": 1142.5,
+   "len": 14.2,
+   "part": 8,
+   "scenes": [
+    38
+   ],
+   "short": "S15",
+   "theme": "none",
+   "scene_ko": "19:02–19:17 해 질 녘, 등불을 든 사람들이 문마다 나와 길로 나선다. 「왕이 먼저 우리를 찾아오셨기에, 우리도 곁의 작은 사람 하나를 찾아갑니다」 → 「이제 그 나라의 증인으로 나갈 차례는, 우리입니다」(19:11). 창빛이 부풀어 기도하는 방으로 디졸브(19:15).",
+   "role": "혼자가 함께가 되는 것을 악기 수로 — 피리 하나에 북·류트·호른·현이 하나씩 붙어 길로 나서는 사람들과 같이 걷는다. 「우리입니다」에서 오르지만 아직 터지지 않고(마지막을 위해), 창빛으로 부드러워져 처음의 방으로 넘긴다.",
+   "family": "함께 나서는 걸음: 목동 피리 혼자 → 프레임 드럼·류트·호른·현이 하나씩(혼자 → 함께)",
+   "does": "피리 0 · 하나씩 · 우리입니다 8 오름 · 창빛 11 부드러워짐 · 14 열린 화음",
+   "mix_note": "해설 N29e·N181 밑 — 걷는 그루브는 가볍게",
+   "prompt": "People with lamps stepping out of their doors onto the road at dusk, a gathering walk: a single shepherd's flute begins a simple, hopeful tune; one by one a frame drum, a lute, horns and strings join — alone becoming together — 76 BPM, D major, walking. At about 8 seconds it lifts, warm and glad, but holds back from any climax. At about 11 seconds it softens toward a window's light and ends on an open chord at 14 seconds.",
+   "takes": 2,
+   "gen_len": 18,
+   "cost": 270,
+   "v3": {
+    "family": "첼로 → 비올라·호른·클라리넷·바이올린이 하나씩(혼자 → 함께)",
+    "prompt": "People with lamps stepping out of their doors onto the road at dusk: a solo cello begins a simple phrase that rises and comes home, and one instrument after another joins it — viola, horn, clarinet, violins — alone becoming together, 72 BPM, D major, walking. At about 8 seconds it lifts, warm and hopeful, but holds back from any climax. It ends on an open chord at about 14 seconds. No drums, no synths."
+   }
+  },
+  {
+   "id": "K29b",
+   "at": 1156.2,
+   "len": 10.5,
+   "part": 8,
+   "scenes": [
+    39
+   ],
+   "short": "S15",
+   "fin": 1,
+   "fout": 1,
+   "theme": "none",
+   "scene_ko": "19:16–19:27 [수미] 1장의 그 흙벽 방, 창빛이 바닥을 지나 무릎 꿇은 사람에게 닿는다. 해설 「주기도문의 ‘나라가 임하시오며’는, ‘하나님, 온 세상과 제 삶을 왕으로 다스려 주십시오’ 하는 기도입니다」.",
+   "role": "「아, 처음의 방」 — 0:58에 들은 바로 그 기도의 흥얼거림이 같은 음으로 돌아와 영화를 처음의 자리로 묶는다.",
+   "family": "K02c(창빛 방의 오르간 + 흥얼거리는 알토) 다시",
+   "changed": "PT-C 펠트 피아노 draft → K02c(새 생성) 재사용",
+   "reuse": {
+    "cue": "K02c",
+    "from_s": 0
+   },
+   "keep_reuse_why": "수미 — 같은 방·같은 창빛·같은 동작(그림이 같은 장면을 되부름). 같은 음이어야 「처음의 방」으로 들린다. K02c를 12 s로 만들어 10.5 s를 쓴다.",
+   "takes": 0,
+   "gen_len": 0,
+   "cost": 0,
+   "v3": {
+    "family": "PT-C 펠트 피아노 혼자(흙벽 방 다시)",
+    "draft": "sound/theme/PT-C-piano-strings.mp3"
+   }
+  },
+  {
+   "id": "K29c",
+   "at": 1166.3,
+   "len": 9.4,
+   "part": 8,
+   "scenes": [
+    39
+   ],
+   "short": "S15",
+   "gives_way": [
+    [
+     1166.5,
+     1175.2,
+     "Q2"
+    ]
+   ],
+   "theme": "none",
+   "scene_ko": "19:26–19:36 Q2 「나라가 임하시오며 뜻이 하늘에서 이루어진 것 같이 땅에서도 이루어지이다」 — 무릎 꿇은 사람이 고개를 더 숙이고 빛이 방 전체로 넓어진다. 19:35 끝 화면, 창빛이 등잔으로 좁아지고 등잔에 불이 붙는다.",
+   "role": "기도 말씀 동안 키우지 않고 머문다 — 같은 방의 오르간에 몇 사람의 목소리가 아주 작게 더해져 「한 사람의 기도가 많은 사람의 기도」가 된다. 마지막 말이 끝날 때 오르기 시작해 끝 화면으로 건넨다.",
+   "family": "창빛 방의 체임버 오르간 + 아주 작게 함께하는 몇 사람의 목소리(주기도문)",
+   "does": "말씀 0.2 오르간 머묾 · 빛 넓어짐 2.7 목소리들 · 8 오르기 시작",
+   "prompt": "The same quiet window-lit room: the small chamber organ holds one warm D major chord, still, under a spoken prayer, and a few soft voices join it very quietly, like many people praying the same words; at about 2.7 seconds the light widens over the whole room; at about 8 seconds, as the words end, it begins to rise and brighten toward a final hymn.",
+   "takes": 2,
+   "gen_len": 13,
+   "cost": 195,
+   "v3": {
+    "family": "현의 따뜻한 지속 화음",
+    "prompt": "A clay-walled room in morning window light, a man kneeling in prayer: one low, warm sustained chord on the strings, D major, no pulse, completely still, with no melody. At about 7.5 seconds it begins to rise and brighten, lifting toward the start of a great final statement. No drums, no synths."
+   }
+  },
+  {
+   "id": "W5a",
+   "at": 1174.1,
+   "len": 23.4,
+   "part": 8,
+   "scenes": [
+    40
+   ],
+   "short": null,
+   "window": true,
+   "swell": "SW3",
+   "fin": 0.5,
+   "theme": "none",
+   "scene_ko": "19:34–19:58 끝 화면 — 살아 있는 등잔 아래 펼친 두루마리, 「영상 속 주요 말씀」 장 목록, 카메라가 천천히 두루마리 위로 내려앉고 등잔 불꽃이 한 번 숨에 흔들렸다 바로 선다.",
+   "role": "영화의 세 번째, 마지막 큰 고조(W5) — 영화에 나온 세계들(갈릴리 피리·우드·북, 식탁의 감바·류트, 빛의 하프·첼레스타, 호른, 합창)이 한 찬가에 모여 「이 모든 이야기가 한 나라」. 끝까지 줄지 않고 울리다 지속음에서 멈춘다(#48, endDrop ≤ 3 dB).",
+   "family": "끝 화면의 찬가: 영화의 색이 모두 모임 — 니 피리·우드·프레임 드럼, 감바·류트, 하프·첼레스타, 호른, 무언 혼성 합창",
+   "does": "중간 0 · 가득 8–10 · 줄지 않고 23.4까지",
+   "changed": "W5a(PT-A)+W5b(D·A 페달 겹침) → 새 생성 한 파일, 같은 시각·길이. S15 end_cue 그대로",
+   "prompt": "Finale under the end titles by a living oil lamp, a warm, full hymn that gathers the colours of the whole film: ney, oud and frame drum, a viola da gamba and lute, harp and celesta, horns and a wordless mixed choir, all on one broad, hopeful melody, D major, 66 BPM. It rises from medium to full warmth at about 8 to 10 seconds, then sustains, glowing and unfading, ringing to the very end and stopping on the full sustained chord at about 23 seconds.",
+   "takes": 2,
+   "gen_len": 27,
+   "cost": 405,
+   "v3": {
+    "family": "PT-A 주제 전체",
+    "draft": "sound/theme/PT-A-cello.mp3"
+   }
+  }
+ ],
+ "shorts_note": "쇼츠 경계 검사: node motion/films/shorts-music-check.mjs kingdom --plan plan-score.v4.json. 쇼츠보다 먼저 시작하는 큐는 앞 intro_s초가 선율 없는 바닥(장 제목 밑): K04 3.5 · K07 3.3 · K10a 4.5 · K14 3.5 · K20 3.2 · K21a 2.6 · K25 2.8. end_cue: C3=K23 · S12=K21b · S15=W5a(id 유지).",
+ "owner_options": {
+  "q132_shift": {
+   "what": "L110 ≈991.5 · Q132 ≈994 · C5 ≈996.5 (+5 s) — 주제가 다 맺은 뒤 고요 속에서 그 밤의 등불·숨과 구절이 따로 섬",
+   "then": "그 뒤 모든 시각 +5 s, 쇼츠 R4·S14·S15 함께, W4a의 bus_ceiling 내림은 없앰",
+   "default": "그림 그대로 + W4a bus_ceiling(985.7부터 정점보다 8–10 dB 아래)"
+  }
+ },
+ "varco_sketches": {
+  "_about": "drafts-on-varco: ElevenLabs 최종 전에 VARCO Sound로 방향을 듣는다. 그림 + 해설 + 효과음 위에서 듣는다. must = 통과 못 하면 최종으로 가지 않음",
+  "list": [
+   {
+    "n": 1,
+    "what": "PT 열 자리를 실제 시각에 섞기 + W2b(이어 받는 첼로) VARCO 스케치",
+    "cues": [
+     "W1",
+     "W2a",
+     "W2b",
+     "K21b",
+     "K28b",
+     "W5a",
+     "K01a",
+     "K22p",
+     "K02c",
+     "K29b"
+    ],
+    "must": [
+     "M1 — W2a는 현이 들어오기 전에 끝나고(끝 지점을 귀로), 682–682.5 이음새에서 첼로가 한 사람으로 들린다. 안 되면 W2-alt(새 첼로 한 파일)"
+    ],
+    "check": [
+     "S8 K21b가 해설보다 ≥8 dB 아래, 악구 끝 ≤878.4",
+     "S9 W1이 W4a보다 ≥6 dB 작다",
+     "N4 PT-A 반복이 가깝게 느껴지면 W5a를 2–3 s 늦춤",
+     "N8 K01a가 N01(0.3–5) 밑 ≥8 dB 아래",
+     "PT-A 조성이 D단조인가"
+    ]
+   },
+   {
+    "n": 2,
+    "what": "W4b·W5b 열린 5도 바닥을 PT-A 밑에 겹치기 (+ W4c)",
+    "cues": [
+     "W4a",
+     "W4b",
+     "W4c",
+     "W5a",
+     "W5b"
+    ],
+    "must": [
+     "M2 — W4a가 맺는 음(992.8)까지, 꼬리가 C5 제목 밑",
+     "M3 — 985.7(L110·Q132)에 음악 전체가 정점보다 8–10 dB 아래, W4c가 들린다"
+    ],
+    "check": [
+     "S9 W4b(열린 아침, 팀파니)와 W5b(등불, 팀파니 없음)가 다르게 들린다",
+     "겹쳐도 부딪치지 않고 큰 고조 ②③만큼 커진다 — 안 되면 새 선율의 전체 합주(대안)"
+    ]
+   },
+   {
+    "n": 3,
+    "what": "5부 K14 + K15 (576–648)",
+    "cues": [
+     "K14",
+     "K15"
+    ],
+    "check": [
+     "색을 뺀 소리가 흑백과 맞나",
+     "부인할 때마다 좁아지나",
+     "648.17 뒤 26 s 음악 0이 견디나"
+    ]
+   },
+   {
+    "n": 4,
+    "what": "휘장 K20 → W3 (783.8–807)",
+    "cues": [
+     "K20",
+     "W3"
+    ],
+    "must": [
+     "M4 — W3가 790.8에 들어와 792.4(Q14a 끝)까지는 부풀기만, 다 차는 것은 그 뒤"
+    ],
+    "check": [
+     "합창이 「과한 고조」가 아닌가"
+    ]
+   },
+   {
+    "n": 5,
+    "what": "해설 밑 바닥 K08a (283–338)",
+    "cues": [
+     "K08a",
+     "K08b"
+    ],
+    "check": [
+     "바닥이 해설과 안 부딪치나",
+     "S12 「거의 무음」이 Q106이 끝난 뒤(≈332)"
+    ]
+   },
+   {
+    "n": 6,
+    "what": "그물 짝 K03a ↔ K22r1·K22r2·K22h",
+    "cues": [
+     "K03a",
+     "K22a",
+     "K22r1",
+     "K22r2",
+     "K22h"
+    ],
+    "check": [
+     "S3 904.4 이음새가 「같은 음악인데 이번엔 끊기지 않음」으로 들리나 — K03a 고른 테이크의 14–19.2 s가 아직 안 터진 물속인가"
+    ]
+   },
+   {
+    "n": 7,
+    "what": "화풍의 색 + 식탁의 소리",
+    "cues": [
+     "K04",
+     "K06",
+     "K06r",
+     "K09",
+     "K10a",
+     "K10b",
+     "K11a",
+     "K11b",
+     "K13b",
+     "K27"
+    ],
+    "check": [
+     "그림과 맞나",
+     "한 영화로 들리나",
+     "S2 류트·감바가 K06 → K11b → K13b에서 같은 식탁으로 들리나",
+     "S13 K06r가 235.7 디졸브에 맞나"
+    ]
+   },
+   {
+    "n": 8,
+    "what": "칼의 나라 네 번",
+    "cues": [
+     "K07",
+     "K14",
+     "K17",
+     "K25"
+    ],
+    "check": [
+     "S10 K07이 팡파르가 아닌 무게인가",
+     "매번 풀려 사라지나"
+    ]
+   }
+  ]
+ },
+ "time_inserts": [
+  {
+   "before": "N25",
+   "sec": 1.5,
+   "at_before": 748.9,
+   "why": "빈 길(N150) 바람만 있는 시간 +1.5 s — 연출 감독 제안 ⑤"
+  },
+  {
+   "before": "L110",
+   "sec": 5,
+   "at_before": 985.7,
+   "why": "W4a 주제가 맺은 뒤 L110·Q132·C5 — 연출·사운드 감독 ④(나)"
+  }
+ ],
+ "owner_decisions": {
+  "at": "2026-12-07",
+  "by": "관리자 #197 \"이번엔 바르코말고 일레븐랩스써 / 전부추천대로해\"",
+  "picked": {
+   "①쇼츠 주제": "(나) 베드로 쇼츠 9편만",
+   "②크기": "본편 −16.5 · 쇼츠 −14",
+   "③같은 선율": "(가) PT-A 녹음 재사용, W2-alt 대기",
+   "④Q132": "(나) 그림 +5 s",
+   "⑤그림": "2부 screen 글 · 관정 창빛 새벽 · 빈 길 +1.5 s",
+   "⑥고요": "(가) 소리 셋",
+   "⑦PT-B·C": "추천 자리",
+   "⑧예산": "VARCO 스케치 대신 ElevenLabs로 바로(관리자) — 2가지씩, 둘 다 어긋날 때만 더"
+  }
+ },
+ "mix": {
+  "under_lufs": -22,
+  "layer_lufs": -26,
+  "window_lufs": {},
+  "cue_lufs": {
+   "B1": -25.5,
+   "B2": -23.5
+  },
+  "xfade_max": 2.5,
+  "fout_alone": 1.5,
+  "fin_alone": 0.3,
+  "min_overlap": 1,
+  "note": "#203/#204 — 「그리스도」 상한(ceiling·contrast) 없앰. 음악은 해설 밑에 만들지 않고 장면대로, 해설이 들어오면 sound.mjs가 1.2–4.5 kHz만 비킨다",
+  "cue_lufs_note": "B1 −25.5: 관리자 #218 2026-12-10 「삭개오 씬에 시장 소리가 커서 나래이션이 묻힌다」 — 해설 − 음악 3.9 dB → 약 7 · B2 −23.5: #221 새 B2가 해설보다 3.2 dB 아래뿐 → 약 4.7"
+ },
+ "picks": {
+  "W5b": {
+   "take": "b",
+   "manual": true,
+   "m": {
+    "a": {
+     "dur": 28,
+     "med": -26.1,
+     "tail": -5.5,
+     "head": -2.2,
+     "burst": 2.7,
+     "give": null,
+     "score": -0.6,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 28,
+     "med": -20.3,
+     "tail": -1.2,
+     "head": -6.2,
+     "burst": 7,
+     "give": null,
+     "score": -0.1,
+     "quietEnd": false
+    },
+    "c": {
+     "dur": 28,
+     "med": -22,
+     "tail": -6.9,
+     "head": -5.3,
+     "burst": 4.8,
+     "give": null,
+     "score": -0.7,
+     "quietEnd": false
+    }
+   }
+  },
+  "K01b": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 17,
+     "med": -42.2,
+     "tail": -5.6,
+     "head": -4,
+     "burst": 14.2,
+     "give": 10.2,
+     "score": -3,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 16.5,
+     "med": -34.4,
+     "tail": -19,
+     "head": -2.9,
+     "burst": 7.7,
+     "give": 2.3,
+     "score": -2.3,
+     "quietEnd": true
+    }
+   }
+  },
+  "K02": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 21,
+     "med": -41.4,
+     "tail": -4.7,
+     "head": -12,
+     "burst": 8.4,
+     "give": null,
+     "score": -0.5,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 21,
+     "med": -40.7,
+     "tail": -1.6,
+     "head": -11.9,
+     "burst": 4,
+     "give": null,
+     "score": -0.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "K02d": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 17.5,
+     "med": -34.8,
+     "tail": 6.3,
+     "head": -17.7,
+     "burst": 9.8,
+     "give": null,
+     "score": -0.6,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 17.5,
+     "med": -30.5,
+     "tail": 1.2,
+     "head": -3,
+     "burst": 10.8,
+     "give": null,
+     "score": -0.1,
+     "quietEnd": false
+    }
+   }
+  },
+  "K04": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 52.5,
+     "med": -29.1,
+     "tail": -8.7,
+     "head": -30.8,
+     "burst": 4.4,
+     "give": null,
+     "score": -5,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 52.5,
+     "med": -26.6,
+     "tail": 0.4,
+     "head": -24.2,
+     "burst": 2.9,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    }
+   }
+  },
+  "K05a": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 34,
+     "med": -20.7,
+     "tail": -0.5,
+     "head": -0.4,
+     "burst": 2,
+     "give": 0.3,
+     "score": -0.3,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 33.5,
+     "med": -32.9,
+     "tail": 0.7,
+     "head": 5.7,
+     "burst": 12.1,
+     "give": 5.6,
+     "score": -3.1,
+     "quietEnd": false
+    }
+   }
+  },
+  "K05b": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 19.5,
+     "med": -28.3,
+     "tail": 3.1,
+     "head": -3.4,
+     "burst": 10.9,
+     "give": 3.6,
+     "score": -3.3,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 19.5,
+     "med": -22.3,
+     "tail": -2.5,
+     "head": -6.9,
+     "burst": 4.3,
+     "give": 1.2,
+     "score": -1.2,
+     "quietEnd": true
+    }
+   }
+  },
+  "K06": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 25.5,
+     "med": -18.7,
+     "tail": -9.5,
+     "head": -2.7,
+     "burst": 4.7,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 25.5,
+     "med": -18.7,
+     "tail": -0.3,
+     "head": -1.3,
+     "burst": 2.3,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    }
+   }
+  },
+  "K07": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 34,
+     "med": -21.7,
+     "tail": 3.2,
+     "head": -14.6,
+     "burst": 6.3,
+     "give": null,
+     "score": -0.3,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 34,
+     "med": -15.4,
+     "tail": 1.2,
+     "head": -20.7,
+     "burst": 5.5,
+     "give": null,
+     "score": -0.1,
+     "quietEnd": false
+    }
+   }
+  },
+  "K07b": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 12,
+     "med": -24.5,
+     "tail": 0.5,
+     "head": -7.6,
+     "burst": 4.4,
+     "give": null,
+     "score": -0.1,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 12,
+     "med": -25.8,
+     "tail": 3.2,
+     "head": -9.1,
+     "burst": 7.3,
+     "give": null,
+     "score": -0.3,
+     "quietEnd": false
+    }
+   }
+  },
+  "K08a": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 53.5,
+     "med": -20.7,
+     "tail": 0.1,
+     "head": -5.1,
+     "burst": 3.8,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 53.5,
+     "med": -24.8,
+     "tail": -3.2,
+     "head": -8.3,
+     "burst": 7.2,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    }
+   }
+  },
+  "K08b": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 10,
+     "med": -19,
+     "tail": -4.9,
+     "head": 6.9,
+     "burst": 8.7,
+     "give": 8.7,
+     "score": -3,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 10,
+     "med": -15.4,
+     "tail": -3.4,
+     "head": 1.1,
+     "burst": 3.7,
+     "give": -8.3,
+     "score": 3,
+     "quietEnd": true
+    }
+   }
+  },
+  "K09": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 46,
+     "med": -26.2,
+     "tail": 0.3,
+     "head": 1.5,
+     "burst": 8.6,
+     "give": -0.6,
+     "score": 0.6,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 46,
+     "med": -20.2,
+     "tail": 1.6,
+     "head": 4.8,
+     "burst": 6.4,
+     "give": -0.1,
+     "score": -0.1,
+     "quietEnd": false
+    }
+   }
+  },
+  "K10a": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 33.5,
+     "med": -32.2,
+     "tail": -2.3,
+     "head": -33.6,
+     "burst": 10.5,
+     "give": null,
+     "score": -5.2,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 33.5,
+     "med": -19.3,
+     "tail": -4.1,
+     "head": -25,
+     "burst": 7.7,
+     "give": null,
+     "score": -0.4,
+     "quietEnd": false
+    }
+   }
+  },
+  "K10b": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 35,
+     "med": -26.4,
+     "tail": -3.5,
+     "head": -1.5,
+     "burst": 7.5,
+     "give": 4,
+     "score": -3,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 35,
+     "med": -22.7,
+     "tail": -1,
+     "head": -2.2,
+     "burst": 5.6,
+     "give": 3.3,
+     "score": -3,
+     "quietEnd": true
+    }
+   }
+  },
+  "K12": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 22,
+     "med": -40.8,
+     "tail": -9.8,
+     "head": 8.7,
+     "burst": 17.1,
+     "give": null,
+     "score": -1,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 22,
+     "med": -15.6,
+     "tail": -0.3,
+     "head": 3.3,
+     "burst": 6,
+     "give": null,
+     "score": 0,
+     "quietEnd": false
+    }
+   }
+  },
+  "K13a": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 13,
+     "med": -14.7,
+     "tail": 0.8,
+     "head": 0.3,
+     "burst": 1.7,
+     "give": null,
+     "score": -0.1,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 13,
+     "med": -17.9,
+     "tail": 0.2,
+     "head": 0.5,
+     "burst": 1.2,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    }
+   }
+  },
+  "K13b": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 56,
+     "med": -34.7,
+     "tail": -6.1,
+     "head": -17,
+     "burst": 12.7,
+     "give": 2.1,
+     "score": -2.7,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 56,
+     "med": -28.1,
+     "tail": -5.6,
+     "head": -20.4,
+     "burst": 13.6,
+     "give": -3.1,
+     "score": 2.4,
+     "quietEnd": false
+    }
+   }
+  },
+  "K14": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 56,
+     "med": -25.8,
+     "tail": -11.6,
+     "head": -22.3,
+     "burst": 7.3,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 56,
+     "med": -23.8,
+     "tail": 0.8,
+     "head": -7.7,
+     "burst": 11,
+     "give": null,
+     "score": -0.1,
+     "quietEnd": true
+    }
+   }
+  },
+  "K15": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 25,
+     "med": -26.4,
+     "tail": -0.1,
+     "head": -12.7,
+     "burst": 7.3,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 25,
+     "med": -22.9,
+     "tail": 0.2,
+     "head": -20.9,
+     "burst": 3.1,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    }
+   }
+  },
+  "W2b": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 15,
+     "med": -21.5,
+     "tail": -3.1,
+     "head": -14.9,
+     "burst": 8.2,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 15,
+     "med": -23.9,
+     "tail": -5.1,
+     "head": -44,
+     "burst": 7.3,
+     "give": null,
+     "score": -5,
+     "quietEnd": true
+    }
+   }
+  },
+  "K17": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 23.5,
+     "med": -25.2,
+     "tail": 3.1,
+     "head": -4.3,
+     "burst": 7,
+     "give": -0.4,
+     "score": 0.1,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 23.5,
+     "med": -37.7,
+     "tail": 0.1,
+     "head": 7.8,
+     "burst": 16.4,
+     "give": 7.8,
+     "score": -3,
+     "quietEnd": true
+    }
+   }
+  },
+  "K18a": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 21.5,
+     "med": -22.9,
+     "tail": 1.5,
+     "head": -24.6,
+     "burst": 3.1,
+     "give": null,
+     "score": -0.2,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 21.5,
+     "med": -27.5,
+     "tail": 3,
+     "head": -15,
+     "burst": 9,
+     "give": null,
+     "score": -0.3,
+     "quietEnd": false
+    }
+   }
+  },
+  "K18b": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 21,
+     "med": -19.4,
+     "tail": 0.9,
+     "head": -22.2,
+     "burst": 2.1,
+     "give": null,
+     "score": -0.1,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 21,
+     "med": -24,
+     "tail": 1.9,
+     "head": -29.4,
+     "burst": 3,
+     "give": null,
+     "score": -0.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "K19": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 35.5,
+     "med": -47.3,
+     "tail": 8.6,
+     "head": 14.7,
+     "burst": 19.8,
+     "give": 9.7,
+     "score": -3.9,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 35.5,
+     "med": -38.3,
+     "tail": 12.5,
+     "head": -81.7,
+     "burst": 19.4,
+     "give": 10.6,
+     "score": -9.3,
+     "quietEnd": false
+    }
+   }
+  },
+  "K20": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 9,
+     "med": -46.1,
+     "tail": 5.2,
+     "head": -7.4,
+     "burst": 8.3,
+     "give": 7.2,
+     "score": -3.5,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 9,
+     "med": -40.9,
+     "tail": 2.4,
+     "head": -10.7,
+     "burst": 4,
+     "give": 3.3,
+     "score": -3.2,
+     "quietEnd": true
+    }
+   }
+  },
+  "W3": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 20.5,
+     "med": -17.8,
+     "tail": 0,
+     "head": -1.8,
+     "burst": 1.7,
+     "give": null,
+     "score": 0,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 20.5,
+     "med": -18.4,
+     "tail": -0.2,
+     "head": -3,
+     "burst": 1.1,
+     "give": null,
+     "score": 0,
+     "quietEnd": false
+    },
+    "c": {
+     "dur": 20.5,
+     "med": -17.6,
+     "tail": -0.6,
+     "head": -1,
+     "burst": 1.6,
+     "give": null,
+     "score": -0.1,
+     "quietEnd": false
+    },
+    "d": {
+     "dur": 20.5,
+     "med": -19.6,
+     "tail": 0.5,
+     "head": -20.7,
+     "burst": 1.4,
+     "give": null,
+     "score": -0.1,
+     "quietEnd": false
+    }
+   }
+  },
+  "K20b": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 31,
+     "med": -16.7,
+     "tail": 0.4,
+     "head": -2.9,
+     "burst": 1.4,
+     "give": null,
+     "score": 0,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 31,
+     "med": -21.2,
+     "tail": 2,
+     "head": -4.3,
+     "burst": 3.3,
+     "give": null,
+     "score": -0.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "K21a": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 30.5,
+     "med": -42.1,
+     "tail": -7.6,
+     "head": 4.3,
+     "burst": 15.7,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 30.5,
+     "med": -23.4,
+     "tail": -3,
+     "head": -4.4,
+     "burst": 7.3,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    }
+   }
+  },
+  "K23": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 46.5,
+     "med": -29.9,
+     "tail": -4.2,
+     "head": 3.4,
+     "burst": 11.9,
+     "give": -4.1,
+     "score": 3,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 46.5,
+     "med": -18.4,
+     "tail": -2.1,
+     "head": -9.1,
+     "burst": 5.4,
+     "give": -0.1,
+     "score": 0.1,
+     "quietEnd": true
+    }
+   }
+  },
+  "W4b": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 23.5,
+     "med": -30.5,
+     "tail": -0.4,
+     "head": -38.5,
+     "burst": 11.2,
+     "give": null,
+     "score": -5,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 23.5,
+     "med": -32.9,
+     "tail": 3.9,
+     "head": -18.6,
+     "burst": 5.9,
+     "give": null,
+     "score": -0.4,
+     "quietEnd": false
+    },
+    "c": {
+     "dur": 23.5,
+     "med": -24.6,
+     "tail": -4,
+     "head": -3.8,
+     "burst": 8.1,
+     "give": null,
+     "score": -0.4,
+     "quietEnd": false
+    }
+   }
+  },
+  "K25": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 47.5,
+     "med": -34.2,
+     "tail": -2.8,
+     "head": -21.6,
+     "burst": 12.1,
+     "give": 7.2,
+     "score": -3.3,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 47.5,
+     "med": -41,
+     "tail": -2.3,
+     "head": -5.2,
+     "burst": 8.5,
+     "give": 3.7,
+     "score": -3.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "K26a": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 29,
+     "med": -21.4,
+     "tail": 0.4,
+     "head": 0.1,
+     "burst": 2.6,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 29,
+     "med": -18.9,
+     "tail": -1.6,
+     "head": -5.8,
+     "burst": 6.2,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    }
+   }
+  },
+  "K26b": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 18.5,
+     "med": -27,
+     "tail": 6.7,
+     "head": -19.8,
+     "burst": 9.8,
+     "give": null,
+     "score": -0.7,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 18.5,
+     "med": -41.6,
+     "tail": 6,
+     "head": -9.5,
+     "burst": 9.9,
+     "give": null,
+     "score": -0.6,
+     "quietEnd": false
+    }
+   }
+  },
+  "K27": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 37,
+     "med": -33.9,
+     "tail": -4.9,
+     "head": -4.4,
+     "burst": 9.9,
+     "give": 5.5,
+     "score": -3.5,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 37,
+     "med": -33.7,
+     "tail": -4.3,
+     "head": -20.4,
+     "burst": 15.7,
+     "give": -1,
+     "score": 0.6,
+     "quietEnd": false
+    }
+   }
+  },
+  "K28c": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 17.5,
+     "med": -32.3,
+     "tail": 1.7,
+     "head": 1.1,
+     "burst": 6.7,
+     "give": null,
+     "score": -0.2,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 17.5,
+     "med": -23,
+     "tail": 0.5,
+     "head": -13.7,
+     "burst": 5.4,
+     "give": null,
+     "score": -0.1,
+     "quietEnd": false
+    }
+   }
+  },
+  "K29a": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 18.5,
+     "med": -40.2,
+     "tail": 1.8,
+     "head": -25.3,
+     "burst": 3.2,
+     "give": null,
+     "score": -0.2,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 18.5,
+     "med": -24.1,
+     "tail": 4.9,
+     "head": -4.5,
+     "burst": 7.5,
+     "give": null,
+     "score": -0.5,
+     "quietEnd": false
+    }
+   }
+  },
+  "K29c": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 13.5,
+     "med": -39.2,
+     "tail": 1.9,
+     "head": -15.2,
+     "burst": 3.8,
+     "give": 0.2,
+     "score": -0.4,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 13.5,
+     "med": -41.7,
+     "tail": 11.7,
+     "head": -15.8,
+     "burst": 16.1,
+     "give": 5.8,
+     "score": -4.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "A1": {
+   "take": "b",
+   "manual": true,
+   "m": {
+    "a": {
+     "dur": 22,
+     "med": -22.6,
+     "tail": 5.2,
+     "head": 1.6,
+     "burst": 8.7,
+     "give": null,
+     "score": -0.5,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 22,
+     "med": -42.2,
+     "tail": 7.6,
+     "head": -26.3,
+     "burst": 13.3,
+     "give": null,
+     "score": -0.8,
+     "quietEnd": true
+    }
+   }
+  },
+  "A2": {
+   "take": "a",
+   "manual": true,
+   "m": {
+    "a": {
+     "dur": 35.5,
+     "med": -31.6,
+     "tail": 6.5,
+     "head": -7.5,
+     "burst": 11.7,
+     "give": null,
+     "score": -0.7,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 35.5,
+     "med": -23.8,
+     "tail": -9.8,
+     "head": -11,
+     "burst": 8.2,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    }
+   }
+  },
+  "B1": {
+   "take": "a",
+   "manual": true,
+   "m": {
+    "a": {
+     "dur": 29.5,
+     "med": -16.3,
+     "tail": -17,
+     "head": 0.6,
+     "burst": 3.6,
+     "give": -8.6,
+     "score": 3,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 29.5,
+     "med": -17.8,
+     "tail": -25.2,
+     "head": 0.4,
+     "burst": 2.4,
+     "give": -7.3,
+     "score": 3,
+     "quietEnd": true
+    }
+   }
+  },
+  "B2": {
+   "take": "b",
+   "manual": true,
+   "note": "#221 다시 만든 B2: a는 1.5초마다 같은 뜯기 박이 되풀이(춤처럼 들릴 수 있음), b는 고르게 이어지다 16–17 s(돈주머니)에서 넓어짐",
+   "m": {
+    "a": {
+     "dur": 35,
+     "med": -32.9,
+     "tail": -8.1,
+     "head": -2,
+     "burst": 10.1,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 35,
+     "med": -30.1,
+     "tail": 1.2,
+     "head": -3.8,
+     "burst": 5.8,
+     "give": null,
+     "score": -0.1,
+     "quietEnd": true
+    }
+   }
+  },
+  "B3": {
+   "take": "b",
+   "manual": true,
+   "m": {
+    "a": {
+     "dur": 16,
+     "med": -20.4,
+     "tail": -5.5,
+     "head": 2.3,
+     "burst": 3.9,
+     "give": null,
+     "score": -0.6,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 16,
+     "med": -18.3,
+     "tail": 0.4,
+     "head": -2.2,
+     "burst": 2.7,
+     "give": null,
+     "score": 0,
+     "quietEnd": false
+    }
+   }
+  },
+  "C1": {
+   "take": "b",
+   "manual": true,
+   "m": {
+    "a": {
+     "dur": 25.5,
+     "med": -28.2,
+     "tail": -16.8,
+     "head": -13.5,
+     "burst": 7.2,
+     "give": null,
+     "score": -11.3,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 26,
+     "med": -25.2,
+     "tail": 4.6,
+     "head": -26.8,
+     "burst": 5.6,
+     "give": null,
+     "score": -0.5,
+     "quietEnd": false
+    }
+   }
+  },
+  "C2": {
+   "take": "b",
+   "manual": true,
+   "m": {
+    "a": {
+     "dur": 19,
+     "med": -20.8,
+     "tail": -22.3,
+     "head": 4.6,
+     "burst": 7.6,
+     "give": null,
+     "score": -22.8,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 19,
+     "med": -32.9,
+     "tail": 12.2,
+     "head": -3.4,
+     "burst": 16,
+     "give": null,
+     "score": -1.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "C3": {
+   "take": "a",
+   "manual": true,
+   "m": {
+    "a": {
+     "dur": 20,
+     "med": -18.9,
+     "tail": -13.5,
+     "head": 2.8,
+     "burst": 4.9,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 20,
+     "med": -17.3,
+     "tail": 0,
+     "head": 1.8,
+     "burst": 3.6,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    }
+   }
+  }
+ },
+ "pilot": {
+  "date": "2026-12-08",
+  "why": "관리자 #201–#204 — 첫 영상이 기준, 세 구간을 먼저 들려 OK 받은 뒤 나머지",
+  "windows": {
+   "A": [
+    77.6,
+    127
+   ],
+   "B": [
+    434.6,
+    502
+   ],
+   "C": [
+    879.9,
+    932
+   ]
+  },
+  "cues": [
+   "A1",
+   "A2",
+   "B1",
+   "B2",
+   "B3",
+   "C1",
+   "C2",
+   "C3"
+  ],
+  "estimate": 6066,
+  "labels": {
+   "A": "갈릴리 새벽 — 빈 그물 · 그물 가득 · 엎드림 · 해돋이 · 따라감",
+   "B": "여리고 — 한낮 시장 · 「삭개오야」 · 그날 밤 잔치 · 문빛",
+   "C": "밤 호수 — 빈 그물 · 호숫가의 그분 · 그물 가득 · 뛰어듦 · 숯불"
+  },
+  "picks": "귀(소리 크기 곡선)로 고름: A1=b(조용히 시작) A2=a(해돋이 열림 11–14 s) B1=a B2=a(속삭임 → 춤) B3=b C1=b(20 s 밝아짐) C2=b(7 s부터 버팀) C3=a(8 s 숯불에서 멈춤)"
+ },
+ "dropped_cues": [
+  {
+   "id": "W2b",
+   "at": 682,
+   "len": 10.5,
+   "why": "W2a 한 파일(18 s)에 합침 — 이어 받는 첼로의 이음새가 필요 없어짐",
+   "v3_family": "첼로 혼자(W2a의 음색·잔향을 이어 받음)"
+  },
+  {
+   "id": "W4b",
+   "at": 975,
+   "len": 19.3,
+   "why": "W4a 한 파일에 합침 — 주제(PT-A) 밑 겹침 바닥이 필요 없어짐",
+   "v3_family": "열린 아침: 열린 5도 페달(D·A) — 호른·팀파니 롤·낮은 현·높은 현"
+  },
+  {
+   "id": "K26e",
+   "at": 1048.7,
+   "len": 3,
+   "why": "A2 녹음을 K26a 위에 겹치던 것 — 다른 생성곡 위에 겹치면 조·박자가 부딪침. K26a 프롬프트가 9.3 s에 해돋이(A2)의 호른·팀파니·합창 색을 부름",
+   "v3_family": "A2의 해돋이 D장조(Q101–Q102) 다시"
+  },
+  {
+   "id": "W5b",
+   "at": 1173.9,
+   "len": 23.6,
+   "why": "W5a 한 파일에 합침 — 주제(PT-A) 밑 겹침 바닥이 필요 없어짐",
+   "v3_family": "등불 아래의 따뜻함: D·A 페달(3음 없음) — 오르간·낮은 현 + 영화의 색들(하프·류트·플루트·유리 하모닉스·첼로)이 하나씩, 팀파니 없음"
+  }
+ ],
+ "boundary_notes": {
+  "C1": "실패(시범 A2 때문, v4 큐 아님): C1 끝 132.0인데 A2가 127.1에 끝남(v3에서도 같은 실패). A2 테이크 a 파일은 35.48 s이고 32.4 s 뒤 자연히 잦아듦(−31 → −55 dB, 2026-12-10 ffmpeg로 잼) → A2 len을 31.5 → 35.5(131.1에 끝)로 두면 같은 녹음 그대로 C1이 맺힘. 시범 큐라 v4에서 고치지 않음 — 결정 필요",
+  "S07": "실패(시범 B1 때문, v4 큐 아님): S07 시작 441.9가 B1(434.6–459.8, 시장 그루브가 0 s부터) 한가운데. 선택: (가) B1을 B1a 434.6–441.9(첫 7 s, 선율 없는 시장 공기 — 새로 만들거나 B1 테이크 앞부분이 리듬뿐이면 intro_s 7.3)로 표시 (나) S07을 N132(435.1)부터 — 66.9 s라 60 s 넘음 (다) 쇼츠 편집에서 B1 첫 마디 페이드 인을 허용. 시범 큐라 v4에서 고치지 않음 — 결정 필요"
+ },
+ "_about_v4": {
+  "date": "2026-12-10",
+  "by": "사운드 감독(소리 감독 세션)",
+  "why": "관리자 #202 「배경음악이 시작부터 끝까지 너무 구슬퍼 — 씬에 맞는 음악으로」 · #203 첫 영상이 기준, 주제 선율 고집 없음, 소리가 더 큰 역할(크기 아님) · #221 B2 바로크 춤곡 「너무 경쾌해서 어색해」 → 교훈: 장면의 진짜 감정에 맞춘다(기본 애도도, 기본 경쾌함도 아님)",
+  "method": [
+   "시범 8큐(A1·A2·B1·B3·C1·C2·C3) + 다시 만든 B2는 그대로 — 승인된 문체의 기준",
+   "나머지 큐마다 actions.json(그림 사건)·script.json/place.json(말)·1-director.md(장면 지도)를 직접 대조해 시각을 큐 시작 기준 초로 적음",
+   "프롬프트는 첫 영상(first-film.md) 방식: 세계(장르·시대·화풍/영화) 이름 → 악기·선법·빠르기 → at about N seconds 두세 번(그림 사건에 맞춤) → 끝나는 모양, 300–450자. 공통 머리말·일괄 no drums/quiet/첼로 바닥 없음",
+   "PT-A(첼로 주제)·PT-B(니 피리)·PT-C(펠트 피아노) 녹음 대신 새 생성. 같은 음이 꼭 돌아와야 하는 그림의 운 다섯(고쳐진 창 둘·빈손·처음의 방·그 밤의 숨 둘)만 reuse로 남김 — 모두 v4에서 새로 만드는 큐의 녹음",
+   "주제 선율 대신 「베드로의 악기」(두둑) — 선율은 매번 다르고 같은 목소리만 돌아옴. 슬픔이 맞는 자리(통곡 W2a, 우는 왕 K13b, 십자가 K18a·b, 부인 K15)에서만 애가, 나머지는 장면의 세계대로(로마 행진, 마을 민속, 바로크 식탁, 인상주의, 그림자극, 표현주의 무성영화, 패르트, 오순절 축제…)",
+   "W1–W5(음악이 주인공인 자리)는 자리 그대로, 음악은 새로: W2는 한 파일(v3 W2-alt), W4·W5는 겹침 없이 한 파일",
+   "타이밍은 장면·하드 컷·쇼츠 경계에 그대로; 바꾼 곳은 changed에 이유",
+   "비용: 테이크 2가지, gen_len = len+4, 7.5크레딧/s(2026-12-10 잰 값)"
+  ]
+ }
+}

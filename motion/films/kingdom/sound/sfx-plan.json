@@ -1249,20 +1249,20 @@
    "len": 3.2,
    "kind": "act",
    "p": "m",
-   "ko": "자리에서 일어섬 — 낡은 나무 의자 삐걱",
+   "ko": "자리에서 일어섬 — 나무 의자가 바닥에 밀림",
    "what": "PILOT ZAC: Zacchaeus rises from his stool, a hand pushing on the table",
    "sound": {
     "new": {
-     "id": "R05",
+     "id": "R27",
      "dur": 2,
-     "prompt": "An old wooden stool creaking once as a heavy man slowly rises from it, a single low wooden creak, quiet room, close",
+     "prompt": "A wooden chair pushed back across a wooden floor as a man stands up from a table, one short smooth slide of the wooden chair legs on the floorboards, about one second, close, quiet room",
      "model": "eleven_text_to_sound_v3"
     },
-    "off": 0.45,
-    "len": 1.45
+    "off": 0.2,
+    "len": 0.7
    },
-   "note": "#206 P11(같은 타격 7번) → R03(끄르르륵, #208 \"의자 밀리는 소리 같진 않음\") → VARCO 시험 10번 프롬프트 → R05 B (#210·#211 관리자가 고름)",
-   "fit": 4.7
+   "note": "#206 P11(같은 타격 7번) → R03(끄르르륵, #208 \"의자 밀리는 소리 같진 않음\") → VARCO 시험 10번 프롬프트 → R05 B (#210·#211 관리자가 고름) → #220·#222 관리자 「나무 재질에 의자 밀리는 소리로」「1 2가 좋은데 너무 길어」 → R27 b(나무 바닥 위 나무 의자 밀림) 0.7 s",
+   "fit": 9.5
   },
   {
    "t": 474.7,
@@ -2978,7 +2978,7 @@
      "was": "E05"
     }
    },
-   "fit": -4.3
+   "fit": -5.1
   },
   {
    "t": 1102.74,
@@ -6448,7 +6448,7 @@
     "soft": 1,
     "db": -21.7
    },
-   "fit": -2.7
+   "fit": -8
   },
   {
    "id": "B7",
@@ -6527,7 +6527,7 @@
     "fin": 0.8,
     "fout": 0.4
    },
-   "fit": 5.9
+   "fit": 3.5
   },
   {
    "id": "P09",

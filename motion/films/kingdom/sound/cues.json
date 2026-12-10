@@ -1611,15 +1611,15 @@
   },
   {
    "id": "X089",
-   "file": "motion/films/kingdom/sound/audio/R05.mp3",
+   "file": "motion/films/kingdom/sound/audio/R27.mp3",
    "at": 469.6,
-   "off": 0.45,
-   "len": 1.45,
+   "off": 0.2,
+   "len": 0.7,
    "fin": 0.03,
-   "fout": 0.48333333333333334,
-   "db": 13,
+   "fout": 0.2333333333333333,
+   "db": 10.9,
    "what": "PILOT ZAC: Zacchaeus rises from his stool, a hand pushing on the table",
-   "ko": "자리에서 일어섬 — 낡은 나무 의자 삐걱"
+   "ko": "자리에서 일어섬 — 나무 의자가 바닥에 밀림"
   },
   {
    "id": "X090",
@@ -2860,7 +2860,7 @@
    "len": 2.6,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -1.2,
+   "db": -2,
    "lp": 6000,
    "what": "M25 nocturne25: they turn back to the light and look up at it (robes)"
   },
@@ -3010,7 +3010,7 @@
    "len": 2.8,
    "fin": 0.2,
    "fout": 0.3,
-   "db": -24.4,
+   "db": -29.7,
    "what": "휘장 직전 NS4 — 음악 0, 낮은 공기 −45 dB 바닥 — W3 첫 소리(792.3, fin 1 s)까지 이어 깜"
   },
   {
@@ -3053,7 +3053,7 @@
    "len": 17,
    "fin": 0.8,
    "fout": 0.4,
-   "db": -1,
+   "db": -3.4,
    "what": "PILOT ZAC place: busy town street at noon",
    "ko": "한낮 시장 거리 — 군중, 발소리, 큰 나무 잎"
   },

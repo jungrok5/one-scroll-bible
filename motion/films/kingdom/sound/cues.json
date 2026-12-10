@@ -1,82 +1,82 @@
 {
  "dur": 1198,
- "note": "score-cues.mjs ← motion/films/kingdom/sound/plan-score.v3.json (63 pieces, picks in plan.picks)",
+ "note": "score-cues.mjs ← motion/films/kingdom/sound/plan-score.v4.json (59 pieces, picks in plan.picks)",
  "bus": {
   "note": "#204 관리자 \"그리스도 때 피드백 빼자 … 날카롭게는 긁는 소리, 고음의 문제는 아니라\" — 「그리스도」 #50의 효과음 6.5 kHz·음악 8 kHz 로패스와 버스 −3 dB 없앰. 효과음 크기는 sfx-cues가 큐마다(spot −30·soft −34 LUFS) 맞춘 뒤 sfx-heard.mjs --fit이 음악+목소리 대비 들리게(item.fit) 고친다"
  },
  "music": [
   {
    "id": "K01a",
-   "file": "motion/films/kingdom/sound/theme/PT-B-ney-strings.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K01a-b.mp3",
    "at": 0,
    "off": 0,
    "len": 12,
    "fin": 0.3,
    "fout": 2,
-   "db": 2.1,
+   "db": -5.9,
    "part": 1,
-   "src": "PT-B-ney-strings"
+   "src": "take b"
   },
   {
    "id": "K01b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K01b-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K01b-a.mp3",
    "at": 10.5,
    "off": 0,
    "len": 12.5,
    "fin": 1.5,
    "fout": 1.5,
-   "db": 6.5,
+   "db": -2.9,
    "part": 1,
-   "src": "take b"
+   "src": "take a"
   },
   {
    "id": "W1",
-   "file": "motion/films/kingdom/sound/theme/PT-A-cello.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/W1-b.mp3",
    "at": 21.5,
    "off": 0,
    "len": 21.15,
    "fin": 1.5,
    "fout": 2,
-   "db": -7.7,
+   "db": 3.8,
    "part": 1,
-   "src": "PT-A-cello",
+   "src": "take b",
    "window": true
   },
   {
    "id": "K02",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K02-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K02-a.mp3",
    "at": 41.6,
    "off": 0,
    "len": 17.25,
    "fin": 0.7,
    "fout": 1.05,
-   "db": 12.2,
+   "db": 6.1,
    "part": 1,
-   "src": "take b"
+   "src": "take a"
   },
   {
    "id": "K02c",
-   "file": "motion/films/kingdom/sound/theme/PT-C-piano-strings.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K02c-a.mp3",
    "at": 57.8,
    "off": 0,
    "len": 8.45,
    "fin": 0.8,
    "fout": 1.5,
-   "db": 1.9,
+   "db": -12.9,
    "part": 1,
-   "src": "PT-C-piano-strings"
+   "src": "take a"
   },
   {
    "id": "K02d",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K02d-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K02d-a.mp3",
    "at": 65.2,
    "off": 0,
    "len": 13.45,
    "fin": 0.8,
    "fout": 1.05,
-   "db": 2.1,
+   "db": -3.2,
    "part": 1,
-   "src": "take b"
+   "src": "take a"
   },
   {
    "id": "A1",
@@ -95,157 +95,157 @@
    "file": "motion/films/kingdom/sound/takes-music-v3/A2-a.mp3",
    "at": 95.6,
    "off": 0,
-   "len": 32.35,
+   "len": 35.95,
    "fin": 0.05,
    "fout": 1.05,
-   "db": -0.2,
+   "db": -0.1,
    "part": 1,
    "src": "take a"
   },
   {
    "id": "K04",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K04-b.mp3",
-   "at": 126.9,
+   "file": "motion/films/kingdom/sound/takes-music-v4/K04-a.mp3",
+   "at": 130.5,
    "off": 0,
-   "len": 48.3,
-   "fin": 0.2,
+   "len": 44.7,
+   "fin": 0.6,
    "fout": 1.2,
-   "db": -0.4,
+   "db": -11.3,
    "part": 2,
-   "src": "take b",
-   "intro_s": 7.4
+   "src": "take a",
+   "intro_s": 3.5
   },
   {
    "id": "K05a",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K05a-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K05a-b.mp3",
    "at": 174,
    "off": 0,
    "len": 29.5,
    "fin": 1.2,
    "fout": 1.1,
-   "db": -3.9,
+   "db": -11.7,
    "part": 2,
-   "src": "take a"
+   "src": "take b"
   },
   {
    "id": "K05b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K05b-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K05b-a.mp3",
    "at": 202.4,
    "off": 0,
    "len": 15.1,
    "fin": 1.1,
    "fout": 1.6,
-   "db": -5.8,
+   "db": -6.8,
    "part": 2,
-   "src": "take b"
+   "src": "take a"
   },
   {
    "id": "K06",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K06-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K06-a.mp3",
    "at": 215.9,
    "off": 0,
    "len": 21.3,
    "fin": 1.6,
    "fout": 1.5,
-   "db": -7.7,
+   "db": -9.2,
    "part": 2,
    "src": "take a"
   },
   {
    "id": "K06r",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K04-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K04-a.mp3",
    "at": 235.7,
-   "off": 35.7,
+   "off": 32.1,
    "len": 12.6,
    "fin": 1.5,
    "fout": 1.4,
-   "db": -0.3,
+   "db": -10.5,
    "part": 2,
    "src": "reuse K04"
   },
   {
    "id": "K07",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K07-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K07-a.mp3",
    "at": 246.9,
    "off": 0,
    "len": 29.8,
    "fin": 1.4,
    "fout": 0.05,
-   "db": -6.8,
+   "db": -9.5,
    "part": 3,
-   "src": "take b",
+   "src": "take a",
    "intro_s": 3.3
   },
   {
    "id": "K07b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K07b-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K07b-a.mp3",
    "at": 276.7,
    "off": 0,
    "len": 7.6,
    "fin": 0.05,
    "fout": 1.3,
-   "db": -2.8,
+   "db": 13.8,
    "part": 3,
    "src": "take a"
   },
   {
    "id": "K08a",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K08a-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K08a-b.mp3",
    "at": 283,
    "off": 0,
    "len": 50.95,
    "fin": 1.3,
    "fout": 1.05,
-   "db": -5.8,
+   "db": -6.8,
    "part": 3,
-   "src": "take a"
+   "src": "take b"
   },
   {
    "id": "K08b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K08b-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K08b-a.mp3",
    "at": 332.9,
    "off": 0,
    "len": 6,
    "fin": 0.3,
    "fout": 1.3,
-   "db": -9.1,
+   "db": -9.2,
    "part": 3,
-   "src": "take b"
+   "src": "take a"
   },
   {
    "id": "K09",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K09-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K09-a.mp3",
    "at": 337.6,
    "off": 0,
    "len": 41.9,
    "fin": 1.3,
    "fout": 2.5,
-   "db": 0.2,
+   "db": -6.2,
    "part": 3,
    "src": "take a"
   },
   {
    "id": "K10a",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K10a-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K10a-b.mp3",
    "at": 376.9,
    "off": 0,
    "len": 29.1,
    "fin": 2.5,
    "fout": 1.2,
-   "db": -6.3,
+   "db": 3.7,
    "part": 4,
    "src": "take b",
    "intro_s": 4.5
   },
   {
    "id": "K10b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K10b-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K10b-a.mp3",
    "at": 404.8,
    "off": 0,
    "len": 31,
    "fin": 1.2,
    "fout": 1.2,
-   "db": -0.6,
+   "db": -10.9,
    "part": 4,
    "src": "take a"
   },
@@ -287,237 +287,224 @@
   },
   {
    "id": "K12",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K12-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K12-a.mp3",
    "at": 501.3,
    "off": 0,
    "len": 18.35,
    "fin": 1.3,
    "fout": 1.05,
-   "db": -10.7,
+   "db": -7.5,
    "part": 4,
-   "src": "take b"
+   "src": "take a"
   },
   {
    "id": "K13a",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K13a-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K13a-b.mp3",
    "at": 518.6,
    "off": 0,
    "len": 9,
    "fin": 0.7,
    "fout": 1.2,
-   "db": -8.5,
+   "db": -11.4,
    "part": 4,
    "src": "take b"
   },
   {
    "id": "K13b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K13b-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K13b-a.mp3",
    "at": 526.4,
    "off": 0,
    "len": 51.6,
    "fin": 1.2,
    "fout": 1.6,
-   "db": -3,
+   "db": -6.9,
    "part": 4,
-   "src": "take b"
+   "src": "take a"
   },
   {
    "id": "K14",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K14-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K14-b.mp3",
    "at": 576.4,
    "off": 0,
    "len": 52.25,
    "fin": 1.6,
    "fout": 1.05,
-   "db": 0.6,
+   "db": -2.6,
    "part": 5,
-   "src": "take a",
+   "src": "take b",
    "intro_s": 3.5
   },
   {
    "id": "K15",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K15-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K15-b.mp3",
    "at": 627.6,
    "off": 0,
    "len": 20.57,
    "fin": 0.7,
    "fout": 0.05,
-   "db": -1.4,
+   "db": -9.1,
    "part": 5,
-   "src": "take a"
+   "src": "take b"
   },
   {
    "id": "W2a",
-   "file": "motion/films/kingdom/sound/theme/PT-A-cello.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/W2a-a.mp3",
    "at": 674.5,
    "off": 0,
-   "len": 8.55,
+   "len": 18.75,
    "fin": 0.8,
    "fout": 0.6,
-   "db": -6.1,
-   "part": 5,
-   "src": "PT-A-cello",
-   "window": true
-  },
-  {
-   "id": "W2b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/W2b-a.mp3",
-   "at": 682,
-   "off": 0,
-   "len": 11.25,
-   "fin": 0.5,
-   "fout": 1.05,
-   "db": -6.6,
+   "db": -3.2,
    "part": 5,
    "src": "take a",
    "window": true
   },
   {
    "id": "K17",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K17-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K17-b.mp3",
    "at": 692.2,
    "off": 0,
    "len": 19.65,
    "fin": 0.3,
    "fout": 1.05,
-   "db": -1.9,
+   "db": -12,
    "part": 6,
-   "src": "take a"
+   "src": "take b"
   },
   {
    "id": "K18a",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K18a-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K18a-a.mp3",
    "at": 710.8,
    "off": 0,
    "len": 17.55,
    "fin": 0.7,
    "fout": 1.05,
-   "db": -0.1,
+   "db": 3.6,
    "part": 6,
    "src": "take a"
   },
   {
    "id": "K18b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K18b-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K18b-a.mp3",
    "at": 727.3,
    "off": 0,
    "len": 16.6,
    "fin": 0.7,
    "fout": 0.05,
-   "db": -3.8,
+   "db": 4.1,
    "part": 6,
    "src": "take a"
   },
   {
    "id": "K19.1",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K19-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K19-a.mp3",
    "at": 749.9,
    "off": 0,
-   "len": 24.6,
+   "len": 26.1,
    "fin": 0.3,
    "fout": 0.15,
-   "db": 7,
+   "db": 5.8,
    "part": 6,
    "src": "take a"
   },
   {
    "id": "K19.2",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K19-a.mp3",
-   "at": 775.3,
-   "off": 25.4,
-   "len": 6.75,
+   "file": "motion/films/kingdom/sound/takes-music-v4/K19-a.mp3",
+   "at": 776.8,
+   "off": 26.9,
+   "len": 5.25,
    "fin": 0.2,
    "fout": 1.05,
-   "db": 8.1,
+   "db": 7.4,
    "part": 6,
    "src": "take a"
   },
   {
    "id": "K19r",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K10b-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K10b-a.mp3",
    "at": 781,
    "off": 25,
    "len": 5.5,
    "fin": 0.8,
    "fout": 1.2,
-   "db": 3.4,
+   "db": -8.4,
    "part": 6,
    "src": "reuse K10b"
   },
   {
    "id": "K20",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K20-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K20-a.mp3",
    "at": 785.3,
    "off": 0,
    "len": 5,
    "fin": 1.2,
    "fout": 1.5,
-   "db": 14,
+   "db": 5.4,
    "part": 6,
-   "src": "take b",
+   "src": "take a",
    "intro_s": 3.2
   },
   {
    "id": "W3",
-   "file": "motion/films/kingdom/sound/takes-music-v2/W3-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/W3-a.mp3",
    "at": 792.3,
    "off": 0,
    "len": 16.65,
    "fin": 1,
    "fout": 1.05,
-   "db": -8.7,
+   "db": -11.9,
    "part": 6,
    "src": "take a",
    "window": true
   },
   {
    "id": "K20b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K20b-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K20b-b.mp3",
    "at": 807.9,
    "off": 0,
    "len": 27.25,
    "fin": 0.8,
    "fout": 1.05,
-   "db": -9.2,
+   "db": -10.3,
    "part": 6,
-   "src": "take a"
+   "src": "take b"
   },
   {
    "id": "K20r",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K04-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K04-a.mp3",
    "at": 834.1,
-   "off": 34.8,
+   "off": 31.2,
    "len": 13.5,
    "fin": 1,
    "fout": 0.05,
-   "db": -0.3,
+   "db": -10.6,
    "part": 6,
    "src": "reuse K04"
   },
   {
    "id": "K21a",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K21a-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K21a-a.mp3",
    "at": 847.5,
    "off": 0,
    "len": 26.95,
    "fin": 0.05,
    "fout": 1.05,
-   "db": 9.1,
+   "db": -5.9,
    "part": 7,
    "src": "take a",
    "intro_s": 2.6
   },
   {
    "id": "K21b",
-   "file": "motion/films/kingdom/sound/theme/PT-A-cello.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K21b-a.mp3",
    "at": 873.4,
-   "off": 6,
+   "off": 0,
    "len": 6.5,
    "fin": 0.6,
    "fout": 0.05,
-   "db": -10.4,
+   "db": -8.2,
    "part": 7,
-   "src": "PT-A-cello"
+   "src": "take a"
   },
   {
    "id": "C1",
@@ -527,7 +514,7 @@
    "len": 22.55,
    "fin": 0.05,
    "fout": 1.05,
-   "db": -0.4,
+   "db": -3.4,
    "part": 7,
    "src": "take b"
   },
@@ -557,228 +544,187 @@
   },
   {
    "id": "K23",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K23-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K23-a.mp3",
    "at": 931.1,
    "off": 0,
    "len": 43.45,
    "fin": 0.8,
    "fout": 1.05,
-   "db": 0.6,
+   "db": -1.5,
    "part": 7,
    "src": "take a"
   },
   {
    "id": "K23e",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K15-a.mp3",
-   "at": 931.9,
+   "file": "motion/films/kingdom/sound/takes-music-v4/K15-b.mp3",
+   "at": 937.6,
    "off": 0,
-   "len": 2,
+   "len": 2.7,
    "fin": 0.3,
    "fout": 1,
-   "db": 5.1,
+   "db": -4.3,
    "part": 7,
    "src": "reuse K15",
    "layer": true
   },
   {
    "id": "W4a",
-   "file": "motion/films/kingdom/sound/theme/PT-A-cello.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/W4a-a.mp3",
    "at": 973.5,
    "off": 0,
    "len": 20.8,
    "fin": 0.5,
    "fout": 2,
-   "db": -7.7,
+   "db": -9,
    "part": 7,
-   "src": "PT-A-cello",
+   "src": "take a",
    "window": true
   },
   {
-   "id": "W4b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/W4b-b.mp3",
-   "at": 975,
-   "off": 0,
-   "len": 19.3,
-   "fin": 0.5,
-   "fout": 1,
-   "db": 1.1,
-   "part": 7,
-   "src": "take b",
-   "window": true,
-   "layer": true
-  },
-  {
    "id": "W4c",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K15-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K15-b.mp3",
    "at": 992.2,
    "off": 0,
    "len": 3,
    "fin": 0.5,
    "fout": 1,
-   "db": 2.8,
+   "db": -4.4,
    "part": 7,
    "src": "reuse K15",
    "layer": true
   },
   {
    "id": "K25",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K25-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K25-a.mp3",
    "at": 996.9,
    "off": 0,
    "len": 43.55,
    "fin": 0.3,
    "fout": 1.05,
-   "db": 12.8,
+   "db": 14,
    "part": 8,
-   "src": "take b",
+   "src": "take a",
    "intro_s": 2.8
   },
   {
    "id": "K26a",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K26a-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K26a-a.mp3",
    "at": 1039.4,
    "off": 0,
    "len": 25.45,
    "fin": 0.7,
    "fout": 1.05,
-   "db": -5.9,
+   "db": -10.2,
    "part": 8,
    "src": "take a"
   },
   {
-   "id": "K26e",
-   "file": "motion/films/kingdom/sound/takes-music-v3/A2-a.mp3",
-   "at": 1048.7,
-   "off": 12,
-   "len": 3,
-   "fin": 0.5,
-   "fout": 1,
-   "db": -7.2,
-   "part": 8,
-   "src": "reuse A2",
-   "layer": true
-  },
-  {
    "id": "K26b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K26b-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K26b-b.mp3",
    "at": 1063.8,
    "off": 0,
    "len": 14.3,
    "fin": 0.3,
    "fout": 1,
-   "db": 9.7,
+   "db": -7.7,
    "part": 8,
    "src": "take b"
   },
   {
    "id": "K27",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K27-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K27-a.mp3",
    "at": 1077.1,
    "off": 0,
    "len": 33.45,
    "fin": 1,
    "fout": 1.05,
-   "db": 0.1,
+   "db": -9.7,
+   "part": 8,
+   "src": "take a"
+  },
+  {
+   "id": "K28a",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K28a-b.mp3",
+   "at": 1109.5,
+   "off": 0,
+   "len": 13.95,
+   "fin": 1,
+   "fout": 1.05,
+   "db": 5.3,
    "part": 8,
    "src": "take b"
   },
   {
-   "id": "K28a",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K04-b.mp3",
-   "at": 1109.5,
-   "off": 34.8,
-   "len": 13.95,
-   "fin": 1,
-   "fout": 1.05,
-   "db": -0.2,
-   "part": 8,
-   "src": "reuse K04"
-  },
-  {
    "id": "K28b",
-   "file": "motion/films/kingdom/sound/theme/PT-A-cello.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K28b-b.mp3",
    "at": 1122.4,
    "off": 0,
    "len": 8.55,
    "fin": 0.8,
    "fout": 1.5,
-   "db": -6.1,
+   "db": -3.4,
    "part": 8,
-   "src": "PT-A-cello"
+   "src": "take b"
   },
   {
    "id": "K28c",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K28c-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K28c-a.mp3",
    "at": 1129.9,
    "off": 0,
    "len": 13.65,
    "fin": 0.5,
    "fout": 1.05,
-   "db": -3.9,
+   "db": 3.4,
    "part": 8,
-   "src": "take b"
+   "src": "take a"
   },
   {
    "id": "K29a",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K29a-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K29a-b.mp3",
    "at": 1142.5,
    "off": 0,
    "len": 14.75,
    "fin": 0.7,
    "fout": 1.05,
-   "db": 12.4,
+   "db": -11.4,
    "part": 8,
-   "src": "take a"
+   "src": "take b"
   },
   {
    "id": "K29b",
-   "file": "motion/films/kingdom/sound/theme/PT-C-piano-strings.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K02c-a.mp3",
    "at": 1156.2,
    "off": 0,
    "len": 11.15,
    "fin": 1,
    "fout": 1,
-   "db": 2,
+   "db": -8.8,
    "part": 8,
-   "src": "PT-C-piano-strings"
+   "src": "reuse K02c"
   },
   {
    "id": "K29c",
-   "file": "motion/films/kingdom/sound/takes-music-v2/K29c-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K29c-b.mp3",
    "at": 1166.3,
    "off": 0,
    "len": 9.4,
    "fin": 0.4,
    "fout": 1.6,
-   "db": 10.8,
+   "db": -11.4,
    "part": 8,
-   "src": "take a"
-  },
-  {
-   "id": "W5b",
-   "file": "motion/films/kingdom/sound/takes-music-v2/W5b-b.mp3",
-   "at": 1173.9,
-   "off": 0,
-   "len": 23.6,
-   "fin": 0.5,
-   "fout": 1,
-   "db": -11.8,
-   "part": 8,
-   "src": "take b",
-   "window": true,
-   "layer": true
+   "src": "take b"
   },
   {
    "id": "W5a",
-   "file": "motion/films/kingdom/sound/theme/PT-A-cello.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v4/W5a-a.mp3",
    "at": 1174.1,
    "off": 0,
    "len": 23.4,
    "fin": 0.5,
    "fout": 1.5,
-   "db": -7.5,
+   "db": -3.5,
    "part": 8,
-   "src": "PT-A-cello",
+   "src": "take a",
    "window": true
   }
  ],
@@ -854,7 +800,7 @@
    "len": 0.9,
    "fin": 0.03,
    "fout": 0.3,
-   "db": 13,
+   "db": 14.4,
    "what": "prayer-room: the kneeling man bows his head a little deeper in prayer",
    "ko": "고개를 더 숙임 — 옷자락"
   },
@@ -966,7 +912,7 @@
    "len": 5,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -3.9,
+   "db": -3.7,
    "what": "glass-shatter3: the panes hit the stone floor and break again: the first at once",
    "ko": "유리 조각들이 돌바닥에 떨어져 깨짐"
   },
@@ -978,7 +924,7 @@
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 2,
+   "db": 2.2,
    "what": "glass-shatter3: the round sun pane relights in the empty frame",
    "ko": "해 모양 유리가 빈 틀에서 다시 빛남"
   },
@@ -989,7 +935,7 @@
    "len": 12,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -5.8,
+   "db": -5.5,
    "what": "glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame",
    "ko": "깨진 유리가 되감기듯 창으로 돌아감"
   },
@@ -1030,7 +976,7 @@
    "len": 2.6,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -17.8,
+   "db": -17.7,
    "what": "SHORTS short-scenes: the sun comes out: the light through the open doorway swell"
   },
   {
@@ -1062,7 +1008,7 @@
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": -5.9,
+   "db": -5,
    "what": "heal-village: the wooden crutch tips and falls into the dust (a .7 s fall, a sma"
   },
   {
@@ -1095,7 +1041,7 @@
    "len": 2.05,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -13.9,
+   "db": -13.6,
    "what": "heal-village: the camera tilts up to the sun and its light from above fills the "
   },
   {
@@ -1106,7 +1052,7 @@
    "len": 1.6,
    "fin": 0.03,
    "fout": 0.5333333333333333,
-   "db": -11.2,
+   "db": -10.2,
    "what": "roof-table-3d: the stretcher touches down on the earth floor and settles",
    "ko": "들것 내려놓음 — 나무 퉁"
   },
@@ -1150,7 +1096,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -20.2,
+   "db": -23.1,
    "what": "→ P3A cut",
    "ko": "장면 전환 휙"
   },
@@ -1257,7 +1203,7 @@
    "len": 2.5,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 10.8,
+   "db": 10.2,
    "what": "CAES roadCaesarea: Peter takes two steps forward out of the band (dust)"
   },
   {
@@ -1319,7 +1265,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 2.3,
+   "db": 2.8,
    "what": "CAES roadCaesarea: a man in the band (3) halts, looks aside, and walks on"
   },
   {
@@ -1383,7 +1329,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -15.7,
+   "db": -15.6,
    "what": "CAES → WOOD cut",
    "ko": "장면 전환 휙"
   },
@@ -1426,7 +1372,7 @@
    "len": 17,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 11.6,
+   "db": 12.7,
    "what": "WOOD woodcut-road.beats.many — the many cut one by one behind him (N22e: the lin",
    "ko": "사람들이 하나씩 새겨짐(17.7초)"
   },
@@ -1459,7 +1405,7 @@
    "len": 1.5,
    "fin": 0.03,
    "fout": 0.5,
-   "db": 2.7,
+   "db": -0.4,
    "what": "puppet-tent: the hand lowers to the soil"
   },
   {
@@ -1469,7 +1415,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -0.6,
+   "db": -1.9,
    "what": "gold word 「겨자씨 한 알」 of Q7",
    "ko": "금빛 글자 반짝임"
   },
@@ -1522,7 +1468,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -7.9,
+   "db": -6.3,
    "what": "tree3d-mustard: the cloth gives way to the sunlit 3D world round the still-leath"
   },
   {
@@ -1532,7 +1478,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -15.8,
+   "db": -15.7,
    "what": "→ PASTEL cut",
    "ko": "장면 전환 휙"
   },
@@ -1543,7 +1489,7 @@
    "len": 2.6,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -3.7,
+   "db": -2.7,
    "what": "pastel-children: the families slow and stop, one after another"
   },
   {
@@ -1711,7 +1657,7 @@
    "len": 1.5,
    "fin": 0.03,
    "fout": 0.5,
-   "db": 2,
+   "db": 3.8,
    "what": "ZAC nocturne3d: the servant hands him the clay lamp (it changes hands 1.0 s in)",
    "ko": "등잔 건넴 — 토기 톡"
   },
@@ -1758,7 +1704,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -16.3,
+   "db": -15.6,
    "what": "ZAC → JER cut",
    "ko": "장면 전환 휙"
   },
@@ -1769,7 +1715,7 @@
    "len": 2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 6,
+   "db": 6.3,
    "what": "JER jerusalem-weep3d: one shadow slows over two steps and stops — his — while th"
   },
   {
@@ -1831,7 +1777,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.5,
+   "db": -19.6,
    "what": "JER cut 3 (TBJ.cuts)",
    "ko": "장면 전환 휙"
   },
@@ -1842,7 +1788,7 @@
    "len": 1.7,
    "fin": 0.03,
    "fout": 0.5666666666666667,
-   "db": -5.7,
+   "db": -4.7,
    "what": "JER jerusalem-weep3d: door 1 of 4 swings open on a dark roof room (wood creak)"
   },
   {
@@ -1913,7 +1859,7 @@
    "len": 2.4,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -3,
+   "db": -2,
    "what": "ROOST bw-rooster-p1: garden: Jesus reaches to the wounded ear"
   },
   {
@@ -1933,7 +1879,7 @@
    "len": 1.25,
    "fin": 0.03,
    "fout": 0.4166666666666667,
-   "db": -19.5,
+   "db": -18,
    "what": "big change in the render (scene score ≥ 0.25)"
   },
   {
@@ -1953,7 +1899,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -5.5,
+   "db": -3.4,
    "what": "ROOST bw-rooster-p1: courtyard: Peter turns away (the first denial)"
   },
   {
@@ -1963,7 +1909,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -9.5,
+   "db": -7.2,
    "what": "ROOST bw-rooster-p1: S1: on 「두 번」 a shadow on the wall turns"
   },
   {
@@ -1973,7 +1919,7 @@
    "len": 1.25,
    "fin": 0.03,
    "fout": 0.4166666666666667,
-   "db": -18.5,
+   "db": -17.2,
    "what": "big change in the render (scene score ≥ 0.25)"
   },
   {
@@ -1983,7 +1929,7 @@
    "len": 2.3,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -20.7,
+   "db": -19.9,
    "what": "ROOST bw-rooster-p1: the rooster crows — the yard cut to silence in one frame (K"
   },
   {
@@ -2076,7 +2022,7 @@
    "len": 2.25,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -10,
+   "db": -9.4,
    "what": "ROOST bw-rooster-p1: S5 alley: the deepest sob (a catch of breath, then the coll"
   },
   {
@@ -2086,7 +2032,7 @@
    "len": 2.02,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -5.5,
+   "db": -3.7,
    "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muff"
   },
   {
@@ -2106,7 +2052,7 @@
    "len": 1.25,
    "fin": 0.03,
    "fout": 0.4166666666666667,
-   "db": -22.8,
+   "db": -23.3,
    "what": "ROOST → P3B cut"
   },
   {
@@ -2159,7 +2105,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 9.2,
+   "db": 10.4,
    "what": "rembrandt-praetorium: the governor's hand leaves his chin, his head comes back"
   },
   {
@@ -2169,7 +2115,7 @@
    "len": 1.25,
    "fin": 0.03,
    "fout": 0.4166666666666667,
-   "db": -20,
+   "db": -18.9,
    "what": "→ P5C cut"
   },
   {
@@ -2200,7 +2146,7 @@
    "len": 2.1,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 18.3,
+   "db": 17.8,
    "what": "charcoal-calvary: \"우편에\": a cold eraser rim drawn along the left side cross"
   },
   {
@@ -2210,7 +2156,7 @@
    "len": 2.1,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 19.9,
+   "db": 18.7,
    "what": "charcoal-calvary: \"좌편에\": a cold eraser rim drawn along the right side cross"
   },
   {
@@ -2220,7 +2166,7 @@
    "len": 2.1,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 19.9,
+   "db": 19.4,
    "what": "charcoal-calvary: the ghost erased top → bottom (eraser on paper)"
   },
   {
@@ -2294,7 +2240,7 @@
    "len": 0.9,
    "fin": 0.03,
    "fout": 0.3,
-   "db": 12.2,
+   "db": 12,
    "what": "VEIL veil-temple: the one red line — the veil — is drawn last, heavier (red ink)"
   },
   {
@@ -2337,7 +2283,7 @@
    "len": 2.5,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 8.3,
+   "db": 8.5,
    "what": "film.html tomb(): the sun pours into the tomb (TP5D)",
    "ko": "새벽빛이 무덤 안으로 — 따뜻한 공기"
   },
@@ -2512,7 +2458,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -1,
+   "db": -2,
    "what": "gold word 「네가 나를 사랑하느냐」 of Q118",
    "ko": "금빛 글자 반짝임"
   },
@@ -2534,7 +2480,7 @@
    "len": 1.95,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -0.6,
+   "db": -1.5,
    "what": "gold word 「내 양을」 of Q120",
    "ko": "금빛 글자 반짝임"
   },
@@ -2556,7 +2502,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -22.8,
+   "db": -27.3,
    "what": "LAKE2 → P6A cut",
    "ko": "장면 전환 휙"
   },
@@ -2621,7 +2567,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": 6.1,
+   "db": 7.4,
    "what": "olivet3d: all heads turn to the horizon",
    "ko": "모두 지평선 쪽으로 고개를 돌림"
   },
@@ -2663,7 +2609,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
+   "db": -24.1,
    "what": "cut 2 (B6A.cuts)",
    "ko": "장면 전환 휙"
   },
@@ -2705,7 +2651,7 @@
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 6.1,
+   "db": 6.3,
    "what": "pentecost3d: his arms rise once more, higher, as he speaks on (sleeves)"
   },
   {
@@ -2726,7 +2672,7 @@
    "len": 1.79,
    "fin": 0.03,
    "fout": 0.5966666666666667,
-   "db": -7.9,
+   "db": -7.2,
    "what": "pentecost3d: far below in the pool, the first man is laid back under the water a"
   },
   {
@@ -2750,7 +2696,7 @@
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
-   "db": 21.1,
+   "db": 22,
    "lp": 6000,
    "what": "BREAD lamp-room3d: the receiver's two hands take the half loaf",
    "ko": "빵 건넴 — 손에 빵 스침"
@@ -2762,7 +2708,7 @@
    "len": 4.9,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 6.6,
+   "db": 7.1,
    "what": "lamp-room3d: the old man writes one line right → left with a reed pen (penK: ree"
   },
   {
@@ -2793,7 +2739,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -16.8,
+   "db": -15.7,
    "what": "HILL → P6A cut",
    "ko": "장면 전환 휙"
   },
@@ -2849,7 +2795,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -16.1,
+   "db": -15.3,
    "what": "M25 b → c (S25)",
    "ko": "장면 전환 휙"
   },
@@ -2904,7 +2850,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -19.3,
+   "db": -21.1,
    "what": "illum → world (SC6)",
    "ko": "장면 전환 휙"
   },
@@ -2957,7 +2903,7 @@
    "len": 1.1,
    "fin": 0.03,
    "fout": 0.3666666666666667,
-   "db": 22.8,
+   "db": 16.6,
    "what": "end E1: the line drawn under it"
   },
   {
@@ -2999,7 +2945,7 @@
    "len": 1.4,
    "fin": 0.2,
    "fout": 0.3,
-   "db": -20.4,
+   "db": -18.7,
    "what": "낙원 말씀 앞 0.8 s 완전한 쉼(K19 편집 구멍) — 음악은 0, 바닥은 낮은 공기 −45 dB(그 밑으로 꺼뜨리지 않음)"
   },
   {
@@ -3053,7 +2999,7 @@
    "len": 17,
    "fin": 0.8,
    "fout": 0.4,
-   "db": -3.4,
+   "db": -8.2,
    "what": "PILOT ZAC place: busy town street at noon",
    "ko": "한낮 시장 거리 — 군중, 발소리, 큰 나무 잎"
   },

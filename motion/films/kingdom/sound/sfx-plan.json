@@ -101,7 +101,7 @@
    },
    "ko": "고개를 더 숙임 — 옷자락",
    "note": "#213 A01 → R07 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
-   "fit": 2.4
+   "fit": 3.8
   },
   {
    "t": 78.6,
@@ -282,7 +282,7 @@
     "off": 0.3
    },
    "note": "#215 관리자 \"유리깨지는 소리가 좀 나고\" — 떨어져 깨지는 3–4초가 소리 없었음",
-   "fit": 5.3
+   "fit": 5.5
   },
   {
    "t": 156.32,
@@ -301,7 +301,7 @@
    },
    "ko": "해 모양 유리가 빈 틀에서 다시 빛남",
    "note": "#214 F07 → R20 (pick이 REMAKE — 두 테이크 모두 CLAP 의심; ElevenLabs 바로)",
-   "fit": 4.5
+   "fit": 4.7
   },
   {
    "t": 158.9,
@@ -325,7 +325,7 @@
     "t": 162,
     "why": "R25-b areverse + atempo 0.5 (10 s), 끝(유리가 다 모임)이 172 s"
    },
-   "fit": 6.9
+   "fit": 7.2
   },
   {
    "t": 173.88,
@@ -380,7 +380,8 @@
    "what": "SHORTS short-scenes: the sun comes out: the light through the open doorway swells in the dark room (dust lit in the air)",
    "sound": {
     "file": "motion/pilot/audio/invite__s2.mp3"
-   }
+   },
+   "fit": 0.1
   },
   {
    "t": 182.99,
@@ -418,7 +419,7 @@
      "prompt": "A wooden crutch tipping over and falling into soft dust on a village road: a light wooden clatter and one small bounce, outdoors, quiet"
     }
    },
-   "fit": 7.9
+   "fit": 8.8
   },
   {
    "t": 194.63,
@@ -464,7 +465,7 @@
    "sound": {
     "file": "motion/films/christ/sound/audio/S62.mp3"
    },
-   "fit": 2.6
+   "fit": 2.9
   },
   {
    "t": 210.1,
@@ -482,7 +483,8 @@
     "off": 0.39
    },
    "ko": "들것 내려놓음 — 나무 퉁",
-   "note": "#213 N06 → R10 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)"
+   "note": "#213 N06 → R10 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
+   "fit": 1
   },
   {
    "t": 213.19,
@@ -529,7 +531,7 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": -0.9,
+   "fit": -3.8,
    "ko": "장면 전환 휙"
   },
   {
@@ -673,7 +675,8 @@
    "what": "CAES roadCaesarea: Peter takes two steps forward out of the band (dust)",
    "sound": {
     "file": "motion/films/christ/sound/audio/S25.mp3"
-   }
+   },
+   "fit": -0.6
   },
   {
    "t": 294.7,
@@ -753,7 +756,7 @@
     "len": 2.2,
     "soft": 1
    },
-   "fit": 9.9
+   "fit": 10.4
   },
   {
    "t": 316.18,
@@ -829,7 +832,7 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3.6,
+   "fit": 3.7,
    "ko": "장면 전환 휙"
   },
   {
@@ -890,7 +893,7 @@
    },
    "ko": "사람들이 하나씩 새겨짐(17.7초)",
    "note": "#214 N23 → R22 (pick이 REMAKE — 두 테이크 모두 CLAP 의심; ElevenLabs 바로) · R22 → R24: R22 두 테이크 CLAP \"낚싯줄 감는 소리\" — 이어지는 긁힘 대신 쉼 있는 한 획씩",
-   "fit": 2.1
+   "fit": 3.2
   },
   {
    "t": 379.1,
@@ -932,7 +935,7 @@
      "prompt": "A leather shadow-puppet hand moving down onto a stretched cloth screen and lifting off it again: a soft leather creak and a light papery touch on cloth, close and quiet"
     }
    },
-   "fit": 7.1
+   "fit": 4
   },
   {
    "t": 391.09,
@@ -940,7 +943,7 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「겨자씨 한 알」 of Q7",
-   "fit": 12,
+   "fit": 10.7,
    "ko": "금빛 글자 반짝임"
   },
   {
@@ -1017,7 +1020,7 @@
      "prompt": "A painted cloth screen falling away to open sunlit air: a soft fabric slide, then a warm airy opening with faint birds far off"
     }
    },
-   "fit": 0.3
+   "fit": 1.9
   },
   {
    "t": 405.3,
@@ -1031,7 +1034,7 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3.5,
+   "fit": 3.6,
    "ko": "장면 전환 휙"
   },
   {
@@ -1047,7 +1050,7 @@
      "prompt": "Families walking on a dirt road slowing to a stop one after another: footsteps in dust, small children shuffling, quiet outdoors"
     }
    },
-   "fit": 4.6
+   "fit": 5.6
   },
   {
    "t": 414.79,
@@ -1445,7 +1448,7 @@
    },
    "ko": "등잔 건넴 — 토기 톡",
    "note": "#213 G02 → R08 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
-   "fit": 0.3
+   "fit": 2.1
   },
   {
    "t": 514.96,
@@ -1509,7 +1512,7 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3,
+   "fit": 3.7,
    "ko": "장면 전환 휙"
   },
   {
@@ -1525,7 +1528,7 @@
      "prompt": "The last two slow footsteps of a man coming to a stop on a stone path on a hillside: sandals on stone, while other footsteps pass on"
     }
    },
-   "fit": 5.1
+   "fit": 5.4
   },
   {
    "t": 527.5,
@@ -1599,7 +1602,7 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": -0.2,
+   "fit": -0.3,
    "ko": "장면 전환 휙"
   },
   {
@@ -1615,7 +1618,7 @@
      "prompt": "An old wooden door swinging slowly open on iron hinges: a long soft creak, no slam, quiet night"
     }
    },
-   "fit": 7.5
+   "fit": 8.5
   },
   {
    "t": 562.9,
@@ -1702,7 +1705,8 @@
      "prompt": "Foley: an arm in a heavy linen sleeve sweeping forward to reach out, one clear full fabric swish and a soft exhale, crickets behind in a night garden, present and clearly audible",
      "was": "C04>H04"
     }
-   }
+   },
+   "fit": 1
   },
   {
    "t": 625.67,
@@ -1730,7 +1734,7 @@
     "len": 1.25,
     "soft": 1
    },
-   "fit": 0.5
+   "fit": 2
   },
   {
    "t": 635.1,
@@ -1760,7 +1764,7 @@
      "prompt": "A man turning away abruptly beside a crackling courtyard fire at night: a quick cloak rustle and one sandal scuff on stone"
     }
    },
-   "fit": 2.2
+   "fit": 4.3
   },
   {
    "t": 642.95,
@@ -1771,7 +1775,7 @@
    "sound": {
     "file": "motion/films/messiah/sound/audio/X9.mp3"
    },
-   "fit": 3.4
+   "fit": 5.7
   },
   {
    "t": 645.4,
@@ -1785,7 +1789,7 @@
     "len": 1.25,
     "soft": 1
    },
-   "fit": 1.5
+   "fit": 2.8
   },
   {
    "t": 648.22,
@@ -1796,7 +1800,7 @@
    "sound": {
     "file": "motion/films/kingdom/sound/audio/K210.mp3"
    },
-   "fit": 2.6
+   "fit": 3.4
   },
   {
    "t": 650.4,
@@ -1941,7 +1945,7 @@
    "sound": {
     "file": "motion/films/kingdom/sound/takes-sfx/N18-b.mp3"
    },
-   "fit": 0.6
+   "fit": 1.2
   },
   {
    "t": 679.4,
@@ -1951,7 +1955,8 @@
    "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 4 of 6",
    "sound": {
     "file": "motion/films/kingdom/sound/takes-sfx/N18-a.mp3"
-   }
+   },
+   "fit": 1.8
   },
   {
    "t": 683,
@@ -1975,7 +1980,7 @@
     "len": 1.25,
     "soft": 1
    },
-   "fit": -2.8
+   "fit": -3.3
   },
   {
    "t": 694.67,
@@ -2048,7 +2053,7 @@
      "prompt": "A Roman governor slowly moving his hand in a heavy wool toga in a silent stone hall at night: a slow rich fabric rustle of the sleeve, a brazier crackling faintly far off"
     }
    },
-   "fit": 5.1
+   "fit": 6.3
   },
   {
    "t": 711,
@@ -2061,7 +2066,8 @@
     "lead": 0.6,
     "len": 1.25,
     "soft": 1
-   }
+   },
+   "fit": 1.1
   },
   {
    "t": 716.7,
@@ -2096,7 +2102,7 @@
    "sound": {
     "file": "motion/films/messiah/sound/audio/E8b.mp3"
    },
-   "fit": 10.4
+   "fit": 9.9
   },
   {
    "t": 735.05,
@@ -2107,7 +2113,7 @@
    "sound": {
     "file": "motion/films/messiah/sound/audio/E8b.mp3"
    },
-   "fit": 12
+   "fit": 10.8
   },
   {
    "t": 739.28,
@@ -2118,7 +2124,7 @@
    "sound": {
     "file": "motion/films/messiah/sound/audio/E8b.mp3"
    },
-   "fit": 12
+   "fit": 11.5
   },
   {
    "t": 744.4,
@@ -2204,7 +2210,7 @@
     "file": "motion/pilot/audio/opening__s8.mp3",
     "len": 0.9
    },
-   "fit": 8.2
+   "fit": 8
   },
   {
    "t": 790.54,
@@ -2262,7 +2268,7 @@
    },
    "ko": "새벽빛이 무덤 안으로 — 따뜻한 공기",
    "note": "#213 S55 → R09 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
-   "fit": 8.1
+   "fit": 8.3
   },
   {
    "t": 860.18,
@@ -2518,7 +2524,7 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「네가 나를 사랑하느냐」 of Q118",
-   "fit": 11.6,
+   "fit": 10.6,
    "ko": "금빛 글자 반짝임"
   },
   {
@@ -2536,7 +2542,7 @@
    "kind": "gold",
    "p": "m",
    "what": "gold word 「내 양을」 of Q120",
-   "fit": 12,
+   "fit": 11.1,
    "ko": "금빛 글자 반짝임"
   },
   {
@@ -2560,7 +2566,7 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": -3.5,
+   "fit": -8,
    "ko": "장면 전환 휙"
   },
   {
@@ -2651,7 +2657,7 @@
    },
    "ko": "모두 지평선 쪽으로 고개를 돌림",
    "note": "#214 E04 → R19 (pick이 REMAKE — 두 테이크 모두 CLAP 의심; ElevenLabs 바로) · R19 → R23: R19 두 테이크 −49·−51 LUFS(거의 무음) — soft 뺌",
-   "fit": 2.8
+   "fit": 4.1
   },
   {
    "t": 1028.41,
@@ -2704,7 +2710,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "ko": "장면 전환 휙"
+   "ko": "장면 전환 휙",
+   "fit": -4.8
   },
   {
    "t": 1039.7,
@@ -2764,7 +2771,7 @@
      "prompt": "A preacher raising his arms in a linen robe in the open air above a large quiet crowd: sleeves rustling, the hush of many people far below"
     }
    },
-   "fit": 1.1
+   "fit": 1.3
   },
   {
    "t": 1048.7,
@@ -2790,7 +2797,7 @@
    "sound": {
     "file": "motion/films/kingdom/sound/audio/K317.mp3"
    },
-   "fit": 1.8
+   "fit": 2.5
   },
   {
    "t": 1056.2,
@@ -2828,7 +2835,7 @@
    },
    "ko": "빵 건넴 — 손에 빵 스침",
    "note": "#213 H03 → R18 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
-   "fit": 10.6
+   "fit": 11.5
   },
   {
    "t": 1063.7,
@@ -2840,7 +2847,7 @@
     "file": "motion/pilot/audio/kingdom__s3.mp3",
     "len": 4.9
    },
-   "fit": 3.1
+   "fit": 3.6
   },
   {
    "t": 1070.03,
@@ -2880,7 +2887,7 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 2.5,
+   "fit": 3.6,
    "ko": "장면 전환 휙"
   },
   {
@@ -2961,7 +2968,7 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3.2,
+   "fit": 4,
    "ko": "장면 전환 휙"
   },
   {
@@ -3024,7 +3031,8 @@
     "len": 1.4,
     "soft": 1
    },
-   "ko": "장면 전환 휙"
+   "ko": "장면 전환 휙",
+   "fit": -1.8
   },
   {
    "t": 1123.46,
@@ -3088,7 +3096,7 @@
     "file": "motion/pilot/audio/opening__s2.mp3",
     "len": 1.1
    },
-   "fit": 12
+   "fit": 5.8
   }
  ],
  "note": "관리자 #182(2026-12-06): 효과음 「나」안(첫 영상 수준) · 선 긋는 소리 = 첫 영상 펜(opening__s2) · 가진 것 먼저(sfx-library.mjs), 맞는 것이 없을 때만 new. 끝 화면(E1)은 주제가가 받치므로 효과음 없음.",
@@ -6429,7 +6437,7 @@
     "soft": 1,
     "db": -21.7
    },
-   "fit": 1.3
+   "fit": 3
   },
   {
    "id": "B6",
@@ -6527,7 +6535,7 @@
     "fin": 0.8,
     "fout": 0.4
    },
-   "fit": 3.5
+   "fit": -1.3
   },
   {
    "id": "P09",

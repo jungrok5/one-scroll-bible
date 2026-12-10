@@ -257,17 +257,18 @@
    "short": null,
    "theme": "none",
    "scene_ko": "1:05–1:18 동트기 전 보랏빛 호수, 작은 배에서 한 사람이 그물 줄을 손으로 당긴다. 해설 「이 말을 삼 년 동안 가장 가까이에서 들은 사람도 십자가 앞에서까지 잘못 알아들었습니다」 → 「갈릴리의 어부, 베드로입니다」(1:15).",
-   "role": "베드로의 소개 — 그의 악기(두둑)가 처음 나온다(이 영화엔 주제 선율 대신 「베드로의 목소리」 악기 하나). 그물 당기는 박자를 낮은 현이 받고, 이름이 불리는 1:15에 두둑이 작게 위로 돌아 「이 사람」을 가리킨 뒤 열린 채 A1의 빈 그물로 넘긴다. 슬픔이 아니라 지친 정직함.",
-   "family": "두둑(베드로의 목소리) + 낮은 드론 + 젖은 밧줄을 당기듯 뜯는 낮은 현",
+   "role": "베드로의 소개 — 그의 악기(우드)가 처음 나온다(이 영화엔 주제 선율 대신 「베드로의 목소리」 악기 하나). 그물 당기는 박자를 낮은 현이 받고, 이름이 불리는 1:15에 우드이 작게 위로 돌아 「이 사람」을 가리킨 뒤 열린 채 A1의 빈 그물로 넘긴다. 슬픔이 아니라 지친 정직함.",
+   "family": "우드(베드로의 악기 — 갈릴리 어촌의 따뜻한 현) + 낮은 드론 + 젖은 밧줄을 당기듯 뜯는 낮은 현",
    "does": "줄 당김 0–13 · 이름 9.7 위로 돎 · 13 열린 음",
-   "prompt": "Before dawn on a dark violet lake, one fisherman in a small boat: a solo duduk plays a low, warm, searching line over a soft drone and a slow, regular pluck of low strings like a wet rope pulled hand over hand, D dorian, about 56 BPM — tired and honest rather than sad; at about 9.5 seconds, as his name is spoken, the duduk turns upward on a small warm phrase, like a man being noticed; it stops on an open, unresolved note at about 13 seconds.",
+   "prompt": "Before dawn on a dark violet lake, one fisherman in a small boat: a solo oud plays a low, warm, searching line over a soft drone and a slow, regular pluck of low strings like a wet rope pulled hand over hand, D dorian, about 56 BPM — tired and honest rather than sad; at about 9.5 seconds, as his name is spoken, the oud turns upward on a small warm phrase, like a man being noticed; it stops on an open, unresolved note at about 13 seconds.",
    "takes": 2,
    "gen_len": 17,
    "cost": 255,
    "v3": {
     "family": "첼로 독주(작게)",
     "prompt": "A solo cello alone, close and small, on a violet dawn lake: one short tender phrase that rises and turns back toward home but does not arrive, as if introducing a single fisherman in his boat; underneath only a faint bowed contrabass harmonic like lapping water. Around 60 BPM, D minor. At about 9 seconds the cello repeats its opening notes a little closer and stops on an unresolved note. No other instruments, no drums."
-   }
+   },
+   "owner_change": "#223 관리자 2026-12-11 「제안대로」 — 두둑은 통곡(W2a)에만, 여기는 우드"
   },
   {
    "takes": 2,
@@ -297,7 +298,7 @@
    "theme": "none",
    "id": "A2",
    "at": 95.6,
-   "len": 31.5,
+   "len": 35.5,
    "part": 1,
    "scenes": [
     5
@@ -309,7 +310,9 @@
    "does": "Q101 밑 숨, 해돋이 104 열림, Q102 머묾, 120.7 걷기, 127 맺음",
    "prompt": "Awestruck sacred film score as the sun rises over the lake: from silence a low held string chord and a soft wordless choir breathing in, like someone falling to their knees; at about 8 seconds the sun breaks — warm horns and a rising string line open into radiant D major with a gentle timpani roll, glowing; at about 25 seconds a calm hopeful walking theme on oboe and harp with pizzicato, like men leaving their boats to follow someone up the beach, about 76 BPM, resolving warmly, no synths, no drum kit",
    "gen_len": 35.5,
-   "cost": 1065
+   "cost": 1065,
+   "len_v3": 31.5,
+   "owner_change": "#223 「제안대로」 — 같은 녹음이 자연히 잦아드는 35.5 s까지(쇼츠 C1 끝 132.0에서 맺힘)"
   },
   {
    "id": "K04",
@@ -1156,17 +1159,18 @@
    "intro_s": 2.6,
    "theme": "none",
    "scene_ko": "14:08–14:34 장 제목 「다시 부르신 아침」. 빈 무덤 안에 첫 빛, 햇빛이 쏟아져 개켜진 세마포가 빛난다. 「사흘 만에 … 다시 살아나셨습니다」, Q130 「가서 그의 제자들과 베드로에게 이르기를…」(14:19, 금빛 「베드로에게」). 14:31 문빛이 화면을 채운다.",
-   "role": "긴 밤 뒤 처음 돌아오는 밝은 색 — 단조가 장조로 바뀌는 것은 크기가 아니라 화성으로(고조 아님). 햇빛이 쏟아질 때 합창의 빛, 「베드로에게」에서 그의 악기 두둑이 두 음만 아주 희미하게 — 이름이 불리는 것을 음악이 먼저 안다.",
-   "family": "부활 새벽: 하프·첼레스타·높은 현 하모닉스·알토 플루트 → 말 없는 여성 합창, 두둑 두 음(이름)",
+   "role": "긴 밤 뒤 처음 돌아오는 밝은 색 — 단조가 장조로 바뀌는 것은 크기가 아니라 화성으로(고조 아님). 햇빛이 쏟아질 때 합창의 빛, 「베드로에게」에서 그의 악기 우드이 두 음만 아주 희미하게 — 이름이 불리는 것을 음악이 먼저 안다.",
+   "family": "부활 새벽: 하프·첼레스타·높은 현 하모닉스·알토 플루트 → 말 없는 여성 합창, 나무 피리(니) 두 음(이름)",
    "does": "장 제목 밑 0–2.6 · 3 장조 · 해 6 합창 · 베드로에게 12.7 두둑 두 음 · 문빛 23.7 한 음",
-   "prompt": "Easter dawn in an empty tomb, hushed: from silence, harp, celesta and high strings in pure harmonics with a soft alto flute; D minor turns to D major at about 3 seconds without getting louder, 58 BPM. At about 6 seconds the sun pours in and a soft wordless women's choir glows. At about 12.5 seconds a solo duduk plays just two faint notes, like a name being called. At about 23.5 seconds it thins to one high note as light fills everything.",
+   "prompt": "Easter dawn in an empty tomb, hushed: from silence, harp, celesta and high strings in pure harmonics with a soft alto flute; D minor turns to D major at about 3 seconds without getting louder, 58 BPM. At about 6 seconds the sun pours in and a soft wordless women's choir glows. At about 12.5 seconds a solo ney flute plays just two faint notes, like a name being called. At about 23.5 seconds it thins to one high note as light fills everything.",
    "takes": 2,
    "gen_len": 30,
    "cost": 450,
    "v3": {
     "family": "하모닉스 바이올린 + 하프 + 알토 플루트 — 5부 이후 처음 돌아오는 밝은 색",
     "prompt": "Three days later, the first light of dawn falling into an empty tomb. From silence come high violins in pure harmonics and a harp — the first time such bright colours are heard since that night — with a soft alto flute, slow and wondering; D minor turning, at about 3 seconds, into D major without growing any louder; still and hushed, 58 BPM. At about 13 seconds a solo cello plays only the first two notes of a familiar phrase, very faint, then waits. At about 25 seconds it thins to a single high note. No drums, no synths, no brass."
-   }
+   },
+   "owner_change": "#223 관리자 2026-12-11 「제안대로」 — 두둑은 통곡(W2a)에만, 여기는 우드"
   },
   {
    "id": "K21b",
@@ -1180,18 +1184,19 @@
    "fin": 0.6,
    "theme": "none",
    "scene_ko": "14:33–14:40 장면 23의 그 골목 벽, 웅크린 베드로 위로 새벽빛이 미끄러져 내려와 머리에 닿고, 그가 팔에서 고개를 조금 든다. 해설 「제자들과, 베드로. 세 번 부인한 그 사람의 이름이 따로 불렸습니다」. 14:40 하드 컷.",
-   "role": "11:14에 혼자 울던 두둑이 같은 자리에서 다시 — 이번엔 현이 처음으로 대답하고, 그때 맺지 못한 구절이 집으로 돌아온다. 화면의 빛이 그에게 닿는 것을 소리가 「답」으로 들려준다.",
-   "family": "두둑(통곡의 그 골목) + 처음으로 대답하는 따뜻한 현",
+   "role": "11:14에 혼자 울던 우드이 같은 자리에서 다시 — 이번엔 현이 처음으로 대답하고, 그때 맺지 못한 구절이 집으로 돌아온다. 화면의 빛이 그에게 닿는 것을 소리가 「답」으로 들려준다.",
+   "family": "우드(통곡의 그 골목에서 베드로의 악기) + 처음으로 대답하는 따뜻한 현",
    "does": "빛 0 두둑 혼자 · 1.9 머리에 빛, 현이 대답 · 5 맺음 · 6.5 컷",
    "changed": "PT-A 녹음 구간(draft) → 새 생성(같은 길이·시각). S12 end_cue 그대로",
-   "prompt": "The same dark alley where a man once wept, now touched by dawn: the solo duduk returns alone for a moment; at about 2 seconds warm strings answer it for the first time, and its short phrase rises and this time comes all the way home, D major; it resolves at about 5 seconds and holds a warm chord to the end at 6.5 seconds.",
+   "prompt": "The same dark alley where a man once wept, now touched by dawn: a solo oud returns alone for a moment; at about 2 seconds warm strings answer it for the first time, and its short phrase rises and this time comes all the way home, D major; it resolves at about 5 seconds and holds a warm chord to the end at 6.5 seconds.",
    "takes": 2,
    "gen_len": 11,
    "cost": 165,
    "v3": {
     "family": "PT-A — 정점이 든 6–12.5 s, 악구 끝(≤878.4)을 귀로",
     "draft": "sound/theme/PT-A-cello.mp3"
-   }
+   },
+   "owner_change": "#223 관리자 2026-12-11 「제안대로」 — 두둑은 통곡(W2a)에만, 여기는 우드"
   },
   {
    "takes": 2,
@@ -1277,17 +1282,18 @@
    ],
    "theme": "none",
    "scene_ko": "15:31–16:13 같은 숯불, 호숫가 새벽. 「‘숯불’, 원어로 이 낱말은 신약 성경에 딱 두 번 나옵니다」 — 15:37 불꽃이 2초 동안 흑백의 그 밤 뜰의 불로 겹쳤다 돌아온다. 「본래 이름 시몬을 부르시며 세 번 물으셨습니다」, Q118 「요한의 아들 시몬아 네가 나를 사랑하느냐」, 베드로가 고개를 들고 Q119 「주님 모든 것을 아시오매…」, 해가 언덕을 넘어 호숫가를 채우고 Q120 「내 양을 먹이라」. 「꾸짖지 않으셨습니다. 그 일을, 다시 맡기셨습니다」 — 두 사람이 나란히, 카메라가 물러나며 오른다.",
-   "role": "부인의 밤과 대칭 — 그때는 소리가 세 번 좁아졌고 지금은 세 번 넓어진다. 처음엔 숯불 소리가 주인공이 되게 아주 작게(15:37 그 밤의 숨은 K23e가 겹침), 베드로의 대답에서 그의 악기 두둑이 정직한 한 구절, 「내 양을 먹이라」에선 해가 호수를 채우는 것을 화성의 열림으로. 끝은 거의 무음 — 다음 고조(W4)의 숨.",
-   "family": "호숫가 숯불의 아침 실내악: 카눈·알토 플루트·부드러운 현 + 두둑(베드로의 대답)",
+   "role": "부인의 밤과 대칭 — 그때는 소리가 세 번 좁아졌고 지금은 세 번 넓어진다. 처음엔 숯불 소리가 주인공이 되게 아주 작게(15:37 그 밤의 숨은 K23e가 겹침), 베드로의 대답에서 그의 악기 나무 피리이 정직한 한 구절, 「내 양을 먹이라」에선 해가 호수를 채우는 것을 화성의 열림으로. 끝은 거의 무음 — 다음 고조(W4)의 숨.",
+   "family": "호숫가 숯불의 아침 실내악: 카눈·알토 플루트·부드러운 현 + 나무 피리(니, 베드로의 대답)",
    "does": "숯불 0–10 아주 작게(6.5 그 밤 겹침=K23e) · 넓어짐 ① 20 ② 26 ③ 34 · 베드로 26 두둑 · 해 31 F장조 · 41 거의 무음",
-   "prompt": "Morning by a lakeside charcoal fire, tender chamber music: a softly plucked kanun and a warm alto flute over soft strings, D major, 54 BPM, very quiet for the first 10 seconds. Three times the music steps wider and warmer — at about 20, 26 and 34 seconds. At about 26 seconds a solo duduk sings a small, honest phrase that rises and comes home. At about 31 seconds the sun floods the shore and the strings open into F major, held without melody. At about 41 seconds almost silence.",
+   "prompt": "Morning by a lakeside charcoal fire, tender chamber music: a softly plucked kanun and a warm alto flute over soft strings, D major, 54 BPM, very quiet for the first 10 seconds. Three times the music steps wider and warmer — at about 20, 26 and 34 seconds. At about 26 seconds a solo ney flute sings a small, honest phrase that rises and comes home. At about 31 seconds the sun floods the shore and the strings open into F major, held without melody. At about 41 seconds almost silence.",
    "takes": 2,
    "gen_len": 46,
    "cost": 690,
    "v3": {
     "family": "그 밤의 숨(K15 녹음, 겹침) → 첼로·비올라 이중주",
     "prompt": "A charcoal fire on the shore at dawn, the morning air coming in: a cello and a viola in a quiet duet, intimate, 54 BPM, D minor. Three times the music takes a step and widens — at about 11, 19 and 26 seconds — each wider and warmer than the last; after the second step it stays still for about 6 seconds. At about 26 seconds the cello sings a small, honest phrase that rises and comes home. At about 34 seconds the harmony opens into F major as the sun fills the lake, held still without melody. At about 41 seconds it falls almost to silence. No drums, no synths."
-   }
+   },
+   "owner_change": "#223 관리자 2026-12-11 「제안대로」 — 두둑은 통곡(W2a)에만, 여기는 나무 피리(니)"
   },
   {
    "id": "K23e",
@@ -1453,16 +1459,17 @@
    "theme": "none",
    "scene_ko": "17:44–17:58 여러 해 뒤, 등잔 아래 늙은 손이 갈대 펜으로 한 줄을 쓰고 펜을 내려놓는다. 카메라가 창밖 밤 호수로, 쓴 줄이 금빛으로 깨어나고 Q140 「너희 중에 있는 하나님의 양 무리를 치되」, 그 빛이 언덕의 무리 위로 번진다(17:55).",
    "role": "베드로 이야기의 결말 — 1:05에 처음 들린 그의 악기가 세월만큼 느리고 낮게, 이제 슬픔 없이 평안하게 돌아와 처음으로 끝까지 맺는다. 창밖 호수엔 1부의 물빛이 아주 멀리. 금빛 줄이 깨어날 때 현이 따뜻하게 받친다.",
-   "family": "늙은 베드로: 두둑(더 느리고 낮게, 평안) + 멀리 높은 현 하모닉스(창밖 호수) + 따뜻한 현",
+   "family": "늙은 베드로: 우드(더 느리고 낮게, 평안) + 멀리 높은 현 하모닉스(창밖 호수) + 따뜻한 현",
    "does": "쓰기 0–4.8 두둑 · 창 6.2 물빛 하모닉스 · 금빛 8.7 현 · 언덕 10.7 부풂 · 13.5 맺음",
-   "prompt": "Many years later, an old fisherman writing by an oil lamp: a solo duduk, slower and lower, about 50 BPM, D major, warm and at peace — a short phrase that rises and comes all the way home, with a faint glint of high string harmonics like a lake beyond the window. At about 8.7 seconds, as the written line turns gold, warm strings glow beneath; at about 10.7 seconds a gentle swell; it resolves quietly at about 13.5 seconds.",
+   "prompt": "Many years later, an old fisherman writing by an oil lamp: a solo oud, slower and lower, about 50 BPM, D major, warm and at peace — a short phrase that rises and comes all the way home, with a faint glint of high string harmonics like a lake beyond the window. At about 8.7 seconds, as the written line turns gold, warm strings glow beneath; at about 10.7 seconds a gentle swell; it resolves quietly at about 13.5 seconds.",
    "takes": 2,
    "gen_len": 18,
    "cost": 270,
    "v3": {
     "family": "첼로 독주(늙은 소리) + 멀리 하프 하모닉스(창밖 호수)",
     "prompt": "Many years later, an old man writing by an oil lamp at night: the same small solo cello as the fisherman's first appearance, now slower and lower, around 50 BPM, D minor — a short phrase that rises and this time comes all the way home. Far away, a faint glint of harp harmonics, like a lake seen through a window. At about 9 seconds a soft, warm string chord glows beneath it. It resolves quietly at about 13.5 seconds. No drums, no synths."
-   }
+   },
+   "owner_change": "#223 관리자 2026-12-11 「제안대로」 — 두둑은 통곡(W2a)에만, 여기는 우드"
   },
   {
    "id": "K27",
@@ -1537,17 +1544,18 @@
    "theme": "none",
    "scene_ko": "18:42–18:50 해 질 녘 호숫가 마을들이 창마다 하나씩 등불을 켠다. 해설 「그날까지, 베드로처럼 잘못 알아듣고 넘어져 우는 사람을, 왕은 다시 찾아와 돌아오라 부르십니다」.",
    "role": "부르심이 이제 「우리」에게 — 골목에서 울던 베드로의 그 악기가 부드럽게 부르는 목소리가 되어 화면 밖의 우리를 향한다. 창마다 켜지는 등불은 카눈 한 음씩.",
-   "family": "두둑(넘어져 우는 사람을 부르는 목소리) + 따뜻한 낮은 현 + 카눈(창마다 켜지는 등불)",
+   "family": "나무 피리(니, 넘어져 우는 사람을 부르는 목소리) + 따뜻한 낮은 현 + 카눈(창마다 켜지는 등불)",
    "does": "마을 등불 1.1·2.7·4.4·6.1 카눈 한 음씩 · 두둑 부름 · 8 열린 음",
    "changed": "PT-A 녹음 구간(draft) → 새 생성(같은 시각·길이)",
-   "prompt": "Dusk over a lakeside land, villages lighting their lamps window after window: a solo duduk — gentle, warm and inviting, like someone calling a friend home — sings a short phrase over warm low strings, D major, slow; soft kanun notes ring out one by one like windows lighting; it ends on an open, welcoming note at about 8 seconds.",
+   "prompt": "Dusk over a lakeside land, villages lighting their lamps window after window: a solo ney flute — gentle, warm and inviting, like someone calling a friend home — sings a short phrase over warm low strings, D major, slow; soft kanun notes ring out one by one like windows lighting; it ends on an open, welcoming note at about 8 seconds.",
    "takes": 2,
    "gen_len": 12,
    "cost": 180,
    "v3": {
     "family": "PT-A 첼로 혼자(파일 앞 8 s, 「처음의 소리」)",
     "draft": "sound/theme/PT-A-cello.mp3"
-   }
+   },
+   "owner_change": "#223 관리자 2026-12-11 「제안대로」 — 두둑은 통곡(W2a)에만, 여기는 나무 피리(니)"
   },
   {
    "id": "K28c",
@@ -1864,14 +1872,40 @@
   "window_lufs": {},
   "cue_lufs": {
    "B1": -25.5,
-   "B2": -23.5
+   "B2": -23.5,
+   "K02c": -26,
+   "K04": -24,
+   "K05a": -26,
+   "K05b": -25.5,
+   "K06": -23.5,
+   "K06r": -24,
+   "K07": -24,
+   "K09": -25.5,
+   "K10b": -24.5,
+   "K12": -26,
+   "K13a": -24,
+   "K13b": -23.5,
+   "K14": -23.5,
+   "K15": -27,
+   "K17": -25,
+   "K20b": -24,
+   "K20r": -24,
+   "K21a": -24,
+   "K21b": -26.5,
+   "C1": -25,
+   "K26a": -24,
+   "K26b": -25,
+   "K27": -25.5,
+   "K28a": -24.5,
+   "K29a": -25.5,
+   "K29c": -25.5
   },
   "xfade_max": 2.5,
   "fout_alone": 1.5,
   "fin_alone": 0.3,
   "min_overlap": 1,
   "note": "#203/#204 — 「그리스도」 상한(ceiling·contrast) 없앰. 음악은 해설 밑에 만들지 않고 장면대로, 해설이 들어오면 sound.mjs가 1.2–4.5 kHz만 비킨다",
-  "cue_lufs_note": "B1 −25.5: 관리자 #218 2026-12-10 「삭개오 씬에 시장 소리가 커서 나래이션이 묻힌다」 — 해설 − 음악 3.9 dB → 약 7 · B2 −23.5: #221 새 B2가 해설보다 3.2 dB 아래뿐 → 약 4.7"
+  "cue_lufs_note": "B1 −25.5: 관리자 #218 2026-12-10 「삭개오 씬에 시장 소리가 커서 나래이션이 묻힌다」 — 해설 − 음악 3.9 dB → 약 7 · B2 −23.5: #221 새 B2가 해설보다 3.2 dB 아래뿐 → 약 4.7 · v4(#223 2026-12-11): sfx-heard 「해설이 또렷한가」 4 dB 미만 큐를 (5 − 차이) dB만큼 낮춤(최대 5 dB) — 갈릴리 시범 A 7.2 dB가 관리자 OK 기준"
  },
  "picks": {
   "W5b": {
@@ -1911,157 +1945,157 @@
    }
   },
   "K01b": {
-   "take": "b",
+   "take": "a",
    "auto": true,
    "m": {
     "a": {
      "dur": 17,
-     "med": -42.2,
-     "tail": -5.6,
-     "head": -4,
-     "burst": 14.2,
-     "give": 10.2,
-     "score": -3,
-     "quietEnd": true
+     "med": -25.6,
+     "tail": 1,
+     "head": -5.5,
+     "burst": 5.3,
+     "give": 0.6,
+     "score": -0.7,
+     "quietEnd": false
     },
     "b": {
-     "dur": 16.5,
-     "med": -34.4,
-     "tail": -19,
-     "head": -2.9,
-     "burst": 7.7,
-     "give": 2.3,
-     "score": -2.3,
-     "quietEnd": true
+     "dur": 17,
+     "med": -34,
+     "tail": 5.5,
+     "head": -12.3,
+     "burst": 11.8,
+     "give": 5.9,
+     "score": -3.5,
+     "quietEnd": false
     }
    }
   },
   "K02": {
-   "take": "b",
+   "take": "a",
    "auto": true,
    "m": {
     "a": {
      "dur": 21,
-     "med": -41.4,
-     "tail": -4.7,
-     "head": -12,
-     "burst": 8.4,
+     "med": -33.1,
+     "tail": 0.5,
+     "head": -28.5,
+     "burst": 6.4,
      "give": null,
-     "score": -0.5,
+     "score": -0.1,
      "quietEnd": false
     },
     "b": {
      "dur": 21,
-     "med": -40.7,
-     "tail": -1.6,
-     "head": -11.9,
-     "burst": 4,
-     "give": null,
-     "score": -0.2,
-     "quietEnd": false
-    }
-   }
-  },
-  "K02d": {
-   "take": "b",
-   "auto": true,
-   "m": {
-    "a": {
-     "dur": 17.5,
-     "med": -34.8,
-     "tail": 6.3,
-     "head": -17.7,
-     "burst": 9.8,
-     "give": null,
-     "score": -0.6,
-     "quietEnd": false
-    },
-    "b": {
-     "dur": 17.5,
-     "med": -30.5,
-     "tail": 1.2,
-     "head": -3,
-     "burst": 10.8,
+     "med": -21.6,
+     "tail": -0.5,
+     "head": -12.5,
+     "burst": 5.8,
      "give": null,
      "score": -0.1,
      "quietEnd": false
     }
    }
   },
-  "K04": {
-   "take": "b",
-   "auto": true,
-   "m": {
-    "a": {
-     "dur": 52.5,
-     "med": -29.1,
-     "tail": -8.7,
-     "head": -30.8,
-     "burst": 4.4,
-     "give": null,
-     "score": -5,
-     "quietEnd": true
-    },
-    "b": {
-     "dur": 52.5,
-     "med": -26.6,
-     "tail": 0.4,
-     "head": -24.2,
-     "burst": 2.9,
-     "give": null,
-     "score": 0,
-     "quietEnd": true
-    }
-   }
-  },
-  "K05a": {
+  "K02d": {
    "take": "a",
    "auto": true,
    "m": {
     "a": {
-     "dur": 34,
-     "med": -20.7,
+     "dur": 17,
+     "med": -26.5,
      "tail": -0.5,
-     "head": -0.4,
-     "burst": 2,
-     "give": 0.3,
-     "score": -0.3,
+     "head": 10,
+     "burst": 13.7,
+     "give": null,
+     "score": -0.1,
      "quietEnd": false
     },
     "b": {
-     "dur": 33.5,
-     "med": -32.9,
-     "tail": 0.7,
-     "head": 5.7,
-     "burst": 12.1,
-     "give": 5.6,
-     "score": -3.1,
+     "dur": 17.5,
+     "med": -26.9,
+     "tail": 1.6,
+     "head": 4.6,
+     "burst": 7.3,
+     "give": null,
+     "score": -0.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "K04": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 49,
+     "med": -16.3,
+     "tail": -1.6,
+     "head": -2.3,
+     "burst": 2,
+     "give": null,
+     "score": -0.2,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 49,
+     "med": -22.2,
+     "tail": -12.2,
+     "head": -9.2,
+     "burst": 4,
+     "give": null,
+     "score": -1.6,
+     "quietEnd": false
+    }
+   }
+  },
+  "K05a": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 34,
+     "med": -23.7,
+     "tail": 2.6,
+     "head": 1.1,
+     "burst": 7.5,
+     "give": 3.7,
+     "score": -3.3,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 34,
+     "med": -16.9,
+     "tail": -0.1,
+     "head": -1.4,
+     "burst": 3,
+     "give": 0.6,
+     "score": -0.6,
      "quietEnd": false
     }
    }
   },
   "K05b": {
-   "take": "b",
+   "take": "a",
    "auto": true,
    "m": {
     "a": {
-     "dur": 19.5,
-     "med": -28.3,
-     "tail": 3.1,
-     "head": -3.4,
-     "burst": 10.9,
-     "give": 3.6,
-     "score": -3.3,
+     "dur": 19,
+     "med": -22,
+     "tail": -5.3,
+     "head": -5,
+     "burst": 5.6,
+     "give": -1.7,
+     "score": 1.7,
      "quietEnd": true
     },
     "b": {
-     "dur": 19.5,
-     "med": -22.3,
-     "tail": -2.5,
-     "head": -6.9,
-     "burst": 4.3,
-     "give": 1.2,
-     "score": -1.2,
+     "dur": 19,
+     "med": -21.7,
+     "tail": 0.5,
+     "head": 3.2,
+     "burst": 7.2,
+     "give": 1.9,
+     "score": -1.9,
      "quietEnd": true
     }
    }
@@ -2071,49 +2105,49 @@
    "auto": true,
    "m": {
     "a": {
-     "dur": 25.5,
-     "med": -18.7,
-     "tail": -9.5,
-     "head": -2.7,
-     "burst": 4.7,
+     "dur": 25,
+     "med": -17.2,
+     "tail": 0.4,
+     "head": 0.1,
+     "burst": 2.7,
      "give": null,
      "score": 0,
      "quietEnd": true
     },
     "b": {
-     "dur": 25.5,
-     "med": -18.7,
-     "tail": -0.3,
-     "head": -1.3,
-     "burst": 2.3,
+     "dur": 25,
+     "med": -19.5,
+     "tail": 0.8,
+     "head": -0.5,
+     "burst": 3.2,
      "give": null,
-     "score": 0,
+     "score": -0.1,
      "quietEnd": true
     }
    }
   },
   "K07": {
-   "take": "b",
+   "take": "a",
    "auto": true,
    "m": {
     "a": {
      "dur": 34,
-     "med": -21.7,
-     "tail": 3.2,
-     "head": -14.6,
-     "burst": 6.3,
+     "med": -18.3,
+     "tail": 2.5,
+     "head": -28.3,
+     "burst": 4.8,
      "give": null,
      "score": -0.3,
      "quietEnd": false
     },
     "b": {
      "dur": 34,
-     "med": -15.4,
-     "tail": 1.2,
-     "head": -20.7,
-     "burst": 5.5,
+     "med": -20.5,
+     "tail": 3.8,
+     "head": -4.1,
+     "burst": 6.1,
      "give": null,
-     "score": -0.1,
+     "score": -0.4,
      "quietEnd": false
     }
    }
@@ -2124,46 +2158,46 @@
    "m": {
     "a": {
      "dur": 12,
-     "med": -24.5,
-     "tail": 0.5,
-     "head": -7.6,
-     "burst": 4.4,
+     "med": -41.7,
+     "tail": 1.4,
+     "head": -15.2,
+     "burst": 3,
      "give": null,
      "score": -0.1,
      "quietEnd": false
     },
     "b": {
      "dur": 12,
-     "med": -25.8,
-     "tail": 3.2,
-     "head": -9.1,
-     "burst": 7.3,
+     "med": -31.7,
+     "tail": -9,
+     "head": 8.4,
+     "burst": 11,
      "give": null,
-     "score": -0.3,
+     "score": -0.9,
      "quietEnd": false
     }
    }
   },
   "K08a": {
-   "take": "a",
+   "take": "b",
    "auto": true,
    "m": {
     "a": {
-     "dur": 53.5,
-     "med": -20.7,
-     "tail": 0.1,
-     "head": -5.1,
-     "burst": 3.8,
+     "dur": 53,
+     "med": -21.1,
+     "tail": 1.7,
+     "head": -41,
+     "burst": 4.1,
      "give": null,
-     "score": 0,
+     "score": -5.2,
      "quietEnd": true
     },
     "b": {
      "dur": 53.5,
-     "med": -24.8,
-     "tail": -3.2,
-     "head": -8.3,
-     "burst": 7.2,
+     "med": -22,
+     "tail": -10.3,
+     "head": -9.5,
+     "burst": 6.7,
      "give": null,
      "score": 0,
      "quietEnd": true
@@ -2171,27 +2205,27 @@
    }
   },
   "K08b": {
-   "take": "b",
+   "take": "a",
    "auto": true,
    "m": {
     "a": {
      "dur": 10,
-     "med": -19,
-     "tail": -4.9,
-     "head": 6.9,
-     "burst": 8.7,
-     "give": 8.7,
-     "score": -3,
+     "med": -20.6,
+     "tail": -8.2,
+     "head": 9.2,
+     "burst": 10.9,
+     "give": 2.1,
+     "score": -2.1,
      "quietEnd": true
     },
     "b": {
      "dur": 10,
-     "med": -15.4,
-     "tail": -3.4,
-     "head": 1.1,
-     "burst": 3.7,
-     "give": -8.3,
-     "score": 3,
+     "med": -31.9,
+     "tail": -6.7,
+     "head": 19.9,
+     "burst": 20.8,
+     "give": 20.3,
+     "score": -3,
      "quietEnd": true
     }
    }
@@ -2202,22 +2236,22 @@
    "m": {
     "a": {
      "dur": 46,
-     "med": -26.2,
-     "tail": 0.3,
-     "head": 1.5,
-     "burst": 8.6,
-     "give": -0.6,
-     "score": 0.6,
+     "med": -22,
+     "tail": 1.7,
+     "head": 0.3,
+     "burst": 6.1,
+     "give": 0.8,
+     "score": -1,
      "quietEnd": false
     },
     "b": {
      "dur": 46,
-     "med": -20.2,
-     "tail": 1.6,
-     "head": 4.8,
-     "burst": 6.4,
-     "give": -0.1,
-     "score": -0.1,
+     "med": -20.6,
+     "tail": 0.1,
+     "head": 1.3,
+     "burst": 7.8,
+     "give": 1.1,
+     "score": -1.1,
      "quietEnd": false
     }
    }
@@ -2227,23 +2261,23 @@
    "auto": true,
    "m": {
     "a": {
-     "dur": 33.5,
-     "med": -32.2,
-     "tail": -2.3,
-     "head": -33.6,
-     "burst": 10.5,
+     "dur": 33,
+     "med": -27,
+     "tail": -13.8,
+     "head": 5.6,
+     "burst": 8.2,
      "give": null,
-     "score": -5.2,
+     "score": -5,
      "quietEnd": false
     },
     "b": {
-     "dur": 33.5,
-     "med": -19.3,
-     "tail": -4.1,
-     "head": -25,
-     "burst": 7.7,
+     "dur": 33,
+     "med": -40,
+     "tail": 10.5,
+     "head": 16.2,
+     "burst": 16.8,
      "give": null,
-     "score": -0.4,
+     "score": -1.1,
      "quietEnd": false
     }
    }
@@ -2254,48 +2288,48 @@
    "m": {
     "a": {
      "dur": 35,
-     "med": -26.4,
-     "tail": -3.5,
-     "head": -1.5,
-     "burst": 7.5,
-     "give": 4,
-     "score": -3,
-     "quietEnd": true
+     "med": -17.7,
+     "tail": 0.8,
+     "head": -1.4,
+     "burst": 5.4,
+     "give": 0.3,
+     "score": -0.4,
+     "quietEnd": false
     },
     "b": {
      "dur": 35,
-     "med": -22.7,
-     "tail": -1,
-     "head": -2.2,
-     "burst": 5.6,
-     "give": 3.3,
-     "score": -3,
-     "quietEnd": true
+     "med": -24,
+     "tail": -1.5,
+     "head": -0.8,
+     "burst": 6.6,
+     "give": 3.1,
+     "score": -3.1,
+     "quietEnd": false
     }
    }
   },
   "K12": {
-   "take": "b",
+   "take": "a",
    "auto": true,
    "m": {
     "a": {
      "dur": 22,
-     "med": -40.8,
-     "tail": -9.8,
-     "head": 8.7,
-     "burst": 17.1,
+     "med": -23.5,
+     "tail": 1,
+     "head": -2.3,
+     "burst": 6.1,
      "give": null,
-     "score": -1,
+     "score": -0.1,
      "quietEnd": false
     },
     "b": {
      "dur": 22,
-     "med": -15.6,
-     "tail": -0.3,
-     "head": 3.3,
-     "burst": 6,
+     "med": -31.1,
+     "tail": 2.1,
+     "head": -88.9,
+     "burst": 11.1,
      "give": null,
-     "score": 0,
+     "score": -5.2,
      "quietEnd": false
     }
    }
@@ -2306,20 +2340,20 @@
    "m": {
     "a": {
      "dur": 13,
-     "med": -14.7,
-     "tail": 0.8,
-     "head": 0.3,
-     "burst": 1.7,
+     "med": -19.6,
+     "tail": 0.5,
+     "head": 0.5,
+     "burst": 1.9,
      "give": null,
      "score": -0.1,
      "quietEnd": true
     },
     "b": {
      "dur": 13,
-     "med": -17.9,
-     "tail": 0.2,
-     "head": 0.5,
-     "burst": 1.2,
+     "med": -15.5,
+     "tail": -1.1,
+     "head": 0.9,
+     "burst": 1.8,
      "give": null,
      "score": 0,
      "quietEnd": true
@@ -2327,77 +2361,77 @@
    }
   },
   "K13b": {
-   "take": "b",
+   "take": "a",
    "auto": true,
    "m": {
     "a": {
      "dur": 56,
-     "med": -34.7,
-     "tail": -6.1,
-     "head": -17,
-     "burst": 12.7,
-     "give": 2.1,
-     "score": -2.7,
+     "med": -22.6,
+     "tail": -0.6,
+     "head": -19.3,
+     "burst": 5.1,
+     "give": -0.9,
+     "score": 0.8,
      "quietEnd": false
     },
     "b": {
-     "dur": 56,
-     "med": -28.1,
-     "tail": -5.6,
-     "head": -20.4,
-     "burst": 13.6,
-     "give": -3.1,
-     "score": 2.4,
+     "dur": 56.5,
+     "med": -17,
+     "tail": -5.2,
+     "head": -31.7,
+     "burst": 5,
+     "give": -0.7,
+     "score": -4.8,
      "quietEnd": false
     }
    }
   },
   "K14": {
-   "take": "a",
+   "take": "b",
    "auto": true,
    "m": {
     "a": {
-     "dur": 56,
-     "med": -25.8,
-     "tail": -11.6,
-     "head": -22.3,
-     "burst": 7.3,
+     "dur": 56.5,
+     "med": -24.7,
+     "tail": 8.6,
+     "head": -14.7,
+     "burst": 12.1,
      "give": null,
-     "score": 0,
-     "quietEnd": true
+     "score": -0.9,
+     "quietEnd": false
     },
     "b": {
      "dur": 56,
-     "med": -23.8,
-     "tail": 0.8,
-     "head": -7.7,
-     "burst": 11,
+     "med": -26.5,
+     "tail": 5.7,
+     "head": -6.2,
+     "burst": 11.2,
      "give": null,
-     "score": -0.1,
-     "quietEnd": true
+     "score": -0.6,
+     "quietEnd": false
     }
    }
   },
   "K15": {
-   "take": "a",
+   "take": "b",
    "auto": true,
    "m": {
     "a": {
      "dur": 25,
-     "med": -26.4,
-     "tail": -0.1,
-     "head": -12.7,
-     "burst": 7.3,
+     "med": -24.9,
+     "tail": 3.5,
+     "head": -3.3,
+     "burst": 5.7,
      "give": null,
-     "score": 0,
+     "score": -0.4,
      "quietEnd": true
     },
     "b": {
      "dur": 25,
-     "med": -22.9,
-     "tail": 0.2,
-     "head": -20.9,
-     "burst": 3.1,
+     "med": -18.8,
+     "tail": -1.4,
+     "head": -4.2,
+     "burst": 2.2,
      "give": null,
      "score": 0,
      "quietEnd": true
@@ -2431,28 +2465,28 @@
    }
   },
   "K17": {
-   "take": "a",
+   "take": "b",
    "auto": true,
    "m": {
     "a": {
-     "dur": 23.5,
-     "med": -25.2,
-     "tail": 3.1,
-     "head": -4.3,
-     "burst": 7,
-     "give": -0.4,
-     "score": 0.1,
-     "quietEnd": true
+     "dur": 23,
+     "med": -18.1,
+     "tail": 0.8,
+     "head": -1.6,
+     "burst": 3.4,
+     "give": 0.2,
+     "score": -0.3,
+     "quietEnd": false
     },
     "b": {
-     "dur": 23.5,
-     "med": -37.7,
-     "tail": 0.1,
-     "head": 7.8,
-     "burst": 16.4,
-     "give": 7.8,
-     "score": -3,
-     "quietEnd": true
+     "dur": 23,
+     "med": -17.9,
+     "tail": 5.1,
+     "head": -3.8,
+     "burst": 6.1,
+     "give": -1,
+     "score": 0.5,
+     "quietEnd": false
     }
    }
   },
@@ -2461,24 +2495,24 @@
    "auto": true,
    "m": {
     "a": {
-     "dur": 21.5,
-     "med": -22.9,
-     "tail": 1.5,
-     "head": -24.6,
-     "burst": 3.1,
+     "dur": 21,
+     "med": -34,
+     "tail": -1.6,
+     "head": -17.9,
+     "burst": 8.8,
      "give": null,
-     "score": -0.2,
-     "quietEnd": false
+     "score": 0,
+     "quietEnd": true
     },
     "b": {
      "dur": 21.5,
-     "med": -27.5,
-     "tail": 3,
-     "head": -15,
-     "burst": 9,
+     "med": -30,
+     "tail": 3.6,
+     "head": -36.7,
+     "burst": 7.4,
      "give": null,
-     "score": -0.3,
-     "quietEnd": false
+     "score": -5.4,
+     "quietEnd": true
     }
    }
   },
@@ -2488,22 +2522,22 @@
    "m": {
     "a": {
      "dur": 21,
-     "med": -19.4,
-     "tail": 0.9,
-     "head": -22.2,
-     "burst": 2.1,
+     "med": -36.9,
+     "tail": 6.4,
+     "head": 10.7,
+     "burst": 12.7,
      "give": null,
-     "score": -0.1,
+     "score": -0.6,
      "quietEnd": false
     },
     "b": {
      "dur": 21,
-     "med": -24,
-     "tail": 1.9,
-     "head": -29.4,
-     "burst": 3,
+     "med": -38.5,
+     "tail": -10.1,
+     "head": -6.9,
+     "burst": 11.5,
      "give": null,
-     "score": -0.2,
+     "score": -1,
      "quietEnd": false
     }
    }
@@ -2513,49 +2547,49 @@
    "auto": true,
    "m": {
     "a": {
-     "dur": 35.5,
-     "med": -47.3,
-     "tail": 8.6,
-     "head": 14.7,
-     "burst": 19.8,
-     "give": 9.7,
-     "score": -3.9,
+     "dur": 35,
+     "med": -34.4,
+     "tail": -1.5,
+     "head": -21.8,
+     "burst": 10.2,
+     "give": 0.1,
+     "score": -0.3,
      "quietEnd": false
     },
     "b": {
      "dur": 35.5,
-     "med": -38.3,
-     "tail": 12.5,
-     "head": -81.7,
-     "burst": 19.4,
-     "give": 10.6,
-     "score": -9.3,
+     "med": -31,
+     "tail": -18.6,
+     "head": -33.8,
+     "burst": 19.8,
+     "give": -11.1,
+     "score": -17.1,
      "quietEnd": false
     }
    }
   },
   "K20": {
-   "take": "b",
+   "take": "a",
    "auto": true,
    "m": {
     "a": {
      "dur": 9,
-     "med": -46.1,
-     "tail": 5.2,
-     "head": -7.4,
-     "burst": 8.3,
-     "give": 7.2,
-     "score": -3.5,
+     "med": -33.7,
+     "tail": 1.7,
+     "head": -12,
+     "burst": 3.4,
+     "give": -5.6,
+     "score": 2.8,
      "quietEnd": true
     },
     "b": {
      "dur": 9,
-     "med": -40.9,
-     "tail": 2.4,
-     "head": -10.7,
-     "burst": 4,
-     "give": 3.3,
-     "score": -3.2,
+     "med": -35.5,
+     "tail": 0.7,
+     "head": -3.1,
+     "burst": 2.5,
+     "give": -1.1,
+     "score": 1,
      "quietEnd": true
     }
    }
@@ -2565,67 +2599,47 @@
    "auto": true,
    "m": {
     "a": {
-     "dur": 20.5,
-     "med": -17.8,
-     "tail": 0,
-     "head": -1.8,
-     "burst": 1.7,
+     "dur": 20,
+     "med": -16.1,
+     "tail": 0.1,
+     "head": -3.6,
+     "burst": 1,
      "give": null,
      "score": 0,
      "quietEnd": false
     },
     "b": {
-     "dur": 20.5,
-     "med": -18.4,
-     "tail": -0.2,
-     "head": -3,
-     "burst": 1.1,
+     "dur": 20,
+     "med": -18.2,
+     "tail": -7.9,
+     "head": 1.6,
+     "burst": 4.4,
      "give": null,
-     "score": 0,
-     "quietEnd": false
-    },
-    "c": {
-     "dur": 20.5,
-     "med": -17.6,
-     "tail": -0.6,
-     "head": -1,
-     "burst": 1.6,
-     "give": null,
-     "score": -0.1,
-     "quietEnd": false
-    },
-    "d": {
-     "dur": 20.5,
-     "med": -19.6,
-     "tail": 0.5,
-     "head": -20.7,
-     "burst": 1.4,
-     "give": null,
-     "score": -0.1,
+     "score": -0.8,
      "quietEnd": false
     }
    }
   },
   "K20b": {
-   "take": "a",
+   "take": "b",
    "auto": true,
    "m": {
     "a": {
      "dur": 31,
-     "med": -16.7,
-     "tail": 0.4,
-     "head": -2.9,
-     "burst": 1.4,
+     "med": -23.4,
+     "tail": 1.6,
+     "head": -32.4,
+     "burst": 5.9,
      "give": null,
-     "score": 0,
+     "score": -5.2,
      "quietEnd": false
     },
     "b": {
      "dur": 31,
-     "med": -21.2,
-     "tail": 2,
-     "head": -4.3,
-     "burst": 3.3,
+     "med": -20.4,
+     "tail": 2.3,
+     "head": -29.3,
+     "burst": 8.5,
      "give": null,
      "score": -0.2,
      "quietEnd": false
@@ -2637,21 +2651,21 @@
    "auto": true,
    "m": {
     "a": {
-     "dur": 30.5,
-     "med": -42.1,
-     "tail": -7.6,
-     "head": 4.3,
-     "burst": 15.7,
+     "dur": 30,
+     "med": -22.4,
+     "tail": -7.7,
+     "head": -8,
+     "burst": 5.1,
      "give": null,
      "score": 0,
      "quietEnd": true
     },
     "b": {
-     "dur": 30.5,
-     "med": -23.4,
-     "tail": -3,
-     "head": -4.4,
-     "burst": 7.3,
+     "dur": 30,
+     "med": -25.4,
+     "tail": -4.3,
+     "head": -5.8,
+     "burst": 7.6,
      "give": null,
      "score": 0,
      "quietEnd": true
@@ -2663,23 +2677,23 @@
    "auto": true,
    "m": {
     "a": {
-     "dur": 46.5,
-     "med": -29.9,
+     "dur": 46,
+     "med": -28,
      "tail": -4.2,
-     "head": 3.4,
-     "burst": 11.9,
-     "give": -4.1,
+     "head": 0.8,
+     "burst": 12.5,
+     "give": -4.6,
      "score": 3,
      "quietEnd": true
     },
     "b": {
-     "dur": 46.5,
-     "med": -18.4,
-     "tail": -2.1,
-     "head": -9.1,
-     "burst": 5.4,
-     "give": -0.1,
-     "score": 0.1,
+     "dur": 46,
+     "med": -23,
+     "tail": -8.6,
+     "head": -31.1,
+     "burst": 10.5,
+     "give": -4.6,
+     "score": -2,
      "quietEnd": true
     }
    }
@@ -2721,27 +2735,27 @@
    }
   },
   "K25": {
-   "take": "b",
+   "take": "a",
    "auto": true,
    "m": {
     "a": {
-     "dur": 47.5,
-     "med": -34.2,
-     "tail": -2.8,
-     "head": -21.6,
-     "burst": 12.1,
-     "give": 7.2,
-     "score": -3.3,
+     "dur": 47,
+     "med": -44.4,
+     "tail": -7.2,
+     "head": -13.6,
+     "burst": 10,
+     "give": -1.3,
+     "score": 0.6,
      "quietEnd": false
     },
     "b": {
-     "dur": 47.5,
-     "med": -41,
-     "tail": -2.3,
-     "head": -5.2,
-     "burst": 8.5,
-     "give": 3.7,
-     "score": -3.2,
+     "dur": 47,
+     "med": -25.2,
+     "tail": -12.1,
+     "head": -19.2,
+     "burst": 7.4,
+     "give": 2.3,
+     "score": -3.7,
      "quietEnd": false
     }
    }
@@ -2751,24 +2765,24 @@
    "auto": true,
    "m": {
     "a": {
-     "dur": 29,
-     "med": -21.4,
-     "tail": 0.4,
-     "head": 0.1,
-     "burst": 2.6,
+     "dur": 29.5,
+     "med": -17.7,
+     "tail": 2,
+     "head": 0,
+     "burst": 4.9,
      "give": null,
-     "score": 0,
-     "quietEnd": true
+     "score": -0.2,
+     "quietEnd": false
     },
     "b": {
-     "dur": 29,
-     "med": -18.9,
-     "tail": -1.6,
-     "head": -5.8,
-     "burst": 6.2,
+     "dur": 29.5,
+     "med": -15.8,
+     "tail": -13.3,
+     "head": -3.1,
+     "burst": 2.2,
      "give": null,
-     "score": 0,
-     "quietEnd": true
+     "score": -3.9,
+     "quietEnd": false
     }
    }
   },
@@ -2777,127 +2791,127 @@
    "auto": true,
    "m": {
     "a": {
-     "dur": 18.5,
-     "med": -27,
-     "tail": 6.7,
-     "head": -19.8,
-     "burst": 9.8,
+     "dur": 18,
+     "med": -28,
+     "tail": 1,
+     "head": 5.7,
+     "burst": 13.6,
      "give": null,
-     "score": -0.7,
+     "score": -0.1,
      "quietEnd": false
     },
     "b": {
-     "dur": 18.5,
-     "med": -41.6,
-     "tail": 6,
-     "head": -9.5,
-     "burst": 9.9,
+     "dur": 18,
+     "med": -20.1,
+     "tail": -0.3,
+     "head": -0.2,
+     "burst": 2.7,
      "give": null,
-     "score": -0.6,
+     "score": 0,
      "quietEnd": false
     }
    }
   },
   "K27": {
-   "take": "b",
+   "take": "a",
    "auto": true,
    "m": {
     "a": {
      "dur": 37,
-     "med": -33.9,
-     "tail": -4.9,
-     "head": -4.4,
-     "burst": 9.9,
-     "give": 5.5,
-     "score": -3.5,
+     "med": -19,
+     "tail": -12.4,
+     "head": -2.2,
+     "burst": 5,
+     "give": 0.2,
+     "score": -2.2,
      "quietEnd": false
     },
     "b": {
      "dur": 37,
-     "med": -33.7,
-     "tail": -4.3,
-     "head": -20.4,
-     "burst": 15.7,
-     "give": -1,
-     "score": 0.6,
+     "med": -23.7,
+     "tail": -22.8,
+     "head": -28.9,
+     "burst": 9.9,
+     "give": 1.5,
+     "score": -25.4,
      "quietEnd": false
     }
    }
   },
   "K28c": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 17,
+     "med": -30.8,
+     "tail": -0.4,
+     "head": -23.9,
+     "burst": 2.5,
+     "give": null,
+     "score": 0,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 17,
+     "med": -20.6,
+     "tail": 0.2,
+     "head": 4.1,
+     "burst": 5.9,
+     "give": null,
+     "score": 0,
+     "quietEnd": false
+    }
+   }
+  },
+  "K29a": {
    "take": "b",
    "auto": true,
    "m": {
     "a": {
-     "dur": 17.5,
-     "med": -32.3,
-     "tail": 1.7,
-     "head": 1.1,
-     "burst": 6.7,
+     "dur": 18,
+     "med": -21.6,
+     "tail": -6.6,
+     "head": 0.6,
+     "burst": 6.2,
      "give": null,
-     "score": -0.2,
+     "score": -0.7,
      "quietEnd": false
     },
     "b": {
-     "dur": 17.5,
-     "med": -23,
-     "tail": 0.5,
-     "head": -13.7,
-     "burst": 5.4,
+     "dur": 18,
+     "med": -17.2,
+     "tail": -1.1,
+     "head": -4,
+     "burst": 2.9,
      "give": null,
      "score": -0.1,
      "quietEnd": false
     }
    }
   },
-  "K29a": {
-   "take": "a",
-   "auto": true,
-   "m": {
-    "a": {
-     "dur": 18.5,
-     "med": -40.2,
-     "tail": 1.8,
-     "head": -25.3,
-     "burst": 3.2,
-     "give": null,
-     "score": -0.2,
-     "quietEnd": false
-    },
-    "b": {
-     "dur": 18.5,
-     "med": -24.1,
-     "tail": 4.9,
-     "head": -4.5,
-     "burst": 7.5,
-     "give": null,
-     "score": -0.5,
-     "quietEnd": false
-    }
-   }
-  },
   "K29c": {
-   "take": "a",
+   "take": "b",
    "auto": true,
    "m": {
     "a": {
-     "dur": 13.5,
-     "med": -39.2,
-     "tail": 1.9,
-     "head": -15.2,
-     "burst": 3.8,
-     "give": 0.2,
-     "score": -0.4,
+     "dur": 13,
+     "med": -41.1,
+     "tail": 5.3,
+     "head": -19.8,
+     "burst": 7.4,
+     "give": 1.3,
+     "score": -1.8,
      "quietEnd": false
     },
     "b": {
-     "dur": 13.5,
-     "med": -41.7,
-     "tail": 11.7,
-     "head": -15.8,
-     "burst": 16.1,
-     "give": 5.8,
-     "score": -4.2,
+     "dur": 13,
+     "med": -17.5,
+     "tail": -3.6,
+     "head": -2.4,
+     "burst": 1.8,
+     "give": -0.7,
+     "score": 0.3,
      "quietEnd": false
     }
    }
@@ -2934,20 +2948,20 @@
    "m": {
     "a": {
      "dur": 35.5,
-     "med": -31.6,
-     "tail": 6.5,
-     "head": -7.5,
-     "burst": 11.7,
+     "med": -32.8,
+     "tail": -10.4,
+     "head": -6.3,
+     "burst": 12.9,
      "give": null,
-     "score": -0.7,
+     "score": 0,
      "quietEnd": true
     },
     "b": {
      "dur": 35.5,
-     "med": -23.8,
-     "tail": -9.8,
-     "head": -11,
-     "burst": 8.2,
+     "med": -24.8,
+     "tail": -14.5,
+     "head": -9.9,
+     "burst": 9.2,
      "give": null,
      "score": 0,
      "quietEnd": true
@@ -3110,6 +3124,240 @@
      "quietEnd": true
     }
    }
+  },
+  "K01a": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 16,
+     "med": -42.2,
+     "tail": 20.6,
+     "head": -18.8,
+     "burst": 24,
+     "give": null,
+     "score": -2.1,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 16,
+     "med": -28.3,
+     "tail": 11.5,
+     "head": -24.5,
+     "burst": 13.4,
+     "give": null,
+     "score": -1.2,
+     "quietEnd": true
+    }
+   }
+  },
+  "W1": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 25.5,
+     "med": -34.9,
+     "tail": -7.2,
+     "head": 5.1,
+     "burst": 16,
+     "give": null,
+     "score": -0.7,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 25,
+     "med": -32.6,
+     "tail": 1.7,
+     "head": -16.4,
+     "burst": 7,
+     "give": null,
+     "score": -0.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "K02c": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 12,
+     "med": -16.4,
+     "tail": 1.4,
+     "head": -6.7,
+     "burst": 2.2,
+     "give": null,
+     "score": -0.1,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 12,
+     "med": -30.3,
+     "tail": 3.1,
+     "head": -15.2,
+     "burst": 5.9,
+     "give": null,
+     "score": -0.3,
+     "quietEnd": true
+    }
+   }
+  },
+  "W2a": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 22,
+     "med": -24.7,
+     "tail": -3.7,
+     "head": -4.6,
+     "burst": 9.1,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 22,
+     "med": -21.1,
+     "tail": -28.3,
+     "head": 0.6,
+     "burst": 4.3,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    }
+   }
+  },
+  "K21b": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 11,
+     "med": -20.9,
+     "tail": -1.1,
+     "head": 1.2,
+     "burst": 3.6,
+     "give": null,
+     "score": -0.1,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 11,
+     "med": -26.9,
+     "tail": 1.4,
+     "head": 2.7,
+     "burst": 7.8,
+     "give": null,
+     "score": -0.1,
+     "quietEnd": false
+    }
+   }
+  },
+  "W4a": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 25,
+     "med": -18.6,
+     "tail": -3.6,
+     "head": -7.8,
+     "burst": 3.7,
+     "give": null,
+     "score": -0.4,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 25,
+     "med": -28.1,
+     "tail": 4.4,
+     "head": -23.8,
+     "burst": 9.3,
+     "give": null,
+     "score": -0.4,
+     "quietEnd": false
+    }
+   }
+  },
+  "K28a": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 18,
+     "med": -27.4,
+     "tail": 3.6,
+     "head": -9.6,
+     "burst": 8.3,
+     "give": null,
+     "score": -0.4,
+     "quietEnd": true
+    },
+    "b": {
+     "dur": 18,
+     "med": -36.9,
+     "tail": -3,
+     "head": -17.7,
+     "burst": 6.9,
+     "give": null,
+     "score": 0,
+     "quietEnd": true
+    }
+   }
+  },
+  "K28b": {
+   "take": "b",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 12,
+     "med": -31.1,
+     "tail": 14.8,
+     "head": -21.9,
+     "burst": 16.2,
+     "give": null,
+     "score": -1.5,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 12,
+     "med": -21,
+     "tail": -2,
+     "head": -3,
+     "burst": 1.5,
+     "give": null,
+     "score": -0.2,
+     "quietEnd": false
+    }
+   }
+  },
+  "W5a": {
+   "take": "a",
+   "auto": true,
+   "m": {
+    "a": {
+     "dur": 27,
+     "med": -23.9,
+     "tail": 1.5,
+     "head": -0.8,
+     "burst": 5.9,
+     "give": null,
+     "score": -0.2,
+     "quietEnd": false
+    },
+    "b": {
+     "dur": 27,
+     "med": -28.3,
+     "tail": -19.2,
+     "head": 4.1,
+     "burst": 10.3,
+     "give": null,
+     "score": -16.3,
+     "quietEnd": false
+    }
+   }
   }
  },
  "pilot": {
@@ -3179,7 +3427,9 @@
  ],
  "boundary_notes": {
   "C1": "실패(시범 A2 때문, v4 큐 아님): C1 끝 132.0인데 A2가 127.1에 끝남(v3에서도 같은 실패). A2 테이크 a 파일은 35.48 s이고 32.4 s 뒤 자연히 잦아듦(−31 → −55 dB, 2026-12-10 ffmpeg로 잼) → A2 len을 31.5 → 35.5(131.1에 끝)로 두면 같은 녹음 그대로 C1이 맺힘. 시범 큐라 v4에서 고치지 않음 — 결정 필요",
-  "S07": "실패(시범 B1 때문, v4 큐 아님): S07 시작 441.9가 B1(434.6–459.8, 시장 그루브가 0 s부터) 한가운데. 선택: (가) B1을 B1a 434.6–441.9(첫 7 s, 선율 없는 시장 공기 — 새로 만들거나 B1 테이크 앞부분이 리듬뿐이면 intro_s 7.3)로 표시 (나) S07을 N132(435.1)부터 — 66.9 s라 60 s 넘음 (다) 쇼츠 편집에서 B1 첫 마디 페이드 인을 허용. 시범 큐라 v4에서 고치지 않음 — 결정 필요"
+  "S07": "실패(시범 B1 때문, v4 큐 아님): S07 시작 441.9가 B1(434.6–459.8, 시장 그루브가 0 s부터) 한가운데. 선택: (가) B1을 B1a 434.6–441.9(첫 7 s, 선율 없는 시장 공기 — 새로 만들거나 B1 테이크 앞부분이 리듬뿐이면 intro_s 7.3)로 표시 (나) S07을 N132(435.1)부터 — 66.9 s라 60 s 넘음 (다) 쇼츠 편집에서 B1 첫 마디 페이드 인을 허용. 시범 큐라 v4에서 고치지 않음 — 결정 필요",
+  "S07_decision": "#223 관리자 2026-12-11 「제안대로」 — 쇼츠 S07에서만 B1 첫 마디를 짧게 페이드 인(clips 단계)",
+  "C1_decision": "#223 — A2 len 35.5로 해결"
  },
  "_about_v4": {
   "date": "2026-12-10",
@@ -3195,5 +3445,16 @@
    "타이밍은 장면·하드 컷·쇼츠 경계에 그대로; 바꾼 곳은 changed에 이유",
    "비용: 테이크 2가지, gen_len = len+4, 7.5크레딧/s(2026-12-10 잰 값)"
   ]
+ },
+ "owner_decisions_v4": {
+  "at": "2026-12-11",
+  "by": "관리자 #223 「응 제안대로 진행 자리마다 두 가지씩 만들어도 두 개씩 전부 안 들을 것 같은데 … 마음에 안 드는 노래 있으면 사용 안 한 음악으로 바꾸면 될 듯」",
+  "picked": {
+   "duduk": "통곡 W2a에만, 나머지 6곳 우드·나무 피리",
+   "K25": "대금 넣음",
+   "A2": "35.5 s",
+   "S07": "쇼츠에서만 페이드 인",
+   "takes": "2가지씩 — 내가 고르고, 마음에 안 들면 다른 테이크로 바꿈"
+  }
  }
 }

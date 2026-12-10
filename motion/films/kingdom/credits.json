@@ -122,6 +122,15 @@
    "job": "music-221",
    "used": 525,
    "note": "B2 다시(35 s × 2)"
+  },
+  {
+   "at": "2026-12-10T15:27",
+   "service": "elevenlabs",
+   "job": "music",
+   "before": 60988,
+   "after": 78362,
+   "used": 17374,
+   "note": "#223 v4 배경음악 44큐 × 2가지 = 88 (eleven_music_v2_5, 1,160 s × 2 × 7.5/s)"
   }
  ]
 }

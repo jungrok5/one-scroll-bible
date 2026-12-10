@@ -7,7 +7,9 @@
 //   key: which manifest entry — 'film' (default) or 'film_narr' (the Korean narrated cut)
 //   entry: a ready entry instead of the manifest one ({ path, file, title, description, tags, thumbnail? } — e.g. a film's
 //          youtube.json: fetch('http://127.0.0.1:8765/films/silence400/youtube.json')); no thumbnail = leave YouTube's (Shorts)
-window.__osbUpload = async (L, { save = true, key = 'film', entry = null } = {}) => {
+// ai: true = 'altered or synthetic content' YES (AI-generated music — the theme songs, YouTube policy 14328491; 2026-12-10)
+window.__osbUpload = async (L, { save = true, key = 'film', entry = null, ai = false } = {}) => {
+  const AIN = ai ? 'VIDEO_HAS_ALTERED_CONTENT_YES' : 'VIDEO_HAS_ALTERED_CONTENT_NO';
   const S = 'http://127.0.0.1:8765/', sleep = ms => new Promise(r => setTimeout(r, ms));
   const LANG_LABEL = { en: '영어', es: '스페인어', 'pt-BR': '포르투갈어(브라질)', fr: '프랑스어', de: '독일어', ru: '러시아어', id: '인도네시아어',
     'zh-Hans': '중국어(간체)', 'zh-Hant': '중국어(번체)', ja: '일본어', ar: '아랍어', ko: '한국어',
@@ -30,7 +32,7 @@ window.__osbUpload = async (L, { save = true, key = 'film', entry = null } = {})
   if (f.thumbnail) { const thumb = D.querySelector('input#file-loader'); thumb.files = await blob(f.thumbnail.replace(/^motion\//, ''), L + '-A.jpg', 'image/jpeg'); thumb.dispatchEvent(new Event('change', { bubbles: true })); }
   D.querySelector('tp-yt-paper-radio-button[name="VIDEO_MADE_FOR_KIDS_NOT_MFK"]').click();
   D.querySelector('#toggle-button').click(); await sleep(1200);
-  D.querySelector('[name=VIDEO_HAS_ALTERED_CONTENT_NO]').click(); D.querySelector('[name=VIDEO_PAID_PRODUCT_PLACEMENT_NO]').click();   // by name: the label text is not in innerText
+  D.querySelector('[name=' + AIN + ']').click(); D.querySelector('[name=VIDEO_PAID_PRODUCT_PLACEMENT_NO]').click();   // by name: the label text is not in innerText
   // tags: one chip each, then drop from the end until YouTube's own counter is under 500
   const ti = D.querySelector('ytcp-chip-bar input#text-input'); ti.focus();
   for (const t of f.tags) { ti.value = t; ti.dispatchEvent(new Event('input', { bubbles: true })); ti.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, bubbles: true })); await sleep(120); }
@@ -45,7 +47,7 @@ window.__osbUpload = async (L, { save = true, key = 'film', entry = null } = {})
   D.querySelector('#language-input ytcp-dropdown-trigger, ytcp-form-language-input ytcp-dropdown-trigger')?.click(); await sleep(900);
   { const items = [...document.querySelectorAll('tp-yt-paper-item')]; for (const lb of labels) { const it = items.find(e => e.innerText.trim() === lb); if (it) { it.click(); break; } } } await sleep(700);
   const checks = { L, title: title.innerText.slice(0, 50), desc: desc.innerText.length, tags: count(), language: (D.innerText.match(/동영상 언어\s*\n\s*(.+)/) || [])[1],
-    notify: nbox?.getAttribute('aria-checked'), ai: D.querySelector('[name=VIDEO_HAS_ALTERED_CONTENT_NO]').getAttribute('aria-checked'), kids: D.querySelector('[name="VIDEO_MADE_FOR_KIDS_NOT_MFK"]').getAttribute('aria-checked') };
+    notify: nbox?.getAttribute('aria-checked'), ai: D.querySelector('[name=' + AIN + ']')?.getAttribute('aria-checked'), kids: D.querySelector('[name="VIDEO_MADE_FOR_KIDS_NOT_MFK"]').getAttribute('aria-checked') };
   for (let i = 0; i < 3; i++) { D.querySelector('#next-button').click(); await sleep(1500); }
   D.querySelector('tp-yt-paper-radio-button[name="PRIVATE"]').click(); await sleep(500);
   checks.private = D.querySelector('tp-yt-paper-radio-button[name="PRIVATE"]').getAttribute('aria-checked');

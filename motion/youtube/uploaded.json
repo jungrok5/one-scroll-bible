@@ -1505,7 +1505,9 @@
      "km",
      "mn",
      "my"
-    ]
+    ],
+    "pinned_comment": "2026-12-10 (comments.json single)",
+    "end_screen": "2026-12-10 동영상(loop60 WZBy-s5uTnk) + 재생목록(주제곡 모아 보기), 마지막 20초"
    },
    {
     "id": "WZBy-s5uTnk",
@@ -1544,7 +1546,9 @@
      "km",
      "mn",
      "my"
-    ]
+    ],
+    "pinned_comment": "2026-12-10 (comments.json loop60)",
+    "end_screen": "2026-12-10 동영상(single TMJbAr0E1jE), 마지막 20초"
    },
    {
     "id": "eYlMn77IrNA",
@@ -1583,7 +1587,93 @@
      "km",
      "mn",
      "my"
-    ]
+    ],
+    "related": "single",
+    "pinned_comment": "2026-12-10 (comments.json short-chorus1)"
+   },
+   {
+    "id": "lFSr_tgZ5eo",
+    "ori": "v",
+    "file": "binson-mv-short-verse2.mp4",
+    "status": "scheduled",
+    "at": "2026-12-10",
+    "key": "short-verse2",
+    "note": "「오늘도 빈손인가요」 쇼츠 2 — 닭 울기 전 세 번 부인 (30.8초), 스튜디오 업로드(AI 변경 콘텐츠 예) · 관리자 「숏츠 한두 개 더 … 하루에 하나씩 예약」",
+    "publish_at": "2026-12-11T19:00:00+09:00",
+    "ai": true,
+    "desc_at": "2026-12-10 10:13 KST",
+    "localizations": [
+     "en",
+     "es",
+     "pt-BR",
+     "de",
+     "fr",
+     "it",
+     "pl",
+     "ru",
+     "tr",
+     "zh-Hans",
+     "zh-Hant",
+     "ja",
+     "ar",
+     "fa",
+     "hi",
+     "bn",
+     "ta",
+     "id",
+     "vi",
+     "th",
+     "tl",
+     "sw",
+     "uz",
+     "ne",
+     "km",
+     "mn",
+     "my"
+    ],
+    "related": "single"
+   },
+   {
+    "id": "ZWai5ALQVUo",
+    "ori": "v",
+    "file": "binson-mv-short-final.mp4",
+    "status": "scheduled",
+    "at": "2026-12-10",
+    "key": "short-final",
+    "note": "「오늘도 빈손인가요」 쇼츠 3 — 바닷가 아침 → 빈손 그대로 나아가요 (41.9초), 스튜디오 업로드(AI 변경 콘텐츠 예)",
+    "publish_at": "2026-12-12T19:00:00+09:00",
+    "ai": true,
+    "desc_at": "2026-12-10 10:13 KST",
+    "localizations": [
+     "en",
+     "es",
+     "pt-BR",
+     "de",
+     "fr",
+     "it",
+     "pl",
+     "ru",
+     "tr",
+     "zh-Hans",
+     "zh-Hant",
+     "ja",
+     "ar",
+     "fa",
+     "hi",
+     "bn",
+     "ta",
+     "id",
+     "vi",
+     "th",
+     "tl",
+     "sw",
+     "uz",
+     "ne",
+     "km",
+     "mn",
+     "my"
+    ],
+    "related": "single"
    }
   ],
   "theme_playlist": {

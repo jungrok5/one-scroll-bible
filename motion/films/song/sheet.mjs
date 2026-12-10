@@ -105,4 +105,26 @@ if (!cmd) {
     if (r) { r.desc_at = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' KST'; r.localizations = Object.keys(e.localizations); W(UP, U); }
     utimesSync(C.path('youtube.json'), new Date(), new Date()); // 기록만 바뀐 것 — 글은 그대로 최신(관문 sheet가 오래됐다고 하지 않게)
   }
+} else if (cmd === 'schedule') {
+  // 스튜디오로 비공개 업로드한 쇼츠를 youtube.json publish_at에 예약 + AI 음악 표시(containsSyntheticMedia) — 50단위/편.
+  // 이미 공개된 영상은 AI 표시만(--ai, 관리자 OK 뒤). uploaded.json에 status·publish_at·ai 기록.
+  const Y = J(C.path('youtube.json')), tok = await accessToken('ko'), ai = argv.includes('--ai');
+  const api = async (p, o = {}) => { const r = await fetch('https://www.googleapis.com/youtube/v3/' + p, { ...o, headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' } });
+    const j = await r.json(); if (!r.ok) throw new Error(`${r.status} ${j.error?.message}`); return j; };
+  const UP = join(MOTION, 'youtube/uploaded.json'), U = J(UP);
+  for (const k of keys) {
+    const e = Y[k], rec = U[film].theme.find(u => u.key === k); if (!e?.id || !rec) { console.log(`${k}: id 없음 — uploaded.json에 먼저 기록`); continue; }
+    const v = (await api(`videos?part=status&id=${e.id}`)).items?.[0]; if (!v) { console.log(`${k}: ${e.id} 없음`); continue; }
+    const st = { ...v.status, selfDeclaredMadeForKids: false, containsSyntheticMedia: true };
+    if (v.status.privacyStatus !== 'public' && e.publish_at) {
+      if (isSundayKST(new Date(e.publish_at))) { console.log(`${k}: 주일(KST) ${e.publish_at} — 거절`); continue; }
+      Object.assign(st, { privacyStatus: 'private', publishAt: new Date(e.publish_at).toISOString() });
+    } else if (!ai) { console.log(`${k}: 이미 ${v.status.privacyStatus} — AI 표시만 하려면 --ai`); continue; }
+    for (const x of ['uploadStatus', 'failureReason', 'rejectionReason', 'madeForKids']) delete st[x];
+    console.log(`${k} ${e.id}: ${st.privacyStatus}${st.publishAt ? ' → ' + e.publish_at : ''} · AI 표시${dry ? ' (dry)' : ''}`);
+    if (dry) continue;
+    const out = await api('videos?part=status', { method: 'PUT', body: JSON.stringify({ id: e.id, status: st }) });
+    Object.assign(rec, { status: out.status.publishAt ? 'scheduled' : out.status.privacyStatus, ...(out.status.publishAt ? { publish_at: e.publish_at } : {}), ai: out.status.containsSyntheticMedia === true });
+  }
+  if (!dry) W(UP, U);
 }

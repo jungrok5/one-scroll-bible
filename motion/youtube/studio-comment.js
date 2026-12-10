@@ -27,6 +27,9 @@ const pinned = async (L, text) => {
   if (!p?.text || !/^https:\/\/one-scroll-bible\.com\/\S*#faq$/.test(p.link || '')) throw new Error('manifest has no pinned text/link — run node motion/youtube/manifest.mjs');
   return { ...p, lines: [p.text, p.link], want: p.text + '\n' + p.link };
 };
+// YouTube draws emoji as <img>, so innerText drops them — compare without emoji/whitespace
+const flat = x => (x || '').replace(/[\s\p{Extended_Pictographic}\uFE0F\u200D]/gu, '');
+const same = (a, b) => flat(a) === flat(b);
 const mine = () => [...document.querySelectorAll('ytd-comment-thread-renderer')].find(t => /one-scroll-bible/.test(t.querySelector('#author-text')?.innerText || ''));
 const typeInto = (ed, p) => { ed.focus(); document.execCommand('selectAll'); p.lines.forEach((l, i) => { if (i) document.execCommand('insertLineBreak'); if (l) document.execCommand('insertText', false, l); }); ed.dispatchEvent(new Event('input', { bubbles: true })); };
 
@@ -38,12 +41,12 @@ window.__osbCommentPrep = async (L, text) => {
   await sleep(1500);
   let th = mine();
   if (th) {
-    if ((th.querySelector('#content-text')?.innerText || '').trim() === p.want) return { state: 'unchanged' };
+    if (same(th.querySelector('#content-text')?.innerText, p.want)) return { state: 'unchanged' };
     th.scrollIntoView({ block: 'center' }); await sleep(700); return { state: 'edit', menu: at(th.querySelector('#action-menu button')) };
   }
   ph.scrollIntoView({ block: 'center' }); ph.click(); await sleep(900);
   const ed = document.querySelector('#contenteditable-root'); if (!ed) return { state: 'error', error: 'no editor' };
-  typeInto(ed, p); await sleep(600); if (ed.innerText.trim() !== p.want) return { state: 'error', error: 'text mismatch' };
+  typeInto(ed, p); await sleep(600); if (!same(ed.innerText, p.want)) return { state: 'error', error: 'text mismatch' };
   document.querySelector('#submit-button button, #submit-button').click();
   for (let k = 0; k < 40 && !(th = mine()); k++) await sleep(300);
   if (!th) return { state: 'error', error: 'posted? thread not found' };
@@ -56,11 +59,11 @@ window.__osbMenuItems = () => [...document.querySelectorAll('ytd-menu-service-it
 window.__osbCommentType = async (L, text) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms)), p = await pinned(L, text), th = mine();
   const ed = th?.querySelector('#contenteditable-root'); if (!ed) return 'no inline editor — click 수정/Edit first';
-  typeInto(ed, p); await sleep(600); if (ed.innerText.trim() !== p.want) return 'text mismatch';
+  typeInto(ed, p); await sleep(600); if (!same(ed.innerText, p.want)) return 'text mismatch';
   th.querySelector('#submit-button button, #submit-button').click();
-  for (let k = 0; k < 30; k++) { await sleep(400); const t = mine(); if ((t?.querySelector('#content-text')?.innerText || '').trim() === p.want) return 'updated ' + (window.__osbIsPinned() ? 'pinned' : 'NOT pinned'); }
+  for (let k = 0; k < 30; k++) { await sleep(400); const t = mine(); if (same(t?.querySelector('#content-text')?.innerText, p.want)) return 'updated ' + (window.__osbIsPinned() ? 'pinned' : 'NOT pinned'); }
   return 'saved? text not confirmed';
 };
 
 window.__osbIsPinned = () => !!(mine()?.querySelector('#pinned-comment-badge')?.innerText || '').trim();
-window.__osbCommentCheck = async (L, text) => { const p = await pinned(L, text); return { pinned: window.__osbIsPinned(), text: (mine()?.querySelector('#content-text')?.innerText || '').trim() === p.want }; };
+window.__osbCommentCheck = async (L, text) => { const p = await pinned(L, text); return { pinned: window.__osbIsPinned(), text: same(mine()?.querySelector('#content-text')?.innerText, p.want) }; };

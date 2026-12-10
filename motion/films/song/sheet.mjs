@@ -10,7 +10,7 @@
 //   스레드 → 본문 전곡 + 1시간 · 인스타 → 링크가 안 눌리므로 「유튜브에서 '<곡> 1시간 반복 듣기'」 글
 // 번역 언어: song.json captions.ok(원어민 검수 HIGH/MED 정리 끝난 언어)만 localizations에 넣는다.
 import { join } from 'node:path';
-import { readFileSync } from 'node:fs';
+import { readFileSync, utimesSync } from 'node:fs';
 import { song, J, W, ROOT, MOTION, kst, isSundayKST } from './lib.mjs';
 import { accessToken } from '../../youtube/yt-token.mjs';
 
@@ -103,5 +103,6 @@ if (!cmd) {
     // 기록 — 관문(links·captions)이 이것을 본다
     const UP = join(MOTION, 'youtube/uploaded.json'), U = J(UP), r = U[film].theme.find(u => u.id === e.id);
     if (r) { r.desc_at = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' KST'; r.localizations = Object.keys(e.localizations); W(UP, U); }
+    utimesSync(C.path('youtube.json'), new Date(), new Date()); // 기록만 바뀐 것 — 글은 그대로 최신(관문 sheet가 오래됐다고 하지 않게)
   }
 }

@@ -257,21 +257,21 @@
    "len": 25.2,
    "fin": 1.2,
    "fout": 0.05,
-   "db": -9.2,
+   "db": -12.7,
    "part": 4,
    "src": "take a"
   },
   {
    "id": "B2",
-   "file": "motion/films/kingdom/sound/takes-music-v3/B2-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-music-v3/B2-b.mp3",
    "at": 459.8,
    "off": 0,
    "len": 31.85,
    "fin": 0.05,
    "fout": 1.05,
-   "db": 0,
+   "db": 1,
    "part": 4,
-   "src": "take a"
+   "src": "take b"
   },
   {
    "id": "B3",
@@ -865,7 +865,7 @@
    "len": 7,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -9.9,
+   "db": -9.8,
    "what": "PILOT LAKE1: the empty net rises out of the lake, water streaming and dripping (",
    "ko": "빈 그물 끌어올림 — 젖은 밧줄, 그물에서 물 쏟아짐"
   },
@@ -966,7 +966,7 @@
    "len": 5,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -4.8,
+   "db": -3.9,
    "what": "glass-shatter3: the panes hit the stone floor and break again: the first at once",
    "ko": "유리 조각들이 돌바닥에 떨어져 깨짐"
   },
@@ -1625,7 +1625,7 @@
    "id": "X090",
    "file": "motion/films/kingdom/sound/audio/P12.mp3",
    "at": 474.65,
-   "len": 6.5,
+   "len": 3.5,
    "fin": 0.03,
    "fout": 0.6,
    "db": -0.6,
@@ -2860,7 +2860,7 @@
    "len": 2.6,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 0.4,
+   "db": -1.2,
    "lp": 6000,
    "what": "M25 nocturne25: they turn back to the light and look up at it (robes)"
   },
@@ -2988,7 +2988,7 @@
    "len": 1.4,
    "fin": 0.4,
    "fout": 0.5,
-   "db": -21.7,
+   "db": -29.7,
    "what": "빈 길 바람(X139)이 끝나고 K19(749.9)가 들어오기 전 0.35 s 완전 무음 −92 dB → 낮은 공기 −45 dB 바닥"
   },
   {
@@ -2999,7 +2999,7 @@
    "len": 1.4,
    "fin": 0.2,
    "fout": 0.3,
-   "db": -17.4,
+   "db": -20.4,
    "what": "낙원 말씀 앞 0.8 s 완전한 쉼(K19 편집 구멍) — 음악은 0, 바닥은 낮은 공기 −45 dB(그 밑으로 꺼뜨리지 않음)"
   },
   {
@@ -3010,7 +3010,7 @@
    "len": 2.8,
    "fin": 0.2,
    "fout": 0.3,
-   "db": -9.7,
+   "db": -24.4,
    "what": "휘장 직전 NS4 — 음악 0, 낮은 공기 −45 dB 바닥 — W3 첫 소리(792.3, fin 1 s)까지 이어 깜"
   },
   {
@@ -3031,7 +3031,7 @@
    "len": 18.8,
    "fin": 1.5,
    "fout": 1,
-   "db": -10.5,
+   "db": -14.3,
    "what": "PILOT LAKE1 place: still lake at grey dawn",
    "ko": "새벽 호수의 공기 — 뱃전 물결, 먼 갈매기"
   },
@@ -3053,7 +3053,7 @@
    "len": 17,
    "fin": 0.8,
    "fout": 0.4,
-   "db": 3.8,
+   "db": -1,
    "what": "PILOT ZAC place: busy town street at noon",
    "ko": "한낮 시장 거리 — 군중, 발소리, 큰 나무 잎"
   },
@@ -3064,7 +3064,7 @@
    "len": 9.5,
    "fin": 0.3,
    "fout": 1,
-   "db": -6,
+   "db": -14,
    "what": "PILOT ZAC place: night street, the murmurers whisper",
    "ko": "밤 거리 — 수군거림, 귀뚜라미, 먼 개 짖음"
   }

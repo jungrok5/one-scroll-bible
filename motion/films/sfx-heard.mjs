@@ -36,7 +36,11 @@ if (a.includes('--fit')) {
   const PF = join(S, 'sfx-plan.json'), P = JSON.parse(readFileSync(PF, 'utf8').replace(/^﻿/, '')), F = { spot: [-3, 4], soft: [-7, 0], max_up: 12, max_down: 8, ...(P.fit || {}) };
   const all = [...P.items, ...(P.beds || [])], byId = new Map((P.beds || []).map(b => [b.id, b])); let up = 0, down = 0;
   for (const r of rows) { const x = /^X\d+$/.test(r.id) ? all[+r.id.slice(1)] : byId.get(r.id); if (!x) continue;
-    const soft = x.sound?.soft || x.p === 'n' || !/^X\d+$/.test(r.id), [lo, hi] = soft ? F.soft : F.spot;
+    // a place bed (crowd, wind, water — sfx-plan beds) under narration sits UNDER the voice like the music, never pulled up to it:
+    // 「kingdom」 #218 관리자 2026-12-10 "삭개오 씬에 시장 소리가 커서 나래이션이 묻힌다" — the soft window had raised the noon-market
+    // crowd bed P07 by +10.7 dB so it sat within 7 dB of the narration (bed_voiced default −16…−10)
+    const bed = !/^X\d+$/.test(r.id), soft = x.sound?.soft || x.p === 'n' || bed,
+      [lo, hi] = bed && r.voiced ? (F.bed_voiced || [-16, -10]) : soft ? F.soft : F.spot;
     const d = r.margin < lo ? lo - r.margin : r.margin > hi ? hi - r.margin : 0; if (!d) continue;
     const f = Math.round(Math.max(-F.max_down, Math.min(F.max_up, (x.fit || 0) + d)) * 10) / 10; if (f === (x.fit || 0)) continue;
     f > (x.fit || 0) ? up++ : down++; x.fit = f; }
@@ -45,4 +49,12 @@ if (a.includes('--fit')) {
 if (a.includes('--json')) { console.log(JSON.stringify(out)); process.exit(0); }
 console.log(`${film}: 효과음 ${out.effects}개 · 음악+목소리 대비 margin p10/p50/p90 ${out.margin.join(' / ')} dB · 묻힘(<−10 dB) ${out.masked}개(${Math.round(out.masked_share * 100)}%) · 해설 밑 ${out.under_voice}개`);
 console.log(`음악은 목소리보다 ${out.music_under_voice} dB 아래(목소리가 나오는 2초 창의 가운데값)`);
+// is the narration clear? per music cue: median of voice − (music + effects) over its 2 s windows of solid speech (voice > −30 dB)
+// 「kingdom」 #218: the noon market (B1 oud·qanun·darbuka + crowd bed) left the voice only 2.3 dB over the bed; the lake pilot A 5.9
+{ const VC = 4, bad = [];
+  for (const m of C.music || []) { if (m.layer) continue; const w = [];
+    for (let t = m.at; t + 2 <= m.at + (m.len || 0); t += 1) { const v = lv(V, t, t + 2); if (v <= -30) continue;
+      const bedL = 10 * Math.log10(10 ** (lv(M, t, t + 2) / 10) + 10 ** (lv(X, t, t + 2) / 10)); w.push(v - bedL); }
+    if (w.length >= 3) { const md = q(w, .5); if (md < VC) bad.push(`${m.id}@${m.at} ${md} dB(${w.length})`); } }
+  console.log(`해설이 또렷한가 — 목소리 − (음악+효과음) 가운데값 ${VC} dB 미만인 음악 큐: ${bad.length ? bad.join(' · ') : '없음'}`); }
 for (const r of (a.includes('--list') ? [...rows].sort((p, r2) => p.margin - r2.margin) : out.buried)) console.log(`  ${String(r.at).padStart(7)}s  ${String(r.margin).padStart(6)} dB  ${r.id}  ${r.what}`);

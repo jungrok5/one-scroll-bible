@@ -6646,6 +6646,69 @@
     "ThPCOjwrJh1mlQ5OAjYa"
    ],
    "name": "R26"
+  },
+  {
+   "use": "",
+   "time": "2026-12-10T13:17:00.000Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R27",
+   "prompt": "A wooden chair pushed back across a wooden floor as a man stands up from a table, one short smooth slide of the wooden chair legs on the floorboards, about one second, close, quiet room",
+   "params": {
+    "duration_seconds": 2,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "#220 관리자 2026-12-10 「삭개오 의자에서 일어날 때 나무 재질에 의자 밀리는 소리로」",
+   "node": "JCeX99uxqR7gXSVlPTB9",
+   "sessions": [
+    "NreWfEF5xwcIWKVKIUVx",
+    "mC9aubRUr0DKGjp0ZvN3"
+   ],
+   "name": "R27"
+  },
+  {
+   "use": "",
+   "time": "2026-12-10T13:17:00.000Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "R28",
+   "prompt": "A heavy wooden stool sliding back on a packed earth floor as someone rises from a low table, one soft dry wooden scrape, close, quiet room",
+   "params": {
+    "duration_seconds": 2,
+    "prompt_influence": 0.5,
+    "loop": false
+   },
+   "why": "#220 관리자 2026-12-10 「삭개오 의자에서 일어날 때 나무 재질에 의자 밀리는 소리로」",
+   "node": "3vM8zlB9d6cTLJ1vSrl8",
+   "sessions": [
+    "GAm1UxwqyaXo8yAmb91e",
+    "Z2NOpax9HVbQVWWLI0hH"
+   ],
+   "name": "R28"
+  },
+  {
+   "use": "",
+   "time": "2026-12-10T13:23:21.000Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v3 B2r (#221)",
+   "prompt": "Intimate lamplit room at night, early-music chamber score, slow and earnest, never a dance: at first a hushed low viola da gamba with a few soft pizzicato notes, like neighbours whispering in the street; at about 4 seconds the door opens and a warm lute enters with slow open chords, rubato, about 60 BPM, D major with a gentle modal colour; at about 10 seconds the viola da gamba sings a long humble, tender melody over the lute, like a man whose heart has turned; at about 16 seconds, as purses are pushed across the table, a second gamba joins and the harmony warms and widens, moved and grateful rather than cheerful; at about 27 seconds it settles onto a held glowing chord. No percussion, no synths",
+   "params": {
+    "duration_seconds": 35,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "why": "#221 관리자 「B2 삭개오 집 배경음악 너무 경쾌한 느낌이라서 어색해」",
+   "node": "R50aZc9IpqUrBssBFS06",
+   "sessions": [
+    "lqZW9TNCOLAdCLwKkvVi",
+    "ZgraTlrhe011DbHOfX10"
+   ],
+   "name": "B2"
   }
  ],
  "title": "「kingdom」",

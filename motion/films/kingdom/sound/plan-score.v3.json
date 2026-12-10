@@ -568,12 +568,19 @@
    ],
    "short": "S07",
    "pilot": "B",
-   "family": "등불 켠 집: 류트·비올라 다 감바·리코더·하프시코드(바로크 실내악)",
-   "role": "바깥의 수군거림(4 s)에서 문이 열리며 잔치가 되고, 돈주머니를 내놓는 기쁨을 음악이 먼저 터뜨린다 — 그림은 식탁, 음악은 바뀐 마음",
+   "family": "등불 켠 집: 비올라 다 감바·류트(느린 고음악, 춤 없음)",
+   "role": "바깥의 수군거림에서 문이 열리고, 마음이 바뀐 사람의 겸손하고 따뜻한 고백을 감바가 길게 노래한다 — 잔치의 흥겨움이 아니라 감동과 감사",
    "does": "수군거림 → 문 열림·등불 463.9 → 돈주머니 474–482 → 머묾",
-   "prompt": "Warm intimate evening in a lamplit house, Baroque-era chamber score: lute and viola da gamba over soft pizzicato, at first hushed and whispering like neighbours muttering in the street; at about 4 seconds a joyful lilting dance begins as the door opens and lamps come up, D major, about 92 BPM, recorder and harpsichord joining; at about 16 seconds fuller and generous as purses are pushed across a table and coins spill, bright and glad; at about 27 seconds settles onto a held glowing chord, no synths, no drums",
+   "prompt": "Intimate lamplit room at night, early-music chamber score, slow and earnest, never a dance: at first a hushed low viola da gamba with a few soft pizzicato notes, like neighbours whispering in the street; at about 4 seconds the door opens and a warm lute enters with slow open chords, rubato, about 60 BPM, D major with a gentle modal colour; at about 10 seconds the viola da gamba sings a long humble, tender melody over the lute, like a man whose heart has turned; at about 16 seconds, as purses are pushed across the table, a second gamba joins and the harmony warms and widens, moved and grateful rather than cheerful; at about 27 seconds it settles onto a held glowing chord. No percussion, no synths",
    "gen_len": 35,
-   "cost": 1050
+   "cost": 525,
+   "prev": {
+    "prompt": "Warm intimate evening in a lamplit house, Baroque-era chamber score: lute and viola da gamba over soft pizzicato, at first hushed and whispering like neighbours muttering in the street; at about 4 seconds a joyful lilting dance begins as the door opens and lamps come up, D major, about 92 BPM, recorder and harpsichord joining; at about 16 seconds fuller and generous as purses are pushed across a table and coins spill, bright and glad; at about 27 seconds settles onto a held glowing chord, no synths, no drums",
+    "family": "등불 켠 집: 류트·비올라 다 감바·리코더·하프시코드(바로크 실내악)",
+    "role": "바깥의 수군거림(4 s)에서 문이 열리며 잔치가 되고, 돈주머니를 내놓는 기쁨을 음악이 먼저 터뜨린다 — 그림은 식탁, 음악은 바뀐 마음",
+    "takes_moved": "takes-music-v3/B2v1-a·b.mp3",
+    "why": "#221 관리자 2026-12-10 「B2 삭개오 집 배경음악 너무 경쾌한 느낌이라서 어색해」"
+   }
   },
   {
    "takes": 2,
@@ -1646,12 +1653,16 @@
   "under_lufs": -22,
   "layer_lufs": -26,
   "window_lufs": {},
-  "cue_lufs": {},
+  "cue_lufs": {
+   "B1": -25.5,
+   "B2": -23.5
+  },
   "xfade_max": 2.5,
   "fout_alone": 1.5,
   "fin_alone": 0.3,
   "min_overlap": 1,
-  "note": "#203/#204 — 「그리스도」 상한(ceiling·contrast) 없앰. 음악은 해설 밑에 만들지 않고 장면대로, 해설이 들어오면 sound.mjs가 1.2–4.5 kHz만 비킨다"
+  "note": "#203/#204 — 「그리스도」 상한(ceiling·contrast) 없앰. 음악은 해설 밑에 만들지 않고 장면대로, 해설이 들어오면 sound.mjs가 1.2–4.5 kHz만 비킨다",
+  "cue_lufs_note": "B1 −25.5: 관리자 #218 2026-12-10 「삭개오 씬에 시장 소리가 커서 나래이션이 묻힌다」 — 해설 − 음악 3.9 dB → 약 7 · B2 −23.5: #221 새 B2가 해설보다 3.2 dB 아래뿐 → 약 4.7"
  },
  "picks": {
   "W5b": {
@@ -2761,25 +2772,26 @@
    }
   },
   "B2": {
-   "take": "a",
+   "take": "b",
    "manual": true,
+   "note": "#221 다시 만든 B2: a는 1.5초마다 같은 뜯기 박이 되풀이(춤처럼 들릴 수 있음), b는 고르게 이어지다 16–17 s(돈주머니)에서 넓어짐",
    "m": {
     "a": {
      "dur": 35,
-     "med": -27.2,
-     "tail": 4.5,
-     "head": -4.4,
-     "burst": 7.7,
+     "med": -32.9,
+     "tail": -8.1,
+     "head": -2,
+     "burst": 10.1,
      "give": null,
-     "score": -0.5,
+     "score": 0,
      "quietEnd": true
     },
     "b": {
      "dur": 35,
-     "med": -21.4,
-     "tail": 0.5,
+     "med": -30.1,
+     "tail": 1.2,
      "head": -3.8,
-     "burst": 4.6,
+     "burst": 5.8,
      "give": null,
      "score": -0.1,
      "quietEnd": true

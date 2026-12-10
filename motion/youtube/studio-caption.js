@@ -9,6 +9,9 @@
 // Two Studio screens (2026-11-16): the "언어" page (a row click opens a language dialog — Korean channel) and the plainer "동영상 자막"
 // page (international channel: no dialog; the captions cell shows an "추가" icon only on hover — a synthetic hover reveals it).
 // Both are handled; a language whose own track would sit beside an automatic one (en on the international film) goes by the API.
+// 2026-12-10 (theme song, 27 languages × 5 videos, ~10 s each): rows open through their language-name button, the format dialog's
+// '계속' has no id (found by text). The video's OWN language (ko) has no row — Studio's top '수동 업로드' did not land a track;
+// add it with `yt-api.mjs caption-file <id> <ko.vtt> ko` (400 units). Load with the block-wrapped loader in films/song/tasks/links.md.
 window.__osbCaption = async (L, path, { publish = true, force = false } = {}) => {
   const S = 'http://127.0.0.1:8765/', sleep = ms => new Promise(r => setTimeout(r, ms));
   const LABEL = { 'zh-Hans': '중국어(간체)', 'zh-Hant': '중국어(번체)', ja: '일본어', fr: '프랑스어', de: '독일어', ru: '러시아어', ar: '아랍어',
@@ -28,7 +31,8 @@ window.__osbCaption = async (L, path, { publish = true, force = false } = {}) =>
   const capDone = r => /개 게시됨/.test(txt(r)) || /게시됨/.test(txt(r.querySelector('ytgn-video-translation-cell-captions') || {}));
   const row = findRow();
   if (row && !force && capDone(row)) return { L, skipped: 'already has a published caption (automatic ones count too — { force: true })' };
-  if (row) row.click();
+  // 2026-12-10: a plain row click no longer opens the dialog — its language-name button does
+  if (row) (row.querySelector('button.language-display-name') || row).click();
   else {
     const add = byText('ytcp-button, button', '언어 추가'); if (!add) return { L, error: 'no "add language" button' };
     add.click(); await sleep(800);
@@ -55,7 +59,8 @@ window.__osbCaption = async (L, path, { publish = true, force = false } = {}) =>
   const up = await wait(() => [...document.querySelectorAll('button#choose-upload-file')].find(vis));
   if (!up) return { L, error: 'caption editor did not open' };
   up.click(); await sleep(800);
-  const cont = await wait(() => [...document.querySelectorAll('ytve-captions-editor-upload-dialog ytcp-button#confirm-button, ytcp-button#confirm-button.ytve-captions-editor-upload-dialog')].find(vis));
+  // 2026-12-10: the format dialog's buttons lost their ids — find '계속' by text too
+  const cont = await wait(() => [...document.querySelectorAll('ytve-captions-editor-upload-dialog ytcp-button#confirm-button, ytcp-button#confirm-button.ytve-captions-editor-upload-dialog')].find(vis) || [...document.querySelectorAll('ytve-captions-editor-upload-dialog ytcp-button')].find(e => vis(e) && txt(e) === '계속'));
   if (!cont) return { L, error: 'no format dialog' };
   window.__lastFileInput = null; cont.click();
   const inp = await wait(() => window.__lastFileInput, 5000); if (!inp) return { L, error: 'file chooser not captured' };
@@ -64,7 +69,8 @@ window.__osbCaption = async (L, path, { publish = true, force = false } = {}) =>
   inp.files = dt.files; inp.dispatchEvent(new Event('change', { bubbles: true }));
   await sleep(3500);
   if (!publish) return { L, loaded: true };
-  const pub = await wait(() => [...document.querySelectorAll('ytcp-button#publish-button.ytve-captions-editor-modal, ytve-captions-editor-modal ytcp-button#publish-button')].find(e => vis(e) && e.getAttribute('aria-disabled') !== 'true'));
+  const pub = await wait(() => [...document.querySelectorAll('ytcp-button#publish-button.ytve-captions-editor-modal, ytve-captions-editor-modal ytcp-button#publish-button')].find(e => vis(e) && e.getAttribute('aria-disabled') !== 'true')
+    || [...document.querySelectorAll('ytve-captions-editor-modal ytcp-button')].find(e => vis(e) && txt(e) === '게시' && e.getAttribute('aria-disabled') !== 'true'));
   if (!pub) return { L, error: 'no publish button' };
   pub.click();
   // published when the language row shows a published caption

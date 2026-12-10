@@ -69,7 +69,10 @@ export const GATES = {
     for (const k of vids(C)) { const r = rec(C, k); if (!r?.id) continue; const have = new Set(r.captions || []);
       const need = ['ko', ...ok].filter(c => !have.has(c)); if (need.length) f.push(`${k}: 자막 안 올림 ${need.join(' ')}`);
       const loc = new Set(r.localizations || []); const nl = [...ok].filter(c => !loc.has(c)); if (nl.length) f.push(`${k}: 번역 제목·설명 안 올림 ${nl.join(' ')} — sheet.mjs {film} api`);
-      if (have.size && !r.asr_off) f.push(`${k}: 자동 자막 안 지움 — yt-api.mjs asr-off`); }
+      if (have.size && !r.asr_off) f.push(`${k}: 자동 자막 안 지움 — yt-api.mjs asr-off`);
+      // YouTube makes the ASR track again after processing / going public (2026-12-10 1시간 반복에 한국어 자동 자막이 다시 생김, 관리자 "공정에 넣어줘")
+      // → a second pass the day after it is public; studio health flags it and queue.mjs writes asr_off.again (rules asr-off-all)
+      else if (have.size && !r.asr_off?.again) f.push(`${k}: 자동 자막 두 번째 확인 안 함 — 공개 다음 날 yt-api.mjs asr-off ${r.id} (uploaded.json asr_off.again)`); }
     return f; },
 };
 

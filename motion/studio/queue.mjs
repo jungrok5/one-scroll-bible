@@ -21,7 +21,8 @@ const DAY = 10000;
 // after a successful second auto-caption pass: uploaded.json <record>.asr_off.again = today for every record whose ids are all in it
 function recordAsrAgain(cmd) {
   const f = join(ROOT, 'motion', 'youtube', 'uploaded.json'), raw = readFileSync(f, 'utf8'), U = JSON.parse(raw), day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-  const recs = [...Object.values(U).filter(v => v && typeof v === 'object'), ...Object.values(U.global?.films || {})];
+  const recs = [...Object.values(U).filter(v => v && typeof v === 'object'), ...Object.values(U.global?.films || {}),
+    ...Object.values(U).flatMap(v => Array.isArray(v?.theme) ? v.theme : [])];   // theme songs too (2026-12-10)
   let n = 0; for (const r of recs) if (r.asr_off?.ids?.length && !r.asr_off.again && r.asr_off.ids.every(i => cmd.includes(i))) { r.asr_off.again = day; n++; }
   if (n) { writeFileSync(f, JSON.stringify(U, null, 1) + (raw.endsWith('\n') ? '\n' : '')); console.log(`  → uploaded.json asr_off.again = ${day} (${n})`); }
 }

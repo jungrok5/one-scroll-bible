@@ -1539,7 +1539,12 @@
      "my"
     ],
     "captions_at": "2026-12-10 (ko API caption-file, 나머지 27 스튜디오 studio-caption.js)",
-    "asr_off": "2026-12-10"
+    "asr_off": {
+     "at": "2026-12-10",
+     "ids": [
+      "TMJbAr0E1jE"
+     ]
+    }
    },
    {
     "id": "WZBy-s5uTnk",
@@ -1612,7 +1617,13 @@
      "my"
     ],
     "captions_at": "2026-12-10 (ko API caption-file, 나머지 27 스튜디오 studio-caption.js)",
-    "asr_off": "2026-12-10"
+    "asr_off": {
+     "at": "2026-12-10",
+     "ids": [
+      "WZBy-s5uTnk"
+     ],
+     "note": "2026-12-10 첫 번째 뒤 한국어 자동 자막이 다시 생김(관리자 발견) → 같은 날 다시 지움"
+    }
    },
    {
     "id": "eYlMn77IrNA",
@@ -1685,7 +1696,12 @@
      "my"
     ],
     "captions_at": "2026-12-10 (ko API caption-file, 나머지 27 스튜디오 studio-caption.js)",
-    "asr_off": "2026-12-10"
+    "asr_off": {
+     "at": "2026-12-10",
+     "ids": [
+      "eYlMn77IrNA"
+     ]
+    }
    },
    {
     "id": "lFSr_tgZ5eo",
@@ -1759,7 +1775,12 @@
      "my"
     ],
     "captions_at": "2026-12-10 (ko API caption-file, 나머지 27 스튜디오 studio-caption.js)",
-    "asr_off": "2026-12-10"
+    "asr_off": {
+     "at": "2026-12-10",
+     "ids": [
+      "lFSr_tgZ5eo"
+     ]
+    }
    },
    {
     "id": "ZWai5ALQVUo",
@@ -1833,7 +1854,12 @@
      "my"
     ],
     "captions_at": "2026-12-10 (ko API caption-file, 나머지 27 스튜디오 studio-caption.js)",
-    "asr_off": "2026-12-10"
+    "asr_off": {
+     "at": "2026-12-10",
+     "ids": [
+      "ZWai5ALQVUo"
+     ]
+    }
    }
   ],
   "theme_playlist": {

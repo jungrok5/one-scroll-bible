@@ -57,8 +57,13 @@ ${r.rows}줄`); if (r.problems.length) r.problems.forEach(w => problems.push({ c
   check('뒤따를 일 (자동 자막 두 번째)', () => {
     const U = J(join(M, 'youtube', 'uploaded.json')) || {}, p = [];
     const Q = J(join(HERE, 'queue.json')) || { jobs: [] }, queued = ids => Q.jobs.some(j => /asr-off/.test(j.cmd) && ids.every(i => j.cmd.includes(i)));
-    const look = (o, name) => { if (o?.asr_off?.at && !o.asr_off.again && o.asr_off.at < today && !queued(o.asr_off.ids)) p.push(`${name}: 자동 자막 두 번째가 ${o.asr_off.at} 다음 날부터 밀림 — ${name.startsWith('global') ? 'YT_AS=GLOBAL ' : ''}yt-api.mjs asr-off ${o.asr_off.ids.join(' ')}`); };
+    // due = the day after the later of the first pass and going public (a scheduled Short gets its ASR after it goes public)
+    const due = o => [o.asr_off.at, o.publish_at ? new Date(Date.parse(o.publish_at) + 9 * 3600e3).toISOString().slice(0, 10) : ''].sort().pop();
+    const look = (o, name) => { if (o?.asr_off?.at && !o.asr_off.again && due(o) < today && !queued(o.asr_off.ids)) p.push(`${name}: 자동 자막 두 번째가 ${o.asr_off.at} 다음 날부터 밀림 — ${name.startsWith('global') ? 'YT_AS=GLOBAL ' : ''}yt-api.mjs asr-off ${o.asr_off.ids.join(' ')}`); };
     for (const [k, v] of Object.entries(U)) if (v && typeof v === 'object' && k !== 'global') look(v, k);
+    // theme songs (uploaded.json <film>.theme[] — 「kingdom」 2026-12-10 관리자 "한국어 자동생성 자막은 삭제하도록 공정에 넣어줘. 지금 들어갔어":
+    // the 1-hour loop got a new Korean ASR track hours after the first pass)
+    for (const [k, v] of Object.entries(U)) if (Array.isArray(v?.theme)) for (const t of v.theme) look(t, `${k}.theme.${t.key}`);
     for (const [k, v] of Object.entries(U.global?.films || {})) look(v, 'global.films.' + k);
     return { problems: p }; });
 

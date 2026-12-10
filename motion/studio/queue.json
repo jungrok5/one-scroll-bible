@@ -1,6 +1,34 @@
 {
  "_about": "17시 큐 — node motion/studio/studio.mjs queue (queue.mjs 머리말)",
- "jobs": [],
+ "jobs": [
+  {
+   "n": 3,
+   "cmd": "node motion/youtube/yt-api.mjs asr-off TMJbAr0E1jE WZBy-s5uTnk eYlMn77IrNA",
+   "units": 300,
+   "why": "관리자 2026-12-10 \"한국어 자동생성 자막은 삭제하도록 공정에 넣어줘\" + rules asr-off-all(미리 허락) — 주제곡 공개 다음 날 두 번째",
+   "ch": "ko",
+   "after": "2026-12-11",
+   "added": "2026-12-10"
+  },
+  {
+   "n": 4,
+   "cmd": "node motion/youtube/yt-api.mjs asr-off lFSr_tgZ5eo",
+   "units": 100,
+   "why": "관리자 2026-12-10 \"한국어 자동생성 자막은 삭제하도록 공정에 넣어줘\" + rules asr-off-all(미리 허락) — 주제곡 공개 다음 날 두 번째",
+   "ch": "ko",
+   "after": "2026-12-12",
+   "added": "2026-12-10"
+  },
+  {
+   "n": 5,
+   "cmd": "node motion/youtube/yt-api.mjs asr-off ZWai5ALQVUo",
+   "units": 100,
+   "why": "관리자 2026-12-10 \"한국어 자동생성 자막은 삭제하도록 공정에 넣어줘\" + rules asr-off-all(미리 허락) — 주제곡 공개 다음 날 두 번째",
+   "ch": "ko",
+   "after": "2026-12-13",
+   "added": "2026-12-10"
+  }
+ ],
  "done": [
   {
    "n": 1,

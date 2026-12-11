@@ -38,6 +38,14 @@ export function beats(B) {
   T.crane = [n18, n18 + 6];                          // tilt up + crane up through the branches (6 s)
   T.few = [n18b[0] + .5, n18b[1] - .5];              // 「처음엔 갈릴리 어부 몇 사람」 — a few lamps at the fork
   T.all = [n18b[1] + .1, B.Q9 - .6];                 // 「지금은 온 세상에」 — the lamps run out to every branch
+  // the six moments of the first lamps (pickFirst) and how long each must stay in view: by default inside 「처음엔 …」 once the crane
+  // has settled; a cut that ends the shot sooner passes its own (B.fewSlots = [first, last], B.fewSeen = the cut) — 「kingdom」 #231
+  T.slots = B.fewSlots || [T.few[0] + 1.4, T.few[1] + .15];
+  if (B.fewSlots) T.few = [B.fewSlots[0] - .1, B.fewSlots[1] + .45];
+  T.seen = Math.min(T.all[0] + 1.4, B.fewSeen ?? Infinity);
+  // B.fewHold: each first lamp need only stay in view that long after it lights (not to the cut) — 「kingdom」 #231, where the camera
+  // is still craning up through the crown when they light and nothing stays in view to the cut
+  T.hold = B.fewHold || 0;
   T.dusk = [n18b[0] + 1.2, B.Q9 + .4];                     // the sun goes down behind the hills
   T.end = B.Q9 + .9;                                 // the dissolve to the tent ends
   return T;
@@ -55,7 +63,9 @@ export function actions(B) {
     A(T.dev[0], T.dev[1], 'light', 'the cloth gives way to the sunlit 3D world round the still-leather tree'),
     A(T.devS[0], T.devS[1], 'light', 'the develop runs up the trunk and out through every branch to the leaves: the shadow becomes the living tree'),
     A(T.crane[0], T.crane[1], 'act', 'the camera tilts up and cranes up through the branches (6 s)'),
-    A(T.few[0], T.few[1], 'light', 'a few small lamps light at the fork, one by one'),
+    // with B.fewSlots each of the six first lamps is its own action (a wick catching at its slot: lampOn's .45 s), for its own sound (#231)
+    ...(B.fewSlots ? Array.from({ length: 6 }, (_, i) => A(lerp(T.slots[0], T.slots[1], i / 5), lerp(T.slots[0], T.slots[1], i / 5) + .45, 'light', 'a small lamp on a branch catches and lights (first lamp ' + (i + 1) + ' of 6)'))
+      : [A(T.few[0], T.few[1], 'light', 'a few small lamps light at the fork, one by one')]),
     A(T.dusk[0], T.dusk[1], 'light', 'the sun goes down behind the hills'),
     A(T.all[0], T.all[1], 'light', 'the lamps run out to every branch, from the trunk outward, until the whole crown is lit'),
   ];
@@ -401,19 +411,23 @@ export async function build(W, H) {
     S.updateMatrixWorld(true);
     // the six moments: one by one over 「…갈릴리 어부 몇 사람이었습니다」 once the crane has settled (before it the camera is still
     // rising through the crown and nothing stays in view long enough to be found)
-    const slots = Array.from({ length: 6 }, (_, i) => lerp(T.few[0] + 1.4, T.few[1] + .15, i / 5)), tEnd = T.all[0] + 1.4, dt = .1;
-    const ts = []; for (let t = T.few[0] - .3; t <= tEnd + 1e-6; t += dt) ts.push(t);
+    const slots = Array.from({ length: 6 }, (_, i) => lerp(T.slots[0], T.slots[1], i / 5)), tEnd = T.seen, dt = .1;
+    const ts = []; for (let t = Math.min(T.few[0], T.slots[0] - 1) - .3; t <= tEnd + 1e-6; t += dt) ts.push(t);
     const st = LMP.map(l => ({ l, xy: [], ok: [] }));
     ts.forEach(t => { setPath(t);
       for (const s of st) { const q = s.l.p.clone().project(cam), d = s.l.p.distanceTo(cam.position), x = (q.x + 1) / 2 * W, y = (1 - q.y) / 2 * H;
-        s.xy.push([x, y, d]); s.ok.push(q.z < 1 && x > 90 && x < W - 150 && y > 150 && y < H * .6 && d > 2.2 && d < 32); } });
+        s.xy.push([x, y, d]); s.ok.push(q.z < 1 && x > 90 && x < W - 150 && y > 150 && y < H * .6 && d > 2.2 && d < (T.hold ? 60 : 32)); } });
     // rays only where the frame test passed
     ts.forEach((t, k) => { setPath(t); for (const s of st) if (s.ok[k]) { const b = blocked(s.l.p); if (b >= 99) s.ok[k] = false; else s.xy[k].push(b); } });
     for (const s of st) { let k = ts.length - 1; if (!s.ok[k]) { s.from = Infinity; continue; } while (k > 0 && s.ok[k - 1]) k--; s.from = ts[k];
       s.leaf = s.xy.slice(k).reduce((a, v) => a + (v[3] || 0), 0) / (ts.length - k); }
     const first = [], idx = t => Math.min(ts.length - 1, Math.max(0, Math.round((t - ts[0]) / dt)));
-    const pass = (lead, gap, leafMax) => slots.forEach((sl, i) => { if (first.some(f => f.slot === i)) return; const k = idx(sl), ke = ts.length - 1; let best = null, bs = Infinity;
-      for (const s of st) { if (s.from > sl - lead || first.some(f => f.l === s.l) || s.leaf > leafMax) continue;
+    // in view (and its mean leaf cover) over [a, b], or null
+    const seenOver = (s, a, b) => { let n = 0, lf = 0; for (let k = idx(a); k <= idx(b); k++) { if (!s.ok[k]) return null; lf += s.xy[k][3] || 0; n++; } return lf / Math.max(1, n); };
+    const pass = (lead, gap, leafMax) => slots.forEach((sl, i) => { if (first.some(f => f.slot === i)) return; const k = idx(sl), ke = T.hold ? idx(Math.min(sl + T.hold, tEnd)) : ts.length - 1; let best = null, bs = Infinity;
+      for (const s of st) { if (first.some(f => f.l === s.l)) continue;
+        if (T.hold) { const lf = seenOver(s, sl - lead, Math.min(sl + T.hold, tEnd)); if (lf == null || lf > leafMax) continue; s.leaf = lf; }
+        else if (s.from > sl - lead || s.leaf > leafMax) continue;
         const [x, y, d] = s.xy[k], [xe, ye] = s.xy[ke];
         if (!first.every(f => Math.hypot(f.xy[k][0] - x, f.xy[k][1] - y) > gap && Math.hypot(f.xy[ke][0] - xe, f.xy[ke][1] - ye) > gap * .8)) continue;
         const sc = Math.hypot(x - W / 2, y - H * .38) * .6 + d * 18 + s.leaf * 60; if (sc < bs) { bs = sc; best = s; } }

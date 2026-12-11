@@ -86,8 +86,8 @@ export function beats(B) {
 }
 
 // The two plays' actions for the sound sheet (motion/films/actions.mjs, SOUND.md 만드는 방법 1), in the block's clock (B = the page's
-// B4W). Every time from beats(B) as draw() reads it; the inline numbers are the draw's own: the fingertip's two taps at the peaks of
-// |sin 2πu| over tap (u .25 and .75), the seed's glow fading in over .6 s from handIn[0], the ox's jolt settling over .5 s after the
+// B4W). Every time from beats(B) as draw() reads it; the inline numbers are the draw's own: the fingertip's two taps land where
+// tapY = −16|sin 2πu| comes back to the soil (u .5 and 1 — u .25/.75 are the tip at its highest; #232 the sound was on the lift), the seed's glow fading in over .6 s from handIn[0], the ox's jolt settling over .5 s after the
 // catch (oxAt), the treasure's glint ss(q9in + .6, q9in + 1.8), the pinhole ss(cover[1] − .3, cover[1] + .3). The tree's growth, its
 // birds, the develop and the lamps are tree3d-mustard.js's (it draws them); the dissolves (in, iris, q9in) are scene joins.
 export function actions(B) {
@@ -99,8 +99,8 @@ export function actions(B) {
     A(T.handIn[0], T.handIn[0] + .6, 'light', 'the seed between finger and thumb glows gold'),
     A(T.handDown[0], T.handDown[1], 'act', 'the hand lowers to the soil'),
     A(T.release[0], T.release[1], 'act', 'the fingers open; the seed drops into the furrow'),
-    A(T.tap[0] + .25 * tp - .15, T.tap[0] + .25 * tp + .15, 'act', 'the fingertip presses the soil over the seed (tap 1)'),
-    A(T.tap[0] + .75 * tp - .15, T.tap[0] + .75 * tp + .15, 'act', 'the fingertip presses the soil again (tap 2)'),
+    A(T.tap[0] + .5 * tp - .15, T.tap[0] + .5 * tp + .15, 'act', 'the fingertip presses the soil over the seed (tap 1)'),
+    A(T.tap[1] - .15, T.tap[1] + .15, 'act', 'the fingertip presses the soil again (tap 2)'),
     A(T.push[0], T.push[1], 'act', 'the camera pushes in on the seed'),
     A(T.handOff[0], T.handOff[1], 'act', 'the hand lifts off the cloth'),
     A(T.seed[0], T.seed[1], 'act', 'the seed splits: a hooked shoot rises past the grass, two seed leaves open, the stem curves up'),

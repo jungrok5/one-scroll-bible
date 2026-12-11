@@ -77,6 +77,7 @@ if (cmd === 'check' || cmd === 'run') {
     if (s.id === 'picture' && a[1] === 'motion/films/sound.mjs' && a[3] === 'h') { const h = h0;   // stamp both renders before the shot sheet reads the stamp
       for (const o of ['v', 'h']) if (existsSync(join(FILMS, '..', 'out', `${film}-${o}-narr.mp4`))) { writeFileSync(join(FILMS, '..', 'out', `${film}-${o}-narr.mp4.src.json`), JSON.stringify({ hash: h, v: 2, at: new Date().toISOString() }) + '\n');
         spawnSync(process.execPath, ['motion/films/pipeline/look-sheets.mjs', film, '--ori', o], { stdio: 'inherit' }); } } }
+  if (h0 && srcHash(ctx(film), { v: 2 }) !== h0) console.error('⚠ 렌더하는 동안 그림 코드·원고·목소리 시각이 바뀌었다 — 이 렌더에는 시작 때 코드만 들어 있다. 바뀐 구간만 rerender.mjs로 다시(렌더 중에는 영상 폴더·공용 그림 코드를 고치지 않는다)');
   const r = stageStatus(ctx(film), s);
   for (const [g, x] of r.results) { console.log(`${x.ok ? '✓' : '✗'} ${g}`); for (const w of x.why) console.log('   - ' + w); if (x.info) console.log('   ' + JSON.stringify(x.info)); }
   console.log(r.done ? '단계 통과' : r.ok ? `검사 통과 · 승인 대기: ${s.approve}` : '단계 미통과');

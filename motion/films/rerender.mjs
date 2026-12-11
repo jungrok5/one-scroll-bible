@@ -66,6 +66,9 @@ const parts = [];
 for (const [a, b] of R) { render('--from', String(a), '--to', String(b)); const p = join(OUT, `${film}-${ori}-part-${a}-${b}.mp4`); renameSync(join(OUT, `film-${ori}.mp4`), p); parts.push([a, b, p]); }
 // 3. splice by stream copy: old GOPs before, the new part, old GOPs after …
 const list = join(OUT, `${film}-${ori}-splice.txt`), q = f => `file '${f.replace(/\\/g, '/')}'`, L = []; let t = 0;
+// (2026-12-11: cutting a quarter frame inside off-grid keys (844.6667) made concat drop the key — every later old part came 1–3 frames
+// early in 「kingdom」 h, frame count unchanged. Reverted: off-grid keys end in the squashed-frame refusal below, and the result is
+// compared with the old render outside the ranges before anything is replaced.)
 for (const [a, b, p] of parts) { if (a > t) L.push(q(base), `inpoint ${t}`, `outpoint ${a}`); L.push(q(p)); t = b; }
 if (t < Math.min(dur, DUR) - .01) L.push(q(base), `inpoint ${t}`);
 writeFileSync(list, L.join('\n') + '\n');
@@ -76,9 +79,13 @@ const n = parseInt(probe(tmp, ['-select_streams', 'v:0', '-count_packets', '-sho
 const pts = probe(tmp, ['-select_streams', 'v:0', '-show_entries', 'packet=pts_time']).split(/[\s,]+/).filter(Boolean).map(Number).sort((p, q) => p - q);
 const squashed = pts.filter((t, i) => i && t - pts[i - 1] < .5 / FPS).length;
 if (squashed) { console.error(`✗ splice has ${squashed} squashed frames (first near ${pts.find((t, i) => i && t - pts[i - 1] < .5 / FPS)} s) — not replacing anything`); process.exit(1); }
+// outside the ranges the spliced master must show the very frames of the old render (a shifted or dropped key moves everything after it)
+{ let off = 0; for (const tt of at) { const [m] = worst(grey(tmp, tt), grey(base, tt)); if (m > 2) { console.error(`  ✗ ${tt}s: the spliced master differs from the old render (${m.toFixed(1)})`); off++; } }
+  if (off) { console.error(`✗ splice shifted the old parts (${off}/${at.length}) — not replacing anything: render whole (film.mjs run ${film} picture)`); rmSync(tmp, { force: true }); process.exit(1); } }
 if (!Number.isFinite(n) || Math.abs(n - want) > 1) { console.error(`✗ splice has ${n} frames, the film ${want} — not replacing anything`); process.exit(1); }
 renameSync(tmp, master); rmSync(list); parts.forEach(([, , p]) => rmSync(p));
 // 4. sound back on, and the stamp
 const s = spawnSync(process.execPath, [join(HERE, 'sound.mjs'), film, ori], { stdio: 'inherit' }); if (s.status) process.exit(s.status);
 writeFileSync(base + '.src.json', JSON.stringify({ hash: h0, v: 2, at: new Date().toISOString(), spliced: R, checked: at }) + '\n');
+if (srcHash(ctx(film), { v: 2 }) !== h0) console.error(`⚠ the picture code changed WHILE this ran — the render has the code from the start, the gate will call it stale: name the edited range(s) and run rerender again (never edit film code during a render)`);
 console.log(`✓ ${base} — ${R.length} range(s) re-rendered, ${n} frames; next: frame-sheets.py ${film}${ori === 'h' ? ' --ori h' : ''} · upload-copy.mjs ${film} ${ori}`);

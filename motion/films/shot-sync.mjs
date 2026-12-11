@@ -4,7 +4,8 @@
 // words slide apart and the film has to be re-cut by hand and rendered again. Films with an edit table (CLIPS, 「kingdom」 on):
 //   fixed   — a film-side anchor that does not move when every line moves: the page is opened, all line times are shifted by +1 s
 //             and CLIPS is rebuilt; an anchor that stays put is a literal second, not A('<line>', ±s). (0 and DURATION are allowed.)
-//   claimed — the lines a clip's own comment names ("// N01 N03: …"; "old N07" = an older script's line, skipped) must be on screen in
+//   claimed — the lines a clip's own comment names before its colon ("// N01 N03: …"; "old N07" = an older script's line, skipped;
+//             a "// #233 …" part is a feedback note, not a claim) must be on screen in
 //             that clip: the line's span (its start → the next line) overlaps the clip by ≥ min(1 s, half the line) — a shot may start
 //             a beat into its line (N43 → the rewind at +0.9 s); a line that slid out of its shot does not overlap.
 //   gaps    — every spoken line starts inside some clip.
@@ -36,8 +37,10 @@ const done = r => { writeFileSync(outFile, JSON.stringify({ ...r, hash: h0, v: 2
 const m = html.match(/\n\s*CLIPS = \[\n([\s\S]*?)\n\s*\];/);
 if (!m) done({ ok: true, skip: 'CLIPS 편집표가 없는 영상 — 해당 없음', fixed: [], claimed: [], gaps: [] });
 const entries = m[1].split('\n').filter(s => /^\s*(S1\(|id\(|\[)/.test(s)).map(s => {
-  const c = s.indexOf('//') > -1 ? s.slice(s.indexOf('//') + 2) : '';
-  const ids = [...c.matchAll(/(old\s+)?\b([A-Z]{1,2}\d{1,3}[a-z]?)\b/g)].filter(x => !x[1]).map(x => x[2]);
+  // claims = the ids before the first ':' of each '//' part; a part that starts with '#' is a feedback note (2026-12-11: a note
+  // "#233 A2: … N29 …" made N29 a claim of the wrong shot and failed the gate) — explanations after the colon may name any line
+  const ids = s.indexOf('//') < 0 ? [] : s.slice(s.indexOf('//') + 2).split('//').map(x => x.trim()).filter(x => !x.startsWith('#'))
+    .flatMap(x => [...x.split(':')[0].matchAll(/(old\s+)?\b([A-Z]{1,2}\d{1,3}[a-z]?)\b/g)].filter(m => !m[1]).map(m => m[2]));
   return { blk: (s.match(/['"]([A-Z0-9]+)['"]/) || [])[1], ids }; });
 
 // ---------------------------------------------------------------- the running page: anchors now, and with every line +1 s

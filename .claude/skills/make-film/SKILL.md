@@ -35,6 +35,11 @@ Talk to the maintainer in Korean. Never publish, make public, merge to main or d
    and `process_changes`. No folder yet → stage 1: `topic.mjs evidence` / `list` (topics live in `pipeline/topics.json`).
 2. Read README 1–3절 and 8–9절 before writing or changing script text; 7절 before drawing.
 3. If `artifact_url` is set, `Artifact read` it once (a publish to it from a new session is refused otherwise).
+4. Long commands run in the background, never in the foreground: `film.mjs status`/`check` on a long film take over 2 min (they
+   hash and probe the renders), `film.mjs run <film> picture` about 3 h, `rerender.mjs` tens of minutes. While a render runs, do
+   not edit the film's picture code, script.json, shared picture code or voice timing (rules `no-edits-during-render`) — list the
+   fixes and make them after; tools, rules and docs may change. When `rerender.mjs` refuses a splice, render whole — don't tune
+   the splice (rules `splice-identity`).
 
 ## 1 · Script and style (stage 2)
 - `script.json` (format: README 3절; ids are translation keys — never reuse an id for a different line).

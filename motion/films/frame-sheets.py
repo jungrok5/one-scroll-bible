@@ -29,6 +29,10 @@ end = min(dur, float(t_to)) if t_to else dur
 # wrote into frames/<film>/ and wiped the main film's anomaly sheets there (「kingdom」 part-4a pilot).
 out_opt = opt('--out')
 dest = out_opt or os.path.join(OUT, 'frames', (os.path.splitext(os.path.basename(video))[0] if video else film + ('-h' if ori == 'h' else '')))
+# a close-up sheet (--from/--to, or --every other than 0.5) without --out goes to its own folder: written into the main folder it wiped
+# the film's anomaly sheets and manifest (the checkers of 2026-12-12 had to remember --out to avoid it)
+if not out_opt and not video and (opt('--from') or t_to or every != 0.5):
+    dest = os.path.join(OUT, 'frames', f"{film}{'-h' if ori == 'h' else ''}-{t_from:g}-{(t_to or 'end')}-{every:g}")
 os.makedirs(dest, exist_ok=True)
 for f in os.listdir(dest):
     if f.startswith('sheet-') or f.startswith('_f'): os.remove(os.path.join(dest, f))

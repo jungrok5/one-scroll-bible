@@ -886,8 +886,9 @@ export async function build(W, H) {
       const z = S1Z(222) - dist, x = KH.position.x + lerp(3, .5, u) + 1.6 * Math.sin(u * 3.1), y = lerp(1.7, 4.6, ss(.7, 1, u)) + .08 * Math.sin(t * 1.7);
       const pos = V(x, y, z), look = V(KH.position.x, lerp(1.2, KH.position.y + 2.5, ss(.55, 1, u)), z - 120);
       setCam(pos, look, -.035 * Math.sin(u * 3.1 + .5)); D.focus = 14; D.aperture = 0; D.maxCoc = 10; Lk.exposure = 1.05;   // #233: less blur on the boats close by (they melted into pale ghosts)
-      // the boats rock and drift a little; the fishermen haul at their nets
-      for (const bt of FB) { const U = bt.userData; bt.position.set(U.x0 + .3 * Math.sin(t * .2 + U.ph), -.46 + .03 * Math.sin(t * 1.2 + U.ph), U.z0); U.wl.visible = true; U.wl.position.set(bt.position.x, .012, bt.position.z); U.wl.rotation.y = U.ry + .03 * Math.sin(t * .3 + U.ph); wakeU.uT.value = t; bt.rotation.set(.02 * Math.sin(t * .9 + U.ph), U.ry + .03 * Math.sin(t * .3 + U.ph), .035 * Math.sin(t * 1.1 + U.ph));
+      // the boats rock and drift a little; the fishermen haul at their nets. -.12, not -.46 (frame check 2026-12-12, 1.6–2.8 s): sunk
+      // to -.46 the gunwale (hull top ≈ +.21) sat a quarter metre under the surface, so the lake's sheen lay over the hull — a see-through boat
+      for (const bt of FB) { const U = bt.userData; bt.position.set(U.x0 + .3 * Math.sin(t * .2 + U.ph), -.12 + .03 * Math.sin(t * 1.2 + U.ph), U.z0); U.wl.visible = true; U.wl.position.set(bt.position.x, .012, bt.position.z); U.wl.rotation.y = U.ry + .03 * Math.sin(t * .3 + U.ph); wakeU.uT.value = t; bt.rotation.set(.02 * Math.sin(t * .9 + U.ph), U.ry + .03 * Math.sin(t * .3 + U.ph), .035 * Math.sin(t * 1.1 + U.ph));
         const f = bt.children.find(o => o.userData && o.userData.fisher), s = f.userData.s, h = .5 + .5 * Math.sin(t * 1.4 + U.ph);
         P.pose(f, { breath: P.breath(t, U.ph), lean: -.18 - .12 * h, twist: .1 * Math.sin(t * .7 + U.ph), head: [-.25, 0], hands: [V(-.15 * s, (.42 + .1 * h) * s, -.44 * s), V(.15 * s, (.42 + .1 * h) * s, -.44 * s)] }); }
       for (const bd of birds) { const U = bd.userData; bd.visible = true; const tl = (S1Z(222) - (U.z + 16)) / v0 + U.dl * .5, tau = Math.max(0, t - tl);

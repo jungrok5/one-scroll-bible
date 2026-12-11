@@ -321,7 +321,12 @@ export async function build(W, H) {
       // the many: cut one by one behind him, along the path and down the road, each walking up after him
       const N = 22;
       for (let i = 0; i < N; i++) { const t0 = T.many[0] + i * (T.many[1] - T.many[0]) / N; if (t < t0) continue;
-        const k = ss(t0, t0 + .7, t), ui = u - (i + 1) * .046 - .018 * Math.sin(i * 2.3) - .008 * i * hash(i + 11);   // irregular spacing
+        const di = (i + 1) * .046 + .018 * Math.sin(i * 2.3) + .008 * i * hash(i + 11), ui = u - di;   // irregular spacing
+        // frame check 2026-12-12 (376.6–378.3 s, still): one that starts below the frame was still mid cut-in (pale grey, see-through)
+        // when it walked into view — a figure that enters by the frame's edge comes in whole and black; only one that starts in view is cut in
+        const off = (() => { const u0 = .08 + .82 * (1 - Math.pow(1 - clamp((t0 - T.man[0]) / (T.end - T.man[0])), 1.6)), ui0 = u0 - di; if (ui0 > .02) return false;
+          const y0 = FOOT + (.02 - ui0) * 2400; return y0 - hillH(FOOT) * (1 + (y0 - FOOT) / 500) * 1.15 > 1960; })();
+        const k = off ? 1 : ss(t0, t0 + .4, t);   // the cut-in halved (2026-12-12: the bare outline read as a ghost)
         let fx, fy, fh, fdir = 1;
         if (ui > .02) { [fx, fy] = pathAt(ui); fh = hillH(fy) * (.9 + .12 * hash(i + 3)); }
         else { const yy = FOOT + (.02 - ui) * 2400; fy = yy; fx = roadX(yy) + (hash(i) - .5) * roadW(yy) * .35; fh = hillH(FOOT) * (1 + (yy - FOOT) / 500); }
@@ -331,7 +336,7 @@ export async function build(W, H) {
         const phi = ((t - t0) / (1.4 + hash(i) * .4) + hash(i + 5)) % 1;
         // #233 (frame check 376.5 s): fading in whole they stood half-transparent on the road like ghosts — now cut like the man: the paper
         // halo first, then the black (the woodcut's own way of making a figure)
-        drawFig(ctx, { x: fx, y: fy, h: fh, view: 'back', ph: phi, swing: .5, seed: 40 + i }, z, ss(t0 + .3, t0 + .75, t) * .96 * edge, k * edge);
+        drawFig(ctx, { x: fx, y: fy, h: fh, view: 'back', ph: phi, swing: .5, seed: 40 + i }, z, (off ? 1 : ss(t0 + .1, t0 + .45, t)) * .96 * edge, k * edge);
       }
     }
   }

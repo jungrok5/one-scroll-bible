@@ -16,7 +16,10 @@ import { fileURLToPath } from 'node:url';
 import { ctx, srcHash } from './pipeline/stages.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url)), OUT = join(HERE, '..', 'out'), MOT = join(HERE, '..'), args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i > -1 ? args.splice(i, 2)[1] : d; };
-const NCHK = +opt('check', 8), DRY = args.includes('--dry'), [film, ori, spec] = args.filter(a => !a.startsWith('--'));
+// ranges may come comma- or space-separated (2026-12-11: "0-12 338-380 846-851" rendered only 0–12, dropped the rest silently and
+// stamped the master as current — the fixes in the dropped ranges were missing under a 'current' stamp)
+const NCHK = +opt('check', 8), DRY = args.includes('--dry'), [film, ori, ...rest] = args.filter(a => !a.startsWith('--')), spec = rest.join(',');
+if (rest.some(r => !/^[\d.]+-[\d.]+(,[\d.]+-[\d.]+)*$/.test(r))) { console.error(`✗ 구간은 <초>-<초> 형식: ${rest.join(' ')}`); process.exit(2); }
 if (!film || !/^[hv]$/.test(ori || '') || !spec) { console.error('usage: rerender.mjs <film> <h|v> <from-to>[,<from-to>…] [--check 8] [--dry]'); process.exit(2); }
 const GOP = 2, FPS = 30, TOL = 6;   // TOL: max mean |difference| of an 8×8 block (0–255), fresh still vs the encoded render. Calibrated 2026-12-07 on 「kingdom」 v, code unchanged since the render: 8 frames 0.8–2.1 → 6 ≈ 3× the noise
 const base = join(OUT, `${film}-${ori}-narr.mp4`), page = `films/${film}/film.html`;

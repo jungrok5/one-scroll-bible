@@ -125,7 +125,10 @@ if (stills) {
 const t0 = +opt('from', 0), t1 = Math.min(DUR, +opt('to', DUR));
 const total = Math.round((t1 - t0) * fps);
 console.log(`${ori}: ${W}×${H}, ${(t1 - t0).toFixed(1)}s, ${total} frames, ${workers} workers`);
-const per = Math.ceil(total / workers);
+// worker segments start on the 2-second keyframe grid (whole GOPs of 2 × fps frames): each segment's keyframes count from its own
+// first frame, so a boundary off the grid put every later key off it (「kingdom」 2026-12-11: keys at 337.667 … — rerender.mjs could not
+// splice there and refused, squashed frames). With whole-GOP segments every key of a full render sits on the grid.
+const GOPF = 2 * fps, per = Math.ceil(total / workers / GOPF) * GOPF;
 let done = 0;
 const segs = await Promise.all(Array.from({ length: workers }, async (_, w) => {
   const a = w * per, b = Math.min(total, a + per); if (a >= b) return null;

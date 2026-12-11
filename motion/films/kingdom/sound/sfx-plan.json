@@ -663,7 +663,7 @@
     "off": 2,
     "len": 1.5
    },
-   "fit": 8.6
+   "fit": 8.2
   },
   {
    "t": 286.62,
@@ -920,7 +920,7 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": -1.8,
+   "fit": -8,
    "ko": "장면 전환 휙"
   },
   {
@@ -936,7 +936,7 @@
    "ko": "장면 전환 휙"
   },
   {
-   "t": 390.17,
+   "t": 388.79,
    "len": 1.3,
    "kind": "act",
    "p": "n",
@@ -948,19 +948,10 @@
      "prompt": "A leather shadow-puppet hand moving down onto a stretched cloth screen and lifting off it again: a soft leather creak and a light papery touch on cloth, close and quiet"
     }
    },
-   "fit": -0.5
+   "fit": 9.1
   },
   {
-   "t": 391.09,
-   "len": 1.15,
-   "kind": "gold",
-   "p": "m",
-   "what": "gold word 「겨자씨 한 알」 of Q7",
-   "fit": 10.7,
-   "ko": "금빛 글자 반짝임"
-  },
-  {
-   "t": 392.32,
+   "t": 390.94,
    "len": 0.3,
    "kind": "act",
    "p": "m",
@@ -976,7 +967,16 @@
    "fit": 12
   },
   {
-   "t": 395,
+   "t": 391.09,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「겨자씨 한 알」 of Q7",
+   "fit": 8.1,
+   "ko": "금빛 글자 반짝임"
+  },
+  {
+   "t": 392.3,
    "len": 1.1,
    "kind": "act",
    "p": "n",
@@ -988,11 +988,11 @@
      "prompt": "A leather shadow-puppet hand moving down onto a stretched cloth screen and lifting off it again: a soft leather creak and a light papery touch on cloth, close and quiet"
     }
    },
-   "fit": 11.4
+   "fit": 8.5
   },
   {
-   "t": 397.22,
-   "len": 2.02,
+   "t": 394.43,
+   "len": 1.92,
    "kind": "act",
    "p": "m",
    "what": "tree3d-mustard: the leather tree grows out of the seedling, branching out to fill the cloth (slow start, fastest in the middle)",
@@ -1006,8 +1006,8 @@
    "fit": 12
   },
   {
-   "t": 399.24,
-   "len": 2.46,
+   "t": 396.35,
+   "len": 2.35,
    "kind": "act",
    "p": "n",
    "what": "tree3d-mustard: shadow birds fly in and settle in its branches (wingbeats)",
@@ -1021,7 +1021,7 @@
    "fit": 12
   },
   {
-   "t": 402.45,
+   "t": 399.45,
    "len": 0.6,
    "kind": "light",
    "p": "m",
@@ -1033,7 +1033,7 @@
      "prompt": "A painted cloth screen falling away to open sunlit air: a soft fabric slide, then a warm airy opening with faint birds far off"
     }
    },
-   "fit": 1.9
+   "fit": 7.6
   },
   {
    "t": 405.3,

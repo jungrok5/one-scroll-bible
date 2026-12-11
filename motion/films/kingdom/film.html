@@ -486,7 +486,11 @@ async function setup() {
   B3B = OB(['N14', 'L5', 'Q5', 'N14b']); B3B.END = 317.1; B3B.pc = oldPC(288.3, 317.1);
   // part 4a re-fit (W4): C3 → C12, N16 → N130, the iris into the tent 2.6 s after N130, Q7 on Q7, Q8 (the growth) on N131, N18 (the
   // develop) 3 s before N20 — the hand, the seed and the tree keep their own move lengths, only the starts follow the lines
-  W4 = warpOld([[317.1, cur('C12')], [320.6, cur('N130')], [326.5, cur('N130') + 2.6], [333.0, cur('Q7')], [340.1, cur('N131')], [352.2, cur('N20') - 3.0]]);
+  // #228 (관리자 2026-12-11 「2d 나무가 3d 되는 거 … 지금 다 짤렸네, 3d인 걸 인식하게 처음처럼」): the develop was 3 s before N20, so the
+  // 6 s crane and the fork lamps were cut at half. Now the iris and the hand run a little sooner (the seed is pressed in under Q7 itself),
+  // the growth and the birds keep their length, the develop comes 6 s before N20 and the 3D part (old 352.2–360.3: develop, crane, the
+  // few lamps of 「갈릴리 어부 몇 사람」) plays at 1.35× to N20. Music K10a moved 3.1 s earlier with it (plan-score.v4 K10a.at)
+  W4 = warpOld([[317.1, cur('C12')], [320.6, cur('N130')], [326.5, cur('N130') + 1.9], [333.0, cur('Q7') - .9], [340.1, cur('N131') - 2.7], [352.2, cur('N20') - 6.0], [360.3, cur('N20')]]);
   B4W = WB(W4, ['C3', 'N16', 'N17', 'Q7', 'Q8', 'N18', 'N18b', 'Q9', 'N19', 'N20']); B4W.pc = wPC(W4, B4W.C3, B4W.N20);
   SC4W = [[B4W.C3, B4W.N17 + .8, 'wall'], [B4W.N17, B4W.N18, 'tent'], [B4W.N18, B4W.N18 + 1.5, 'develop'], [B4W.N18 + 1.5, B4W.Q9, 'tree'], [B4W.Q9, B4W.N20 + 30, 'tent']];
   B5 = OB(['N20', 'N20b', 'L6', 'Q10', 'N21', 'N21b', 'C4', 'N22', 'N22c', 'L7a', 'Q10a', 'N22d', 'Q11', 'N22e']); B5.END = 482.8; B5.pc = oldPC(390.7, 482.8);

@@ -217,22 +217,22 @@
    "file": "motion/films/kingdom/sound/takes-music-v4/K09-a.mp3",
    "at": 337.6,
    "off": 0,
-   "len": 41.9,
+   "len": 38.9,
    "fin": 1.3,
    "fout": 2.5,
-   "db": -6.2,
+   "db": -6.1,
    "part": 3,
    "src": "take a"
   },
   {
    "id": "K10a",
    "file": "motion/films/kingdom/sound/takes-music-v4/K10a-b.mp3",
-   "at": 376.9,
+   "at": 373.8,
    "off": 0,
-   "len": 29.1,
+   "len": 32.2,
    "fin": 2.5,
    "fout": 1.2,
-   "db": 3.7,
+   "db": 3.9,
    "part": 4,
    "src": "take b",
    "intro_s": 4.5
@@ -1193,7 +1193,7 @@
    "len": 1.5,
    "fin": 0.03,
    "fout": 0.5,
-   "db": 20.6,
+   "db": 20.2,
    "what": "mountain-dore: the crossing lines are cut into the deep shadows (finer, quicker "
   },
   {
@@ -1393,7 +1393,7 @@
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -21.1,
+   "db": -27.3,
    "what": "WOOD → P4A cut",
    "ko": "장면 전환 휙"
   },
@@ -1411,28 +1411,17 @@
   {
    "id": "X065",
    "file": "motion/films/kingdom/sound/audio/A03.mp3",
-   "at": 390.12,
+   "at": 388.74,
    "len": 1.5,
    "fin": 0.03,
    "fout": 0.5,
-   "db": -4.9,
+   "db": 4.7,
    "what": "puppet-tent: the hand lowers to the soil"
   },
   {
    "id": "X066",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 391.04,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -1.9,
-   "what": "gold word 「겨자씨 한 알」 of Q7",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
-   "id": "X067",
    "file": "motion/films/kingdom/sound/audio/H01.mp3",
-   "at": 392.27,
+   "at": 390.89,
    "len": 0.8,
    "fin": 0.03,
    "fout": 0.26666666666666666,
@@ -1441,19 +1430,30 @@
    "what": "puppet-tent: the fingertip presses the soil over the seed (tap 1)"
   },
   {
+   "id": "X067",
+   "file": "motion/films/messiah/sound/audio/E3.mp3",
+   "at": 391.04,
+   "len": 1.95,
+   "fin": 0.03,
+   "fout": 0.6,
+   "db": -4.5,
+   "what": "gold word 「겨자씨 한 알」 of Q7",
+   "ko": "금빛 글자 반짝임"
+  },
+  {
    "id": "X068",
    "file": "motion/films/kingdom/sound/audio/A03.mp3",
-   "at": 394.95,
+   "at": 392.25,
    "len": 1.5,
    "fin": 0.03,
    "fout": 0.5,
-   "db": 7,
+   "db": 4.1,
    "what": "puppet-tent: the hand lifts off the cloth"
   },
   {
    "id": "X069",
    "file": "motion/films/kingdom/sound/audio/N09.mp3",
-   "at": 397.17,
+   "at": 394.38,
    "len": 2.5,
    "fin": 0.03,
    "fout": 0.6,
@@ -1463,7 +1463,7 @@
   {
    "id": "X070",
    "file": "motion/films/kingdom/sound/audio/N10.mp3",
-   "at": 399.19,
+   "at": 396.3,
    "len": 2.5,
    "fin": 0.03,
    "fout": 0.6,
@@ -1474,11 +1474,11 @@
   {
    "id": "X071",
    "file": "motion/films/kingdom/sound/audio/F04.mp3",
-   "at": 402.4,
+   "at": 399.4,
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
-   "db": -6.3,
+   "db": -0.6,
    "what": "tree3d-mustard: the cloth gives way to the sunlit 3D world round the still-leath"
   },
   {

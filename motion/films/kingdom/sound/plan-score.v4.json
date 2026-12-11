@@ -560,7 +560,7 @@
   {
    "id": "K09",
    "at": 337.6,
-   "len": 41.9,
+   "len": 38.9,
    "part": 3,
    "scenes": [
     12
@@ -586,12 +586,13 @@
    "v3": {
     "family": "허디거디 드론 + 콘트라베이스 + 피치카토 첼로 걸음(첫 영상 목판 언어)",
     "prompt": "A black-and-white woodcut being carved: a hurdy-gurdy drone and low bowed contrabass, slow pizzicato cellos like footsteps on a path cut into wood, 58 BPM, D Phrygian, sparse and grave. At about 6 seconds a short, proud horn call flickers and is gone. At about 19 seconds the footsteps stop and one deep, humble chord is held — low strings on an open fifth, with a soft viola falling a minor third onto it — completely still for about 11 seconds. At about 31 seconds the footsteps resume and one instrument after another joins, like a long line of shadows following, building slowly but never loud. It resolves gravely at about 40 seconds. No drums, no synths."
-   }
+   },
+   "owner_change": "#228: K10a가 3.1 s 앞당겨져 2.5 s 겹치게 끝을 당김(379.5 → 376.5)"
   },
   {
    "id": "K10a",
-   "at": 376.9,
-   "len": 29.1,
+   "at": 373.8,
+   "len": 32.2,
    "part": 4,
    "scenes": [
     13
@@ -610,7 +611,8 @@
    "v3": {
     "family": "대나무 피리 + 작은 징 → 뜯는 쟁·두 줄 활 깽깽이(첫 영상 그림자극 언어)",
     "prompt": "A candle-lit shadow-puppet theatre inside a tent. The first 4 seconds are only a soft low drone. Then a small shadow-theatre ensemble: a breathy bamboo flute and a small hand gong. At about 10 seconds a single soft note on the flute, like one tiny seed glowing. At about 18 seconds the line branches into two, then three — a plucked zither and a bowed two-string fiddle open outward like the branches of a growing tree, widening rather than getting louder; pentatonic on D, unmetred and gentle. It ends on an open chord at about 28 seconds. No drums, no synths."
-   }
+   },
+   "owner_change": "#228 2026-12-11: 나무 3D 전환을 3 s 앞당겨(399.3) 곡도 3.1 s 앞으로 — 씨앗 음 383.8·나무 퍼짐 392.8·새 트릴 395.8·활짝 399.3"
   },
   {
    "id": "K10b",
@@ -2236,22 +2238,22 @@
    "m": {
     "a": {
      "dur": 46,
-     "med": -22,
-     "tail": 1.7,
+     "med": -22.1,
+     "tail": 0.2,
      "head": 0.3,
      "burst": 6.1,
-     "give": 0.8,
-     "score": -1,
+     "give": 0.9,
+     "score": -0.9,
      "quietEnd": false
     },
     "b": {
      "dur": 46,
      "med": -20.6,
-     "tail": 0.1,
+     "tail": -1.7,
      "head": 1.3,
      "burst": 7.8,
      "give": 1.1,
-     "score": -1.1,
+     "score": -1.3,
      "quietEnd": false
     }
    }
@@ -2262,22 +2264,22 @@
    "m": {
     "a": {
      "dur": 33,
-     "med": -27,
-     "tail": -13.8,
-     "head": 5.6,
-     "burst": 8.2,
+     "med": -28.6,
+     "tail": -26.7,
+     "head": 7.2,
+     "burst": 9.7,
      "give": null,
-     "score": -5,
+     "score": -32.1,
      "quietEnd": false
     },
     "b": {
      "dur": 33,
-     "med": -40,
-     "tail": 10.5,
-     "head": 16.2,
-     "burst": 16.8,
+     "med": -41.5,
+     "tail": -6.6,
+     "head": 17.7,
+     "burst": 18.3,
      "give": null,
-     "score": -1.1,
+     "score": -0.7,
      "quietEnd": false
     }
    }

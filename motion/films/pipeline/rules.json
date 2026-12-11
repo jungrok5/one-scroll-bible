@@ -994,6 +994,24 @@
    "source": "2026-12-11 「kingdom」 #233 A3 — 길 판화 제자들 후광, 갈릴리 배의 그물, 무덤 문이 전환 중 남음"
   },
   {
+   "id": "notes-own-line",
+   "stages": [
+    "picture"
+   ],
+   "rule": "그림 코드에 메모(피드백 번호·이유)를 달 때는 그 줄 위에 따로 한 줄로 쓴다. 긴 코드 줄 가운데에 // 메모를 끼우면 그 뒤 코드가 주석이 되어 페이지가 안 뜬다. render.mjs는 페이지 오류를 만나면 바로 멈추고 오류를 보여 준다(예전에는 3분 기다린 뒤 'Timeout'만 냈다).",
+   "gate": "render.mjs (page error → 즉시 중단)",
+   "source": "2026-12-11 「kingdom」 bw-rooster 수정 — 줄 가운데 메모 때문에 가로 부분 렌더가 3분 뒤 Timeout으로 실패"
+  },
+  {
+   "id": "planned-cuts-declared",
+   "stages": [
+    "picture"
+   ],
+   "rule": "frame-qa의 '튀는 프레임'은 계획한 전환 밖에서 한 프레임에 크게 바뀐 곳이다. 편집표(CLIPS) 영상의 샷 경계는 shot-sync 결과(motion/out/<film>-shots-sync.json)에서 자동으로 계획된 것으로 본다. 한 블록 안의 카메라 컷·의도한 섬광·암전은 프레임을 눈으로 본 뒤 film.html QA_PLANNED에 [초, 초, '이유']로 적는다(렌더 지문에서 빠지므로 적어도 다시 렌더할 필요 없음). 눈으로 봐서 결함인 것은 적지 않고 이상 확인 목록에 올린다.",
+   "gate": "picture (frame-qa pops ≤ 5 · black 0)",
+   "source": "2026-12-11 「kingdom」 — CLIPS 컷 85개가 모두 '튀는 프레임'으로 잡혀 게이트가 늘 실패하던 것을 정리(호수 반사가 한 프레임에 꺼지는 17.07초 하나만 남음)"
+  },
+  {
    "id": "shadow-has-caster",
    "stages": [
     "picture",

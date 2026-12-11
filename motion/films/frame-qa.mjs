@@ -21,6 +21,9 @@ if (film && existsSync(`motion/films/${film}/film.html`)) { const m = readFileSy
   if (m) for (const r of m[1].matchAll(/\[\s*([\d.]+)\s*,\s*([\d.]+)/g)) { QP.push([+r[1], +r[2]]); for (let f = Math.round(+r[1] * FPS); f <= Math.round(+r[2] * FPS); f++) planned.add(f); } }
 for (let f = 0; f <= FPS / 2; f++) planned.add(f);
 // planned holds (a reading card): const QA_HOLD = [[a, b, 'why']]; — left out of the held share (overall and per scene)
+// films cut by an edit table (CLIPS, 「kingdom」 on) have no SCENES: their shots (from shot-sync.mjs, which opens the page) are the
+// planned cuts and dissolves — without this every cut of 「kingdom」 counted as a pop (85, 2026-12-11)
+if (film && !scenes.length && existsSync(`motion/out/${film}-shots-sync.json`)) { try { for (const x of JSON.parse(readFileSync(`motion/out/${film}-shots-sync.json`, 'utf8')).shots || []) scenes.push({ a: +x.from, b: +x.to, fn: x.blk || 'shot' }); } catch {} }
 const hold = new Set(); if (film && existsSync(`motion/films/${film}/film.html`)) { const m = readFileSync(`motion/films/${film}/film.html`, 'utf8').match(/const QA_HOLD = \[([\s\S]*?)\];/);
   if (m) for (const r of m[1].matchAll(/\[\s*([\d.]+)\s*,\s*([\d.]+)/g)) for (let f = Math.round(+r[1] * FPS); f <= Math.round(+r[2] * FPS); f++) hold.add(f); }
 for (let i = 0; i < scenes.length; i++) { const s = scenes[i], fa = Math.round(s.a * FPS); for (let f = fa - 2; f <= fa + 2; f++) planned.add(f);

@@ -63,8 +63,12 @@ async function openPage(browser) {
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   await page.route(/fonts\.googleapis\.com/, r => FONT_CSS ? r.fulfill({ status: 200, contentType: 'text/css', body: FONT_CSS }) : r.abort());
   await page.route(/fonts\.gstatic\.com/, r => r.abort());
+  // a script error (2026-12-11: a '//' note dropped into the middle of a code line commented out its end) leaves __ready unset and
+  // the render used to wait 3 min and say only "Timeout" — now the first page error stops it at once and says what it is
+  let perr = null, fail = null; const failed = new Promise((_, rej) => { fail = rej; }); failed.catch(() => {});
+  page.on('pageerror', e => { if (!perr) { perr = e; fail(new Error('page error: ' + e.message)); } });
   await page.goto(url);
-  await page.waitForFunction(() => window.__ready === true, null, { timeout: 180000 });   // heavy scene builds (fresco plates, pastel) can take > 30 s per worker
+  await Promise.race([page.waitForFunction(() => window.__ready === true, null, { timeout: 180000, polling: 500 }), failed]);   // heavy scene builds (fresco plates, pastel) can take > 30 s per worker
   // load every weight before the first frame is drawn (a canvas does not wait for a font)
   const fonts = await page.evaluate(async () => { const want = ["400 40px 'Noto Serif KR'", "600 40px 'Noto Serif KR'", "900 40px 'Noto Serif KR'", "300 40px 'Noto Sans KR'", "400 40px 'Noto Sans KR'", "700 40px 'Noto Sans KR'"];
     await Promise.all(want.map(f => document.fonts.load(f, '가나다 ABC 123')));

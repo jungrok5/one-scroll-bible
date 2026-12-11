@@ -459,21 +459,29 @@ export async function build(W, H) {
   function r3(t, T, gone = false) { const u = gone ? 1 : clamp((t - T.N146) / (T.N149 - T.N146)), zz = lerp(1.0, 1.11, u), cam = [lerp(536, 552, u), FIRE3[1] - 206 / zz, zz],
  f = fl(t, .4), Q = poseR3(gone ? T.N149 - .001 : t, T), { aw, en, g1, g2 } = Q;
     maskBegin(); const fan = x => (x - FIRE3[0]) / 1000 * .24, by = 1252;
-    MEN3.forEach((m, i) => { const g = i === 1 ? g1 : i === 2 ? g2 : g2 * .5, side = m.x < PX3 ? 1 : -1, sc = m.s * (1 + g * .26), turn = lerp(m.t0, side * .92, g), lean = fan(m.x) + side * g * .13; const sh2 = i >= 2 ? -1.8 : 1; man(mg, MB, m.x + side * g * 62 * sh2, by, sc, { h: m.h, br: m.br * (1 - .3 * Math.sin(Math.PI * g)), turn, lean: i === 2 ? fan(m.x) : lean, sv: 1.1, hx: side * .04 * g * Math.max(0, sh2) }); });   // the shoulders narrow through the turn and the head turns with them
+    // #233 (frame check 2026-12-11, 608–653 s, rules shadow-has-caster): the wall had the men's shadows but not the men. The same group is
+    // now drawn twice — huge on the wall (the shadow mask) and, small and black, sitting just beyond the fire (in over(): the fire's glow and
+    // embers come after them, so the fire stays in front) — the shadow of each is his own, scaled from the fire
+    const group = (g, B) => {
+    MEN3.forEach((m, i) => { const gk = i === 1 ? g1 : i === 2 ? g2 : g2 * .5, side = m.x < PX3 ? 1 : -1, sc = m.s * (1 + gk * .26), turn = lerp(m.t0, side * .92, gk), lean = fan(m.x) + side * gk * .13; const sh2 = i >= 2 ? -1.8 : 1; man(g, B, m.x + side * gk * 62 * sh2, by, sc, { h: m.h, br: m.br * (1 - .3 * Math.sin(Math.PI * gk)), turn, lean: i === 2 ? fan(m.x) : lean, sv: 1.1, hx: side * .04 * gk * Math.max(0, sh2) }); });   // the shoulders narrow through the turn and the head turns with them
     if (!gone) { const k = sine(aw), turn = lerp(-.86, .9, k), lean = fan(PX3) + k * .17, sk = clamp((t - T.three) / .56), shake = Math.sin(TAU * sk) * Math.sin(Math.PI * sk);   // on 「세 번」 his shadow shakes its head once (left–right, .56 s)
-      man(mg, MB, PX3 + k * 44, by, 560, { h: lerp(1.25, 1.19, k), br: lerp(1.26, .9, k), turn, lean, sv: 1.1, hx: k * .075 + .05 * shake, hy: -.05 * k }); }   // shoulders narrow, head and back swing away together
+      man(g, B, PX3 + k * 44, by, 560, { h: lerp(1.25, 1.19, k), br: lerp(1.26, .9, k), turn, lean, sv: 1.1, hx: k * .075 + .05 * shake, hy: -.05 * k }); }   // shoulders narrow, head and back swing away together
     else { // S4: his shadow stands up (and, nearer the wall, smaller), turns to the left, two heavy steps, and walks out of the firelight: softer, fainter, gone. The gap stays.
       const r = ss(T.up4[0], T.up4[1], t), tn = ss(T.up4[0] + .1, T.up4[1] + .2, t), go = clamp((t - T.go4[0]) / (T.go4[1] - T.go4[0])), x = PX3 + 44 - 980 * (.45 * go + .55 * sine(go)), dip = 12 * Math.abs(Math.sin(Math.PI * 2 * go)), a = 1, bl = 0;
-      mg.save(); mg.globalAlpha = a; if (bl > .05) mg.filter = `blur(${bl.toFixed(1)}px)`;
-      man(mg, MB, x, by + dip, lerp(560, 410, r), { h: lerp(1.19, 1.72, r), br: lerp(.9, 1.04, tn) * (1 - .28 * Math.sin(Math.PI * tn)), turn: lerp(.9, -.86, tn), lean: fan(x) + lerp(.17, -.05, r) + .05 * Math.sin(Math.PI * r) - .05 * Math.sin(Math.PI * go), sv: 1.1, hx: lerp(.075, -.03, tn), hy: -.05 });
-      mg.restore(); }
-    if (en > .001) { const wx = lerp(-330, 110, en), wy = by + 26, ws = 430; man(mg, MB, wx, wy, ws, { h: 1.75, br: .76, veil: true, lean: .015, sv: 1.06 }); atf(mg, MB, wx, wy, ws, .015, 1, 1.06); mg.translate(.2, 1.31); mg.scale(1.15, 1); blob(mg, [[-.1, .06], [Q.E[0] * .7, Q.E[1] + .05], [lerp(Q.E[0], Q.W[0], .52), lerp(Q.E[1], Q.W[1], .52) - .02], [lerp(Q.E[0], Q.W[0], .4), Q.E[1] - .3], [.02, -.58], [-.22, -.6]]); sleeveArm(mg, Q.St, Q.W, .36, .32, -1, pointing,
+      g.save(); g.globalAlpha = a; if (bl > .05) g.filter = `blur(${bl.toFixed(1)}px)`;
+      man(g, B, x, by + dip, lerp(560, 410, r), { h: lerp(1.19, 1.72, r), br: lerp(.9, 1.04, tn) * (1 - .28 * Math.sin(Math.PI * tn)), turn: lerp(.9, -.86, tn), lean: fan(x) + lerp(.17, -.05, r) + .05 * Math.sin(Math.PI * r) - .05 * Math.sin(Math.PI * go), sv: 1.1, hx: lerp(.075, -.03, tn), hy: -.05 });
+      g.restore(); }
+    if (en > .001) { const wx = lerp(-330, 110, en), wy = by + 26, ws = 430; man(g, B, wx, wy, ws, { h: 1.75, br: .76, veil: true, lean: .015, sv: 1.06 }); atf(g, B, wx, wy, ws, .015, 1, 1.06); g.translate(.2, 1.31); g.scale(1.15, 1); blob(g, [[-.1, .06], [Q.E[0] * .7, Q.E[1] + .05], [lerp(Q.E[0], Q.W[0], .52), lerp(Q.E[1], Q.W[1], .52) - .02], [lerp(Q.E[0], Q.W[0], .4), Q.E[1] - .3], [.02, -.58], [-.22, -.6]]); sleeveArm(g, Q.St, Q.W, .36, .32, -1, pointing,
  Math.atan2(Q.W[1] - Q.E[1], Q.W[0] - Q.E[0]) * .6 + .06); }
-    mg.setTransform(MB.k, 0, 0, MB.k, MB.ox, MB.oy); { const ny = lerp(884, 772, ss(0, .6, en)); mg.beginPath(); mg.moveTo(170, 1010); mg.lineTo(250, 856); mg.lineTo(380, ny); mg.quadraticCurveTo(476, ny + 44, 600, ny); mg.lineTo(880, 856); mg.lineTo(960, 1010); mg.lineTo(960, 1446); mg.lineTo(170, 1446); mg.closePath(); mg.fill(); }   // below the shoulders the seated men are one shadow (no sliver of wall between them)
+    g.setTransform(B.k, 0, 0, B.k, B.ox, B.oy); { const ny = lerp(884, 772, ss(0, .6, en)); g.beginPath(); g.moveTo(170, 1010); g.lineTo(250, 856); g.lineTo(380, ny); g.quadraticCurveTo(476, ny + 44, 600, ny); g.lineTo(880, 856); g.lineTo(960, 1010); g.lineTo(960, 1446); g.lineTo(170, 1446); g.closePath(); g.fill(); }   // below the shoulders the seated men are one shadow (no sliver of wall between them)
+    };
+    group(mg, MB);
+    const MK = .44, MY = 1318, men = b => ({ k: b.k * MK, ox: b.ox + b.k * FIRE3[0] * (1 - MK), oy: b.oy + b.k * (MY - by * MK) });
     const flames = [[FIRE3[0], FIRE3[1] + 22, 280, 64, 0, .86, 1], [FIRE3[0] - 62, FIRE3[1] + 6, 118, 30, 2.1, .3 * f, 2], [FIRE3[0] - 6, FIRE3[1] + 4, 142, 40, 4.7, .37 * f, 2], [FIRE3[0] + 60, FIRE3[1] + 7, 110, 27, 7.3, .27 * f, 2]];
     return { kind: 0, cam, t, flames, L: [{ x: FIRE3[0], y: FIRE3[1] - 26, z: 230, I: 5.2 * f, r: 520, c: [1, .5, .15] }, { x: FIRE3[0], y: FIRE3[1] + 2, z: 62, I: .55 * f, r: 130, c: [1, .4, .08] }, ...(LANDR ? SIDE3(t) : [])]
 , amb: .004, haze: .1, soft: gone ? 1.5 : .5, softD: gone ? 2.6 : 2.0, gain: 1.05, vig: .68,
       over(o) { mass(o, cam, (g, b) => { g.setTransform(b.k, 0, 0, b.k, b.ox, b.oy); g.beginPath(); g.moveTo(XA, 1244); for (let x = XA; x <= XB; x += 60) g.lineTo(x, 1230 + 7 * Math.sin(x * .024) + 3 * Math.sin(x * .09)); g.lineTo(XB, 2200); g.lineTo(XA, 2200); g.closePath(); g.fill();
+          g.save(); group(g, men(b)); g.restore();   // #233: the men themselves
           }, { blur: 1.6, rim: { c: 'rgb(255,138,52)', dx: 0, dy: 3.4, a: .5 } });
         embers(o, cam, FIRE3[0], FIRE3[1], .9, t); halo(o, cam, FIRE3[0], FIRE3[1] - 2, 280, '255,122,34', .24 * f); house3(o, cam, t, T, gone); } };
   }
@@ -652,7 +660,8 @@ export async function build(W, H) {
             g.setTransform(1, 0, 0, 1, 0, 0); feet(g, b, St.R, t, x, y, s, sd, dir); } }, { blur: 1, fill: '#050505', rim: { c: 'rgb(255,150,76)', dx: 2, dy: 1.6, a: .4 } });
         // Him: robe falling closed, no hands showing; a cold edge on one shoulder (none on the head), the yard's firelight on the chest once He is square to us (head 0, below the waist 0)
         drawHim(o, cam, Q, t, St);
-        { const dk = ss(T.s3c, T.s3d + 1.0, t); if (dk > .001) { const cx = q.k * Q.jx + q.ox, cy = q.k * (FLOOR - 90) + q.oy, gD = o.createRadialGradient(cx, cy, 170 * q.k, cx, cy, 640 * q.k); gD.addColorStop(0, 'rgba(0,0,0,0)'); gD.addColorStop(.55, 'rgba(0,0,0,.32)'); gD.addColorStop(1, 'rgba(0,0,0,.82)'); o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalAlpha = dk; o.fillStyle = gD; o.fillRect(0, 0, CW, CH); o.restore(); } }   // S3d: dark round Him; the clear part is low, at His body, never a ring at His head
+        // S3d's outer dark is .6 in landscape (2026-12-11, rule both-orientations): at .82 the side arches went flat black for 3 s and read as a pillarbox (659–662 s)
+        { const dk = ss(T.s3c, T.s3d + 1.0, t); if (dk > .001) { const cx = q.k * Q.jx + q.ox, cy = q.k * (FLOOR - 90) + q.oy, gD = o.createRadialGradient(cx, cy, 170 * q.k, cx, cy, 640 * q.k); gD.addColorStop(0, 'rgba(0,0,0,0)'); gD.addColorStop(.55, 'rgba(0,0,0,.32)'); gD.addColorStop(1, `rgba(0,0,0,${LANDR ? .6 : .82})`); o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalAlpha = dk; o.fillStyle = gD; o.fillRect(0, 0, CW, CH); o.restore(); } }   // S3d: dark round Him; the clear part is low, at His body, never a ring at His head
         if (LANDR) { const xl = q.k * -40 + q.ox, xr = q.k * 1120 + q.ox, w = q.k * 520, gW = o.createLinearGradient(xl - w, 0, xr + w, 0), e = w / (xr - xl + 2 * w);   // landscape: the walk beyond the torches lies in the dark
           gW.addColorStop(0, 'rgba(2,2,2,.8)'); gW.addColorStop(e, 'rgba(2,2,2,.3)'); gW.addColorStop(e + .02, 'rgba(2,2,2,0)'); gW.addColorStop(1 - e - .02, 'rgba(2,2,2,0)'); gW.addColorStop(1 - e, 'rgba(2,2,2,.3)'); gW.addColorStop(1, 'rgba(2,2,2,.8)');
           o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.fillStyle = gW; o.fillRect(0, 0, CW, CH); o.restore(); }
@@ -831,7 +840,10 @@ export async function build(W, H) {
   // The courtyard, the roof, over the shoulder, the arch and the alley are composed for 16:9: all that matters above the caption band (y < ~840 of 1080),
   // at about the share of the frame height it has in portrait, the world widened sideways.
   const LFs = Math.max(W / VW, H / VH), LFc = { s: LFs, tx: (W - VW * LFs) / 2, ty: (H - VH * LFs) * .36 }, LFo = { s: .8, tx: W / 2 - .8 * 470, ty: -214 };
-  const LFRAME = { r1: LFc, r2a: LFc, r2b: LFc, r2e: LFc, mem: LFc, rev: LFc,
+  // #235 (관리자 2026-12-11 「가로판 귀 잘리는 애가 너무 아래 있어서 안 보여」): the sword shot kept the portrait fill-crop, which cut the
+  // servant (his head at base y ≈ 970) under the caption band — landscape now frames the blade (y ≈ 180) down to his shoulders above it
+  const LFrb = { s: .85, tx: W / 2 - .85 * 520, ty: 20 - .85 * 150 };
+  const LFRAME = { r1: LFc, r2a: LFc, r2b: LFrb, r2e: LFc, mem: LFc, rev: LFc,
     r3: { s: .65, tx: W / 2 - .65 * 540, ty: 20 }, gone: { s: .65, tx: W / 2 - .65 * 540, ty: 20 },
     r4: { s: .95, tx: W / 2 - .95 * 540, ty: -301 }, ots1: LFo, ots2: LFo, ots3: LFo,
     look: { s: .82, tx: W * .4 - .82 * 440, ty: -153 }, look2: { s: .82, tx: W * .4 - .82 * 440, ty: -153 }, alley: { s: .9, tx: W / 2 - .9 * 540, ty: -210 } };

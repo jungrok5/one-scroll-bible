@@ -124,7 +124,10 @@ export async function build(W, H) {
     box(.5, HC - WIN.y1, zB - zA, XR + .25, (HC + WIN.y1) / 2, (zA + zB) / 2, wallM);
     box(.5, WIN.y1 - WIN.y0, WIN.z0 - zA, XR + .25, (WIN.y0 + WIN.y1) / 2, (zA + WIN.z0) / 2, wallM);
     box(.5, WIN.y1 - WIN.y0, zB - WIN.z1, XR + .25, (WIN.y0 + WIN.y1) / 2, (WIN.z1 + zB) / 2, wallM);
-    box(.12, .12, WIN.z1 - WIN.z0, XR + .1, (WIN.y0 + WIN.y1) / 2, (WIN.z0 + WIN.z1) / 2, darkWood); }   // the window's crossbar
+    box(.12, .12, WIN.z1 - WIN.z0, XR + .1, (WIN.y0 + WIN.y1) / 2, (WIN.z0 + WIN.z1) / 2, darkWood);   // the window's crossbar
+    // #233 (frame check 2026-12-11, landscape 690.5 s): the brazier threw the bound man's shadow, tall and far from him, onto this wall —
+    // in the wide frame it read as a figure's shadow with nobody casting it (rules shadow-has-caster). The right wall takes no shadows.
+    S.children.slice(-5).forEach(b => { b.userData.noShadowIn = true; }); }
   { const z0 = ZW, z1 = 8, x0 = XL, x1 = XR, t = .4, y = HC + t / 2;                                     // the roof slab round the opening
     box(x1 - x0, t, OPEN.z0 - z0, (x0 + x1) / 2, y, (z0 + OPEN.z0) / 2, darkWood);
     box(x1 - x0, t, z1 - OPEN.z1, (x0 + x1) / 2, y, (OPEN.z1 + z1) / 2, darkWood);
@@ -165,7 +168,7 @@ export async function build(W, H) {
   const darkMetal = K.std('#2a2420', { roughness: .5, metalness: .5 }), darkShield = K.std('#1e120e', { roughness: .85 });   // round 2: the soldiers sink into the gloom (only a rim catches)
   const soldiers = [[2.85, -9.45, -.35, .13], [-1.05, -9.55, .25, .61]].map(([x, z, ry, ph]) => { const s = P.legionary({ h: 1.68, mat: K.std('#1c1410', { roughness: .95, side: THREE.DoubleSide }), skin: faceM, metal: darkMetal, shieldM: darkShield, wood, crestM, bind: metal });
     s.position.set(x, 0, z); s.rotation.y = ry; s.userData.ph = ph; S.add(s); return s; });
-  S.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  S.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = !o.userData.noShadowIn; } });   // (#233: the right wall stays without)
 
   // ---------------------------------------------------------------- lights
   // the brazier low on the floor in front of the bema, left of the governor (off frame left): its fire throws the seat up the wall

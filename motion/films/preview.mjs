@@ -5,7 +5,7 @@
 // --send: pieces of ≤ 5 min at 960×540 / 540×960 and a bitrate that keeps each under 28 MB — the chat file limit is 30 MiB
 // (the whole 20-min film at 720p was 108 MB and could not be sent).
 // Refuses when the render is not the current picture code (the stamp), so an old cut is never sent by mistake.
-import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -21,6 +21,22 @@ const st = existsSync(stamp) ? JSON.parse(readFileSync(stamp, 'utf8')) : null;
 if (!stampOk(st, ctx(film))) { console.error(`✗ ${o} 렌더가 지금 그림 코드가 아니다(지문 다름) — 다시 렌더한 뒤 미리보기를 만든다`); process.exit(1); }
 if (statSync(src).mtimeMs < statSync(join(OUT, `${film}-${o}-narr.mp4`)).mtimeMs) { console.error(`✗ 소리 입힌 판이 그림보다 오래됐다 — node motion/films/sound.mjs ${film} ${o}`); process.exit(1); }
 const from = arg('--from'), to = arg('--to'), dir = join(OUT, 'preview'); mkdirSync(dir, { recursive: true });
+// --clips "a-b=label;a-b=label…": only the moments a question is about, in one small file, each with its label on screen (관리자 2026-12-11
+// 「물어본 부분만 모아서 줘」 — the whole film was sent and the questions pointed at six spots in it)
+if (arg('--clips')) {
+  const spec = arg('--clips').split(';').map(x => x.trim()).filter(Boolean).map(x => { const [r, ...l] = x.split('='); const [a1, b1] = r.split('-').map(Number); return { a: a1, b: b1, label: l.join('=') }; });
+  const tmp = join(dir, '_clips'); mkdirSync(tmp, { recursive: true }); const parts = [];
+  // each clip: the label in its own band above the picture (over it, it hid the film's own chapter label)
+  spec.forEach((c, i) => { const lf = join(tmp, `l${i}.txt`); writeFileSync(lf, c.label);
+    const rel = p => p.replace(/\\/g, '/').replace(/^([A-Za-z]):/, '$1\\:'), f = join(tmp, `c${i}.mp4`);
+    const font = rel(join(OUT, 'fonts', 'NotoSansKR.ttf')), sc = o === 'h' ? 'scale=1280:-2' : 'scale=720:-2';
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(c.a), '-i', src, '-t', String(c.b - c.a), '-vf',
+      `${sc},pad=iw:ih+64:0:64:black,drawtext=fontfile='${font}':textfile='${rel(lf)}':x=20:y=16:fontsize=${o === 'h' ? 30 : 26}:fontcolor=white`,
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', '26', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2', f], { stdio: 'inherit' }); parts.push(f); });
+  const list = join(tmp, 'list.txt'); writeFileSync(list, parts.map(p => `file '${p.replace(/\\/g, '/')}'`).join('\n'));
+  const out = join(dir, `${film}-${o}-clips-${st.hash.slice(0, 8)}.mp4`);
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', out], { stdio: 'inherit' });
+  console.log(`✓ ${out} (${(statSync(out).size / 1048576).toFixed(1)} MB, ${spec.length} clips)`); process.exit(0); }
 if (process.argv.includes('--send')) {
   const dur = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src]).toString().trim(), a0 = +(from || 0), a1 = +(to || dur);
   const n = Math.ceil((a1 - a0) / 300), len = (a1 - a0) / n, vk = Math.floor(28 * 8 * 1024 / len - 96) ;   // kbit/s for picture, 96k sound

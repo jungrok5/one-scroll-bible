@@ -217,7 +217,7 @@ export async function build(W, H) {
     if (window.__WDDBG) window.__WDDBG.push({ id: o.seed, arms: arms.map(([S, E, Hd]) => [S, E, Hd]), h: o.h });   // debug: joint measurement
     ctx.save(); ctx.globalAlpha = alpha; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     // the knife halo: a broken paper line round the silhouette (fixed dash — it never crawls)
-    if (halo > 0) { ctx.strokeStyle = PAPER; ctx.globalAlpha = alpha * halo; ctx.setLineDash([o.h * .14, o.h * .025]); ctx.lineDashOffset = (o.seed || 0) * 13;
+    if (halo > 0) { ctx.strokeStyle = PAPER; ctx.globalAlpha = halo;   /* #233: its own alpha, so the halo is cut before the black (it was × alpha: never first) */ ctx.setLineDash([o.h * .14, o.h * .025]); ctx.lineDashOffset = (o.seed || 0) * 13;
       ctx.lineWidth = Math.max(2.2 * lw, o.h * .03); ctx.stroke(body);
       for (const [S, E, Hd, w] of arms) { ctx.lineWidth = w + Math.max(3 * lw, o.h * .03); ctx.beginPath(); ctx.moveTo(S[0], S[1]); ctx.lineTo(E[0], E[1]); ctx.lineTo(Hd[0], Hd[1]); ctx.stroke(); }
       ctx.setLineDash([]); ctx.globalAlpha = alpha; }
@@ -325,9 +325,13 @@ export async function build(W, H) {
         let fx, fy, fh, fdir = 1;
         if (ui > .02) { [fx, fy] = pathAt(ui); fh = hillH(fy) * (.9 + .12 * hash(i + 3)); }
         else { const yy = FOOT + (.02 - ui) * 2400; fy = yy; fx = roadX(yy) + (hash(i) - .5) * roadW(yy) * .35; fh = hillH(FOOT) * (1 + (yy - FOOT) / 500); }
-        if (fy > 2000) continue; const edge = 1 - ss(1820, 2000, fy);   // the ones still far down the road come in from below the frame (no pop)
+        // #233 (frame check 2026-12-11, 376.6 s): fading them by the bottom edge left them half-transparent on the road — a figure is drawn
+        // whole and solid once any of it is in the frame; one still wholly below it is skipped, so the frame's edge brings it in (no pop)
+        if (fy - fh * 1.15 > 1960) continue; const edge = 1;
         const phi = ((t - t0) / (1.4 + hash(i) * .4) + hash(i + 5)) % 1;
-        drawFig(ctx, { x: fx, y: fy, h: fh, view: 'back', ph: phi, swing: .5, seed: 40 + i }, z, k * .96 * edge, k * edge);
+        // #233 (frame check 376.5 s): fading in whole they stood half-transparent on the road like ghosts — now cut like the man: the paper
+        // halo first, then the black (the woodcut's own way of making a figure)
+        drawFig(ctx, { x: fx, y: fy, h: fh, view: 'back', ph: phi, swing: .5, seed: 40 + i }, z, ss(t0 + .3, t0 + .75, t) * .96 * edge, k * edge);
       }
     }
   }

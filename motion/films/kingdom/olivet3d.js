@@ -945,7 +945,12 @@ export async function build(W, H_, B0 = null) {
     // globe, so they turn with it.
     let uCv = V(0, 1, 0); { const a = VER === 'a' ? ROTA_A(t) : ROTB(t), AX = VER === 'a' ? NPOLE : ROTX; if (a > 1e-6) { const E0 = V(0, -R_E, 0), rel = pos.clone().sub(E0).applyAxisAngle(AX, a); pos = E0.add(rel); tC.applyAxisAngle(AX, a); uCv = rel.normalize(); } }
     const alt = OY + h;
-    return { pos, yaw: 0, pd, fov: lerp(c0.fov, 39, ss(k, k + TT, t)), focus: lerp(c0.focus, Math.max(20, h * 1.4), ss(k, k + 1.6, t)), aperture: 2.0 * (1 - ss(k, k + 2.2, t)), dist: 0, alt, uC: uCv, tC };
+    // #234 (관리자 2026-12-11 「가로판은 지구 모습 좀 더 크게」): landscape only — after the rise, as the light spreads, a slow lens push
+    // 39° → 29° (the disc ≈ 52% → 70% of the frame height); portrait already fills its width
+    // re-check 2026-12-11: at 29 the night earth's rim measured 66 % of the frame height, short of #234 — after block 694.4 s (the night
+    // earth, film.html P6A N28b) the push goes on to 23 (≈ 80 %); the Acts 1:8 globe before it stays at 29, under its three-line verse
+    const fovE = vert ? 39 : lerp(39, lerp(29, 23, ss(694.4, 696.6, t)), ss(tT.c1 + .6, tT.c1 + 4.6, t));
+    return { pos, yaw: 0, pd, fov: lerp(c0.fov, fovE, ss(k, k + TT, t)), focus: lerp(c0.focus, Math.max(20, h * 1.4), ss(k, k + 1.6, t)), aperture: 2.0 * (1 - ss(k, k + 2.2, t)), dist: 0, alt, uC: uCv, tC };
   }
   // how far the light has run (metres, compared with distance-from-the-hill × 1.15): from their feet down to the city as Q6a
   // begins, Jerusalem's lamps on "예루살렘과", out over Judea, north to Samaria, then beyond the terrain along the world's roads

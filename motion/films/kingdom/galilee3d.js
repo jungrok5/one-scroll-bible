@@ -667,6 +667,7 @@ export async function build(W, H) {
     // the net: from the gunwale down into the water, its float line in an arc on the surface beside the boat
     const ng = new THREE.PlaneGeometry(4.2, 1.6, 12, 4), np = ng.attributes.position; for (let k = 0; k < np.count; k++) { const x = np.getX(k), y = np.getY(k); np.setZ(k, .25 * Math.sin(x * 1.3) + (y + .8) * .25); } ng.computeVertexNormals();
     const net = new THREE.Mesh(ng, netM); net.position.set(side * 1.05, .1, 0); net.rotation.set(0, Math.PI / 2, side * .55); b.add(net);
+    net.visible = false;   // #233 (frame check 2026-12-11, 1.5–3 s): out of focus beside the lens the net read as a see-through ghost triangle — the float line on the water says 'nets out'
     for (let k = 0; k < 16; k++) { const a = -1.2 + k / 15 * 2.4, fl = new THREE.Mesh(new THREE.SphereGeometry(.045, 8, 6), floatM); fl.scale.y = .5; fl.position.set(side * (1.6 + 4.5 * Math.cos(a) - 4.5 + 3.4), -.01, 4.5 * Math.sin(a)); b.add(fl); }
     b.userData = { x0: b.position.x, z0: b.position.z, ry, ph: i * 1.7, wl: waterline(5.0, 1.6, i * 2.1) }; b.userData.wl.visible = false; return b; });
   // the flock: resting on the water in loose rafts along the path and beside it; each bird lifts as the lens comes near, banks away
@@ -683,15 +684,17 @@ export async function build(W, H) {
   // ---------------------------------------------------------------- mist over the water (soft sheets drifting just above it)
   // its colour follows the palette (blue before the sun, gold where the morning light reaches it — the light field lightK), and along
   // the S1 path the sheets lie low enough for the lens to pass through them
-  const mistU = { uT: { value: 0 }, uSunV: { value: SUN.clone() }, uK: { value: 1 }, uCol: { value: col('#8090a8', .7) } };
+  // the low sheets clear round the fishing boats (#233, frame check 2026-12-11: a hull standing in the mist read as a pale see-through ghost)
+  const mistU = { uT: { value: 0 }, uSunV: { value: SUN.clone() }, uK: { value: 1 }, uCol: { value: col('#8090a8', .7) }, uBoat: { value: FB.map(b => new THREE.Vector2(b.userData.x0, b.userData.z0)) } };
   { const mm = new THREE.ShaderMaterial({ uniforms: { ...mistU, ...LU }, transparent: true, depthWrite: false,
       vertexShader: `varying vec3 vP; varying vec2 vU; void main(){ vP = (modelMatrix * vec4(position, 1.)).xyz; vU = uv; gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.); }`,
-      fragmentShader: `uniform float uT, uK; uniform vec3 uSunV, uCol; varying vec3 vP; varying vec2 vU; ${hashGLSL}
+      fragmentShader: `uniform float uT, uK; uniform vec3 uSunV, uCol; uniform vec2 uBoat[4]; varying vec3 vP; varying vec2 vU; ${hashGLSL}
         ${LGLSL}
         void main(){ vec2 q = vP.xz * .022 + vec2(uT * .02, uT * .006); float n = fbm(q) * .7 + fbm(q * 3.1 - uT * .015) * .3;
           float e = smoothstep(0., .25, vU.x) * smoothstep(1., .75, vU.x) * smoothstep(0., .25, vU.y) * smoothstep(1., .75, vU.y);
           vec3 vd = normalize(vP - cameraPosition); float d = length(vP - cameraPosition), fwd = pow(max(dot(vd, uSunV), 0.), 5.), wv; float lk = lightK(vP, wv);
           float a = smoothstep(.36, .74, n) * e * smoothstep(.8, 8., d) * (1. - smoothstep(900., 1800., d)) * .46 * uK;
+          float bd = 1e4; for (int i = 0; i < 4; i++) bd = min(bd, length(vP.xz - uBoat[i])); a *= smoothstep(3.5, 9., bd);
           vec3 c = mix(uCol, uCol * vec3(1.35, 1.1, .85) + vec3(.5, .32, .14) * lk, lk) + vec3(1.3, .9, .55) * fwd * (.4 + lk);
           gl_FragColor = vec4(c, a); }` });
     const r = rng(17), add = (c, w = 260, d = 110) => { const g = new THREE.PlaneGeometry(w, d); g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, mm); m.position.copy(c); m.rotation.y = r() * .6 - .3; m.renderOrder = 2; m.layers.set(2); S.add(m); };
@@ -882,7 +885,7 @@ export async function build(W, H) {
       const L = T.fly[1], u = t / L, v0 = 12, dist = u < .74 ? v0 * L * u : v0 * L * (.74 + (u - .74) * (1 - (u - .74) / (2 * .26)));   // linear, easing out over the last 26 %
       const z = S1Z(222) - dist, x = KH.position.x + lerp(3, .5, u) + 1.6 * Math.sin(u * 3.1), y = lerp(1.7, 4.6, ss(.7, 1, u)) + .08 * Math.sin(t * 1.7);
       const pos = V(x, y, z), look = V(KH.position.x, lerp(1.2, KH.position.y + 2.5, ss(.55, 1, u)), z - 120);
-      setCam(pos, look, -.035 * Math.sin(u * 3.1 + .5)); D.focus = 14; D.aperture = .5; D.maxCoc = 14; Lk.exposure = 1.05;
+      setCam(pos, look, -.035 * Math.sin(u * 3.1 + .5)); D.focus = 14; D.aperture = 0; D.maxCoc = 10; Lk.exposure = 1.05;   // #233: less blur on the boats close by (they melted into pale ghosts)
       // the boats rock and drift a little; the fishermen haul at their nets
       for (const bt of FB) { const U = bt.userData; bt.position.set(U.x0 + .3 * Math.sin(t * .2 + U.ph), -.46 + .03 * Math.sin(t * 1.2 + U.ph), U.z0); U.wl.visible = true; U.wl.position.set(bt.position.x, .012, bt.position.z); U.wl.rotation.y = U.ry + .03 * Math.sin(t * .3 + U.ph); wakeU.uT.value = t; bt.rotation.set(.02 * Math.sin(t * .9 + U.ph), U.ry + .03 * Math.sin(t * .3 + U.ph), .035 * Math.sin(t * 1.1 + U.ph));
         const f = bt.children.find(o => o.userData && o.userData.fisher), s = f.userData.s, h = .5 + .5 * Math.sin(t * 1.4 + U.ph);
@@ -1068,6 +1071,9 @@ export async function build(W, H) {
   const EXPO = .75;   // the block's overall key (look-check: brightness 78–97 over the whole part)
   function render(shot, t) { stage(shot, t); film.look.exposure *= EXPO; waterU.uT.value = t; tuftU.uT.value = t; mistU.uT.value = t; dustU.uT.value = t;
     sunLamp.pos.copy(cam.position).addScaledVector(SKY_SUN(), 600);
+    // #236: update the camera first — matrixWorldInverse still held the previous render's camera, so the sun's view direction (rim,
+    // water glare) depended on what was drawn before: 0:11–0:17 bright in a sequence, dim in a fresh page, and one-frame drops
+    cam.updateMatrixWorld();
     LU.uSunV.value.copy(SKY_SUN()).transformDirection(cam.matrixWorldInverse);
     film.render(t); }
   const SKY_SUN = () => SK.sunDir.value;

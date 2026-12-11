@@ -2,6 +2,7 @@
 //   node motion/render.mjs h            → motion/out/one-scroll-bible-h.mp4 (1920×1080)
 //   node motion/render.mjs v            → motion/out/one-scroll-bible-v.mp4 (1080×1920)
 //   node motion/render.mjs h --stills 3,20,95   → PNG stills at those seconds (for checking)
+//   node motion/render.mjs v --page films/<film>/film.html --stateless auto   → does each frame draw the same after any other frame?
 //   node motion/render.mjs h --page pilot/cross.html   → motion/out/cross-h.mp4 (any page exposing seek/DURATION/__ready);
 //        a sibling sound file (pilot/cross.wav) is muxed in automatically
 // Options: --fps 30 --workers 4 --from 0 --to <sec>
@@ -120,6 +121,38 @@ if (stills) {
     await page.screenshot({ path: f }); console.log(f);
   }
   await browser.close(); process.exit(0);
+}
+
+// --stateless <t,t,…|auto>: a frame must look the same whatever was drawn before it — render workers start anywhere, rerender
+// splices, stills and previews all assume it. For each t it draws t after the frame before (as in a render), then after the frame 5 s
+// earlier and after one far away (another shot, another camera), and compares 24-cell-wide luminance. auto = the middle and the start of every shot in
+// out/<film>-shots-sync.json. (「kingdom」 #236, 2026-12-11: galilee computed the sun's view direction from the PREVIOUS render's
+// camera matrix — the lake glare was bright in a sequence, dim after another scene, and dropped in one frame at 0:17.)
+const sless = opt('stateless');
+if (sless) {
+  let ts;
+  if (sless === 'auto') { const film = pageRel.replace(/^films\/([^/]+)\/.*$/, '$1'), sf = join(out, `${film}-shots-sync.json`);
+    if (!existsSync(sf)) { console.error(`no ${sf} — run shot-sync first or give times`); process.exit(2); }
+    ts = JSON.parse(readFileSync(sf, 'utf8')).shots.flatMap(s => [s.from + .5, (s.from + s.to) / 2]).filter(t => t < DUR); }
+  else ts = sless.split(',').map(Number);
+  const page = await openPage(browser), N = 24;
+  const grab = async t => page.evaluate(async ([t, N]) => { if (window.__prepare) await window.__prepare(t); window.seek(t);
+    const c = document.querySelector('canvas'), s = document.createElement('canvas'); s.width = N; s.height = Math.round(N * c.height / c.width);
+    const x = s.getContext('2d'); x.drawImage(c, 0, 0, s.width, s.height); const d = x.getImageData(0, 0, s.width, s.height).data, L = [];
+    for (let i = 0; i < d.length; i += 4) L.push(.3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]); return L; }, [t, N]);
+  let bad = 0;
+  for (const t of ts) {
+    await grab(t - 1 / fps); const a = await grab(t);
+    let worst = 0, at = 0;
+    // before it: 5 s earlier (most often the same module, another shot and camera — what the galilee bug needed) and far away
+    for (const p of [Math.max(0, t - 5), (t + DUR / 2) % DUR]) { await grab(p); const b = await grab(t);
+      a.forEach((v, i) => { const d = Math.abs(v - b[i]); if (d > worst) { worst = d; at = i; } }); }
+    const flag = worst > 6; if (flag) bad++;
+    console.log(`${flag ? '✗' : '✓'} ${t.toFixed(2)}s  worst cell Δ${worst.toFixed(1)}` + (flag ? `  (cell ${at % N},${(at / N) | 0} of ${N}×${a.length / N}) — this frame depends on what was drawn before it` : ''));
+  }
+  await browser.close();
+  console.log(bad ? `✗ ${bad}/${ts.length} frames depend on the previous draw — look for state kept between draws (a camera matrix read before updateMatrixWorld, a cache key, a lazily set uniform)` : `✓ ${ts.length} frames: each draws the same after any other frame`);
+  process.exit(bad ? 1 : 0);
 }
 
 const t0 = +opt('from', 0), t1 = Math.min(DUR, +opt('to', DUR));

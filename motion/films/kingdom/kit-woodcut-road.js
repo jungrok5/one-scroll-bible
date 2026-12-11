@@ -120,7 +120,9 @@
       const z = cam.z || 1, cx = cam.x ?? W / 2, cy = cam.y ?? H / 2, FW = P.W, FH = P.H;
       if (t < tBaked) rebake(); tBaked = t;
       let n1 = nBaked; while (n1 < pl.timed.length && pl.timed[n1].t0 + pl.timed[n1].dur <= t) n1++;
-      if (n1 > nBaked) { kg.save(); kg.globalCompositeOperation = 'destination-out'; kg.scale(RES, RES); kg.fillStyle = '#000'; kg.beginPath(); for (let i = nBaked; i < n1; i++) cutPath(kg, pl.timed[i], 1); kg.fill(); kg.restore(); nBaked = n1; }
+      // every finished cut in ONE fill from the clean block (rule draw-is-stateless): cutting them in batches as frames came left
+      // edges antialiased differently depending on which frames were drawn before (a render worker or a still started elsewhere)
+      if (n1 > nBaked) { rebake(); kg.save(); kg.globalCompositeOperation = 'destination-out'; kg.scale(RES, RES); kg.fillStyle = '#000'; kg.beginPath(); for (let i = 0; i < n1; i++) cutPath(kg, pl.timed[i], 1); kg.fill(); kg.restore(); nBaked = n1; }
       wg.globalCompositeOperation = 'copy'; wg.drawImage(baked, 0, 0); wg.globalCompositeOperation = 'destination-out';
       wg.save(); wg.scale(RES, RES); wg.fillStyle = '#000'; wg.beginPath(); for (let i = nBaked; i < pl.timed.length; i++) { const c = pl.timed[i]; if (c.t0 > t) continue; const pr = progress(c, t); if (pr > 0) cutPath(wg, c, pr); } wg.fill(); wg.restore();
       ctx.save(); ctx.setTransform(z / RES, 0, 0, z / RES, FW / 2 - cx * z, FH / 2 - cy * z);

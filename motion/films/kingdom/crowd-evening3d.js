@@ -750,7 +750,8 @@ export async function build(W, H, Bt) {
 
   // ---------------------------------------------------------------- the shots
   const tmpV = V();
-  function setCam(pos, look, roll = 0) { cam.position.copy(pos); cam.up.set(Math.sin(roll), Math.cos(roll), 0); cam.lookAt(look); }
+  // the matrix now (rule draw-is-stateless): the rim's sun direction below read cam.matrixWorld of the PREVIOUS render
+  function setCam(pos, look, roll = 0) { cam.position.copy(pos); cam.up.set(Math.sin(roll), Math.cos(roll), 0); cam.lookAt(look); cam.updateMatrixWorld(); }
   function setFov(f) { if (cam.fov !== f) { cam.fov = f; cam.updateProjectionMatrix(); } }
   const skyEvening = { top: col('#56688c', .4), mid: col('#cf9a6e', .76), horizon: col('#ffbf7e', 1.45) };
   let shimmerK = 0, godK = .5, inS3 = false;

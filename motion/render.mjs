@@ -133,7 +133,7 @@ if (sless) {
   let ts;
   if (sless === 'auto') { const film = pageRel.replace(/^films\/([^/]+)\/.*$/, '$1'), sf = join(out, `${film}-shots-sync.json`);
     if (!existsSync(sf)) { console.error(`no ${sf} — run shot-sync first or give times`); process.exit(2); }
-    ts = JSON.parse(readFileSync(sf, 'utf8')).shots.flatMap(s => [s.from + .5, (s.from + s.to) / 2]).filter(t => t < DUR); }
+    ts = JSON.parse(readFileSync(sf, 'utf8')).shots.flatMap(s => [s.from + .5, (s.from + s.to) / 2, s.to - .5]).filter(t => t < DUR); }   // + the end of each shot: a lag that grows through a shot (「kingdom」 pastel 2026-12-12: clean at the middle, Δ40 near the end)
   else ts = sless.split(',').map(Number);
   const page = await openPage(browser), N = 24;
   const grab = async t => page.evaluate(async ([t, N]) => { if (window.__prepare) await window.__prepare(t); window.seek(t);

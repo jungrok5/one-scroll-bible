@@ -26,7 +26,10 @@ const issues = (A.issues || []).map(i => { const t = when(i), in_ = shots.filter
   const c = !edge && conf[in_[0]?.blk];
   return { ...i, shot, status: c ? 'kept' : (i.status && i.status !== 'open' ? i.status : 'open'), ...(c ? { reason: `확정한 장면 — ${c}` } : {}) }; });
 const key = ori === 'h' ? 'anomaly_check_h' : 'anomaly_check', old = R[key] || {};
-R[key] = { ...old, render: A.render || old.render, at: new Date().toISOString().slice(0, 10), issues };
+// the render the sheets were cut from (frame-sheets.py manifest) — not the old record's: keeping old.render marked a new check as the
+// previous render's and the anomaly gate kept asking (「kingdom」 2026-12-12)
+const MF = join(OUT, 'frames', ori === 'h' ? `${film}-h` : film, 'manifest.json'), sheetRender = existsSync(MF) ? J(MF).render : null;
+R[key] = { ...old, render: A.render || sheetRender || old.render, at: new Date().toISOString().slice(0, 10), issues };
 writeFileSync(RP, JSON.stringify(R, null, 1) + '\n');
 const open = issues.filter(i => i.status === 'open'), kept = issues.filter(i => i.status === 'kept'), sev = s => ({ BLOCKER: 0, MAJOR: 1, MINOR: 2 })[s] ?? 3;
 for (const i of open.sort((a, b) => sev(a.severity) - sev(b.severity) || num(a.t) - num(b.t))) console.log(`${i.severity.padEnd(6)} ${String(i.t).padEnd(8)} ${i.shot.padEnd(12)} ${i.what}`);

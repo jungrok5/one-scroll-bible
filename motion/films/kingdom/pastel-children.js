@@ -474,7 +474,7 @@ export async function build(W, H) {
   }
 
   // ---------------------------------------------------------------- shots
-  function setCam(pos, look) { cam.position.copy(pos); cam.up.set(0, 1, 0); cam.lookAt(look); }
+  function setCam(pos, look) { cam.position.copy(pos); cam.up.set(0, 1, 0); cam.lookAt(look); cam.updateMatrixWorld(); }   // 2026-12-12 anomaly check: the matrix the sun/shadow math reads must be this frame's (draw-is-stateless)
   function magic(h) {   // the sky through the hour: h 0 gold → 1 rose → 2 violet
     const g = Math.min(1, h), v = Math.max(0, h - 1);
     sky.u.top.value.copy(col('#5a6ea0', .5)).lerp(col('#6a5a96', .45), g).lerp(col('#3a3a78', .38), v);
@@ -524,7 +524,8 @@ export async function build(W, H) {
       const pos = V(c.x + lerp(-.9, .7, u), lerp(.64, .58, u), c.z + lerp(6.9, 4.6, u));   // (a push with a small lateral arc — the shot never stops)   // down the street toward the low sun, at a child's height: the two side by side in silhouette, mid distance
       setCam(pos, c.clone().add(V(0, .12, 0)));
       // the low sun just off frame right (warm rims on both of them, long shadows toward us); a pool of warm light round the two
-      aimSun(pos, c, (c.y - pos.y) / pos.distanceTo(c) + .004);   // the low sun between them at the height of their hands (the light pools where the hands meet; never behind a head) sunL.position.copy(SUN).multiplyScalar(120).add(V(0, 0, -15)); sunLamp.pos.copy(SUN).multiplyScalar(300);
+      aimSun(pos, c, (c.y - pos.y) / pos.distanceTo(c) + .004);   // the low sun between them at the height of their hands (the light pools where the hands meet; never behind a head)
+      sunL.position.copy(SUN).multiplyScalar(120).add(V(0, 0, -15)); sunLamp.pos.copy(SUN).multiplyScalar(300);   // 2026-12-12 anomaly check (434 s flicker): this was inside the comment above, so the lights kept the previous frame's sun (draw-is-stateless)
       film.dofCfg.focus = pos.distanceTo(c); film.dofCfg.aperture = 3.2;
       magic(.85 + .3 * u);
       const bloom = R3.bloom, pool = .35 + .35 * ss(T.cut2, T.cut2 + 2, t) + .3 * R3.take;

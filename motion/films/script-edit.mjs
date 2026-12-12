@@ -1,7 +1,8 @@
 // Apply a round's script changes from a spec file — set text, add lines, drop lines — and print the script "as heard".
 //   node motion/films/script-edit.mjs <film> <spec.json>            dry run: changes + the whole narration as heard, in order
 //   node motion/films/script-edit.mjs <film> <spec.json> --heard    only the as-heard text (for a blind retell test)
-//   node motion/films/script-edit.mjs <film> <spec.json> --write    write script.json (new lines get at = the anchor's at; run time-insert/retime after)
+//   node motion/films/script-edit.mjs <film> <spec.json> --review   the owner's reading copy (markdown, changes marked ★)
+//   node motion/films/script-edit.mjs <film> <spec.json> --write   write script.json (new lines get at = the anchor's at; run time-insert/retime after)
 // spec: { "why": "...", "set": { "<id>": "<new text>" }, "drop": ["<id>"],
 //         "add": [ { "after": "<id>", "line": { "id": "...", "kind": "narr|quote|label", "text": "...", "screen": "...", "usfm"?: "..." } } ] }
 // Quotes: text must be cut from `node motion/narration/krv.mjs <usfm>` — check-quotes.mjs verifies after --write.
@@ -43,9 +44,21 @@ for (const id of spec.drop || []) {
 }
 if (err.length) { console.error(err.join('\n')); process.exit(1); }
 
-const heard = L.filter(l => l.kind !== 'title' && l.voice !== null || l.kind === 'quote')
-  .map(l => (l.kind === 'label' ? `[화면: ${l.text}]` : l.kind === 'quote' ? `「${l.text.replace(/ \/ /g, ' ')}」` : l.text.replace(/ \/ /g, ' ')));
+const said = l => (l.kind === 'label' ? `[화면: ${l.text}]` : l.kind === 'quote' ? `「${l.text.replace(/ \/ /g, ' ')}」` : l.text.replace(/ \/ /g, ' '));
+const heardL = L.filter(l => l.kind !== 'title' && l.voice !== null || l.kind === 'quote');
+const heard = heardL.map(said);
 if (flag === '--heard') { console.log(heard.join('\n')); process.exit(0); }
+// --review: the owner's reading copy (markdown) — new/changed lines marked ★ bold, dropped lines listed at the end.
+// Why: 2026-12-12 "원고 보내줘" — the owner reads the whole revised script as heard, with the changes visible at a glance.
+if (flag === '--review') {
+  const changed = new Set([...Object.keys(spec.set || {}), ...L.filter(l => l._new).map(l => l.id)]);
+  const dropped = (spec.drop || []).map(id => S.lines.find(l => l.id === id)).filter(Boolean);
+  const out = [`# ${S.title || film} — 고친 원고 (들리는 그대로)`, '',
+    `**★ 굵은 줄** = 새로 넣거나 고친 줄 (${heardL.filter(l => changed.has(l.id)).length}줄) · 「」 = 성경 말씀(화면·낭독) · 빠지는 줄 ${dropped.length}개는 맨 끝`, ''];
+  for (const l of heardL) out.push(changed.has(l.id) ? `★ **${said(l)}**` : said(l), '');
+  out.push('---', '', '## 빠지는 줄', '', ...dropped.map(l => `- ~~${said(l)}~~`), '');
+  console.log(out.join('\n')); process.exit(0);
+}
 console.log(log.join('\n'));
 const syl = t => (t.match(/[가-힣]/g) || []).length;
 const before = S.lines.filter(l => l.kind === 'narr' || l.kind === 'quote').reduce((n, l) => n + syl(l.text), 0);

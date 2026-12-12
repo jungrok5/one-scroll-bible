@@ -1104,6 +1104,17 @@
    "rule": "관리자가 확정한 장면의 이상은 다시 묻지 않는다 — 장면을 확정하면 그 말(#n)을 review.json confirmed_shots에 편집표 블록 이름으로 적고, 이상 확인 결과는 anomaly-triage.mjs로 걸러 열린 것만 보인다(확정 장면 안·샷 가장자리 0.3초 밖 = kept). 편집·이어 붙이기가 새로 만든 문제(이음매 튐·검은 프레임·덜컥임)는 가장자리에 있으므로 늘 묻는다. 확정 장면을 정말 다시 열어야 할 이유(성경과 어긋남·예수님 얼굴 규칙)가 있으면 따로 한 줄로, 다시 고치자는 제안으로가 아니라 확인 질문으로.",
    "gate": "(절차) tasks/anomaly.md 3 — anomaly_check.issues[].status kept/open",
    "source": "관리자 2026-12-07 「kingdom」 #190 \"그동안 통과한것을 다시 수정내용으로 올린건 아닌지 봐줘. 모르고 또 올린게 있나해서\" — 통째 렌더 이상 확인 MAJOR 12개 중 6개(가이사랴 #145·삭개오 #148·마태 25 #146·십자가 settled #31·호수 B #72)가 이미 확정한 장면이었다"
+  },
+  {
+   "id": "script-change-after-voice",
+   "stages": [
+    "script",
+    "voice",
+    "picture"
+   ],
+   "rule": "녹음·그림이 끝난 뒤 원고를 고칠 때(줄 추가·바꿈·빼기)는 손으로 하지 않고 이 순서로: ① 고침안 spec(rounds/<이름>/script-edit.json: set·drop·add + why)을 script-edit.mjs --review로 관리자 읽기본을 만들고, 승인 뒤 --write. ② 그림 모듈이 박자로 쓰는 줄(film.html의 CB([...])·A('id')·모듈 beats)은 지우지 말고 voice: null + silent: \"<이유>\"인 묵음 박자로 남긴다(말·자막은 없고 시각만 남음). ③ voice-lines.mjs <film> ko → 녹음할 줄만(takes-ko/said.json과 비교 — 이미 녹음된 같은 문장은 다시 안 함) → ElevenLabs → fetch-takes.mjs(said.json 갱신). ④ voice-place.mjs <film> <spec> (gap·after·lead·remove)로 새 줄 자리를 계산해 미리보기 → --write가 time-insert.mjs까지 돌린다(모든 파일의 영상 시각이 함께 이동; film.html의 초 숫자 표는 QA_PLANNED만 자동 — PUSH 같은 표는 줄 id로 걸 것). ⑤ 낱말 시각은 Scribe(비쌈) 대신 gen-words.mjs(생성 응답의 무료 정렬) → words.mjs → word-sync.mjs. ⑥ film.html: 뺀 줄을 가리키는 CLIPS 앵커, 묵음 줄 다음에 새 말이 오는 곳의 자막·라벨 끝(Q132·L110 사례), 블록 자체 자막 창(닭 울음 textWin)이 다음 말과 겹치지 않는지 스틸로 확인한 뒤 렌더.",
+   "gate": "(절차) voice-lines.mjs·voice-place.mjs 미리보기 → 스틸",
+   "source": "「kingdom」 #248–#250 (2026-12-12, 관리자 \"원고봤어 좋아 이대로 진행해\") — 26줄 녹음 뒤 +47초: 지운 줄 8개 중 4개가 그림 박자였고, voice-lines가 자기 출력과 비교해 할 일 0, 겹침 −3초, PUSH·QA_PLANNED 초가 그대로 남음, L110 라벨이 K08 자막 위에 남음, 닭 울음 Q115 창이 K05와 겹침"
   }
  ]
 }

@@ -59,6 +59,10 @@ if (cmd === 'silences') {
   const map = t => { for (let i = 0; i < A.length - 1; i++) { const [a0, b0] = A[i], [a1, b1] = A[i + 1]; if (t <= a1) return +(b0 + (t - a0) * (b1 - b0) / (a1 - a0)).toFixed(2); } return t; };
   const drop = new Set(S.drop || []), fix = S.fix || {};
   c.sfx = c.sfx.filter(q => !drop.has(q.id)).map(q => ({ ...q, at: fix[q.id] ?? map(q.at) }));
+  // spec.add = [{ like: <id>, id: <new id>, at, len?, why }]: a shot shown again later (「kingdom」 #249: the window of part 2 under K01 and
+  // S2) gets its sounds again — a copy of the cue with its own time (and a shorter len when the shot plays faster)
+  for (const a of S.add || []) { const q = c.sfx.find(x => x.id === a.like); if (!q) throw new Error('no sfx ' + a.like); if (c.sfx.some(x => x.id === a.id)) continue;
+    c.sfx.push({ ...q, id: a.id, at: a.at, ...(a.len ? { len: a.len } : {}), what: `${q.what} (again: ${a.why || ''})` }); }
   if (S.ducks !== false && c.ducks) c.ducks = c.ducks.map(d => ({ ...d, from: map(d.from), to: map(d.to) }));
   if (S.dur) c.dur = S.dur;
   const to = opt('out', 'cues.json'); if (!rest.includes('--dry')) save(to, c); for (const q of c.sfx) console.log(q.id, q.at);

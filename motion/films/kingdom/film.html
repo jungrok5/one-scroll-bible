@@ -45,7 +45,7 @@
    node motion/render.mjs h --page films/kingdom/film.html --stills 10,250     (landscape = the main film, 관리자 2026-12-05)
    node motion/render.mjs v --page films/kingdom/film.html --stills 10,250 */
 const { clamp, lerp, ss, eo, eio, win, canvas } = Pilot;
-const W = Pilot.W, H = Pilot.H, V = Pilot.ori === 'v', LAND = W > H, DUR = 1198;   // DUR = script.json dur (checked at setup)
+const W = Pilot.W, H = Pilot.H, V = Pilot.ori === 'v', LAND = W > H, DUR = 1245;   // DUR = script.json dur (checked at setup)
 const hasF = n => typeof window[n] === 'function';
 
 // ---------------------------------------------------------------- the old script (rounds/script-7.json) for the older pages
@@ -313,46 +313,46 @@ for (const k of ['ccross', 'tomb', 'scroll', 'caes']) MODS[k].pin = true;
 // opts.glow = a warm bloom at that point of the frame at the middle of the dissolve: a light-to-light hand-off); touching ranges cut.
 // frame-qa: planned effects that are not faults — [film s from, to, why] (left out of the render fingerprint, so editing it needs no re-render)
 const QA_PLANNED = [
-  [690.5, 691.0, 'the alley fades to black and the praetorium comes up out of it (#233 A1, P3B fin)'],
-  [1077.7, 1083.6, "the witnesses' lines fly over the globe's rim — thin moving heads crossing a cell, not a flicker (checked 2026-12-12, 1079–1081 s)"],
+  [699.8, 700.3, 'the alley fades to black and the praetorium comes up out of it (#233 A1, P3B fin)'],
+  [1166.7, 1174.1, "(now under S4, #250) the witnesses' lines fly over the globe's rim — thin moving heads crossing a cell, not a flicker (checked 2026-12-12, 1079–1081 s)"],
   // the pops frame-qa found in the render of 2026-12-11 (b146aaa9…), looked at frame by frame: cuts between shots inside one block. Seconds, not
   // line anchors — when the voice moves they go stale and frame-qa lists the cuts again (look again then). 17.07 is left out: the lake's glare drops in one frame.
-  [94.85, 95.08, 'underwater → the surface, a fast rise (planned)'],
-  [182.95, 183.05, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [202.95, 203.05, 'the cream fog opens on the roof-hole light (planned)'],
-  [264.95, 265.05, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [269.55, 269.65, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [276.75, 276.85, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [309.85, 309.95, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [103.15, 103.38, 'underwater → the surface, a fast rise (planned)'],
+  [192.05, 192.15, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [212.05, 212.15, 'the cream fog opens on the roof-hole light (planned)'],
+  [276.35, 276.45, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [280.95, 281.05, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [288.15, 288.25, 'a camera cut inside the block (checked by eye 2026-12-11)'],
   [321.25, 321.35, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [333.15, 333.25, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [414.45, 414.55, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [429.45, 429.55, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [452.45, 452.55, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [459.75, 459.85, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [469.25, 469.35, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [473.55, 473.65, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [487.15, 487.25, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [490.55, 490.65, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [332.65, 332.75, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [344.55, 344.65, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [425.85, 425.95, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [440.85, 440.95, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [463.85, 463.95, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [471.15, 471.25, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [480.65, 480.75, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [484.95, 485.05, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [498.55, 498.65, 'a camera cut inside the block (checked by eye 2026-12-11)'],
   [501.95, 502.05, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [528.58, 528.68, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [601.45, 601.55, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [608.05, 608.15, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [625.62, 625.72, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [627.95, 628.05, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [645.35, 645.45, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [650.15, 650.25, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [652.35, 652.45, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [661.55, 661.65, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [662.35, 662.48, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [665.15, 665.25, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [666.55, 666.65, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [669.55, 669.65, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [908.52, 908.72, 'underwater → the surface again (planned)'],
-  [1048.65, 1048.75, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [1069.98, 1070.08, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [1097.85, 1097.95, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [1101.08, 1101.18, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [513.35, 513.45, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [546.88, 546.98, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [610.75, 610.85, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [617.35, 617.45, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [634.92, 635.02, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [637.25, 637.35, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [654.65, 654.75, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [659.45, 659.55, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [661.65, 661.75, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [670.85, 670.95, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [671.65, 671.78, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [674.45, 674.55, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [675.85, 675.95, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [678.85, 678.95, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [924.52, 924.72, 'underwater → the surface again (planned)'],
+  [1085.25, 1085.35, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [1106.58, 1106.68, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [1124.45, 1124.55, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [1127.68, 1127.78, 'a camera cut inside the block (checked by eye 2026-12-11)'],
 ];
 let CLIPS = [];
 function buildClips() {
@@ -360,6 +360,7 @@ function buildClips() {
   const S1 = (blk, f0, b0, f1, o) => [blk, [[f0, b0], [f1, b0 + f1 - f0]], o];   // slope 1 from (f0, b0) to f1
   const OT = id => OLDL[id].at;                                       // an old-script time
   const EG = OTW => OTW;                                              // (readability: a literal old second)
+  const VEILT0 = A('Q14a', .6);   // S3's veil: part 6's own film seconds, 2.6 s before its tear (Q14a + 3.2) so it opens on 「십자가로 여셨습니다」
   CLIPS = [
     // 1부 — 갈릴리 새벽 (sample-part1): cuts inside one world
     // #166 W1 (the music window after N09, T1 at 31): the old shots run on at ≈1.1× through the boat into the scroll glide (old N07's shot,
@@ -376,9 +377,11 @@ function buildClips() {
     S1('P2', A('N44'), OT('N44'), A('N111')),                         // N44: the King on the road (village)
     id('SHORTS', A('N111'), A('L41')),                                // N111: Peter's house (short-scenes room)
     S1('P2', A('L41'), OT('L41') + .1, A('N46')),                     // L41 Q41 N45 L42 Q42: the healings → white → the roof opened
-    S1('P2', A('N46'), OT('N46'), A('N47', 1.3)),                     // N46 L42b Q43 N46b: the tax collector's table
-    // N47: light to light → the window; the slow pull-out (old 232.5 → 237.6) runs under the caption so it never sits on the King (#153)
-    ['P2', [[A('N47', .1), EG(232.5)], [A('C11'), EG(237.6)]]],
+    S1('P2', A('N46'), OT('N46'), A('K01', 1.0)),                     // N46 L42b Q43 N46b: the tax collector's table
+    // K01 K02 (#249 the answer, spec: 「스테인드글라스 창의 칸들이 말과 함께 켜짐 → 창 전체가 온전해짐」): the table dissolves (1.2 s) into
+    // the window of part 2 and its panes relight with the words (old 216.5 → 229.3 at 1.48×, the man turns back on 「식탁에 앉았습니다」);
+    // K02 on the whole window, then the slow pull-out (old 232.5 → 237.6) to C11 so it never sits on the King (#153)
+    ['P2', [[A('K01', -.2), EG(216.5)], [A('K02'), EG(229.3)], [A('C11'), EG(237.6)]]],
     // 3부 — 베드로가 기다린 왕
     S1('P3A', A('C11'), EG(238.9), A('N119')),                        // C11 N10 N11 N12 N12c: the legion → the crowd → baskets → the field
     // N119: alone up the hill (Doré engraving). 1.44×: the old page had 10.6 s for the hill, N119 has 7 — at slope 1 the cut came
@@ -414,14 +417,19 @@ function buildClips() {
     // the lamp, the lake in the window → (cut) the written line close, it wakes to gold, its light swells → the hillside crowd in that light
     ['BREAD', [[A('N173'), 0], [A('N174', .6), A('N174', .6) - A('N173')]]],
     ['PEN', [[A('N174', -.6), 0], [A('Q140', 3.4), A('Q140', 3.4) - A('N174', -.6)]], { glow: [.6, .32] }],   // (years later, the same lamp: light to light)
-    S1('HILL', A('Q140', 2.2), 14.4, A('N28b'), { glow: [.5, .45] }),
-    ['P6A', [[A('N28b'), EG(694.4)], [A('N29'), EG(699.6)], [A('N29', .7), EG(700.3)]]],   // N28b: the night earth — #233 A2: it runs .7 s past the cut so the page dissolves over the globe (it switched off in one frame)        // N28b: the night earth
-    S1('P6B', A('N29'), EG(700.3), A('N36')),                        // N29: the illuminated page (그날) — the gold runs round its border
+    S1('HILL', A('Q140', 2.2), 14.4, A('N36'), { glow: [.5, .45] }),   // (#250: N28b N29 are gone — their words are S4 now, their shots with it)
     id('M25', A('N36'), A('L14', .9)),                                // N36 (the three doors) L13 Q20 (the lights join and rise) — sample-r10-matt25, re-staged
     // L14 Q21: the rising light of Matthew 25 hands over to the page again (light to light), the page develops into the gold world;
-    // N180 N29d at 0.57 as before; N29e N181: the village lights go on, window by window, the camera glides down to one window (old
-    // 725–737.95 at 0.54) and its light carries into the prayer room (N30) → the lamp and scroll, the end card
-    ['P6B', [[A('L14', -.8), EG(707.0)], [A('N180'), EG(719.5)], [A('N29d'), EG(725.0)], [A('N30'), EG(737.95)], [A('Q2'), EG(747.8)], [A('E1'), OT('E1')], [DUR, OT('E1') + DUR - A('E1')]], { glow: [.5, .3] }],   // #166 W5: E1 → DUR at slope 1 (the end card 22 s, the flame at its own speed)
+    // S1 (the one sentence, #249): the gold world, its lake villages (old 716.5 → 720.5);
+    // S2: the window of part 2 again, its panes lighting with the three words (as K01); S3 「칼이 아니라 십자가로 여셨습니다」: the veil torn
+    // from top to bottom (part 6's own shot); S4 「겨자씨처럼 자라고 … 다 이루어집니다」: the night earth whose villages light one by one
+    // (old N28b, made for these words); N180 dissolves back into the gold world where S1 left it; N29d at 0.46; N29e: the village lights go
+    // on, window by window, the camera glides down to one window (old 725–737.95 at 0.54) and its light carries into the prayer room (N30)
+    ['P6B', [[A('L14', -.8), EG(707.0)], [A('S1'), EG(716.5)], [A('S2', .6), EG(720.5)]], { glow: [.5, .3] }],
+    ['P2', [[A('S2', -.4), EG(216.5)], [A('S3'), EG(229.3)], [A('S3', .4), EG(229.7)]]],
+    ['VEIL', [[A('S3', -.4), VEILT0], [A('S4', .4), VEILT0 + A('S4', .4) - A('S3', -.4)]]],
+    ['P6A', [[A('S4', -.4), EG(694.4)], [A('N180', .7), EG(700.3)]]],   // #233 A2: it runs .7 s past the cut so the gold world dissolves over the globe
+    ['P6B', [[A('N180'), EG(720.5)], [A('N29d'), EG(725.0)], [A('N30'), EG(737.95)], [A('Q2'), EG(747.8)], [A('E1'), OT('E1')], [DUR, OT('E1') + DUR - A('E1')]], { glow: [.5, .3] }],   // #166 W5: E1 → DUR at slope 1 (the end card 22 s, the flame at its own speed)
   ];
 }
 const mapT = (an, t) => { for (let i = 0; i < an.length - 1; i++) { const [f0, o0] = an[i], [f1, o1] = an[i + 1]; if (t <= f1 || i === an.length - 2) return o0 + (o1 - o0) * clamp((t - f0) / (f1 - f0)); } return an[0][1]; };
@@ -442,7 +450,7 @@ function buildText(TBR) {
       if (l.kind === 'label') { const q = V2.find(x => x.at >= l.at - .01), qn = q && next(q); TEXT.push(['label', l.id, l.id === 'L105' ? TBR.label105[0] + OFFR : l.at, l.id === 'L105' ? TBR.label105[1] + OFFR : (qn ? qn.at : ROO[1]) - .2]); continue; }
       if (!spoken(l)) continue;
       const n = next(l), b = Math.min((n ? n.at : ROO[1]) - (l.kind === 'quote' ? .1 : .25), ROO[1] - .25), W2 = TBR.textWin[l.id];
-      TEXT.push([l.kind === 'quote' ? 'quote' : 'sub', l.id, W2 ? W2[0] + OFFR : l.at, W2 ? W2[1] + OFFR : b, W2 ? W2[2] : null, W2 ? W2[3] : null]); continue; }
+      TEXT.push([l.kind === 'quote' ? 'quote' : 'sub', l.id, W2 ? W2[0] + OFFR : l.at, W2 ? Math.min(W2[1] + OFFR, b) : b, W2 ? W2[2] : null, W2 ? W2[3] : null]); continue; }
     if (l.id === 'T1') { TEXT.push(['title', l.id, l.at, cur('N09c') - .45]); continue; }   // part 1: the title holds over the next line, leaves before the real question
     if (l.id === 'E1') { TEXT.push(['end', l.id, l.at, DUR + 2]); continue; }               // part 6b: the end card never fades out
     if (/^C\d+$/.test(l.id)) { TEXT.push(['chapter', l.id, l.at, (next(l)?.at ?? l.at + 3) - .3]); continue; }
@@ -454,7 +462,12 @@ function buildText(TBR) {
     TEXT.push([l.kind === 'quote' ? 'quote' : 'sub', l.id, l.at, b]); }
   // Q132 (눅 22:32) is on screen only (voice null, 관리자 #152): it comes with its label L110 and holds to just before C5 (the retime gave
   // it 2.6 s from its own at — too short to read); N168's caption leaves before it
-  { const a = cur('L110'), b = cur('C5'), n = TEXT.find(x => x[1] === 'N168'); if (n) n[3] = Math.min(n[3], a - .1); TEXT.push(['quote', 'Q132', a + .25, b - .1]); }
+  // (#249: K08 「쓰러진 사람이, 다시 일어섰습니다」 now follows it — the quote leaves before the next spoken line, not at C5)
+  // the caption before it (N168, now K13) leaves before it
+  { const a = cur('L110'), b = Math.min(cur('C5'), (V2.find(x => x.at > a + .01) || { at: DUR }).at);
+    for (const x of TEXT) if (x[0] === 'sub' && x[2] < a && x[3] > a - .1) x[3] = a - .1;
+    const lb = TEXT.find(x => x[1] === 'L110'); if (lb) lb[3] = b - .1;   // its label leaves with it (the first spoken line after a label is K08 now)
+    TEXT.push(['quote', 'Q132', a + .25, b - .1]); }
   // #166 music windows W1 W3 W4: the caption leaves with its voice (the take + ≈1 s; the veil's quote and label + ≈3 s to read), so the
   // window plays on a clean picture instead of one caption held 15–19 s (W2's Q115 has its own window in the rooster page; W5 is the end card)
   { const CAPW = { N09: ['N09', 5.0], L8d: ['Q14a', 7.6], Q14a: ['Q14a', 7.6], N168: ['N168', 5.4] };
@@ -510,7 +523,10 @@ function drawBlock(ctx, clip, t) { const blk = BL[clip[0]], tb = mapT(clip[1], t
   return r || { k: 1 }; }
 // a slow push into scenes that stood still (관리자 #241, 2026-12-12: frame-qa per scene — 93–94 % held frames; the rule: a still scene
 // still has the camera creep in). [film s from, to, how much larger at the end] — the block's own frame, before any caption, from the centre
-const PUSH = [[58, 65.2, .05], [405.3, 435.4, .08], [873.4, 880.2, .05]];   // linear: an eased start or end would hold again
+// Line anchors, not seconds (#250: the +47 s of the answer round left the seconds behind). #250: N100 A01 A02 (the room held still 15 s) and
+// K03 K04 (Zacchaeus' lit door, 8 s), K06 K07 (the three crosses, 10 s), K11 Q150 K12 (Peter before the crowd, 15 s) creep in too.
+let PUSH = [];   // linear: an eased start or end would hold again
+const setPush = () => { PUSH = [[cur('N100'), cur('N101'), .10], [cur('N20'), cur('N132'), .08], [cur('N160') - 6.8, cur('N160'), .05], [cur('K03'), cur('N133'), .08], [cur('K06'), cur('Q14a') - 4.0, .06], [cur('K11'), cur('N172'), .06]]; };
 let PZ = null;
 function pushIn(ctx, t) { const p = PUSH.find(([a, b]) => t >= a && t < b); if (!p) return;
   const s = 1 + p[2] * clamp((t - p[0]) / (p[1] - p[0])); if (s <= 1.0005) return;
@@ -582,7 +598,7 @@ async function setup() {
   // the smudge dissolve, as 1단계); N25e (now silent) 5.2 s before Q14a so the veil's descent still has ~5 s; C5 (old part title) on C15.
   // xN150: N150's narration ends N24c's caption window (the dolly zoom lands before the road).
   W5 = warpOld([[482.8, cur('N23c')], [488.3, cur('N151')], [493.8, cur('N24')], [499.5, cur('N152')], [504.3, cur('Q131')], [513.6, cur('N24c')], [520.4, cur('N25') - 1.1],
-    [528.3, cur('N25d')], [550.4, cur('N25b')], [555.2, cur('Q13')], [561.6, cur('Q14')], [566.8, cur('N25c')], [570.9, cur('Q14a') - 5.2], [577.6, cur('Q14a')], [584.5, cur('N25f')],
+    [528.3, cur('N25d')], [550.4, cur('N25b')], [555.2, cur('Q13')], [561.6, cur('Q14')], [566.8, cur('N25c')], [570.9, cur('Q14a') - 4.0], [577.6, cur('Q14a')], [584.5, cur('N25f')],
     [594.9, cur('N25g')], [603.9, cur('N26')], [610.9, cur('N26b')], [620.5, cur('C15')]],
     { L8: cur('N151') - .2, L8c: cur('N25d') + 1.6, Q13a: cur('N25d') + 1.8, L8d: cur('Q14a') - .2, C5: cur('C15') }, [{ id: 'xN150', at: cur('N150'), text: Film.text('N150') }]);
   B5CW = WB(W5, ['N23c', 'L8', 'Q12b', 'N24', 'N24b', 'Q12a', 'N24c', 'N25', 'N25d', 'L8c', 'Q13a', 'N25b', 'Q13', 'Q14', 'N25c', 'N25e', 'L8d', 'Q14a', 'N25f', 'N25g', 'N26', 'N26b', 'C5']);
@@ -626,7 +642,7 @@ async function setup() {
   { const B = { N36: cur('N36') - 1.0, L13: cur('L13'), Q20b: cur('N36') + .1, N36c: cur('Q20') - .3, Q20: cur('Q20'), END: cur('L14') + .9 };
     B.pc = { Q20b: [B.Q20b, B.Q20b + 5.6], N36c: [B.N36c, B.N36c + 1.6], Q20: Film.timed('Q20', Film.text('Q20'), B.Q20, cur('L14') - .1).map(q => q[1]), N36: [B.N36] };
     B25 = B; S25 = [[cur('N36') - 1, B.N36c, 'b'], [B.N36c, B.END + 1, 'c']]; }
-  buildClips(); buildText(TBR);
+  buildClips(); buildText(TBR); setPush();
   window.__CLIPS = CLIPS; window.__TEXT = TEXT; window.__BWD = BWD; window.__TP5D = TP5D; window.__W = { B1W, B4W, B5CW, B25, TEND };
 }
 // the current script's caption windows inside an r10 page (its buildText, clamped to its T1) → piece times (pieceTimes())

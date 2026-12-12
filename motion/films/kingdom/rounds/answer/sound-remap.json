@@ -1,0 +1,13 @@
+{
+ "why": "#249/#250 (2026-12-12): the answer round re-used shots — part 2's window under K01 and S2, the night earth under S4 — and dropped N28b/N29 (the page's gold border is no longer shown). Their effects follow the picture.",
+ "anchors": [[0, 0], [1245, 1245]],
+ "drop": ["X217"],
+ "fix": { "X216": 1115.8 },
+ "add": [
+  { "like": "X020", "id": "X020k", "at": 243.58, "len": 6.3, "why": "K01 — the panes fly back into the window (block 216.5→229.3 at 1.48×)" },
+  { "like": "X021", "id": "X021k", "at": 251.49, "why": "K01 — the man in the glass turns back to the sun" },
+  { "like": "X020", "id": "X020s", "at": 1154.62, "len": 6.0, "why": "S2 — the same window, at 1.68×" },
+  { "like": "X021", "id": "X021s", "at": 1161.58, "why": "S2 — the man turns back" },
+  { "like": "X216", "id": "X216s", "at": 1166.8, "why": "S4 — the veil → the night earth" }
+ ]
+}

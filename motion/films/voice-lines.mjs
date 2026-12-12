@@ -18,8 +18,9 @@ if (!film || !langs.length) { console.log('usage: voice-lines.mjs <film> <lang�
 const D = join(dirname(fileURLToPath(import.meta.url)), film);
 const j = f => JSON.parse(readFileSync(join(D, f), 'utf8').replace(/^﻿/, ''));
 const s = j('script.json'), spoken = l => (l.kind === 'narr' || l.kind === 'quote') && l.voice !== null;
-const p = existsSync(join(D, 'sound/place.json')) ? j('sound/place.json') : { at: Object.fromEntries(s.lines.filter(spoken).map(l => [l.id, l.at])) };
-const ids = Object.keys(p.at).sort((a, b) => p.at[a] - p.at[b]);
+// Lines = the spoken lines of script.json, in script order. (Until 2026-12-12 the list came from place.json, so after a script
+// round 「kingdom」 #250 — 19 added, 8 dropped — new lines were silently left out and dropped ones reported MISSING.)
+const ids = s.lines.filter(spoken).map(l => l.id);
 for (const L of langs) {
   const fromScript = L === 'ko' && !existsSync(join(D, 'i18n/ko.json'));
   const pk = fromScript ? Object.fromEntries(s.lines.map(l => [l.id, { text: l.voice ?? l.text }])) : j(`i18n/${L}.json`), out = {};
@@ -33,7 +34,23 @@ for (const L of langs) {
   }
   if (process.exitCode) process.exit();
   const F = join(D, 'sound', `voice-lines-${L}.json`);
+  // what to (re)record: lines with no take, or whose take reads another text (takes-<lang>/said.json from fetch-takes.mjs; the take in
+  // use = takes.json take[id], else the newest letter there is), and lines no longer spoken
+  const SAID = join(D, 'sound', `takes-${L}`, 'said.json'), TK = join(D, 'sound', 'takes.json');
+  const said = existsSync(SAID) ? JSON.parse(readFileSync(SAID, 'utf8')) : null, use = L === 'ko' && existsSync(TK) ? JSON.parse(readFileSync(TK, 'utf8')).take || {} : {};
+  const takeOf = id => use[id] || Object.keys(said).filter(k => k.startsWith(id + '-') && k.length === id.length + 2).sort().pop()?.slice(-1);
+  const prev = said ? Object.fromEntries(Object.keys(said).map(k => k.slice(0, -2)).map(id => [id, said[`${id}-${takeOf(id)}`]])) : null;
+  const redo = prev ? Object.fromEntries(Object.entries(out).filter(([id, t]) => prev[id] !== t)) : null;
   writeFileSync(F, JSON.stringify(out, null, 1) + '\n');
   for (const id in out) console.log(L, id, out[id]);
   console.log('→', F);
+  if (redo) {
+    const gone = Object.keys(prev).filter(id => !(id in out));
+    const R = join(D, 'sound', `voice-redo-${L}.json`);
+    writeFileSync(R, JSON.stringify(redo, null, 1) + '\n');
+    console.log(`\n녹음할 줄 ${Object.keys(redo).length}개 (${[...Object.values(redo).join('')].length}자) → ${R}`);
+    for (const id in redo) { const has = Object.keys(said).find(k => k.slice(0, -2) === id && said[k] === redo[id]);
+      console.log(`  ${prev[id] === undefined ? '+' : '~'} ${id} ${redo[id]}${has ? `   ← 이미 녹음됨 ${has}: takes.json take.${id} = "${has.slice(-1)}"` : ''}`); }
+    if (gone.length) console.log(`더 읽지 않는 줄 ${gone.length}개 (테이크는 두되 place.json에서 빼기): ${gone.join(' ')}`);
+  }
 }

@@ -32,59 +32,59 @@
  "silences": {
   "hard": [
    [
-    276.7,
+    288.1,
     "하드 컷 — K07 뚝"
    ],
    [
-    459.8,
+    471.2,
     "하드 컷 — K11a 뚝"
    ],
    [
-    648.17,
+    657.47,
     "닭 울음 — K15 뚝, W2a(674.5)까지 음악 0"
    ],
    [
-    743.9,
+    753.2,
     "하드 컷 — 빈 길 743.9–748.9 바람만"
    ],
    [
-    847.8,
+    863.8,
     "하드 컷 — 휘장 → 사흘 뒤 무덤(큐 경계 K20r/K21a)"
    ],
    [
-    880.2,
+    896.2,
     "하드 컷 — 골목 → 밤 호수(큐 경계 K21b/K22a)"
    ]
   ],
   "near": [
    [
-    109.7,
-    110.7,
+    118,
+    119,
     "NS1"
    ],
    [
-    332.2,
-    333.2,
+    343.6,
+    344.6,
     "NS2"
    ],
    [
-    652.4,
-    661.6,
+    661.7,
+    670.9,
     "가장 깊은 고요(음악 0, 바닥 −45 dB)"
    ],
    [
-    776,
-    776.8,
+    785.3,
+    786.1,
     "낙원 앞 0.8 s"
    ],
    [
-    790.1,
-    791,
+    806.1,
+    807,
     "NS4 휘장 직전"
    ],
    [
-    972.7,
-    973.3,
+    986.2,
+    986.8,
     "NS5"
    ]
   ],
@@ -203,7 +203,7 @@
   },
   {
    "id": "K02d",
-   "at": 65.2,
+   "at": 73.5,
    "len": 13.2,
    "part": 1,
    "scenes": [
@@ -222,7 +222,7 @@
    "takes": 2,
    "theme": "none",
    "id": "A1",
-   "at": 77.6,
+   "at": 85.9,
    "len": 18,
    "part": 1,
    "scenes": [
@@ -235,7 +235,7 @@
    "does": "빈 그물 → 깊은 데로 → 그물 가득 → 밧줄 끊김 95.6 하드 스톱",
    "prompt": "Galilean fishing-village film score at grey dawn, small ensemble of oud, frame drum, low strings and wooden flute: begins hushed and empty, a slow searching flute over a soft lapping string ostinato like water against a hull, weary, D dorian, about 72 BPM; at about 8 seconds a quiet pulse of frame drum and plucked oud starts as if something is about to happen; at about 14 seconds the whole ensemble surges with rushing tremolo strings and rising harp glissandi like a net suddenly filling, then cuts off sharply at about 18 seconds on an accented chord, no synths",
    "edit": {
-    "stop_at": 95.6,
+    "stop_at": 103.9,
     "why": "밧줄 끊김 — 하드 스톱"
    },
    "gen_len": 22,
@@ -245,7 +245,7 @@
    "takes": 2,
    "theme": "none",
    "id": "A2",
-   "at": 95.6,
+   "at": 103.9,
    "len": 31.5,
    "part": 1,
    "scenes": [
@@ -262,7 +262,7 @@
   },
   {
    "id": "K04",
-   "at": 126.9,
+   "at": 135.2,
    "len": 48.3,
    "part": 2,
    "scenes": [
@@ -280,7 +280,7 @@
   },
   {
    "id": "K05a",
-   "at": 174,
+   "at": 183.1,
    "len": 29.5,
    "part": 2,
    "scenes": [
@@ -294,8 +294,8 @@
    "takes": 2,
    "gives_way": [
     [
-     188.5,
-     202.7,
+     197.6,
+     211.8,
      "Q41 (낮게)"
     ]
    ],
@@ -305,7 +305,7 @@
   },
   {
    "id": "K05b",
-   "at": 202.4,
+   "at": 211.5,
    "len": 15.1,
    "part": 2,
    "scenes": [
@@ -319,8 +319,8 @@
    "takes": 2,
    "gives_way": [
     [
-     211.9,
-     216.8,
+     221,
+     225.9,
      "Q42"
     ]
    ],
@@ -329,7 +329,7 @@
   },
   {
    "id": "K06",
-   "at": 215.9,
+   "at": 225,
    "len": 21.3,
    "part": 2,
    "scenes": [
@@ -347,7 +347,7 @@
   },
   {
    "id": "K06r",
-   "at": 235.7,
+   "at": 244.8,
    "len": 12.6,
    "part": 2,
    "scenes": [
@@ -368,7 +368,7 @@
   },
   {
    "id": "K07",
-   "at": 246.9,
+   "at": 256,
    "len": 29.8,
    "part": 3,
    "scenes": [
@@ -383,7 +383,7 @@
    "intro_s": 3.3,
    "motif": "sword-1",
    "edit": {
-    "stop_at": 276.7,
+    "stop_at": 288.1,
     "why": "하드 컷(N119) — 함성과 같은 프레임"
    },
    "gen_len": 33.8,
@@ -392,7 +392,7 @@
   },
   {
    "id": "K07b",
-   "at": 276.7,
+   "at": 288.1,
    "len": 7.6,
    "part": 3,
    "scenes": [
@@ -409,7 +409,7 @@
   },
   {
    "id": "K08a",
-   "at": 283,
+   "at": 294.4,
    "len": 49.4,
    "part": 3,
    "scenes": [
@@ -427,7 +427,7 @@
   },
   {
    "id": "K08b",
-   "at": 332.9,
+   "at": 344.3,
    "len": 6,
    "part": 3,
    "scenes": [
@@ -440,15 +440,15 @@
    "prompt": "One low cello note, a deep D, very soft and dark, free tempo, sustained and slowly dying away. Nothing else.",
    "takes": 2,
    "near_silence": [
-    332.2,
-    333.2
+    343.6,
+    344.6
    ],
    "gen_len": 10,
    "cost": 300
   },
   {
    "id": "K09",
-   "at": 337.6,
+   "at": 349,
    "len": 41.9,
    "part": 3,
    "scenes": [
@@ -462,15 +462,15 @@
    "takes": 2,
    "gives_way": [
     [
-     356.6,
-     368.4,
+     368,
+     379.8,
      "Q11"
     ]
    ],
    "echo_out": {
     "from_s": 19,
     "len": 6,
-    "to": 495.3,
+    "to": 506.7,
     "what": "섬김의 화음 — 비올라의 단3도 하행부터(귀로)"
    },
    "gen_len": 45.9,
@@ -479,7 +479,7 @@
   },
   {
    "id": "K10a",
-   "at": 376.9,
+   "at": 388.3,
    "len": 29.1,
    "part": 4,
    "scenes": [
@@ -497,7 +497,7 @@
   },
   {
    "id": "K10b",
-   "at": 404.8,
+   "at": 416.2,
    "len": 31,
    "part": 4,
    "scenes": [
@@ -511,15 +511,15 @@
    "takes": 2,
    "gives_way": [
     [
-     419,
-     429.5,
+     430.4,
+     440.9,
      "Q10"
     ]
    ],
    "echo_out": {
     "from_s": 25,
     "len": 5.5,
-    "to": 781,
+    "to": 790.3,
     "what": "빈손의 맺음"
    },
    "gen_len": 35,
@@ -530,7 +530,7 @@
    "takes": 2,
    "theme": "none",
    "id": "B1",
-   "at": 434.6,
+   "at": 446,
    "len": 25.2,
    "part": 4,
    "scenes": [
@@ -544,13 +544,13 @@
    "prompt": "Bustling Middle Eastern market-town film score at bright noon: lively plucked oud and qanun over a light darbuka and frame-drum groove, finger cymbals and a cheeky clarinet line like a small man peeking through leaves, G major with a hijaz colour, about 104 BPM, sunny and crowded; at about 17 seconds everything stops at once on a held warm string chord, like a crowd falling silent when someone calls a name, a solo clarinet rises gently and hangs, ending at 24 seconds, no synths, no drum kit",
    "gives_way": [
     [
-     452.7,
-     459.8,
+     464.1,
+     471.2,
      "Q18"
     ]
    ],
    "edit": {
-    "stop_at": 459.8,
+    "stop_at": 471.2,
     "why": "하드 컷 — 한낮 → 그날 밤"
    },
    "gen_len": 29.2,
@@ -560,7 +560,7 @@
    "takes": 2,
    "theme": "none",
    "id": "B2",
-   "at": 459.8,
+   "at": 471.2,
    "len": 31,
    "part": 4,
    "scenes": [
@@ -586,7 +586,7 @@
    "takes": 2,
    "theme": "none",
    "id": "B3",
-   "at": 490.6,
+   "at": 502,
    "len": 12,
    "part": 4,
    "scenes": [
@@ -603,7 +603,7 @@
   },
   {
    "id": "K12",
-   "at": 501.3,
+   "at": 512.7,
    "len": 18,
    "part": 4,
    "scenes": [
@@ -620,7 +620,7 @@
   },
   {
    "id": "K13a",
-   "at": 518.6,
+   "at": 536.9,
    "len": 9,
    "part": 4,
    "scenes": [
@@ -637,7 +637,7 @@
   },
   {
    "id": "K13b",
-   "at": 526.4,
+   "at": 544.7,
    "len": 51.6,
    "part": 4,
    "scenes": [
@@ -652,8 +652,8 @@
    "takes": 2,
    "gives_way": [
     [
-     531.8,
-     541.1,
+     550.1,
+     559.4,
      "Q108"
     ]
    ],
@@ -663,7 +663,7 @@
   },
   {
    "id": "K14",
-   "at": 576.4,
+   "at": 587.7,
    "len": 51.9,
    "part": 5,
    "scenes": [
@@ -683,7 +683,7 @@
   },
   {
    "id": "K15",
-   "at": 627.6,
+   "at": 636.9,
    "len": 20.6,
    "part": 5,
    "scenes": [
@@ -696,13 +696,13 @@
    "prompt": "A night courtyard by a charcoal fire, in black and white: only a very low contrabass breath and a faint cello drone played sul tasto, no vibrato, no melody, about 48 BPM, barely felt. At about 8 seconds the sound narrows, thinner and more pressed. At about 15 seconds it narrows again — almost nothing, a single thread. At about 20.5 seconds it stops dead, as if cut, and nothing follows. No drums, no synths, no high strings.",
    "takes": 2,
    "edit": {
-    "stop_at": 648.17,
+    "stop_at": 657.47,
     "why": "닭 울음(N149 쉼표, 그림은 한 프레임에 마당 소리가 끊김)"
    },
    "deepest_quiet": {
     "at": [
-     648.2,
-     674.5
+     657.5,
+     683.8
     ],
     "music": 0,
     "floor_db": -45,
@@ -713,7 +713,7 @@
   },
   {
    "id": "W2a",
-   "at": 674.5,
+   "at": 683.8,
    "len": 8,
    "part": 5,
    "scenes": [
@@ -738,7 +738,7 @@
   },
   {
    "id": "W2b",
-   "at": 682,
+   "at": 691.3,
    "len": 10.5,
    "part": 5,
    "scenes": [
@@ -756,7 +756,7 @@
    "review": "M1",
    "alternative": {
     "id": "W2-alt",
-    "at": 674.5,
+    "at": 683.8,
     "len": 18,
     "takes": 2,
     "cost": 660,
@@ -767,7 +767,7 @@
   },
   {
    "id": "K17",
-   "at": 692.2,
+   "at": 701.5,
    "len": 19.3,
    "part": 6,
    "scenes": [
@@ -781,8 +781,8 @@
    "takes": 2,
    "gives_way": [
     [
-     698.9,
-     704.3,
+     708.2,
+     713.6,
      "Q5"
     ]
    ],
@@ -794,7 +794,7 @@
   },
   {
    "id": "K18a",
-   "at": 710.8,
+   "at": 720.1,
    "len": 17.2,
    "part": 6,
    "scenes": [
@@ -811,7 +811,7 @@
   },
   {
    "id": "K18b",
-   "at": 727.3,
+   "at": 736.6,
    "len": 16.6,
    "part": 6,
    "scenes": [
@@ -824,7 +824,7 @@
    "prompt": "Still the grey hill: the low drone continues, no pulse. At about half a second, two quiet low notes, one on the left and one on the right. At about 9.5 seconds the sound breathes in and widens without getting louder, and a faint, bent echo of a proud horn call — an old wish for places of honour — is heard distorted and out of tune. At about 16.5 seconds it stops at once. No drums, no synths.",
    "takes": 2,
    "edit": {
-    "stop_at": 743.9,
+    "stop_at": 753.2,
     "why": "하드 컷 — 「베드로는 없었습니다」 빈 길(743.9–748.9)은 바람만, 음악 0"
    },
    "gen_len": 20.6,
@@ -832,7 +832,7 @@
   },
   {
    "id": "K19",
-   "at": 749.9,
+   "at": 759.2,
    "len": 31.2,
    "part": 6,
    "scenes": [
@@ -846,8 +846,8 @@
    "takes": 2,
    "gives_way": [
     [
-     776.8,
-     781.9,
+     786.1,
+     791.2,
      "Q14"
     ]
    ],
@@ -864,7 +864,7 @@
   },
   {
    "id": "K19r",
-   "at": 781,
+   "at": 790.3,
    "len": 5.5,
    "part": 6,
    "scenes": [
@@ -884,7 +884,7 @@
   },
   {
    "id": "K20",
-   "at": 785.3,
+   "at": 794.6,
    "len": 5,
    "part": 6,
    "scenes": [
@@ -898,15 +898,15 @@
    "takes": 2,
    "intro_s": 3.2,
    "near_silence": [
-    790.1,
-    791
+    806.1,
+    807
    ],
    "gen_len": 9,
    "cost": 270
   },
   {
    "id": "W3",
-   "at": 792.3,
+   "at": 808.3,
    "len": 16.4,
    "part": 6,
    "scenes": [
@@ -927,7 +927,7 @@
   },
   {
    "id": "K20b",
-   "at": 807.9,
+   "at": 823.9,
    "len": 26.6,
    "part": 6,
    "scenes": [
@@ -944,7 +944,7 @@
   },
   {
    "id": "K20r",
-   "at": 834.1,
+   "at": 850.1,
    "len": 13.5,
    "part": 6,
    "scenes": [
@@ -964,7 +964,7 @@
   },
   {
    "id": "K21a",
-   "at": 847.5,
+   "at": 863.5,
    "len": 26.2,
    "part": 7,
    "scenes": [
@@ -983,7 +983,7 @@
   },
   {
    "id": "K21b",
-   "at": 873.4,
+   "at": 889.4,
    "len": 6.5,
    "part": 7,
    "scenes": [
@@ -1008,7 +1008,7 @@
    "takes": 2,
    "theme": "none",
    "id": "C1",
-   "at": 879.9,
+   "at": 895.9,
    "len": 21.5,
    "part": 7,
    "scenes": [
@@ -1027,7 +1027,7 @@
    "takes": 2,
    "theme": "none",
    "id": "C2",
-   "at": 901.4,
+   "at": 917.4,
    "len": 15,
    "part": 7,
    "scenes": [
@@ -1046,7 +1046,7 @@
    "takes": 2,
    "theme": "none",
    "id": "C3",
-   "at": 915.9,
+   "at": 929.4,
    "len": 16,
    "part": 7,
    "scenes": [
@@ -1063,7 +1063,7 @@
   },
   {
    "id": "K23",
-   "at": 931.1,
+   "at": 944.6,
    "len": 42.2,
    "part": 7,
    "scenes": [
@@ -1077,19 +1077,19 @@
    "takes": 2,
    "gives_way": [
     [
-     951.1,
-     956.6,
+     964.6,
+     970.1,
      "Q118"
     ],
     [
-     965.5,
-     968.6,
+     979,
+     982.1,
      "Q120"
     ]
    ],
    "near_silence": [
-    972.7,
-    973.3
+    986.2,
+    986.8
    ],
    "gen_len": 46.2,
    "cost": 1386,
@@ -1097,7 +1097,7 @@
   },
   {
    "id": "K23e",
-   "at": 931.9,
+   "at": 945.4,
    "len": 2,
    "part": 7,
    "scenes": [
@@ -1120,7 +1120,7 @@
   },
   {
    "id": "W4a",
-   "at": 973.5,
+   "at": 987,
    "len": 20.8,
    "part": 7,
    "scenes": [
@@ -1156,7 +1156,7 @@
   },
   {
    "id": "W4b",
-   "at": 975,
+   "at": 988.5,
    "len": 19.3,
    "part": 7,
    "scenes": [
@@ -1176,7 +1176,7 @@
   },
   {
    "id": "W4c",
-   "at": 992.2,
+   "at": 1005.7,
    "len": 3,
    "part": 7,
    "scenes": [
@@ -1200,7 +1200,7 @@
   },
   {
    "id": "K25",
-   "at": 996.9,
+   "at": 1019.4,
    "len": 43.2,
    "part": 8,
    "scenes": [
@@ -1215,8 +1215,8 @@
    "intro_s": 2.8,
    "gives_way": [
     [
-     1027,
-     1039.7,
+     1049.5,
+     1062.2,
      "Q6a"
     ]
    ],
@@ -1226,7 +1226,7 @@
   },
   {
    "id": "K26a",
-   "at": 1039.4,
+   "at": 1061.9,
    "len": 24.7,
    "part": 8,
    "scenes": [
@@ -1243,7 +1243,7 @@
   },
   {
    "id": "K26e",
-   "at": 1048.7,
+   "at": 1085.3,
    "len": 3,
    "part": 8,
    "scenes": [
@@ -1267,7 +1267,7 @@
   },
   {
    "id": "K26b",
-   "at": 1063.8,
+   "at": 1100.4,
    "len": 14.3,
    "part": 8,
    "scenes": [
@@ -1284,7 +1284,7 @@
   },
   {
    "id": "K27",
-   "at": 1077.1,
+   "at": 1113.7,
    "len": 33,
    "part": 8,
    "scenes": [
@@ -1298,8 +1298,8 @@
    "takes": 2,
    "gives_way": [
     [
-     1098.2,
-     1109.8,
+     1124.8,
+     1136.4,
      "Q20"
     ]
    ],
@@ -1309,7 +1309,7 @@
   },
   {
    "id": "K28a",
-   "at": 1109.5,
+   "at": 1136.1,
    "len": 13.5,
    "part": 8,
    "scenes": [
@@ -1329,7 +1329,7 @@
   },
   {
    "id": "K28b",
-   "at": 1122.4,
+   "at": 1173.4,
    "len": 8,
    "part": 8,
    "scenes": [
@@ -1351,7 +1351,7 @@
   },
   {
    "id": "K28c",
-   "at": 1129.9,
+   "at": 1180.9,
    "len": 13.3,
    "part": 8,
    "scenes": [
@@ -1369,7 +1369,7 @@
   },
   {
    "id": "K29a",
-   "at": 1142.5,
+   "at": 1193.5,
    "len": 14.2,
    "part": 8,
    "scenes": [
@@ -1386,7 +1386,7 @@
   },
   {
    "id": "K29b",
-   "at": 1156.2,
+   "at": 1203.2,
    "len": 10.5,
    "part": 8,
    "scenes": [
@@ -1408,7 +1408,7 @@
   },
   {
    "id": "K29c",
-   "at": 1166.3,
+   "at": 1213.3,
    "len": 9.4,
    "part": 8,
    "scenes": [
@@ -1422,8 +1422,8 @@
    "takes": 2,
    "gives_way": [
     [
-     1166.5,
-     1175.2,
+     1213.5,
+     1222.2,
      "Q2"
     ]
    ],
@@ -1432,7 +1432,7 @@
   },
   {
    "id": "W5b",
-   "at": 1173.9,
+   "at": 1220.9,
    "len": 23.6,
    "part": 8,
    "scenes": [
@@ -1452,7 +1452,7 @@
   },
   {
    "id": "W5a",
-   "at": 1174.1,
+   "at": 1221.1,
    "len": 23.4,
    "part": 8,
    "scenes": [
@@ -1633,6 +1633,90 @@
    "sec": 5,
    "at_before": 985.7,
    "why": "W4a 주제가 맺은 뒤 L110·Q132·C5 — 연출·사운드 감독 ④(나)"
+  },
+  {
+   "before": "N101",
+   "sec": 8.3,
+   "at_before": 65.2,
+   "why": "A01 A02 (8.5s, 자리 0.3s)"
+  },
+  {
+   "before": "N41",
+   "sec": 0.8,
+   "at_before": 144.5,
+   "why": "N40 새 테이크 9.88s (+2.2s)가 N41에 닿음"
+  },
+  {
+   "before": "C11",
+   "sec": 2.3,
+   "at_before": 247.9,
+   "why": "K01 K02 (10.7s, 자리 8.4s)"
+  },
+  {
+   "before": "N133",
+   "sec": 6.9,
+   "at_before": 518.9,
+   "why": "K03 K04 (7.7s, 자리 0.8s)"
+  },
+  {
+   "before": "N135b",
+   "sec": -4,
+   "at_before": 550.9,
+   "why": "Q108b(눅 19:44) 뺀 자리 — 폐허는 말 없이 2.6초만"
+  },
+  {
+   "before": "N137",
+   "sec": -3,
+   "at_before": 566.7,
+   "why": "N136 뺀 자리 — 해 지는 성·문마다 등불은 말 없이 약 8초"
+  },
+  {
+   "before": "C13",
+   "sec": -2,
+   "at_before": 577.6,
+   "why": "N137이 짧아짐 — 5부 앞 숨을 예전만큼"
+  },
+  {
+   "before": "N25e",
+   "sec": 6.7,
+   "at_before": 786,
+   "why": "K06 K07 (6.7s, 자리 0.0s)"
+  },
+  {
+   "before": "N164",
+   "sec": -2.5,
+   "at_before": 916.1,
+   "why": "N163b 뺀 자리 — 그물 끌어 올리는 그림은 말 없이"
+  },
+  {
+   "before": "C5",
+   "sec": 9,
+   "at_before": 997.4,
+   "why": "K08 K09 (5.7s, 자리 -3.3s)"
+  },
+  {
+   "before": "N172",
+   "sec": 14.1,
+   "at_before": 1048.7,
+   "why": "K11 Q150 K12 (14.7s, 자리 0.7s)"
+  },
+  {
+   "before": "N36",
+   "sec": -10,
+   "at_before": 1089.5,
+   "why": "N28b·N29 뺀 자리 — 산 위 무리에서 바로 '예수님이 다시 오시는 그날'로"
+  },
+  {
+   "before": "N180",
+   "sec": 24.4,
+   "at_before": 1122.4,
+   "why": "S1 S2 S3 S4 (25.3s, 자리 1.0s)"
+  },
+  {
+   "before": "N30",
+   "sec": -4,
+   "at_before": 1156.2,
+   "why": "N181 뺀 자리"
   }
  ],
  "owner_decisions": {

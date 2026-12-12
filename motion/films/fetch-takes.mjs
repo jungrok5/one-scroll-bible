@@ -2,7 +2,7 @@
 //   node motion/films/fetch-takes.mjs <film> <lang> <sessions.json> <status.json…>
 // sessions.json  { lineId: [sessionId, …] }   (the session ids each generate call returned, in order: take a, b, …)
 // status.json    saved creative_get_flow_run_status results (signed content URLs, valid ~2 h)
-// → motion/films/<film>/sound/takes-<lang>/<lineId>-<a|b>.mp3, and the generation ids in takes-<lang>/gen.json
+// → motion/films/<film>/sound/takes-<lang>/<lineId>-<a|b>.mp3, the generation ids in takes-<lang>/gen.json, the text each take reads in said.json
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +11,9 @@ const D = join(HERE, film, 'sound', 'takes-' + lang); mkdirSync(D, { recursive: 
 const sess = JSON.parse(readFileSync(sessFile, 'utf8')), who = {};
 for (const [id, list] of Object.entries(sess)) list.forEach((s, k) => who[s] = id + '-' + 'abcd'[k]);
 const genF = join(D, 'gen.json'), gen = existsSync(genF) ? JSON.parse(readFileSync(genF, 'utf8')) : {};
+// said.json { "<id>-<take>": the text that take reads } — voice-lines.mjs compares the script with it to list what to record again
+// (2026-12-12 「kingdom」 #250: comparing with the previous voice-lines file lost the list on a second run)
+const saidF = join(D, 'said.json'), said = existsSync(saidF) ? JSON.parse(readFileSync(saidF, 'utf8')) : {};
 let got = 0, left = 0;
 // a status file, or the session transcript (.jsonl) itself: every creative_get_flow_run_status result in it is read
 // (2026-11-15 「그리스도」 en — no hand-copying of 68 signed URLs into files)
@@ -29,8 +32,10 @@ for (const f of status) for (const j of await statuses(f)) {
     const out = join(D, name + '.mp3');
     if (!existsSync(out)) { const r = await fetch(g.content_url); if (!r.ok) { console.log('fetch failed', name, r.status); continue; } writeFileSync(out, Buffer.from(await r.arrayBuffer())); got++; }
     gen[name] = g.id;
+    if (g.prompt) said[name] = g.prompt;
   }
 }
 writeFileSync(genF, JSON.stringify(gen, null, 1) + '\n');
+writeFileSync(saidF, JSON.stringify(said, null, 1) + '\n');
 const want = Object.keys(who).length, have = Object.keys(gen).length;
 console.log(`${lang}: downloaded ${got}, recorded ${have}/${want}${left ? `, ${left} not ready` : ''}`);

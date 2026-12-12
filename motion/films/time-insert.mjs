@@ -55,7 +55,12 @@ for (const fn of existsSync(S) ? readdirSync(S).filter(n => /^plan-score.*\.json
   p.time_inserts = [...(p.time_inserts || []), ...pts.map(({ before, sec, t, why }) => ({ before, sec, at_before: t, why }))];
   out[join(S, fn)] = JSON.stringify(p, null, 1) + '\n'; }
 // film.html DUR
-const fh = join(D, 'film.html'); if (existsSync(fh)) { const h = readFileSync(fh, 'utf8'), m = h.match(/DUR = (\d+(?:\.\d+)?)/); if (m) out[fh] = h.replace(m[0], `DUR = ${dur}`); }
+// + QA_PLANNED [from, to, why] film seconds (「kingdom」 #250, 2026-12-12: they were left behind by +47 s and frame-qa relisted every cut;
+// film.html's other film-second tables, e.g. PUSH, are anchored by line id instead — keep it that way)
+const fh = join(D, 'film.html'); if (existsSync(fh)) { let h = readFileSync(fh, 'utf8'); const m = h.match(/DUR = (\d+(?:\.\d+)?)/); if (m) h = h.replace(m[0], `DUR = ${dur}`);
+  h = h.replace(/(const QA_PLANNED = \[)([\s\S]*?)(\n\];)/, (_, a, body, z) => a + body.replace(/\[(\d+(?:\.\d+)?), (\d+(?:\.\d+)?),/g,
+    (_, x, y) => `[${+f(+x, 'QA_PLANNED').toFixed(2)}, ${+f(+y, 'QA_PLANNED').toFixed(2)},`) + z);
+  out[fh] = h; }
 
 for (const p of pts) console.log(`+${p.sec}s 앞: ${p.before} (${p.t}) — ${p.why || ''}`);
 console.log(`길이 ${dur0} → ${dur}`);

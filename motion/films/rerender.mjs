@@ -1,7 +1,7 @@
 // Re-render only what changed: the given time ranges of a film's finished render, spliced into it without re-encoding the rest
 // (관리자 2026-12-07 #187 "지금 렌더링을 다시하는 이유도 뭔가 고려를 못해서 … 다음 영상에선 그렇지않게" — a 20-minute film takes
 // ~1.5 h per orientation to render whole; join2–6 of 「kingdom」 did this splice by hand).
-//   node motion/films/rerender.mjs <film> <h|v> <from-to>[,<from-to>…] [--check 8] [--dry]
+//   node motion/films/rerender.mjs <film> <h|v> <from-to|BLOCK>[,…] [--check 8] [--dry]   (BLOCK = every shot of that edit-table block)
 // Works because every render has the same stream shape (render.mjs osb-upload: closed GOP, a keyframe every 2 s from 0, no B-frames):
 // a range is widened to whole 2-second GOPs and the new GOPs replace the old ones by stream copy.
 // Safety first — a change can reach outside the ranges you name (lib-film.js, sync-ko.json, a shared look): before splicing, N frames
@@ -18,8 +18,15 @@ const HERE = dirname(fileURLToPath(import.meta.url)), OUT = join(HERE, '..', 'ou
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i > -1 ? args.splice(i, 2)[1] : d; };
 // ranges may come comma- or space-separated (2026-12-11: "0-12 338-380 846-851" rendered only 0–12, dropped the rest silently and
 // stamped the master as current — the fixes in the dropped ranges were missing under a 'current' stamp)
-const NCHK = +opt('check', 8), DRY = args.includes('--dry'), [film, ori, ...rest] = args.filter(a => !a.startsWith('--')), spec = rest.join(',');
-if (rest.some(r => !/^[\d.]+-[\d.]+(,[\d.]+-[\d.]+)*$/.test(r))) { console.error(`✗ 구간은 <초>-<초> 형식: ${rest.join(' ')}`); process.exit(2); }
+// a token may also be a block name of the edit table (WOOD, P1 …): every shot that block draws (out/<film>-shots-sync.json). Use it when a
+// MODULE changed — 2026-12-12: the woodcut's followers were fixed and only 370–379.1 re-rendered, but the change reached back to 367 s
+// (the check refused the next splice; an earlier one had passed with 8 samples, none of them in 338–370)
+const NCHK = +opt('check', 8), DRY = args.includes('--dry'), [film, ori, ...rest0] = args.filter(a => !a.startsWith('--'));
+const blkR = n => { const f = join(OUT, `${film}-shots-sync.json`); if (!existsSync(f)) { console.error(`✗ ${f} 없음 — shot-sync.mjs ${film} 먼저`); process.exit(2); }
+  const s = JSON.parse(readFileSync(f, 'utf8')).shots.filter(x => x.blk === n); if (!s.length) { console.error(`✗ 편집표에 블록 ${n} 없음`); process.exit(2); }
+  return s.map(x => `${x.from}-${x.to}`).join(','); };
+const rest = rest0.flatMap(r => r.split(',')).map(r => /^[A-Za-z][\w]*$/.test(r) ? blkR(r) : r), spec = rest.join(',');
+if (rest.some(r => !/^[\d.]+-[\d.]+(,[\d.]+-[\d.]+)*$/.test(r))) { console.error(`✗ 구간은 <초>-<초> 형식 또는 블록 이름: ${rest0.join(' ')}`); process.exit(2); }
 if (!film || !/^[hv]$/.test(ori || '') || !spec) { console.error('usage: rerender.mjs <film> <h|v> <from-to>[,<from-to>…] [--check 8] [--dry]'); process.exit(2); }
 const GOP = 2, FPS = 30, TOL = 6;   // TOL: max mean |difference| of an 8×8 block (0–255), fresh still vs the encoded render. Calibrated 2026-12-07 on 「kingdom」 v, code unchanged since the render: 8 frames 0.8–2.1 → 6 ≈ 3× the noise
 const base = join(OUT, `${film}-${ori}-narr.mp4`), page = `films/${film}/film.html`;

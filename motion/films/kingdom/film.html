@@ -314,6 +314,7 @@ for (const k of ['ccross', 'tomb', 'scroll', 'caes']) MODS[k].pin = true;
 // frame-qa: planned effects that are not faults — [film s from, to, why] (left out of the render fingerprint, so editing it needs no re-render)
 const QA_PLANNED = [
   [690.5, 691.0, 'the alley fades to black and the praetorium comes up out of it (#233 A1, P3B fin)'],
+  [1077.7, 1083.6, "the witnesses' lines fly over the globe's rim — thin moving heads crossing a cell, not a flicker (checked 2026-12-12, 1079–1081 s)"],
   // the pops frame-qa found in the render of 2026-12-11 (b146aaa9…), looked at frame by frame: cuts between shots inside one block. Seconds, not
   // line anchors — when the voice moves they go stale and frame-qa lists the cuts again (look again then). 17.07 is left out: the lake's glare drops in one frame.
   [94.85, 95.08, 'underwater → the surface, a fast rise (planned)'],
@@ -505,7 +506,17 @@ function endCard(ctx, t, a, b) {
 function drawBlock(ctx, clip, t) { const blk = BL[clip[0]], tb = mapT(clip[1], t); let r;
   const prev = OWNER; OWNER = MODS[blk.mods[0]] || null;   // a module that makes its GL context on its first frame is still counted
   try { r = blk.w ? withScript(blk.w(), () => blk.draw(ctx, tb)) : blk.old ? withOld(() => blk.draw(ctx, tb)) : blk.draw(ctx, tb); } finally { OWNER = prev; }
+  pushIn(ctx, t);
   return r || { k: 1 }; }
+// a slow push into scenes that stood still (관리자 #241, 2026-12-12: frame-qa per scene — 93–94 % held frames; the rule: a still scene
+// still has the camera creep in). [film s from, to, how much larger at the end] — the block's own frame, before any caption, from the centre
+const PUSH = [[58, 65.2, .05], [405.3, 435.4, .08], [873.4, 880.2, .05]];   // linear: an eased start or end would hold again
+let PZ = null;
+function pushIn(ctx, t) { const p = PUSH.find(([a, b]) => t >= a && t < b); if (!p) return;
+  const s = 1 + p[2] * clamp((t - p[0]) / (p[1] - p[0])); if (s <= 1.0005) return;
+  if (!PZ) PZ = canvas(W, H); const z = PZ.getContext('2d'); z.setTransform(1, 0, 0, 1, 0, 0); z.globalAlpha = 1; z.globalCompositeOperation = 'copy'; z.drawImage(ctx.canvas, 0, 0);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'copy'; ctx.imageSmoothingQuality = 'high';
+  const w = W / s, h = H / s; ctx.drawImage(PZ, (W - w) / 2, (H - h) / 2, w, h, 0, 0, W, H); ctx.restore(); }
 function draw(ctx, t) {
   const act = clipsAt(t); if (!act.length) act.push(CLIPS[CLIPS.length - 1]);
   let bk = 1, rgb = '10,8,10';

@@ -19,6 +19,20 @@ export function ctx(film) {
   return { film, d, s, lines, review: J(join(d, 'review.json')) || {}, place: J(join(d, 'sound/place.json')), cues: J(join(d, 'sound/cues.json')),
     up: (J(join(ROOT, 'motion/youtube/uploaded.json')) || {})[film], src: () => readdirSync(d).filter(f => /\.(html|js)$/.test(f)).map(f => join(d, f)) };
 }
+// the thumbnail shows the scene, the title makes the promise — two different jobs, so they must not say the same words (관리자 #243
+// 2026-12-12, from 「피클 100배」 ch.6 "썸네일과 제목이 같은 말을 하면 둘 중 하나가 낭비"). Words of the topic (quoted in the title: '그리스도',
+// 「…」) may appear in both; two or more other shared words fail. Thumbs: review.json publish_plan.thumbs {A: [lines], …}; titles:
+// publish_plan.title and every youtube.json title.
+export function thumbTitleWhy(c) {
+  const pp = c.review?.publish_plan, th = pp?.thumbs; if (!th) return [];
+  const toks = s => (String(s).match(/[가-힣A-Za-z0-9]+/g) || []).map(w => w.replace(/(에서|으로|까지|부터|의|은|는|이|가|을|를|도|에|로|과|와|만)$/, '')).filter(w => w.length >= 2);
+  const y = J(join(c.d, 'youtube.json')) || {}, yi = Array.isArray(y) ? y : (y.videos || Object.values(y).filter(v => v && typeof v === 'object'));
+  const titles = [...new Set([pp.title, ...yi.map(v => v.title)].filter(Boolean))], why = [];
+  for (const T of titles) { const topic = new Set(toks((T.match(/['‘"“「『]([^'’"”」』]+)['’"”」』]/g) || []).join(' '))), tt = new Set(toks(T));
+    for (const [k, lines] of Object.entries(th)) { if (!Array.isArray(lines) || typeof lines[0] !== 'string') continue;
+      const shared = [...new Set(toks(lines.join(' ')))].filter(w => !topic.has(w) && tt.has(w));
+      if (shared.length >= 2) why.push(`썸네일 ${k}와 제목 「${T}」이 같은 말(${shared.join('·')}) — 썸네일은 장면, 제목은 약속을 맡긴다(#243)`); } }
+  return why; }
 // the picture's code as one fingerprint (comments and whitespace dropped, so a comment edit does not demand a re-render);
 // film.mjs run <film> picture writes it next to the render: motion/out/<film>-v-narr.mp4.src.json
 import { createHash } from 'node:crypto';
@@ -358,6 +372,7 @@ const G = {
     // title/thumbnail from evidence (관리자 2026-11-10 "데이터는 없어? 공정에도 반영해") — same-topic market + our own CTR/A/B
     if (!existsSync(join(c.d, 'research', 'titles.json'))) why.push(`research/titles.json 없음 — node motion/youtube/title-research.mjs "<주제 검색어>" … --json motion/films/${c.film}/research/titles.json`);
     if (!/근거/.test(t)) why.push("upload.md에 제목·썸네일 '근거' 줄이 없다(같은 주제 시장 · 우리 CTR/A/B 중 무엇을 보고 골랐나)");
+    why.push(...thumbTitleWhy(c));
     const y = J(join(c.d, 'youtube.json')) || {}, items = Array.isArray(y) ? y : (y.videos || Object.values(y).filter(v => v && typeof v === 'object'));
     for (const v of items) { if (v.title && v.title.length > T.upload.title_max) why.push(`제목 ${v.title.length}자 > ${T.upload.title_max}`);
       const first = (v.description || '').split('\n')[0]; if (first && first.length > T.upload.first_line_max) why.push(`설명 첫 줄 ${first.length}자 > ${T.upload.first_line_max}(단톡방 미리보기)`);

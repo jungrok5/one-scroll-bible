@@ -88,9 +88,21 @@ if (cmd === 'plan') {
   const ch = g('studio-channel'), cp = pg('studio-channel');
   if (ch) R.push(`**한국어 채널(${ch.period || '28일'})**: 조회 ${fmt(ch.views28)}${d(ch.views28, cp?.views28)} · 시청 ${fmt(ch.hours28)}시간 · 구독 +${fmt(ch.subs28)} · 지금 구독자 ${fmt(ch.realtime?.subscribers)}${d(ch.realtime?.subscribers, cp?.realtime?.subscribers)} · 48시간 조회 ${fmt(ch.realtime?.views48h)}`, '');
   R.push('| 영상 | 노출 · CTR | 조회 | 평균 | 0:30 / 계속 시청 | TV | 홈 · 추천 · 최종 화면 | 자막(한국어) |', '|---|---|---|---|---|---|---|---|');
+  const DG = [];   // rows for the stage-by-stage diagnosis below
   for (const w of watched().filter(w => !w.n)) { const tabs = (w.short ? ['overview', 'build_audience'] : ['reach_viewers', 'interest_viewers', 'build_audience']).map(t => g(`video-${w.key}-${t}`) || {}), m = Object.assign({}, ...tabs.map(t => Object.fromEntries(Object.entries(t).filter(([, v]) => v != null && !(typeof v === 'object' && !Object.keys(v).length)))));
     const tr = m.traffic || {}, tv = (m.device || {})['TV'], ko = (m.captions || {})['한국어'];
-    R.push(`| ${w.key} (${w.id}) | ${fmt(m.impressions)} · ${fmt(m.ctr)} | ${fmt(m.views)} | ${m.avgDuration || '—'}${m.avgPct != null ? ' (' + fmt(m.avgPct) + ')' : ''} | ${fmt(m.at30s)} / ${fmt(m.keptWatching)} | ${fmt(tv)} | ${fmt(tr['탐색 기능'])} · ${fmt(tr['추천 동영상'])} · ${fmt(tr['최종 화면'])} | ${fmt(ko)} |`); }
+    R.push(`| ${w.key} (${w.id}) | ${fmt(m.impressions)} · ${fmt(m.ctr)} | ${fmt(m.views)} | ${m.avgDuration || '—'}${m.avgPct != null ? ' (' + fmt(m.avgPct) + ')' : ''} | ${fmt(m.at30s)} / ${fmt(m.keptWatching)} | ${fmt(tv)} | ${fmt(tr['탐색 기능'])} · ${fmt(tr['추천 동영상'])} · ${fmt(tr['최종 화면'])} | ${fmt(ko)} |`); DG.push({ key: w.key, short: !!w.short, m: { ...m, short: !!w.short } }); }
+  // where each video stopped, in the order the viewer meets it (관리자 #243 2026-12-12, 「피클 100배」 ch.6): shown on the home feed (노출)
+  // → clicked (CTR: thumbnail·title) → stayed past the start (0:30 / 계속 시청: the first screen) → watched through (평균 %: length, the scene
+  // where they leave). Each stage against the median of the same kind (long films / Shorts) in this report — the first stage under 60 %
+  // of its median is where that video stopped; fix that stage first, not the ones after it.
+  { const med = xs => { const v = xs.filter(x => typeof x === 'number').sort((p, q) => p - q); return v.length ? v[(v.length - 1) >> 1] : null; };
+    const ST = [['노출', m => m.impressions, '주제·제목이 홈 추천에 안 걸림 — 주제 선택·제목의 약속'], ['클릭', m => m.ctr, '썸네일·제목 — 썸네일은 장면, 제목은 약속(같은 말 금지)'],
+      ['첫 화면', m => m.short ? m.keptWatching : m.at30s, '첫 3–30초 — 질문·결과·예상 밖 장면으로 시작했나'], ['끝까지', m => m.avgPct, '길이·이탈 장면 — 장면별 이탈을 화풍 표와 맞춰 본다']];
+    const rows = []; for (const kind of [false, true]) { const G = DG.filter(x => x.short === kind); if (!G.length) continue; const M = ST.map(([, f]) => med(G.map(x => f(x.m))));
+      for (const x of G) { const i = ST.findIndex(([, f], k) => { const v = f(x.m); return typeof v === 'number' && M[k] != null && v < .6 * M[k]; });
+        rows.push(`| ${x.key} | ${ST.map(([, f]) => fmt(f(x.m))).join(' → ')} | ${ST.every(([, f]) => typeof f(x.m) !== 'number') ? '자료 없음(스튜디오 탭 미수집)' : i < 0 ? '고르게(중앙값의 60% 아래인 단계 없음)' : '**' + ST[i][0] + '** — ' + ST[i][2]} |`); } }
+    if (rows.length) R.push('', '**단계별 진단** — 노출 → 클릭 → 첫 화면 → 끝까지, 같은 종류(긴 영상·쇼츠) 중앙값의 60% 아래인 첫 단계가 막힌 곳(그 단계부터 고친다)', '', '| 영상 | 노출 → CTR → 첫 화면 → 평균 % | 막힌 곳 |', '|---|---|---|', ...rows); }
   // the 화풍·요소 표: Korean Shorts by look (content explorer rows matched by "N/21")
   const ct = g('studio-content'), LK = J(join(A, 'looks.json'))?.shorts_ko || {};
   if (ct) { R.push('', '**화풍·요소 표 — 한국어 쇼츠(28일)**', '', '| 편 | 화풍 | 판 | 조회 | 평균 조회율 | 구독 |', '|---|---|---|---|---|---|');

@@ -29,12 +29,19 @@ const hold = new Set(); if (film && existsSync(`motion/films/${film}/film.html`)
 for (let i = 0; i < scenes.length; i++) { const s = scenes[i], fa = Math.round(s.a * FPS); for (let f = fa - 2; f <= fa + 2; f++) planned.add(f);
   if (i > 0 && scenes[i - 1].b > s.a) for (let f = Math.round(s.a * FPS) - 1; f <= Math.round(scenes[i - 1].b * FPS) + 1; f++) planned.add(f); }
 const ff = spawn('ffmpeg', ['-v', 'error', '-i', vid, '-vf', `fps=${FPS},scale=${W}:${H}:flags=area`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']);
+// per-scene held compares each frame with the one a second earlier, not the one before (관리자 #241 2026-12-12): a slow camera push
+// — the remedy the per-scene rule asks for — moves a 180×320 frame by a hundredth of a pixel per frame and read as 'held' frame to frame,
+// though over a second the room plainly grows. Compared on 6-px block means so the film grain (new every few frames) cancels out:
+// measured on 「kingdom」 v — the 7 s push at 58 s: 1.6 levels per second on blocks, grain alone ≤ 0.1. Overall held and frozen spans
+// keep the frame-to-frame change.
+const LAG = FPS, LB = 6, ring = [], lagDiff = [], blkOf = f => { const o = new Float32Array((W / LB) * (H / LB)); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const p = (y * W + x) * 3; o[((y / LB) | 0) * (W / LB) + ((x / LB) | 0)] += (f[p] + f[p + 1] + f[p + 2]) / (3 * LB * LB); } return o; };
 const per = [], diff = []; let prev = null, buf = Buffer.alloc(0), n = 0;
 const CW = 10, GX = W / CW, GY = H / CW, flick = [], L0 = new Float32Array(GX * GY), L1 = new Float32Array(GX * GY), L2 = new Float32Array(GX * GY); let lq = 0;   // cell lumas of the last three frames
 ff.stdout.on('data', d => { buf = Buffer.concat([buf, d]); const fs = N * 3;
   while (buf.length >= fs) { const fr = buf.subarray(0, fs); buf = buf.subarray(fs); const hist = new Uint32Array(256); let sum = 0, sum2 = 0, sat = 0, dd = 0;
     for (let i = 0, p = 0; i < N; i++, p += 3) { const r = fr[p], g = fr[p + 1], b = fr[p + 2], y = .2126 * r + .7152 * g + .0722 * b; hist[y | 0]++; sum += y; sum2 += y * y;
       const mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (mx > 15) sat += (mx - mn) / mx; if (prev) dd += Math.abs(r - prev[p]) + Math.abs(g - prev[p + 1]) + Math.abs(b - prev[p + 2]); }
+    const bk = blkOf(fr); if (ring.length >= LAG) { const o = ring.shift(); let ld = 0; for (let k = 0; k < bk.length; k++) ld += Math.abs(bk[k] - o[k]); lagDiff[n] = ld / bk.length; } ring.push(bk);
     const q = t => { let c = 0; for (let v = 0; v < 256; v++) { c += hist[v]; if (c >= t * N) return v / 255; } return 1; }, mean = sum / N;
     per.push({ mean: mean / 255, std: Math.sqrt(Math.max(0, sum2 / N - mean * mean)) / 255, p2: q(.02), p98: q(.98), sat: sat / N }); if (prev) diff.push(dd / (N * 3));
     { L0.set(L1); L1.set(L2); L2.fill(0); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const p = (y * W + x) * 3; L2[((y / CW) | 0) * GX + ((x / CW) | 0)] += (.2126 * fr[p] + .7152 * fr[p + 1] + .0722 * fr[p + 2]) / (CW * CW); }
@@ -52,7 +59,7 @@ ff.on('close', () => {
   const thr = i => Math.max(.06, .3 * (per[i]?.std || .15) / .15), live = diff.map((d, i) => [d, i + 1]).filter(([, f]) => !hold.has(f)), held = live.filter(([d, f]) => d < thr(f)).length / Math.max(1, live.length), sec = f => +(f / FPS).toFixed(2);
   const medOf = (a, k) => { const v = a.map(x => x[k]).sort((x, y) => x - y); return +(v[v.length >> 1] || 0).toFixed(3); };
   const perScene = (scenes.length ? scenes : [{ a: 0, b: n / FPS, fn: 'all' }]).map(s => { const a = Math.round(s.a * FPS), b = Math.min(n, Math.round(s.b * FPS)), seg = per.slice(a, b), dseg = diff.slice(a, b - 1).filter((d, k) => !hold.has(a + k + 1));
-    return { scene: s.fn, a: s.a, b: s.b, luma: medOf(seg, 'mean'), std: medOf(seg, 'std'), p2: medOf(seg, 'p2'), p98: medOf(seg, 'p98'), sat: medOf(seg, 'sat'), held: +(dseg.filter((d, k) => d < thr(a + k + 1)).length / Math.max(1, dseg.length)).toFixed(3), motion: +(dseg.reduce((x, y) => x + y, 0) / Math.max(1, dseg.length)).toFixed(2) }; });
+    return { scene: s.fn, a: s.a, b: s.b, luma: medOf(seg, 'mean'), std: medOf(seg, 'std'), p2: medOf(seg, 'p2'), p98: medOf(seg, 'p98'), sat: medOf(seg, 'sat'), held: (() => { const L = []; for (let f = Math.max(a + 1, LAG); f < b; f++) if (!hold.has(f) && lagDiff[f] != null) L.push(lagDiff[f] < thr(f)); return +(L.filter(Boolean).length / Math.max(1, L.length)).toFixed(3); })(), motion: +(dseg.reduce((x, y) => x + y, 0) / Math.max(1, dseg.length)).toFixed(2) }; });
   // flicker per scene: the cell that flips most often (share of the scene's frames), outside planned effects
   const flickers = []; for (const sc of (scenes.length ? scenes : [{ a: 0, b: n / FPS, fn: 'all' }])) { const a = Math.round(sc.a * FPS) + 3, b = Math.min(n, Math.round(sc.b * FPS)) - 3, cnt = new Map(); let m = 0;
     for (let fr = a; fr < b; fr++) { if (planned.has(fr)) continue; m++; for (const k of flick[fr] || []) cnt.set(k, (cnt.get(k) || 0) + 1); }

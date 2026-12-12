@@ -13,8 +13,21 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const XF = 0.6, LEAD = 0.3, EPS = 0.6, MIN_SEC = 1.5, MIN_TAIL = 3;
+export const XF = 1.0, XF_MIN = 1.0, LEAD = 0.3, EPS = 0.6, MIN_SEC = 1.5, MIN_TAIL = 3;   // XF was .6 — the sound gate wants ≥ 1 s between neighbouring cues (2026-12-13)
 const r2 = v => +v.toFixed(2);
+// xfadeFix(music, durOf) — every pair of neighbouring cues (not layers, not two hard cuts) that overlaps by less than XF_MIN gets a full
+// crossfade: the earlier cue runs on under its fade-out (when its file has the audio), else the later one starts earlier with its offset
+// moved back by the same amount (its inner moments stay on their pictures). durOf(file) → seconds. Returns the list of changes.
+export function xfadeFix(music, durOf, min = XF_MIN) {
+  const B = music.filter(q => !q.layer && typeof q.len === 'number').sort((a, b) => a.at - b.at), log = [];
+  for (let i = 1; i < B.length; i++) { const p = B[i - 1], q = B[i], ov = p.at + p.len - q.at;
+    if (!(ov > -.01 && ov < min) || (p.fout <= .1 && q.fin <= .1) || (q.file || q.id) === (p.file || p.id)) continue;
+    const d = r2(min - ov), room = durOf(p.file) - ((p.off || 0) + p.len);
+    if (room >= d) { p.len = r2(p.len + d); p.fout = Math.max(p.fout || 0, min); log.push(`${p.id} → ${q.id}: ${p.id} runs on ${d} s (len ${p.len}, fout ${p.fout})`); }
+    else { q.at = r2(q.at - d); if ((q.off || 0) >= d) q.off = r2(q.off - d); q.len = r2(q.len + d); log.push(`${p.id} → ${q.id}: ${q.id} starts ${d} s earlier (at ${q.at}, off ${q.off || 0})`); }
+  }
+  music.sort((a, b) => a.at - b.at); return log;
+}
 // shift of a pre-insert time t (same rule as time-insert: every insert whose line starts at or before t + EPS)
 export const shiftOf = (pts, t) => pts.reduce((d, p) => d + (t >= p.t - EPS ? p.sec : 0), 0);
 
@@ -42,6 +55,13 @@ export function splitMusic(music, pts, { xf = XF } = {}) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const args = process.argv.slice(2), opt = k => { const i = args.indexOf('--' + k); return i > -1 ? args[i + 1] : null; };
+  // node music-insert.mjs <film> --xfade [--write] — fix every short crossfade in cues.json (the sound gate's 「겹침 < 1초」)
+  if (args.includes('--xfade')) { const film = args.find(a => !a.startsWith('--')), cf = join(dirname(fileURLToPath(import.meta.url)), film, 'sound', 'cues.json'), C = JSON.parse(readFileSync(cf, 'utf8'));
+    const { execFileSync } = await import('node:child_process'), root = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), cache = {};
+    const durOf = f => cache[f] ??= +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', join(root, f)], { encoding: 'utf8' }).trim();
+    const log = xfadeFix(C.music, durOf); log.forEach(l => console.log('  ' + l)); if (!log.length) console.log('  모든 이음이 1초 이상 겹침');
+    if (args.includes('--write') && log.length) { writeFileSync(cf, JSON.stringify(C, null, 1) + '\n'); console.log('→ ' + cf); } else if (log.length) console.log('(미리보기 — --write)');
+    process.exit(0); }
   const [film, specF] = args.filter((a, i) => !a.startsWith('--') && !args[i - 1]?.startsWith('--'));
   const cb = opt('cues-before'), sb = opt('script-before');
   if (!film || !specF || !cb || !sb) { console.error('usage: music-insert.mjs <film> <time-insert.json> --cues-before <cues.json> --script-before <script.json> [--write]'); process.exit(1); }

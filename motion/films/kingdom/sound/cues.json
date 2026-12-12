@@ -13,9 +13,10 @@
    "len": 12,
    "fin": 0.3,
    "fout": 2,
-   "db": -5.9,
+   "db": -3.4,
    "part": 1,
-   "src": "take b"
+   "src": "take b",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K01b",
@@ -25,9 +26,10 @@
    "len": 12.5,
    "fin": 1.5,
    "fout": 1.5,
-   "db": -2.9,
+   "db": -2.4,
    "part": 1,
-   "src": "take a"
+   "src": "take a",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "W1",
@@ -62,9 +64,10 @@
    "len": 11,
    "fin": 0.8,
    "fout": 1.5,
-   "db": -12.9,
+   "db": -10.3,
    "part": 1,
-   "src": "take a"
+   "src": "take a",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K02d",
@@ -74,9 +77,10 @@
    "len": 13.45,
    "fin": 0.8,
    "fout": 1.05,
-   "db": -3.2,
+   "db": -2.1,
    "part": 1,
-   "src": "take a"
+   "src": "take a",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "A1",
@@ -86,9 +90,10 @@
    "len": 18,
    "fin": 0.8,
    "fout": 0.05,
-   "db": 10.3,
+   "db": 11,
    "part": 1,
-   "src": "take b"
+   "src": "take b",
+   "fit_voice": "5.7 dB under the voice → +0.7 dB (sfx-heard --fit-music)"
   },
   {
    "id": "A2",
@@ -98,16 +103,17 @@
    "len": 35.95,
    "fin": 0.05,
    "fout": 1.05,
-   "db": -0.1,
+   "db": 0.7,
    "part": 1,
-   "src": "take a"
+   "src": "take a",
+   "fit_voice": "5.8 dB under the voice → +0.8 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K04",
    "file": "motion/films/kingdom/sound/takes-music-v4/K04-a.mp3",
    "at": 138.8,
    "off": 0,
-   "len": 44.7,
+   "len": 45.3,
    "fin": 0.6,
    "fout": 1.2,
    "db": -11.3,
@@ -147,9 +153,10 @@
    "len": 21.3,
    "fin": 1.6,
    "fout": 1.5,
-   "db": -9.2,
+   "db": -10.6,
    "part": 2,
-   "src": "take a"
+   "src": "take a",
+   "fit_voice": "2.6 dB under the voice → -1.4 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K06r",
@@ -159,9 +166,10 @@
    "len": 12.6,
    "fin": 1.5,
    "fout": 1.4,
-   "db": -10.5,
+   "db": -11,
    "part": 2,
-   "src": "reuse K04"
+   "src": "reuse K04",
+   "fit_voice": "3.5 dB under the voice → -0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K07",
@@ -184,9 +192,10 @@
    "len": 7.6,
    "fin": 0.05,
    "fout": 1.3,
-   "db": 13.8,
+   "db": 15.9,
    "part": 3,
-   "src": "take a"
+   "src": "take a",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K08a",
@@ -232,10 +241,11 @@
    "len": 32.2,
    "fin": 2.5,
    "fout": 1.2,
-   "db": 3.9,
+   "db": 7.4,
    "part": 4,
    "src": "take b",
-   "intro_s": 4.5
+   "intro_s": 4.5,
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K10b",
@@ -281,9 +291,10 @@
    "len": 12,
    "fin": 0.2,
    "fout": 1.3,
-   "db": -8.8,
+   "db": -9.6,
    "part": 4,
-   "src": "take b"
+   "src": "take b",
+   "fit_voice": "3.2 dB under the voice → -0.8 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K12",
@@ -293,9 +304,10 @@
    "len": 21,
    "fin": 1.3,
    "fout": 1.5,
-   "db": -7.5,
+   "db": -5.9,
    "part": 4,
-   "src": "take a"
+   "src": "take a",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K13a",
@@ -305,9 +317,10 @@
    "len": 9,
    "fin": 0.7,
    "fout": 1.2,
-   "db": -13.9,
+   "db": -14.2,
    "part": 4,
-   "src": "take b"
+   "src": "take b",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music) · then -2.8 dB: narration clarity (voice − music+sfx ≥ 4 dB, #218 wins over the median)"
   },
   {
    "id": "K13b",
@@ -317,10 +330,11 @@
    "len": 20.8,
    "fin": 1.2,
    "fout": 0.6,
-   "db": -6.9,
+   "db": -2,
    "part": 4,
    "src": "take a",
-   "split": "K13b cut at N135b (-4 s)"
+   "split": "K13b cut at N135b (-4 s)",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K13b.1",
@@ -330,10 +344,11 @@
    "len": 13.4,
    "fin": 0.6,
    "fout": 0.6,
-   "db": -6.9,
+   "db": -5.7,
    "part": 4,
    "src": "take a",
-   "split": "K13b cut at N137 (-3 s)"
+   "split": "K13b cut at N137 (-3 s)",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K13b.2",
@@ -343,10 +358,11 @@
    "len": 11.6,
    "fin": 0.6,
    "fout": 1.6,
-   "db": -6.9,
+   "db": -8.9,
    "part": 4,
    "src": "take a",
-   "split": "K13b resumes after N137"
+   "split": "K13b resumes after N137",
+   "fit_voice": "2 dB under the voice → -2.0 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K14",
@@ -394,9 +410,10 @@
    "len": 19.65,
    "fin": 0.3,
    "fout": 1.05,
-   "db": -12,
+   "db": -10.9,
    "part": 6,
-   "src": "take b"
+   "src": "take b",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K18a",
@@ -406,9 +423,10 @@
    "len": 17.55,
    "fin": 0.7,
    "fout": 1.05,
-   "db": 3.6,
+   "db": 4.6,
    "part": 6,
-   "src": "take a"
+   "src": "take a",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K18b",
@@ -418,9 +436,10 @@
    "len": 16.6,
    "fin": 0.7,
    "fout": 0.05,
-   "db": 4.1,
+   "db": 5,
    "part": 6,
-   "src": "take a"
+   "src": "take a",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K19.1",
@@ -430,9 +449,10 @@
    "len": 26.1,
    "fin": 0.3,
    "fout": 0.15,
-   "db": 5.8,
+   "db": 4.5,
    "part": 6,
-   "src": "take a"
+   "src": "take a",
+   "fit_voice": "2.7 dB under the voice → -1.3 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K19.2",
@@ -442,9 +462,10 @@
    "len": 5.25,
    "fin": 0.2,
    "fout": 1.05,
-   "db": 7.4,
+   "db": 6.3,
    "part": 6,
-   "src": "take a"
+   "src": "take a",
+   "fit_voice": "2.9 dB under the voice → -1.1 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K19r",
@@ -454,9 +475,10 @@
    "len": 5.5,
    "fin": 0.8,
    "fout": 1.2,
-   "db": -8.4,
+   "db": -8.8,
    "part": 6,
-   "src": "reuse K10b"
+   "src": "reuse K10b",
+   "fit_voice": "3.6 dB under the voice → -0.4 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K20",
@@ -466,10 +488,11 @@
    "len": 8.4,
    "fin": 1.2,
    "fout": 1.5,
-   "db": 5.4,
+   "db": 9.1,
    "part": 6,
    "src": "take a",
-   "intro_s": 3.2
+   "intro_s": 3.2,
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "W3",
@@ -529,9 +552,10 @@
    "len": 6.5,
    "fin": 0.6,
    "fout": 0.05,
-   "db": -8.2,
+   "db": -7.5,
    "part": 7,
-   "src": "take a"
+   "src": "take a",
+   "fit_voice": "5.7 dB under the voice → +0.7 dB (sfx-heard --fit-music)"
   },
   {
    "id": "C1",
@@ -550,13 +574,14 @@
    "file": "motion/films/kingdom/sound/takes-music-v3/C2-b.mp3",
    "at": 917.4,
    "off": 0,
-   "len": 12.5,
+   "len": 13,
    "fin": 0.3,
-   "fout": 0.6,
-   "db": -3.4,
+   "fout": 1,
+   "db": -1.4,
    "part": 7,
    "src": "take b",
-   "split": "C2 cut at N164 (-2.5 s)"
+   "split": "C2 cut at N164 (-2.5 s)",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music) · then -3.6 dB: narration clarity (voice − music+sfx ≥ 4 dB, #218 wins over the median) · set −1.4 (+2 net: the effects already crowd the voice here)"
   },
   {
    "id": "C3",
@@ -566,9 +591,10 @@
    "len": 16.25,
    "fin": 0.5,
    "fout": 1.05,
-   "db": -8.7,
+   "db": -7.5,
    "part": 7,
-   "src": "take a"
+   "src": "take a",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K23",
@@ -603,10 +629,11 @@
    "len": 20.8,
    "fin": 0.5,
    "fout": 2,
-   "db": -9,
+   "db": -10.2,
    "part": 7,
    "src": "take a",
-   "window": true
+   "window": true,
+   "fit_voice": "2.8 dB under the voice → -1.2 dB (sfx-heard --fit-music)"
   },
   {
    "id": "W4c",
@@ -626,12 +653,13 @@
    "file": "motion/films/kingdom/sound/takes-music-v4/K23-a.mp3",
    "at": 1008.5,
    "off": 27,
-   "len": 11.5,
+   "len": 11.9,
    "fin": 1,
-   "fout": 0.6,
-   "db": -1.5,
+   "fout": 1,
+   "db": -4.4,
    "part": 7,
-   "src": "reuse K23 — K08 K09 — the ney (Peter) then the strings open as the sun floods the shore"
+   "src": "reuse K23 — K08 K09 — the ney (Peter) then the strings open as the sun floods the shore",
+   "fit_voice": "1.1 dB under the voice → -2.9 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K25",
@@ -641,35 +669,39 @@
    "len": 43.55,
    "fin": 0.3,
    "fout": 1.05,
-   "db": 14,
+   "db": 15,
    "part": 8,
    "src": "take a",
-   "intro_s": 2.8
+   "intro_s": 2.8,
+   "fit_voice": "6.5 dB under the voice → +1.0 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K26a",
    "file": "motion/films/kingdom/sound/takes-music-v4/K26a-a.mp3",
    "at": 1061.9,
    "off": 0,
-   "len": 9.6,
+   "len": 10.1,
    "fin": 0.7,
-   "fout": 0.6,
-   "db": -10.2,
+   "fout": 1,
+   "db": -8.5,
    "part": 8,
    "src": "take a",
-   "split": "K26a cut at N172 (+14.1 s)"
+   "split": "K26a cut at N172 (+14.1 s)",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music) · then -0.5 dB: narration clarity (voice − music+sfx ≥ 4 dB, #218 wins over the median)"
   },
   {
-   "id": "K26r",
-   "file": "motion/films/kingdom/sound/takes-music-v4/K25-a.mp3",
+   "id": "K26s",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K26s-b.mp3",
    "at": 1071,
-   "off": 6.5,
-   "len": 14.6,
+   "off": 0,
+   "len": 15,
    "fin": 0.8,
-   "fout": 0.8,
-   "db": 14,
+   "fout": 1,
+   "db": -3.7,
    "part": 8,
-   "src": "reuse K25 — K11 Q150 K12 — the faint tread of the sword kingdom fades under the proclamation (stand-in until K26s)"
+   "src": "reuse K26a — K11 Q150 K12 — new cue (관리자 #251 「응 만들어」): drone → horn → hush → swell on 「바로 그 왕이셨습니다」, opens into K26a.1 (take b: its swell at 12 s; a rose from 4 s and stayed loud under the verse)",
+   "split": "K26a cut at N172 (+14.1 s)",
+   "fit_voice": "5.6 dB under the voice → +0.6 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K26a.1",
@@ -679,10 +711,11 @@
    "len": 16.45,
    "fin": 0.6,
    "fout": 1.05,
-   "db": -10.2,
+   "db": -10.7,
    "part": 8,
    "src": "take a",
-   "split": "K26a resumes after N172"
+   "split": "K26a resumes after N172",
+   "fit_voice": " · then -0.5 dB: narration clarity (voice − music+sfx ≥ 4 dB, #218 wins over the median)"
   },
   {
    "id": "K26b",
@@ -692,9 +725,10 @@
    "len": 14.3,
    "fin": 0.3,
    "fout": 1,
-   "db": -7.7,
+   "db": -7.2,
    "part": 8,
-   "src": "take b"
+   "src": "take b",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music) · then -0.5 dB: narration clarity (voice − music+sfx ≥ 4 dB, #218 wins over the median)"
   },
   {
    "id": "K27",
@@ -730,16 +764,17 @@
    "len": 16.5,
    "fin": 1,
    "fout": 1.2,
-   "db": 5.3,
+   "db": 8.7,
    "part": 8,
-   "src": "take b"
+   "src": "take b",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K28g",
    "file": "motion/films/kingdom/sound/takes-music-v4/K04-a.mp3",
    "at": 1153.4,
    "off": 32.1,
-   "len": 9.8,
+   "len": 10,
    "fin": 1,
    "fout": 1,
    "db": -10.5,
@@ -751,19 +786,20 @@
    "file": "motion/films/kingdom/sound/takes-music-v4/W3-a.mp3",
    "at": 1162.4,
    "off": 0,
-   "len": 5.4,
+   "len": 5.8,
    "fin": 0.3,
    "fout": 1,
-   "db": -17,
+   "db": -12.4,
    "part": 6,
-   "src": "reuse W3 — S3 — the veil torn (quieter: under the voice)"
+   "src": "reuse W3 — S3 — the veil torn (quieter: under the voice)",
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K28e",
    "file": "motion/films/kingdom/sound/takes-music-v4/K27-a.mp3",
    "at": 1167.2,
    "off": 0,
-   "len": 7,
+   "len": 7.2,
    "fin": 0.8,
    "fout": 1.2,
    "db": -9.7,
@@ -791,18 +827,19 @@
    "len": 13.65,
    "fin": 0.5,
    "fout": 1.05,
-   "db": 3.4,
+   "db": 1.2,
    "part": 8,
-   "src": "take a"
+   "src": "take a",
+   "fit_voice": "3 dB under the voice → -1.0 dB (sfx-heard --fit-music) · then -1.2 dB: narration clarity (voice − music+sfx ≥ 4 dB, #218 wins over the median)"
   },
   {
    "id": "K29a",
    "file": "motion/films/kingdom/sound/takes-music-v4/K29a-b.mp3",
    "at": 1193.5,
    "off": 0,
-   "len": 10,
+   "len": 10.7,
    "fin": 0.7,
-   "fout": 0.6,
+   "fout": 1,
    "db": -11.4,
    "part": 8,
    "src": "take b",
@@ -816,9 +853,10 @@
    "len": 11.15,
    "fin": 1,
    "fout": 1,
-   "db": -8.8,
+   "db": -10.8,
    "part": 8,
-   "src": "reuse K02c"
+   "src": "reuse K02c",
+   "fit_voice": "2 dB under the voice → -2.0 dB (sfx-heard --fit-music)"
   },
   {
    "id": "K29c",
@@ -828,9 +866,10 @@
    "len": 9.4,
    "fin": 0.4,
    "fout": 1.6,
-   "db": -11.4,
+   "db": -11.9,
    "part": 8,
-   "src": "take b"
+   "src": "take b",
+   "fit_voice": "3.5 dB under the voice → -0.5 dB (sfx-heard --fit-music)"
   },
   {
    "id": "W5a",
@@ -971,18 +1010,6 @@
    "ko": "유리창에 금"
   },
   {
-   "id": "X018",
-   "file": "motion/films/kingdom/sound/audio/R25.mp3",
-   "at": 163.02,
-   "off": 0.3,
-   "len": 5,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -3.7,
-   "what": "glass-shatter3: the panes hit the stone floor and break again: the first at once",
-   "ko": "유리 조각들이 돌바닥에 떨어져 깨짐"
-  },
-  {
    "id": "X019",
    "file": "motion/films/kingdom/sound/audio/R20.mp3",
    "at": 165.37,
@@ -993,17 +1020,6 @@
    "db": 2.2,
    "what": "glass-shatter3: the round sun pane relights in the empty frame",
    "ko": "해 모양 유리가 빈 틀에서 다시 빛남"
-  },
-  {
-   "id": "X020",
-   "file": "motion/films/kingdom/sound/audio/R26.mp3",
-   "at": 167.95,
-   "len": 12,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -5.5,
-   "what": "glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame",
-   "ko": "깨진 유리가 되감기듯 창으로 돌아감"
   },
   {
    "id": "X021",
@@ -2881,17 +2897,6 @@
    "what": "호숫가 마을 골목 너머 해 뜬 호수의 공기 — 낮게, 해설 밑(#245, 빛 반짝임 대신)"
   },
   {
-   "id": "X020k",
-   "file": "motion/films/kingdom/sound/audio/R26.mp3",
-   "at": 243.58,
-   "len": 6.3,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -5.5,
-   "what": "glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame (again: K01 — the panes fly back into the window (block 216.5→229.3 at 1.48×))",
-   "ko": "깨진 유리가 되감기듯 창으로 돌아감"
-  },
-  {
    "id": "X021k",
    "file": "motion/films/kingdom/sound/audio/N04.mp3",
    "at": 251.49,
@@ -2900,17 +2905,6 @@
    "fout": 0.39999999999999997,
    "db": 9.1,
    "what": "glass-shatter3: the man in the glass turns back to the sun (lead and glass) (again: K01 — the man in the glass turns back to the sun)"
-  },
-  {
-   "id": "X020s",
-   "file": "motion/films/kingdom/sound/audio/R26.mp3",
-   "at": 1154.62,
-   "len": 6,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -5.5,
-   "what": "glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame (again: S2 — the same window, at 1.68×)",
-   "ko": "깨진 유리가 되감기듯 창으로 돌아감"
   },
   {
    "id": "X021s",
@@ -2932,6 +2926,54 @@
    "db": -16.3,
    "what": "HILL → P6A cut (again: S4 — the veil → the night earth)",
    "ko": "장면 전환 휙"
+  },
+  {
+   "id": "GF-fall",
+   "file": "motion/films/kingdom/sound/audio/GF-fall.mp3",
+   "at": 160.9,
+   "off": 0,
+   "len": 8.5,
+   "fin": 0.01,
+   "fout": 0.5,
+   "db": -4,
+   "what": "glass-shatter3: the panes hit the stone floor and break again: the first at once (again: #252 every pane released and every landing break from the simulation (glass-foley.mjs))",
+   "ko": "유리 조각들이 돌바닥에 떨어져 깨짐"
+  },
+  {
+   "id": "GF-homeA",
+   "file": "motion/films/kingdom/sound/audio/GF-homeA.mp3",
+   "at": 168,
+   "len": 18,
+   "fin": 0.01,
+   "fout": 0.5,
+   "db": 6,
+   "what": "glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame (again: #252 each pane clicking home in the rewind (N43))",
+   "ko": "깨진 유리가 되감기듯 창으로 돌아감",
+   "off": 0
+  },
+  {
+   "id": "GF-homeK",
+   "file": "motion/films/kingdom/sound/audio/GF-homeK.mp3",
+   "at": 243,
+   "len": 13,
+   "fin": 0.01,
+   "fout": 0.5,
+   "db": 6,
+   "what": "glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame (again: #252 the same, under K01)",
+   "ko": "깨진 유리가 되감기듯 창으로 돌아감",
+   "off": 0
+  },
+  {
+   "id": "GF-homeS",
+   "file": "motion/films/kingdom/sound/audio/GF-homeS.mp3",
+   "at": 1154,
+   "len": 10.5,
+   "fin": 0.01,
+   "fout": 0.5,
+   "db": 6,
+   "what": "glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame (again: #252 the same, under S2)",
+   "ko": "깨진 유리가 되감기듯 창으로 돌아감",
+   "off": 0
   }
  ],
  "ducks": []

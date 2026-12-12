@@ -11,31 +11,21 @@
   ]
  ],
  "drop": [
-  "X217"
+  "X217",
+  "X018",
+  "X020",
+  "X020k",
+  "X020s"
  ],
  "fix": {
   "X216": 1115.8
  },
  "add": [
   {
-   "like": "X020",
-   "id": "X020k",
-   "at": 243.58,
-   "len": 6.3,
-   "why": "K01 — the panes fly back into the window (block 216.5→229.3 at 1.48×)"
-  },
-  {
    "like": "X021",
    "id": "X021k",
    "at": 251.49,
    "why": "K01 — the man in the glass turns back to the sun"
-  },
-  {
-   "like": "X020",
-   "id": "X020s",
-   "at": 1154.62,
-   "len": 6,
-   "why": "S2 — the same window, at 1.68×"
   },
   {
    "like": "X021",
@@ -48,9 +38,53 @@
    "id": "X216s",
    "at": 1166.8,
    "why": "S4 — the veil → the night earth"
+  },
+  {
+   "like": "X018",
+   "id": "GF-fall",
+   "file": "motion/films/kingdom/sound/audio/GF-fall.mp3",
+   "at": 160.9,
+   "len": 8.5,
+   "db": -4,
+   "fin": 0.01,
+   "fout": 0.5,
+   "why": "#252 every pane released and every landing break from the simulation (glass-foley.mjs)"
+  },
+  {
+   "like": "X020",
+   "id": "GF-homeA",
+   "file": "motion/films/kingdom/sound/audio/GF-homeA.mp3",
+   "at": 168,
+   "len": 18,
+   "db": 6,
+   "fin": 0.01,
+   "fout": 0.5,
+   "why": "#252 each pane clicking home in the rewind (N43)"
+  },
+  {
+   "like": "X020",
+   "id": "GF-homeK",
+   "file": "motion/films/kingdom/sound/audio/GF-homeK.mp3",
+   "at": 243,
+   "len": 13,
+   "db": 6,
+   "fin": 0.01,
+   "fout": 0.5,
+   "why": "#252 the same, under K01"
+  },
+  {
+   "like": "X020",
+   "id": "GF-homeS",
+   "file": "motion/films/kingdom/sound/audio/GF-homeS.mp3",
+   "at": 1154,
+   "len": 10.5,
+   "db": 6,
+   "fin": 0.01,
+   "fout": 0.5,
+   "why": "#252 the same, under S2"
   }
  ],
- "music_why": "music-insert.mjs cut the cues at the inserts (K26a resumes at N172, K27 skips the removed 10 s, K13b/C2/K29a lose what the picture lost); the holes it left are filled here — the natural tails of the cue before (free), and motifs heard again: the mended window (K04 end, as K06r) under S2, the veil (W3) under S3, the night earth (K27 start) under S4, Peter at the morning lake (K23 ney → strings opening) under K08/K09, the sword-kingdom memory (K25) under K11 Q150 K12 — a new cue K26s is made but not generated (cost OK pending)",
+ "music_why": "music-insert.mjs cut the cues at the inserts (K26a resumes at N172, K27 skips the removed 10 s, K13b/C2/K29a lose what the picture lost); the holes it left are filled here — the natural tails of the cue before (free), and motifs heard again: the mended window (K04 end, as K06r) under S2, the veil (W3) under S3, the night earth (K27 start) under S4, Peter at the morning lake (K23 ney → strings opening) under K08/K09, under K11 Q150 K12 a new cue K26s (node OMkQyJXltIPGQ9sZc0fv in flow M94Y2C64GnuFE9TMaOpi, 270 credits)",
  "music_set": {
   "K02c": {
    "len": 11,
@@ -85,16 +119,6 @@
    "why": "K08 K09 — the ney (Peter) then the strings open as the sun floods the shore"
   },
   {
-   "like": "K25",
-   "id": "K26r",
-   "at": 1071,
-   "off": 6.5,
-   "len": 14.6,
-   "fin": 0.8,
-   "fout": 0.8,
-   "why": "K11 Q150 K12 — the faint tread of the sword kingdom fades under the proclamation (stand-in until K26s)"
-  },
-  {
    "like": "K04",
    "id": "K28g",
    "at": 1153.4,
@@ -125,6 +149,20 @@
    "fin": 0.8,
    "fout": 1.2,
    "why": "S4 — the night earth, villages lighting"
+  },
+  {
+   "like": "K26a",
+   "id": "K26s",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K26s-b.mp3",
+   "at": 1071,
+   "off": 0,
+   "len": 14.6,
+   "fin": 0.8,
+   "fout": 0.8,
+   "why": "K11 Q150 K12 — new cue (관리자 #251 「응 만들어」): drone → horn → hush → swell on 「바로 그 왕이셨습니다」, opens into K26a.1 (take b: its swell at 12 s; a rose from 4 s and stayed loud under the verse)"
   }
+ ],
+ "music_drop": [
+  "K26r"
  ]
 }

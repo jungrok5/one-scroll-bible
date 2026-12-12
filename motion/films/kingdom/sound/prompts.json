@@ -7733,6 +7733,83 @@
     "O0kbqMVmG1YdIBKtWlk1",
     "fpkPo3AdX9s2dhTyoLDM"
    ]
+  },
+  {
+   "use": "toolu_01EN3BJJnf4hEEsWwJ3YjuPu",
+   "time": "2026-12-12T12:48:21.954Z",
+   "flow": "M94Y2C64GnuFE9TMaOpi",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "v5 K26s",
+   "prompt": "A fisherman stands before a vast festival crowd and proclaims; the festival drums have fallen silent. Quiet film score under a speaking voice: a low sustained string drone and a soft frame-drum heartbeat, D major, 60 BPM, solemn and steady. At about 3 seconds a solo French horn holds one long, noble note. At about 6.5 seconds the strings rise into a warm, full major chord — the crucified one named Lord and King. At about 9.5 seconds it hushes back to the drone, tender. At about 11.5 seconds horns and low strings swell slowly, broad and certain, and at about 14 seconds they open upward as if a choir and timpani are about to rise, held to the end. No synths, no melody over the voice, no percussion hits.",
+   "params": {
+    "duration_seconds": 18,
+    "instrumental": true,
+    "lyrics_type": "instrumental"
+   },
+   "why": "",
+   "node": "OMkQyJXltIPGQ9sZc0fv",
+   "sessions": [
+    "oaxsLnQZIDZQh9P3WiFC",
+    "MocoSytjv20X2D2qI3ZC"
+   ]
+  },
+  {
+   "use": "toolu_01Rv85bav29Ari1b5LfRhDeA",
+   "time": "2026-12-12T13:11:03.337Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "GF release — pane cracks loose",
+   "prompt": "One small piece of stained glass cracking loose from its lead frame in a quiet stone church: a single short, bright glass crack, close and dry",
+   "params": {
+    "duration_seconds": 1,
+    "prompt_influence": 0.6
+   },
+   "why": "",
+   "node": "iTIMOnlCiPuSbgghRvoP",
+   "sessions": [
+    "xF3C7aqrzV6gMMjp3lIm",
+    "MODNCvrqygFY7S3sf9wr"
+   ]
+  },
+  {
+   "use": "toolu_01LTrLqGpcDGuNghURb5YLQn",
+   "time": "2026-12-12T13:11:03.349Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "GF break — shard shatters on stone",
+   "prompt": "One piece of stained glass hitting a stone church floor and shattering: a single short glass crash with a few small tinkling fragments, in a large quiet hall",
+   "params": {
+    "duration_seconds": 1.2,
+    "prompt_influence": 0.6
+   },
+   "why": "",
+   "node": "HtNM4hUWH82p9sFHJ3i5",
+   "sessions": [
+    "I9mQo5cIefEEp62C3w7D",
+    "ZfpUosPIri5986ZnKszj"
+   ]
+  },
+  {
+   "use": "toolu_01KWo3Xd3Nvg66v7wqNMUAfr",
+   "time": "2026-12-12T13:11:03.353Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v2",
+   "label": "GF home — pane clicks back",
+   "prompt": "One small piece of stained glass clicking softly back into its lead window frame: a single gentle glassy tick with a faint clear ring, warm and quiet",
+   "params": {
+    "duration_seconds": 1,
+    "prompt_influence": 0.6
+   },
+   "why": "",
+   "node": "Xr1DuIIemaNTt5IdZot2",
+   "sessions": [
+    "Jicntc9iA9vgfdsVEEHi",
+    "3jaAfTlcFVbow1bsraxG"
+   ]
   }
  ],
  "title": "「kingdom」",

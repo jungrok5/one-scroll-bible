@@ -1115,6 +1115,40 @@
    "rule": "녹음·그림이 끝난 뒤 원고를 고칠 때(줄 추가·바꿈·빼기)는 손으로 하지 않고 이 순서로: ① 고침안 spec(rounds/<이름>/script-edit.json: set·drop·add + why)을 script-edit.mjs --review로 관리자 읽기본을 만들고, 승인 뒤 --write. ② 그림 모듈이 박자로 쓰는 줄(film.html의 CB([...])·A('id')·모듈 beats)은 지우지 말고 voice: null + silent: \"<이유>\"인 묵음 박자로 남긴다(말·자막은 없고 시각만 남음). ③ voice-lines.mjs <film> ko → 녹음할 줄만(takes-ko/said.json과 비교 — 이미 녹음된 같은 문장은 다시 안 함) → ElevenLabs → fetch-takes.mjs(said.json 갱신). ④ voice-place.mjs <film> <spec> (gap·after·lead·remove)로 새 줄 자리를 계산해 미리보기 → --write가 time-insert.mjs까지 돌린다(모든 파일의 영상 시각이 함께 이동; film.html의 초 숫자 표는 QA_PLANNED만 자동 — PUSH 같은 표는 줄 id로 걸 것). ⑤ 낱말 시각은 Scribe(비쌈) 대신 gen-words.mjs(생성 응답의 무료 정렬) → words.mjs → word-sync.mjs. ⑥ film.html: 뺀 줄을 가리키는 CLIPS 앵커, 묵음 줄 다음에 새 말이 오는 곳의 자막·라벨 끝(Q132·L110 사례), 블록 자체 자막 창(닭 울음 textWin)이 다음 말과 겹치지 않는지 스틸로 확인한 뒤 렌더. ⑦ 음악: time-insert가 큐를 넣는 자리에서 자르고 뒤에서 이어 준다(music-insert.mjs — 큐 안의 순간들이 그림에 붙어 있게). 생긴 구멍은 sound-edit.mjs remap의 music_set(앞 큐의 자연스러운 꼬리)·music_add(이 영상의 같은 동기를 다시: 고쳐진 창·휘장·밤의 지구처럼)로 채우고, 새로 만들 큐는 비용 확인 뒤에. 겹침 1.5 s 넘으면 앞 큐 len을 줄인다.",
    "gate": "(절차) voice-lines.mjs·voice-place.mjs 미리보기 → 스틸",
    "source": "「kingdom」 #248–#250 (2026-12-12, 관리자 \"원고봤어 좋아 이대로 진행해\") — 26줄 녹음 뒤 +47초: 지운 줄 8개 중 4개가 그림 박자였고, voice-lines가 자기 출력과 비교해 할 일 0, 겹침 −3초, PUSH·QA_PLANNED 초가 그대로 남음, L110 라벨이 K08 자막 위에 남음, 닭 울음 Q115 창이 K05와 겹침; 음악: K28a 안 +24.4 s가 S1–S4 밑 23 s 구멍, N36 −10 s가 K27을 K28a 위에 11 s 겹침"
+  },
+  {
+   "id": "sfx-from-simulation",
+   "stages": [
+    "sound"
+   ],
+   "rule": "그림 속에서 작은 사건이 수백 개 동시에 나는 장면(유리 조각이 깨지고·떨어지고·제자리에 붙는 것, 우박, 흩어지는 동전 등)은 효과음 하나(긴 우쉬·한 번의 와장창)로 덮지 않는다. 그림 코드의 시뮬레이션을 직접 읽어 사건 목록(시각·크기·종류)을 뽑고(예: glass-foley.mjs → sound/glass-events.json), 소리 재료 테이크를 어택마다 잘라 낱알(grain)로 만든 뒤 사건마다 하나씩, 크기에 따라 음높이·음량을 주고 50ms당 √n으로 밀도를 눌러 섞는다. ElevenLabs에 \"한 번 똑\"을 청해도 여러 번 나는 테이크가 오므로 반드시 어택 검출로 자른다. 첫 사건보다 늦게 시작하는 소리는 고친다(화면이 먼저 깨지고 소리가 뒤따르면 안 된다).",
+   "gate": "sound (sfx-heard: 사건 시작 ±0.1초)",
+   "source": "관리자 2026-12-12 「kingdom」 #252 \"스테인글라스 깨질때랑 다시 붙을때 효과음이 영상내용대로 잘 나오도록 해줘 전엔 안그랬거든\" — X018이 163.0초에 시작했는데 깨짐은 161.9초, X020은 조각 ~150개가 하나씩 붙는 곳에 12초짜리 우쉬 하나였음"
+  },
+  {
+   "id": "seated-figure-at-table",
+   "stages": [
+    "picture"
+   ],
+   "rule": "robeMan을 식탁·탁자에 앉힐 때: 기본 손(작고 어두운 캡슐)은 손목에 세워진 채라 넓은 소매 끝에서 보면 속이 빈 고리처럼 읽힌다 — 손은 팔뚝 방향으로 눕혀 소매 밖으로 내고(크기 1.6–1.9배, 피부색), 소매는 닫는다(closeSleeves). 앉은 다리의 맨 정강이는 탁자 밑에서 세 번째 팔처럼 보인다 — 무릎에서 바닥까지 겉옷 자락(닫힌 원통, 윗면은 무릎 바로 위)으로 덮는다. 탁자 장면은 손과 탁자 밑을 확대한 정지 화면으로 따로 본다.",
+   "source": "관리자 2026-12-12 「kingdom」 #253 \"삭개오집 예수님 오른쪽 팔이랑 손이 뭔가 이상하더라 탁자아래있을때\" — gouache-house.js guestRoom"
+  },
+  {
+   "id": "story-turn-no-hard-cut",
+   "stages": [
+    "picture"
+   ],
+   "rule": "이야기가 꺾이는 자리(무리 속 → 홀로, 한 일화 → 다음 일화, 다른 장소·다른 화풍)에서는 맞붙은 컷(touching clips)으로 넘기지 않는다. 편집표에서 1–1.5초 겹쳐 디졸브하고, 가능하면 빛에서 빛으로(glow), 주인공이 있던 화면 자리에 다음 장면의 주인공이 오게 맞춘다. 앞 장면은 끝 그림이 끝까지 그려지고 겹침 동안 이어서 흐르게(EG를 늘려) 정지 화면이 되지 않게 한다. 의도한 하드 컷은 QA_PLANNED에 이유를 적는다.",
+   "source": "관리자 2026-12-12 「kingdom」 #254 \"사람들이 모여왔을때 예수님이 혼자 동산으로가시잖아? 그 전후 흐름이 뭔가 갑작스런 전환같은게 있었어\" — 무리→언덕, 판화→가이사랴 둘 다 맞붙은 컷이었음"
+  },
+  {
+   "id": "music-under-voice-per-cue",
+   "stages": [
+    "sound"
+   ],
+   "rule": "해설 밑 음악 크기는 영화 전체 가운데값만 보지 않고 큐마다 본다: node motion/films/sfx-heard.mjs <film> --cues 로 큐별 「목소리 − 음악」을 보고, --fit-music 으로 목소리 창 3개 이상인 큐를 4–5.5 dB 창에 넣는다(조용한 큐 +≤5, 시끄러운 큐 −≤4, cues.json에 fit_voice로 남음). 원고·자리 변경으로 음악을 자르거나 채운 뒤에는 music-insert.mjs <film> --xfade --write 로 이웃 큐가 1초 이상 겹치게 한다(분할 XF도 1초).",
+   "gate": "sound (music_under_voice ≤ 5 · 음악 겹침 ≥ 1초 · 해설 또렷 ≥ 4 dB)",
+   "source": "2026-12-13 「kingdom」 답 회차 — 전체 가운데값은 5.8 dB(음악이 너무 작음)인데 K24r은 1.1 dB(해설을 덮음), C2는 14 dB: 한 숫자로는 어느 큐를 고칠지 모름. 새 분할·채움 9곳의 겹침이 0.3–0.8초"
   }
  ]
 }

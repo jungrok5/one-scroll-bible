@@ -386,6 +386,13 @@ export async function build(W, H) {
   const GROBE = robe('#c8b694'), GCLOTH = robe('#8a7a66');
   const guestW = mkMan({ h: 1.75, mat: GROBE, cloth: GCLOTH }); setHead(guestW, GCLOTH); guestW.userData.neck.children[2].material = GCLOTH;
   const guestS = mkMan({ h: 1.75, mat: GROBE, cloth: GCLOTH }); setHead(guestS, GCLOTH); guestS.userData.neck.children[2].material = GCLOTH;   // seated on a stool (rockSit), same body
+  // #253 (owner 2026-12-12 「삭개오집 예수님 오른쪽 팔이랑 손이 뭔가 이상하더라 탁자아래있을때」): at the table robeMan's doll hand is an
+  // upright dark capsule inside the wide sleeve — end-on it read as a hollow ring — and the bare shins hung under the table like a
+  // third arm. The seated guest gets real hands (warm skin, laid flat along the forearm onto the table, see guestRoom) and the robe
+  // falling from the knees to the floor over both shins (GDRAPE, placed on the shins every frame).
+  const GSKIN = K.std('#6a4a32', { roughness: .95 });
+  for (const A of guestS.userData.arms) { A.hand.material = GSKIN; A.hand.scale.set(1.7, 1.9, .75); }
+  const GDRAPE = new THREE.Mesh(new THREE.CylinderGeometry(.16, .21, 1, 20, 1, false), GROBE); GDRAPE.material = GROBE; GDRAPE.castShadow = GDRAPE.receiveShadow = true; guestS.add(GDRAPE);
   // the murmurers: two knots by the low walls (men in head cloths, one woman veiled), dark robes
   const MUR = [[-1.0, 7.65, '#525a5c', 'cloth', 1.72], [-.56, 7.32, '#5e5242', 'cloth', 1.68], [-.92, 6.95, '#4a4c52', 'veil', 1.6], [.62, 7.85, '#5a5246', 'cloth', 1.74], [1.04, 7.52, '#4e565a', 'cloth', 1.66]]
     .map(([x, z, c, head, h], i) => { const g = mkMan({ h, mat: robe(c), cloth: robe(c), head }); g.position.set(x, 0, z); g.userData.ph = i * .23 + .1; return g; });
@@ -652,9 +659,15 @@ export async function build(W, H) {
   }
   function guestRoom(t, shot) {
     const g = guestS, s = g.userData.s; g.visible = true; g.position.copy(GT); g.rotation.y = 0;   // facing −z: toward him, his back to the door
-    const sit = P.rockSit(.47, s, { tuck: .08, lean: -.08 }), lk = sine((t - T.look[0]) / (T.look[1] - T.look[0]));
+    const sit = P.rockSit(.47, s, { tuck: .02, lean: -.08 }), lk = sine((t - T.look[0]) / (T.look[1] - T.look[0]));   // (#253: feet side by side — the drape covers both shins)
     const hands = [toL(g, V(-.44, TY + .015, -1.32)), toL(g, V(-.15, TY + .015, -1.3))];
     P.pose(g, { ...P.idle(t, .3, { s }), ...sit, breath: P.breath(t, .3), lean: lerp(-.16, -.02, lk), head: [lerp(-.3, .26, lk) + .015 * Math.sin(t * .6), .03 * Math.sin(t * .31)], hands, handsW: [1, 1] });   // he looks at what is laid before him, then lifts his head to the man
+    // #253: each hand lies along its forearm, flat on the table, out past the sleeve (robeMan leaves it upright at the wrist)
+    for (const A of g.userData.arms) { const d = A.T.clone().sub(A.E).normalize(); A.hand.quaternion.setFromUnitVectors(V(0, 1, 0), d); A.hand.position.copy(A.T).addScaledVector(d, .035 * s); A.hand.position.y -= .01 * s; }
+    // #253: the robe from the knees to the floor over both shins (in g's frame, where the shins are)
+    { const [L0, L1] = g.userData.legs, a = L0.shin.position.clone().add(L1.shin.position).multiplyScalar(.5), dir = V(0, 1, 0).applyQuaternion(L0.shin.quaternion).add(V(0, 1, 0).applyQuaternion(L1.shin.quaternion)).normalize().negate();   // (boneTo points the shin knee → ankle: up = −that)
+      const top = a.clone().addScaledVector(dir, g.userData.ls / 2 + .075 * s), bot = a.clone().addScaledVector(dir, -g.userData.ls / 2); bot.y = .01;   // closed top just over the knees (an open one read as a bucket), the hem on the floor
+      GDRAPE.position.copy(top).add(bot).multiplyScalar(.5); GDRAPE.quaternion.setFromUnitVectors(V(0, 1, 0), top.clone().sub(bot).normalize()); GDRAPE.scale.set(s, top.distanceTo(bot), s * .8); GDRAPE.visible = true; }
   }
   // the purses, the coins and the hands in time — every purse slides on the table top under a hand
   const A1 = .2, A2 = .24;   // how far (m, toward the guest: +z) the first push moves the three purses, the second the big one

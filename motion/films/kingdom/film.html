@@ -388,7 +388,11 @@ function buildClips() {
     // 1.7 s into the 3.6 s etch (관리자 2026-12-11 #224 「판화로 바뀌다 마는거」); now the print finishes and holds ≈1 s before N120
     // 277.86, not 277.7: the module's own cut to the hill (Q4b) is at old ≈ 277.84 — from 277.7 three frames of the crowd from another
     // angle flashed between the crowd and the hill (frame check 2026-12-12, 276.67–276.73)
-    ['P3A', [[A('N119'), EG(277.86)], [A('N120'), EG(287.8)]]],
+    // #254 (관리자 2026-12-12 「사람들이 모여왔을 때 예수님이 혼자 동산으로… 그 전후 흐름이 갑작스런 전환」): both ends were hard cuts.
+    // In: the hill dissolves in over the stirring crowd (1.4 s, light to light — the low sun over the crowd → the glow behind him;
+    // the man standing mid-crowd lands where he stands on the hill, so the crowd falls away and he is left alone). Out: the finished
+    // print runs .9 s past N120 so the Caesarea road fades in over it instead of cutting.
+    ['P3A', [[A('N119', -1.4), EG(277.86)], [A('N119'), EG(278.4)], [A('N120'), EG(287.8)], [A('N120', .9), EG(288.4)]], { glow: [.5, .42] }],
     id('CAES', A('N120'), A('N126')),                                 // N120–N124 (sample-r10-caesarea)
     id('WOOD', A('N126'), A('C12')),                                  // N126 N22d L7a Q11 N22e: the woodcut road on the current times (B from script.json)
     // 4부 — 예수님이 꿈꾸신 나라: wall → tent → seed → tree, re-fit on W4 (film time). Both orientations play the develop (#160: the

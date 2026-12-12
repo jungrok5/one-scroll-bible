@@ -58,14 +58,16 @@ if (cmd === 'silences') {
   const S = spec(), c = JSON.parse(readFileSync(P(S.from || 'cues.json'), 'utf8')), A = S.anchors;
   const map = t => { for (let i = 0; i < A.length - 1; i++) { const [a0, b0] = A[i], [a1, b1] = A[i + 1]; if (t <= a1) return +(b0 + (t - a0) * (b1 - b0) / (a1 - a0)).toFixed(2); } return t; };
   const drop = new Set(S.drop || []), fix = S.fix || {};
+  const sfx0 = c.sfx;   // add: `like` may be a cue this spec drops (its sound replaced, its settings kept)
   c.sfx = c.sfx.filter(q => !drop.has(q.id)).map(q => ({ ...q, at: fix[q.id] ?? map(q.at) }));
   // spec.add = [{ like: <id>, id: <new id>, at, len?, why }]: a shot shown again later (「kingdom」 #249: the window of part 2 under K01 and
   // S2) gets its sounds again — a copy of the cue with its own time (and a shorter len when the shot plays faster)
-  for (const a of S.add || []) { const q = c.sfx.find(x => x.id === a.like); if (!q) throw new Error('no sfx ' + a.like); if (c.sfx.some(x => x.id === a.id)) continue;
-    c.sfx.push({ ...q, id: a.id, at: a.at, ...(a.len ? { len: a.len } : {}), what: `${q.what} (again: ${a.why || ''})` }); }
+  for (const a of S.add || []) { const q = sfx0.find(x => x.id === a.like); if (!q) throw new Error('no sfx ' + a.like); if (c.sfx.some(x => x.id === a.id)) continue;
+    c.sfx.push({ ...q, id: a.id, at: a.at, ...(a.len ? { len: a.len } : {}), ...(a.file ? { file: a.file, off: 0 } : {}), ...(a.db != null ? { db: a.db } : {}), ...(a.fin != null ? { fin: a.fin } : {}), ...(a.fout != null ? { fout: a.fout } : {}), what: `${q.what} (again: ${a.why || ''})` }); }
   // music: spec.music_set = { id: { len, off, at, db, fin, fout } } changes a cue; spec.music_add = [{ like, id, at, off, len, fin?, fout?, db?, why }]
   // lays another stretch of the recording cue `like` plays (a motif heard again — 「kingdom」 #249: the mended window K04 end, the veil W3,
   // the night earth K27 under S2–S4); both kept in the spec so the next re-cut can redo them
+  c.music = c.music.filter(m => !(S.music_drop || []).includes(m.id));   // a stand-in replaced by its own cue
   for (const [id, v] of Object.entries(S.music_set || {})) { const m = c.music.find(x => x.id === id); if (!m) throw new Error('no music ' + id); Object.assign(m, v); }
   for (const v of S.music_add || []) { if (c.music.some(x => x.id === v.id)) continue; const m = c.music.find(x => x.id === v.like); if (!m) throw new Error('no music ' + v.like);
     const { like, why, ...rest } = v; c.music.push({ ...m, fin: 1, fout: 1, ...rest, src: `reuse ${like}${why ? ' — ' + why : ''}`, window: undefined, intro_s: undefined }); }

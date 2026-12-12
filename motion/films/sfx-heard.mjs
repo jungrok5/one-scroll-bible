@@ -57,4 +57,16 @@ console.log(`음악은 목소리보다 ${out.music_under_voice} dB 아래(목소
       const bedL = 10 * Math.log10(10 ** (lv(M, t, t + 2) / 10) + 10 ** (lv(X, t, t + 2) / 10)); w.push(v - bedL); }
     if (w.length >= 3) { const md = q(w, .5); if (md < VC) bad.push(`${m.id}@${m.at} ${md} dB(${w.length})`); } }
   console.log(`해설이 또렷한가 — 목소리 − (음악+효과음) 가운데값 ${VC} dB 미만인 음악 큐: ${bad.length ? bad.join(' · ') : '없음'}`); }
+// --cues: every music cue's median voice − music over its voiced 2 s windows (2026-12-13: the film-wide median says "music too low under the
+// voice" while single cues mask it — this shows which cues to raise and which to lower)
+if (a.includes('--cues') || a.includes('--fit-music')) { const all = [];
+  for (const m of C.music || []) { if (m.layer) continue; const w = []; for (let t = m.at; t + 2 <= m.at + (m.len || 0); t += 1) { const v = lv(V, t, t + 2); if (v > -40) w.push(v - lv(M, t, t + 2)); }
+    if (w.length >= 2) all.push([m.id, m.at, m.db, q(w, .5), w.length]); }
+  // --fit-music: pull each cue (≥ 3 voiced windows) into the window [LO, HI] dB under the voice (--fit-music [LO HI], default 4 5.5) — db += md − HI when quieter (≤ +5),
+  // db −= 4 − md when louder (≤ −4); writes cues.json (m.db, m.fit_voice note). Run sound.mjs, then sfx-heard again.
+  if (a.includes('--fit-music')) { const ch = [], fi = a.indexOf('--fit-music'), LO = +a[fi + 1] || 4, HI = +a[fi + 2] || 5.5;   // window [LO, HI] dB under the voice (default 4–5.5: the gate wants the film median ≤ 5)
+    for (const [id, , , md, n] of all) { if (n < 3) continue; const m = C.music.find(x => x.id === id), d = md > HI ? Math.min(5, md - HI) : md < LO ? -Math.min(4, LO - md) : 0;
+      if (Math.abs(d) < .3) continue; m.db = +(m.db + d).toFixed(1); m.fit_voice = `${md} dB under the voice → ${d > 0 ? '+' : ''}${d.toFixed(1)} dB (sfx-heard --fit-music)`; ch.push(`${id} ${d > 0 ? '+' : ''}${d.toFixed(1)}`); }
+    writeFileSync(join(S, 'cues.json'), JSON.stringify(C, null, 1) + '\n'); console.log(`fit-music → cues.json: ${ch.join(' · ') || '바꿀 것 없음'}`); }
+  all.sort((x, y) => y[3] - x[3]); console.log('음악 큐별 목소리 − 음악(가운데값, 목소리 창 수) — 위가 조용한 큐:'); for (const [id, at, db, md, n] of all) console.log(`  ${id.padEnd(8)} @${String(at).padStart(7)}  db ${String(db).padStart(5)}  ${String(md).padStart(5)} dB (${n})`); }
 for (const r of (a.includes('--list') ? [...rows].sort((p, r2) => p.margin - r2.margin) : out.buried)) console.log(`  ${String(r.at).padStart(7)}s  ${String(r.margin).padStart(6)} dB  ${r.id}  ${r.what}`);

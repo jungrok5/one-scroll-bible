@@ -1,0 +1,19 @@
+{
+ "why": "관리자 #252 (2026-12-12) 「스테인드글라스 깨질 때랑 다시 붙을 때 효과음이 영상 내용대로」 — one grain per simulated event (glass-foley.mjs); replaces X018 (fall, laid 1 s late) and X020/X020k/X020s (one 12 s rewind whoosh)",
+ "takes": { "release": ["takes-sfx/GFrel-a.mp3", "takes-sfx/GFrel-b.mp3"], "break": ["takes-sfx/GFbrk-a.mp3", "takes-sfx/GFbrk-b.mp3"], "home": ["takes-sfx/GFhome-a.mp3", "takes-sfx/GFhome-b.mp3"] },
+ "prompts": {
+  "release": "One small piece of stained glass cracking loose from its lead frame in a quiet stone church: a single short, bright glass crack, close and dry (eleven_text_to_sound_v2, 1 s, influence .6, node iTIMOnlCiPuSbgghRvoP, flow ZZzcz1sZv7wDwYT49sj2)",
+  "break": "One piece of stained glass hitting a stone church floor and shattering: a single short glass crash with a few small tinkling fragments, in a large quiet hall (1.2 s, node HtNM4hUWH82p9sFHJ3i5)",
+  "home": "One small piece of stained glass clicking softly back into its lead window frame: a single gentle glassy tick with a faint clear ring, warm and quiet (1 s, node Xr1DuIIemaNTt5IdZot2) — both takes came back as 4–5 ticks: cut into grains"
+ },
+ "onset_db": -45,
+ "max_len": { "release": 0.35, "break": 0.9, "home": 0.4 },
+ "pitch": { "release": 2, "break": 0, "home": 3 },
+ "gain": { "release": 0.6, "break": 1.0, "home": 0.7 },
+ "segments": [
+  { "id": "GF-fall", "from": 160.9, "to": 168.0, "kinds": ["release", "break"] },
+  { "id": "GF-homeA", "from": 168.0, "to": 184.5, "kinds": ["home"] },
+  { "id": "GF-homeK", "from": 243.0, "to": 254.5, "kinds": ["home"] },
+  { "id": "GF-homeS", "from": 1154.0, "to": 1163.0, "kinds": ["home"] }
+ ]
+}

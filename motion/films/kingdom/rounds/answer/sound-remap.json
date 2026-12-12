@@ -1,13 +1,130 @@
 {
  "why": "#249/#250 (2026-12-12): the answer round re-used shots — part 2's window under K01 and S2, the night earth under S4 — and dropped N28b/N29 (the page's gold border is no longer shown). Their effects follow the picture.",
- "anchors": [[0, 0], [1245, 1245]],
- "drop": ["X217"],
- "fix": { "X216": 1115.8 },
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   1245,
+   1245
+  ]
+ ],
+ "drop": [
+  "X217"
+ ],
+ "fix": {
+  "X216": 1115.8
+ },
  "add": [
-  { "like": "X020", "id": "X020k", "at": 243.58, "len": 6.3, "why": "K01 — the panes fly back into the window (block 216.5→229.3 at 1.48×)" },
-  { "like": "X021", "id": "X021k", "at": 251.49, "why": "K01 — the man in the glass turns back to the sun" },
-  { "like": "X020", "id": "X020s", "at": 1154.62, "len": 6.0, "why": "S2 — the same window, at 1.68×" },
-  { "like": "X021", "id": "X021s", "at": 1161.58, "why": "S2 — the man turns back" },
-  { "like": "X216", "id": "X216s", "at": 1166.8, "why": "S4 — the veil → the night earth" }
+  {
+   "like": "X020",
+   "id": "X020k",
+   "at": 243.58,
+   "len": 6.3,
+   "why": "K01 — the panes fly back into the window (block 216.5→229.3 at 1.48×)"
+  },
+  {
+   "like": "X021",
+   "id": "X021k",
+   "at": 251.49,
+   "why": "K01 — the man in the glass turns back to the sun"
+  },
+  {
+   "like": "X020",
+   "id": "X020s",
+   "at": 1154.62,
+   "len": 6,
+   "why": "S2 — the same window, at 1.68×"
+  },
+  {
+   "like": "X021",
+   "id": "X021s",
+   "at": 1161.58,
+   "why": "S2 — the man turns back"
+  },
+  {
+   "like": "X216",
+   "id": "X216s",
+   "at": 1166.8,
+   "why": "S4 — the veil → the night earth"
+  }
+ ],
+ "music_why": "music-insert.mjs cut the cues at the inserts (K26a resumes at N172, K27 skips the removed 10 s, K13b/C2/K29a lose what the picture lost); the holes it left are filled here — the natural tails of the cue before (free), and motifs heard again: the mended window (K04 end, as K06r) under S2, the veil (W3) under S3, the night earth (K27 start) under S4, Peter at the morning lake (K23 ney → strings opening) under K08/K09, the sword-kingdom memory (K25) under K11 Q150 K12 — a new cue K26s is made but not generated (cost OK pending)",
+ "music_set": {
+  "K02c": {
+   "len": 11,
+   "fout": 1.5
+  },
+  "K12": {
+   "len": 21,
+   "fout": 1.5
+  },
+  "K20": {
+   "len": 8.4,
+   "fout": 1.5
+  },
+  "K28a": {
+   "len": 16.5,
+   "fout": 1.2
+  },
+  "K14": {
+   "len": 50.25,
+   "fout": 1.2
+  }
+ },
+ "music_add": [
+  {
+   "like": "K23",
+   "id": "K24r",
+   "at": 1008.5,
+   "off": 27,
+   "len": 11.5,
+   "fin": 1,
+   "fout": 0.6,
+   "why": "K08 K09 — the ney (Peter) then the strings open as the sun floods the shore"
+  },
+  {
+   "like": "K25",
+   "id": "K26r",
+   "at": 1071,
+   "off": 6.5,
+   "len": 14.6,
+   "fin": 0.8,
+   "fout": 0.8,
+   "why": "K11 Q150 K12 — the faint tread of the sword kingdom fades under the proclamation (stand-in until K26s)"
+  },
+  {
+   "like": "K04",
+   "id": "K28g",
+   "at": 1153.4,
+   "off": 32.1,
+   "len": 9.8,
+   "fin": 1,
+   "fout": 1,
+   "db": -10.5,
+   "why": "S2 — the mended window, as K06r"
+  },
+  {
+   "like": "W3",
+   "id": "K28v",
+   "at": 1162.4,
+   "off": 0,
+   "len": 5.4,
+   "fin": 0.3,
+   "fout": 1,
+   "db": -17,
+   "why": "S3 — the veil torn (quieter: under the voice)"
+  },
+  {
+   "like": "K27",
+   "id": "K28e",
+   "at": 1167.2,
+   "off": 0,
+   "len": 7,
+   "fin": 0.8,
+   "fout": 1.2,
+   "why": "S4 — the night earth, villages lighting"
+  }
  ]
 }

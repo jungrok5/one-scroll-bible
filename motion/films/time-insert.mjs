@@ -12,6 +12,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { splitMusic } from './music-insert.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2), write = args.includes('--write');
 const [film, specF] = args.filter(a => !a.startsWith('--'));
@@ -38,7 +39,9 @@ for (const fn of existsSync(S) ? readdirSync(S) : []) {
 }
 // cues.json
 const cf = join(S, 'cues.json'); if (existsSync(cf)) { const c = rd(cf);
-  for (const k of ['music', 'sfx']) for (const x of c[k] || []) x.at = f(x.at, `cues.${k} ${x.id}`);
+  for (const x of c.sfx || []) x.at = f(x.at, `cues.sfx ${x.id}`);
+  // music: a cue that spans an insert is cut there and resumes after it (music-insert.mjs) — the holes it opens are printed to fill
+  if (c.music) { const r = splitMusic(c.music, pts); c.music = r.music; for (const h of r.holes) console.log(`음악 구멍: ${h.cue}가 ${h.before} 앞에서 끊김 — ${h.from}부터 ${h.sec}s 비어 있음 (채우거나 숨으로 둘 것)`); }
   if (Array.isArray(c.ducks)) c.ducks = c.ducks.map(d => Array.isArray(d) ? d.map((v, i) => i < 2 ? f(v, 'duck') : v) : { ...d, at: f(d.at, 'duck'), from: f(d.from, 'duck'), to: f(d.to, 'duck') });
   if (c.bus?.music_ceiling) c.bus.music_ceiling = c.bus.music_ceiling.map(([t, v]) => [f(t, 'ceiling'), v]);
   c.dur = dur; out[cf] = JSON.stringify(c, null, 1) + '\n'; }

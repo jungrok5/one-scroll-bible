@@ -63,6 +63,13 @@ if (cmd === 'silences') {
   // S2) gets its sounds again — a copy of the cue with its own time (and a shorter len when the shot plays faster)
   for (const a of S.add || []) { const q = c.sfx.find(x => x.id === a.like); if (!q) throw new Error('no sfx ' + a.like); if (c.sfx.some(x => x.id === a.id)) continue;
     c.sfx.push({ ...q, id: a.id, at: a.at, ...(a.len ? { len: a.len } : {}), what: `${q.what} (again: ${a.why || ''})` }); }
+  // music: spec.music_set = { id: { len, off, at, db, fin, fout } } changes a cue; spec.music_add = [{ like, id, at, off, len, fin?, fout?, db?, why }]
+  // lays another stretch of the recording cue `like` plays (a motif heard again — 「kingdom」 #249: the mended window K04 end, the veil W3,
+  // the night earth K27 under S2–S4); both kept in the spec so the next re-cut can redo them
+  for (const [id, v] of Object.entries(S.music_set || {})) { const m = c.music.find(x => x.id === id); if (!m) throw new Error('no music ' + id); Object.assign(m, v); }
+  for (const v of S.music_add || []) { if (c.music.some(x => x.id === v.id)) continue; const m = c.music.find(x => x.id === v.like); if (!m) throw new Error('no music ' + v.like);
+    const { like, why, ...rest } = v; c.music.push({ ...m, fin: 1, fout: 1, ...rest, src: `reuse ${like}${why ? ' — ' + why : ''}`, window: undefined, intro_s: undefined }); }
+  c.music.sort((x, y) => x.at - y.at);
   if (S.ducks !== false && c.ducks) c.ducks = c.ducks.map(d => ({ ...d, from: map(d.from), to: map(d.to) }));
   if (S.dur) c.dur = S.dur;
   const to = opt('out', 'cues.json'); if (!rest.includes('--dry')) save(to, c); for (const q of c.sfx) console.log(q.id, q.at);

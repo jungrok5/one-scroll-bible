@@ -58,6 +58,8 @@
      - **자기 시계로 그려지는 모듈:** `{ actions: "<식>", block }`으로 그 모듈의 actions()를 통째로 부른다.
        예: lamp-scroll-end 'end'는 u 0이 SC6[3][0]이라 `"__LampScrollEnd.actions('end', SC6[3][0])"`로 부른다.
    - **효과음 자리(need):** gold · link · flash · cut · end · act · line · light · title.
+     단, 듣는 사람이 화면에서 그 소리를 내는 것을 찾을 수 있을 때만(규칙 sfx-heard-as-what, 「kingdom」 #245·#246): 빛·먼 작은 것·천천히 물드는 금색 글자에는
+     효과음 대신 장소의 공기나 음악 — 금색 글자는 입자가 모여 글자가 되는 것처럼 보이는 사건이 있을 때만.
    - **적기만 하는 것:** sub · quote · chapter · scene(음악 큐가 덮음) · beat.
    - **spot과 bed (관리자 #166, 「그리스도」 #50·#51 "효과음이 많고 날카로우면 피곤하다", 규칙 sound-soft-warm):**
      - **spot:** 한 순간에 효과음 하나를 맞춘다. 컷, 큰 변화, 금빛 글자, 그어지는 선, 제목, 끝 화면, 그리고 2.5초 이하의 act·light(내려치기, 문, 등불이 붙음, 흐느낌)다. 귀가 세는 것은 이것이다.

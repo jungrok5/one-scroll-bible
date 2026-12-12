@@ -730,27 +730,6 @@
  ],
  "sfx": [
   {
-   "id": "X000",
-   "file": "motion/films/kingdom/sound/audio/N01.mp3",
-   "at": 2.65,
-   "len": 2,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": 2.3,
-   "what": "galilee3d: S1: a flock lifts off the water as we pass (wingbeats, water dripping"
-  },
-  {
-   "id": "X001",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 12.75,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「하나님의 나라」 of Q1",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
    "id": "X002",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 27.9,
@@ -760,26 +739,6 @@
    "db": -19.3,
    "what": "→ P1W cut",
    "ko": "장면 전환 휙"
-  },
-  {
-   "id": "X003",
-   "file": "motion/pilot/audio/kingdom__s8.mp3",
-   "at": 32.05,
-   "len": 2.2,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -6.5,
-   "what": "title T1: the line drawn under it"
-  },
-  {
-   "id": "X004",
-   "file": "motion/films/christ/sound/audio/S20.mp3",
-   "at": 52.1,
-   "len": 3.15,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -2.2,
-   "what": "galilee3d: S5: broad shafts of light break through the tear onto a lakeside vill"
   },
   {
    "id": "X005",
@@ -859,17 +818,6 @@
    "db": -1.6,
    "what": "LAKE1 lake-peter3d-b: Peter drops to his knees on the deck before the seated man",
    "ko": "무릎 꿇음 — 젖은 갑판에 무릎 두 번"
-  },
-  {
-   "id": "X014",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 117.66,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.9,
-   "what": "gold word 「사람을 취하리라」 of Q102",
-   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X015",
@@ -991,17 +939,6 @@
    "ko": "장면 전환 휙"
   },
   {
-   "id": "X026",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 188.64,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「맹인이 보며」 of Q41",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
    "id": "X027",
    "file": "motion/films/kingdom/sound/audio/N05.mp3",
    "at": 190.9,
@@ -1057,17 +994,6 @@
    "ko": "들것 내려놓음 — 나무 퉁"
   },
   {
-   "id": "X032",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 213.14,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「네 죄 사함」 of Q42",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
    "id": "X033",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 216.2,
@@ -1077,17 +1003,6 @@
    "db": -15.5,
    "what": "→ P2 cut",
    "ko": "장면 전환 휙"
-  },
-  {
-   "id": "X034",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 223.52,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「죄인을 영접하고」 of Q43",
-   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X035",
@@ -1217,17 +1132,6 @@
    "what": "CAES roadCaesarea: Peter takes two steps forward out of the band (dust)"
   },
   {
-   "id": "X047",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 294.65,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「주는 그리스도시요」 of Q105",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
    "id": "X048",
    "file": "motion/films/kingdom/sound/audio/B04.mp3",
    "at": 296.95,
@@ -1310,17 +1214,6 @@
    "db": 3.3,
    "what": "CAES roadCaesarea: Peter turns round in the road in front of him (cloth swish)",
    "ko": "베드로가 길에서 홱 돌아섬"
-  },
-  {
-   "id": "X056",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 326.87,
-   "len": 2,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「그리 마옵소서」 of Q106",
-   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X057",
@@ -1439,17 +1332,6 @@
    "db": 2.2,
    "lp": 6000,
    "what": "puppet-tent: the fingertip presses the soil again (tap 2)"
-  },
-  {
-   "id": "X068",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 391.04,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -4.5,
-   "what": "gold word 「겨자씨 한 알」 of Q7",
-   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X069",
@@ -1590,17 +1472,6 @@
    "what": "pastel-children: he turns toward them in the road (two small steps)"
   },
   {
-   "id": "X082",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 421.01,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「어린 아이와 같이」 of Q10",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
    "id": "X083",
    "file": "motion/films/christ/sound/audio/S49.mp3",
    "at": 429.45,
@@ -1686,17 +1557,6 @@
    "db": -5.9,
    "what": "PILOT ZAC: the four murmurers turn away and walk off, still talking",
    "ko": "수군거리던 사람들이 걸어 떠남"
-  },
-  {
-   "id": "X104",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 490.65,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「오늘 구원이」 of Q19b",
-   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X105",
@@ -1826,17 +1686,6 @@
    "what": "JER jerusalem-weep3d: he bows his head slightly (cloth)"
   },
   {
-   "id": "X117",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 532.93,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「평화에 관한 일」 of Q108",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
    "id": "X118",
    "file": "motion/films/kingdom/sound/audio/R29.mp3",
    "at": 541.05,
@@ -1845,17 +1694,6 @@
    "fout": 0.6,
    "db": -11.8,
    "what": "JER jerusalem-weep3d: in the same frame the city falls to ruin — the sun goes ou"
-  },
-  {
-   "id": "X119",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 545.11,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「보살핌 받는 날」 of Q108b",
-   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X120",
@@ -1907,17 +1745,6 @@
    "fout": 0.4166666666666667,
    "db": -28,
    "what": "JER → ROOST cut"
-  },
-  {
-   "id": "X125",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 588.35,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「죽는 데에도」 of Q109",
-   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X126",
@@ -2080,17 +1907,6 @@
    "what": "ROOST bw-rooster-p1: hard cut out of the memory to S3g"
   },
   {
-   "id": "X143",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 667.82,
-   "len": 2,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -9.5,
-   "what": "gold word 「심히 통곡하니라」 of Q115",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
    "id": "X144",
    "file": "motion/films/kingdom/sound/audio/R16.mp3",
    "at": 669.55,
@@ -2163,17 +1979,6 @@
    "what": "rembrandt-praetorium: the governor's hand lifts to his side (its shadow on the w"
   },
   {
-   "id": "X151",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 699.95,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「이 세상에 속한 것이 아니니라」 of Q5",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
    "id": "X152",
    "file": "motion/films/kingdom/sound/audio/A10.mp3",
    "at": 702.11,
@@ -2224,17 +2029,6 @@
    "fout": 0.5333333333333333,
    "db": 10.5,
    "what": "charcoal-calvary: the one red point is drawn on the title board above the middle"
-  },
-  {
-   "id": "X157",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 730.97,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「하나는 그의 우편에, 하나는 좌편에」 of Q131",
-   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X158",
@@ -2299,28 +2093,6 @@
    "what": "SHORTS → P5C cut"
   },
   {
-   "id": "X164",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 771.53,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「당신의 나라」 of Q13",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
-   "id": "X165",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 776.85,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「오늘」 of Q14",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
    "id": "X166",
    "file": "motion/films/christ/sound/audio/S53.mp3",
    "at": 781.3,
@@ -2339,17 +2111,6 @@
    "fout": 0.3,
    "db": 12,
    "what": "VEIL veil-temple: the one red line — the veil — is drawn last, heavier (red ink)"
-  },
-  {
-   "id": "X168",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 790.49,
-   "len": 1.45,
-   "fin": 0.03,
-   "fout": 0.48333333333333334,
-   "db": -4.9,
-   "what": "gold word 「위로부터 아래까지」 of Q14a",
-   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X169",
@@ -2383,17 +2144,6 @@
    "db": 8.5,
    "what": "film.html tomb(): the sun pours into the tomb (TP5D)",
    "ko": "새벽빛이 무덤 안으로 — 따뜻한 공기"
-  },
-  {
-   "id": "X172",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 860.13,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「베드로에게」 of Q130",
-   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X173",
@@ -2549,50 +2299,6 @@
    "ko": "숯불 — 탁탁 타는 소리, 생선 굽는 소리"
   },
   {
-   "id": "X190",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 952.84,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -2,
-   "what": "gold word 「네가 나를 사랑하느냐」 of Q118",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
-   "id": "X191",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 961.22,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -2.2,
-   "what": "gold word 「주님께서 아시나이다」 of Q119",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
-   "id": "X192",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 965.59,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -1.5,
-   "what": "gold word 「내 양을」 of Q120",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
-   "id": "X193",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 992.8,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -6,
-   "what": "gold word 「너는 돌이킨 후에」 of Q132",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
    "id": "X194",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 996.8,
@@ -2612,17 +2318,6 @@
    "fout": 0.6,
    "db": -9,
    "what": "olivet3d: Peter's arm comes up, pointing at the city (mantle)"
-  },
-  {
-   "id": "X196",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 1006.41,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「이스라엘 나라」 of Q6",
-   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X197",
@@ -2687,17 +2382,6 @@
    "fout": 0.6,
    "db": -6.3,
    "what": "olivet3d: twelve lines of light leave Jerusalem one by one (0.1 s apart) and arc"
-  },
-  {
-   "id": "X203",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 1033.85,
-   "len": 1.5,
-   "fin": 0.03,
-   "fout": 0.5,
-   "db": -3.4,
-   "what": "gold word 「땅 끝까지」 of Q6a",
-   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X204",
@@ -2908,28 +2592,6 @@
    "what": "M25 nocturne25: they turn back to the light and look up at it (robes)"
   },
   {
-   "id": "X223",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 1102.69,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -2.2,
-   "what": "gold word 「지극히 작은 자 하나에게」 of Q20",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
-   "id": "X224",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 1110.1,
-   "len": 1.95,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「모든 눈물을」 of Q21",
-   "ko": "금빛 글자 반짝임"
-  },
-  {
    "id": "X225",
    "file": "motion/pilot/audio/kingdom__s2.mp3",
    "at": 1112.43,
@@ -2981,17 +2643,6 @@
    "fout": 0.6,
    "db": -9.9,
    "what": "gold-world3d: the window we go to lights (\"사람의 삶에\")"
-  },
-  {
-   "id": "X230",
-   "file": "motion/films/messiah/sound/audio/E3.mp3",
-   "at": 1166.57,
-   "len": 1.9,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.6,
-   "what": "gold word 「나라가 임하시오며」 of Q2",
-   "ko": "금빛 글자 반짝임"
   },
   {
    "id": "X232",
@@ -3057,17 +2708,6 @@
    "what": "휘장 직전 NS4 — 음악 0, 낮은 공기 −45 dB 바닥 — W3 첫 소리(792.3, fin 1 s)까지 이어 깜"
   },
   {
-   "id": "B7",
-   "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
-   "at": 994,
-   "off": 9,
-   "len": 3.6,
-   "fin": 0.5,
-   "fout": 0.6,
-   "db": -23.6,
-   "what": "해돋이(W4a·W4b 994.3에 맺음) 뒤 K25(996.9) 전 2.6 s 음악 0 — 그림 +5 s(④)로 생긴 숨, 낮은 공기 −45 d"
-  },
-  {
    "id": "P01",
    "file": "motion/films/kingdom/sound/audio/P01.mp3",
    "at": 77.55,
@@ -3110,6 +2750,27 @@
    "db": -14,
    "what": "PILOT ZAC place: night street, the murmurers whisper",
    "ko": "밤 거리 — 수군거림, 귀뚜라미, 먼 개 짖음"
+  },
+  {
+   "id": "B7",
+   "file": "motion/films/kingdom/sound/audio/P01.mp3",
+   "at": 0,
+   "len": 11.2,
+   "fin": 1.2,
+   "fout": 1.5,
+   "db": -8.8,
+   "what": "첫 장면 새벽 호수의 공기 — 잔물결·배에 부딪는 물, 해설 밑(rule voice-over-bed). 첫 1분에 장소 소리가 하나도 없어 효과"
+  },
+  {
+   "id": "B8",
+   "file": "motion/films/kingdom/sound/audio/P01.mp3",
+   "at": 46.5,
+   "off": 6,
+   "len": 11.6,
+   "fin": 1.5,
+   "fout": 1.2,
+   "db": -12.3,
+   "what": "호숫가 마을 골목 너머 해 뜬 호수의 공기 — 낮게, 해설 밑(#245, 빛 반짝임 대신)"
   }
  ],
  "ducks": []

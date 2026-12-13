@@ -49,7 +49,7 @@ if (cmd === 'new') {
   console.log(`만듦: ${dir}/song.json · make.json · brief.md\n다음: node motion/films/song/song.mjs task ${film} brief`); process.exit(0);
 }
 
-const C = song(film), sub = t => t.replaceAll('{film}', film).replaceAll('{base}', C.film).replaceAll('{dir}', C.rel).replaceAll('{key}', C.key).replaceAll('{title}', C.S.title || C.S.film_title || film), st = id => STAGES.find(s => s.id === id) || (console.error('단계: ' + STAGES.map(s => s.id).join(' | ')), process.exit(1));
+const C = song(film), sub = t => t.replaceAll('{root}', ROOT.replaceAll('\\', '/')).replaceAll('{name}', film.replace(':', '-')).replaceAll('{film}', film).replaceAll('{base}', C.film).replaceAll('{dir}', C.rel).replaceAll('{key}', C.key).replaceAll('{title}', C.S.title || C.S.film_title || film), st = id => STAGES.find(s => s.id === id) || (console.error('단계: ' + STAGES.map(s => s.id).join(' | ')), process.exit(1));
 const F = s => fails(C, film, s);
 function fails(c, ref, s) { const g = (() => { try { return GATES[s.id]?.(c) || []; } catch (e) { return [`관문을 읽지 못함 — 앞 단계 먼저 (${e.message})`]; } })();
   return g.map(x => x.replaceAll('{film}', ref)).concat(s.approve && !c.S.approvals?.[s.id] ? [`승인 없음 — ${s.approve} (song.mjs approve ${ref} ${s.id} "관리자: …")`] : []); }

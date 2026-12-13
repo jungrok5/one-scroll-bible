@@ -6,7 +6,18 @@
   "analysis": "motion/films/song/CRAFT.md 2절",
   "why": "기본 기준곡(관리자 2026-12-06 #173)"
  },
- "drafts": [],
+ "drafts": [
+  {
+   "round": "v1",
+   "file": "lyrics-v1.md",
+   "ids": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "관리자 2026-12-13 「응 1번으로 가사 써줘」 — 바란 대로 안 되는 삶, 세 안은 기도가 어긋난 하루 · 바랐던 자리 · 이 길이 맞나"
+  }
+ ],
  "reviews": [],
  "for_sketch": null,
  "quotes": {},

@@ -3,7 +3,7 @@
 본 세션이 먼저 i18n/ko.json·en.json(뜻 기준)을 쓴다. 결과는 원어민 검수(briefs/review.md) → HIGH/MED 정리 뒤 자막 파일.)
 
 ---
-Repo c:\Project\one-scroll-bible. You translate a worship song's lyrics and its YouTube texts for the theme song of the film {film}.
+Repo {root}. You translate a worship song's lyrics and its YouTube texts for the theme song of the film {film}.
 Read first: `{dir}/lyrics.json` (line ids, Korean lyrics, `echo` = the Bible verse each line leans on),
 `{dir}/i18n/ko.json` (source) and `i18n/en.json` (reviewed English meaning — the meaning baseline),
 and AGENTS.md's translation rules (terminology follows that language's quoted Bible, never another religious register; native digits per the

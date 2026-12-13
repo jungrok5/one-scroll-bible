@@ -7,7 +7,12 @@
  "duration": null,
  "work": "kingdom-song-2",
  "loop_minutes": 60,
- "approvals": {},
+ "approvals": {
+  "brief": {
+   "said": "관리자: 응 1번으로 가사 써줘 (「내가 바란 건 이게 아니었죠」 — 바란 대로 안 되는 삶, 2026-12-13)",
+   "at": "2026-12-13 23:27 KST"
+  }
+ },
  "authorship": {
   "lyrics": "관리자가 주제를 정하고 그 주제로 영상을 만들었고, 가사는 그 영상의 이야기에서 쓴다(AI 초안 → 관리자가 고름·다듬음; 초안 lyrics-v*.md 보관)",
   "music": "Suno v6 Pro"

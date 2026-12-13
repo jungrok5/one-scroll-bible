@@ -151,8 +151,23 @@
    "at": "2026-12-13 23:55 KST"
   }
  },
- "styles": [],
- "sketches": [],
+ "styles": [
+  {
+   "id": "A",
+   "name": "드라마 OST 발라드",
+   "style": "modern korean drama OST ballad, warm breathy male vocal, intimate close-mic, soft piano and airy synth pad, subtle electronic beat enters at the chorus, wide cinematic strings lift the final chorus, 72 bpm, polished contemporary production, emotional build",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal"
+  },
+  {
+   "id": "C",
+   "name": "시네마틱 얼터너티브 팝",
+   "style": "cinematic alternative pop, deep warm male vocal, minimal piano, pulsing sub bass, atmospheric synth textures, light modern hi-hats in the chorus, anthemic final chorus with soaring strings, 70 bpm, dark and hopeful, film trailer feel",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop"
+  }
+ ],
+ "sketches": [
+  "suno-songs-v1.json"
+ ],
  "pick": null,
  "master": null,
  "for_sketch_note": "관리자가 2안을 고름(feedback #2). 1·3안을 같이 만들지는 sketch 비용 OK 때 묻는다 — lyrics-v2.md 1·3안"

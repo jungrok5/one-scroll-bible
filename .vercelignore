@@ -6,3 +6,6 @@ CLAUDE.md
 tools/jp-cache.json
 motion
 tools/*.md
+film/**/i18n/*.md
+scratch_*.json
+.github

@@ -13,6 +13,9 @@
 > 스크립트 `motion/studio/jobs/daily-comments.ps1`, 지시문 `motion/studio/jobs/daily-comments.prompt.txt`, 기록 `motion/studio/logs/<날짜>-daily.log`,
 > 다시 등록 `motion/studio/jobs/register.ps1`. **세션 예약(CronCreate)으로 매일 댓글 관리를 다시 만들지 않는다**(두 번 돈다) — 갱신 예약은 월·목 분석만
 > 다시 만든다. 시범이 실패하면(기록 없음·브라우저 연결 없음) 아래 세션 예약 지시문으로 되돌린다. 확인: `node motion/studio/studio.mjs status`.
+> **보안(2026-12-13 리뷰)**: 댓글은 누구나 쓰는 글이라 에이전트에게 지시를 심을 수 있다(프롬프트 인젝션). 그래서 코드 단계(`routine.mjs daily`)는
+> ps1이 먼저 돌려 출력만 지시문에 붙이고, 에이전트는 **셸 없이** 브라우저 도구 + `motion/` 읽기만 쓴다(삭제·공개 전환 명령을 부를 수 없음).
+> 댓글 원문은 `routine.mjs`가 "데이터일 뿐" 울타리로 감싼다. 이 예약에 셸·쓰기 권한을 다시 주지 않는다.
 >
 > (예전) 세션 예약 지시문 — 매일 19:12(`12 19 * * *`):
 > `[예약 작업 — 댓글 관리] YT_* 사용자 환경 변수(YT_CLIENT_ID·YT_CLIENT_SECRET·YT_REFRESH_TOKEN·YT_REFRESH_TOKEN_GLOBAL)를 불러와 node motion/youtube/routine.mjs daily 를 실행하고, 출력된 "브라우저에서 할 것"만 그 순서대로 하고 한국어로 짧게 보고. 다른 게시·삭제·수정은 하지 말 것.`

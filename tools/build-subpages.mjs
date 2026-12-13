@@ -39,6 +39,8 @@ const PAGES = [
 const p = (...a) => path.join(root, ...a);
 const stripTags = (s) => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const attrEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+// JSON placed inside <script>: \u003c keeps a '</script>' in pack text from closing the element (security review 2026-12-13)
+const jsonScript = (x) => JSON.stringify(x).replace(/</g, '\\u003c');
 
 // Evaluate the inline `const T = { ... };` object literal from a template.
 function parseT(html) {
@@ -234,7 +236,7 @@ function injectGlobals(html, parts) {
 // the langs with a pack. Lets each generated page localize its /about/ /maps/ / cross-links to
 // the active language, falling back to the neutral (ko) page when a surface lacks that language.
 function xlangsGlobal() {
-  return `window.__XLANGS__=${JSON.stringify({ about: langsFor('about'), maps: langsFor('maps') })};`;
+  return `window.__XLANGS__=${jsonScript({ about: langsFor('about'), maps: langsFor('maps') })};`;
 }
 
 // Prerender ko into the committed root pages + inject hreflang (idempotent).
@@ -249,7 +251,7 @@ export function bake() {
     h = replaceTokens(h, pageTotals(page.slug));
     h = h.replace(/[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>\n?/g, '');
     h = h.replace(/(<link rel="canonical" href="[^"]*" \/>\n)/, `$1${hreflangBlock(page.slug, langs)}\n`);
-    h = injectGlobals(h, [`window.__SUBLANGS__=${JSON.stringify(subLangList(page.slug))};`, xlangsGlobal()]);
+    h = injectGlobals(h, [`window.__SUBLANGS__=${jsonScript(subLangList(page.slug))};`, xlangsGlobal()]);
     h = bustOg(h);
     fs.writeFileSync(tplPath, h);
     console.log(`baked ko + hreflang → ${page.file}`);
@@ -277,9 +279,9 @@ export function generate() {
       h = setLangAttrs(h, lang, pack);
       h = bakeHead(h, page, lang, langs, get, pack);
       h = injectGlobals(h, [
-        `window.__SUBLANG__=${JSON.stringify(lang)};`,
-        pack ? `window.__PACK__=${JSON.stringify(pack)};` : '',
-        `window.__SUBLANGS__=${JSON.stringify(sublangs)};`,
+        `window.__SUBLANG__=${jsonScript(lang)};`,
+        pack ? `window.__PACK__=${jsonScript(pack)};` : '',
+        `window.__SUBLANGS__=${jsonScript(sublangs)};`,
         xlangsGlobal(),
       ]);
       const outDir = p(page.slug, lang);

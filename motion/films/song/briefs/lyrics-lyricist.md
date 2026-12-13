@@ -11,8 +11,10 @@ Review as a lyricist:
 4. Arc: verse → pre → chorus → bridge → final chorus. Is there a lift and a payoff, with the answer kept for the end?
 5. Suno practicality: section tags, line lengths, exact chorus repeats (Suno gives the same melody to identical text).
 
-This is a report only. Do not edit files. In Korean, under 600 words:
-- Per draft: strengths, weak lines with concrete rewrites, and a 10-point score.
+6. Reference-song checklist — CRAFT.md section 2-2 (nine devices: question hook = title, identical choruses, "-요" endings, two-line pairs situation → heart, one contrast, a concrete everyday object in every verse, monologue, answer only at the end, one or two unexpected turns). The stats tool cannot see objects, pairs, contrast or monologue, so this table is the only place they get checked.
+
+This is a report only. Do not edit files. In Korean, under 750 words:
+- Per draft: the 2-2 checklist as a compact table (# · ✓/△/✗ · the lines it concerns), then strengths, weak lines with concrete rewrites, and a 10-point score.
 - Which draft is strongest and why.
 - 2–3 alternative chorus hook lines that keep the same meaning.
 Do not change the theology: no new claims about what Jesus said or felt.

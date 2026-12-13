@@ -8,6 +8,7 @@ For each draft:
 3. Which lines feel like someone explaining or listing events to you ("주절주절"), and which feel like your own heart?
 4. Is there a word or a name you did not understand, or a line you had to read twice?
 5. Does any line sound like a church hymn or a sermon rather than a song you would play again?
+5b. Which thing in the song could you actually see — an object, a place, a moment from your own day? Is there a verse where you could not picture anything?
 6. Would you play it again, save it, or send it to someone? Who, and why?
 
 This is a report only. Do not edit files. Reply in Korean, in your own plain voice, under 400 words. End with one line per draft: 다시 듣겠다 / 모르겠다 / 안 듣겠다, and which draft you would pick.

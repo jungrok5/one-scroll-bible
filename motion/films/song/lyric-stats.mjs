@@ -88,7 +88,8 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename
   const files = names.length ? names : (existsSync(dir) ? readdirSync(dir).filter(f => /^lyrics-.*\.md$/.test(f)).sort() : []);
   if (!files.length) { console.error(`${dir}에 lyrics-*.md 없음`); process.exit(1); }
   console.log('기준 — 「꿈꾸던 어른이 되었나요?」 24줄 · 같은 후렴 2번 · 줄 끝 모두 -요 | 「빈손」(두 분이 고름) 36줄 · 같은 후렴 2번+바뀐 끝 · 끝소리 섞임 · 8–11음절');
-  console.log('방향(막지 않음): 24–40줄 · 같은 후렴 2번 이상 · 후렴 첫 줄 = 질문 훅, 곡에서 3번 이상 · 후렴 끝소리 열린 소리 · 8–11음절 · 인용 1–2줄(브리지)\n');
+  console.log('방향(막지 않음): 24–40줄 · 같은 후렴 2번 이상 · 후렴 첫 줄 = 질문 훅, 곡에서 3번 이상 · 후렴 끝소리 열린 소리 · 8–11음절 · 인용 1–2줄(브리지)');
+  console.log('재지 못하는 것: 물건(절마다 하나) · 두 줄 한 짝 · 대비 하나 · 혼잣말 · 답은 끝에만 — CRAFT 2-2 점검표로 직접 본다\n');
   for (const f of files) { const p = existsSync(f) ? f : join(dir, f), text = readFileSync(p, 'utf8');
     for (const d of parseDrafts(text, basename(p))) { const s = stats(d);
       console.log(`■ ${basename(p)} — 안 ${d.id} 「${d.title}」`);

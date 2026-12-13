@@ -16,11 +16,70 @@
     "3"
    ],
    "note": "관리자 2026-12-13 「응 1번으로 가사 써줘」 — 바란 대로 안 되는 삶, 세 안은 기도가 어긋난 하루 · 바랐던 자리 · 이 길이 맞나"
+  },
+  {
+   "round": "v2",
+   "file": "lyrics-v2.md",
+   "ids": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "v1 세 검토 반영 — 3안은 훅 「어디서부터 어긋났나요」로 새로 씀"
   }
  ],
- "reviews": [],
- "for_sketch": null,
- "quotes": {},
+ "reviews": [
+  {
+   "round": "v1",
+   "file": "lyrics-v1.md",
+   "applied_in": "lyrics-v2.md",
+   "at": "2026-12-13 KST",
+   "theology": {
+    "blocker": 0,
+    "major": {
+     "1": 0,
+     "2": 1,
+     "3": 2
+    },
+    "open": 0,
+    "strongest": "1",
+    "note": "공통: 죄의 이름이 약함(마 16:23 사람의 일 · 막 10:37 높은 자리)"
+   },
+   "lyricist": {
+    "scores": {
+     "1": 6.5,
+     "2": 7.5,
+     "3": 7
+    },
+    "strongest": "2",
+    "alt_hooks": [
+     "이게 내가 바란 삶인가요",
+     "어디서부터 어긋났나요",
+     "왜 내 뜻대로 안 됐을까요"
+    ]
+   },
+   "listener": {
+    "pick": "1",
+    "verdict": {
+     "1": "다시 듣겠다",
+     "2": "안 듣겠다",
+     "3": "다시 듣겠다"
+    },
+    "remembered": "새벽기도 · 문자 한 통 · 불 꺼진 식탁(1안 1절)",
+    "stumbled": "인자 · 오른편 왼편 · 그 나라가 오게 하소서 · 정답 같은 결론"
+   }
+  }
+ ],
+ "for_sketch": "lyrics-v2.md",
+ "quotes": {
+  "lyrics-v2.md": {
+   "ok": true,
+   "bad": [],
+   "refs": 9,
+   "hash": "11553030e066",
+   "at": "2026-12-13 23:32 KST"
+  }
+ },
  "styles": [],
  "sketches": [],
  "pick": null,

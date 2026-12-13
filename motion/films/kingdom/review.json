@@ -523,8 +523,8 @@
  ],
  "artifact_url": "https://claude.ai/artifact/EMqkzm6bSeJubrJ89kiA12",
  "shots_check": {
-  "render": "fd0a5eb59b3df2e2",
-  "at": "2026-12-12",
+  "render": "70aee95f728548a6",
+  "at": "2026-12-13",
   "misses": [
    {
     "id": "Q10",
@@ -535,7 +535,7 @@
     "what": "'큰 나무'가 세로판에 없음(가로판은 오른쪽 위에 보임)"
    }
   ],
-  "note": "바뀐 구간만 다시 봄(확인 에이전트). N100 '모은 두 손'이 넓은 구도로 안 보이는 것은 이전 판정(#236 그대로)과 같아 뺌"
+  "note": "#255 글자 크기만 바뀜 — 그림·screen 문장 그대로라 이전 확인을 이어받음"
  },
  "clips": [],
  "site_slug": "",
@@ -3492,6 +3492,15 @@
    "round": 7,
    "applied": "무리→언덕 1.4초 빛에서 빛으로 디졸브(무리 속 그 자리에 언덕 위 예수님), 판화→가이사랴 0.9초 디졸브 — film.html P3A, 규칙 story-turn-no-hard-cut — 확인용 v5 YOV89mxVpnY·ctnO3rtU6RY",
    "applied_at": "2026-12-13 08:43 KST"
+  },
+  {
+   "at": "2026-12-13 11:50 KST",
+   "who": "목장님(관리자 전달)",
+   "said": "글자 크기를 가독성 높게 10~15% 정도 올려보면 어떨까 — 글자가 잘 안 보인다고 하심",
+   "status": "applied",
+   "round": 7,
+   "applied": "글자 크기: 세로 ×1.10(자막 폭 80→88%), 가로 ×1.15(해설 폭 72→84%, 성구 70→80%) — 해설·성구·출처·라벨·장 제목·끝 화면 모두. text-fit.mjs로 재서 줄 수 늘어난 문단 0개. 전체 다시 렌더(render ca6a723eb328c886)",
+   "applied_at": "2026-12-13 13:53 KST"
   }
  ],
  "process_changes": [
@@ -7316,8 +7325,8 @@
   }
  ],
  "anomaly_check": {
-  "render": "4e0ea61d086f1c25",
-  "at": "2026-12-12",
+  "render": "70aee95f728548a6",
+  "at": "2026-12-13",
   "by": "에이전트(그린 사람 아님) — 시트 199장 전부 + 이음매 5곳·전환 프레임 단위",
   "issues": [
    {
@@ -7750,10 +7759,279 @@
     "severity": "MINOR",
     "shot": "P6B",
     "status": "open"
+   },
+   {
+    "t": 430.5,
+    "what": "막 10:15 강조어 「어린 아이와 같이」가 두 줄로 갈려 금빛 강조가 사라짐",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "fix": "lib-film: 짧은 강조어는 한 줄로 묶고 긴 강조어는 두 줄에 걸쳐 금빛 — 같은 원인 Q1·Q5·Q131·Q6(세로, v5부터)도 함께, 구간 다시 렌더",
+    "kind": "text"
+   },
+   {
+    "t": 485.5,
+    "what": "눅 19:8 강조어 「절반을 가난한 자들에게」가 두 줄로 갈려 금빛 강조가 사라짐",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "fix": "위와 같음 — 두 줄에 걸쳐 금빛",
+    "kind": "text"
+   },
+   {
+    "t": 37.5,
+    "what": "상단 라벨 「하나님 나라」(금색)가 밝은 지평선 띠에 걸려 대비 낮음",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 42,
+    "what": "「'천국'과 '하나님 / 나라'는 같은 뜻입니다.」 '하나님 나라'가 갈림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 58,
+    "what": "「주기도문으로 늘 '나라가 / 임하시오며'…」 인용구 중간 줄바꿈",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 114,
+    "what": "출처 「누가복음 5:8」이 밝은 반사 기둥 위라 거의 안 보임",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 143,
+    "what": "「…가까이 / 왔다'는 소식이 왜 기쁜 / 소식이었는지…」 갈림, 스테인드글라스 위라 산만",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 167,
+    "what": "「그래서 '하나님 나라가 / 가까이 왔다'는 말은,」 하얗게 번진 화면 위 약 1초 대비 약함",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 190.5,
+    "what": "「열병으로 누워 / 있던 장모가…」 '누워 있던' 갈림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 198,
+    "what": "눅 7:22 「…못 걷는 / 사람이…」 '못 걷는 사람' 갈림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 202.5,
+    "what": "상단 라벨 끝부분이 해 위에 겹쳐 대비 약함",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 216,
+    "what": "「예수님은 병보다 먼저 / 이렇게 말씀하셨습니다.」가 예수님 뒷모습 아랫부분·침상 가장자리를 덮음",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 249,
+    "what": "「밀려난 사람이 왕의 / 식탁에 앉았습니다.」 '왕의 식탁' 갈림, 유리 속 인물 발에 걸침",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 350,
+    "what": "판화 장면 자막 가운데가 크림색 빛줄기 위라 대비 약함",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 360.5,
+    "what": "「…사람의 / 아들, '인자'라…」 '사람의 아들' 갈림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 369,
+    "what": "출처 「마가복음 10:45」 일부를 밝은 길이 가로지름",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 464,
+    "what": "상단 금색 라벨이 밝은 초록 잎 위라 대비 낮음",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 475,
+    "what": "「삭개오는 기뻐하며 그 / 왕을 모셔 들였습니다.」 '그 왕' 갈림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 491,
+    "what": "눅 19:8 「…네 / 갑절이나…」 '네 갑절' 갈림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 530.5,
+    "what": "「왕을 집에 모시고 한 / 식탁에 앉았습니다.」 '한 식탁' 갈림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 604.5,
+    "what": "「…네가 세 / 번 나를…」 '세 번' 갈림(가장 눈에 띔)",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 632.5,
+    "what": "「…낫게 하신 / 뒤 끌려가셨습니다.」 '하신 뒤' 갈림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 760,
+    "what": "「두 강도는 처음엔 다 / 예수님을 욕했습니다.」 '다'가 줄 끝에 홀로",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 763.5,
+    "what": "「그런데 그 가운데 한 / 사람이 달라졌습니다.」 '한 사람' 갈림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 824,
+    "what": "「…대제사장만 일 / 년에 한 번…」 '일 년' 갈림(눈에 띔)",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 829,
+    "what": "「…가로막던 그 휘장」 흰 글자가 크림색 휘장 위라 대비 낮음",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 866.5,
+    "what": "「십자가에서 죽으신 / 지 사흘 만에…」 둘째 줄이 '지'로 시작(눈에 띔)",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 889.5,
+    "what": "자막이 무릎 꿇은 베드로 실루엣 몸통을 덮음(얼굴은 아님)",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 945.5,
+    "what": "「…신약 / 성경에 딱 두 번…」 '신약성경' 갈림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 973,
+    "what": "요 21:17 「…사랑하는 / 줄을…」 갈림, 상단 라벨도 밝은 하늘 위",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 1020,
+    "what": "상단 라벨 「땅 끝까지」가 밝은 하늘 위 흰 글씨라 대비 약함",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 1044.5,
+    "what": "「성령을 약속하시고 할 / 일을 맡기셨습니다.」 '할 일' 갈림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 1092.5,
+    "what": "「믿는 사람들은 누가 / 시키지 않아도,」 줄바꿈 어색",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 1136.5,
+    "what": "계 21:4 둘째 줄이 그림 판 아래 테두리에 닿고 상단 라벨이 판 위 테두리에 겹침",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 1158.5,
+    "what": "「밀려난 사람이 왕의 / 식탁에 앉는 곳.」 '왕의 식탁' 갈림, 스테인드글라스·인물 위",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 1170,
+    "what": "「왕이 다시 오시는 / 날 다 이루어집니다.」 '오시는 날' 갈림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 1188,
+    "what": "「그 나라는 지금 / 내 삶에 임합니다.」가 불 켜진 집과 창을 덮음",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 1203.5,
+    "what": "「주기도문의 '나라가 / 임하시오며'는,」 따옴표 속 줄바꿈",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
    }
   ],
   "clean_ranges": "이음매 5곳(198.5/397.0/595.5/794.0/992.5초) 모두 앞뒤 3프레임 매끈 — 순간이동·깜빡임 없음. 빈 화면·정지 구간 없음(155.8–156.5초 어두움은 깨진 창이 꺼지는 의도). 깨끗한 구간: 65–77, 79–84, 96–114, 175–179, 248–262, 518–541, 550–577초, 그리고 2부 후반 다락방 그림자벽·겟세마네 횃불·칼 그림자·닭 울음(9:37–11:09), 성전 휘장 찢어짐·열린 문(13:07–14:06), 갈릴리 그물·숯불·세 번 물으심(14:52–16:06), 오순절 거리 원경·삼천 명(17:13–17:29), 금빛 마을·창 등불(18:28–19:07). 칼 그림자 손(10:08–10:25)은 0.2초 확인에서 자연스러움.",
-  "note": "관리자에게 보여 고칠 것/둘 것을 정한 뒤 status를 fixed·kept로 · 바뀐 구간(58–65.2·338–380·404–436·872–882)만 다시 확인, 나머지는 이전 렌더 4ceb35efda37bb94의 판정 그대로"
+  "note": "#255 글자 크기만 바뀜(그림은 v5 render 4e0ea61d086f1c25에서 본 그대로) — 그림 항목은 이어받고, 글자만 416장 다시 봄(확인 에이전트 8, 세로·가로)",
+  "sheets": "motion/out/frames/kingdom"
  },
  "confirmed_shots": {
   "CAES": "#145 \"가이사랴는 이걸로 하자\" (5c83f445)",
@@ -7767,8 +8045,8 @@
  },
  "_confirmed_shots_note": "관리자가 확정한 장면(편집표 블록 → 그 말). anomaly-triage.mjs가 이 안의 이상(샷 가장자리 0.3초 밖)을 다시 묻지 않는다(#190). SHORTS 블록은 방·빈 길·골목이 섞여 있어 넣지 않음.",
  "anomaly_check_h": {
-  "render": "4e0ea61d086f1c25",
-  "at": "2026-12-12",
+  "render": "70aee95f728548a6",
+  "at": "2026-12-13",
   "issues": [
    {
     "t": 291.5,
@@ -7830,8 +8108,124 @@
     "shot": "M25",
     "status": "kept",
     "reason": "확정한 장면 — #146 \"마태 좋아 확정\" (c7068d65) · #147"
+   },
+   {
+    "t": 430.5,
+    "what": "막 10:15 강조어 「어린 아이와 같이」가 갈려 금빛 사라짐",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "fix": "lib-film: 짧은 강조어는 한 줄로 묶음, 구간 다시 렌더",
+    "kind": "text"
+   },
+   {
+    "t": 485.5,
+    "what": "눅 19:8 강조어 「절반을 가난한 자들에게」가 갈려 금빛 사라짐",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "fix": "lib-film: 한 줄로 묶음, 구간 다시 렌더",
+    "kind": "text"
+   },
+   {
+    "t": 1136.5,
+    "what": "계 21:4 첫 줄이 가운데 그림 판보다 넓어 금빛 「모든 눈물을」이 크림색 양피지 위에서 거의 안 보임",
+    "severity": "MAJOR",
+    "status": "fixed",
+    "fix": "film.html QMAXW_H: 가로 Q21 폭을 판 폭(W×.5)으로 — 4줄 모두 판 안, 구간 다시 렌더",
+    "kind": "text"
+   },
+   {
+    "t": 37.5,
+    "what": "상단 라벨 「하나님 나라」(금색)가 밝은 수평선 띠 위라 대비 약함",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 143.5,
+    "what": "3줄 해설 「…왜 기쁜 / 소식이었는지…」 「…돌아가야 / 합니다.」 어색하게 갈림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 167,
+    "what": "하얗게 번진 화면 위 자막 약 1초 대비 낮음",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 206,
+    "what": "눅 7:22 첫·둘째 줄이 오른쪽 쪼그린 인물 몸통 아랫부분을 가림(얼굴 아님)",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 243.5,
+    "what": "「…일어나고, 죄인이 / 용서받고,…」 '죄인이'가 줄 끝에 걸림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 406,
+    "what": "「갈릴리 어부 / 몇 사람으로」 갈림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 453.5,
+    "what": "「로마를 위해 세금을 / 걷는 부자였고」 갈림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 513.5,
+    "what": "「착해져서 왕을 만난 / 것이 아니라,」 '것이'가 홀로 떨어짐",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 552,
+    "what": "눅 19:42 첫 줄 「너도」가 예수님 인물 바로 오른쪽에 맞닿음(가리지는 않음)",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 970.5,
+    "what": "상단 장 표시가 밝은 하늘 위라 대비 약함(어두운 띠로 읽히긴 함)",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 1020,
+    "what": "장 제목 「땅 끝까지」가 밝은 베이지 하늘 위 흰 글씨라 대비 낮음",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 1125.5,
+    "what": "마 25:40 첫 줄이 골목의 작은 인물들과 겹침(핵심 동작은 안 가림)",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
+   },
+   {
+    "t": 1188.5,
+    "what": "「그 나라는 지금 내 삶에 임합니다.」가 집 아래쪽 문을 약 1초 가림",
+    "severity": "MINOR",
+    "status": "open",
+    "kind": "text"
    }
   ],
-  "note": "바뀐 구간(58–65.2·338–380·404–436·872–882)만 다시 확인, 나머지는 이전 렌더 4ceb35efda37bb94의 판정 그대로"
+  "note": "#255 글자 크기만 바뀜(그림은 v5 render 4e0ea61d086f1c25에서 본 그대로) — 그림 항목은 이어받고, 글자만 416장 다시 봄(확인 에이전트 8, 세로·가로)",
+  "sheets": "motion/out/frames/kingdom-h"
  }
 }

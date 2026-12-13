@@ -136,15 +136,24 @@
       F.quote(ctx, id, t, a1, b1, { ...o, text: s, whole: true, fi: i ? .35 : o.fi, fo: i < n - 1 ? .35 : o.fo, still: i > 0 }); return; }
     const k = P.win(t, a, b, o.fi || .8, o.fo || .7); if (k <= 0) return;
     const size = o.size || F.sz(P.ori === 'v' ? 58 : 54); ctx.save(); ctx.font = F.font(size, 600);
-    const txt = o.join ? txt0.replace(/\s*\/\s*/g, ' ') : txt0, lines = F.wrapEven(ctx, txt, o.maxW || (P.ori === 'v' ? F.vw() : P.W * F.WQ)); ctx.restore();   // o.join: ignore the portrait breaks
+    // the gold words (o.hl) never break across lines — the gold is drawn per line, so a split phrase lost its gold (「kingdom」 #255: wider lines split
+    // '어린 아이와 같이' and '절반을 가난한 자들에게'); no-break spaces hold it together (F.wrap breaks only after other whitespace)
+    // — but a long one (over 60 % of the width) would leave a word alone on the last line (Q131 '하나는 그의 우편에, 하나는 좌편에' → '있더라'),
+    // so it keeps its natural breaks and the gold follows it across the lines
+    const qw = o.maxW || (P.ori === 'v' ? F.vw() : P.W * F.WQ), hlN = o.hl && ctx.measureText(o.hl).width <= qw * .6 ? String(o.hl).replace(/ /g, ' ') : '';
+    const txt1 = o.join ? txt0.replace(/\s*\/\s*/g, ' ') : txt0, txt = hlN ? txt1.replace(o.hl, hlN) : txt1,
+      lines = F.wrapEven(ctx, txt, qw).map(l => hlN ? l.replace(hlN, o.hl) : l); ctx.restore();   // o.join: ignore the portrait breaks · the no-break spaces only steer the wrap: Noto Serif KR draws U+00A0 wider than a space (9:16 '관한 일' gap)
     const lh = size * 1.55, rise = o.still ? 0 : (1 - P.eo(P.clamp((t - a) / 1.4))) * 12;
     const y0 = (o.bottom != null ? o.bottom - 50 - (lines.length - 1) * lh : (o.y || P.H * .45) - (lines.length - 1) * lh / 2) + rise;   // o.bottom: the cite sits on it
     const x = o.x || (o.bottom != null ? F.cx() : P.W / 2);
     F.block(ctx, lines, x, y0, { size, weight: 600, alpha: k, color: o.color || '#f6ead0', shadow: o.shadow || 'rgba(0,0,0,.9)', shadowBlur: 26, lh: 1.55, ...(o.block || {}) });
     // o.hl: words to light in gold (the same words in two verses), o.hlk 0..1 — left-to-right scripts only
     if (o.hl && o.hlk > 0 && P.dir !== 'rtl') { ctx.save(); ctx.font = F.font(size, 600); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-      lines.forEach((l, i) => { const j = l.indexOf(o.hl); if (j < 0) return; const lw = ctx.measureText(l).width, px = x - lw / 2 + ctx.measureText(l.slice(0, j)).width, py = y0 + i * lh;
-        ctx.globalAlpha = k * o.hlk; ctx.shadowColor = 'rgba(233,185,73,.85)'; ctx.shadowBlur = 24 * o.hlk; ctx.fillStyle = '#f2cf7a'; ctx.fillText(o.hl, px, py); ctx.shadowBlur = 0; ctx.fillText(o.hl, px, py); }); ctx.restore(); }
+      // find the words in the lines joined back (a break ate one space), then light each line's share of them
+      const s = lines.join(' ').replace(/ /g, ' ').indexOf(o.hl), e = s + String(o.hl).length; let off = 0;
+      if (s >= 0) lines.forEach((l, i) => { const a = Math.max(s, off) - off, b = Math.min(e, off + l.length) - off; off += l.length + 1; if (a >= b) return;
+        const part = l.slice(a, b), lw = ctx.measureText(l).width, px = x - lw / 2 + ctx.measureText(l.slice(0, a)).width, py = y0 + i * lh;
+        ctx.globalAlpha = k * o.hlk; ctx.shadowColor = 'rgba(233,185,73,.85)'; ctx.shadowBlur = 24 * o.hlk; ctx.fillStyle = '#f2cf7a'; ctx.fillText(part, px, py); ctx.shadowBlur = 0; ctx.fillText(part, px, py); }); ctx.restore(); }
     const c = F.cite(id); if (c) P.text(ctx, c, x, y0 + lines.length * lh - size * .35 + F.sz(18), { size: F.sz(P.ori === 'v' ? 28 : 26), font: "'Noto Sans KR',sans-serif",
       color: o.citeColor || '#d9b56a', alpha: k * .95, shadow: o.citeShadow || 'rgba(0,0,0,.9)', shadowBlur: 12 });
   };

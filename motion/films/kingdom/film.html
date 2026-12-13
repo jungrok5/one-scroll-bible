@@ -491,6 +491,9 @@ const PIECE_H = new Set(['Q11', 'Q19c', 'Q130', 'N29d', 'N141']);   // N141: re-
 // a landscape piece may run wider (one line rather than two over the people below — re-check 2026-12-11: Q11's first piece wrapped to
 // two lines and covered the lone walker at 357 s)
 const PIECE_W = () => W * .86;
+// a landscape verse kept inside its picture: #255's wider verse lines (W*.80) ran Rev 21:4's first line past the gold panel (≈ 48 % of the width),
+// so its gold '모든 눈물을' sat on the cream page (frame check 2026-12-13, 18:56) — four lines inside the panel instead
+const QMAXW_H = { Q21: () => W * .5 };
 function pieced(id, t, a, b, fn) { for (const [s, a1, b1, i, n] of Film.timed(id, Film.text(id), a, b)) if (t >= a1 - .1 && t <= b1 + .1)
   fn(a1, b1, { text: s.replace(/(한|두|세|네) (번|사람|날)/g, '$1\u00a0$2'), whole: true, ...(i ? { fi: .35 } : {}), ...(i < n - 1 ? { fo: .35 } : {}), still: i > 0 }, i); }
 function quoteHead(ctx, id) { const size = Film.sz(V ? 58 : 54), txt0 = Film.text(id), txt = V || PIECE_H.has(id) ? txt0.split(/\s*\/\s*/)[0] : txt0;
@@ -560,7 +563,7 @@ function draw(ctx, t) {
   for (const [kind, id, a, b, fi, fo] of TEXT) { if (t < a - .1 || t > b + .1) continue;
     if (kind === 'sub') { if (!V && PIECE_H.has(id)) pieced(id, t, a, b, (a1, b1, po) => Film.sub(ctx, id, t, a1, b1, po)); else Film.sub(ctx, id, t, a, b); } else if (kind === 'label') Film.label(ctx, id, t, a, b); else if (kind === 'title') title(ctx, id, t, a, b);
     else if (kind === 'chapter') chapter(ctx, id, t, a, b); else if (kind === 'chapterR') chapter(ctx, id, t, a, b, '#efefef'); else if (kind === 'end') endCard(ctx, t, a, b);
-    else { const o = { bottom: Film.subBottom() + 40, hl: Film.lines[id].hl, hlk: Film.hlk(id, t, a, b) ?? ss(a + .4, a + 1.6, t),   /* gold on its spoken word (sync-ko.json), else 0.4 s after the verse appears */ ...(fi ? { fi } : {}), ...(fo ? { fo } : {}) }; if (!V && PIECE_H.has(id)) pieced(id, t, a, b, (a1, b1, po, i) => { const o2 = { ...o, ...po, maxW: PIECE_W() }; if (id === 'Q19c') echoQuote(ctx, id, t, a1, b1, o2, i === 0); else Film.quote(ctx, id, t, a1, b1, o2); });
+    else { const o = { bottom: Film.subBottom() + 40, hl: Film.lines[id].hl, hlk: Film.hlk(id, t, a, b) ?? ss(a + .4, a + 1.6, t),   /* gold on its spoken word (sync-ko.json), else 0.4 s after the verse appears */ ...(!V && QMAXW_H[id] ? { maxW: QMAXW_H[id]() } : {}), ...(fi ? { fi } : {}), ...(fo ? { fo } : {}) }; if (!V && PIECE_H.has(id)) pieced(id, t, a, b, (a1, b1, po, i) => { const o2 = { ...o, ...po, maxW: PIECE_W() }; if (id === 'Q19c') echoQuote(ctx, id, t, a1, b1, o2, i === 0); else Film.quote(ctx, id, t, a1, b1, o2); });
       else if (id === 'Q19c') echoQuote(ctx, id, t, a, b, o); else Film.quote(ctx, id, t, a, b, o); } }
 }
 // load what the frame at t needs (render.mjs awaits this before every seek), then release the least recently used GL modules

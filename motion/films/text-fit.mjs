@@ -48,7 +48,12 @@ const res = await page.evaluate(({ lines, scales, WID }) => {
       else { const segs = l.text.split(/\s*\/\s*/), mw = W * wd.hw;
         blocks = [(segs.length <= 2 ? (ctx.measureText(segs.join(' ')).width <= mw ? [1] : wrapEven(l.text, mw)) : wrapEven(segs.join(' '), mw)).length]; }
       const n = Math.max(...blocks), base = quote ? subBottom + 40 - 50 : subBottom, top = base - (n - 1) * lh - size * .8;
-      out.push({ ori, s, id: l.id, kind: l.kind, n, over: Math.max(0, Math.round(SAFE - top)) }); } }
+      // gold words (hl) split over two lines by a plain wrap: lib-film.js now binds them (no-break spaces), so these are the blocks whose
+      // line breaks move — re-render their ranges (#255 frame check: Q10·Q19·Q5 had lost their gold)
+      let hlSplit = false;
+      if (quote && l.hl) { const parts = V ? String(l.text).split(/\s*\/\s*/).filter(p => p.includes(l.hl)) : [String(l.text).replace(/\s*\/\s*/g, ' ')];
+        hlSplit = parts.some(p => !wrapEven(V ? p : l.text, V ? W * wd.vw : W * wd.qw).some(x => x.includes(l.hl))); }
+      out.push({ ori, s, id: l.id, kind: l.kind, n, over: Math.max(0, Math.round(SAFE - top)), hlSplit }); } }
   return out; }, { lines, scales, WID });
 await browser.close();
 
@@ -59,5 +64,6 @@ for (const ori of ['v', 'h']) {
     const grew = a.filter(r => r.n > b[r.id].n), over = a.filter(r => r.over > 0);
     console.log(`  ×${s.toFixed(2)}  줄 수 ${Object.entries(hist).map(([n, c]) => `${n}줄 ${c}`).join(' · ')}  | 줄이 는 것 ${grew.length}  | 안전선 위로 ${over.length}` +
       (grew.length ? `\n         늘어남: ${grew.map(r => `${r.id} ${b[r.id].n}→${r.n}`).join(', ')}` : '') +
-      (over.length ? `\n         넘음: ${over.map(r => `${r.id}(${r.n}줄 +${r.over}px)`).join(', ')}` : '')); }
+      (over.length ? `\n         넘음: ${over.map(r => `${r.id}(${r.n}줄 +${r.over}px)`).join(', ')}` : '') +
+      (a.some(r => r.hlSplit) ? `\n         금빛 강조가 두 줄로 갈림(lib-film: 짧은 강조는 한 줄로 묶어 줄 나눔이 바뀌고, 긴 강조는 두 줄에 걸쳐 금빛 — 이 성구 구간은 다시 렌더): ${a.filter(r => r.hlSplit).map(r => r.id).join(', ')}` : '')); }
 }

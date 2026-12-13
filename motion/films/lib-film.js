@@ -55,6 +55,11 @@
     for (let w = lo; w <= maxW; w += 8) { const b = F.wrap(ctx, seg, w); if (b.length === a.length) { best = b; break; } }
     return best; });
   F.font = (size, weight = 400, serif = true) => `${weight} ${size}px ${serif ? "'Noto Serif KR',serif" : "'Noto Sans KR',sans-serif"}`;
+  // text scale: one number for every narration, verse, reference and label a film page draws (a page sets Film.TS — and the widths F.WV/WH/WQ
+  // below — before its first frame). 1 = the sizes every film up to 「kingdom」 v5 shipped with. 「kingdom」 #255 (2026-12-13, 목장님: "글자가 잘 안 보인다"): 1.15 — check
+  // the wrapping first: node motion/films/text-fit.mjs <film> <scale>
+  F.TS = 1;
+  F.sz = n => Math.round(n * F.TS);
 
   // draw lines centred at (x, y = first baseline); per-character alpha via o.charAlpha(i, n) → 0..1 (i counts graphemes
   // across all lines). Returns the block height.
@@ -87,7 +92,10 @@
   F.subBottom = () => P.ori === 'v' ? P.H * .74 : P.H - 104;
   F.SAFE = () => P.ori === 'v' ? P.H * .64 : P.H - 270;
   F.cx = () => P.W / 2;
-  F.vw = () => P.W * .8;
+  // text widths (fractions of the frame): portrait F.WV, landscape narration F.WH, landscape verse F.WQ — a page that raises F.TS widens them so
+  // the words keep their lines (text-fit.mjs --vw/--hw/--qw); the defaults are every film's up to 「kingdom」 v5
+  F.WV = .8; F.WH = .72; F.WQ = .7;
+  F.vw = () => P.W * F.WV;
   // portrait: a narration with '/' pieces is shown piece by piece (each one or two big lines), its time shared by length
   F.pieces = (txt, a, b) => { const segs = String(txt).split(/\s*\/\s*/).filter(Boolean), w = segs.map(s => P.chars(s).length + 6), tw = w.reduce((x, y) => x + y, 0);
     let acc = a; return segs.map((s, i) => { const d = (b - a) * w[i] / tw, r = [s, acc, acc + d, i, segs.length]; acc += d; return r; }); };
@@ -110,9 +118,9 @@
     if (P.ori === 'v' && !o.whole && o.y == null && /\//.test(txt0)) { for (const [s, a1, b1, i, n] of (o.text != null ? F.pieces(txt0, a, b) : F.timed(id, txt0, a, b))) if (t >= a1 - .1 && t <= b1 + .1)
       F.sub(ctx, id, t, a1, b1, { ...o, text: s, whole: true, fi: i ? .35 : o.fi, fo: i < n - 1 ? .35 : o.fo, still: i > 0 }); return; }
     const k = P.win(t, a, b, o.fi || .6, o.fo || .6); if (k <= 0) return;
-    const size = o.size || (P.ori === 'v' ? 62 : 56); ctx.save(); ctx.font = F.font(size, 600);
+    const size = o.size || F.sz(P.ori === 'v' ? 62 : 56); ctx.save(); ctx.font = F.font(size, 600);
     // landscape: one line if it fits, else the whole sentence re-broken into even lines (the '/' breaks are for portrait)
-    const txt = txt0, mw = P.W * .72, segs = txt.split(/\s*\/\s*/);
+    const txt = txt0, mw = P.W * F.WH, segs = txt.split(/\s*\/\s*/);
     const lines = P.ori === 'v' ? F.wrapEven(ctx, txt, F.vw())
       : segs.length <= 2 ? (ctx.measureText(segs.join(' ')).width <= mw ? [segs.join(' ')] : F.wrapEven(ctx, txt, mw))   // one line, or its own natural lines (a piece too wide for the frame re-broken evenly — no one-word line)
       : F.wrapEven(ctx, segs.join(' '), mw); ctx.restore();                   // three or more pieces: two even lines
@@ -127,8 +135,8 @@
     if (P.ori === 'v' && o.bottom != null && !o.whole && /\//.test(txt0)) { for (const [s, a1, b1, i, n] of byCuts || (o.text != null ? F.pieces(txt0, a, b) : F.timed(id, txt0, a, b))) if (t >= a1 - .1 && t <= b1 + .1)   // portrait: piece by piece (the voice's turns, sync-<lang>.json)
       F.quote(ctx, id, t, a1, b1, { ...o, text: s, whole: true, fi: i ? .35 : o.fi, fo: i < n - 1 ? .35 : o.fo, still: i > 0 }); return; }
     const k = P.win(t, a, b, o.fi || .8, o.fo || .7); if (k <= 0) return;
-    const size = o.size || (P.ori === 'v' ? 58 : 54); ctx.save(); ctx.font = F.font(size, 600);
-    const txt = o.join ? txt0.replace(/\s*\/\s*/g, ' ') : txt0, lines = F.wrapEven(ctx, txt, o.maxW || (P.ori === 'v' ? F.vw() : P.W * .7)); ctx.restore();   // o.join: ignore the portrait breaks
+    const size = o.size || F.sz(P.ori === 'v' ? 58 : 54); ctx.save(); ctx.font = F.font(size, 600);
+    const txt = o.join ? txt0.replace(/\s*\/\s*/g, ' ') : txt0, lines = F.wrapEven(ctx, txt, o.maxW || (P.ori === 'v' ? F.vw() : P.W * F.WQ)); ctx.restore();   // o.join: ignore the portrait breaks
     const lh = size * 1.55, rise = o.still ? 0 : (1 - P.eo(P.clamp((t - a) / 1.4))) * 12;
     const y0 = (o.bottom != null ? o.bottom - 50 - (lines.length - 1) * lh : (o.y || P.H * .45) - (lines.length - 1) * lh / 2) + rise;   // o.bottom: the cite sits on it
     const x = o.x || (o.bottom != null ? F.cx() : P.W / 2);
@@ -137,14 +145,14 @@
     if (o.hl && o.hlk > 0 && P.dir !== 'rtl') { ctx.save(); ctx.font = F.font(size, 600); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
       lines.forEach((l, i) => { const j = l.indexOf(o.hl); if (j < 0) return; const lw = ctx.measureText(l).width, px = x - lw / 2 + ctx.measureText(l.slice(0, j)).width, py = y0 + i * lh;
         ctx.globalAlpha = k * o.hlk; ctx.shadowColor = 'rgba(233,185,73,.85)'; ctx.shadowBlur = 24 * o.hlk; ctx.fillStyle = '#f2cf7a'; ctx.fillText(o.hl, px, py); ctx.shadowBlur = 0; ctx.fillText(o.hl, px, py); }); ctx.restore(); }
-    const c = F.cite(id); if (c) P.text(ctx, c, x, y0 + lines.length * lh - size * .35 + 18, { size: P.ori === 'v' ? 28 : 26, font: "'Noto Sans KR',sans-serif",
+    const c = F.cite(id); if (c) P.text(ctx, c, x, y0 + lines.length * lh - size * .35 + F.sz(18), { size: F.sz(P.ori === 'v' ? 28 : 26), font: "'Noto Sans KR',sans-serif",
       color: o.citeColor || '#d9b56a', alpha: k * .95, shadow: o.citeShadow || 'rgba(0,0,0,.9)', shadowBlur: 12 });
   };
   // a section label (on screen only): small, tracked, gold, at the top — clear of the phone UI
   // Legible on any picture (관리자 2026-11-20 「kingdom」: "글씨색이 배경색이랑 비슷해 … 상단의 글씨들은 잘 안 보여"): a soft dark band
   // behind the line, a tight dark edge shadow under the wide glow, a brighter gold — and shrink-to-fit when a label is wider than the frame.
   F.label = (ctx, id, t, a, b) => { if (F.clean) return; const k = P.win(t, a, b, .8, .8); if (k <= 0) return;
-    const txt = P.tr ? P.tr(F.text(id)) : F.text(id), base = P.ori === 'v' ? 38 : 34, y = P.ori === 'v' ? 226 : 66, maxW = P.W * .88;
+    const txt = P.tr ? P.tr(F.text(id)) : F.text(id), base = F.sz(P.ori === 'v' ? 38 : 34), y = P.ori === 'v' ? 226 : 66, maxW = P.W * .88;
     ctx.save(); ctx.font = F.font(base, 600); ctx.letterSpacing = '4px'; const w0 = ctx.measureText(txt).width; ctx.restore();
     const size = w0 > maxW ? base * maxW / w0 : base, w = Math.min(w0, maxW);
     // 관리자 2026-11-25 「kingdom」 "뒤에 검은 배경 깔았는데 좀 못생겼어": the oval patch behind the label read as a pasted shape. Now a

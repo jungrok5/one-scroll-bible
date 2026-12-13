@@ -46,6 +46,12 @@
    node motion/render.mjs v --page films/kingdom/film.html --stills 10,250 */
 const { clamp, lerp, ss, eo, eio, win, canvas } = Pilot;
 const W = Pilot.W, H = Pilot.H, V = Pilot.ori === 'v', LAND = W > H, DUR = 1245;   // DUR = script.json dur (checked at setup)
+// #255 (2026-12-13, 목장님 "글자가 잘 안 보인다"): the words larger — portrait 10 %, landscape (TV) 15 % — and the text area wider by
+// the same, so no narration or verse gains a line or rises further over the picture (text-fit.mjs: a bare +15 % gave 42 portrait and
+// 40 landscape blocks an extra line, Acts 1:8 five lines in landscape). Portrait 0.88 W leaves 65 px a side;
+// landscape narration 0.84 (0.82 still pushed N126 to three lines).
+// PIECE_W stays 0.86.
+if (V) { Film.TS = 1.10; Film.WV = .88; } else { Film.TS = 1.15; Film.WH = .84; Film.WQ = .80; }
 const hasF = n => typeof window[n] === 'function';
 
 // ---------------------------------------------------------------- the old script (rounds/script-7.json) for the older pages
@@ -487,8 +493,8 @@ const PIECE_H = new Set(['Q11', 'Q19c', 'Q130', 'N29d', 'N141']);   // N141: re-
 const PIECE_W = () => W * .86;
 function pieced(id, t, a, b, fn) { for (const [s, a1, b1, i, n] of Film.timed(id, Film.text(id), a, b)) if (t >= a1 - .1 && t <= b1 + .1)
   fn(a1, b1, { text: s.replace(/(한|두|세|네) (번|사람|날)/g, '$1\u00a0$2'), whole: true, ...(i ? { fi: .35 } : {}), ...(i < n - 1 ? { fo: .35 } : {}), still: i > 0 }, i); }
-function quoteHead(ctx, id) { const size = V ? 58 : 54, txt0 = Film.text(id), txt = V || PIECE_H.has(id) ? txt0.split(/\s*\/\s*/)[0] : txt0;
-  ctx.save(); ctx.font = Film.font(size, 600); const lines = Film.wrapEven(ctx, txt, V ? Film.vw() : PIECE_H.has(id) ? PIECE_W() : W * .7), lw = ctx.measureText(lines[0]).width; ctx.restore();
+function quoteHead(ctx, id) { const size = Film.sz(V ? 58 : 54), txt0 = Film.text(id), txt = V || PIECE_H.has(id) ? txt0.split(/\s*\/\s*/)[0] : txt0;
+  ctx.save(); ctx.font = Film.font(size, 600); const lines = Film.wrapEven(ctx, txt, V ? Film.vw() : PIECE_H.has(id) ? PIECE_W() : W * Film.WQ), lw = ctx.measureText(lines[0]).width; ctx.restore();
   const lh = size * 1.55, y0 = Film.subBottom() + 40 - 50 - (lines.length - 1) * lh, x = Film.cx(); return [x - lw / 2, y0]; }
 function echoQuote(ctx, id, t, a, b, o, firstPiece) { const [x1, y1] = quoteHead(ctx, 'Q11'), [x2, y2] = quoteHead(ctx, id), first = firstPiece ?? (!V || t < Film.timed(id, Film.text(id), a, b)[0][2] + .1);
   ctx.save(); if (first) ctx.translate(x1 - x2, y1 - y2); Film.quote(ctx, id, t, a, b, o); ctx.restore(); }
@@ -500,13 +506,13 @@ function title(ctx, id, t, a, b) { const ta = win(t, a + .6, b, 1.4, .9); if (ta
   const lw = (V ? 400 : 480) * eo(clamp((t - a - 1.1) / 1.8)); ctx.fillStyle = `rgba(241,209,138,${ta * .85})`; ctx.fillRect(W / 2 - lw / 2, ty + (V ? 56 : 58), lw, 2); }
 // the chapter titles (sample-part2.html chapter(); part 5's in sample-r10-rooster-p1.html's grey)
 function chapter(ctx, id, t, a, b, color = '#f3ece0') { const k = win(t, a, b, .7, .7); if (k <= 0 || Film.clean) return;
-  Pilot.text(ctx, Film.text(id), W / 2, V ? H * .205 : H * .2, { size: V ? 54 : 50, weight: 600, color, alpha: k, ls: 8, shadow: 'rgba(0,0,0,.85)', shadowBlur: 18 }); }
+  Pilot.text(ctx, Film.text(id), W / 2, V ? H * .205 : H * .2, { size: Film.sz(V ? 54 : 50), weight: 600, color, alpha: k, ls: 8, shadow: 'rgba(0,0,0,.85)', shadowBlur: 18 }); }
 // the end card (sample-part6b.html endCard)
 function endCard(ctx, t, a, b) {
   // 관리자 #236 (2026-12-11): the list rose over the prayer room ~1 s before the scroll came in — it now waits for the room → scroll
   // dissolve (P6B 'end' from old 759.6, ≈ E1 + 1.4 s)
   a += 1.4;
-  const k = win(t, a + .3, b, 1.1, .8); if (k <= 0 || Film.clean) return; const [kick, ...refs] = Film.text('E1').split(/\s*·\s*/), size = V ? 54 : 44, lh = size * 1.48, y0 = V ? H * .16 : H * .18;
+  const k = win(t, a + .3, b, 1.1, .8); if (k <= 0 || Film.clean) return; const [kick, ...refs] = Film.text('E1').split(/\s*·\s*/), size = Film.sz(V ? 54 : 44), lh = size * 1.48, y0 = V ? H * .16 : H * .18;
   // #233 (landscape 19:36): ten chapters in one column ran down over the scroll and the lamp — landscape sets them in two columns
   // 관리자 #237: five chapters now — one column in both orientations; two columns only for a list longer than six
   const two = !V && refs.length > 6, rows = two ? Math.ceil(refs.length / 2) : refs.length, colX = i => !two ? W / 2 : W / 2 + (i < rows ? -1 : 1) * W * .115, rowY = i => y0 + size * 1.5 + (i % rows) * lh;
@@ -514,8 +520,8 @@ function endCard(ctx, t, a, b) {
   ctx.save(); ctx.translate(W / 2, cy); ctx.scale((V ? W * .44 : two ? W * .34 : W * .22) / rh, 1); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rh);
   g.addColorStop(0, `rgba(12,8,4,${.66 * k})`); g.addColorStop(.6, `rgba(12,8,4,${.46 * k})`); g.addColorStop(1, 'rgba(12,8,4,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rh, 0, 6.2832); ctx.fill(); ctx.restore();
   const o = { weight: 600, font: "'Noto Serif KR',serif" };
-  Pilot.text(ctx, kick, W / 2, y0, { ...o, size: V ? 40 : 34, color: '#f4d993', alpha: k, shadow: 'rgba(0,0,0,.95)', shadowBlur: 6, ls: 6 });
-  Pilot.text(ctx, kick, W / 2, y0, { ...o, size: V ? 40 : 34, color: '#f4d993', alpha: k * .97, shadow: 'rgba(0,0,0,.85)', shadowBlur: 16, ls: 6 });
+  Pilot.text(ctx, kick, W / 2, y0, { ...o, size: Film.sz(V ? 40 : 34), color: '#f4d993', alpha: k, shadow: 'rgba(0,0,0,.95)', shadowBlur: 6, ls: 6 });
+  Pilot.text(ctx, kick, W / 2, y0, { ...o, size: Film.sz(V ? 40 : 34), color: '#f4d993', alpha: k * .97, shadow: 'rgba(0,0,0,.85)', shadowBlur: 16, ls: 6 });
   refs.forEach((r, i) => Pilot.text(ctx, r, colX(i), rowY(i), { ...o, size, color: '#f3ece0', alpha: k * ss(a + .6 + i * .3, a + 1.3 + i * .3, t), shadow: 'rgba(0,0,0,.85)', shadowBlur: 22 }));
   const yl = yb - size * .35, lw = (V ? 360 : 440) * eo(clamp((t - a - 2.4) / 1.0)); ctx.fillStyle = `rgba(244,217,147,${k * .85})`; ctx.fillRect(W / 2 - lw / 2, yl, lw, 2); }
 

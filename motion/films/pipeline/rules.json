@@ -1149,6 +1149,15 @@
    "rule": "해설 밑 음악 크기는 영화 전체 가운데값만 보지 않고 큐마다 본다: node motion/films/sfx-heard.mjs <film> --cues 로 큐별 「목소리 − 음악」을 보고, --fit-music 으로 목소리 창 3개 이상인 큐를 4–5.5 dB 창에 넣는다(조용한 큐 +≤5, 시끄러운 큐 −≤4, cues.json에 fit_voice로 남음). 원고·자리 변경으로 음악을 자르거나 채운 뒤에는 music-insert.mjs <film> --xfade --write 로 이웃 큐가 1초 이상 겹치게 한다(분할 XF도 1초).",
    "gate": "sound (music_under_voice ≤ 5 · 음악 겹침 ≥ 1초 · 해설 또렷 ≥ 4 dB)",
    "source": "2026-12-13 「kingdom」 답 회차 — 전체 가운데값은 5.8 dB(음악이 너무 작음)인데 K24r은 1.1 dB(해설을 덮음), C2는 14 dB: 한 숫자로는 어느 큐를 고칠지 모름. 새 분할·채움 9곳의 겹침이 0.3–0.8초"
+  },
+  {
+   "id": "text-size-keeps-lines",
+   "stages": [
+    "picture"
+   ],
+   "rule": "화면 글자(해설·성구·출처·라벨)는 lib-film.js의 Film.TS 하나로 키우고, 그만큼 글자 폭(Film.WV 세로 · WH 가로 해설 · WQ 가로 성구)도 넓혀 줄 수가 늘지 않게 한다. 바꾸기 전에 node motion/films/text-fit.mjs <film> <배율> --vw --hw --qw 로 모든 해설·성구를 영화 글꼴로 줄 나눔해 보고 「줄이 는 것 0」인 조합을 고른 뒤, 조각 자막(PIECE_H)·성구 자리 맞춤(quoteHead)은 스틸로 확인한다. 「kingdom」부터 세로 ×1.10(폭 .88), 가로 ×1.15(해설 .84·성구 .80)가 기준.",
+   "gate": "picture (스틸·프레임 시트)",
+   "source": "2026-12-13 「kingdom」 #255 목장님 \"글자가 잘 안 보인다 — 10~15% 올려보면\": 그냥 +15%면 세로 42·가로 40 문단이 한 줄씩 늘고(사도행전 1:8 가로 5줄) 그림을 덮는 문단이 세로 10→33개. 측정 도구가 설치 글꼴로 재서 처음엔 틀렸음 → 영화 페이지의 Google Fonts 링크로 잰다"
   }
  ]
 }

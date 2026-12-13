@@ -18,6 +18,13 @@
    "status": "applied",
    "applied": "2안을 CRAFT 2-2 점검표대로 다듬음(lyrics-v3 → 세 검토 → lyrics-v4) · 점검표를 기준서·지시문·lyric-stats에",
    "applied_at": "2026-12-13 23:56 KST"
+  },
+  {
+   "n": 3,
+   "at": "2026-12-14 08:08 KST",
+   "who": "관리자",
+   "said": "너무 비슷하네 노래느낌이 (시안 2A·2C 4곡을 듣고, 2026-12-14)",
+   "status": "open"
   }
  ]
 }

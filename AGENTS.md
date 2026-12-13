@@ -91,7 +91,7 @@ Protestant church; Korean Revised Version (개역개정) as the Korean baseline.
   `node motion/films/film.mjs status <name>` → `film.mjs task <name> <stage>`; rules in `motion/films/pipeline/rules.json`, topics via
   `motion/films/topic.mjs`. Procedure: the **/make-film skill**; background: `motion/films/README.md`.
   A film's **theme song** has its own pipeline, from topic to song (brief → lyrics → three reviews → Suno sketches → owners pick → master)
-  and then release (music video, 1-hour loop, Shorts, 27-language lyric captions, cross-links): `node motion/films/song/song.mjs new|status <film>`
+  and then release (music video, 1-hour loop, Shorts, 27-language lyric captions, cross-links): `node motion/films/song/song.mjs new|status|songs <film>[:<song>]` (several songs per film)
   (README §11). **Read `motion/films/song/CRAFT.md` before writing a song** — the reference-song analysis, research and the owners' ear criteria live there.
 - **Studio operations** (`motion/studio/`): one producer + five desks, each a separate session started by its brief in `motion/studio/desks/` (start with `node motion/studio/studio.mjs status`); decisions go to the decision box (`decide.mjs`), not chat; scheduled jobs run in Windows Task Scheduler folder `\OSB\` (`jobs/register.ps1`).
 - `.claude/skills/add-language/` — the **/add-language skill**. Follow its `SKILL.md` when adding a

@@ -1,7 +1,10 @@
 // song.mjs — 주제곡 한 곡을 주제에서 전곡까지 만들고(1–6), 유튜브·인스타·스레드에 내보내는(7–17) 공정의 입구.
 // 관리자 2026-12-10 「지금 과정은 전체 공정으로 만들어서 다음에도 쭉 같은 일 하도록 — 영상 공정 도구처럼」 · 2026-12-13 「주제만 주면 같은 수준으로」
 // 처음 한 곡 = 「하나님 나라」 주제곡 「오늘도 빈손인가요」(처음 제목 「빈손」, 2026-12-06~10). 곡 만들기의 기준과 이유 = song/CRAFT.md (먼저 읽는다).
-//   node motion/films/song/song.mjs new <film> "<영상 제목>"     — 새 곡 폴더(song.json · make.json · brief.md 틀)
+// 곡 이름 = <film>(그 영상의 첫 곡, sound/theme/) 또는 <film>:<곡>(같은 영상의 다른 곡, sound/theme-<곡>/ — 예: kingdom:door). 아래 <film> 자리에 곡 이름을.
+//   node motion/films/song/song.mjs songs <film>             — 그 영상의 곡들(곡 이름 · 제목 · 다음 단계)
+//   node motion/films/song/song.mjs new <곡 이름> "<영상 제목>"  — 새 곡 폴더(song.json · make.json · brief.md 틀). 영상이 아직 만드는 중이어도 된다
+//                                                              (관리자 2026-12-13 「영상 오래 걸려서 노래 만든 거라 완성된 뒤 아닐 때도 만들 수 있어」)
 //   node motion/films/song/song.mjs status <film>            — 단계마다 ✓/✗, 그다음 NEXT: 지금 할 일 하나(지시문·명령·실패 이유)
 //   node motion/films/song/song.mjs task <film> <단계>        — 그 단계의 지시문(song/tasks/<단계>.md) + 규칙(rules.json stages "song") + 관문
 //   node motion/films/song/song.mjs check <film> <단계>       — 그 단계의 관문
@@ -11,56 +14,64 @@
 //   node motion/films/song/song.mjs applied <film> <n> "<무엇을>"           — 그 말을 반영했을 때
 //   node motion/films/song/song.mjs listen <film>            — 시안 듣기 표(라벨 · 가사안 · 스타일 · Suno 링크) — 이 표를 두 분께 그대로
 //   node motion/films/song/song.mjs brief <film> <지시문> [가사 파일]        — 검토 지시문을 채워 출력(lyrics-theology · lyrics-lyricist · lyrics-listener · reference · translate · review)
-// 곡 폴더: motion/films/<film>/sound/theme/ (song.json · make.json · brief.md · lyrics-v*.md · suno-songs-v*.json · theme-song.json · mv-edit.json · lyrics.json · i18n/ · thumbs.json · thumbs/ …),
-// 영상 기록: motion/youtube/uploaded.json <film>.theme
+// 곡 폴더: motion/films/<film>/sound/theme[-<곡>]/ (song.json · make.json · brief.md · lyrics-v*.md · suno-songs-v*.json · theme-song.json · mv-edit.json · lyrics.json · i18n/ · thumbs.json · thumbs/ …),
+// 영상 기록: motion/youtube/uploaded.json <film>.theme · <film>["theme-<곡>"]
 // 도구: lyric-stats.mjs · lyrics.mjs · render.mjs · build.mjs · thumbs.py · sheet.mjs · captions.mjs (이 폴더), 브라우저 도우미: motion/youtube/studio-*.js · motion/social/*.js
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { song, W, J, ROOT, MOTION } from './lib.mjs';
+import { song, songRef, songsOf, W, J, ROOT, MOTION } from './lib.mjs';
 import { STAGES, GATES } from './stages.mjs';
 
 const [cmd, film, stage, ...rest] = process.argv.slice(2);
 if (!cmd || !film) { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter(l => l.startsWith('//')).join('\n')); process.exit(1); }
 const now = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' KST';
 
+if (cmd === 'songs') { const R = songRef(film), L = songsOf(R.film);
+  if (!L.length) { console.log(`${R.film}: 곡 없음 — song.mjs new ${R.film} "<영상 제목>"`); process.exit(0); }
+  for (const x of L) { const C = song(x.ref), s = STAGES.find(s => fails(C, x.ref, s).length); console.log(`${x.ref.padEnd(18)} 「${x.title || '(제목 전)'}」 ${s ? `— 다음 ${s.n}. ${s.name}` : '— 모든 단계 ✓'}`); }
+  console.log(`\n새 곡: song.mjs new ${R.film}:<영문 소문자> "<영상 제목>"`); process.exit(0);
+}
 if (cmd === 'new') {
-  const dir = join(MOTION, 'films', film, 'sound/theme'), title = stage;
-  if (!existsSync(join(MOTION, 'films', film))) { console.error(`motion/films/${film} 없음 — 곡은 영상 다음에 (rules ost-after-film)`); process.exit(1); }
-  if (existsSync(join(dir, 'song.json'))) { console.error(`${dir}/song.json 이미 있음`); process.exit(1); }
-  if (!title) { console.error('영상 제목: song.mjs new <film> "<영상 제목>"'); process.exit(1); }
+  const R = songRef(film), { dir } = R, title = stage;
+  if (!existsSync(join(MOTION, 'films', R.film))) { console.error(`motion/films/${R.film} 없음 — 곡은 영상의 이야기에서 만든다(rules ost-after-film). 영상이 만드는 중이면 그 폴더는 있다`); process.exit(1); }
+  if (existsSync(join(dir, 'song.json'))) { console.error(`${dir}/song.json 이미 있음${R.slug ? '' : ` — 같은 영상의 다른 곡은 song.mjs new ${R.film}:<영문 소문자> "${title || '<영상 제목>'}"`}`); process.exit(1); }
+  if (!title) { console.error('영상 제목: song.mjs new <곡 이름> "<영상 제목>"'); process.exit(1); }
+  const others = songsOf(R.film).map(x => `${x.ref} 「${x.title || '(제목 전)'}」`);
   mkdirSync(dir, { recursive: true });
   W(join(dir, 'song.json'), { _about: '주제곡 한 곡의 정보 — motion/films/song/ 공정이 읽는다 (node motion/films/song/song.mjs status ' + film + ')',
-    title: null, film_title: title, clip: null, audio: null, duration: null, work: `${film}-song`, loop_minutes: 60, approvals: {},
+    title: null, film_title: title, clip: null, audio: null, duration: null, work: R.slug ? `${R.film}-song-${R.slug}` : `${R.film}-song`, loop_minutes: 60, approvals: {},
     authorship: { lyrics: '관리자가 주제를 정하고 그 주제로 영상을 만들었고, 가사는 그 영상의 이야기에서 쓴다(AI 초안 → 관리자가 고름·다듬음; 초안 lyrics-v*.md 보관)', music: 'Suno v6 Pro' } });
   W(join(dir, 'make.json'), { _about: '곡 만들기 기록(1–6단계) — 기준과 이유는 motion/films/song/CRAFT.md', reference: { song: '꿈꾸던 어른이 되었나요?', artist: '머무르', analysis: 'motion/films/song/CRAFT.md 2절', why: '기본 기준곡(관리자 2026-12-06 #173)' },
     drafts: [], reviews: [], for_sketch: null, quotes: {}, styles: [], sketches: [], pick: null, master: null });
-  writeFileSync(join(dir, 'brief.md'), readFileSync(join(import.meta.dirname, 'templates/brief.md'), 'utf8').replaceAll('{film}', film).replaceAll('{film_title}', title));
+  writeFileSync(join(dir, 'brief.md'), readFileSync(join(import.meta.dirname, 'templates/brief.md'), 'utf8').replaceAll('{film}', film).replaceAll('{film_title}', title)
+    .replaceAll('{others}', others.length ? others.join(' · ') : '(없음 — 이 영상의 첫 곡)'));
   console.log(`만듦: ${dir}/song.json · make.json · brief.md\n다음: node motion/films/song/song.mjs task ${film} brief`); process.exit(0);
 }
 
-const C = song(film), st = id => STAGES.find(s => s.id === id) || (console.error('단계: ' + STAGES.map(s => s.id).join(' | ')), process.exit(1));
-const gate = s => { try { return GATES[s.id]?.(C) || []; } catch (e) { return [`관문을 읽지 못함 — 앞 단계 먼저 (${e.message})`]; } };
-const fails = s => gate(s).map(x => x.replaceAll('{film}', film)).concat(s.approve && !C.S.approvals?.[s.id] ? [`승인 없음 — ${s.approve} (song.mjs approve ${film} ${s.id} "관리자: …")`] : []);
-const brief = id => { const f = join(import.meta.dirname, 'tasks', `${id}.md`); return existsSync(f) ? readFileSync(f, 'utf8').replaceAll('{film}', film) : '(지시문 없음)'; };
+const C = song(film), sub = t => t.replaceAll('{film}', film).replaceAll('{base}', C.film).replaceAll('{dir}', C.rel).replaceAll('{key}', C.key).replaceAll('{title}', C.S.title || C.S.film_title || film), st = id => STAGES.find(s => s.id === id) || (console.error('단계: ' + STAGES.map(s => s.id).join(' | ')), process.exit(1));
+const F = s => fails(C, film, s);
+function fails(c, ref, s) { const g = (() => { try { return GATES[s.id]?.(c) || []; } catch (e) { return [`관문을 읽지 못함 — 앞 단계 먼저 (${e.message})`]; } })();
+  return g.map(x => x.replaceAll('{film}', ref)).concat(s.approve && !c.S.approvals?.[s.id] ? [`승인 없음 — ${s.approve} (song.mjs approve ${ref} ${s.id} "관리자: …")`] : []); }
+const brief = id => { const f = join(import.meta.dirname, 'tasks', `${id}.md`); return existsSync(f) ? sub(readFileSync(f, 'utf8')) : '(지시문 없음)'; };
 const RULES = () => (J(join(MOTION, 'films/pipeline/rules.json'))?.rules || []).filter(r => (r.stages || []).includes('song'));
 const FB = () => C.path('feedback.json'), fbAll = J(FB()) || { _about: '곡에 대한 관리자·아내의 말 — song.mjs feedback/applied (song.json과 나눈 것은 sheet 관문이 song.json 시각을 보기 때문)', items: [] };
 const fb = () => fbAll.items, saveFb = () => W(FB(), fbAll);
 
 if (cmd === 'status') {
-  console.log(`주제곡 「${C.S.title || '(제목 전)'}」 — ${film} (기준서 motion/films/song/CRAFT.md)`); let next = null;
-  for (const s of STAGES) { const f = fails(s); console.log(`${f.length ? '✗' : '✓'} ${String(s.n).padStart(2)} ${s.id.padEnd(9)} ${s.name}${f.length ? ` — ${f.length}개` : ''}`); if (f.length && !next) next = [s, f]; }
+  console.log(`주제곡 「${C.S.title || '(제목 전)'}」 — ${film} · ${C.rel} (기준서 motion/films/song/CRAFT.md)`); let next = null;
+  for (const s of STAGES) { const f = F(s); console.log(`${f.length ? '✗' : '✓'} ${String(s.n).padStart(2)} ${s.id.padEnd(9)} ${s.name}${f.length ? ` — ${f.length}개` : ''}`); if (f.length && !next) next = [s, f]; }
   const open = fb().filter(x => x.status !== 'applied'); if (open.length) console.log(`\n열린 피드백 ${open.length}개: ${open.map(x => `#${x.n} ${x.said.slice(0, 30)}`).join(' / ')}`);
   if (!next) { console.log('\n모든 단계 ✓'); process.exit(0); }
   const [s, f] = next; console.log(`\nNEXT: ${s.n}. ${s.name} (song.mjs task ${film} ${s.id})`); for (const x of f.slice(0, 12)) console.log('  - ' + x); if (f.length > 12) console.log(`  … ${f.length - 12}개 더`);
   if (s.run) console.log('  만들기: node motion/films/song/song.mjs run ' + film + ' ' + s.id);
 } else if (cmd === 'task') { const s = st(stage); console.log(brief(s.id));
   const rs = RULES(); if (rs.length) { console.log('\n## 규칙 (pipeline/rules.json, stages "song")'); for (const r of rs) console.log(`- [${r.id}] ${r.rule}`); }
-  const f = fails(s); console.log(`\n## 관문 — ${f.length ? f.length + '개 남음' : '✓'}`); for (const x of f) console.log('- ' + x);
-} else if (cmd === 'check') { const s = st(stage), f = fails(s); console.log(`${s.n}. ${s.name}: ${f.length ? '✗' : '✓'}`); for (const x of f) console.log('  - ' + x); process.exit(f.length ? 1 : 0);
+  const f = F(s); console.log(`\n## 관문 — ${f.length ? f.length + '개 남음' : '✓'}`); for (const x of f) console.log('- ' + x);
+} else if (cmd === 'check') { const s = st(stage), f = F(s); console.log(`${s.n}. ${s.name}: ${f.length ? '✗' : '✓'}`); for (const x of f) console.log('  - ' + x); process.exit(f.length ? 1 : 0);
 } else if (cmd === 'run') { const s = st(stage);
   for (const c of s.run || []) { const a = c.map(x => x.replace('{film}', film)); console.log('$ ' + a.join(' ')); const r = spawnSync(a[0], a.slice(1), { cwd: ROOT, stdio: 'inherit' }); if (r.status) process.exit(r.status); }
-  const f = fails(s); console.log(`${s.n}. ${s.name}: ${f.length ? '✗' : '✓'}`); for (const x of f) console.log('  - ' + x);
+  const f = F(s); console.log(`${s.n}. ${s.name}: ${f.length ? '✗' : '✓'}`); for (const x of f) console.log('  - ' + x);
 } else if (cmd === 'approve') { const s = st(stage), said = rest.join(' ');
   if (!said) { console.error('관리자가 한 말을 그대로'); process.exit(1); }
   C.S.approvals = { ...(C.S.approvals || {}), [s.id]: { said, at: now() } };
@@ -79,5 +90,5 @@ if (cmd === 'status') {
   if (!(m.sketches || []).length) console.log('make.json sketches 없음 — sketch 단계 먼저');
 } else if (cmd === 'brief') { const name = stage, file = rest[0] || J(C.path('make.json'))?.for_sketch || J(C.path('make.json'))?.drafts?.at(-1)?.file || '';
   const p = join(import.meta.dirname, 'briefs', `${name}.md`); if (!existsSync(p)) { console.error('지시문: lyrics-theology | lyrics-lyricist | lyrics-listener | reference | translate | review'); process.exit(1); }
-  console.log(readFileSync(p, 'utf8').replaceAll('{film}', film).replaceAll('{file}', file).replaceAll('{film_title}', C.S.film_title || film));
-} else { console.error('new | status | task | check | run | approve | feedback | applied | listen | brief'); process.exit(1); }
+  console.log(sub(readFileSync(p, 'utf8')).replaceAll('{file}', file).replaceAll('{film_title}', C.S.film_title || C.film));
+} else { console.error('songs | new | status | task | check | run | approve | feedback | applied | listen | brief'); process.exit(1); }

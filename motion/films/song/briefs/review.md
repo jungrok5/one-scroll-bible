@@ -5,7 +5,7 @@ HIGH/MED를 정리한 뒤. HIGH/MED가 남은 언어는 올리지 않는다.)
 ---
 Repo c:\Project\one-scroll-bible. Report only — do not edit any language file; write only the review file named below. Temp files only in `{scratch}`.
 You are the native reviewer (one per language, acting as a native-speaking evangelical/Reformed Bible teacher and a careful lyricist) for the
-theme song of the film {film}, languages **{codes}**. Files: `motion/films/{film}/sound/theme/i18n/<code>.json`; Korean source `i18n/ko.json` and
+theme song 「{title}」 of the film {base}, languages **{codes}**. Files: `{dir}/i18n/<code>.json`; Korean source `i18n/ko.json` and
 `lyrics.json` (line ids, `echo` verses); reviewed English meaning `i18n/en.json`; translator notes + back-translations `i18n/backtr-<code>.md`.
 Audience: Christians 55+ who don't know the Bible well, reading the lyrics as captions under a Korean song.
 For each language: (1) your own literal Korean back-translation vs the Korean source — drift, omissions, additions, theology (Peter's

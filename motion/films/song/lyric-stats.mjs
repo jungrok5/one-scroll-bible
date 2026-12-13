@@ -9,6 +9,7 @@ import { readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { join, resolve, basename } from 'node:path';
+import { songRef } from './lib.mjs';
 
 const ROOT = resolve(import.meta.dirname, '../../..');
 export const hashOf = t => createHash('sha1').update(t.replace(/\r\n/g, '\n')).digest('hex').slice(0, 12);
@@ -83,7 +84,7 @@ export function checkQuotes(text) {
 if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) {
   const [film, ...args] = process.argv.slice(2), wantQ = args.includes('--quotes'), names = args.filter(a => !a.startsWith('--'));
   if (!film) { console.log(readFileSync(import.meta.filename, 'utf8').split('\n').filter(l => l.startsWith('//')).join('\n')); process.exit(1); }
-  const dir = join(ROOT, 'motion/films', film, 'sound/theme');
+  const dir = songRef(film).dir; // <film> 또는 <film>:<곡> (lib.mjs songRef)
   const files = names.length ? names : (existsSync(dir) ? readdirSync(dir).filter(f => /^lyrics-.*\.md$/.test(f)).sort() : []);
   if (!files.length) { console.error(`${dir}에 lyrics-*.md 없음`); process.exit(1); }
   console.log('기준 — 「꿈꾸던 어른이 되었나요?」 24줄 · 같은 후렴 2번 · 줄 끝 모두 -요 | 「빈손」(두 분이 고름) 36줄 · 같은 후렴 2번+바뀐 끝 · 끝소리 섞임 · 8–11음절');

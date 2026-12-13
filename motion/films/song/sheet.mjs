@@ -68,13 +68,13 @@ if (!cmd) {
     const short = k.startsWith('short-'), n = k.slice(6);
     Y[k] = { id: id(k) || null, path: short ? `out/${S.work}-short-${n}.mp4` : k === 'single' ? `out/${S.work}.mp4` : `out/${S.work}-${S.loop_minutes || 60}min.mp4`,
       file: short ? `${S.work}-short-${n}.mp4` : k === 'single' ? `${S.work}.mp4` : `${S.work}-${S.loop_minutes || 60}min.mp4`,
-      ...(short ? { publish_at: at[n], related: 'single' } : { thumbnail: `films/${film}/sound/theme/thumbs/${k === 'single' ? 'A-boat' : 'L-boat-1h'}.jpg` }),
+      ...(short ? { publish_at: at[n], related: 'single' } : { thumbnail: `${C.rel.slice(7)}/thumbs/${k === 'single' ? 'A-boat' : 'L-boat-1h'}.jpg` }),
       title: ko.title, description: ko.description, tags: S.tags || [], localizations: loc };
   }
   W(C.path('youtube.json'), Y);
   W(C.path('comments.json'), Object.fromEntries(KEYS.map(k => [k, { id: id(k) || null, ko: comment('ko', k) }])));
   const ig = [], th = []; const t = I('ko').text;
-  shorts.forEach((n, i) => { const sh = E.shorts[n], hook = I('ko').lines[sh.hook], base = { n: i + 1, scene: n, at: at[n], video: `motion/out/${S.work}-short-${n}.mp4`, cover: `motion/films/${film}/sound/theme/thumbs/${sh.cover}.jpg` };
+  shorts.forEach((n, i) => { const sh = E.shorts[n], hook = I('ko').lines[sh.hook], base = { n: i + 1, scene: n, at: at[n], video: `motion/out/${S.work}-short-${n}.mp4`, cover: `${C.rel}/thumbs/${sh.cover}.jpg` };
     const head = `${hook}\n\n${t.blurb}\n${t.short_from}\n\n오늘 읽어 볼 말씀: 누가복음 5장 · 22장 · 요한복음 21장\n${t.ai_note}\n`;
     ig.push({ ...base, caption: `${head}전곡과 1시간 반복 듣기는 유튜브 「${t.channel}」에서 「${t.song}」${josa(t.song, '을', '를')} 찾아 주세요. 성경 전체 이야기는 프로필 링크에서.\n\n${HASH}` });
     th.push({ ...base, caption: `${head}🎧 ${t.full} 👉 ${yt(id('single'))}\n🔁 ${t.loop} 👉 ${yt(id('loop60'))}\n\n#성경` }); });
@@ -101,7 +101,7 @@ if (!cmd) {
       const r = await fetch('https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=' + e.id, { method: 'POST', headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'image/jpeg' }, body: readFileSync(f) });
       console.log('  썸네일 ' + (r.ok ? '바꿈' : '실패 ' + r.status) + ': ' + e.thumbnail); }
     // 기록 — 관문(links·captions)이 이것을 본다
-    const UP = join(MOTION, 'youtube/uploaded.json'), U = J(UP), r = U[film].theme.find(u => u.id === e.id);
+    const UP = join(MOTION, 'youtube/uploaded.json'), U = J(UP), r = (U[C.film]?.[C.key] || []).find(u => u.id === e.id);
     if (r) { r.desc_at = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' KST'; r.localizations = Object.keys(e.localizations); W(UP, U); }
     utimesSync(C.path('youtube.json'), new Date(), new Date()); // 기록만 바뀐 것 — 글은 그대로 최신(관문 sheet가 오래됐다고 하지 않게)
   }
@@ -113,7 +113,7 @@ if (!cmd) {
     const j = await r.json(); if (!r.ok) throw new Error(`${r.status} ${j.error?.message}`); return j; };
   const UP = join(MOTION, 'youtube/uploaded.json'), U = J(UP);
   for (const k of keys) {
-    const e = Y[k], rec = U[film].theme.find(u => u.key === k); if (!e?.id || !rec) { console.log(`${k}: id 없음 — uploaded.json에 먼저 기록`); continue; }
+    const e = Y[k], rec = (U[C.film]?.[C.key] || []).find(u => u.key === k); if (!e?.id || !rec) { console.log(`${k}: id 없음 — uploaded.json에 먼저 기록`); continue; }
     const v = (await api(`videos?part=status&id=${e.id}`)).items?.[0]; if (!v) { console.log(`${k}: ${e.id} 없음`); continue; }
     const st = { ...v.status, selfDeclaredMadeForKids: false, containsSyntheticMedia: true };
     if (v.status.privacyStatus !== 'public' && e.publish_at) {

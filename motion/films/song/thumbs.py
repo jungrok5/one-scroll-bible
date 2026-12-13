@@ -4,7 +4,8 @@
 import os, sys, json, subprocess, urllib.request
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-FILM = sys.argv[1]; THEME = os.path.join(ROOT, 'motion', 'films', FILM, 'sound', 'theme'); HERE = os.path.join(THEME, 'thumbs')
+REF = sys.argv[1]; FILM, _, SLUG = REF.partition(':')  # <film> 또는 <film>:<곡> (lib.mjs songRef)
+THEME = os.path.join(ROOT, 'motion', 'films', FILM, 'sound', ('theme-' + SLUG) if SLUG else 'theme'); HERE = os.path.join(THEME, 'thumbs')
 CFG = json.load(open(os.path.join(THEME, 'thumbs.json'), encoding='utf-8')); SONG = json.load(open(os.path.join(THEME, 'song.json'), encoding='utf-8'))
 EDIT = json.load(open(os.path.join(THEME, 'mv-edit.json'), encoding='utf-8'))
 FONTS = os.path.join(ROOT, 'motion', 'out', 'fonts'); os.makedirs(FONTS, exist_ok=True)

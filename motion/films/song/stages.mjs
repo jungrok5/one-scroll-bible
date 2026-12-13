@@ -63,7 +63,7 @@ export const GATES = {
   master: C => { const m = M(C), f = [], S = C.S;
     if (!m.pick?.clip) return ['pick 먼저'];
     if (S.clip !== m.pick.clip) f.push(`song.json clip ${S.clip || '없음'} ≠ 고른 곡 ${m.pick.clip}`);
-    if (!S.audio || !existsSync(join(MOTION, '..', S.audio))) f.push('song.json audio 파일 없음 — 공식 다운로드(WAV 권장)로 받아 sound/theme/audio/에');
+    if (!S.audio || !existsSync(join(MOTION, '..', S.audio))) f.push('song.json audio 파일 없음 — 공식 다운로드(WAV 권장)로 받아 곡 폴더 audio/에');
     if (!m.master?.download) f.push('make.json master.download 없음 — 공식 다운로드 기록(언제·형식·관리자 OK, CRAFT 7절)');
     if (!(J(C.path('theme-song.json'))?.sections || []).length) f.push('theme-song.json sections 없음 — Suno audio-analysis·lyrics-alignment로 구간');
     const d = pickedDraft(C), hook = d?.sections.find(s => s.kind === 'chorus')?.lines[0]?.replace(/[,.!?]+$/, '');

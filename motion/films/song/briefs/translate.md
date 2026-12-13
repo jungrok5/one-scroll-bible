@@ -4,10 +4,10 @@
 
 ---
 Repo c:\Project\one-scroll-bible. You translate a worship song's lyrics and its YouTube texts for the theme song of the film {film}.
-Read first: `motion/films/{film}/sound/theme/lyrics.json` (line ids, Korean lyrics, `echo` = the Bible verse each line leans on),
-`motion/films/{film}/sound/theme/i18n/ko.json` (source) and `i18n/en.json` (reviewed English meaning — the meaning baseline),
+Read first: `{dir}/lyrics.json` (line ids, Korean lyrics, `echo` = the Bible verse each line leans on),
+`{dir}/i18n/ko.json` (source) and `i18n/en.json` (reviewed English meaning — the meaning baseline),
 and AGENTS.md's translation rules (terminology follows that language's quoted Bible, never another religious register; native digits per the
-site pack `i18n/<code>.json`; zh-Hant Taiwan glyphs; rtl languages). Write **`motion/films/{film}/sound/theme/i18n/<code>.json`** for: **{codes}**
+site pack `i18n/<code>.json`; zh-Hant Taiwan glyphs; rtl languages). Write **`{dir}/i18n/<code>.json`** for: **{codes}**
 — exactly the shape of en.json (`lang`, `bible` = that language's Bible version name from the site pack `ui.version`/`yv`, `lines` with every id
 L01…, `text` with every key; `title_short` keeps the literal `{hook}` placeholder).
 
@@ -21,7 +21,7 @@ How to translate the lyrics (these are on-screen captions under a Korean song �
 - L23 is Jesus' question from John 21:15–17 — take it from that Bible ("do you love me?"), without the name.
 - `text.read_refs`: book names and chapter:verse format as that Bible writes them; `read_link` = "Read it in <that Bible's name>".
 - `text.title_single|title_loop|title_short`: natural YouTube titles in that language, ≤ 90 characters, song title first.
-Write a back-translation into Korean of every line and every `text` value to `motion/films/{film}/sound/theme/i18n/backtr-<code>.md`
+Write a back-translation into Korean of every line and every `text` value to `{dir}/i18n/backtr-<code>.md`
 (table: id | your text | Korean back-translation | note). **Temp files only in your own folder `{scratch}`** — other translators run at the same time.
 Edit no other files. Final message: per language one line — the words used for Peter / Lord / sinner / kingdom, the echo verses you fetched, anything a
 native reviewer should look at.

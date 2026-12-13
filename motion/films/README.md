@@ -400,8 +400,8 @@ main 배포는 관리자 허락을 받고 한다.
 ## 11. 주제곡 — 영상과 같은 공정 도구로 (2026-12-10 관리자 「지금 과정은 전체 공정으로 만들어서 다음에도 쭉 같은 일 하도록」)
 
 영상 한 편에 주제곡이 있으면 노래 영상도 같은 방식으로 낸다. 처음 한 곡 = 「하나님 나라」 주제곡 「오늘도 빈손인가요」(처음 제목 「빈손」, 2026-12-09 공개).
-**입구는 코드**: 새 곡은 `node motion/films/song/song.mjs new <film> "<영상 제목>"`, 이어서 `song.mjs status <film>` → NEXT 하나 → `song.mjs task <film> <단계>`(지시문 `song/tasks/<단계>.md`) →
-`run`/`check`. 단계·관문은 `song/stages.mjs`, 곡 데이터는 `motion/films/<film>/sound/theme/`(song.json · make.json · brief.md · feedback.json · lyrics-v*.md · suno-songs-v*.json · mv-edit.json · lyrics.json · i18n/ · thumbs.json).
+**입구는 코드**: 새 곡은 `node motion/films/song/song.mjs new <film> "<영상 제목>"`(같은 영상의 두 번째 곡부터는 곡 이름 `<film>:<곡>` → `sound/theme-<곡>/`, 영상의 곡들은 `song.mjs songs <film>`), 이어서 `song.mjs status <film>` → NEXT 하나 → `song.mjs task <film> <단계>`(지시문 `song/tasks/<단계>.md`) →
+`run`/`check`. 단계·관문은 `song/stages.mjs`, 곡 데이터는 `motion/films/<film>/sound/theme[-<곡>]/`(song.json · make.json · brief.md · feedback.json · lyrics-v*.md · suno-songs-v*.json · mv-edit.json · lyrics.json · i18n/ · thumbs.json).
 - **곡 만들기(1–6단계, 2026-12-13 관리자 「주제만 주면 같은 수준으로」)**: 설계서 → 가사 2–3안 → 세 검토(관점 · 작사가 · 듣는 사람, `song/briefs/lyrics-*.md`) →
   가사안 × 스타일 2개 생성(비용 OK 뒤) → 두 분이 듣고 고름 → 받기 · 제목(= 후렴 첫 줄). **기준과 이유는 `song/CRAFT.md`** — 두 분의 귀 기준, 기준곡
   「꿈꾸던 어른이 되었나요?」 짜임새, 귀벌레 연구, 검증된 Suno 스타일 원문, 비용, 수익화 조사, 「빈손」이 만들어진 길. 재는 값(`lyric-stats.mjs`)은 방향이지 관문이 아니다.

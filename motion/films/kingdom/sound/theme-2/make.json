@@ -163,10 +163,32 @@
    "name": "시네마틱 얼터너티브 팝",
    "style": "cinematic alternative pop, deep warm male vocal, minimal piano, pulsing sub bass, atmospheric synth textures, light modern hi-hats in the chorus, anthemic final chorus with soaring strings, 70 bpm, dark and hopeful, film trailer feel",
    "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop"
+  },
+  {
+   "id": "G",
+   "name": "어쿠스틱 기타 팝",
+   "style": "korean acoustic guitar pop, strummed steel-string acoustic guitar leads, cajon and hand claps, light upright bass, clear honest male tenor vocal, conversational verses, singalong chorus, 92 bpm, bright yet wistful, warm natural indie production, no piano",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, piano ballad, orchestral strings, cinematic",
+   "why": "의견 #3 — A·C가 너무 비슷"
+  },
+  {
+   "id": "H",
+   "name": "밴드 팝록",
+   "style": "korean band pop rock, driving live drums, chiming electric guitars, melodic bass, bright energetic male vocal that soars in the chorus, explosive anthemic chorus, 116 bpm, youthful and cathartic, modern k-band sound, tight punchy mix",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, piano ballad, orchestral strings, heavy metal, screaming",
+   "why": "의견 #3 — A·C가 너무 비슷"
+  },
+  {
+   "id": "I",
+   "name": "R&B 그루브",
+   "style": "korean R&B city pop groove, rhodes electric piano, funky slap-free groovy bass, crisp laid-back drums with swing, smooth soulful male vocal with light falsetto, 88 bpm, urban night drive mood, warm retro-modern production",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, piano ballad, orchestral strings, cinematic, EDM drop",
+   "why": "의견 #3 — A·C가 너무 비슷"
   }
  ],
  "sketches": [
-  "suno-songs-v1.json"
+  "suno-songs-v1.json",
+  "suno-songs-v2.json"
  ],
  "pick": null,
  "master": null,

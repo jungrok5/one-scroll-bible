@@ -1,0 +1,71 @@
+{
+ "_about": "kingdom:2 시안 2차 — 관리자 의견 #3 「너무 비슷하네 노래느낌이」(1차 A·C가 같은 처방: 70–72bpm · 피아노 · 현악 마무리, C는 「빈손」과 같은 옷) → 빠르기·중심 악기·리듬이 서로 다른 세 스타일. 글자 G·H·I = 「빈손」 스타일 시안 A–E와 겹치지 않게(승인 기록의 D·E·F와 같은 것). 관리자 2026-12-14 「응 만들어줘」, Suno Pro v6, 3번 · 6곡 · 약 30크레딧. 내려받지 않음",
+ "model": "v6 (Pro)",
+ "vocal_gender": "male",
+ "at": "2026-12-14 08:26 KST",
+ "calls": [
+  {
+   "idempotency_key": "kingdom:2-lyr2-G-20261214",
+   "lyrics": "lyrics-v4.md 가사안 2",
+   "title": "왜 내 뜻대로 안 되나요 (가사안 2 · 어쿠스틱 기타 팝)",
+   "style": "korean acoustic guitar pop, strummed steel-string acoustic guitar leads, cajon and hand claps, light upright bass, clear honest male tenor vocal, conversational verses, singalong chorus, 92 bpm, bright yet wistful, warm natural indie production, no piano",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, piano ballad, orchestral strings, cinematic",
+   "clips": [
+    {
+     "label": "2G-1",
+     "id": "d0313884-9fde-408e-b23c-08551eeba9c1",
+     "url": "https://suno.com/song/d0313884-9fde-408e-b23c-08551eeba9c1",
+     "sec": 179.2
+    },
+    {
+     "label": "2G-2",
+     "id": "9b17e6be-7aea-40a4-80fc-bf3d0b21a7f9",
+     "url": "https://suno.com/song/9b17e6be-7aea-40a4-80fc-bf3d0b21a7f9",
+     "sec": 181.2
+    }
+   ]
+  },
+  {
+   "idempotency_key": "kingdom:2-lyr2-H-20261214",
+   "lyrics": "lyrics-v4.md 가사안 2",
+   "title": "왜 내 뜻대로 안 되나요 (가사안 2 · 밴드 팝록)",
+   "style": "korean band pop rock, driving live drums, chiming electric guitars, melodic bass, bright energetic male vocal that soars in the chorus, explosive anthemic chorus, 116 bpm, youthful and cathartic, modern k-band sound, tight punchy mix",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, piano ballad, orchestral strings, heavy metal, screaming",
+   "clips": [
+    {
+     "label": "2H-1",
+     "id": "b99300e8-4555-443d-9894-b5e9d88ad701",
+     "url": "https://suno.com/song/b99300e8-4555-443d-9894-b5e9d88ad701",
+     "sec": 165.96
+    },
+    {
+     "label": "2H-2",
+     "id": "3fb2837c-b550-41ff-bf2c-fe1150601035",
+     "url": "https://suno.com/song/3fb2837c-b550-41ff-bf2c-fe1150601035",
+     "sec": 181.52
+    }
+   ]
+  },
+  {
+   "idempotency_key": "kingdom:2-lyr2-I-20261214",
+   "lyrics": "lyrics-v4.md 가사안 2",
+   "title": "왜 내 뜻대로 안 되나요 (가사안 2 · R&B 그루브)",
+   "style": "korean R&B city pop groove, rhodes electric piano, funky slap-free groovy bass, crisp laid-back drums with swing, smooth soulful male vocal with light falsetto, 88 bpm, urban night drive mood, warm retro-modern production",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, piano ballad, orchestral strings, cinematic, EDM drop",
+   "clips": [
+    {
+     "label": "2I-1",
+     "id": "c7c36c70-726a-49ba-bffe-39ff50723e94",
+     "url": "https://suno.com/song/c7c36c70-726a-49ba-bffe-39ff50723e94",
+     "sec": 206.2
+    },
+    {
+     "label": "2I-2",
+     "id": "fac131c8-96eb-403d-bb33-bdb3873ab2d1",
+     "url": "https://suno.com/song/fac131c8-96eb-403d-bb33-bdb3873ab2d1",
+     "sec": 206.4
+    }
+   ]
+  }
+ ]
+}

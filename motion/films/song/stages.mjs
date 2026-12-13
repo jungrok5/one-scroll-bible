@@ -52,7 +52,8 @@ export const GATES = {
     if (!calls.length) f.push(`${files.join(' ')}: calls 없음`);
     for (const c of calls) { if (!c.idempotency_key) f.push(`호출 「${c.title || '?'}」 idempotency_key 없음`); if (!(c.clips || []).every(x => x.id)) f.push(`호출 「${c.title || '?'}」 clip id 없음`); }
     if (new Set(calls.map(c => c.style)).size < 2) f.push('스타일이 하나뿐 — 검증된 A·C 두 스타일(CRAFT 6절)');
-    if (new Set(calls.map(c => c.lyrics)).size < 2) f.push('가사안이 하나뿐 — 2–3안(CRAFT 7절)');
+    // 관리자가 가사로 한 안을 골랐으면(make.json one_draft = { said, at }) 한 안 × 스타일 2개로 충분 — kingdom:2 2안(2026-12-13 「가사만 보면 2안이 맘에 들어」)
+    if (new Set(calls.map(c => c.lyrics)).size < 2 && !m.one_draft?.said) f.push('가사안이 하나뿐 — 2–3안(CRAFT 7절), 관리자가 한 안을 골랐으면 make.json one_draft = { said, at }');
     return f; },
   pick: C => { const p = M(C).pick, f = [];
     if (!p?.first) return ['make.json pick 없음 — 두 분의 1·2위와 이유(song.mjs feedback으로 받은 말 그대로)'];

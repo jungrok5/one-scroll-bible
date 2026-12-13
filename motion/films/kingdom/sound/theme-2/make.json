@@ -170,5 +170,9 @@
  ],
  "pick": null,
  "master": null,
- "for_sketch_note": "관리자가 2안을 고름(feedback #2). 1·3안을 같이 만들지는 sketch 비용 OK 때 묻는다 — lyrics-v2.md 1·3안"
+ "for_sketch_note": "관리자가 2안을 고름(feedback #2). 1·3안을 같이 만들지는 sketch 비용 OK 때 묻는다 — lyrics-v2.md 1·3안",
+ "one_draft": {
+  "said": "관리자: 가사만 보면 2안이 맘에 들어 (2026-12-13, feedback #2) → 「ㄱㄱ」 2안 × A·C (2026-12-14)",
+  "at": "2026-12-14 KST"
+ }
 }

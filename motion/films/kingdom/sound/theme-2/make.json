@@ -34,6 +34,14 @@
     "2"
    ],
    "note": "관리자 「가사만 보면 2안이 맘에 들어」 — 2안을 CRAFT 2-2 점검표대로(물건 · 두 줄 한 짝 · 줄 끝 -요)"
+  },
+  {
+   "round": "v4",
+   "file": "lyrics-v4.md",
+   "ids": [
+    "2"
+   ],
+   "note": "v3 세 검토 반영"
   }
  ],
  "reviews": [
@@ -93,9 +101,40 @@
     "strongest": "1",
     "next": "3"
    }
+  },
+  {
+   "round": "v3",
+   "file": "lyrics-v3.md",
+   "applied_in": "lyrics-v4.md",
+   "at": "2026-12-13 KST",
+   "checklist": "CRAFT 2-2 처음 적용",
+   "theology": {
+    "blocker": 0,
+    "major": {
+     "2": 0
+    },
+    "open": 0
+   },
+   "lyricist": {
+    "scores": {
+     "2": 8
+    },
+    "checklist_diff": [
+     "#4 △ 순서",
+     "#5 자리↔자리",
+     "#6 브리지 물건은 양옆 자리·강도"
+    ]
+   },
+   "listener": {
+    "verdict": {
+     "2": "다시 듣겠다"
+    },
+    "remembered": "왜 내 뜻대로 안 되나요 · 주님, 여기 계셨네요 · 집에 와서 몰래 울었어요",
+    "stumbled": "브리지 · 왕 · 내려놔요 뒤의 훅"
+   }
   }
  ],
- "for_sketch": "lyrics-v2.md",
+ "for_sketch": "lyrics-v4.md",
  "quotes": {
   "lyrics-v2.md": {
    "ok": true,
@@ -103,10 +142,18 @@
    "refs": 10,
    "hash": "8aa435b0ffd7",
    "at": "2026-12-13 23:34 KST"
+  },
+  "lyrics-v4.md": {
+   "ok": true,
+   "bad": [],
+   "refs": 7,
+   "hash": "e6b2f770baa3",
+   "at": "2026-12-13 23:55 KST"
   }
  },
  "styles": [],
  "sketches": [],
  "pick": null,
- "master": null
+ "master": null,
+ "for_sketch_note": "관리자가 2안을 고름(feedback #2). 1·3안을 같이 만들지는 sketch 비용 OK 때 묻는다 — lyrics-v2.md 1·3안"
 }

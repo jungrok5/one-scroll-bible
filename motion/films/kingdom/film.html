@@ -379,7 +379,10 @@ function buildClips() {
     id('LAKE1', A('N101'), A('C10')),                                 // N101–N108: the lake (sample-r10-lake1b)
     // 2부 — 왕이 오신 곳 (sample-part2). N40 is longer now (a question): the window whole is held from earlier (old 114.7), N41 on old N41
     ['P2', [[A('C10'), OT('N41') - (A('N41') - A('C10'))], [A('N42'), OT('N42')], [A('N43', 1.2), EG(142.55)]]],   // C10 N40 N41 N42: whole → turns → breaks → white (N42→white 1.15)
-    ['P2', [[A('N43', .9), EG(216.5)], [A('N44'), EG(229.3)]]],      // N43 N43b: the rewind, gold seams (slope .78) ⚑
+    // #256 (관리자 2026-12-13 "2:46–2:47 하얀 번쩍임 — 1초에 걸쳐 창으로"): the window came in over the last 0.3 s of the whiteout (brightness
+    // 246 → 73 in 0.2 s); it now starts 0.8 s earlier, held almost still (old 216.45 — the room has left by then), so the window rises out of
+    // the light over 1.1 s and the white never fills the frame
+    ['P2', [[A('N43', .1), EG(216.45)], [A('N43', .9), EG(216.5)], [A('N44'), EG(229.3)]]],      // N43 N43b: the rewind, gold seams (slope .78) ⚑
     S1('P2', A('N44'), OT('N44'), A('N111')),                         // N44: the King on the road (village)
     id('SHORTS', A('N111'), A('L41')),                                // N111: Peter's house (short-scenes room)
     S1('P2', A('L41'), OT('L41') + .1, A('N46')),                     // L41 Q41 N45 L42 Q42: the healings → white → the roof opened

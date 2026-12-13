@@ -33,20 +33,31 @@
   F.text = id => { const t = (F.lines[id] || {}).text || ''; return P.lang !== 'ko' && /^[\x00-ɏ -⁯\s]*$/.test(t) ? t.replace(/…/g, '...') : t; };
   F.cite = id => { const l = F.lines[id] || {}; return l.cite ? l.cite + (P.lang === 'ko' ? ' (개역개정)' : F.version ? ` (${F.version})` : '') : ''; };
 
+  // Korean: where a line may not break (「kingdom」 #255 frame check 2026-12-13 — '대제사장만 일 / 년에', '네가 세 / 번', '죽으신 / 지 사흘'):
+  // a one-syllable word never ends a line ('세 번', '일 년', '한 사람', '그 왕', '처음엔 다 예수님을'), and a bound noun never starts one
+  // ('죽으신 지', '하신 뒤', '만난 것이', '사랑하는 줄을', '할 일을'). Marked with no-break spaces for the wrap only — F.wrap hands back plain spaces.
+  // text-fit.mjs carries the same two rules — change both together.
+  F.KO_ONE = '그|이|저|한|두|세|네|몇|온|각|새|첫|옛|일|다|안|못|더|또|꼭|잘|곧|늘|왜|참';   // determiners, numbers, adverbs — they lean on the next word
+  F.KO_BOUND = '(?:지|뒤|것|수|줄|때|후|적|데|바|뿐|만큼|대로|채)(?:이|가|은|는|을|를|에|에도|도|만|이나|입니다|이다)?|일(?:을|이|은|도)';   // they lean on the word before
+  F.bindKo = s => String(s)
+    .replace(new RegExp(`(?<=^|[\\s'"‘“(])(${F.KO_ONE}) (?=\\S)`, 'g'), '$1 ')
+    .replace(new RegExp(`(\\S) (?=(?:${F.KO_BOUND})(?=[\\s,.!?'"’”]|$))`, 'g'), '$1 ');
   // break a text into lines that fit maxW: '/' first, then spaces, then characters
   F.wrap = (ctx, s, maxW, joinIfFits = false) => {
+    if (P.lang === 'ko') s = F.bindKo(s);
+    const mw = x => ctx.measureText(x.replace(/ /g, ' ')).width;   // measured as drawn (a no-break space is wider in this font)
     const segs = String(s).split(/\s*\/\s*/);
-    if (joinIfFits) { const one = segs.join(' '); if (ctx.measureText(one).width <= maxW) return [one]; }
+    if (joinIfFits) { const one = segs.join(' '); if (mw(one) <= maxW) return [one.replace(/ /g, ' ')]; }
     const out = [];
     for (const seg of segs) {
-      if (ctx.measureText(seg).width <= maxW) { out.push(seg); continue; }
+      if (mw(seg) <= maxW) { out.push(seg); continue; }
       // a no-break space (U+00A0) in a language file keeps a phrase on one line ("the Anointed One" — 「그리스도」 en 2026-11-15)
       const words = /\s/.test(seg) ? seg.split(/(?<=[^\S ])/) : P.chars(seg);
       let cur = '';
-      for (const w of words) { if (cur && ctx.measureText(cur + w).width > maxW) { out.push(cur.trim()); cur = w.trimStart(); } else cur += w; }
+      for (const w of words) { if (cur && mw(cur + w) > maxW) { out.push(cur.trim()); cur = w.trimStart(); } else cur += w; }
       if (cur.trim()) out.push(cur.trim());
     }
-    return out;
+    return out.map(l => l.replace(/ /g, ' '));   // the no-break spaces only steered the breaks: Noto Serif KR draws U+00A0 wider than a space
   };
   // the same, but each '/' segment that has to wrap is re-wrapped to even line lengths (no one-word last line)
   F.wrapEven = (ctx, s, maxW) => String(s).split(/\s*\/\s*/).flatMap(seg => {

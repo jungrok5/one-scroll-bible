@@ -27,15 +27,48 @@ const page = await browser.newPage();
 const link = (readFileSync(`motion/films/${film}/film.html`, 'utf8').match(/<link[^>]+fonts\.googleapis[^>]+>/) || [''])[0];
 await page.setContent(`${link}<canvas id=c></canvas>`);
 await page.evaluate(async t => { await document.fonts.load("600 40px 'Noto Serif KR'", t); await document.fonts.ready; }, lines.map(l => l.text).join(''));
-const res = await page.evaluate(({ lines, scales, WID }) => {
+// the Korean no-break rules, read from lib-film.js itself (F.KO_ONE · F.KO_BOUND) so the two never drift
+const LIB = readFileSync('motion/films/lib-film.js', 'utf8'), KO = { one: (LIB.match(/F\.KO_ONE = '([^']+)'/) || [])[1], bound: (LIB.match(/F\.KO_BOUND = '([^']+)'/) || [])[1] };
+const ctxCode = ({ KO }) => {
   const ctx = document.getElementById('c').getContext('2d'), chars = s => [...s];
-  // lib-film.js F.wrap / F.wrapEven, as they are
-  const wrap = (s, maxW) => { const out = []; for (const seg of String(s).split(/\s*\/\s*/)) { if (ctx.measureText(seg).width <= maxW) { out.push(seg); continue; }
+  const bindKo = s => !KO.one ? s : String(s).replace(new RegExp(`(?<=^|[\\s'"‘“(])(${KO.one}) (?=\\S)`, 'g'), '$1 ')
+    .replace(new RegExp(`(\\S) (?=(?:${KO.bound})(?=[\\s,.!?'"’”]|$))`, 'g'), '$1 ');
+  // lib-film.js F.wrap / F.wrapEven, as they are (bind = false: as before the Korean rules, for --changed)
+  const m = x => ctx.measureText(x.replace(/\u00a0/g, ' ')).width;   // measured as drawn, like lib-film
+  const wrap = (s, maxW, bind = true) => { if (bind) s = bindKo(s); const out = []; for (const seg of String(s).split(/\s*\/\s*/)) { if (m(seg) <= maxW) { out.push(seg); continue; }
     const words = /\s/.test(seg) ? seg.split(/(?<=[^\S ])/) : chars(seg); let cur = '';   // break after any space but a no-break one
-    for (const w of words) { if (cur && ctx.measureText(cur + w).width > maxW) { out.push(cur.trim()); cur = w.trimStart(); } else cur += w; }
-    if (cur.trim()) out.push(cur.trim()); } return out; };
-  const wrapEven = (s, maxW) => String(s).split(/\s*\/\s*/).flatMap(seg => { const a = wrap(seg, maxW); if (a.length < 2) return a;
-    for (let w = ctx.measureText(seg).width / a.length; w <= maxW; w += 8) { const b = wrap(seg, w); if (b.length === a.length) return b; } return a; });
+    for (const w of words) { if (cur && m(cur + w) > maxW) { out.push(cur.trim()); cur = w.trimStart(); } else cur += w; }
+    if (cur.trim()) out.push(cur.trim()); } return out.map(l => l.replace(/ /g, ' ')); };
+  const wrapEven = (s, maxW, bind = true) => String(s).split(/\s*\/\s*/).flatMap(seg => { const a = wrap(seg, maxW, bind); if (a.length < 2) return a;
+    for (let w = ctx.measureText(seg).width / a.length; w <= maxW; w += 8) { const b = wrap(seg, w, bind); if (b.length === a.length) return b; } return a; });
+  return { ctx, wrap, wrapEven };
+};
+// --changed: which blocks' line breaks the Korean rules move at the film's real settings → the ranges to re-render
+//   node motion/films/text-fit.mjs <film> --changed --sv 1.1 --sh 1.15 --vw .88 --hw .84 --qw .8 [--hpiece Q11,Q19c --hpw .86] [--qmax Q21=.5]
+if (process.argv.includes('--changed')) {
+  const sv = flag('sv', 1), sh = flag('sh', 1), hpw = flag('hpw', .86), sarg = k => { const i = argv.indexOf('--' + k); return i >= 0 ? argv.splice(i, 2)[1] : ''; };
+  const hpiece = sarg('hpiece').split(',').filter(Boolean), qmax = Object.fromEntries(sarg('qmax').split(',').filter(Boolean).map(x => x.split('=')).map(([k, v]) => [k, +v]));
+  const all = JSON.parse(readFileSync(`motion/films/${film}/script.json`, 'utf8')).lines, next = id => { const i = all.findIndex(l => l.id === id); return (all.slice(i + 1).find(l => typeof l.at === 'number') || {}).at; };
+  const diff = await page.evaluate(({ lines, KO, WID, sv, sh, hpiece, hpw, qmax, code }) => {
+    const { ctx, wrapEven } = eval(`(${code})`)({ KO }), out = [];
+    for (const ori of ['v', 'h']) { const V = ori === 'v', W = V ? 1080 : 1920, s = V ? sv : sh;
+      for (const l of lines) { const quote = l.kind === 'quote', size = Math.round((quote ? (V ? 58 : 54) : (V ? 62 : 56)) * s); ctx.font = `600 ${size}px 'Noto Serif KR',serif`;
+        const piece = V || hpiece.includes(l.id), mw = V ? W * WID.vw : hpiece.includes(l.id) ? W * hpw : quote ? W * (qmax[l.id] || WID.qw) : W * WID.hw;
+        const hold = t => { if (!(quote && l.hl) || ctx.measureText(l.hl).width > mw * .6) return t; return t.replace(l.hl, l.hl.replace(/ /g, ' ')); };
+        const lay = bind => { if (piece) return String(l.text).split(/\s*\/\s*/).filter(Boolean).map(p => wrapEven(hold(p), mw, bind));
+          if (quote) return [wrapEven(hold(l.text), mw, bind)];   // a landscape verse keeps its '/' breaks (F.quote)
+          const segs = l.text.split(/\s*\/\s*/); return [segs.length <= 2 ? (ctx.measureText(segs.join(' ')).width <= mw ? [segs.join(' ')] : wrapEven(l.text, mw, bind)) : wrapEven(segs.join(' '), mw, bind)]; };
+        const a = lay(false), b = lay(true); if (JSON.stringify(a) !== JSON.stringify(b)) out.push({ ori, id: l.id, before: a.map(x => x.join(' / ')).join(' ‖ '), after: b.map(x => x.join(' / ')).join(' ‖ ') }); } }
+    return out; }, { lines, KO, WID, sv, sh, hpiece, hpw, qmax, code: ctxCode.toString() });
+  await browser.close();
+  for (const ori of ['v', 'h']) { const d = diff.filter(x => x.ori === ori);
+    console.log(`\n${ori === 'v' ? '세로' : '가로'} — 줄 나눔이 바뀌는 문단 ${d.length}`);
+    for (const x of d) { const l = all.find(y => y.id === x.id); console.log(`  ${x.id} ${l.at}–${next(x.id)}\n     전: ${x.before}\n     후: ${x.after}`); }
+    console.log(`  구간: ${d.map(x => { const l = all.find(y => y.id === x.id); return `${Math.floor(l.at)}-${Math.ceil(next(x.id) || l.at + 10)}`; }).join(',')}`); }
+  process.exit(0);
+}
+const res = await page.evaluate(({ lines, scales, WID, KO, code }) => {
+  const { ctx, wrapEven } = eval(`(${code})`)({ KO });
   const out = [];
   for (const ori of ['v', 'h']) { const V = ori === 'v', W = V ? 1080 : 1920, H = V ? 1920 : 1080, subBottom = V ? H * .74 : H - 104, SAFE = V ? H * .64 : H - 270;
     for (const s of scales) for (const l of lines) {
@@ -54,7 +87,7 @@ const res = await page.evaluate(({ lines, scales, WID }) => {
       if (quote && l.hl) { const parts = V ? String(l.text).split(/\s*\/\s*/).filter(p => p.includes(l.hl)) : [String(l.text).replace(/\s*\/\s*/g, ' ')];
         hlSplit = parts.some(p => !wrapEven(V ? p : l.text, V ? W * wd.vw : W * wd.qw).some(x => x.includes(l.hl))); }
       out.push({ ori, s, id: l.id, kind: l.kind, n, over: Math.max(0, Math.round(SAFE - top)), hlSplit }); } }
-  return out; }, { lines, scales, WID });
+  return out; }, { lines, scales, WID, KO, code: ctxCode.toString() });
 await browser.close();
 
 for (const ori of ['v', 'h']) {

@@ -523,7 +523,7 @@
  ],
  "artifact_url": "https://claude.ai/artifact/EMqkzm6bSeJubrJ89kiA12",
  "shots_check": {
-  "render": "70aee95f728548a6",
+  "render": "d5a5cf88c6c11edf",
   "at": "2026-12-13",
   "misses": [
    {
@@ -535,7 +535,7 @@
     "what": "'큰 나무'가 세로판에 없음(가로판은 오른쪽 위에 보임)"
    }
   ],
-  "note": "#255 글자 크기만 바뀜 — 그림·screen 문장 그대로라 이전 확인을 이어받음"
+  "note": "#255 글자 크기만 바뀜 — 그림·screen 문장 그대로라 이전 확인을 이어받음 · #256 줄바꿈·2:46 전환만 구간 렌더(스틸·밝기로 확인), render d5a5cf88c6c11edf"
  },
  "clips": [],
  "site_slug": "",
@@ -3501,6 +3501,15 @@
    "round": 7,
    "applied": "글자 크기: 세로 ×1.10(자막 폭 80→88%), 가로 ×1.15(해설 폭 72→84%, 성구 70→80%) — 해설·성구·출처·라벨·장 제목·끝 화면 모두. text-fit.mjs로 재서 줄 수 늘어난 문단 0개. 전체 다시 렌더(render ca6a723eb328c886)",
    "applied_at": "2026-12-13 13:53 KST"
+  },
+  {
+   "at": "2026-12-13 16:15 KST",
+   "who": "관리자",
+   "said": "응 둘다 — (1) 2:46–2:47 하얀 번쩍임을 1초에 걸쳐 창으로 넘어가게 (2) 자막이 어색한 자리에서 갈리는 곳(일 / 년, 세 / 번, 죽으신 / 지 …) 줄바꿈 코드로 고치기",
+   "status": "applied",
+   "round": 7,
+   "applied": "(1) 2:46–2:47: 창 클립을 0.8초 일찍 시작(거의 멈춘 창) — 흰빛 속에서 1.1초에 걸쳐 창이 떠오름, 밝기 꼭대기 246→125(가로 104) (2) lib-film F.bindKo: 한 글자 관형사·수·부사는 줄 끝에 홀로 두지 않고 지·뒤·것·수·줄 같은 의존명사는 줄 첫머리에 두지 않음 — 세로 11·가로 1 문단, text-fit --changed로 뽑은 구간만 다시 렌더(render d5a5cf88c6c11edf)",
+   "applied_at": "2026-12-13 17:09 KST"
   }
  ],
  "process_changes": [
@@ -7325,7 +7334,7 @@
   }
  ],
  "anomaly_check": {
-  "render": "70aee95f728548a6",
+  "render": "d5a5cf88c6c11edf",
   "at": "2026-12-13",
   "by": "에이전트(그린 사람 아님) — 시트 199장 전부 + 이음매 5곳·전환 프레임 단위",
   "issues": [
@@ -7815,8 +7824,9 @@
     "t": 167,
     "what": "「그래서 '하나님 나라가 / 가까이 왔다'는 말은,」 하얗게 번진 화면 위 약 1초 대비 약함",
     "severity": "MINOR",
-    "status": "open",
-    "kind": "text"
+    "status": "fixed",
+    "kind": "text",
+    "fix": "#256 흰빛이 화면을 다 덮기 전 1.1초에 걸쳐 창이 떠오름(밝기 꼭대기 246→125)"
    },
    {
     "t": 190.5,
@@ -7885,57 +7895,65 @@
     "t": 475,
     "what": "「삭개오는 기뻐하며 그 / 왕을 모셔 들였습니다.」 '그 왕' 갈림",
     "severity": "MINOR",
-    "status": "open",
-    "kind": "text"
+    "status": "fixed",
+    "kind": "text",
+    "fix": "#256 lib-film F.bindKo — 한 글자 관형사·수·부사는 줄 끝에 홀로 두지 않고 의존명사는 줄 첫머리에 두지 않음, text-fit --changed 구간만 다시 렌더"
    },
    {
     "t": 491,
     "what": "눅 19:8 「…네 / 갑절이나…」 '네 갑절' 갈림",
     "severity": "MINOR",
-    "status": "open",
-    "kind": "text"
+    "status": "fixed",
+    "kind": "text",
+    "fix": "#256 lib-film F.bindKo — 한 글자 관형사·수·부사는 줄 끝에 홀로 두지 않고 의존명사는 줄 첫머리에 두지 않음, text-fit --changed 구간만 다시 렌더"
    },
    {
     "t": 530.5,
     "what": "「왕을 집에 모시고 한 / 식탁에 앉았습니다.」 '한 식탁' 갈림",
     "severity": "MINOR",
-    "status": "open",
-    "kind": "text"
+    "status": "fixed",
+    "kind": "text",
+    "fix": "#256 lib-film F.bindKo — 한 글자 관형사·수·부사는 줄 끝에 홀로 두지 않고 의존명사는 줄 첫머리에 두지 않음, text-fit --changed 구간만 다시 렌더"
    },
    {
     "t": 604.5,
     "what": "「…네가 세 / 번 나를…」 '세 번' 갈림(가장 눈에 띔)",
     "severity": "MINOR",
-    "status": "open",
-    "kind": "text"
+    "status": "fixed",
+    "kind": "text",
+    "fix": "#256 lib-film F.bindKo — 한 글자 관형사·수·부사는 줄 끝에 홀로 두지 않고 의존명사는 줄 첫머리에 두지 않음, text-fit --changed 구간만 다시 렌더"
    },
    {
     "t": 632.5,
     "what": "「…낫게 하신 / 뒤 끌려가셨습니다.」 '하신 뒤' 갈림",
     "severity": "MINOR",
-    "status": "open",
-    "kind": "text"
+    "status": "fixed",
+    "kind": "text",
+    "fix": "#256 lib-film F.bindKo — 한 글자 관형사·수·부사는 줄 끝에 홀로 두지 않고 의존명사는 줄 첫머리에 두지 않음, text-fit --changed 구간만 다시 렌더"
    },
    {
     "t": 760,
     "what": "「두 강도는 처음엔 다 / 예수님을 욕했습니다.」 '다'가 줄 끝에 홀로",
     "severity": "MINOR",
-    "status": "open",
-    "kind": "text"
+    "status": "fixed",
+    "kind": "text",
+    "fix": "#256 lib-film F.bindKo — 한 글자 관형사·수·부사는 줄 끝에 홀로 두지 않고 의존명사는 줄 첫머리에 두지 않음, text-fit --changed 구간만 다시 렌더"
    },
    {
     "t": 763.5,
     "what": "「그런데 그 가운데 한 / 사람이 달라졌습니다.」 '한 사람' 갈림",
     "severity": "MINOR",
-    "status": "open",
-    "kind": "text"
+    "status": "fixed",
+    "kind": "text",
+    "fix": "#256 lib-film F.bindKo — 한 글자 관형사·수·부사는 줄 끝에 홀로 두지 않고 의존명사는 줄 첫머리에 두지 않음, text-fit --changed 구간만 다시 렌더"
    },
    {
     "t": 824,
     "what": "「…대제사장만 일 / 년에 한 번…」 '일 년' 갈림(눈에 띔)",
     "severity": "MINOR",
-    "status": "open",
-    "kind": "text"
+    "status": "fixed",
+    "kind": "text",
+    "fix": "#256 lib-film F.bindKo — 한 글자 관형사·수·부사는 줄 끝에 홀로 두지 않고 의존명사는 줄 첫머리에 두지 않음, text-fit --changed 구간만 다시 렌더"
    },
    {
     "t": 829,
@@ -7948,8 +7966,9 @@
     "t": 866.5,
     "what": "「십자가에서 죽으신 / 지 사흘 만에…」 둘째 줄이 '지'로 시작(눈에 띔)",
     "severity": "MINOR",
-    "status": "open",
-    "kind": "text"
+    "status": "fixed",
+    "kind": "text",
+    "fix": "#256 lib-film F.bindKo — 한 글자 관형사·수·부사는 줄 끝에 홀로 두지 않고 의존명사는 줄 첫머리에 두지 않음, text-fit --changed 구간만 다시 렌더"
    },
    {
     "t": 889.5,
@@ -7969,8 +7988,9 @@
     "t": 973,
     "what": "요 21:17 「…사랑하는 / 줄을…」 갈림, 상단 라벨도 밝은 하늘 위",
     "severity": "MINOR",
-    "status": "open",
-    "kind": "text"
+    "status": "fixed",
+    "kind": "text",
+    "fix": "#256 lib-film F.bindKo — 한 글자 관형사·수·부사는 줄 끝에 홀로 두지 않고 의존명사는 줄 첫머리에 두지 않음, text-fit --changed 구간만 다시 렌더"
    },
    {
     "t": 1020,
@@ -7983,8 +8003,9 @@
     "t": 1044.5,
     "what": "「성령을 약속하시고 할 / 일을 맡기셨습니다.」 '할 일' 갈림",
     "severity": "MINOR",
-    "status": "open",
-    "kind": "text"
+    "status": "fixed",
+    "kind": "text",
+    "fix": "#256 lib-film F.bindKo — 한 글자 관형사·수·부사는 줄 끝에 홀로 두지 않고 의존명사는 줄 첫머리에 두지 않음, text-fit --changed 구간만 다시 렌더"
    },
    {
     "t": 1092.5,
@@ -8030,7 +8051,7 @@
    }
   ],
   "clean_ranges": "이음매 5곳(198.5/397.0/595.5/794.0/992.5초) 모두 앞뒤 3프레임 매끈 — 순간이동·깜빡임 없음. 빈 화면·정지 구간 없음(155.8–156.5초 어두움은 깨진 창이 꺼지는 의도). 깨끗한 구간: 65–77, 79–84, 96–114, 175–179, 248–262, 518–541, 550–577초, 그리고 2부 후반 다락방 그림자벽·겟세마네 횃불·칼 그림자·닭 울음(9:37–11:09), 성전 휘장 찢어짐·열린 문(13:07–14:06), 갈릴리 그물·숯불·세 번 물으심(14:52–16:06), 오순절 거리 원경·삼천 명(17:13–17:29), 금빛 마을·창 등불(18:28–19:07). 칼 그림자 손(10:08–10:25)은 0.2초 확인에서 자연스러움.",
-  "note": "#255 글자 크기만 바뀜(그림은 v5 render 4e0ea61d086f1c25에서 본 그대로) — 그림 항목은 이어받고, 글자만 416장 다시 봄(확인 에이전트 8, 세로·가로)",
+  "note": "#255 글자 크기만 바뀜(그림은 v5 render 4e0ea61d086f1c25에서 본 그대로) — 그림 항목은 이어받고, 글자만 416장 다시 봄(확인 에이전트 8, 세로·가로) · #256 줄바꿈·2:46 전환만 구간 렌더(스틸·밝기로 확인), render d5a5cf88c6c11edf",
   "sheets": "motion/out/frames/kingdom"
  },
  "confirmed_shots": {
@@ -8045,7 +8066,7 @@
  },
  "_confirmed_shots_note": "관리자가 확정한 장면(편집표 블록 → 그 말). anomaly-triage.mjs가 이 안의 이상(샷 가장자리 0.3초 밖)을 다시 묻지 않는다(#190). SHORTS 블록은 방·빈 길·골목이 섞여 있어 넣지 않음.",
  "anomaly_check_h": {
-  "render": "70aee95f728548a6",
+  "render": "d5a5cf88c6c11edf",
   "at": "2026-12-13",
   "issues": [
    {
@@ -8151,8 +8172,9 @@
     "t": 167,
     "what": "하얗게 번진 화면 위 자막 약 1초 대비 낮음",
     "severity": "MINOR",
-    "status": "open",
-    "kind": "text"
+    "status": "fixed",
+    "kind": "text",
+    "fix": "#256 흰빛이 화면을 다 덮기 전 1.1초에 걸쳐 창이 떠오름(밝기 꼭대기 → 104)"
    },
    {
     "t": 206,
@@ -8186,8 +8208,9 @@
     "t": 513.5,
     "what": "「착해져서 왕을 만난 / 것이 아니라,」 '것이'가 홀로 떨어짐",
     "severity": "MINOR",
-    "status": "open",
-    "kind": "text"
+    "status": "fixed",
+    "kind": "text",
+    "fix": "#256 lib-film F.bindKo — 한 글자 관형사·수·부사는 줄 끝에 홀로 두지 않고 의존명사는 줄 첫머리에 두지 않음, text-fit --changed 구간만 다시 렌더"
    },
    {
     "t": 552,
@@ -8225,7 +8248,7 @@
     "kind": "text"
    }
   ],
-  "note": "#255 글자 크기만 바뀜(그림은 v5 render 4e0ea61d086f1c25에서 본 그대로) — 그림 항목은 이어받고, 글자만 416장 다시 봄(확인 에이전트 8, 세로·가로)",
+  "note": "#255 글자 크기만 바뀜(그림은 v5 render 4e0ea61d086f1c25에서 본 그대로) — 그림 항목은 이어받고, 글자만 416장 다시 봄(확인 에이전트 8, 세로·가로) · #256 줄바꿈·2:46 전환만 구간 렌더(스틸·밝기로 확인), render d5a5cf88c6c11edf",
   "sheets": "motion/out/frames/kingdom-h"
  }
 }

@@ -7037,6 +7037,25 @@
     "lead": 0
    },
    "fit": -3.6
+  },
+  {
+   "id": "B13",
+   "t": 434.8,
+   "len": 12,
+   "what": "아이들 노는 소리 2 — 7:15–7:27 아이들 장면 끝까지(#271 관리자 「7:24 … 아이들 소리도 있으면」 — 첫 반영이 6:57–7:09에만 깔려 7:24엔 없었음)",
+   "fit": -8,
+   "sound": {
+    "new": {
+     "id": "R32",
+     "prompt": "Small children playing outdoors in a sunny village on an afternoon: light giggles and happy chatter a little way off, one child laughing, birds, open air",
+     "dur": 12,
+     "model": "eleven_text_to_sound_v3"
+    },
+    "len": 12,
+    "fin": 2,
+    "fout": 1.5,
+    "lead": 0
+   }
   }
  ],
  "bus": {

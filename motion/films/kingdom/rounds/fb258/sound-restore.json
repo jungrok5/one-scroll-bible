@@ -12,7 +12,7 @@
   {"t": 414.6, "fields": ["sound", "fit"]}, {"t": 415.2, "fields": ["sound", "fit"]}, {"t": 415.8, "fields": ["sound", "fit"]},
   {"t": 537.6, "fields": ["sound", "fit"]}
  ],
- "beds": ["B5", "B10", "B11", "B12"],
+ "beds": ["B5", "B10", "B11", "B12", "B13"],
  "mute": [
   {"t": 163.07, "why": "#252 — replaced by the glass foley GF-fall (hand cue from glass-foley.mjs); v7 had no cue here"},
   {"t": 168, "why": "#252 — replaced by the glass foley GF-homeA (hand cue from glass-foley.mjs); v7 had no cue here"},

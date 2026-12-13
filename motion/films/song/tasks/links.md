@@ -1,4 +1,4 @@
-# 9. 서로 가리키기
+# 15. 서로 가리키기
 - 설명: `sheet.mjs {film} api` (desc_at 기록).
 - 고정 댓글: comments.json 글을 스튜디오에서 달고 고정(studio-comment.js) → pinned_comment.
 - 최종 화면: 한 번 듣기 → 1시간 + 재생목록, 1시간 → 한 번 듣기. 쇼츠 관련 동영상 = 한 번 듣기(__osbRelated) → related:"single".

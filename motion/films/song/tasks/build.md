@@ -1,4 +1,4 @@
-# 4. 한 번·1시간·쇼츠
+# 10. 한 번·1시간·쇼츠
 - `node motion/films/song/build.mjs {film} single` → <work>.mp4 (가사 자막 구움, 폰트 BinsonSerif-600, 장면 xfade)
 - `… loop [분]` → <work>-60min.mp4 (한 번 영상을 이어 붙임, CRF 24)
 - `… shorts` (또는 `short <이름>`) → <work>-short-<이름>.mp4 (세로, 가사 아래 어두운 띠, lyric_y 1430)

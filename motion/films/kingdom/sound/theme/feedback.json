@@ -1,0 +1,175 @@
+{
+ "_about": "곡에 대한 관리자·아내의 말 — song.mjs feedback/applied (song.json과 나눈 것은 sheet 관문이 song.json 시각을 보기 때문). #1–#13은 영상 review.json에서 옮김(2026-12-13), 거기 기록도 그대로 둔다",
+ "items": [
+  {
+   "n": 1,
+   "at": "2026-12-06 15:14 KST",
+   "who": "관리자",
+   "said": "일레븐랩스·수노 둘 다 좋음 — 해설과 함께면 일레븐랩스가 조용해서 어울리고, OST로는 수노가 좋음. 수노 MR 버전은 영상 배경으로, 가사 붙은 버전은 별도로 유튜브에 올리고, 모이면 플레이리스트로 묶어 내고 싶음 — 어떻게 하면 좋을까?",
+   "status": "applied",
+   "applied": "질문에 답하고 #169 결정(1번 방식)으로 진행",
+   "applied_at": "2026-12-06 22:33 KST",
+   "from": "kingdom review.json #169"
+  },
+  {
+   "n": 2,
+   "at": "2026-12-06 15:17 KST",
+   "who": "관리자",
+   "said": "1번 방식으로 가자(Suno 한 곡: 가사 노래 → MR → 조용한 편곡, ElevenLabs는 해설·효과음). Suno 유료는 내가 결제할게. 목소리는 들어봐야 알 것 같아 — 무료에서 목소리들 느낄 수 있게 줘 봐",
+   "status": "applied",
+   "applied": "Suno 목소리 시안(9caa364d) → 주제곡 「빈손」 확정(#175)",
+   "applied_at": "2026-12-06 22:33 KST",
+   "from": "kingdom review.json #170"
+  },
+  {
+   "n": 3,
+   "at": "2026-12-06 15:35 KST",
+   "who": "관리자(전달)",
+   "said": "일단 남성 목소리가 덜 AI 같단 피드백이 있음 (Suno 목소리 시안 6곡 중)",
+   "status": "applied",
+   "applied": "남성 목소리로 확정(vocal_gender male)",
+   "applied_at": "2026-12-06 17:29 KST",
+   "from": "kingdom review.json #171"
+  },
+  {
+   "n": 4,
+   "at": "2026-12-06 15:38 KST",
+   "who": "관리자",
+   "said": "노래가 영상이랑도 어울려야겠지만 너무 찬송가 느낌 말고 요즘 트렌디한 느낌도 있으면 좋겠음. 영상이랑도 안 어울리고, 앨범으로도 애매하게 할 필요 없음",
+   "status": "applied",
+   "applied": "찬송가 느낌 빼고(negative_style) 드라마 OST·시네마틱 팝으로 — theme-song-method 규칙",
+   "applied_at": "2026-12-06 17:29 KST",
+   "from": "kingdom review.json #172"
+  },
+  {
+   "n": 5,
+   "at": "2026-12-06 15:43 KST",
+   "who": "관리자",
+   "said": "Suno Pro 결제함. 노래는 단독(독창)이면 좋겠음. 요즘 머무르의 「꿈꾸던 어른이 되었나요」 AI 노래처럼 트렌디한 느낌",
+   "status": "applied",
+   "applied": "남성 독창 록 발라드 시안 D·E → 가사 v2로 A·C 스타일 12곡, 「빈손」 1C-2 선택",
+   "applied_at": "2026-12-06 17:29 KST",
+   "from": "kingdom review.json #173"
+  },
+  {
+   "n": 6,
+   "at": "2026-12-06 16:24 KST",
+   "who": "관리자",
+   "said": "A 2번(A2)과 C 1번(C1) 둘이 제일 마음에 듦. 가사는 요즘 말·질문 한 줄 방향으로, 몇 가지 버전으로 — 베드로의 그 마음은 우리 모두 공감하는 마음",
+   "status": "applied",
+   "applied": "가사안 v1→v2(관점 검수·작사가 검토 반영) 3가지 — lyrics-v2.md",
+   "applied_at": "2026-12-06 17:29 KST",
+   "from": "kingdom review.json #174"
+  },
+  {
+   "n": 7,
+   "at": "2026-12-06 16:48 KST",
+   "who": "관리자",
+   "said": "가사 3가지 × 스타일 2가지(A2·C1)로 6번 만들어 다 들어 보자",
+   "status": "applied",
+   "applied": "가사 v2 3가지 × 스타일 A2·C1 = 6번 생성, 12곡 — sound/theme/suno-songs-v2.json",
+   "applied_at": "2026-12-06 16:51 KST",
+   "from": "kingdom review.json #175"
+  },
+  {
+   "n": 8,
+   "at": "2026-12-06 17:26 KST",
+   "who": "아내(관리자 전달)",
+   "said": "가사안 1 시네마틱 2번(1C-2)이 1위, 1번(1C-1)이 2위 — 흥얼흥얼 따라 부를 수 있는 멜로디고 기억에 남고, AI 특유의 설명하려는 듯한 주절주절한 가사가 없어서 마음에 듦",
+   "status": "applied",
+   "applied": "주제곡 = 가사안 1 「빈손」 × 시네마틱 팝 1C-2(2위 1C-1) — suno-songs-v2.json pick, 노래 만드는 법을 rules.json theme-song-method로 고정",
+   "applied_at": "2026-12-06 17:29 KST",
+   "from": "kingdom review.json #176"
+  },
+  {
+   "n": 9,
+   "at": "2026-12-06 21:50 KST",
+   "who": "관리자",
+   "said": "「꿈꾸던 어른이 되었나요?」 분석 기준으로 「빈손」 가사 바꿔서 줘 봐, 들어 볼게",
+   "status": "applied",
+   "applied": "가사 v3(관점·작사 검토 반영) + Suno 4곡 생성 — 1C-2 커버 2·새 곡 2, suno-songs-v3.json",
+   "applied_at": "2026-12-06 21:56 KST",
+   "from": "kingdom review.json #180"
+  },
+  {
+   "n": 10,
+   "at": "2026-12-06 22:07 KST",
+   "who": "관리자",
+   "said": "원래대로 진행해 (가사 v3 대신 지금 곡 1C-2 유지) 상태는?",
+   "status": "applied",
+   "applied": "가사 v3 쓰지 않음 — 주제가는 1C-2(v2 가사) 유지, suno-songs-v3.json pick 기록",
+   "applied_at": "2026-12-06 22:08 KST",
+   "from": "kingdom review.json #181"
+  },
+  {
+   "n": 11,
+   "at": "2026-12-07 10:05 KST",
+   "who": "관리자",
+   "said": "지금 ost처럼 만든건 전면 계획을 바꿔야겠어. 배경음악은 수노가 아니라 일레븐랩스로 첫영상처럼 하자. Ost로 하니까 너무 안어울려. 수노는 주제영상을 만들고 나면 거기서 노래를 하나씩 뽑아서 만들고 노래에 맞게 영상을 편집해서 ost만 모아놓은 재생목록에 추가하자. 영상 자체는 일레븐랩스로 하자.",
+   "status": "applied",
+   "applied": "배경음악을 ElevenLabs 장면 단위 영화 음악으로 전면 교체 — plan-score.v2.json 큐 65개(새로 45·녹음 다시 20), cues.json을 score-cues.mjs로 생성. Suno 주제곡은 OST(공개 뒤)로",
+   "applied_at": "2026-12-07 21:00 KST",
+   "from": "kingdom review.json #192"
+  },
+  {
+   "n": 12,
+   "at": "2026-12-09 23:02 KST",
+   "who": "관리자",
+   "said": "지금 효과음 사운드 하던거 마무리가 되면 영상을 너무 오래안올려서 우리 주제곡을 유튜브에 먼저 올려야할것 같아 재생목록이름 ost가 나은지 주제곡모음이 나은지 모르겠고 영상은 지금 만든것중 주제곡 내용에 맞게 추려서 편집해서 이거 먼저 올려놓고 영상 만들던거 계속 이어서하자",
+   "status": "applied",
+   "applied": "주제곡 「빈손」 노래 영상: 본편 장면 16컷(자막 없는 렌더) + 가사 자막, 재생목록 「주제곡 모아 보기」(관리자가 이름 정함) — TMJbAr0E1jE 공개",
+   "applied_at": "2026-12-10 00:19 KST",
+   "from": "kingdom review.json #217"
+  },
+  {
+   "n": 13,
+   "at": "2026-12-09 23:26 KST",
+   "who": "관리자",
+   "said": "후보는 A. 여기서 하자. 노래는 썸네일이 진짜 중요해. 그리고 1시간반복 이런것도 많잖아 1개짜리랑 1시간반복듣기도 같이 올려줘",
+   "status": "applied",
+   "applied": "이 세션에서 만듦 · 썸네일 「오늘도 빈손인가요」(A·B·C 중 A) · 한 번짜리 + 1시간 반복(18번, WZBy-s5uTnk) 둘 다 일부 공개 확인 뒤 공개",
+   "applied_at": "2026-12-10 00:19 KST",
+   "from": "kingdom review.json #218"
+  },
+  {
+   "n": 14,
+   "at": "2026-12-10",
+   "who": "관리자",
+   "said": "영상 다시 안 올리고 바꿀 수 있는 모든 곳은 오늘도 빈손인가요로 제목을 바꿔줘",
+   "status": "applied",
+   "applied": "제목·설명·태그를 API로, 영상에 구운 글자는 그대로 — song.json title_note · CRAFT 9절 「제목 = 후렴 첫 줄, 처음부터」"
+  },
+  {
+   "n": 15,
+   "at": "2026-12-10",
+   "who": "관리자",
+   "said": "1시간반복듣기가 제일 좋아 · 지금 과정은 전체 공정으로 만들어서 다음에도 쭉 같은 일 하도록",
+   "status": "applied",
+   "applied": "song.mjs 내보내기 11단계 + README 11절 「모든 길은 1시간 반복으로」"
+  },
+  {
+   "n": 16,
+   "at": "2026-12-10",
+   "who": "관리자",
+   "said": "주제를 주고 영상 만들고 그걸로 가사 쓴 거잖아",
+   "status": "applied",
+   "applied": "song.json authorship · CRAFT 10절"
+  },
+  {
+   "n": 17,
+   "at": "2026-12-13",
+   "who": "관리자",
+   "said": "주제곡 만들 때 피드백이랑 최종 버전 나오기까지 필요한 것 전부 기록해서 다음에 주제만 주면 같은 수준으로 만들 수 있게 도구화 했나?",
+   "status": "applied",
+   "applied": "song.mjs 1–6단계(brief·draft·vet·sketch·pick·master) + new/feedback/applied/listen/brief, 곡 피드백을 이 기록으로"
+  },
+  {
+   "n": 18,
+   "at": "2026-12-13",
+   "who": "관리자",
+   "said": "내가 머무르 예시도 주고 잘 되는 곡·기억에 남는 곡 조사도 시키고 했잖아 — 이런 것들이 더 핵심이지, 빠진 게 더 많아 보이는데",
+   "status": "applied",
+   "applied": "song/CRAFT.md(기준곡 분석·귀벌레 연구·두 분의 귀 기준·스타일 원문·비용·수익화 조사·교훈) + 검토 지시문 셋(관점·작사가·듣는 사람) + lyric-stats.mjs"
+  }
+ ]
+}

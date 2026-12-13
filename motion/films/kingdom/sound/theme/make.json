@@ -1,0 +1,153 @@
+{
+ "_about": "곡 만들기 기록(1–6단계) — 기준과 이유는 motion/films/song/CRAFT.md. 「빈손」 것은 2026-12-13에 suno-*.json · lyrics-v*.md · review.json feedback #171–#181에서 되살림",
+ "reference": {
+  "song": "꿈꾸던 어른이 되었나요?",
+  "artist": "머무르",
+  "analysis": "motion/films/song/CRAFT.md 2절",
+  "at": "2026-12-06",
+  "why": "관리자 #173 「요즘 머무르의 꿈꾸던 어른이 되었나요 AI 노래처럼 트렌디한 느낌」"
+ },
+ "drafts": [
+  {
+   "round": "v1",
+   "file": "lyrics-v1.md",
+   "ids": [
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  {
+   "round": "v2",
+   "file": "lyrics-v2.md",
+   "ids": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "v1 검토 반영 — 생성에 쓴 판"
+  },
+  {
+   "round": "v3",
+   "file": "lyrics-v3.md",
+   "ids": [
+    "lyrics-v3"
+   ],
+   "note": "기준곡 분석대로 다시 씀(#180) → 쓰지 않음, 1C-2 유지(#181)"
+  }
+ ],
+ "reviews": [
+  {
+   "round": "v1",
+   "file": "lyrics-v1.md",
+   "applied_in": "lyrics-v2.md",
+   "at": "2026-12-06",
+   "theology": {
+    "blocker": 0,
+    "major": {
+     "2": 1,
+     "3": 2
+    },
+    "note": "1안은 죄 고백(눅 5:8) 보강 필요 — v2에서 세 안 모두에 넣음",
+    "open": 0,
+    "strongest": "2"
+   },
+   "lyricist": {
+    "scores": {
+     "1": 7,
+     "2": 6,
+     "3": 8
+    },
+    "note": "후렴 반복, 인용 줄이기, 줄 길이 8–11음절"
+   },
+   "listener": null,
+   "listener_note": "듣는 사람 검토는 2026-12-13에 생김(이때는 없음)",
+   "split": "작사가 「당신」 vs 관점 검수 「주님」 → 「주님」·「그분」"
+  },
+  {
+   "round": "v3",
+   "file": "lyrics-v3.md",
+   "at": "2026-12-06",
+   "theology": {
+    "blocker": 0,
+    "major": 3,
+    "open": 0,
+    "note": "후렴의 눅 5장 사건이 부인 뒤 반복되면 「또 배에 오르셨다」로 들림 → 사건을 프리코러스로"
+   },
+   "lyricist": {
+    "scores": {
+     "v3 초안": 6,
+     "v2 가사안 1": 7.5
+    },
+    "note": "후렴이 사건 보고, -었어요 과다"
+   },
+   "listener": null
+  }
+ ],
+ "for_sketch": "lyrics-v2.md",
+ "quotes": {
+  "lyrics-v2.md": {
+   "ok": true,
+   "bad": [],
+   "refs": 25,
+   "hash": "0c4a71633370",
+   "at": "2026-12-13 21:06 KST"
+  }
+ },
+ "voice_sketches": "suno-free-sketches.json voice_sketches V1–V6 (무료, 남·여·독창+합창) → 남성(#171)",
+ "style_sketches": "suno-free-sketches.json style_sketches A–E (Pro, 120–150초, 임시 가사) → A2·C1(#174)",
+ "styles": [
+  {
+   "id": "A",
+   "name": "드라마 OST 발라드",
+   "liked_take": "A2",
+   "style": "modern korean drama OST ballad, warm breathy male vocal, intimate close-mic, soft piano and airy synth pad, subtle electronic beat enters at the chorus, wide cinematic strings lift the final chorus, 72 bpm, polished contemporary production, emotional build",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal"
+  },
+  {
+   "id": "C",
+   "name": "시네마틱 얼터너티브 팝",
+   "liked_take": "C1",
+   "style": "cinematic alternative pop, deep warm male vocal, minimal piano, pulsing sub bass, atmospheric synth textures, light modern hi-hats in the chorus, anthemic final chorus with soaring strings, 70 bpm, dark and hopeful, film trailer feel",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop"
+  }
+ ],
+ "sketches": [
+  "suno-songs-v2.json"
+ ],
+ "resketch": [
+  "suno-songs-v3.json — v3 가사(1C-2 커버 2 + 새 곡 2), 고르지 않음"
+ ],
+ "cost": {
+  "sketch": "6번 호출 · 12곡 · 60크레딧(Pro v6)",
+  "style_sketch": "30크레딧",
+  "downloads": "원곡 + 트랙 12 = 13곡(월 20 중)"
+ },
+ "pick": {
+  "first": "1C-2",
+  "clip": "27438897-cbff-4fad-a88e-1bacdf94d13d",
+  "second": "1C-1",
+  "second_clip": "d56aab62-07a9-4a8b-bcd4-ce1b8461f106",
+  "draft": {
+   "file": "lyrics-v2.md",
+   "id": "1"
+  },
+  "style": "C",
+  "by": "관리자·아내",
+  "said": "가사안 1 시네마틱 2번(1C-2)이 1위, 1번(1C-1)이 2위 — 흥얼흥얼 따라 부를 수 있는 멜로디고 기억에 남고, AI 특유의 설명하려는 듯한 주절주절한 가사가 없어서 마음에 듦",
+  "why": "흥얼흥얼 따라 부를 수 있는 멜로디, 기억에 남음, 설명하려는 주절주절한 가사가 없음",
+  "feedback": "kingdom review.json #176",
+  "kept": "#181 「원래대로 진행해」 — v3 대신 유지"
+ },
+ "master": {
+  "download": {
+   "at": "2026-12-06",
+   "said": "관리자 「응 진행해」",
+   "format": "WAV(motion/out/kingdom/theme/, 커밋 안 함) + mp3 보관(audio/binson-song.mp3)",
+   "note": "theme-song.json stems.download"
+  },
+  "analysis": "theme-song.json (Suno audio-analysis · lyrics-alignment)",
+  "title": "오늘도 빈손인가요",
+  "title_from": "후렴 첫 줄 — 2026-12-10에 「빈손」에서 바꿈(영상에 구운 글자는 그대로)"
+ }
+}

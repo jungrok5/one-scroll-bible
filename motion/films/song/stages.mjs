@@ -1,8 +1,11 @@
 // 주제곡 공정의 단계와 관문 — song.mjs가 읽는다. 관문은 파일·기록을 보고 ✓/✗와 이유를 낸다(사람 기억이 아니라 코드가 쥔다).
-import { existsSync, statSync, readdirSync } from 'node:fs';
+// 1–6 = 곡 만들기(주제 → 전곡, 2026-12-13 관리자 「주제만 주면 같은 수준으로」 — 기준과 이유는 CRAFT.md), 7–17 = 내보내기.
+// 곡 만들기 기록: theme/make.json (reference · drafts · reviews · for_sketch · quotes · sketches · pick · master), 설계서 theme/brief.md.
+import { existsSync, statSync, readdirSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { OUT, J, MOTION, isSundayKST } from './lib.mjs';
+import { parseDrafts, hashOf } from './lyric-stats.mjs';
 
 const mt = f => existsSync(f) ? statSync(f).mtimeMs : 0;
 const dur = f => +spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], { encoding: 'utf8' }).stdout.trim();
@@ -12,7 +15,61 @@ const rec = (C, k) => C.up.find(u => u.key === k);
 const files = C => ({ single: join(OUT, `${C.S.work}.mp4`), loop60: join(OUT, `${C.S.work}-${C.S.loop_minutes || 60}min.mp4`),
   ...Object.fromEntries(Object.keys(C.edit?.shorts || {}).map(n => ['short-' + n, join(OUT, `${C.S.work}-short-${n}.mp4`)])) });
 
+const M = C => J(C.path('make.json')) || {};
+const BRIEF_HEADS = ['## 이야기', '## 마음', '## 대비', '## 사건', '## 훅', '## 기준곡'];
+const pickedDraft = C => { const p = M(C).pick?.draft; if (!p?.file || !existsSync(C.path(p.file))) return null;
+  return parseDrafts(readFileSync(C.path(p.file), 'utf8'), p.file).find(d => String(d.id) === String(p.id)) || null; };
+
 export const GATES = {
+  brief: C => { const f = [], m = M(C);
+    if (!existsSync(C.path('brief.md'))) return ['brief.md 없음 — song.mjs new가 틀을 만든다, 채우는 법은 song.mjs task {film} brief'];
+    const t = readFileSync(C.path('brief.md'), 'utf8');
+    for (const h of BRIEF_HEADS) if (!t.includes(h)) f.push(`brief.md에 「${h}」 절 없음`);
+    if (/\(채우기\)/.test(t)) f.push('brief.md에 아직 (채우기)가 남음');
+    if (!m.reference?.song) f.push('make.json reference 없음 — 기준곡(기본: 머무르 「꿈꾸던 어른이 되었나요?」, CRAFT 2절)');
+    return f; },
+  draft: C => { const m = M(C), f = [], r0 = m.drafts?.[0];
+    if (!r0) return ['make.json drafts 없음 — 가사 2–3안을 lyrics-v1.md에 쓰고 {round:"v1", file:"lyrics-v1.md"} 기록'];
+    if (!existsSync(C.path(r0.file))) return [`${r0.file} 없음`];
+    const ds = parseDrafts(readFileSync(C.path(r0.file), 'utf8'), r0.file);
+    if (ds.length < 2) f.push(`${r0.file}: 가사안 ${ds.length}개 — 2–3안을 나란히(「## 가사안 N 「제목」」 + [Chorus] 꼬리표)`);
+    return f; },
+  vet: C => { const m = M(C), f = [], fs = m.for_sketch;
+    if (!fs) return ['make.json for_sketch 없음 — 검토를 반영한 판(예: lyrics-v2.md)을 적는다'];
+    if (!existsSync(C.path(fs))) return [`${fs} 없음`];
+    const rv = (m.reviews || []).find(r => r.file === fs || r.applied_in === fs);
+    if (!rv) f.push(`${fs}에 대한 검토 기록 없음 — 세 검토(song.mjs brief {film} lyrics-theology|lyrics-lyricist|lyrics-listener ${fs}) → make.json reviews`);
+    else { if (!rv.theology) f.push('관점 검수 기록 없음'); else if (rv.theology.open !== 0) f.push(`관점 검수 BLOCKER·MAJOR 남음: ${rv.theology.open ?? '?'}개 (open을 0으로 — 고친 뒤)`);
+      if (!rv.lyricist) f.push('작사가 검토 기록 없음'); if (rv.listener === undefined) f.push('듣는 사람 검토 기록 없음'); }
+    const q = m.quotes?.[fs];
+    if (!q) f.push(`인용 대조 안 함 — node motion/films/song/lyric-stats.mjs {film} ${fs} --quotes --record`);
+    else if (!q.ok) f.push(`${fs}: 개역개정과 다른 인용 ${q.bad?.join(' · ')}`);
+    else if (q.hash !== hashOf(readFileSync(C.path(fs), 'utf8'))) f.push(`${fs}가 인용 대조 뒤에 바뀜 — --quotes --record 다시`);
+    return f; },
+  sketch: C => { const m = M(C), f = [], files = m.sketches || [];
+    if (!files.length) return ['make.json sketches 없음 — Suno 생성 기록 suno-songs-v<N>.json (호출마다 idempotency_key · lyrics · style · clips)'];
+    const calls = files.flatMap(x => J(C.path(x))?.calls || []);
+    if (!calls.length) f.push(`${files.join(' ')}: calls 없음`);
+    for (const c of calls) { if (!c.idempotency_key) f.push(`호출 「${c.title || '?'}」 idempotency_key 없음`); if (!(c.clips || []).every(x => x.id)) f.push(`호출 「${c.title || '?'}」 clip id 없음`); }
+    if (new Set(calls.map(c => c.style)).size < 2) f.push('스타일이 하나뿐 — 검증된 A·C 두 스타일(CRAFT 6절)');
+    if (new Set(calls.map(c => c.lyrics)).size < 2) f.push('가사안이 하나뿐 — 2–3안(CRAFT 7절)');
+    return f; },
+  pick: C => { const p = M(C).pick, f = [];
+    if (!p?.first) return ['make.json pick 없음 — 두 분의 1·2위와 이유(song.mjs feedback으로 받은 말 그대로)'];
+    for (const k of ['clip', 'second', 'by', 'said', 'why']) if (!p[k]) f.push(`pick.${k} 없음`);
+    if (!p.draft?.file || !p.draft?.id) f.push('pick.draft {file, id} 없음 — 고른 곡의 가사안');
+    else if (!pickedDraft(C)) f.push(`pick.draft ${p.draft.file} 안 ${p.draft.id}를 못 찾음`);
+    return f; },
+  master: C => { const m = M(C), f = [], S = C.S;
+    if (!m.pick?.clip) return ['pick 먼저'];
+    if (S.clip !== m.pick.clip) f.push(`song.json clip ${S.clip || '없음'} ≠ 고른 곡 ${m.pick.clip}`);
+    if (!S.audio || !existsSync(join(MOTION, '..', S.audio))) f.push('song.json audio 파일 없음 — 공식 다운로드(WAV 권장)로 받아 sound/theme/audio/에');
+    if (!m.master?.download) f.push('make.json master.download 없음 — 공식 다운로드 기록(언제·형식·관리자 OK, CRAFT 7절)');
+    if (!(J(C.path('theme-song.json'))?.sections || []).length) f.push('theme-song.json sections 없음 — Suno audio-analysis·lyrics-alignment로 구간');
+    const d = pickedDraft(C), hook = d?.sections.find(s => s.kind === 'chorus')?.lines[0]?.replace(/[,.!?]+$/, '');
+    if (!S.title) f.push('song.json title 없음 — 후렴 첫 줄(CRAFT 9절)');
+    else if (hook && S.title !== hook && !S.title_reason) f.push(`제목 「${S.title}」 ≠ 후렴 첫 줄 「${hook}」 — 다르게 갈 이유가 있으면 song.json title_reason`);
+    return f; },
   lyrics: C => { const f = [];
     if (!C.timing) f.push('mv-lyrics.json 없음 — node motion/films/song/lyrics.mjs {film}');
     if (!C.lyrics) f.push('lyrics.json 없음');
@@ -46,7 +103,9 @@ export const GATES = {
     for (const k of vids(C)) { if (!Y[k]) f.push(`youtube.json ${k} 없음`); else if (/올린 뒤 채워짐/.test(Y[k].description) && rec(C, 'single')?.id) f.push(`${k} 설명에 빈 링크 — sheet.mjs 다시`); }
     if (mt(C.path('youtube.json')) < Math.max(mt(C.path('song.json')), ...readdirSync(C.path('i18n')).map(x => mt(C.path('i18n/' + x))), mt(join(MOTION, 'youtube/uploaded.json')) - 1)) f.push('youtube.json이 song.json·번역·uploaded.json보다 오래됨 — sheet.mjs 다시');
     return f; },
-  upload: C => ['single', 'loop60'].filter(k => !rec(C, k)?.id).map(k => `${k} 안 올림 — 스튜디오 studio-upload.js (entry = youtube.json ${k}), 비공개`),
+  upload: C => ['single', 'loop60'].filter(k => !rec(C, k)?.id).map(k => `${k} 안 올림 — 스튜디오 studio-upload.js (entry = youtube.json ${k}), 비공개`)
+    // AI-made music must carry YouTube's altered/synthetic label (policy 14328491; 2026-12-10 research, CRAFT.md 10절) — studio-upload.js ai:true sets it
+    .concat(vids(C).filter(k => rec(C, k)?.id && rec(C, k).ai !== true).map(k => `${k}: AI 표시('변경·합성 콘텐츠' 예) 없음 — 올릴 때 studio-upload.js ai:true, 이미 올린 것은 관리자 OK 뒤 바꾸고 uploaded.json ai:true`)),
   publish: C => { const f = ['single', 'loop60'].filter(k => rec(C, k)?.status !== 'public').map(k => `${k} 공개 아님 (${rec(C, k)?.status || '없음'})`);
     if (!C.S.playlist) f.push('재생목록 없음 — yt-api.mjs playlist-new / playlist-add (이름은 관리자가: 「주제곡 모아 보기」)'); return f; },
   links: C => { const f = [];
@@ -77,15 +136,21 @@ export const GATES = {
 };
 
 export const STAGES = [
-  { id: 'lyrics', n: 1, name: '가사 시각·줄 id', run: [['node', 'motion/films/song/lyrics.mjs', '{film}']] },
-  { id: 'edit', n: 2, name: '장면 편집표·쇼츠 고르기', approve: null },
-  { id: 'render', n: 3, name: '글자 없는 화면(가로·세로)', run: [['node', 'motion/films/song/render.mjs', '{film}', 'h'], ['node', 'motion/films/song/render.mjs', '{film}', 'v']] },
-  { id: 'build', n: 4, name: '한 번·1시간·쇼츠 만들기', run: [['node', 'motion/films/song/build.mjs', '{film}', 'single'], ['node', 'motion/films/song/build.mjs', '{film}', 'loop'], ['node', 'motion/films/song/build.mjs', '{film}', 'shorts']] },
-  { id: 'thumbs', n: 5, name: '썸네일·세로 표지', run: [['py', 'motion/films/song/thumbs.py', '{film}']] },
-  { id: 'sheet', n: 6, name: '올릴 글(서로 가리키는 링크)', run: [['node', 'motion/films/song/sheet.mjs', '{film}']] },
-  { id: 'upload', n: 7, name: '비공개 올리기 → 일부 공개로 관리자 확인', approve: '관리자가 일부 공개로 보고 OK' },
-  { id: 'publish', n: 8, name: '공개 + 재생목록', approve: '관리자가 공개 OK (주일 KST 아님)' },
-  { id: 'links', n: 9, name: '서로 가리키기(설명·고정 댓글·최종 화면·관련 동영상)' },
-  { id: 'shorts', n: 10, name: '쇼츠 하루 하나 예약(유튜브·인스타·스레드)' },
-  { id: 'captions', n: 11, name: '27개 언어 가사 자막 + 번역 제목·설명', run: [['node', 'motion/films/song/captions.mjs', '{film}'], ['node', 'motion/films/song/sheet.mjs', '{film}']] },
+  { id: 'brief', n: 1, name: '곡 설계서(마음 한 줄·대비·사건·훅·기준곡)', approve: '관리자가 방향 OK' },
+  { id: 'draft', n: 2, name: '가사 2–3안', run: [['node', 'motion/films/song/lyric-stats.mjs', '{film}']] },
+  { id: 'vet', n: 3, name: '세 검토(관점·작사가·듣는 사람) → 고친 판' },
+  { id: 'sketch', n: 4, name: '가사안 × 스타일 2개 생성(Suno Pro)', approve: '관리자가 비용 OK (Suno 크레딧)' },
+  { id: 'pick', n: 5, name: '두 분이 듣고 1·2위와 이유' },
+  { id: 'master', n: 6, name: '고른 곡 받기·구간·제목(= 후렴 첫 줄)', approve: '관리자가 다운로드 OK' },
+  { id: 'lyrics', n: 7, name: '가사 시각·줄 id', run: [['node', 'motion/films/song/lyrics.mjs', '{film}']] },
+  { id: 'edit', n: 8, name: '장면 편집표·쇼츠 고르기', approve: null },
+  { id: 'render', n: 9, name: '글자 없는 화면(가로·세로)', run: [['node', 'motion/films/song/render.mjs', '{film}', 'h'], ['node', 'motion/films/song/render.mjs', '{film}', 'v']] },
+  { id: 'build', n: 10, name: '한 번·1시간·쇼츠 만들기', run: [['node', 'motion/films/song/build.mjs', '{film}', 'single'], ['node', 'motion/films/song/build.mjs', '{film}', 'loop'], ['node', 'motion/films/song/build.mjs', '{film}', 'shorts']] },
+  { id: 'thumbs', n: 11, name: '썸네일·세로 표지', run: [['py', 'motion/films/song/thumbs.py', '{film}']] },
+  { id: 'sheet', n: 12, name: '올릴 글(서로 가리키는 링크)', run: [['node', 'motion/films/song/sheet.mjs', '{film}']] },
+  { id: 'upload', n: 13, name: '비공개 올리기(AI 표시) → 일부 공개로 관리자 확인', approve: '관리자가 일부 공개로 보고 OK' },
+  { id: 'publish', n: 14, name: '공개 + 재생목록', approve: '관리자가 공개 OK (주일 KST 아님)' },
+  { id: 'links', n: 15, name: '서로 가리키기(설명·고정 댓글·최종 화면·관련 동영상)' },
+  { id: 'shorts', n: 16, name: '쇼츠 하루 하나 예약(유튜브·인스타·스레드)' },
+  { id: 'captions', n: 17, name: '27개 언어 가사 자막 + 번역 제목·설명', run: [['node', 'motion/films/song/captions.mjs', '{film}'], ['node', 'motion/films/song/sheet.mjs', '{film}']] },
 ];

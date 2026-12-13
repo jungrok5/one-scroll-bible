@@ -7,7 +7,8 @@
 //   node motion/films/sfx-cues.mjs pick <film> [id=a|b …]  → sound/audio/<id>.mp3 from sound/takes-sfx/<id>-a|b.mp3: the take that is
 //        not near-silent, starts sooner, is less harsh above 5 kHz and peaks lower (sfx-plan.json picks{} records each choice with
 //        its numbers; id=a|b on the command line overrides — the owner's ear wins)
-//   node motion/films/sfx-cues.mjs build <film>     → cues.json sfx: every chosen action that has a sound
+//   node motion/films/sfx-cues.mjs build <film> [--accept] [--drop id,…]  → cues.json sfx: every chosen action that has a sound, plus the
+//        hand cues already there (GF-*, remap copies); lists every change against the old cues.json and stops on a loss / big move until --accept
 // sfx-plan.json  { target: { spot: LUFS, soft: LUFS }, rotate: { gold: [file…], cut: [file…], … }, items: [ { t, len, kind, what, p,
 //   sound: { file | new: { id, prompt, dur } , off?, len?, soft?, db?, lp?, lead? } | { mute: "why" } } ] } — a kind listed in rotate gets its files
 //   ("path" or { file, lp, … }) in turn
@@ -112,13 +113,18 @@ if (cmd === 'build') {
   // the picture moved (word-sync.mjs turned caption pieces and gold words on the voice, a scene was retimed): each item follows its own
   // action — same kind and words in actions.json at a new time — when that match is unique, within 8 s, and nothing of its kind stands at the
   // old time. Items that match nothing are listed (stale: re-run select, or move them by hand)
-  { const AF = join(S, 'actions.json');
-    if (existsSync(AF)) { const A = json(AF).actions || [], key = (k, w) => `${k}|${w.replace(/^P\w+ /, '')}`, by = new Map(), here = new Set(A.map(a => `${a.t}|${a.kind}`));
+  // STALE GUARD (「kingdom」 v8, 2026-12-14): actions.json is a reading of the picture at one moment. After time-insert.mjs moved everything
+  // past an inserted line (+1.9 s at 1011.7) the old actions.json still had the old times, and following it pulled ~30 effects back 1.9 s
+  // early — silently. Follow only an actions.json newer than script.json and film.html (else say so and keep the plan's times).
+  let planMoved = false;
+  { const AF = join(S, 'actions.json'), src = ['script.json', 'film.html'].map(f => join(HERE, film, f)).filter(existsSync), newest = Math.max(0, ...src.map(f => statSync(f).mtimeMs));
+    if (existsSync(AF) && statSync(AF).mtimeMs < newest) console.log('actions.json is older than script.json / film.html — the picture may have moved since: NOT following it (run actions.mjs first to follow the picture)');
+    else if (existsSync(AF)) { const A = json(AF).actions || [], key = (k, w) => `${k}|${w.replace(/^P\w+ /, '')}`, by = new Map(), here = new Set(A.map(a => `${a.t}|${a.kind}`));
       for (const a of A) { const k = key(a.kind, a.what); by.set(k, by.has(k) ? null : a); }
       const moved = [], lost = [];
       for (const x of P.items) { if (here.has(`${x.t}|${x.kind}`)) continue; const a = by.get(key(x.kind, x.what));
         if (a && Math.abs(a.t - x.t) <= 8) { moved.push(`${x.t}→${a.t}`); x.t = a.t; x.len = a.len; } else lost.push(`${x.t} ${x.kind} ${x.what.slice(0, 50)}`); }
-      if (moved.length) { P.items.sort((a, b) => a.t - b.t); writeFileSync(PF, JSON.stringify(P, null, 1) + '\n'); console.log(`followed the picture: ${moved.length} item(s) moved (${moved.slice(0, 12).join(' ')}${moved.length > 12 ? ' …' : ''})`); }
+      if (moved.length) { P.items.sort((a, b) => a.t - b.t); planMoved = true; console.log(`followed the picture: ${moved.length} item(s) moved (${moved.join(' ')})`); }
       if (lost.length) console.log(`${lost.length} item(s) match no action now — select again or move by hand:\n  ` + lost.join('\n  ')); } }
   const C = json(join(S, 'cues.json')), sfx = [], miss = [];
   // beds: sounds that no action asks for — low air under a hole in the music etc. (same shape as items, kept by select)
@@ -135,6 +141,27 @@ if (cmd === 'build') {
     sfx.push({ id: x.bed ? x.id : `X${String(i).padStart(3, '0')}`, ...(s.file ? { file: s.file } : { file: `motion/films/${film}/sound/audio/${s.new.id}.mp3` }),
       at: r2(Math.max(0, x.t - (s.lead ?? .05))), ...(s.off ? { off: s.off } : {}), len, fin: s.fin ?? .03, fout: s.fout ?? Math.min(.6, len / 3), db, ...(s.lp ? { lp: s.lp } : {}), what: x.what.slice(0, 80), ...(x.ko ? { ko: x.ko } : {}) }); });
   // the effects bus lives in the plan too (sfx-plan.json bus: { sfx_db, sfx_lp, … }), so theme-cues.mjs rewriting cues.json cannot lose it
+  // HAND CUES are kept (「kingdom」 v8, 2026-12-14): cues that no plan item makes — glass-foley.mjs GF-*, sound-edit remap copies (X021k,
+  // X216s …), anything laid by hand — were dropped by every rebuild (the #252 glass foley vanished from v8 unnoticed). A cue whose id is
+  // not X### and not a bed id is carried over as it is; --drop <id,id…> removes one on purpose.
+  const bedIds = new Set((P.beds || []).map(b => b.id)), di = rest.indexOf('--drop'), dropIds = new Set(di >= 0 ? rest[di + 1].split(',') : []);
+  const prev = C.sfx || [], hand = prev.filter(q => !/^X\d{3}$/.test(q.id) && !bedIds.has(q.id) && !dropIds.has(q.id) && !sfx.some(x => x.id === q.id));
+  if (hand.length) console.log(`kept ${hand.length} hand cue(s) no plan item makes: ${hand.map(q => `${q.id}@${q.at}`).join(' ')}`);
+  sfx.push(...hand); sfx.sort((a, b) => a.at - b.at);
+  // NOTHING SILENT: every cue lost, new, moved > 0.1 s, re-levelled > 1 dB or re-filed against the cues.json it replaces is listed. A loss,
+  // a move > 0.5 s or a level change > 3 dB stops the build until it is looked at: re-run with --accept and tell the owner what changed.
+  // pairs by content first (same file within 0.06 s — ids are item indexes and shift when an item is added), then by id
+  { const pair = new Map(), used = new Set();
+    for (const q of prev) { const n = sfx.find(x => !used.has(x) && x.file === q.file && Math.abs(x.at - q.at) < .06); if (n) { pair.set(q, n); used.add(n); } }
+    for (const q of prev) if (!pair.has(q)) { const n = sfx.find(x => !used.has(x) && x.id === q.id); if (n) { pair.set(q, n); used.add(n); } }
+    const rows = [], big = [];
+    for (const q of prev) { const n = pair.get(q); if (!n) { rows.push(`  LOST  ${q.id}@${q.at} ${q.file.split('/').pop()} ${q.ko || q.what || ''}`.slice(0, 160)); big.push(q.id); continue; }
+      const d = []; if (Math.abs(n.at - q.at) > .1) d.push(`at ${q.at}→${n.at}`); if (Math.abs(n.db - q.db) > 1) d.push(`db ${q.db}→${n.db}`); if (n.file !== q.file) d.push(`file ${q.file.split('/').pop()}→${n.file.split('/').pop()}`);
+      if (d.length) { rows.push(`  CHG   ${q.id}${n.id !== q.id ? '→' + n.id : ''} ${d.join(' · ')} ${(n.ko || n.what || '').slice(0, 40)}`); if (Math.abs(n.at - q.at) > .5 || Math.abs(n.db - q.db) > 3 || n.file !== q.file) big.push(q.id); } }
+    for (const n of sfx) if (!used.has(n)) rows.push(`  NEW   ${n.id}@${n.at} ${n.file.split('/').pop()} ${(n.ko || n.what || '').slice(0, 40)}`);
+    if (rows.length) console.log(`against the cues.json it replaces (${rows.length}):\n` + rows.join('\n'));
+    if (big.length && !rest.includes('--accept')) { console.log(`\n✗ not written: ${big.length} cue(s) lost, moved > 0.5 s, re-levelled > 3 dB or re-filed (${big.slice(0, 20).join(' ')}${big.length > 20 ? ' …' : ''}). Look at each; if every one is meant, re-run with --accept and tell the owner what changed.`); process.exit(1); } }
+  if (planMoved) writeFileSync(PF, JSON.stringify(P, null, 1) + '\n');
   C.sfx = sfx; if (P.bus) C.bus = { ...C.bus, ...P.bus }; writeFileSync(join(S, 'cues.json'), JSON.stringify(C, null, 1) + '\n');
   console.log(`→ cues.json sfx: ${sfx.length} (${(sfx.length / (C.dur / 60)).toFixed(1)}/min)${miss.length ? ` · missing files: ${[...new Set(miss)].join(' ')}` : ''}`);
 }

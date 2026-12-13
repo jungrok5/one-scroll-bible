@@ -121,7 +121,7 @@
      "prompt": "Two tired fishermen hauling an empty wet net hand over hand over the wooden rail of a small boat: wet rope sliding through hands, water streaming and dripping from the mesh back into a calm lake, slow and heavy, close and clearly audible"
     }
    },
-   "fit": 1.6
+   "fit": 1.5
   },
   {
    "t": 94.9,
@@ -184,10 +184,10 @@
     },
     "fout": 4
    },
-   "fit": 0.9
+   "fit": 0.6
   },
   {
-   "t": 108.75,
+   "t": 108.99,
    "len": 1.3,
    "kind": "act",
    "p": "m",
@@ -239,7 +239,7 @@
      "prompt": "Several men in sandals walking away up a pebbly lakeshore beach, footsteps on wet sand and small gravel slowly receding, small waves breaking softly on the shore, morning, outdoors"
     }
    },
-   "fit": 5.4
+   "fit": 5.1
   },
   {
    "t": 140.3,
@@ -281,13 +281,7 @@
    "what": "glass-shatter3: the panes hit the stone floor and break again: the first at once, the bulk over the next seconds",
    "ko": "유리 조각들이 돌바닥에 떨어져 깨짐",
    "sound": {
-    "new": {
-     "id": "R25",
-     "dur": 5,
-     "prompt": "Large panes of stained glass falling from a tall window and shattering on a stone church floor, one long heavy cascade of breaking glass, the first crash then many shards scattering and settling, reverberant stone nave",
-     "model": "eleven_text_to_sound_v3"
-    },
-    "off": 0.3
+    "mute": "#252 — replaced by the glass foley GF-fall (hand cue from glass-foley.mjs); v7 had no cue here"
    },
    "note": "#215 관리자 \"유리깨지는 소리가 좀 나고\" — 떨어져 깨지는 3–4초가 소리 없었음",
    "fit": 5.5
@@ -319,13 +313,7 @@
    "what": "glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame, from the sun pane outward",
    "ko": "깨진 유리가 되감기듯 창으로 돌아감",
    "sound": {
-    "new": {
-     "id": "R26",
-     "dur": 12,
-     "prompt": "A shattered glass window played in reverse: scattered shards sliding and lifting off a stone floor, gathering back together in a slow rising reverse swell of glass, ending as one whole pane with a soft bright glass chime, reverberant stone nave",
-     "model": "eleven_text_to_sound_v3"
-    },
-    "off": 0
+    "mute": "#252 — replaced by the glass foley GF-homeA (hand cue from glass-foley.mjs); v7 had no cue here"
    },
    "note": "#215 관리자 \"뒤돌릴땐 되감기느낌\" — 되감기 15초가 소리 없었음",
    "alt_B": {
@@ -629,8 +617,8 @@
    "fit": 7.8
   },
   {
-   "t": 289.96,
-   "len": 0.45,
+   "t": 290.32,
+   "len": 0.42,
    "kind": "act",
    "p": "n",
    "what": "crowd-evening3d: he reaches the top and stops",
@@ -652,8 +640,8 @@
    "fit": 11.2
   },
   {
-   "t": 292.49,
-   "len": 1.64,
+   "t": 292.67,
+   "len": 1.52,
    "kind": "line",
    "p": "m",
    "what": "mountain-dore: the crossing lines are cut into the deep shadows (finer, quicker strokes)",
@@ -955,7 +943,7 @@
      "prompt": "A leather shadow-puppet hand moving down onto a stretched cloth screen and lifting off it again: a soft leather creak and a light papery touch on cloth, close and quiet"
     }
    },
-   "fit": 9.5
+   "fit": 9.1
   },
   {
    "t": 402.49,
@@ -984,7 +972,7 @@
      "was": "N08"
     }
    },
-   "fit": 11.8,
+   "fit": 9,
    "why": "#232 (관리자 2026-12-11 「씨를 손끝으로 누르는 소리 거슬려」): the press sound sat on the fingertip's lift (u .25) — now on its landing (u .5), softer (fit 12 → 9)"
   },
   {
@@ -1058,7 +1046,7 @@
      "prompt": "A painted cloth screen falling away to open sunlit air: a soft fabric slide, then a warm airy opening with faint birds far off"
     }
    },
-   "fit": 8.9
+   "fit": 7.6
   },
   {
    "t": 412.8,
@@ -1477,7 +1465,7 @@
      "prompt": "At night four men walking away down a packed-earth street in sandals, still muttering to each other in low unintelligible voices, footsteps and voices fading into the distance, crickets"
     }
    },
-   "fit": -5.7
+   "fit": -8
   },
   {
    "t": 502.1,
@@ -1688,7 +1676,7 @@
      "prompt": "A man bowing his head on a windy hillside above a city: a soft cloak rustle stirred by the breeze, quiet"
     }
    },
-   "fit": 5.1
+   "fit": 5
   },
   {
    "t": 551.28,
@@ -1716,19 +1704,6 @@
    }
   },
   {
-   "t": 562,
-   "len": 2.05,
-   "kind": "act",
-   "p": "m",
-   "what": "JER jerusalem-weep3d: a bank of smoke rolls in from the left over the burning city",
-   "sound": {
-    "file": "motion/pilot/audio/exile__s9.mp3",
-    "len": 2.8,
-    "soft": 1
-   },
-   "fit": -0.1
-  },
-  {
    "t": 563.46,
    "len": 1.15,
    "kind": "gold",
@@ -1742,7 +1717,20 @@
    }
   },
   {
-   "t": 564.05,
+   "t": 566,
+   "len": 2.05,
+   "kind": "act",
+   "p": "m",
+   "what": "JER jerusalem-weep3d: a bank of smoke rolls in from the left over the burning city",
+   "sound": {
+    "file": "motion/pilot/audio/exile__s9.mp3",
+    "len": 2.8,
+    "soft": 1
+   },
+   "fit": -0.1
+  },
+  {
+   "t": 568.05,
    "len": 0,
    "kind": "cut",
    "p": "n",
@@ -2079,7 +2067,7 @@
    },
    "ko": "벽에 기대 무릎 꿇음 — 옷이 돌에 쓸림",
    "note": "#213 N17 → R16 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
-   "fit": 6.1
+   "fit": -8
   },
   {
    "t": 682.1,
@@ -2094,7 +2082,7 @@
      "prompt": "A grown man weeping into his sleeve in a dark alley: one muffled broken sob with a catch of breath, restrained, never wailing, close and quiet"
     }
    },
-   "fit": -3.9
+   "fit": -8
   },
   {
    "t": 685.3,
@@ -2366,7 +2354,7 @@
    "fit": -0.9
   },
   {
-   "t": 803.06,
+   "t": 802.8,
    "len": 0.23,
    "kind": "line",
    "p": "m",
@@ -2375,7 +2363,8 @@
     "file": "motion/pilot/audio/opening__s8.mp3",
     "len": 0.9
    },
-   "fit": -8
+   "fit": 8,
+   "note_280": "#280: the pen draws the plan 0.27 s sooner (veil-temple beats) — the red line's scratch follows it; v7 level kept"
   },
   {
    "t": 806.54,
@@ -2551,7 +2540,7 @@
    "sound": {
     "file": "motion/films/kingdom/sound/audio/K278.mp3"
    },
-   "fit": -3,
+   "fit": 4.9,
    "ko": "배 기욺 — 선체 삐걱 + 물 철썩"
   },
   {
@@ -2599,7 +2588,7 @@
      "prompt": "A small wooden fishing boat lurching in a swell: a hard water slap against the bow and a burst of spray, a hull creak, outdoors"
     }
    },
-   "fit": 7.6,
+   "fit": 4.1,
    "ko": "출렁 2 — 같은 소리"
   },
   {
@@ -2655,7 +2644,7 @@
      "prompt": "A man wading fast through knee-deep lake water toward the shore, a big splash at every stride, breathing hard, eager, outdoors at dawn"
     }
    },
-   "fit": 4
+   "fit": 3.6
   },
   {
    "t": 937.2,
@@ -2738,7 +2727,7 @@
    }
   },
   {
-   "t": 1019.9,
+   "t": 1021.8,
    "len": 0,
    "kind": "cut",
    "p": "m",
@@ -2753,7 +2742,7 @@
    "ko": "장면 전환 휙"
   },
   {
-   "t": 1024.5,
+   "t": 1026.4,
    "len": 2.01,
    "kind": "act",
    "p": "m",
@@ -2767,7 +2756,7 @@
    }
   },
   {
-   "t": 1028.96,
+   "t": 1030.86,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -2780,7 +2769,7 @@
    }
   },
   {
-   "t": 1031.55,
+   "t": 1033.45,
    "len": 1.42,
    "kind": "act",
    "p": "n",
@@ -2794,7 +2783,7 @@
    }
   },
   {
-   "t": 1035.38,
+   "t": 1037.28,
    "len": 1.31,
    "kind": "act",
    "p": "m",
@@ -2809,7 +2798,7 @@
    "fit": 1.5
   },
   {
-   "t": 1042.05,
+   "t": 1043.95,
    "len": 0.8,
    "kind": "act",
    "p": "m",
@@ -2828,7 +2817,7 @@
    "fit": 10.2
   },
   {
-   "t": 1045,
+   "t": 1046.9,
    "len": 1.1,
    "kind": "act",
    "p": "n",
@@ -2847,7 +2836,7 @@
    "fit": 4.1
   },
   {
-   "t": 1050.91,
+   "t": 1052.81,
    "len": 2.49,
    "kind": "act",
    "p": "m",
@@ -2862,7 +2851,7 @@
    "fit": 4.1
   },
   {
-   "t": 1055.15,
+   "t": 1057.05,
    "len": 2.22,
    "kind": "line",
    "p": "m",
@@ -2877,7 +2866,7 @@
    "fit": 9.5
   },
   {
-   "t": 1056.4,
+   "t": 1058.3,
    "len": 0.7,
    "kind": "gold",
    "p": "m",
@@ -2890,7 +2879,7 @@
    }
   },
   {
-   "t": 1059.77,
+   "t": 1061.67,
    "len": 0,
    "kind": "cut",
    "p": "m",
@@ -2905,7 +2894,7 @@
    "fit": -4.8
   },
   {
-   "t": 1062.2,
+   "t": 1064.1,
    "len": 0,
    "kind": "cut",
    "p": "n",
@@ -2920,7 +2909,7 @@
    "ko": "장면 전환 휙"
   },
   {
-   "t": 1063.89,
+   "t": 1065.79,
    "len": 1.1,
    "kind": "act",
    "p": "m",
@@ -2931,7 +2920,7 @@
    "fit": 10
   },
   {
-   "t": 1066.19,
+   "t": 1068.09,
    "len": 1.8,
    "kind": "act",
    "p": "n",
@@ -2942,7 +2931,7 @@
    "fit": 4.7
   },
   {
-   "t": 1068.29,
+   "t": 1070.19,
    "len": 1.4,
    "kind": "act",
    "p": "m",
@@ -2953,7 +2942,7 @@
    "fit": 4.4
   },
   {
-   "t": 1085.3,
+   "t": 1073.1,
    "len": 0,
    "kind": "cut",
    "p": "n",
@@ -2964,11 +2953,11 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3.1,
+   "fit": 1.3,
    "ko": "장면 전환 휙"
   },
   {
-   "t": 1089.11,
+   "t": 1091.01,
    "len": 0.99,
    "kind": "act",
    "p": "m",
@@ -2976,10 +2965,10 @@
    "sound": {
     "file": "motion/films/kingdom/sound/audio/K317.mp3"
    },
-   "fit": 8.7
+   "fit": 8.9
   },
   {
-   "t": 1092.8,
+   "t": 1094.7,
    "len": 1.4,
    "kind": "act",
    "p": "n",
@@ -2998,7 +2987,7 @@
    "fit": 12
   },
   {
-   "t": 1095.8,
+   "t": 1097.7,
    "len": 0.5,
    "kind": "act",
    "p": "m",
@@ -3011,7 +3000,7 @@
    "fit": 11.5
   },
   {
-   "t": 1100.3,
+   "t": 1102.2,
    "len": 4.9,
    "kind": "line",
    "p": "m",
@@ -3034,11 +3023,10 @@
     "len": 1.4,
     "soft": 1
    },
-   "ko": "장면 전환 휙",
-   "fit": 1.2
+   "ko": "장면 전환 휙"
   },
   {
-   "t": 1109.1,
+   "t": 1111,
    "len": 0.9,
    "kind": "line",
    "p": "m",
@@ -3050,7 +3038,7 @@
    "fit": 12
   },
   {
-   "t": 1116.2,
+   "t": 1118.3,
    "len": 0,
    "kind": "cut",
    "p": "m",
@@ -3065,7 +3053,7 @@
    "ko": "장면 전환 휙"
   },
   {
-   "t": 1116.65,
+   "t": 1118.55,
    "len": 2.3,
    "kind": "act",
    "p": "n",
@@ -3082,10 +3070,10 @@
    },
    "ko": "빵 건넴 — 손에 빵 스침",
    "note": "#213 H03 → R18 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
-   "fit": 11.8
+   "fit": 10
   },
   {
-   "t": 1119.1,
+   "t": 1121,
    "len": 0.75,
    "kind": "act",
    "p": "m",
@@ -3104,7 +3092,18 @@
    "fit": 3.5
   },
   {
-   "t": 1121.5,
+   "t": 1123,
+   "len": 4.5,
+   "kind": "line",
+   "p": "m",
+   "what": "illum-world: gold leaf is laid along the frame round the miniature: a bright head runs round the band",
+   "sound": {
+    "mute": "not in v7 — dropped from cues.json by the #248–#250 re-cut (1496bea8) while the plan kept it; v7 never played it"
+   },
+   "fit": 12
+  },
+  {
+   "t": 1123.4,
    "len": 1.6,
    "kind": "act",
    "p": "n",
@@ -3116,22 +3115,10 @@
      "prompt": "An old wooden door swinging slowly open on iron hinges: a long soft creak, no slam, quiet night"
     }
    },
-   "fit": 3.3
+   "fit": 4.1
   },
   {
-   "t": 1123,
-   "len": 4.5,
-   "kind": "line",
-   "p": "m",
-   "what": "illum-world: gold leaf is laid along the frame round the miniature: a bright head runs round the band",
-   "sound": {
-    "file": "motion/pilot/audio/kingdom__s2.mp3",
-    "len": 3
-   },
-   "fit": 12
-  },
-  {
-   "t": 1124.5,
+   "t": 1126.4,
    "len": 0,
    "kind": "cut",
    "p": "m",
@@ -3142,11 +3129,11 @@
     "len": 1.4,
     "soft": 1
    },
-   "fit": 3.9,
+   "fit": 4,
    "ko": "장면 전환 휙"
   },
   {
-   "t": 1128.2,
+   "t": 1130.1,
    "len": 2.4,
    "kind": "act",
    "p": "n",
@@ -3159,10 +3146,10 @@
      "was": "E05"
     }
    },
-   "fit": -1.5
+   "fit": -6.5
   },
   {
-   "t": 1129.34,
+   "t": 1131.24,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -3175,7 +3162,7 @@
    }
   },
   {
-   "t": 1136.4,
+   "t": 1138.65,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -3188,8 +3175,8 @@
    }
   },
   {
-   "t": 1139.35,
-   "len": 1.89,
+   "t": 1140.98,
+   "len": 1.61,
    "kind": "light",
    "p": "n",
    "what": "illum-world: a glint sweeps every gold surface at once (burnished gold leaf: the sky, the band, the stars, the ivy)",
@@ -3202,7 +3189,7 @@
    "fit": 12
   },
   {
-   "t": 1149.7,
+   "t": 1148.97,
    "len": 0,
    "kind": "cut",
    "p": "n",
@@ -3214,7 +3201,7 @@
     "soft": 1
    },
    "ko": "장면 전환 휙",
-   "fit": 3.2
+   "fit": -1.8
   },
   {
    "t": 1176.36,
@@ -3228,8 +3215,8 @@
    "fit": 12
   },
   {
-   "t": 1178.68,
-   "len": 2.05,
+   "t": 1181.38,
+   "len": 1.68,
    "kind": "light",
    "p": "m",
    "what": "gold-world3d: a near village lights its lamps, window after window",
@@ -3239,8 +3226,8 @@
    "fit": 8.4
   },
   {
-   "t": 1187.14,
-   "len": 1.09,
+   "t": 1189.84,
+   "len": 1.3,
    "kind": "light",
    "p": "m",
    "what": "gold-world3d: the window we go to lights (\"사람의 삶에\")",
@@ -3250,7 +3237,7 @@
    "fit": 6.6
   },
   {
-   "t": 1213.62,
+   "t": 1215.52,
    "len": 1.1,
    "kind": "gold",
    "p": "m",
@@ -3271,7 +3258,7 @@
    "fit": -4
   },
   {
-   "t": 1224.6,
+   "t": 1226.5,
    "len": 1,
    "kind": "line",
    "p": "m",
@@ -6871,7 +6858,7 @@
     "soft": 1,
     "db": -21.7
    },
-   "fit": 6.3
+   "fit": -8
   },
   {
    "id": "P01",
@@ -6987,7 +6974,7 @@
     "lead": 0,
     "soft": 1
    },
-   "fit": -8
+   "fit": -6
   },
   {
    "id": "B10",

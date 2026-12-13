@@ -4621,6 +4621,15 @@
    "applied": "툭 = 마을 불빛에 붙은 소리(messiah E4) 2곳 — 뺌(빛에는 소리 대신 공기·음악)",
    "applied_at": "2026-12-13 23:38 KST",
    "answered_by": 8
+  },
+  {
+   "at": "2026-12-14 07:33 KST",
+   "who": "관리자",
+   "said": "2분41초부터 나오는 스탠드글라스 깨지고 합치는 소리더 수정한건가?? / 또 의도하지 않게 수정한곳 싹 찾아. 수정해놓고 왜 말도안하 또 어디야",
+   "status": "applied",
+   "round": 8,
+   "applied": "v7(3b31c530) 대비 의도 외 변경 전수 조사(소리·원고·음악·그림 스틸 69곳) → 효과음 v7로 복원 + #258–#289 고침만 다시 얹음(sfx-restore.mjs, rounds/fb258/sound-restore.json) · sfx-cues build: 손 큐 유지·낡은 actions.json 안 따라감·이전 대비 변경 목록+큰 변경은 --accept 없이는 안 씀 · 규칙 nothing-changed-silently · 재믹스 h/v",
+   "applied_at": "2026-12-14 07:45 KST"
   }
  ],
  "process_changes": [

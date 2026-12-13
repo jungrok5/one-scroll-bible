@@ -91,10 +91,14 @@ if (cmd === 'pick') {
     for (const [t, x] of [['a', a], ['b', b]]) if (x && clap[keyOf(id, t)]) x.clap = clap[keyOf(id, t)];
     if (!force[id] && P.picks[id]?.why !== 'owner' && [a, b].filter(Boolean).every(x => x.clap?.suspect)) console.log(`  ${id}: REMAKE — every take sounds more like "${a.clap.wrong}" than its prompt (sfx-clap.py)`);
     // the owner's ear wins and stays won: a take the owner chose earlier is kept on later runs (before 2026-12-09 a plain re-run re-measured it away)
-    const k = force[id] || (P.picks[id]?.why === 'owner' ? P.picks[id].take : null) || (!b || score(a, id) <= score(b, id) ? 'a' : 'b');
+    // a take chosen outside pick (copied by hand after the owner listened — R27 b, #220 「2번이 좋네」) has no picks record: keep the file that
+    // is already there when it is one of the takes byte for byte (2026-12-13: a plain re-run measured R27 back to a)
+    const same = (x, y) => existsSync(x) && existsSync(y) && readFileSync(x).equals(readFileSync(y));
+    const kept = !force[id] && !P.picks[id] ? ['a', 'b'].find(t => same(join(A, id + '.mp3'), join(T, `${id}-${t}.mp3`))) : null;
+    const k = force[id] || (P.picks[id]?.why === 'owner' ? P.picks[id].take : null) || kept || (!b || score(a, id) <= score(b, id) ? 'a' : 'b');
     if (!force[id] && asked(id) && fault(k === 'a' ? a : b, id)) console.log(`  ${id}: REMAKE — every take ${(k === 'a' ? a : b).ratchet ? 'ticks like a reel (딸깍 반복)' : 'repeats one hit evenly'}; rewrite the prompt (one sound, its transient, enough seconds) and generate under a new id`);
     copyFileSync(join(T, `${id}-${k}.mp3`), join(A, id + '.mp3'));
-    P.picks[id] = { take: k, why: force[id] || P.picks[id]?.why === 'owner' && P.picks[id].take === k ? 'owner' : 'measured', a, ...(b ? { b } : {}) };
+    P.picks[id] = { take: k, why: force[id] || P.picks[id]?.why === 'owner' && P.picks[id].take === k || kept === k ? 'owner' : 'measured', a, ...(b ? { b } : {}) };
     console.log(id, k, 'a', JSON.stringify(a), b ? 'b ' + JSON.stringify(b) : ''); }
   writeFileSync(PF, JSON.stringify(P, null, 1) + '\n'); process.exit(0);
 }

@@ -157,7 +157,7 @@ export function pose(g, P = {}) {
     U.legs.forEach((L, i) => { const f = F[i], hip = V(L.sd * .095 * s, U.hipY + bob - .04 * s, .02 * s);
       const ank = V(L.sd * .1 * s + (f.x || 0), U.ank + (f.lift || 0), -f.u);
       const [E, A] = ik2(hip, ank, U.lt, U.ls, V(0, 0, -1));   // knee forward
-      boneTo(L.thigh, hip, E); boneTo(L.shin, E, A);
+      boneTo(L.thigh, hip, E); boneTo(L.shin, E, A); L.E = E; L.A = A;
       L.foot.position.set(A.x, Math.max(.035 * s, A.y - .04 * s), A.z - .06 * s); L.foot.rotation.x = (f.pitch || 0); L.u = f.u; });
     // the hem follows the legs: forward of the body it reaches with the front leg, behind with the back leg; a little lift
     const pos = U.skirt.geometry.attributes.position, B0 = U.skirtBase, top = .99 * s, uf = Math.max(F[0].u, F[1].u, 0), ub = Math.min(F[0].u, F[1].u, 0);
@@ -166,6 +166,28 @@ export function pose(g, P = {}) {
       const reach = (front > 0 ? uf * front : -ub * front) * .55 + lu * .35;
       const lift = Math.max(F[0].lift || 0, F[1].lift || 0) * k * .25;
       pos.setXYZ(i, x * (1 + .1 * k * Math.abs(uf - ub) / (.5 * s)), y + bob * (1 - k) + lift * (front > 0 ? 1 : .3), z - reach * k + (P.lean || 0) * -.2 * (1 - k) * s); }
+    // SEATED (P.seated 0..1; rockSit() sets 1) — 「kingdom」 #271 (owner 2026-12-13, 8:00 Zacchaeus' table: "탁자 아래 예수님 다리랑 무릎이 옷을
+    // 뚫고 나온 것 같다 … 근본적으로 수정"): the standing bell was only squashed down onto the seat while the thigh and shin capsules came
+    // out of it (and #253's tube over the shins read as a block of a knee and shin). Now the robe itself takes the seated shape:
+    // every ring of the skirt runs from the waist over the lap to the knees and then falls to the floor in front of the shins
+    // (front), down over the seat's back edge to the floor (back), an ellipse round the seat between them (sides); the thighs and,
+    // when the robe reaches the floor, the shins are hidden inside it — only the feet show under the front hem.
+    const seat = clamp(P.seated || 0);
+    if (!U.skirtMinY) { let m = 9; for (let i = 1; i < B0.length; i += 3) m = Math.min(m, B0[i]); U.skirtMinY = m; }
+    const long = (top - U.skirtMinY) / (top - .03 * s) > .9;   // a full-length robe (a tunic to the knee leaves the shins bare)
+    U.legs.forEach(L => { L.thigh.visible = seat < .5; L.shin.visible = seat < .5 || !long; });
+    if (seat > 0) {
+      const [L0, L1] = U.legs, kn = L0.E.clone().add(L1.E).multiplyScalar(.5), kz = Math.min(L0.E.z, L1.E.z), ty = top + bob, hipJ = U.hipY + bob - .04 * s;
+      const rW = .2 * s, half = Math.max(Math.abs(L0.E.x), Math.abs(L1.E.x)) + .1 * s;
+      const F = [[ty, -rW], [kn.y + .085 * s, kz - .05 * s], [.02 * s, kz - .08 * s]], Bk = [[ty, rW], [hipJ - .02 * s, .25 * s], [.02 * s, .3 * s]];
+      const along = (Pp, u) => { const d1 = Math.hypot(Pp[1][0] - Pp[0][0], Pp[1][1] - Pp[0][1]), d2 = Math.hypot(Pp[2][0] - Pp[1][0], Pp[2][1] - Pp[1][1]), d = u * (d1 + d2);
+        if (d <= d1) { const q = d / d1; return [lerp(Pp[0][0], Pp[1][0], q), lerp(Pp[0][1], Pp[1][1], q)]; } const q = Math.min(1, (d - d1) / d2); return [lerp(Pp[1][0], Pp[2][0], q), lerp(Pp[1][1], Pp[2][1], q)]; };
+      for (let i = 0; i < pos.count; i++) { const x = B0[i * 3], y = B0[i * 3 + 1], z = B0[i * 3 + 2], r = Math.hypot(x, z) || 1e-6, cx = x / r, f = -z / r;
+        const k = clamp((top - y) / (top - .03 * s)), [fy, fz] = along(F, k), [by, bz] = along(Bk, k), w = (1 + f) / 2;
+        const wx = Math.max(r, lerp(r, half, Math.sin(Math.PI * Math.min(1, k * 1.6)))) * 1.04;   // over the knees the robe is as wide as the knees apart
+        const tx = cx * wx, ty2 = lerp(by, fy, w), tz = (fz + bz) / 2 + f * (fz - bz) / 2;
+        pos.setXYZ(i, lerp(pos.getX(i), tx, seat), lerp(pos.getY(i), ty2, seat), lerp(pos.getZ(i), tz, seat)); }
+    }
     pos.needsUpdate = true; U.skirt.geometry.computeVertexNormals();
   }
   // arms: a target per hand (IK), or a hanging arm swung by `swing`.
@@ -315,7 +337,7 @@ export function headwear(g, kind = 'cloth', { mat, dark } = {}) {
 // tucked back; the robe falls from the knees. seat = height of the rock's top (m). Hands rest on the knees unless P.hands says.
 export function rockSit(seat = .44, s = 1, { tuck = .08, lean = -.1 } = {}) {
   const hip = seat + .05, bob = hip - .86 * s;
-  return { bob, lean, feet: [{ u: .4 * s, lift: 0, x: -.02 * s }, { u: (.4 - tuck * 2) * s, lift: 0, x: .03 * s }] };
+  return { bob, lean, seated: 1, feet: [{ u: .4 * s, lift: 0, x: -.02 * s }, { u: (.4 - tuck * 2) * s, lift: 0, x: .03 * s }] };   // seated: the robe takes the seated shape in pose() (#271)
 }
 export const kneeHand = (g, sd, P) => { const U = g.userData, s = U.s; return V(sd * .11 * s, U.hipY + (P.bob || 0) + .06 * s, -.34 * s); };
 // a rock to sit on (or a stone in the grass): a squashed, lumpy icosahedron; its top is at height `top`

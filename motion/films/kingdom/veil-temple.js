@@ -41,13 +41,18 @@ export function beats(B) {
   const T = {};
   // pilot 2: the plan beat is shorter (1.75 s of pen, the page leaves faster) so the descent has ~7 s
   T.turn0 = B.N25e + .55; T.turn1 = T.turn0 + 1.2;           // "숨지시던 그때": the charcoal page turns
-  T.draw0 = B.N25e + .75; T.draw1 = B.N25e + 2.5;            // the pen draws the plan (the red veil line last)
-  T.move0 = B.N25e + 2.35;                                    // the plan stands up: the long move begins (2D → 3D join)
-  T.join0 = T.move0 - .1; T.join1 = T.move0 + .5;
-  T.rise0 = T.move0 + .25; T.rise1 = T.move0 + 2.7;           // ink lines rise into walls
-  T.dev0 = T.move0 + .9; T.dev1 = T.move0 + 3.6;              // colour develops outward from the sanctuary
+  // #280 (관리자 2026-12-13 13:23 "2D 도면이 3D가 될 때 자연스럽게 3D화되는 게 아니라 어색한 구간"): with Q14a only 2.8 s after N25e the
+  //   whole descent had 3.05 s — the plan tipped up and the lens fell from 120 m to the doors in ≈ 1.2 s, and the colour front swept
+  //   over the facade just as the lens reached it (paper-white wall → a lit stone rectangle popping in, 805.0–805.2). Now the pen is a
+  //   little quicker and the move starts .35 s sooner, it ends .9 s into the tear (still settling while the rod-top rips, in the slow
+  //   ramp) — ≈ 4 s instead of 3 — and the colour develops from the sanctuary while the lens is still high, done before it is near.
+  T.draw0 = B.N25e + .7; T.draw1 = B.N25e + 2.2;             // the pen draws the plan (the red veil line last)
+  T.move0 = B.N25e + 2.0;                                     // the plan stands up: the long move begins (2D → 3D join)
+  T.join0 = T.move0 - .1; T.join1 = T.move0 + .6;
+  T.rise0 = T.move0 + .2; T.rise1 = T.move0 + 2.4;            // ink lines rise into walls
+  T.dev0 = T.move0 + .45; T.dev1 = T.move0 + 2.9;             // colour develops outward from the sanctuary (seen from above)
   T.tear0 = B.Q14a + 2.25;                                    // the tear starts as "위로부터" is read
-  T.move1 = T.tear0 + .35;                                    // the camera comes to rest before the veil
+  T.move1 = T.tear0 + .9;                                     // the camera comes to rest before the veil (as the top rips)
   T.ramp = [T.tear0 + .3, T.tear0 + .8, T.tear0 + 3.5, T.tear0 + 4.3];   // speed ramp: 1× → 0.25× → 1×
   T.enter0 = B.N25f + .2; T.enter1 = B.N25f + 7.4;            // through the tear into the Most Holy Place
   T.out0 = B.N25g + .1; T.out1 = B.N25g + 8.2;                // drawing back out to the court (the move runs to N26)
@@ -647,7 +652,7 @@ export async function build(W, H) {
     if (x < a) return vmax * x * x / (2 * a); if (x > 1 - d) { const y = 1 - x; return 1 - vmax * y * y / (2 * d); } return vmax * (x - a / 2); };
   const sCam = new THREE.Matrix4();
   function placeMove(t) {
-    const e = trap((t - T.move0) / (T.move1 - T.move0), .3, .45), target = lerp(move.ld[0], move.ld[move.N], e);
+    const e = trap((t - T.move0) / (T.move1 - T.move0), .38, .45), target = lerp(move.ld[0], move.ld[move.N], e);
     let lo = 0, hi = move.N; while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (move.ld[mid] > target) lo = mid; else hi = mid; }
     const f = (move.ld[lo] - target) / Math.max(1e-9, move.ld[lo] - move.ld[hi]), p = move.pts[lo].clone().lerp(move.pts[hi], clamp(f)), s = (lo + f) / move.N;
     // look: straight down at first (the plan), then toward the sanctuary, finally the veil's upper half (so its top is in frame)

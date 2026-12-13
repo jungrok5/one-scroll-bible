@@ -931,9 +931,12 @@ export async function build(W, H, opt = {}) {
     for (let k = 0; k < 60; k++) { const yy = lerp(crest + 60 * SC, Hd, Math.pow(R0(), .6)), hw = hwAt(yy), xx = cl(yy) + (R0() - .5) * 1.8 * hw, r = (2 + R0() * 7) * SC * (.3 + yy / Hd); x.fillStyle = `rgba(0,0,0,${.25 + R0() * .3})`; x.beginPath(); x.ellipse(xx, yy, r * 1.4, r * .7, 0, 0, TAU); x.fill(); }
     x.restore();
     for (const E of [L, R]) C.vine(x, E.filter((_, i) => i % 2 === 0), 3 * SC, .28, sd++, '#000', .3);
-    // the three crosses, very small on the crest (the middle a little taller); their title board gets the red point after develop
-    const CR = [[X(500), 34], [X(560), 44], [X(618), 32]].map(([cx, h]) => { const base = crest + 24 * SC * Math.pow((cx - X(560)) / (Wd * .5), 2) * 3 + 2 * SC; return { x: cx, y: base, h: h * SC, a: h * .28 * SC }; });
-    for (const k of CR) { C.vine(x, [[k.x, k.y], [k.x, k.y - k.h]], 3.6 * SC, .95, sd++, '#000', 0); C.vine(x, [[k.x - k.a, k.y - k.h * .74], [k.x + k.a, k.y - k.h * .74]], 3 * SC, .95, sd++, '#000', 0); }
+    // the three crosses on the crest (the middle a little taller); their title board gets the red point after develop
+    // #278 (관리자 2026-12-13 "길 끝에 십자가 너무 작아서 안 보여"): 34/44/32 → 3× tall, strokes 2.5× and spread wider, with a paler
+    // band of sky lifted behind them — on a phone they read as three crosses at the road's end, still far and small against the hill
+    C.blob(x, X(560), crest - 85 * SC, 340 * SC, 85 * SC, .32, 0, C.smudgeW);
+    const CR = [[X(440), 100], [X(560), 132], [X(680), 96]].map(([cx, h]) => { const base = crest + 24 * SC * Math.pow((cx - X(560)) / (Wd * .5), 2) * 3 + 3 * SC; return { x: cx, y: base, h: h * SC, a: h * .3 * SC }; });
+    for (const k of CR) for (let pass = 0; pass < 2; pass++) { C.vine(x, [[k.x, k.y], [k.x, k.y - k.h]], 9 * SC, .97, sd++, '#000', 0); C.vine(x, [[k.x - k.a, k.y - k.h * .74], [k.x + k.a, k.y - k.h * .74]], 8.5 * SC, .97, sd++, '#000', 0); }   // two passes: one vine stroke left the middle crossbar broken
     // dry grass: tufts along both edges and in the near slopes, stems drawn per frame (they bend with the wind)
     const GR = [], gr = Pilot.rng(707);
     for (let i = 0; i < 170; i++) { const near = i < 110, yy = near ? lerp(Hd * .52, Hd * 1.02, Math.pow(gr(), .7)) : lerp(crest + 80 * SC, Hd * .55, gr()), sdx = gr() < .5 ? -1 : 1, hw = hwAt(yy);
@@ -970,7 +973,7 @@ export async function build(W, H, opt = {}) {
     const k = D.CR[1], p = C.toScr([k.x, k.y - k.h * .9]), r = Pilot.rng(41);
     C.setCam({ zm: 1, zc: [Wd / 2, Hd / 2], ox: 0, oy: 0 }); C.develop(ctx);
     // the one colour: the title board on the middle cross, a red point (far, never close)
-    C.pastel(ctx, [{ pts: C.pastelPath([p[0] - 3.5 * SC * zm, p[1]], [p[0] + 3.5 * SC * zm, p[1] + .5], 4 * SC * zm, 3.5 * SC * zm, 5, r), pr: 1 }].map(s => ({ pts: s.pts.map(q => ({ s: q.p, w: q.w, j1: q.j1, j2: q.j2 })), pr: s.pr })), 1);
+    C.pastel(ctx, [{ pts: C.pastelPath([p[0] - 6 * SC * zm, p[1]], [p[0] + 6 * SC * zm, p[1] + .5], 6.5 * SC * zm, 5.5 * SC * zm, 5, r), pr: 1 }].map(s => ({ pts: s.pts.map(q => ({ s: q.p, w: q.w, j1: q.j1, j2: q.j2 })), pr: s.pr })), 1);
     return { zm, wd }; }
 
   // ============================================================== ALLEY (part 5's S5 continued)

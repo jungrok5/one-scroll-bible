@@ -1,0 +1,10 @@
+{
+ "why": "voice-place.mjs kingdom (2026-12-13)",
+ "inserts": [
+  {
+   "before": "K08",
+   "sec": 1.9,
+   "why": "Q132 (7.3s, 자리 5.4s)"
+  }
+ ]
+}

@@ -424,7 +424,10 @@ export async function build(W, H) {
     maskBegin(); const sx = 384, sy = 1306, ss0 = 560; man(mg, MB, sx - 14 * flin, sy + 18 * flin, ss0, { h: 1.0, br: 1.02, turn: tn, lean: -bow * .34, hx: bow * .1 * Math.sign(tn || 1), hy: -bow * .1, sv: 1.03 });
     if (Q.vis > .01) { atf(mg, MB, AO.x, AO.y, AO.s); mg.globalAlpha = Q.vis; const ca = Math.cos(Q.ang), sa = Math.sin(Q.ang); limb(mg, Q.S[0], Q.S[1], .1, Q.S[0] + .6, Q.S[1] - .34, .26);
       sleeveArm(mg, Q.S, Q.W, .32, .29, 1, fist, Q.ang); const hx = Q.W[0] + ca * .074, hy = Q.W[1] + sa * .074; mg.save(); mg.translate(hx, hy); mg.rotate(Q.ang); mg.beginPath(); mg.moveTo(-.008, -.02); mg.lineTo(.1, -.024); mg.lineTo(.53, -.012); mg.lineTo(.6, 0); mg.lineTo(.53, .012); mg.lineTo(.1, .024); mg.lineTo(-.008, .02); mg.closePath(); mg.fill(); mg.fillRect(.004, -.058, .018, .116); mg.restore(); mg.globalAlpha = 1; }
-    if (H.r > .001) { atf(mg, MB, AO.x, AO.y, AO.s); sleeveArm(mg, H.S, H.W, .34, .32, -1, openHand, lerp(-.2, -.6, H.r)); }
+    // #276 (owner 2026-12-13, 10:34 "팔만 보여 — 사람 형상도 좀 있거나"): the arm is His — His body stands at its shoulder, near and dark (a
+    // silhouette 1.5 units tall at the arm's own scale, facing the servant), so the arm comes from a man, never out of the dark alone
+    if (H.r > .001) { man(mg, MB, AO.x + (H.S[0] - .1) * AO.s, AO.y - (H.S[1] - 1.14) * AO.s, AO.s, { h: 1.5, br: 1.12, turn: .7, lean: -.08 * H.r, jesus: true });
+      atf(mg, MB, AO.x, AO.y, AO.s); sleeveArm(mg, H.S, H.W, .34, .32, -1, openHand, lerp(-.2, -.6, H.r)); }
     let glint = 0; { const x = (t - T.flash) / .13; glint = Math.exp(-x * x); }
     return { kind: 1, cam, t, L: [{ x: lx, y: ly, z: 300, I: 6.6 * fl(t, 1) * (1 + .26 * swell), r: lerp(430, 490, swell), c: [1, .66, .36] }, { x: 880, y: 1300, z: 500, I: .16, r: 330, c: [1, .52, .18] }], amb: .007, haze: .05, soft: .3, softD: 2.0, gain: 1.05, vig: .72,
       over(o) { if (glint < .004) return; const b = camBase(cam), W0 = [AO.x + Q.W[0] * AO.s, AO.y - Q.W[1] * AO.s], px = b.k * W0[0] + b.ox, py = b.k * W0[1] + b.oy, a = -Q.ang, L = 760; o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'lighter'; o.translate(px, py); o.rotate(a); const g = o.createLinearGradient(40, 0, 600 * b.k, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.44,

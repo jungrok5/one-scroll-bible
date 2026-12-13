@@ -45,7 +45,7 @@
    node motion/render.mjs h --page films/kingdom/film.html --stills 10,250     (landscape = the main film, 관리자 2026-12-05)
    node motion/render.mjs v --page films/kingdom/film.html --stills 10,250 */
 const { clamp, lerp, ss, eo, eio, win, canvas } = Pilot;
-const W = Pilot.W, H = Pilot.H, V = Pilot.ori === 'v', LAND = W > H, DUR = 1245;   // DUR = script.json dur (checked at setup)
+const W = Pilot.W, H = Pilot.H, V = Pilot.ori === 'v', LAND = W > H, DUR = 1246.9;   // DUR = script.json dur (checked at setup)
 // #255 (2026-12-13, 목장님 "글자가 잘 안 보인다"): the words larger — portrait 10 %, landscape (TV) 15 % — and the text area wider by
 // the same, so no narration or verse gains a line or rises further over the picture (text-fit.mjs: a bare +15 % gave 42 portrait and
 // 40 landscape blocks an extra line, Acts 1:8 five lines in landscape). Portrait 0.88 W leaves 65 px a side;
@@ -320,7 +320,7 @@ for (const k of ['ccross', 'tomb', 'scroll', 'caes']) MODS[k].pin = true;
 // frame-qa: planned effects that are not faults — [film s from, to, why] (left out of the render fingerprint, so editing it needs no re-render)
 const QA_PLANNED = [
   [699.8, 700.3, 'the alley fades to black and the praetorium comes up out of it (#233 A1, P3B fin)'],
-  [1166.7, 1174.1, "(now under S4, #250) the witnesses' lines fly over the globe's rim — thin moving heads crossing a cell, not a flicker (checked 2026-12-12, 1079–1081 s)"],
+  [1168.6, 1176, "(now under S4, #250) the witnesses' lines fly over the globe's rim — thin moving heads crossing a cell, not a flicker (checked 2026-12-12, 1079–1081 s)"],
   // the pops frame-qa found in the render of 2026-12-11 (b146aaa9…), looked at frame by frame: cuts between shots inside one block. Seconds, not
   // line anchors — when the voice moves they go stale and frame-qa lists the cuts again (look again then). 17.07 is left out: the lake's glare drops in one frame.
   [103.15, 103.38, 'underwater → the surface, a fast rise (planned)'],
@@ -355,10 +355,10 @@ const QA_PLANNED = [
   [675.85, 675.95, 'a camera cut inside the block (checked by eye 2026-12-11)'],
   [678.85, 678.95, 'a camera cut inside the block (checked by eye 2026-12-11)'],
   [924.52, 924.72, 'underwater → the surface again (planned)'],
-  [1085.25, 1085.35, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [1106.58, 1106.68, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [1124.45, 1124.55, 'a camera cut inside the block (checked by eye 2026-12-11)'],
-  [1127.68, 1127.78, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [1087.15, 1087.25, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [1108.48, 1108.58, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [1126.35, 1126.45, 'a camera cut inside the block (checked by eye 2026-12-11)'],
+  [1129.58, 1129.68, 'a camera cut inside the block (checked by eye 2026-12-11)'],
 ];
 let CLIPS = [];
 function buildClips() {
@@ -488,6 +488,7 @@ function buildText(TBR) {
 }
 // Q19c (눅 19:10) answers Q11 (막 10:45, 3부): "인자가 온 것은" is drawn where Q11 drew it — the same place, face, size and light (#152).
 // Its block is laid out as usual, then shifted so that its first words fall exactly on Q11's (portrait: piece by piece, so piece 1 of each).
+// (#272, 2026-12-13: the shift is gone — Q19c is centred; see echoQuote.)
 // #233 (frame check 2026-12-11, landscape): these long lines stood as 3–4 lines over the scene's subject (the climbing men 5:57, the
 // tomb's bench 14:18, the lit house 19:00) — in landscape they now go piece by piece like portrait (one line, or two, at a time)
 const PIECE_H = new Set(['Q11', 'Q19c', 'Q130', 'N29d', 'N141']);   // N141: re-check 2026-12-11 — three lines over Peter at 594 s
@@ -502,8 +503,9 @@ function pieced(id, t, a, b, fn) { for (const [s, a1, b1, i, n] of Film.timed(id
 function quoteHead(ctx, id) { const size = Film.sz(V ? 58 : 54), txt0 = Film.text(id), txt = V || PIECE_H.has(id) ? txt0.split(/\s*\/\s*/)[0] : txt0;
   ctx.save(); ctx.font = Film.font(size, 600); const lines = Film.wrapEven(ctx, txt, V ? Film.vw() : PIECE_H.has(id) ? PIECE_W() : W * Film.WQ), lw = ctx.measureText(lines[0]).width; ctx.restore();
   const lh = size * 1.55, y0 = Film.subBottom() + 40 - 50 - (lines.length - 1) * lh, x = Film.cx(); return [x - lw / 2, y0]; }
-function echoQuote(ctx, id, t, a, b, o, firstPiece) { const [x1, y1] = quoteHead(ctx, 'Q11'), [x2, y2] = quoteHead(ctx, id), first = firstPiece ?? (!V || t < Film.timed(id, Film.text(id), a, b)[0][2] + .1);
-  ctx.save(); if (first) ctx.translate(x1 - x2, y1 - y2); Film.quote(ctx, id, t, a, b, o); ctx.restore(); }
+// #272 (owner 2026-12-13, 8:27: "인자가 온 것은 … 얘만 왼쪽에 쏠려 있어서 이상") supersedes #152: six minutes later nobody sees the echo of Q11's
+// place, only one verse off centre — Q19c is centred like every other verse (same face, size and light; pieces kept).
+function echoQuote(ctx, id, t, a, b, o) { Film.quote(ctx, id, t, a, b, o); }
 // part 1's title (sample-part1.html)
 function title(ctx, id, t, a, b) { const ta = win(t, a + .6, b, 1.4, .9); if (ta <= 0 || Film.clean) return; const sz = 112, ty = V ? H * .345 : H * .3;
   { ctx.save(); ctx.translate(W / 2, ty - sz * .34); ctx.scale(3.2, 1); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, sz * 1.25); g.addColorStop(0, `rgba(40,24,10,${.2 * ta})`); g.addColorStop(.55, `rgba(40,24,10,${.1 * ta})`); g.addColorStop(1, 'rgba(40,24,10,0)'); ctx.fillStyle = g; ctx.fillRect(-sz * 1.3, -sz * 1.3, sz * 2.6, sz * 2.6); ctx.restore(); }

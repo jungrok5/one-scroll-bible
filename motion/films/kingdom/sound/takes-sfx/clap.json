@@ -1126,5 +1126,65 @@
   "wrong": "a rattling scrape",
   "wrong_s": 0.243,
   "suspect": false
+ },
+ "R27-a:50187": {
+  "want": 0.244,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.045,
+  "suspect": false
+ },
+ "R27-b:50187": {
+  "want": 0.225,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.06,
+  "suspect": false
+ },
+ "R31-a:146318": {
+  "want": 0.331,
+  "wrong": "paper rustling",
+  "wrong_s": 0.209,
+  "suspect": false
+ },
+ "R31-b:146318": {
+  "want": 0.292,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.092,
+  "suspect": false
+ },
+ "R32-a:210266": {
+  "want": 0.421,
+  "wrong": "metal clanking",
+  "wrong_s": 0.078,
+  "suspect": false
+ },
+ "R32-b:210266": {
+  "want": 0.499,
+  "wrong": "a fishing reel winding",
+  "wrong_s": 0.043,
+  "suspect": false
+ },
+ "R33-a:130018": {
+  "want": 0.184,
+  "wrong": "footsteps",
+  "wrong_s": 0.137,
+  "suspect": false
+ },
+ "R33-b:130018": {
+  "want": 0.27,
+  "wrong": "footsteps",
+  "wrong_s": 0.165,
+  "suspect": false
+ },
+ "R34-a:98253": {
+  "want": 0.378,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.146,
+  "suspect": false
+ },
+ "R34-b:98253": {
+  "want": 0.359,
+  "wrong": "a rattling scrape",
+  "wrong_s": 0.14,
+  "suspect": false
  }
 }

@@ -397,7 +397,39 @@
 | v4 W5a-a | add_flow_node:music | eleven_music_v2_5 | 27 | Finale under the end titles by a living oil lamp, a warm, full hymn that gathers the colours of the whole film: ney, oud and frame drum, a viola da gamba and lute, harp and celesta, horns and a wordless mixed choir, all on one broad, hopeful melody, D major, 66 BPM. It rises from medium to full warmth at about 8 to 10 seconds, then sustains, glowing and unfading, ringing to the very end and stopping on the full sustained chord at about 23 seconds. |
 | R29 | add_flow_node:sfx | eleven_text_to_sound_v3 | 6 | A great ancient stone city falling to ruin seen from a hill: massive stone walls cracking and crashing down, huge temple blocks tumbling and smashing, a long deep rolling rumble with debris raining down, then fire crackling in the dust as it settles, powerful but heard from a distance, no music |
 | R30 | add_flow_node:sfx | eleven_text_to_sound_v3 | 7 | A large joyful crowd far away across a desert valley welcoming a king: distant cheering and wordless jubilant shouts rising and falling, ululation, clapping, branches rustling as they are waved, heard from far off in open air, no clear words, gradually fading away at the end |
+| foljQL13Tj8yMrVy1sZ2 | speech | eleven_v4 |  | 네 복음서에 여든 번 넘게 나오는 한 낱말이 있습니다. |
+| TtQoiGVF9HGpJkXeSZB4 | speech | eleven_v4 |  | 하나님 나라는, 하나님이 왕으로 다스리시는 곳입니다. |
+| JfzQKOjzwmL6K0CyBM7n | speech | eleven_v4 |  | 왕이 다스리시는 그 나라는, 어떤 모습일까요? |
+| C9xSxBMEEFhgPFWlfQAm | speech | eleven_v4 |  | 이 영상이 끝날 때, 그 답을 한 문장으로 모아 보겠습니다. |
+| IgBuM0ultezR15Mcla0M | speech | eleven_v4 |  | 그런데 베드로는 고기에는 눈길도 주지 않고, 그분의 무릎 아래 엎드렸습니다. |
+| coMrhiVdhRR8QMn9MXnu | speech | eleven_v4 |  | '하나님 나라가 가까이 왔다'는 소식이 왜 기쁜 소식이었는지 알려면, 맨 처음으로 돌아가야 합니다. 세상의 왕은 처음부터 하나님이십니다. |
+| LgGgu33wAsYyKpAxWwTR | speech | eleven_v4 |  | 왕이 오신 곳에서는, 쓰러진 사람이 일어나고, 죄인이 용서받고, 밀려난 사람이 왕의 식탁에 앉았습니다. |
+| 7MbeIGBfNnVFBeNXu8HO | speech | eleven_v4 |  | 이것이, 하나님 나라입니다. |
+| 0Qfxwd8ffNtbUwS2mZUk | speech | eleven_v4 |  | 손가락질받던 사람이, 왕을 집에 모시고 한 식탁에 앉았습니다. |
+| UknAi1S2ZiDeFdD9Et9n | speech | eleven_v4 |  | 이것이, 하나님 나라입니다. |
+| FSzmHDGX52xdx8RcexdY | speech | eleven_v4 |  | 그래도 그분은, 그 성으로 들어가셨습니다. |
+| b3Ic2ynV7s6P4ZrpUkVq | speech | eleven_v4 |  | 칼로 세우려던 베드로의 나라는, 그 밤에 무너졌습니다. |
+| dv56NZ8LrCGSbi7s5a9s | speech | eleven_v4 |  | 마지막 숨 앞에서, 죄인이 용서받았습니다. |
+| kP8CwFkf43hjSfEjzt5q | speech | eleven_v4 |  | 이것이, 하나님 나라입니다. |
+| rt9CcvY0SfLswpBcPx2j | speech | eleven_v4 |  | 부인하기 전 그 밤, 예수님은 이미 이렇게 말씀해 두셨습니다. |
+| MvkdwsEuaFfBbjW5J3bK | speech | eleven_v4 |  | 쓰러진 사람이, 다시 일어섰습니다. |
+| FMFAIfPe2hXGU12G2lnc | speech | eleven_v4 |  | 이것이, 하나님 나라입니다. |
+| 3oosxWyaeWUJXdZNGLyV | speech | eleven_v4 |  | 칼로 세우는 나라를 기다리던 그가, 이렇게 외쳤습니다. |
+| t4wDSS0MSvKgcWrXqEDd | speech | eleven_v4 |  | 너희가 십자가에 못 박은 이 예수를 하나님이 주와 그리스도가 되게 하셨느니라 |
+| tgQRO5GVjyrXSx1ztByU | speech | eleven_v4 |  | 십자가에 달리신 그분이, 바로 그 왕이셨습니다. |
+| TvkBLTuwjifkIxSotFv1 | speech | eleven_v4 |  | 예수님이 다시 오시는 그날, 왕은 그 나라 사람들에게 이렇게 말씀하실 것입니다. |
+| dJh07mSTkJPU250o1r8b | speech | eleven_v4 |  | 그러니까 하나님 나라는, 왕이신 예수님이 다스리시는 곳이면 어디든, 바로 거기입니다. |
+| KztqroCc7T8FhhTF8Fpq | speech | eleven_v4 |  | 쓰러진 사람이 일어나고, 죄인이 용서받고, 밀려난 사람이 왕의 식탁에 앉는 곳. |
+| aibG4hcMlAkdwSylMsOo | speech | eleven_v4 |  | 왕은 그 나라를, 칼이 아니라 십자가로 여셨습니다. |
+| Ggyawrdu4oBHBEpObAfW | speech | eleven_v4 |  | 그 나라는 지금 겨자씨처럼 자라고, 왕이 다시 오시는 날 다 이루어집니다. |
+| 5fg3aL703Sr4i0PckXD7 | speech | eleven_v4 |  | 그 부르심 앞에서 예수님을 내 왕으로 믿고 따를 때, 그 나라는 지금 내 삶에 임합니다. |
 | v5 K26s | add_flow_node:music | eleven_music_v2_5 | 18 | A fisherman stands before a vast festival crowd and proclaims; the festival drums have fallen silent. Quiet film score under a speaking voice: a low sustained string drone and a soft frame-drum heartbeat, D major, 60 BPM, solemn and steady. At about 3 seconds a solo French horn holds one long, noble note. At about 6.5 seconds the strings rise into a warm, full major chord — the crucified one named Lord and King. At about 9.5 seconds it hushes back to the drone, tender. At about 11.5 seconds horns and low strings swell slowly, broad and certain, and at about 14 seconds they open upward as if a choir and timpani are about to rise, held to the end. No synths, no melody over the voice, no percussion hits. |
 | GF release — pane cracks loose | add_flow_node:sfx | eleven_text_to_sound_v2 | 1 | One small piece of stained glass cracking loose from its lead frame in a quiet stone church: a single short, bright glass crack, close and dry |
 | GF break — shard shatters on stone | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.2 | One piece of stained glass hitting a stone church floor and shattering: a single short glass crash with a few small tinkling fragments, in a large quiet hall |
 | GF home — pane clicks back | add_flow_node:sfx | eleven_text_to_sound_v2 | 1 | One small piece of stained glass clicking softly back into its lead window frame: a single gentle glassy tick with a faint clear ring, warm and quiet |
+| N03 (#258 네 권의) | add_flow_node:tts | eleven_v4 |  | 네 권의 복음서에 여든 번 넘게 나오는 한 낱말이 있습니다. |
+| Q132 (#283 눅 22:32) | add_flow_node:tts | eleven_v4 |  | 내가 너를 위하여 네 믿음이 떨어지지 않기를 기도하였노니 너는 돌이킨 후에 네 형제를 굳게 하라 |
+| R31 Roman march (#260 #261) | add_flow_node:sfx | eleven_text_to_sound_v3 | 8 | A long column of Roman legionaries marching in step on a dusty road: many heavy hobnailed sandals tramping together in a steady left-right beat, metal armour plates and shield rims clinking with every step, outdoors, mid-distance |
+| R32 children (#270) | add_flow_node:sfx | eleven_text_to_sound_v3 | 12 | Small children playing outdoors in a sunny village on an afternoon: light giggles and happy chatter a little way off, one child laughing, birds, open air |
+| R33 distant villagers' joy (#273) | add_flow_node:sfx | eleven_text_to_sound_v3 | 7 | A small crowd of villagers far down a country road, joyful wordless shouts and a few ululations rising and falling, heard from very far away across an open valley, thin and distant, palm branches rustling |
+| R34 falling rubble (#275) | add_flow_node:sfx | eleven_text_to_sound_v3 | 5 | Large stone blocks falling from a high city wall onto a heap of rubble: heavy deep thuds and crashes, broken stones tumbling and rolling down, then gravel trickling and settling in dust |

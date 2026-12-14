@@ -1,10 +1,10 @@
 {
  "film": "kingdom",
- "dur": 1245,
+ "dur": 1246.9,
  "ori": "h",
  "read": "page",
- "made": "2026-12-12T15:58",
- "cover": 0.64,
+ "made": "2026-12-14T14:11",
+ "cover": 0.56,
  "cover_of": "must",
  "need": 557,
  "need_kinds": [
@@ -18,9 +18,9 @@
   "light",
   "title"
  ],
- "spot": 368,
+ "spot": 370,
  "must": 137,
- "bed": 260,
+ "bed": 258,
  "ranked": true,
  "spot_rule": {
   "spot_kinds": [
@@ -38,12 +38,12 @@
  },
  "per_min": {
   "need": 26.8,
-  "spot": 17.7,
+  "spot": 17.8,
   "must": 6.6,
-  "all": 55
+  "all": 54.9
  },
  "kinds": {
-  "beat": 427,
+  "beat": 425,
   "move": 71,
   "light": 138,
   "sub": 144,
@@ -53,7 +53,7 @@
   "gold": 37,
   "title": 1,
   "line": 17,
-  "scene": 43,
+  "scene": 44,
   "chapter": 7,
   "flash": 10,
   "end": 1
@@ -90,7 +90,7 @@
    "spot": 37,
    "must": 11,
    "bed": 30,
-   "all": 123,
+   "all": 124,
    "kinds": {
     "cut": 6,
     "chapter": 1,
@@ -98,7 +98,7 @@
     "act": 36,
     "move": 6,
     "light": 16,
-    "scene": 3,
+    "scene": 4,
     "quote": 3,
     "gold": 3
    },
@@ -183,14 +183,14 @@
    "from": 700,
    "to": 863.8,
    "need": 51,
-   "spot": 28,
+   "spot": 30,
    "must": 15,
-   "bed": 30,
-   "all": 139,
+   "bed": 28,
+   "all": 138,
    "kinds": {
     "cut": 5,
     "chapter": 1,
-    "beat": 71,
+    "beat": 70,
     "act": 22,
     "move": 7,
     "quote": 5,
@@ -200,12 +200,12 @@
     "line": 5
    },
    "per_min": 18.7,
-   "spot_per_min": 10.3,
+   "spot_per_min": 11,
    "must_per_min": 5.5
   },
   "7": {
    "from": 863.8,
-   "to": 1019.9,
+   "to": 1021.8,
    "need": 39,
    "spot": 21,
    "must": 13,
@@ -222,22 +222,22 @@
     "act": 18,
     "scene": 16
    },
-   "per_min": 15,
-   "spot_per_min": 8.1,
-   "must_per_min": 5
+   "per_min": 14.8,
+   "spot_per_min": 8,
+   "must_per_min": 4.9
   },
   "8": {
-   "from": 1019.9,
-   "to": 1245,
+   "from": 1021.8,
+   "to": 1246.9,
    "need": 117,
    "spot": 73,
    "must": 27,
    "bed": 69,
-   "all": 247,
+   "all": 246,
    "kinds": {
     "cut": 9,
     "chapter": 1,
-    "beat": 88,
+    "beat": 87,
     "move": 25,
     "act": 56,
     "quote": 7,
@@ -255,7 +255,7 @@
  },
  "video": {
   "file": "motion/out/kingdom-h-narr.mp4",
-  "len": 1245,
+  "len": 1246.9,
   "stale": false
  },
  "sources": [
@@ -411,7 +411,7 @@
    "t": 5.5,
    "len": 5.85,
    "kind": "sub",
-   "what": "sub N03 «네 복음서에 여든 번 넘게 나오는 한 낱말이 있습니»",
+   "what": "sub N03 «네 권의 복음서에 여든 번 넘게 나오는 한 낱말이 »",
    "src": "text",
    "covered": false,
    "sfx": [],
@@ -1178,8 +1178,8 @@
    "src": "block",
    "covered": true,
    "sfx": [
-    "X007",
-    "P01"
+    "P01",
+    "X007"
    ],
    "part": 1
   },
@@ -1191,8 +1191,8 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X007",
-    "P01"
+    "P01",
+    "X007"
    ],
    "part": 1
   },
@@ -1204,8 +1204,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X007",
-    "P01"
+    "P01",
+    "X007"
    ],
    "as": "bed",
    "part": 1
@@ -1861,6 +1861,74 @@
    "part": 2
   },
   {
+   "t": 166.8,
+   "len": 1.1,
+   "kind": "scene",
+   "what": "P2 → P2 dissolve",
+   "src": "clip",
+   "covered": false,
+   "sfx": [],
+   "part": 2
+  },
+  {
+   "t": 166.8,
+   "len": 11.69,
+   "kind": "beat",
+   "what": "P2 glass-shatter3.beats.rew — B3: the rewind (from the sun pane outward) is already running at the block start",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 2
+  },
+  {
+   "t": 166.8,
+   "len": 13.74,
+   "kind": "move",
+   "what": "P2 glass-shatter3: the camera descends from under the sun pane down to the man in the glass (K2)",
+   "src": "module",
+   "cont": true,
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
+   "part": 2
+  },
+  {
+   "t": 166.8,
+   "len": 17.2,
+   "kind": "act",
+   "what": "P2 glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame, from the sun pane outward (glass reversing off the stone)",
+   "src": "module",
+   "cont": true,
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
+   "part": 2
+  },
+  {
+   "t": 166.8,
+   "len": 17.2,
+   "kind": "light",
+   "what": "P2 glass-shatter3: each pane relights as it seats again, its cracks glowing as gold seams (kintsugi)",
+   "src": "module",
+   "cont": true,
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
+   "part": 2
+  },
+  {
+   "t": 166.8,
+   "len": 17.2,
+   "kind": "light",
+   "what": "P2 glass-shatter3: the coloured light floods back over the nave floor",
+   "src": "module",
+   "cont": true,
+   "covered": false,
+   "sfx": [],
+   "as": "bed",
+   "part": 2
+  },
+  {
    "t": 166.81,
    "len": 1.09,
    "kind": "beat",
@@ -1893,83 +1961,15 @@
    "part": 2
   },
   {
-   "t": 167.6,
-   "len": 0.3,
+   "t": 167.68,
+   "len": 0.5,
    "kind": "scene",
-   "what": "P2 → P2 dissolve",
-   "src": "clip",
+   "what": "P2 glass → village (SC2)",
+   "src": "block",
    "covered": true,
    "sfx": [
     "GF-homeA"
    ],
-   "part": 2
-  },
-  {
-   "t": 167.6,
-   "len": 10.89,
-   "kind": "beat",
-   "what": "P2 glass-shatter3.beats.rew — B3: the rewind (from the sun pane outward) is already running at the block start",
-   "src": "beat",
-   "covered": true,
-   "sfx": [
-    "GF-homeA"
-   ],
-   "part": 2
-  },
-  {
-   "t": 167.6,
-   "len": 12.94,
-   "kind": "move",
-   "what": "P2 glass-shatter3: the camera descends from under the sun pane down to the man in the glass (K2)",
-   "src": "module",
-   "cont": true,
-   "covered": true,
-   "sfx": [
-    "GF-homeA"
-   ],
-   "as": "bed",
-   "part": 2
-  },
-  {
-   "t": 167.6,
-   "len": 16.4,
-   "kind": "act",
-   "what": "P2 glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame, from the sun pane outward (glass reversing off the stone)",
-   "src": "module",
-   "cont": true,
-   "covered": true,
-   "sfx": [
-    "GF-homeA"
-   ],
-   "as": "bed",
-   "part": 2
-  },
-  {
-   "t": 167.6,
-   "len": 16.4,
-   "kind": "light",
-   "what": "P2 glass-shatter3: each pane relights as it seats again, its cracks glowing as gold seams (kintsugi)",
-   "src": "module",
-   "cont": true,
-   "covered": true,
-   "sfx": [
-    "GF-homeA"
-   ],
-   "as": "bed",
-   "part": 2
-  },
-  {
-   "t": 167.6,
-   "len": 16.4,
-   "kind": "light",
-   "what": "P2 glass-shatter3: the coloured light floods back over the nave floor",
-   "src": "module",
-   "cont": true,
-   "covered": true,
-   "sfx": [
-    "GF-homeA"
-   ],
-   "as": "bed",
    "part": 2
   },
   {
@@ -3431,10 +3431,8 @@
    "kind": "beat",
    "what": "P3A crowd-evening3d.beats.point0 — S1 the ripple of pointing",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X036"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 3
   },
   {
@@ -3443,10 +3441,8 @@
    "kind": "act",
    "what": "P3A crowd-evening3d: a ripple of pointing down at the soldiers",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X036"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 3
@@ -3457,10 +3453,8 @@
    "kind": "beat",
    "what": "P3A crowd-evening3d.beats.crane — S1 the slow rise over the crowd under N11",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X036"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 3
   },
   {
@@ -3469,10 +3463,8 @@
    "kind": "move",
    "what": "P3A crowd-evening3d: the camera rises slowly over the crowd (crane)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X036"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "bed",
    "part": 3
   },
@@ -3494,10 +3486,8 @@
    "kind": "beat",
    "what": "P3A crowd-evening3d.beats.staff — S1 one man lifts his staff",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X037"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 3
   },
   {
@@ -3506,10 +3496,8 @@
    "kind": "act",
    "what": "P3A crowd-evening3d: one man lifts his staff",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X037"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 3
@@ -3520,10 +3508,8 @@
    "kind": "act",
    "what": "P3A crowd-evening3d: a wicker basket goes from one pair of hands to the next round the seated group (hand-off 1, both hands on the rim)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X038"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 3
@@ -3534,10 +3520,8 @@
    "kind": "sub",
    "what": "sub N12 «보리떡 다섯 개와 물고기 두 마리로 오천 명이 배불»",
    "src": "text",
-   "covered": true,
-   "sfx": [
-    "X038"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 3
   },
   {
@@ -3546,10 +3530,8 @@
    "kind": "beat",
    "what": "P3A crowd-evening3d.beats.n12",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X038"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 3
   },
   {
@@ -3558,10 +3540,8 @@
    "kind": "flash",
    "what": "big change in the render (scene score ≥ 0.25)",
    "src": "flash",
-   "covered": true,
-   "sfx": [
-    "X038"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 3
@@ -3584,10 +3564,8 @@
    "kind": "beat",
    "what": "P3A crowd-evening3d.beats.pass — S2 three baskets change hands (the hand-off moments)",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X039"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 3
   },
   {
@@ -3596,10 +3574,8 @@
    "kind": "act",
    "what": "P3A crowd-evening3d: a wicker basket goes from one pair of hands to the next round the seated group (hand-off 3, both hands on the rim)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X039"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 3
@@ -3841,10 +3817,8 @@
    "kind": "beat",
    "what": "P3A crowd-evening3d.beats.top — S3 he reaches the top and stops",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X042"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 3
   },
   {
@@ -3853,10 +3827,8 @@
    "kind": "act",
    "what": "P3A crowd-evening3d: he reaches the top and stops",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X042"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 3
@@ -3867,10 +3839,8 @@
    "kind": "beat",
    "what": "P3A crowd-evening3d.beats.stars",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X042"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 3
   },
   {
@@ -3879,10 +3849,8 @@
    "kind": "light",
    "what": "P3A crowd-evening3d: the stars come out",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X042"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "bed",
    "part": 3
   },
@@ -3892,10 +3860,8 @@
    "kind": "beat",
    "what": "P3A crowd-evening3d.beats.n13",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X042"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 3
   },
   {
@@ -4969,7 +4935,7 @@
    "src": "text",
    "covered": true,
    "sfx": [
-    "X066"
+    "X067"
    ],
    "as": "spot",
    "priority": "must",
@@ -4983,7 +4949,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X066"
+    "X067"
    ],
    "as": "spot",
    "priority": "nice",
@@ -4997,8 +4963,8 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X066",
     "X067",
+    "X068",
     "X069"
    ],
    "as": "spot",
@@ -5013,7 +4979,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X067",
+    "X068",
     "X069"
    ],
    "as": "bed",
@@ -5027,7 +4993,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X067",
+    "X068",
     "X069"
    ],
    "as": "spot",
@@ -5612,10 +5578,8 @@
    "kind": "act",
    "what": "PASTEL pastel-children: the girl holds out her two empty hands, palms up",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X084"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 4
@@ -5626,10 +5590,8 @@
    "kind": "beat",
    "what": "PASTEL pastel-children.beats.n21b — round 3: the bless scene's beats (blessBeats)",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X084"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 4
   },
   {
@@ -7288,10 +7250,8 @@
    "kind": "act",
    "what": "JER jerusalem-weep3d: one shadow slows over two steps and stops — his — while the others flow on (his last footfalls on the road)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X115"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 4
@@ -7488,8 +7448,10 @@
    "kind": "beat",
    "what": "JER TBJ.q44b — 「이는 네가 …」",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "B12"
+   ],
    "part": 4
   },
   {
@@ -9747,10 +9709,8 @@
    "kind": "beat",
    "what": "P3B rembrandt-praetorium.beats.spear — 「칼과 군대로」: the torch gutters, the spears' shadows soften and go",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X154"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 6
   },
   {
@@ -9759,10 +9719,8 @@
    "kind": "light",
    "what": "P3B rembrandt-praetorium: 「칼과 군대로」: the torch by the soldiers gutters out; the spears' shadows soften and go",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X154"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 6
@@ -9773,10 +9731,8 @@
    "kind": "act",
    "what": "P3B rembrandt-praetorium: the governor's hand leaves his chin, his head comes back",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X154"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 6
@@ -10279,10 +10235,8 @@
    "kind": "cut",
    "what": "P5C → SHORTS cut",
    "src": "clip",
-   "covered": true,
-   "sfx": [
-    "X161"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 6
@@ -10293,10 +10247,8 @@
    "kind": "sub",
    "what": "sub N150 «함께 죽겠다던 그 곁에, 베드로는 없었습니다.»",
    "src": "text",
-   "covered": true,
-   "sfx": [
-    "X161"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 6
   },
   {
@@ -10305,10 +10257,8 @@
    "kind": "beat",
    "what": "SHORTS SHW.road",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X161"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 6
   },
   {
@@ -10317,10 +10267,8 @@
    "kind": "beat",
    "what": "SHORTS TBS.gust",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X161"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 6
   },
   {
@@ -10329,10 +10277,8 @@
    "kind": "act",
    "what": "SHORTS short-scenes: a gust of wind runs down the empty road: the dry grass on its edges bends, dust lifts off it (dry grass hiss, dust)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X161"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 6
@@ -10343,10 +10289,8 @@
    "kind": "beat",
    "what": "SHORTS TBS.gust2",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X162"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 6
   },
   {
@@ -10355,10 +10299,8 @@
    "kind": "act",
    "what": "SHORTS short-scenes: a second gust: grass bends again, dust blows across the road in sheets (wind, grass hiss)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X162"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 6
@@ -10622,10 +10564,8 @@
    "kind": "beat",
    "what": "P5C charcoal-calvary.beats.q13b — the dark closes in; only between the two crosses",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "B5"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 6
   },
   {
@@ -10745,10 +10685,8 @@
    "kind": "beat",
    "what": "VEIL veil-temple.beats.turn0 — \"숨지시던 그때\": the charcoal page turns",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X167"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 6
   },
   {
@@ -10757,36 +10695,30 @@
    "kind": "act",
    "what": "VEIL veil-temple: the charcoal sheet turns over like a page (heavy paper)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X167"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 6
   },
   {
-   "t": 801.55,
+   "t": 801.5,
    "len": 0,
    "kind": "beat",
    "what": "VEIL veil-temple.beats.draw0 — the pen draws the plan (the red veil line last)",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X167"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 6
   },
   {
-   "t": 801.55,
-   "len": 1.5,
+   "t": 801.5,
+   "len": 1.29,
    "kind": "line",
    "what": "VEIL veil-temple: a pen draws the temple plan in brown iron-gall ink on old paper (walls outlined and hatched)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X167"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 6
@@ -10804,104 +10736,125 @@
    "part": 6
   },
   {
-   "t": 803.05,
+   "t": 802.7,
    "len": 0,
    "kind": "beat",
    "what": "VEIL veil-temple.beats.join0",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X167"
+   ],
    "part": 6
   },
   {
-   "t": 803.06,
-   "len": 0.23,
+   "t": 802.79,
+   "len": 0.2,
    "kind": "line",
    "what": "VEIL veil-temple: the one red line — the veil — is drawn last, heavier (red ink)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X167"
+   ],
    "as": "spot",
    "priority": "must",
    "part": 6
   },
   {
-   "t": 803.15,
+   "t": 802.8,
    "len": 0,
    "kind": "beat",
    "what": "VEIL veil-temple.beats.move0 — the plan stands up: the long move begins (2D → 3D join)",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X167"
+   ],
    "part": 6
   },
   {
-   "t": 803.15,
-   "len": 4.25,
+   "t": 802.8,
+   "len": 5.15,
    "kind": "move",
    "what": "VEIL veil-temple: the plan stands up and the camera cranes down into the court and travels through the doors to the veil (one long move)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X167"
+   ],
    "as": "bed",
    "part": 6
   },
   {
-   "t": 803.3,
+   "t": 803,
    "len": 0,
    "kind": "beat",
    "what": "VEIL veil-temple.beats.draw1 — the pen draws the plan (the red veil line last)",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X167"
+   ],
    "part": 6
   },
   {
-   "t": 803.4,
-   "len": 0,
-   "kind": "beat",
-   "what": "VEIL veil-temple.beats.rise0 — ink lines rise into walls",
-   "src": "beat",
-   "covered": false,
-   "sfx": [],
-   "part": 6
-  },
-  {
-   "t": 803.4,
-   "len": 2.75,
+   "t": 803,
+   "len": 2.5,
    "kind": "act",
    "what": "VEIL veil-temple: the ink lines rise into stone walls (the sanctuary first, the courts, the outer walls)",
    "src": "module",
-   "covered": false,
-   "sfx": [],
-   "as": "bed",
+   "covered": true,
+   "sfx": [
+    "X167"
+   ],
+   "as": "spot",
+   "priority": "nice",
    "part": 6
   },
   {
-   "t": 803.65,
+   "t": 803.25,
+   "len": 0,
+   "kind": "beat",
+   "what": "VEIL veil-temple.beats.dev0 — colour develops outward from the sanctuary (seen from above)",
+   "src": "beat",
+   "covered": true,
+   "sfx": [
+    "X167"
+   ],
+   "part": 6
+  },
+  {
+   "t": 803.25,
+   "len": 2.45,
+   "kind": "light",
+   "what": "VEIL veil-temple: colour develops outward from the sanctuary: ink turns to lit limestone and gold",
+   "src": "module",
+   "covered": true,
+   "sfx": [
+    "X167"
+   ],
+   "as": "spot",
+   "priority": "nice",
+   "part": 6
+  },
+  {
+   "t": 803.4,
    "len": 0,
    "kind": "beat",
    "what": "VEIL veil-temple.beats.join1",
    "src": "beat",
-   "covered": false,
-   "sfx": [],
+   "covered": true,
+   "sfx": [
+    "X167"
+   ],
    "part": 6
   },
   {
-   "t": 804.05,
-   "len": 0,
-   "kind": "beat",
-   "what": "VEIL veil-temple.beats.dev0 — colour develops outward from the sanctuary",
-   "src": "beat",
-   "covered": false,
-   "sfx": [],
-   "part": 6
-  },
-  {
-   "t": 804.05,
-   "len": 2.7,
+   "t": 804.2,
+   "len": 3.75,
    "kind": "light",
-   "what": "VEIL veil-temple: colour develops outward from the sanctuary: ink turns to lit limestone and gold",
+   "what": "VEIL veil-temple: the Holy Place's lamps come alight: the lampstand's seven flames, the coals of the incense altar",
    "src": "module",
    "covered": false,
    "sfx": [],
@@ -10919,17 +10872,6 @@
    "part": 6
   },
   {
-   "t": 804.6,
-   "len": 2.8,
-   "kind": "light",
-   "what": "VEIL veil-temple: the Holy Place's lamps come alight: the lampstand's seven flames, the coals of the incense altar",
-   "src": "module",
-   "covered": false,
-   "sfx": [],
-   "as": "bed",
-   "part": 6
-  },
-  {
    "t": 804.8,
    "len": 7.6,
    "kind": "quote",
@@ -10940,10 +10882,20 @@
    "part": 6
   },
   {
-   "t": 805.85,
+   "t": 805.2,
    "len": 0,
    "kind": "beat",
    "what": "VEIL veil-temple.beats.rise1 — ink lines rise into walls",
+   "src": "beat",
+   "covered": false,
+   "sfx": [],
+   "part": 6
+  },
+  {
+   "t": 805.7,
+   "len": 0,
+   "kind": "beat",
+   "what": "VEIL veil-temple.beats.dev1 — colour develops outward from the sanctuary (seen from above)",
    "src": "beat",
    "covered": true,
    "sfx": [
@@ -10963,18 +10915,6 @@
    ],
    "as": "spot",
    "priority": "nice",
-   "part": 6
-  },
-  {
-   "t": 806.75,
-   "len": 0,
-   "kind": "beat",
-   "what": "VEIL veil-temple.beats.dev1 — colour develops outward from the sanctuary",
-   "src": "beat",
-   "covered": true,
-   "sfx": [
-    "B6"
-   ],
    "part": 6
   },
   {
@@ -11031,10 +10971,10 @@
    "part": 6
   },
   {
-   "t": 807.4,
+   "t": 807.95,
    "len": 0,
    "kind": "beat",
-   "what": "VEIL veil-temple.beats.move1 — the camera comes to rest before the veil",
+   "what": "VEIL veil-temple.beats.move1 — the camera comes to rest before the veil (as the top rips)",
    "src": "beat",
    "covered": false,
    "sfx": [],
@@ -11098,10 +11038,8 @@
    "kind": "act",
    "what": "VEIL veil-temple: a short step in through the tear",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X169"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 6
@@ -11473,10 +11411,8 @@
    "kind": "beat",
    "what": "SHORTS TBS.atHead",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X174"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 7
   },
   {
@@ -11485,10 +11421,8 @@
    "kind": "light",
    "what": "SHORTS short-scenes: the light reaches his head cloth",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X174"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 7
@@ -11499,10 +11433,8 @@
    "kind": "beat",
    "what": "SHORTS TBS.lift — fix: the rise 1.4 s, one ease",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X174"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 7
   },
   {
@@ -11511,10 +11443,8 @@
    "kind": "act",
    "what": "SHORTS short-scenes: Peter lifts his head a little from his forearm on the wall (a breath in, cloth on stone)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X174"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 7
@@ -11525,10 +11455,8 @@
    "kind": "beat",
    "what": "SHORTS TBS.q1",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X174"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 7
   },
   {
@@ -11910,7 +11838,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X184"
+    "X185"
    ],
    "as": "spot",
    "priority": "nice",
@@ -11924,7 +11852,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X184",
+    "X185",
     "X186",
     "X187"
    ],
@@ -11940,7 +11868,7 @@
    "src": "module",
    "covered": true,
    "sfx": [
-    "X184",
+    "X185",
     "X186",
     "X187"
    ],
@@ -12243,7 +12171,7 @@
   },
   {
    "t": 981.65,
-   "len": 38.25,
+   "len": 40.15,
    "kind": "move",
    "what": "LAKE2 lake-peter3d-b: the camera pulls back and rises over the two small figures side by side on the shore — an even pull 14.6 → 25 m, 1.15 → 3.4 m high, that never settles (ending(), #166 W4: the music window)",
    "src": "module",
@@ -12264,7 +12192,7 @@
   },
   {
    "t": 1000.37,
-   "len": 5.23,
+   "len": 5.04,
    "kind": "sub",
    "what": "sub K13 «부인하기 전 그 밤, 예수님은 이미 이렇게 말씀해 »",
    "src": "text",
@@ -12273,8 +12201,8 @@
    "part": 7
   },
   {
-   "t": 1005.2,
-   "len": 14.7,
+   "t": 1005.01,
+   "len": 16.79,
    "kind": "light",
    "what": "film.html BL.LAKE2: the lamp of that night lies over the two on the shore — one small warm flame",
    "src": "manual",
@@ -12284,8 +12212,8 @@
    "part": 7
   },
   {
-   "t": 1005.7,
-   "len": 5.9,
+   "t": 1005.51,
+   "len": 0.1,
    "kind": "sub",
    "what": "label L110 «누가복음 22장 · 그 밤, 닭이 울기 전에 하신 »",
    "src": "text",
@@ -12294,8 +12222,8 @@
    "part": 7
   },
   {
-   "t": 1005.95,
-   "len": 5.65,
+   "t": 1005.71,
+   "len": 7.79,
    "kind": "quote",
    "what": "quote Q132 «내가 너를 위하여 네 믿음이 떨어지지 않기를 기도하»",
    "src": "text",
@@ -12304,7 +12232,7 @@
    "part": 7
   },
   {
-   "t": 1006.35,
+   "t": 1010.06,
    "len": 1.15,
    "kind": "gold",
    "what": "gold word 「너는 돌이킨 후에」 of Q132",
@@ -12316,7 +12244,7 @@
    "part": 7
   },
   {
-   "t": 1011.7,
+   "t": 1013.6,
    "len": 3.19,
    "kind": "sub",
    "what": "sub K08 «쓰러진 사람이, 다시 일어섰습니다.»",
@@ -12326,7 +12254,7 @@
    "part": 7
   },
   {
-   "t": 1015.14,
+   "t": 1017.04,
    "len": 4.51,
    "kind": "sub",
    "what": "sub K09 «이것이, 하나님 나라입니다.»",
@@ -12336,7 +12264,7 @@
    "part": 7
   },
   {
-   "t": 1019.9,
+   "t": 1021.8,
    "len": 0,
    "kind": "cut",
    "what": "LAKE2 → P6A cut",
@@ -12350,7 +12278,7 @@
    "part": 8
   },
   {
-   "t": 1019.9,
+   "t": 1021.8,
    "len": 2.3,
    "kind": "chapter",
    "what": "chapter C5 «땅 끝까지»",
@@ -12362,7 +12290,7 @@
    "part": 8
   },
   {
-   "t": 1019.9,
+   "t": 1021.8,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.a — even steps pivot on the right foot (the left lifts)",
@@ -12374,7 +12302,7 @@
    "part": 8
   },
   {
-   "t": 1021.48,
+   "t": 1023.38,
    "len": 12.31,
    "kind": "beat",
    "what": "P6A olivet3d.beats.arc",
@@ -12384,7 +12312,7 @@
    "part": 8
   },
   {
-   "t": 1021.48,
+   "t": 1023.38,
    "len": 12.31,
    "kind": "move",
    "what": "P6A olivet3d: the camera arcs slowly round the group through the south, rising, until the city stands far off in the haze",
@@ -12395,7 +12323,7 @@
    "part": 8
   },
   {
-   "t": 1022.5,
+   "t": 1024.4,
    "len": 5.35,
    "kind": "sub",
    "what": "sub N15c «그런데 하늘로 오르시기 직전, 제자들이 물었습니다.»",
@@ -12405,7 +12333,7 @@
    "part": 8
   },
   {
-   "t": 1024.5,
+   "t": 1026.4,
    "len": 2.01,
    "kind": "beat",
    "what": "P6A olivet3d.beats.point",
@@ -12417,7 +12345,7 @@
    "part": 8
   },
   {
-   "t": 1024.5,
+   "t": 1026.4,
    "len": 2.01,
    "kind": "act",
    "what": "P6A olivet3d: Peter's arm comes up, pointing at the city (mantle)",
@@ -12431,7 +12359,7 @@
    "part": 8
   },
   {
-   "t": 1024.94,
+   "t": 1026.84,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.look1",
@@ -12443,7 +12371,7 @@
    "part": 8
   },
   {
-   "t": 1024.94,
+   "t": 1026.84,
    "len": 1.37,
    "kind": "act",
    "what": "P6A olivet3d: heads turn after his arm, one after another",
@@ -12457,7 +12385,7 @@
    "part": 8
   },
   {
-   "t": 1028.1,
+   "t": 1030,
    "len": 6.2,
    "kind": "quote",
    "what": "quote Q6 «주께서 이스라엘 나라를 회복하심이 이 때니이까»",
@@ -12467,7 +12395,7 @@
    "part": 8
   },
   {
-   "t": 1028.1,
+   "t": 1030,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.b — torches on the Temple courts",
@@ -12477,7 +12405,7 @@
    "part": 8
   },
   {
-   "t": 1028.35,
+   "t": 1030.25,
    "len": 1.12,
    "kind": "beat",
    "what": "P6A olivet3d.beats.ask",
@@ -12487,7 +12415,7 @@
    "part": 8
   },
   {
-   "t": 1028.35,
+   "t": 1030.25,
    "len": 1.12,
    "kind": "act",
    "what": "P6A olivet3d: a disciple asks with an open hand toward the man in the middle",
@@ -12499,7 +12427,7 @@
    "part": 8
   },
   {
-   "t": 1028.96,
+   "t": 1030.86,
    "len": 1.15,
    "kind": "gold",
    "what": "gold word 「이스라엘 나라」 of Q6",
@@ -12511,7 +12439,7 @@
    "part": 8
   },
   {
-   "t": 1031.55,
+   "t": 1033.45,
    "len": 1.42,
    "kind": "beat",
    "what": "P6A olivet3d.beats.relax — Peter's arm",
@@ -12523,7 +12451,7 @@
    "part": 8
   },
   {
-   "t": 1031.55,
+   "t": 1033.45,
    "len": 1.42,
    "kind": "act",
    "what": "P6A olivet3d: Peter's arm eases down a little",
@@ -12537,7 +12465,7 @@
    "part": 8
   },
   {
-   "t": 1034.4,
+   "t": 1036.3,
    "len": 6.95,
    "kind": "sub",
    "what": "sub N15d «그때까지도, 눈에 보이게 다시 서는 이스라엘 나라를»",
@@ -12547,7 +12475,7 @@
    "part": 8
   },
   {
-   "t": 1034.4,
+   "t": 1036.3,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.c",
@@ -12557,7 +12485,7 @@
    "part": 8
   },
   {
-   "t": 1034.51,
+   "t": 1036.41,
    "len": 6.22,
    "kind": "beat",
    "what": "P6A olivet3d.beats.push — N15d: the lens closes on the banners",
@@ -12567,7 +12495,7 @@
    "part": 8
   },
   {
-   "t": 1034.51,
+   "t": 1036.41,
    "len": 6.22,
    "kind": "move",
    "what": "P6A olivet3d: the lens closes on the Antonia's banners (slow zoom in)",
@@ -12578,7 +12506,7 @@
    "part": 8
   },
   {
-   "t": 1034.73,
+   "t": 1036.63,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.look2",
@@ -12588,7 +12516,7 @@
    "part": 8
   },
   {
-   "t": 1034.84,
+   "t": 1036.74,
    "len": 1.2,
    "kind": "beat",
    "what": "P6A olivet3d.beats.askOff — Q6: an open hand toward the man in the middle",
@@ -12600,7 +12528,7 @@
    "part": 8
   },
   {
-   "t": 1034.95,
+   "t": 1036.85,
    "len": 1.96,
    "kind": "beat",
    "what": "P6A olivet3d.beats.rackW — N15d: the lens closes on the banners",
@@ -12612,7 +12540,7 @@
    "part": 8
   },
   {
-   "t": 1034.95,
+   "t": 1036.85,
    "len": 1.96,
    "kind": "move",
    "what": "P6A olivet3d: rack focus out to the city walls",
@@ -12625,7 +12553,7 @@
    "part": 8
   },
   {
-   "t": 1035.16,
+   "t": 1037.06,
    "len": 2.4,
    "kind": "act",
    "what": "P6A olivet3d: a gust of wind lifts the Antonia's small red banners (cloth flapping, far off)",
@@ -12639,7 +12567,7 @@
    "part": 8
   },
   {
-   "t": 1035.38,
+   "t": 1037.28,
    "len": 1.31,
    "kind": "beat",
    "what": "P6A olivet3d.beats.again — Peter's arm",
@@ -12651,7 +12579,7 @@
    "part": 8
   },
   {
-   "t": 1035.38,
+   "t": 1037.28,
    "len": 1.31,
    "kind": "act",
    "what": "P6A olivet3d: Peter's arm points again",
@@ -12665,7 +12593,7 @@
    "part": 8
   },
   {
-   "t": 1035.49,
+   "t": 1037.39,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.gust — N15d: the lens closes on the banners",
@@ -12677,7 +12605,7 @@
    "part": 8
   },
   {
-   "t": 1041.6,
+   "t": 1043.5,
    "len": 7.65,
    "kind": "sub",
    "what": "sub N28c «예수님은 그때를 알려 주시는 대신, 성령을 약속하시»",
@@ -12689,7 +12617,7 @@
    "part": 8
   },
   {
-   "t": 1041.6,
+   "t": 1043.5,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.d — torches on the Temple courts",
@@ -12701,7 +12629,7 @@
    "part": 8
   },
   {
-   "t": 1041.65,
+   "t": 1043.55,
    "len": 1.05,
    "kind": "beat",
    "what": "P6A olivet3d.beats.rackG",
@@ -12713,7 +12641,7 @@
    "part": 8
   },
   {
-   "t": 1041.65,
+   "t": 1043.55,
    "len": 1.05,
    "kind": "move",
    "what": "P6A olivet3d: rack focus back to the group",
@@ -12726,7 +12654,7 @@
    "part": 8
   },
   {
-   "t": 1042,
+   "t": 1043.9,
    "len": 1.5,
    "kind": "beat",
    "what": "P6A olivet3d.beats.lower — Peter's arm",
@@ -12738,7 +12666,7 @@
    "part": 8
   },
   {
-   "t": 1042,
+   "t": 1043.9,
    "len": 1.5,
    "kind": "act",
    "what": "P6A olivet3d: Peter's pointing arm comes down",
@@ -12752,7 +12680,7 @@
    "part": 8
   },
   {
-   "t": 1042.05,
+   "t": 1043.95,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.look3 — N28c: they turn to him; his hand opens to the horizon",
@@ -12764,7 +12692,7 @@
    "part": 8
   },
   {
-   "t": 1042.05,
+   "t": 1043.95,
    "len": 0.8,
    "kind": "act",
    "what": "P6A olivet3d: they turn to him",
@@ -12778,7 +12706,7 @@
    "part": 8
   },
   {
-   "t": 1042.5,
+   "t": 1044.4,
    "len": 1.6,
    "kind": "beat",
    "what": "P6A olivet3d.beats.open — N28c: they turn to him; his hand opens to the horizon",
@@ -12790,7 +12718,7 @@
    "part": 8
   },
   {
-   "t": 1042.5,
+   "t": 1044.4,
    "len": 1.6,
    "kind": "act",
    "what": "P6A olivet3d: his hand opens toward the far horizon",
@@ -12804,7 +12732,7 @@
    "part": 8
   },
   {
-   "t": 1042.5,
+   "t": 1044.4,
    "len": 4,
    "kind": "act",
    "what": "P6A olivet3d: he turns toward the horizon in small planted steps (feet on dry stony ground)",
@@ -12817,7 +12745,7 @@
    "part": 8
   },
   {
-   "t": 1042.6,
+   "t": 1044.5,
    "len": 6.6,
    "kind": "beat",
    "what": "P6A olivet3d.beats.widen",
@@ -12829,7 +12757,7 @@
    "part": 8
   },
   {
-   "t": 1042.6,
+   "t": 1044.5,
    "len": 6.6,
    "kind": "move",
    "what": "P6A olivet3d: the lens widens again",
@@ -12842,7 +12770,7 @@
    "part": 8
   },
   {
-   "t": 1043.8,
+   "t": 1045.7,
    "len": 2.7,
    "kind": "beat",
    "what": "P6A olivet3d.beats.turn",
@@ -12852,7 +12780,7 @@
    "part": 8
   },
   {
-   "t": 1043.8,
+   "t": 1045.7,
    "len": 2.7,
    "kind": "act",
    "what": "P6A olivet3d: one man (his back to us) turns from the walls to the far horizon in steps",
@@ -12863,7 +12791,7 @@
    "part": 8
   },
   {
-   "t": 1045,
+   "t": 1046.9,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.look4",
@@ -12875,7 +12803,7 @@
    "part": 8
   },
   {
-   "t": 1045,
+   "t": 1046.9,
    "len": 1.1,
    "kind": "act",
    "what": "P6A olivet3d: all heads turn to the horizon",
@@ -12889,7 +12817,7 @@
    "part": 8
   },
   {
-   "t": 1045.5,
+   "t": 1047.4,
    "len": 3.7,
    "kind": "beat",
    "what": "P6A olivet3d.beats.pan",
@@ -12901,7 +12829,7 @@
    "part": 8
   },
   {
-   "t": 1045.5,
+   "t": 1047.4,
    "len": 3.7,
    "kind": "move",
    "what": "P6A olivet3d: the camera goes round with him to the horizon (pan)",
@@ -12914,7 +12842,7 @@
    "part": 8
   },
   {
-   "t": 1049.5,
+   "t": 1051.4,
    "len": 12.6,
    "kind": "quote",
    "what": "quote Q6a «오직 성령이 너희에게 임하시면 너희가 권능을 받고 »",
@@ -12924,7 +12852,7 @@
    "part": 8
   },
   {
-   "t": 1049.5,
+   "t": 1051.4,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.e",
@@ -12934,7 +12862,7 @@
    "part": 8
   },
   {
-   "t": 1049.7,
+   "t": 1051.6,
    "len": 1.31,
    "kind": "light",
    "what": "P6A olivet3d: a pool of light opens at their feet",
@@ -12946,7 +12874,7 @@
    "part": 8
   },
   {
-   "t": 1050,
+   "t": 1051.9,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.crane",
@@ -12956,7 +12884,7 @@
    "part": 8
   },
   {
-   "t": 1050,
+   "t": 1051.9,
    "len": 8.06,
    "kind": "move",
    "what": "P6A olivet3d: the crane: the camera swings up over them and pulls straight up into the sky, to the whole earth",
@@ -12967,7 +12895,7 @@
    "part": 8
   },
   {
-   "t": 1050.91,
+   "t": 1052.81,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.walk",
@@ -12979,7 +12907,7 @@
    "part": 8
   },
   {
-   "t": 1050.91,
+   "t": 1052.81,
    "len": 2.49,
    "kind": "act",
    "what": "P6A olivet3d: four of the men turn to their roads and walk out, one after another (footsteps on dry earth)",
@@ -12993,7 +12921,7 @@
    "part": 8
   },
   {
-   "t": 1052.02,
+   "t": 1053.92,
    "len": 0.81,
    "kind": "move",
    "what": "P6A olivet3d: the camera rises through the thin cloud deck",
@@ -13004,7 +12932,7 @@
    "part": 8
   },
   {
-   "t": 1053.02,
+   "t": 1054.92,
    "len": 2.62,
    "kind": "light",
    "what": "P6A olivet3d: the sun goes under: the whole disc of the earth turns to night",
@@ -13015,87 +12943,75 @@
    "part": 8
   },
   {
-   "t": 1054.63,
+   "t": 1056.53,
    "len": 0,
    "kind": "cut",
    "what": "P6A cut 1 (B6A.cuts)",
    "src": "block",
-   "covered": true,
-   "sfx": [
-    "X202"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 8
   },
   {
-   "t": 1054.63,
+   "t": 1056.53,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.c1",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X202"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 8
   },
   {
-   "t": 1055.15,
+   "t": 1057.05,
    "len": 2.22,
    "kind": "line",
    "what": "P6A olivet3d: twelve lines of light leave Jerusalem one by one (0.1 s apart) and arc out over the globe",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X202"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 8
   },
   {
-   "t": 1055.15,
+   "t": 1057.05,
    "len": 1.51,
    "kind": "light",
    "what": "P6A olivet3d: Jerusalem's point of light swells to a city-sized light",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X202"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 8
   },
   {
-   "t": 1055.15,
+   "t": 1057.05,
    "len": 7.05,
    "kind": "light",
    "what": "P6A olivet3d: the light relays city to city across the night earth (a swell of lines and lights, peak 4–5 s in)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X202"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "bed",
    "part": 8
   },
   {
-   "t": 1055.64,
+   "t": 1057.54,
    "len": 6.56,
    "kind": "act",
    "what": "P6A olivet3d: the globe turns east from over Jerusalem to over Korea",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X202"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "bed",
    "part": 8
   },
   {
-   "t": 1056.4,
+   "t": 1058.3,
    "len": 0.7,
    "kind": "gold",
    "what": "gold word 「땅 끝까지」 of Q6a",
@@ -13107,186 +13023,158 @@
    "part": 8
   },
   {
-   "t": 1058.86,
+   "t": 1060.76,
    "len": 2.12,
    "kind": "light",
    "what": "P6A olivet3d: the dawn comes in at the far limb of the earth (a warm gold line)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X204"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 8
   },
   {
-   "t": 1059.77,
+   "t": 1061.67,
    "len": 0,
    "kind": "cut",
    "what": "P6A cut 2 (B6A.cuts)",
    "src": "block",
-   "covered": true,
-   "sfx": [
-    "X204"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 8
   },
   {
-   "t": 1059.77,
+   "t": 1061.67,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.c2 — Q6a: \"예루살렘과 …\" and \"내 증인이 되리라\" come on",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X204"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 8
   },
   {
-   "t": 1062.2,
+   "t": 1064.1,
    "len": 0,
    "kind": "cut",
    "what": "P6A → PENT cut",
    "src": "clip",
-   "covered": true,
-   "sfx": [
-    "X205"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 8
   },
   {
-   "t": 1062.2,
+   "t": 1064.1,
    "len": 7.22,
    "kind": "sub",
    "what": "sub N170 «약속하신 대로 성령이 오신 날, 여종 앞에서 떨던 »",
    "src": "text",
-   "covered": true,
-   "sfx": [
-    "X205"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 8
   },
   {
-   "t": 1062.2,
+   "t": 1064.1,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.f — torches on the Temple courts",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X205"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 8
   },
   {
-   "t": 1062.2,
+   "t": 1064.1,
    "len": 0,
    "kind": "beat",
    "what": "PENT TBP.fr0 — the front: z = −110 at fr0, +45 m/s toward the lens (passes it ≈ fr0 + 2.8)",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X205"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 8
   },
   {
-   "t": 1062.2,
+   "t": 1064.1,
    "len": 2.8,
    "kind": "light",
    "what": "PENT pentecost3d: a front of warm light runs down the stepped street toward the lens; the people on the steps turn as it passes (a rising gust, cloth flapping)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X205"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "bed",
    "part": 8
   },
   {
-   "t": 1062.2,
+   "t": 1064.1,
    "len": 23.1,
    "kind": "move",
    "what": "PENT pentecost3d: people walk up the stepped street ahead of the lens (many footsteps on stone steps, cloth)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X205"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "bed",
    "part": 8
   },
   {
-   "t": 1062.25,
+   "t": 1064.15,
    "len": 0.95,
    "kind": "beat",
    "what": "PENT TBP.sun — the sun comes out of the cloud",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X205"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 8
   },
   {
-   "t": 1063.89,
+   "t": 1065.79,
    "len": 1.1,
    "kind": "beat",
    "what": "PENT TBP.bow — t8 (점검: 3.5–5 s he only stood): small Peter straightens toward 「일어나」 …",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X206"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 8
   },
   {
-   "t": 1063.89,
+   "t": 1065.79,
    "len": 1.1,
    "kind": "act",
    "what": "PENT pentecost3d: small Peter, bowed, straightens up on the platform (cloth)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X206"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 8
   },
   {
-   "t": 1064.59,
+   "t": 1066.49,
    "len": 0,
    "kind": "beat",
    "what": "PENT TBP.c1 — the eased walk crosses the water's edge at tR",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X206"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 8
   },
   {
-   "t": 1064.8,
+   "t": 1066.7,
    "len": 6.2,
    "kind": "move",
    "what": "PENT pentecost3d: the camera speeds up the street and cranes up over the crowd, narrowing onto small Peter on the steps (one rising move)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X206"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "bed",
    "part": 8
   },
   {
-   "t": 1064.89,
+   "t": 1066.79,
    "len": 1.3,
    "kind": "beat",
    "what": "PENT TBP.arm — … both arms open to the crowd …",
@@ -13296,7 +13184,7 @@
    "part": 8
   },
   {
-   "t": 1064.89,
+   "t": 1066.79,
    "len": 1.3,
    "kind": "act",
    "what": "PENT pentecost3d: he opens both arms to the crowd (sleeves, robe)",
@@ -13308,7 +13196,7 @@
    "part": 8
   },
   {
-   "t": 1064.99,
+   "t": 1066.89,
    "len": 4,
    "kind": "beat",
    "what": "PENT TBP.sweep — P3: the second band of light, from him over the crowd to the lens",
@@ -13318,7 +13206,7 @@
    "part": 8
   },
   {
-   "t": 1065,
+   "t": 1066.9,
    "len": 1.2,
    "kind": "light",
    "what": "PENT pentecost3d: warm light swells round Peter on the platform above the crowd",
@@ -13330,72 +13218,62 @@
    "part": 8
   },
   {
-   "t": 1065.7,
+   "t": 1067.6,
    "len": 3.29,
    "kind": "light",
    "what": "PENT pentecost3d: a second band of light runs from him over the crowd to the lens",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X207"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "bed",
    "part": 8
   },
   {
-   "t": 1066.19,
+   "t": 1068.09,
    "len": 1.8,
    "kind": "beat",
    "what": "PENT TBP.fwd — … and go slowly forward …",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X207"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 8
   },
   {
-   "t": 1066.19,
+   "t": 1068.09,
    "len": 1.8,
    "kind": "act",
    "what": "PENT pentecost3d: his arms go slowly forward toward the people (sleeves)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X207"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 8
   },
   {
-   "t": 1068.29,
+   "t": 1070.19,
    "len": 1.4,
    "kind": "beat",
    "what": "PENT TBP.emph — … and once more, higher, as he speaks on",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X208"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 8
   },
   {
-   "t": 1068.29,
+   "t": 1070.19,
    "len": 1.4,
    "kind": "act",
    "what": "PENT pentecost3d: his arms rise once more, higher, as he speaks on (sleeves)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X208"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 8
   },
   {
-   "t": 1069.67,
+   "t": 1071.57,
    "len": 3.99,
    "kind": "sub",
    "what": "sub K11 «칼로 세우는 나라를 기다리던 그가, 이렇게 외쳤습니»",
@@ -13405,7 +13283,7 @@
    "part": 8
   },
   {
-   "t": 1073.71,
+   "t": 1075.61,
    "len": 7.29,
    "kind": "sub",
    "what": "label L150 «사도행전 2장 · 오순절, 베드로가 무리 앞에서»",
@@ -13415,7 +13293,7 @@
    "part": 8
   },
   {
-   "t": 1073.91,
+   "t": 1075.81,
    "len": 7.19,
    "kind": "quote",
    "what": "quote Q150 «너희가 십자가에 못 박은 이 예수를 하나님이 주와 »",
@@ -13425,7 +13303,7 @@
    "part": 8
   },
   {
-   "t": 1077.37,
+   "t": 1079.27,
    "len": 1.15,
    "kind": "gold",
    "what": "gold word 「주와 그리스도」 of Q150",
@@ -13437,7 +13315,7 @@
    "part": 8
   },
   {
-   "t": 1081.2,
+   "t": 1083.1,
    "len": 3.85,
    "kind": "sub",
    "what": "sub K12 «십자가에 달리신 그분이, 바로 그 왕이셨습니다.»",
@@ -13447,7 +13325,7 @@
    "part": 8
   },
   {
-   "t": 1085.3,
+   "t": 1087.2,
    "len": 6.75,
    "kind": "sub",
    "what": "sub N172 «그날, 삼천 명이 세례를 받았습니다. 사람을 취하리»",
@@ -13457,7 +13335,7 @@
    "part": 8
   },
   {
-   "t": 1085.3,
+   "t": 1087.2,
    "len": 0,
    "kind": "beat",
    "what": "PENT TBP.cut — t7 (관리자 #113: the glide over one man's shoulder read as awkward): a clean cut on 「그날」 — lo",
@@ -13467,7 +13345,7 @@
    "part": 8
   },
   {
-   "t": 1085.3,
+   "t": 1087.2,
    "len": 0,
    "kind": "cut",
    "what": "PENT shot op → p4 (TBP.shots)",
@@ -13479,7 +13357,7 @@
    "part": 8
   },
   {
-   "t": 1085.3,
+   "t": 1087.2,
    "len": 1.9,
    "kind": "move",
    "what": "PENT pentecost3d: the drone skims low along a street of walkers toward the sun (rush of air, many footsteps and voices passing under)",
@@ -13490,7 +13368,7 @@
    "part": 8
   },
   {
-   "t": 1087.2,
+   "t": 1089.1,
    "len": 5.1,
    "kind": "beat",
    "what": "PENT TBP.rise",
@@ -13500,7 +13378,7 @@
    "part": 8
   },
   {
-   "t": 1087.2,
+   "t": 1089.1,
    "len": 0,
    "kind": "beat",
    "what": "PENT TBP.land — the crane-and-orbit of the landing look runs under the whole rise",
@@ -13510,7 +13388,7 @@
    "part": 8
   },
   {
-   "t": 1087.2,
+   "t": 1089.1,
    "len": 5.1,
    "kind": "move",
    "what": "PENT pentecost3d: the camera climbs in one slow smooth rise high over the city and the pool (the rush lifting and thinning into open air)",
@@ -13521,7 +13399,7 @@
    "part": 8
   },
   {
-   "t": 1088.76,
+   "t": 1090.66,
    "len": 0,
    "kind": "beat",
    "what": "PENT TBP.c2b",
@@ -13533,7 +13411,7 @@
    "part": 8
   },
   {
-   "t": 1089.11,
+   "t": 1091.01,
    "len": 0.99,
    "kind": "act",
    "what": "PENT pentecost3d: far below in the pool, the first man is laid back under the water and raised (a soft plunge, water streaming, a ring)",
@@ -13547,7 +13425,7 @@
    "part": 8
   },
   {
-   "t": 1089.55,
+   "t": 1091.45,
    "len": 2.75,
    "kind": "act",
    "what": "PENT pentecost3d: the other baptisms follow one after another, about every 0.4 s (soft plunges and rings far below, the crowd's murmur)",
@@ -13560,7 +13438,7 @@
    "part": 8
   },
   {
-   "t": 1092.3,
+   "t": 1094.2,
    "len": 0,
    "kind": "cut",
    "what": "PENT → BREAD cut",
@@ -13574,7 +13452,7 @@
    "part": 8
   },
   {
-   "t": 1092.3,
+   "t": 1094.2,
    "len": 7.85,
    "kind": "sub",
    "what": "sub N173 «믿는 사람들은 누가 시키지 않아도, 서로의 필요를 »",
@@ -13586,7 +13464,7 @@
    "part": 8
   },
   {
-   "t": 1092.3,
+   "t": 1094.2,
    "len": 8.7,
    "kind": "move",
    "what": "BREAD lamp-room3d: the camera trucks slowly along the near side of the lamplit table (one move)",
@@ -13599,7 +13477,7 @@
    "part": 8
   },
   {
-   "t": 1092.8,
+   "t": 1094.7,
    "len": 1.4,
    "kind": "act",
    "what": "BREAD lamp-room3d: the man across the table tears the flat loaf in two (dry crust, crumbs)",
@@ -13613,7 +13491,7 @@
    "part": 8
   },
   {
-   "t": 1094.3,
+   "t": 1096.2,
    "len": 1.7,
    "kind": "act",
    "what": "BREAD lamp-room3d: he hands half the loaf to the man at the end of the table",
@@ -13625,7 +13503,7 @@
    "part": 8
   },
   {
-   "t": 1094.9,
+   "t": 1096.8,
    "len": 1,
    "kind": "act",
    "what": "BREAD lamp-room3d: the clay cup is lifted from the table",
@@ -13637,35 +13515,31 @@
    "part": 8
   },
   {
-   "t": 1095.8,
+   "t": 1097.7,
    "len": 0.5,
    "kind": "act",
    "what": "BREAD lamp-room3d: the receiver's two hands take the half loaf",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X212"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 8
   },
   {
-   "t": 1095.9,
+   "t": 1097.8,
    "len": 1.4,
    "kind": "act",
    "what": "BREAD lamp-room3d: the cup is carried across to the woman at the end",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X212"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "nice",
    "part": 8
   },
   {
-   "t": 1096.9,
+   "t": 1098.8,
    "len": 0.4,
    "kind": "act",
    "what": "BREAD lamp-room3d: she takes the cup in both hands",
@@ -13677,7 +13551,7 @@
    "part": 8
   },
   {
-   "t": 1099.8,
+   "t": 1101.7,
    "len": 1.2,
    "kind": "scene",
    "what": "BREAD → PEN dissolve (light to light: a warm bloom)",
@@ -13689,7 +13563,7 @@
    "part": 8
   },
   {
-   "t": 1100.3,
+   "t": 1102.2,
    "len": 4.9,
    "kind": "line",
    "what": "PEN lamp-room3d: the old man writes one line right → left with a reed pen (penK: reed on papyrus, small pauses between words)",
@@ -13703,7 +13577,7 @@
    "part": 8
   },
   {
-   "t": 1100.4,
+   "t": 1102.3,
    "len": 8.25,
    "kind": "sub",
    "what": "sub N174 «숯불 앞에서 '내 양을 먹이라'는 말씀을 들은 그 »",
@@ -13715,7 +13589,7 @@
    "part": 8
   },
   {
-   "t": 1105.2,
+   "t": 1107.1,
    "len": 0.4,
    "kind": "act",
    "what": "PEN lamp-room3d: the nib lifts from the sheet",
@@ -13727,7 +13601,7 @@
    "part": 8
   },
   {
-   "t": 1105.3,
+   "t": 1107.2,
    "len": 1,
    "kind": "act",
    "what": "PEN lamp-room3d: he lays the reed pen down on the sheet",
@@ -13739,7 +13613,7 @@
    "part": 8
   },
   {
-   "t": 1106.1,
+   "t": 1108,
    "len": 0.9,
    "kind": "act",
    "what": "PEN lamp-room3d: his hand withdraws to his knee; he straightens",
@@ -13753,7 +13627,7 @@
    "part": 8
   },
   {
-   "t": 1106.6,
+   "t": 1108.5,
    "len": 2.8,
    "kind": "move",
    "what": "PEN __LampScrollEnd: penScene: the camera eases back from the written line to the window (the far lake) — CAM_PEN",
@@ -13766,7 +13640,7 @@
    "part": 8
   },
   {
-   "t": 1106.63,
+   "t": 1108.53,
    "len": 0.3,
    "kind": "flash",
    "what": "big change in the render (scene score ≥ 0.25)",
@@ -13780,7 +13654,7 @@
    "part": 8
   },
   {
-   "t": 1108.7,
+   "t": 1110.6,
    "len": 7.2,
    "kind": "sub",
    "what": "label L15 «베드로전서 5장 · 베드로가 교회의 장로들에게»",
@@ -13792,7 +13666,7 @@
    "part": 8
   },
   {
-   "t": 1108.9,
+   "t": 1110.8,
    "len": 7.1,
    "kind": "quote",
    "what": "quote Q140 «너희 중에 있는 하나님의 양 무리를 치되»",
@@ -13804,7 +13678,7 @@
    "part": 8
   },
   {
-   "t": 1109.1,
+   "t": 1111,
    "len": 0.9,
    "kind": "line",
    "what": "PEN __LampScrollEnd: penScene: the written line wakes to gold right → left (a burst where it starts, 9.3–9.6)",
@@ -13818,7 +13692,7 @@
    "part": 8
   },
   {
-   "t": 1109.4,
+   "t": 1111.3,
    "len": 2.9,
    "kind": "move",
    "what": "PEN __LampScrollEnd: penScene: the camera settles on, slower (CAM_PEN 9.6 → 13)",
@@ -13831,7 +13705,7 @@
    "part": 8
   },
   {
-   "t": 1110,
+   "t": 1111.9,
    "len": 2.2,
    "kind": "light",
    "what": "PEN __LampScrollEnd: penScene: the line's light swells over the frame",
@@ -13845,7 +13719,7 @@
    "part": 8
   },
   {
-   "t": 1110.67,
+   "t": 1112.57,
    "len": 1.15,
    "kind": "gold",
    "what": "gold word 「양 무리를 치되」 of Q140",
@@ -13857,7 +13731,7 @@
    "part": 8
   },
   {
-   "t": 1111.1,
+   "t": 1113,
    "len": 2.6,
    "kind": "light",
    "what": "film.html BL.HILL: the lamp's gold runs over the crowd on the hillside (a warm front from the left)",
@@ -13868,7 +13742,7 @@
    "part": 8
   },
   {
-   "t": 1111.1,
+   "t": 1113,
    "len": 1.2,
    "kind": "scene",
    "what": "PEN → HILL dissolve (light to light: a warm bloom)",
@@ -13878,7 +13752,7 @@
    "part": 8
   },
   {
-   "t": 1111.1,
+   "t": 1113,
    "len": 5,
    "kind": "move",
    "what": "HILL galilee3d: S2: a slow 50° arc behind him on the crest, the crowd on the slope below",
@@ -13890,7 +13764,7 @@
    "part": 8
   },
   {
-   "t": 1111.1,
+   "t": 1113,
    "len": 1.1,
    "kind": "act",
    "what": "HILL galilee3d: S2: heads in the crowd rise toward him in a ripple, each on his own delay",
@@ -13902,7 +13776,7 @@
    "part": 8
   },
   {
-   "t": 1113.3,
+   "t": 1115.2,
    "len": 0,
    "kind": "beat",
    "what": "HILL galilee3d.beats.l1",
@@ -13912,7 +13786,7 @@
    "part": 8
   },
   {
-   "t": 1116.1,
+   "t": 1118,
    "len": 0,
    "kind": "cut",
    "what": "HILL → M25 cut",
@@ -13926,7 +13800,7 @@
    "part": 8
   },
   {
-   "t": 1116.1,
+   "t": 1118,
    "len": 8.45,
    "kind": "sub",
    "what": "sub N36 «예수님이 다시 오시는 그날, 왕은 그 나라 사람들에»",
@@ -13938,7 +13812,7 @@
    "part": 8
   },
   {
-   "t": 1116.1,
+   "t": 1118,
    "len": 0.9,
    "kind": "beat",
    "what": "M25 nocturne25.beats.walk",
@@ -13950,7 +13824,7 @@
    "part": 8
   },
   {
-   "t": 1116.2,
+   "t": 1118.1,
    "len": 0,
    "kind": "beat",
    "what": "M25 nocturne25.beats.b0",
@@ -13962,7 +13836,7 @@
    "part": 8
   },
   {
-   "t": 1116.2,
+   "t": 1118.1,
    "len": 8.3,
    "kind": "move",
    "what": "M25 nocturne25: the camera trucks diagonally down the street of doors, panning from door to door",
@@ -13975,7 +13849,7 @@
    "part": 8
   },
   {
-   "t": 1116.65,
+   "t": 1118.55,
    "len": 2.3,
    "kind": "beat",
    "what": "M25 nocturne25.beats.bread",
@@ -13987,7 +13861,7 @@
    "part": 8
   },
   {
-   "t": 1116.65,
+   "t": 1118.55,
    "len": 2.3,
    "kind": "act",
    "what": "M25 nocturne25: at the north door a woman hands a loaf to a poor man (bread lifted, taken 1.3 s in, cloth rustle)",
@@ -14001,60 +13875,60 @@
    "part": 8
   },
   {
-   "t": 1118.3,
+   "t": 1120.2,
    "len": 6,
    "kind": "act",
    "what": "M25 nocturne25: a stranger with a staff walks up the street to the south door and stops on the threshold stone (steps, staff taps)",
    "src": "module",
    "covered": true,
    "sfx": [
-    "X218"
+    "X217"
    ],
    "as": "bed",
    "part": 8
   },
   {
-   "t": 1119.1,
+   "t": 1121,
    "len": 0.75,
    "kind": "act",
    "what": "M25 nocturne25: a shooting star streaks right → left across the night sky",
    "src": "module",
    "covered": true,
    "sfx": [
-    "X219"
+    "X218"
    ],
    "as": "spot",
    "priority": "must",
    "part": 8
   },
   {
-   "t": 1119.9,
+   "t": 1121.8,
    "len": 2.3,
    "kind": "beat",
    "what": "M25 nocturne25.beats.water",
    "src": "beat",
    "covered": true,
    "sfx": [
-    "X219"
+    "X218"
    ],
    "part": 8
   },
   {
-   "t": 1119.9,
+   "t": 1121.8,
    "len": 2.3,
    "kind": "act",
    "what": "M25 nocturne25: at the middle door a man hands a bowl of water to a thirsty man (water sloshes, it changes hands 1.3 s in)",
    "src": "module",
    "covered": true,
    "sfx": [
-    "X219"
+    "X218"
    ],
    "as": "spot",
    "priority": "nice",
    "part": 8
   },
   {
-   "t": 1121.5,
+   "t": 1123.4,
    "len": 1.6,
    "kind": "act",
    "what": "M25 nocturne25: the south door swings open (wood creak)",
@@ -14068,7 +13942,7 @@
    "part": 8
   },
   {
-   "t": 1121.7,
+   "t": 1123.6,
    "len": 3.4,
    "kind": "beat",
    "what": "M25 nocturne25.beats.stranger — the host opens and steps back · the stranger at the threshold · inside (after the cut)",
@@ -14080,7 +13954,7 @@
    "part": 8
   },
   {
-   "t": 1122.1,
+   "t": 1124,
    "len": 4.9,
    "kind": "beat",
    "what": "M25 nocturne25.beats.lbWalk — the lamp-bearers walk on down the lane … and stop",
@@ -14092,7 +13966,7 @@
    "part": 8
   },
   {
-   "t": 1122.2,
+   "t": 1124.1,
    "len": 13.85,
    "kind": "sub",
    "what": "label L13 «마태복음 25장 · 인자가 영광으로 올 때에»",
@@ -14104,7 +13978,7 @@
    "part": 8
   },
   {
-   "t": 1122.3,
+   "t": 1124.2,
    "len": 2.2,
    "kind": "act",
    "what": "M25 nocturne25: he drinks from the bowl and lowers it (sips, water)",
@@ -14118,7 +13992,7 @@
    "part": 8
   },
   {
-   "t": 1122.3,
+   "t": 1124.2,
    "len": 1.6,
    "kind": "act",
    "what": "M25 nocturne25: the host steps back inside and gestures the stranger in (sleeve)",
@@ -14132,7 +14006,7 @@
    "part": 8
   },
   {
-   "t": 1124.5,
+   "t": 1126.4,
    "len": 0,
    "kind": "cut",
    "what": "M25 b → c (S25)",
@@ -14146,7 +14020,7 @@
    "part": 8
   },
   {
-   "t": 1124.5,
+   "t": 1126.4,
    "len": 0,
    "kind": "beat",
    "what": "M25 nocturne25.beats.c0",
@@ -14158,7 +14032,7 @@
    "part": 8
   },
   {
-   "t": 1124.5,
+   "t": 1126.4,
    "len": 2.86,
    "kind": "act",
    "what": "M25 nocturne25: four lamp-bearers walk on down the lane and stop (footsteps on packed earth, lamps swinging)",
@@ -14171,7 +14045,7 @@
    "part": 8
   },
   {
-   "t": 1124.8,
+   "t": 1126.7,
    "len": 11.35,
    "kind": "quote",
    "what": "quote Q20 «내가 진실로 너희에게 이르노니 너희가 여기 내 형제»",
@@ -14183,7 +14057,7 @@
    "part": 8
   },
   {
-   "t": 1124.8,
+   "t": 1126.7,
    "len": 0,
    "kind": "beat",
    "what": "M25 nocturne25.beats.rise0",
@@ -14195,7 +14069,7 @@
    "part": 8
   },
   {
-   "t": 1124.8,
+   "t": 1126.7,
    "len": 8.4,
    "kind": "move",
    "what": "M25 nocturne25: the camera cranes up and tilts up to the rising light",
@@ -14208,7 +14082,7 @@
    "part": 8
   },
   {
-   "t": 1125.1,
+   "t": 1127,
    "len": 3.3,
    "kind": "beat",
    "what": "M25 nocturne25.beats.branch — each door lamp's light runs to the middle of the lane (near → far)",
@@ -14218,7 +14092,7 @@
    "part": 8
   },
   {
-   "t": 1125.1,
+   "t": 1127,
    "len": 3.3,
    "kind": "light",
    "what": "M25 nocturne25: each door lamp's light runs out to the middle of the lane, near → far (a soft tick per lamp)",
@@ -14229,7 +14103,7 @@
    "part": 8
   },
   {
-   "t": 1125.5,
+   "t": 1127.4,
    "len": 4.2,
    "kind": "beat",
    "what": "M25 nocturne25.beats.river — … and along it to the far end: one light",
@@ -14239,7 +14113,7 @@
    "part": 8
   },
   {
-   "t": 1125.5,
+   "t": 1127.4,
    "len": 4.2,
    "kind": "light",
    "what": "M25 nocturne25: the lights join into one river of light running down the lane to the far end",
@@ -14250,7 +14124,7 @@
    "part": 8
   },
   {
-   "t": 1127.1,
+   "t": 1129,
    "len": 0.95,
    "kind": "beat",
    "what": "M25 nocturne25.beats.turn — surprised, they turn to each other (staggered .16 s)",
@@ -14260,7 +14134,7 @@
    "part": 8
   },
   {
-   "t": 1127.1,
+   "t": 1129,
    "len": 1.43,
    "kind": "act",
    "what": "M25 nocturne25: surprised, they turn to each other — a step round, a jolt, a hand to the chest (scuffs, robes, a breath)",
@@ -14272,7 +14146,7 @@
    "part": 8
   },
   {
-   "t": 1128.2,
+   "t": 1130.1,
    "len": 1.8,
    "kind": "beat",
    "what": "M25 nocturne25.beats.look — they turn back to the light and look up at it",
@@ -14284,7 +14158,7 @@
    "part": 8
   },
   {
-   "t": 1128.2,
+   "t": 1130.1,
    "len": 8.75,
    "kind": "beat",
    "what": "M25 nocturne25.beats.dawn — the sky warms toward the golden morning (N180), slowly",
@@ -14296,7 +14170,7 @@
    "part": 8
   },
   {
-   "t": 1128.2,
+   "t": 1130.1,
    "len": 2.4,
    "kind": "act",
    "what": "M25 nocturne25: they turn back to the light and look up at it (robes)",
@@ -14310,7 +14184,7 @@
    "part": 8
   },
   {
-   "t": 1128.2,
+   "t": 1130.1,
    "len": 8.75,
    "kind": "light",
    "what": "M25 nocturne25: the night sky warms slowly toward a golden morning",
@@ -14323,7 +14197,7 @@
    "part": 8
   },
   {
-   "t": 1128.9,
+   "t": 1130.8,
    "len": 7.55,
    "kind": "beat",
    "what": "M25 nocturne25.beats.rise — it rises",
@@ -14335,7 +14209,7 @@
    "part": 8
   },
   {
-   "t": 1128.9,
+   "t": 1130.8,
    "len": 7.55,
    "kind": "light",
    "what": "M25 nocturne25: the joined light swells and lifts over the roofs like a low sun",
@@ -14348,7 +14222,7 @@
    "part": 8
   },
   {
-   "t": 1129.34,
+   "t": 1131.24,
    "len": 1.15,
    "kind": "gold",
    "what": "gold word 「지극히 작은 자 하나에게」 of Q20",
@@ -14360,7 +14234,7 @@
    "part": 8
   },
   {
-   "t": 1135.25,
+   "t": 1137.15,
    "len": 1.7,
    "kind": "scene",
    "what": "M25 → P6B dissolve (light to light: a warm bloom)",
@@ -14370,7 +14244,7 @@
    "part": 8
   },
   {
-   "t": 1135.25,
+   "t": 1137.15,
    "len": 5.3,
    "kind": "move",
    "what": "P6B illum-world: the camera pushes in slowly on the miniature",
@@ -14382,7 +14256,7 @@
    "part": 8
   },
   {
-   "t": 1136.05,
+   "t": 1137.95,
    "len": 10.98,
    "kind": "sub",
    "what": "label L14 «요한계시록 21장 · 새 하늘과 새 땅»",
@@ -14392,7 +14266,7 @@
    "part": 8
   },
   {
-   "t": 1136.25,
+   "t": 1138.15,
    "len": 10.88,
    "kind": "quote",
    "what": "quote Q21 «모든 눈물을 그 눈에서 닦아 주시니 다시는 사망이 »",
@@ -14402,7 +14276,7 @@
    "part": 8
   },
   {
-   "t": 1136.4,
+   "t": 1138.3,
    "len": 1.15,
    "kind": "gold",
    "what": "gold word 「모든 눈물을」 of Q21",
@@ -14414,7 +14288,7 @@
    "part": 8
   },
   {
-   "t": 1139.29,
+   "t": 1141.19,
    "len": 0,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.q",
@@ -14426,7 +14300,7 @@
    "part": 8
   },
   {
-   "t": 1139.35,
+   "t": 1141.25,
    "len": 1.89,
    "kind": "light",
    "what": "P6B illum-world: a glint sweeps every gold surface at once (burnished gold leaf: the sky, the band, the stars, the ivy)",
@@ -14440,7 +14314,7 @@
    "part": 8
   },
   {
-   "t": 1140.55,
+   "t": 1142.45,
    "len": 3.28,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.dev",
@@ -14450,7 +14324,7 @@
    "part": 8
   },
   {
-   "t": 1140.55,
+   "t": 1142.45,
    "len": 3.28,
    "kind": "act",
    "what": "P6B illum-world: the painted miniature develops into the 3D world it was painted from (paint becoming land)",
@@ -14461,7 +14335,7 @@
    "part": 8
   },
   {
-   "t": 1143.07,
+   "t": 1144.97,
    "len": 6.42,
    "kind": "act",
    "what": "P6B illum-world: the page's frame opens out past the screen: the world rises",
@@ -14472,7 +14346,7 @@
    "part": 8
   },
   {
-   "t": 1143.32,
+   "t": 1145.22,
    "len": 3.78,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.open",
@@ -14482,7 +14356,7 @@
    "part": 8
   },
   {
-   "t": 1143.57,
+   "t": 1145.47,
    "len": 6.33,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.lift",
@@ -14492,7 +14366,7 @@
    "part": 8
   },
   {
-   "t": 1143.57,
+   "t": 1145.47,
    "len": 11.89,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.crane",
@@ -14502,7 +14376,7 @@
    "part": 8
   },
   {
-   "t": 1143.57,
+   "t": 1145.47,
    "len": 6.33,
    "kind": "act",
    "what": "P6B gold-world3d: the land swells up out of the page (relief rising, houses and trees growing)",
@@ -14513,7 +14387,7 @@
    "part": 8
   },
   {
-   "t": 1143.57,
+   "t": 1145.47,
    "len": 11.89,
    "kind": "move",
    "what": "P6B gold-world3d: the camera cranes up and tilts toward the horizon: the world opens out",
@@ -14524,7 +14398,7 @@
    "part": 8
   },
   {
-   "t": 1144.58,
+   "t": 1146.48,
    "len": 10.88,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.gold",
@@ -14534,7 +14408,7 @@
    "part": 8
   },
   {
-   "t": 1144.58,
+   "t": 1146.48,
    "len": 10.88,
    "kind": "light",
    "what": "P6B gold-world3d: the gold runs out from the middle of the land to the horizon (gilding spreading)",
@@ -14545,7 +14419,7 @@
    "part": 8
   },
   {
-   "t": 1147.23,
+   "t": 1149.13,
    "len": 7.38,
    "kind": "sub",
    "what": "sub S1 «그러니까 하나님 나라는, 왕이신 예수님이 다스리시는»",
@@ -14557,7 +14431,7 @@
    "part": 8
   },
   {
-   "t": 1149.7,
+   "t": 1151.6,
    "len": 0,
    "kind": "cut",
    "what": "P6B illum → world (SC6)",
@@ -14569,7 +14443,7 @@
    "part": 8
   },
   {
-   "t": 1152.58,
+   "t": 1154.48,
    "len": 2.88,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.approach",
@@ -14579,7 +14453,7 @@
    "part": 8
   },
   {
-   "t": 1152.58,
+   "t": 1154.48,
    "len": 2.88,
    "kind": "light",
    "what": "P6B gold-world3d: the sun goes down: the gilding quiets, dusk falls over the land",
@@ -14590,7 +14464,7 @@
    "part": 8
   },
   {
-   "t": 1152.58,
+   "t": 1154.48,
    "len": 2.88,
    "kind": "act",
    "what": "P6B gold-world3d: one long glide down over the land to one house's window",
@@ -14601,7 +14475,7 @@
    "part": 8
   },
   {
-   "t": 1153.81,
+   "t": 1155.71,
    "len": 0,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.c",
@@ -14613,7 +14487,7 @@
    "part": 8
   },
   {
-   "t": 1154.46,
+   "t": 1156.36,
    "len": 1,
    "kind": "scene",
    "what": "P6B → P2 dissolve",
@@ -14625,7 +14499,7 @@
    "part": 8
   },
   {
-   "t": 1154.46,
+   "t": 1156.36,
    "len": 5.05,
    "kind": "beat",
    "what": "P2 glass-shatter3.beats.rew — B3: the rewind (from the sun pane outward) is already running at the block start",
@@ -14637,7 +14511,7 @@
    "part": 8
   },
   {
-   "t": 1154.46,
+   "t": 1156.36,
    "len": 6,
    "kind": "move",
    "what": "P2 glass-shatter3: the camera descends from under the sun pane down to the man in the glass (K2)",
@@ -14651,7 +14525,7 @@
    "part": 8
   },
   {
-   "t": 1154.46,
+   "t": 1156.36,
    "len": 8.01,
    "kind": "act",
    "what": "P2 glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame, from the sun pane outward (glass reversing off the stone)",
@@ -14665,7 +14539,7 @@
    "part": 8
   },
   {
-   "t": 1154.46,
+   "t": 1156.36,
    "len": 8.01,
    "kind": "light",
    "what": "P2 glass-shatter3: each pane relights as it seats again, its cracks glowing as gold seams (kintsugi)",
@@ -14679,7 +14553,7 @@
    "part": 8
   },
   {
-   "t": 1154.46,
+   "t": 1156.36,
    "len": 8.01,
    "kind": "light",
    "what": "P2 glass-shatter3: the coloured light floods back over the nave floor",
@@ -14693,7 +14567,7 @@
    "part": 8
   },
   {
-   "t": 1154.64,
+   "t": 1156.54,
    "len": 0.82,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.lamps",
@@ -14705,7 +14579,7 @@
    "part": 8
   },
   {
-   "t": 1154.64,
+   "t": 1156.54,
    "len": 0.82,
    "kind": "light",
    "what": "P6B gold-world3d: a far-shore village (left) lights its lamps, window after window",
@@ -14719,7 +14593,7 @@
    "part": 8
   },
   {
-   "t": 1154.86,
+   "t": 1156.76,
    "len": 6.96,
    "kind": "sub",
    "what": "sub S2 «쓰러진 사람이 일어나고, 죄인이 용서받고, 밀려난 »",
@@ -14731,7 +14605,7 @@
    "part": 8
   },
   {
-   "t": 1161.59,
+   "t": 1163.49,
    "len": 0.88,
    "kind": "act",
    "what": "P2 glass-shatter3: the man in the glass turns back to the sun (lead and glass)",
@@ -14745,7 +14619,7 @@
    "part": 8
   },
   {
-   "t": 1161.67,
+   "t": 1163.57,
    "len": 0.8,
    "kind": "scene",
    "what": "P2 → VEIL dissolve",
@@ -14757,8 +14631,8 @@
    "part": 8
   },
   {
-   "t": 1161.67,
-   "len": 2,
+   "t": 1163.57,
+   "len": 2.55,
    "kind": "move",
    "what": "VEIL veil-temple: the plan stands up and the camera cranes down into the court and travels through the doors to the veil (one long move)",
    "src": "module",
@@ -14771,8 +14645,8 @@
    "part": 8
   },
   {
-   "t": 1161.67,
-   "len": 0.75,
+   "t": 1163.57,
+   "len": 0.1,
    "kind": "act",
    "what": "VEIL veil-temple: the ink lines rise into stone walls (the sanctuary first, the courts, the outer walls)",
    "src": "module",
@@ -14785,8 +14659,8 @@
    "part": 8
   },
   {
-   "t": 1161.67,
-   "len": 1.35,
+   "t": 1163.57,
+   "len": 0.3,
    "kind": "light",
    "what": "VEIL veil-temple: colour develops outward from the sanctuary: ink turns to lit limestone and gold",
    "src": "module",
@@ -14799,8 +14673,8 @@
    "part": 8
   },
   {
-   "t": 1161.67,
-   "len": 2,
+   "t": 1163.57,
+   "len": 2.55,
    "kind": "light",
    "what": "VEIL veil-temple: the Holy Place's lamps come alight: the lampstand's seven flames, the coals of the incense altar",
    "src": "module",
@@ -14813,7 +14687,19 @@
    "part": 8
   },
   {
-   "t": 1162.07,
+   "t": 1163.87,
+   "len": 0,
+   "kind": "beat",
+   "what": "VEIL veil-temple.beats.dev1 — colour develops outward from the sanctuary (seen from above)",
+   "src": "beat",
+   "covered": true,
+   "sfx": [
+    "X021s"
+   ],
+   "part": 8
+  },
+  {
+   "t": 1163.97,
    "len": 4.78,
    "kind": "sub",
    "what": "sub S3 «왕은 그 나라를, 칼이 아니라 십자가로 여셨습니다.»",
@@ -14825,29 +14711,7 @@
    "part": 8
   },
   {
-   "t": 1162.12,
-   "len": 0,
-   "kind": "beat",
-   "what": "VEIL veil-temple.beats.rise1 — ink lines rise into walls",
-   "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X021s"
-   ],
-   "part": 8
-  },
-  {
-   "t": 1163.02,
-   "len": 0,
-   "kind": "beat",
-   "what": "VEIL veil-temple.beats.dev1 — colour develops outward from the sanctuary",
-   "src": "beat",
-   "covered": false,
-   "sfx": [],
-   "part": 8
-  },
-  {
-   "t": 1163.32,
+   "t": 1165.22,
    "len": 0,
    "kind": "beat",
    "what": "VEIL veil-temple.beats.tear0 — the tear starts as \"위로부터\" is read",
@@ -14857,7 +14721,7 @@
    "part": 8
   },
   {
-   "t": 1163.32,
+   "t": 1165.22,
    "len": 4.18,
    "kind": "act",
    "what": "VEIL veil-temple: the veil tears from the top to the bottom (heavy woven linen ripping), the cloth falling open",
@@ -14868,7 +14732,7 @@
    "part": 8
   },
   {
-   "t": 1163.32,
+   "t": 1165.22,
    "len": 3.83,
    "kind": "light",
    "what": "VEIL veil-temple: warm white-gold light pours through the tear (bloom, haze, dust in it)",
@@ -14879,7 +14743,7 @@
    "part": 8
   },
   {
-   "t": 1163.62,
+   "t": 1165.52,
    "len": 3.88,
    "kind": "beat",
    "what": "VEIL veil-temple.beats.ramp — speed ramp: 1× → 0.25× → 1×",
@@ -14889,7 +14753,7 @@
    "part": 8
   },
   {
-   "t": 1163.62,
+   "t": 1165.52,
    "len": 3.88,
    "kind": "act",
    "what": "VEIL veil-temple: the speed ramp: the world slows to 0.25× while the veil tears, then back to 1×",
@@ -14900,17 +14764,17 @@
    "part": 8
   },
   {
-   "t": 1163.67,
+   "t": 1166.12,
    "len": 0,
    "kind": "beat",
-   "what": "VEIL veil-temple.beats.move1 — the camera comes to rest before the veil",
+   "what": "VEIL veil-temple.beats.move1 — the camera comes to rest before the veil (as the top rips)",
    "src": "beat",
    "covered": false,
    "sfx": [],
    "part": 8
   },
   {
-   "t": 1166.7,
+   "t": 1168.6,
    "len": 0.8,
    "kind": "scene",
    "what": "VEIL → P6A dissolve",
@@ -14922,7 +14786,7 @@
    "part": 8
   },
   {
-   "t": 1166.7,
+   "t": 1168.6,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.f — torches on the Temple courts",
@@ -14934,7 +14798,7 @@
    "part": 8
   },
   {
-   "t": 1166.7,
+   "t": 1168.6,
    "len": 7.4,
    "kind": "light",
    "what": "P6A olivet3d: the light relays city to city across the night earth (a swell of lines and lights, peak 4–5 s in)",
@@ -14948,7 +14812,7 @@
    "part": 8
   },
   {
-   "t": 1166.7,
+   "t": 1168.6,
    "len": 5,
    "kind": "act",
    "what": "P6A olivet3d: the globe turns east from over Jerusalem to over Korea",
@@ -14962,7 +14826,7 @@
    "part": 8
   },
   {
-   "t": 1167.1,
+   "t": 1169,
    "len": 6.05,
    "kind": "sub",
    "what": "sub S4 «그 나라는 지금 겨자씨처럼 자라고, 왕이 다시 오시»",
@@ -14974,7 +14838,7 @@
    "part": 8
   },
   {
-   "t": 1173.4,
+   "t": 1175.3,
    "len": 0.7,
    "kind": "scene",
    "what": "P6A → P6B dissolve (light to light: a warm bloom)",
@@ -14984,7 +14848,7 @@
    "part": 8
   },
   {
-   "t": 1173.4,
+   "t": 1175.3,
    "len": 9.45,
    "kind": "sub",
    "what": "sub N180 «그날까지, 베드로처럼 잘못 알아듣고 넘어져 우는 사»",
@@ -14994,7 +14858,7 @@
    "part": 8
   },
   {
-   "t": 1173.4,
+   "t": 1175.3,
    "len": 0.86,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.crane",
@@ -15004,7 +14868,7 @@
    "part": 8
   },
   {
-   "t": 1173.4,
+   "t": 1175.3,
    "len": 1.72,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.gold",
@@ -15014,7 +14878,7 @@
    "part": 8
   },
   {
-   "t": 1173.4,
+   "t": 1175.3,
    "len": 28.87,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.approach",
@@ -15024,7 +14888,7 @@
    "part": 8
   },
   {
-   "t": 1173.4,
+   "t": 1175.3,
    "len": 17.46,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.dusk",
@@ -15034,7 +14898,7 @@
    "part": 8
   },
   {
-   "t": 1173.4,
+   "t": 1175.3,
    "len": 18.24,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.lamps",
@@ -15044,7 +14908,7 @@
    "part": 8
   },
   {
-   "t": 1173.4,
+   "t": 1175.3,
    "len": 0.86,
    "kind": "move",
    "what": "P6B gold-world3d: the camera cranes up and tilts toward the horizon: the world opens out",
@@ -15056,7 +14920,7 @@
    "part": 8
   },
   {
-   "t": 1173.4,
+   "t": 1175.3,
    "len": 1.72,
    "kind": "light",
    "what": "P6B gold-world3d: the gold runs out from the middle of the land to the horizon (gilding spreading)",
@@ -15068,7 +14932,7 @@
    "part": 8
   },
   {
-   "t": 1173.4,
+   "t": 1175.3,
    "len": 17.46,
    "kind": "light",
    "what": "P6B gold-world3d: the sun goes down: the gilding quiets, dusk falls over the land",
@@ -15080,7 +14944,7 @@
    "part": 8
   },
   {
-   "t": 1173.4,
+   "t": 1175.3,
    "len": 28.87,
    "kind": "act",
    "what": "P6B gold-world3d: one long glide down over the land to one house's window",
@@ -15092,7 +14956,7 @@
    "part": 8
   },
   {
-   "t": 1173.4,
+   "t": 1175.3,
    "len": 1.19,
    "kind": "light",
    "what": "P6B gold-world3d: a far-shore village (left) lights its lamps, window after window",
@@ -15104,33 +14968,29 @@
    "part": 8
   },
   {
-   "t": 1174.1,
+   "t": 1176,
    "len": 0,
    "kind": "beat",
    "what": "P6A olivet3d.beats.g",
    "src": "beat",
-   "covered": true,
-   "sfx": [
-    "X227"
-   ],
+   "covered": false,
+   "sfx": [],
    "part": 8
   },
   {
-   "t": 1174.59,
+   "t": 1176.49,
    "len": 2.05,
    "kind": "light",
    "what": "P6B gold-world3d: a far-shore village (right) lights its lamps, window after window",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X227"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
    "priority": "must",
    "part": 8
   },
   {
-   "t": 1176.63,
+   "t": 1178.53,
    "len": 2.05,
    "kind": "light",
    "what": "P6B gold-world3d: a village on the lake's left shore lights its lamps, window after window",
@@ -15142,7 +15002,7 @@
    "part": 8
   },
   {
-   "t": 1178.68,
+   "t": 1180.58,
    "len": 2.05,
    "kind": "light",
    "what": "P6B gold-world3d: a near village lights its lamps, window after window",
@@ -15154,7 +15014,7 @@
    "part": 8
   },
   {
-   "t": 1180.73,
+   "t": 1182.63,
    "len": 2.05,
    "kind": "light",
    "what": "P6B gold-world3d: a village on the lake's right shore lights its lamps, window after window",
@@ -15166,7 +15026,7 @@
    "part": 8
   },
   {
-   "t": 1183.1,
+   "t": 1185,
    "len": 10.75,
    "kind": "sub",
    "what": "sub N29d «그 부르심 앞에서 예수님을 내 왕으로 믿고 따를 때»",
@@ -15176,7 +15036,7 @@
    "part": 8
   },
   {
-   "t": 1183.1,
+   "t": 1185,
    "len": 0,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.d",
@@ -15186,7 +15046,7 @@
    "part": 8
   },
   {
-   "t": 1183.26,
+   "t": 1185.16,
    "len": 8.38,
    "kind": "light",
    "what": "P6B gold-world3d: the lamp village lights its windows one by one (the last village)",
@@ -15197,7 +15057,7 @@
    "part": 8
   },
   {
-   "t": 1187.14,
+   "t": 1189.04,
    "len": 0,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.target",
@@ -15207,7 +15067,7 @@
    "part": 8
   },
   {
-   "t": 1187.14,
+   "t": 1189.04,
    "len": 1.09,
    "kind": "light",
    "what": "P6B gold-world3d: the window we go to lights (\"사람의 삶에\")",
@@ -15219,7 +15079,7 @@
    "part": 8
   },
   {
-   "t": 1194.1,
+   "t": 1196,
    "len": 8.85,
    "kind": "sub",
    "what": "sub N29e «왕이 먼저 우리를 찾아오셨기에, 우리도 곁의 작은 »",
@@ -15229,7 +15089,7 @@
    "part": 8
   },
   {
-   "t": 1200.48,
+   "t": 1202.38,
    "len": 2.33,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.glow",
@@ -15239,7 +15099,7 @@
    "part": 8
   },
   {
-   "t": 1200.48,
+   "t": 1202.38,
    "len": 2.33,
    "kind": "light",
    "what": "P6B gold-world3d: that window's light swells (the light-to-light dissolve into the prayer room)",
@@ -15251,7 +15111,7 @@
    "part": 8
   },
   {
-   "t": 1202.04,
+   "t": 1203.94,
    "len": 0.75,
    "kind": "scene",
    "what": "P6B world → room (SC6)",
@@ -15261,7 +15121,7 @@
    "part": 8
   },
   {
-   "t": 1202.04,
+   "t": 1203.94,
    "len": 9.69,
    "kind": "light",
    "what": "P6B prayer-room: the window's sunlight slides across the floor toward the kneeling man",
@@ -15272,7 +15132,7 @@
    "part": 8
   },
   {
-   "t": 1202.04,
+   "t": 1203.94,
    "len": 10.68,
    "kind": "act",
    "what": "P6B prayer-room: a soft cloud shadow passes across the window's light on the floor and the wall",
@@ -15283,7 +15143,7 @@
    "part": 8
   },
   {
-   "t": 1202.5,
+   "t": 1204.4,
    "len": 0,
    "kind": "beat",
    "what": "P6B gold-world3d.beats.e",
@@ -15293,7 +15153,7 @@
    "part": 8
   },
   {
-   "t": 1203.2,
+   "t": 1205.1,
    "len": 10.05,
    "kind": "sub",
    "what": "sub N30 «주기도문의 '나라가 임하시오며'는, '하나님, 온 »",
@@ -15303,7 +15163,7 @@
    "part": 8
   },
   {
-   "t": 1207.88,
+   "t": 1209.78,
    "len": 10.84,
    "kind": "act",
    "what": "P6B prayer-room: a soft cloud shadow passes across the window's light on the floor and the wall",
@@ -15314,7 +15174,7 @@
    "part": 8
   },
   {
-   "t": 1210.57,
+   "t": 1212.47,
    "len": 3.43,
    "kind": "beat",
    "what": "P6B RT6.reach",
@@ -15324,7 +15184,7 @@
    "part": 8
   },
   {
-   "t": 1210.57,
+   "t": 1212.47,
    "len": 3.43,
    "kind": "light",
    "what": "P6B prayer-room: the light reaches the man and the scroll; a soft pool of light round them",
@@ -15335,7 +15195,7 @@
    "part": 8
   },
   {
-   "t": 1213.3,
+   "t": 1215.2,
    "len": 8.7,
    "kind": "sub",
    "what": "label L2 «마태복음 6장 · 주기도문, 예수님이 가르쳐 주신 »",
@@ -15345,7 +15205,7 @@
    "part": 8
   },
   {
-   "t": 1213.5,
+   "t": 1215.4,
    "len": 8.45,
    "kind": "quote",
    "what": "quote Q2 «나라가 임하시오며 뜻이 하늘에서 이루어진 것 같이 »",
@@ -15355,7 +15215,7 @@
    "part": 8
   },
   {
-   "t": 1213.58,
+   "t": 1215.48,
    "len": 3.38,
    "kind": "beat",
    "what": "P6B RT6.dollyIn",
@@ -15365,7 +15225,7 @@
    "part": 8
   },
   {
-   "t": 1213.58,
+   "t": 1215.48,
    "len": 3.38,
    "kind": "move",
    "what": "P6B prayer-room: a slow dolly in toward the kneeling man's back",
@@ -15376,7 +15236,7 @@
    "part": 8
   },
   {
-   "t": 1213.62,
+   "t": 1215.52,
    "len": 1.1,
    "kind": "gold",
    "what": "gold word 「나라가 임하시오며」 of Q2",
@@ -15388,7 +15248,7 @@
    "part": 8
   },
   {
-   "t": 1213.67,
+   "t": 1215.57,
    "len": 1.86,
    "kind": "beat",
    "what": "P6B RT6.bow",
@@ -15398,7 +15258,7 @@
    "part": 8
   },
   {
-   "t": 1213.67,
+   "t": 1215.57,
    "len": 1.86,
    "kind": "act",
    "what": "P6B prayer-room: the kneeling man bows his head a little deeper in prayer",
@@ -15410,7 +15270,7 @@
    "part": 8
   },
   {
-   "t": 1214.82,
+   "t": 1216.72,
    "len": 9.88,
    "kind": "act",
    "what": "P6B prayer-room: a soft cloud shadow passes across the window's light on the floor and the wall",
@@ -15421,7 +15281,7 @@
    "part": 8
   },
   {
-   "t": 1216.03,
+   "t": 1217.93,
    "len": 11.87,
    "kind": "beat",
    "what": "P6B RT6.widen",
@@ -15431,7 +15291,7 @@
    "part": 8
   },
   {
-   "t": 1216.03,
+   "t": 1217.93,
    "len": 8.67,
    "kind": "light",
    "what": "P6B prayer-room: the light widens over the whole room (a broad warm wash)",
@@ -15442,7 +15302,7 @@
    "part": 8
   },
   {
-   "t": 1222.2,
+   "t": 1224.1,
    "len": 24.8,
    "kind": "end",
    "what": "end E1 «영상 속 주요 말씀 · 마가복음 1장 · 마태복음 »",
@@ -15454,7 +15314,7 @@
    "part": 8
   },
   {
-   "t": 1222.2,
+   "t": 1224.1,
    "len": 1.5,
    "kind": "beat",
    "what": "P6B RT6.dusk",
@@ -15464,7 +15324,7 @@
    "part": 8
   },
   {
-   "t": 1222.2,
+   "t": 1224.1,
    "len": 1.5,
    "kind": "light",
    "what": "P6B prayer-room: evening: the window light narrows down to the clay lamp, the room sinks toward night",
@@ -15476,7 +15336,7 @@
    "part": 8
   },
   {
-   "t": 1222.45,
+   "t": 1224.35,
    "len": 0,
    "kind": "beat",
    "what": "P6B RT6.lampOn",
@@ -15486,7 +15346,7 @@
    "part": 8
   },
   {
-   "t": 1222.45,
+   "t": 1224.35,
    "len": 0.5,
    "kind": "light",
    "what": "P6B prayer-room: the clay lamp by the scroll is lit: its flame catches",
@@ -15498,7 +15358,7 @@
    "part": 8
   },
   {
-   "t": 1223.7,
+   "t": 1225.6,
    "len": 1,
    "kind": "scene",
    "what": "P6B room → end (SC6)",
@@ -15508,7 +15368,7 @@
    "part": 8
   },
   {
-   "t": 1223.7,
+   "t": 1225.6,
    "len": 21,
    "kind": "move",
    "what": "P6B LampScrollEnd: endScene: a slow drift down and in over the open scroll (CAM_END, 21 s, never standing still)",
@@ -15519,7 +15379,7 @@
    "part": 8
   },
   {
-   "t": 1224.6,
+   "t": 1226.5,
    "len": 1,
    "kind": "line",
    "what": "end E1: the line drawn under it",
@@ -15533,7 +15393,7 @@
    "part": 8
   },
   {
-   "t": 1225.9,
+   "t": 1227.8,
    "len": 1.4,
    "kind": "act",
    "what": "P6B LampScrollEnd: endScene: one small breath of air bends the lamp flame over the scroll, and it rights itself",

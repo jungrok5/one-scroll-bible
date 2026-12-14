@@ -3,7 +3,7 @@
  "format_note": "관리자 2026-11-17 결정함 D3 \"8~10분 가로 + 장면 쇼츠\" — 가로 본편이 주 화면(세로 본편 없음), 장면 4–5개(2분 안팎) = 장면 쇼츠 4–5편(30–60초), 원고·그림·소리 검수도 장면마다",
  "_about": "A film's state and decisions — every field a gate reads (film.mjs new copies this). Fill by stage: topic → logline·topic_*; script → story_spine·ending·parts·looks·message_check; review → artifact_url; picture → shots_check; clips → clips; site → site_slug. Feedback and rounds only through film.mjs feedback/applied/round.",
  "stage": "picture",
- "round": 8,
+ "round": 9,
  "status": "4묶음 제작 중(10-4 가이사랴·삭개오·마 25)",
  "logline": "예수님이 가장 많이 하신 말은 하나님 나라 — 하나님이 왕으로 다스리시는 것이다. 그 말을 삼 년 동안 곁에서 들은 베드로도 끝까지 잘못 알아들어 칼을 뽑고 세 번 부인하고 통곡했지만, 왕은 십자가로 문을 여시고 숯불 앞에서 그를 다시 부르셨으며, 그는 땅 끝까지 그 나라를 들고 나갔다. 이제 그 차례는 우리다.",
  "topic_id": "kingdom",
@@ -43,8 +43,8 @@
    "how": "제자들이 구한 오른편과 왼편에는 강도 둘, 그 자리에 베드로는 없었다(N24c·N150). 빈손의 강도가 그 나라에 들어가고 휘장이 찢어져(Q14a) 왕이 목숨으로 문을 여신다(N26). 부인한 사람을 꾸짖지 않고 다시 맡기신다(N168)."
   },
   "payoff": {
-   "id": "N181",
-   "how": "처음 부르실 때의 말씀(Q102 사람을 취하리라)이 삼천 명으로(N172). 왕을 모신 사람들은 가진 것을 나누고(N173) 지극히 작은 자 하나를 찾아간다(Q20·N29e). 이제 그 나라를 들고 나갈 차례는 우리(N181) — 처음의 기도 나라가 임하시오며(Q2)."
+   "id": "N29e",
+   "how": "처음 부르실 때의 말씀(Q102 사람을 취하리라)이 삼천 명으로(N172). 왕을 모신 사람들은 가진 것을 나누고(N173), 왕이 먼저 찾아오셨기에 우리도 곁의 작은 사람 하나를 찾아간다(Q20·N29e) — 처음의 기도 나라가 임하시오며(Q2·N30). (N181은 답 회차 #248–#250에서 빠짐 → 2026-12-14 N29e로)"
   },
   "surprise": {
    "id": "N165",
@@ -1718,6 +1718,25 @@
    "forced": "원고 단계 검사(N181 payoff·해설 음절 상한)는 #248–#250 답 회차부터 남은 것 — 관리자 확인 회차라 그대로",
    "failing": [
     "script: story_spine.payoff: script.json에 줄 N181이 없다 / 해설 4119음절 > 3900(≈1125.4초, 「침묵의 400년」 속도) — 목소리 줄을 줄이거나 화면 전용으로"
+   ]
+  },
+  {
+   "n": 9,
+   "date": "2026-12-14",
+   "summary": "v8.2 — 흐느낌 B3(3음 낮춘 숨소리, #291·#292) · 17:38 효과음 3개 빼고 첫 영상 합창·현 한 마디(#293–#295) · 그림 그대로, 소리만 다시 섞음",
+   "changed": [],
+   "retimed": [],
+   "feedback": [
+    290,
+    291,
+    292,
+    293,
+    294,
+    295
+   ],
+   "forced": "관리자가 v8.1까지 다 보고 '끝났어 다음단계' — 남은 검사(원고 음절 상한·재리뷰·음악 5.7dB·K07 겹침·Q132 속도·효과음 자리 비율·키트)는 관리자 판단 대기로 보고",
+   "failing": [
+    "script: 해설 4119음절 > 3900(≈1125.4초, 「침묵의 400년」 속도) — 목소리 줄을 줄이거나 화면 전용으로"
    ]
   }
  ],
@@ -4629,7 +4648,8 @@
    "status": "applied",
    "round": 8,
    "applied": "v7(3b31c530) 대비 의도 외 변경 전수 조사(소리·원고·음악·그림 스틸 69곳) → 효과음 v7로 복원 + #258–#289 고침만 다시 얹음(sfx-restore.mjs, rounds/fb258/sound-restore.json) · sfx-cues build: 손 큐 유지·낡은 actions.json 안 따라감·이전 대비 변경 목록+큰 변경은 --accept 없이는 안 씀 · 규칙 nothing-changed-silently · 재믹스 h/v",
-   "applied_at": "2026-12-14 07:45 KST"
+   "applied_at": "2026-12-14 07:45 KST",
+   "answered_by": 9
   },
   {
    "at": "2026-12-14 18:54 KST",
@@ -4638,7 +4658,8 @@
    "status": "applied",
    "round": 8,
    "applied": "11:22–11:33 베드로 흐느낌 4개(X145–X148): 목소리 100%(106·162Hz) 소리 → 목소리 0% 숨소리(ElevenLabs N18d, 끊기는 숨+떨리는 날숨). 규칙 human-sounds-breath-only, sfx-try 목소리 %·--whole, sound-scene.mjs(장면만 해설·음악과 함께 듣기)",
-   "applied_at": "2026-12-14 19:18 KST"
+   "applied_at": "2026-12-14 19:18 KST",
+   "answered_by": 9
   },
   {
    "at": "2026-12-14 19:11 KST",
@@ -4647,7 +4668,8 @@
    "status": "applied",
    "round": 8,
    "applied": "B(5·7·8·5 = N18d-1·3·4·1)를 3음 낮춤(N18d-*-low3) — 관리자가 B3 고름. 음량은 비교 영상과 같게(LUFS 맞춤, fit 조정)",
-   "applied_at": "2026-12-14 19:18 KST"
+   "applied_at": "2026-12-14 19:18 KST",
+   "answered_by": 9
   },
   {
    "at": "2026-12-14 19:54 KST",
@@ -4656,7 +4678,8 @@
    "status": "applied",
    "round": 8,
    "applied": "17:38 사도행전 1:8 — 효과음 X202(말씀 위 유리 휙)·X204(컷 없는 자리의 휙)·X205(오순절 컷 휙) 끔, 손 큐 M1738 = 첫 영상 church__m2 6.05 s부터 한 마디(1058.9, 5.2 s, 해설 뒤 일어서 1062.6 정점, D장조). 사운드 감독 패스 → 관리자 1번. 규칙 light-is-not-particles, 도구 sfx-shape.mjs·sound-scene.mjs(새 큐·음악 올림·끊김 수정)",
-   "applied_at": "2026-12-14 21:49 KST"
+   "applied_at": "2026-12-14 21:49 KST",
+   "answered_by": 9
   },
   {
    "at": "2026-12-14 20:58 KST",
@@ -4665,7 +4688,8 @@
    "status": "applied",
    "round": 8,
    "applied": "17:38 사도행전 1:8 — 효과음 X202(말씀 위 유리 휙)·X204(컷 없는 자리의 휙)·X205(오순절 컷 휙) 끔, 손 큐 M1738 = 첫 영상 church__m2 6.05 s부터 한 마디(1058.9, 5.2 s, 해설 뒤 일어서 1062.6 정점, D장조). 사운드 감독 패스 → 관리자 1번. 규칙 light-is-not-particles, 도구 sfx-shape.mjs·sound-scene.mjs(새 큐·음악 올림·끊김 수정)",
-   "applied_at": "2026-12-14 21:49 KST"
+   "applied_at": "2026-12-14 21:49 KST",
+   "answered_by": 9
   },
   {
    "at": "2026-12-14 21:45 KST",
@@ -4674,7 +4698,8 @@
    "status": "applied",
    "round": 8,
    "applied": "17:38 사도행전 1:8 — 효과음 X202(말씀 위 유리 휙)·X204(컷 없는 자리의 휙)·X205(오순절 컷 휙) 끔, 손 큐 M1738 = 첫 영상 church__m2 6.05 s부터 한 마디(1058.9, 5.2 s, 해설 뒤 일어서 1062.6 정점, D장조). 사운드 감독 패스 → 관리자 1번. 규칙 light-is-not-particles, 도구 sfx-shape.mjs·sound-scene.mjs(새 큐·음악 올림·끊김 수정)",
-   "applied_at": "2026-12-14 21:49 KST"
+   "applied_at": "2026-12-14 21:49 KST",
+   "answered_by": 9
   }
  ],
  "process_changes": [

@@ -2598,36 +2598,15 @@
    "what": "olivet3d: four of the men turn to their roads and walk out, one after another (f"
   },
   {
-   "id": "X202",
-   "file": "motion/films/kingdom/sound/audio/G06.mp3",
-   "at": 1057,
-   "len": 2.6,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -6.3,
-   "what": "olivet3d: twelve lines of light leave Jerusalem one by one (0.1 s apart) and arc"
-  },
-  {
-   "id": "X204",
-   "file": "motion/pilot/audio/invite__s3.mp3",
-   "at": 1061.07,
-   "len": 1.4,
-   "fin": 0.03,
-   "fout": 0.4666666666666666,
-   "db": -24.1,
-   "what": "cut 2 (B6A.cuts)",
-   "ko": "장면 전환 휙"
-  },
-  {
-   "id": "X205",
-   "file": "motion/pilot/audio/invite__s3.mp3",
-   "at": 1063.5,
-   "len": 1.4,
-   "fin": 0.03,
-   "fout": 0.4666666666666666,
-   "db": -16.5,
-   "what": "→ PENT cut",
-   "ko": "장면 전환 휙"
+   "id": "M1738",
+   "file": "motion/films/kingdom/sound/takes-sfx/G06j-m2-ride.mp3",
+   "at": 1058.9,
+   "len": 5.2,
+   "fin": 0,
+   "fout": 0,
+   "db": 11.6,
+   "what": "#295 사운드 감독안 1: 첫 영상 church__m2 6.05 s부터 한 마디, 해설 뒤 빛이 땅을 덮을 때 일어섬(정점 1062.6) — 손 큐",
+   "ko": "땅 끝까지 — 첫 영상의 합창·현 한 마디"
   },
   {
    "id": "X209",

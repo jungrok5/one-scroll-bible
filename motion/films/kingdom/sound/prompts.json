@@ -8474,6 +8474,168 @@
     "7jHCGGDWrn63fRvZ8aZB",
     "kGZIT1g8Itgb3SRnZIlk"
    ]
+  },
+  {
+   "use": "toolu_01535XcHzSwvRxVqAZBPYwry",
+   "time": "2026-12-14T10:56:05.293Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "G06b lamps catching across the earth",
+   "prompt": "Dozens, then hundreds of small oil lamps catching flame one after another, spreading far away into the distance: soft quick flame puffs multiplying into a warm shimmering rush that swells for four seconds and then settles into a gentle glow. Quiet, reverent, no music, no whoosh",
+   "params": {
+    "duration_seconds": 6.5
+   },
+   "why": "",
+   "node": "sDxGSz8dw7sxJazqJrAn",
+   "sessions": [
+    "JQnpyuxYaC6CvYCoRDvx",
+    "unKMtIMxSAKnKCRCeqBm",
+    "12t2q33h7sGOnvFg71N5",
+    "vO0vVxfd2TCoQCrXEbJh"
+   ]
+  },
+  {
+   "use": "toolu_01CA9J1XVNYZTw9JqtDK8r2K",
+   "time": "2026-12-14T10:56:07.695Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "G06c golden shimmer spreading",
+   "prompt": "A warm golden shimmer spreading across a vast dark space: countless tiny bright glints igniting and multiplying, a soft airy rising swell that peaks at four seconds and then gently fades. Delicate and warm, like light itself, no synth, no music, no impact",
+   "params": {
+    "duration_seconds": 6.5
+   },
+   "why": "",
+   "node": "ToVDMZ2IUcI0sojvEyKG",
+   "sessions": [
+    "1NxZP3tHT8DNC13jld3U",
+    "9W2Tg6kWet6mU3jgHVTm",
+    "Fc7aKhJpZErNVWVY1Y2O",
+    "QPf91rHCkfpsSACrrLAI"
+   ]
+  },
+  {
+   "use": "toolu_01HhNwdpv2X3xqhKcdhjqRKN",
+   "time": "2026-12-14T10:56:12.301Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "G06d threads of light with embers",
+   "prompt": "Fine threads of light racing outward over a great distance: a few soft airy streaks at first, then many overlapping into a wide warm rush with a faint crackle of embers, swelling for four seconds and settling quietly. Delicate, warm, no music, no sci-fi",
+   "params": {
+    "duration_seconds": 6.5
+   },
+   "why": "",
+   "node": "e5k6RgwP3MK3yBLK0nnS",
+   "sessions": [
+    "Xfgw2bZxYPAt4VMEfR1v",
+    "X9SJjlDzLvzcUwLsxWm9",
+    "MBPG2Hloq8JpjI5ULtZ3",
+    "GQhFZoUgQXAxqtZ8Y5YG"
+   ]
+  },
+  {
+   "use": "toolu_01H4K1cCw8WdGNgSnJsZqap1",
+   "time": "2026-12-14T11:49:51.484Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "G06e one thin line of light",
+   "prompt": "One single thin line of warm light shooting out and arcing far away into the distance: one short soft airy streak with a faint glassy shimmer at its tip, rising slightly and fading out. Delicate and quiet, one event only, no impact, no music",
+   "params": {
+    "duration_seconds": 0.8
+   },
+   "why": "",
+   "node": "Y1rj7w8f12VUIekqabkW",
+   "sessions": [
+    "07RnbuYzUMnhE9j9Oo5U",
+    "0eicaa4i5b7GC3WqPGan",
+    "rQUpAxHAFuLIcIWmilJ6",
+    "ipRNjnONg0ruaYETQ1S1"
+   ]
+  },
+  {
+   "use": "toolu_01MGwCsqpg2gLe3NVrY89Rup",
+   "time": "2026-12-14T11:59:08.468Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "G06f bowed crystal swell D",
+   "prompt": "A single bowed crystal glass tone on the note D, pure and warm, slowly swelling from silence to full and then fading, one continuous smooth sustained tone with soft overtones, like a wet finger circling a wine glass rim. No attack, no clicks, no sparkle, no crackle, no whoosh, no music",
+   "params": {
+    "duration_seconds": 6
+   },
+   "why": "",
+   "node": "eiYaLYRAizLfOlQ4bsdp",
+   "sessions": [
+    "yX252Jmj04sjxkuDl4aE",
+    "EGzC9bnvsGXCNtWQVuHG",
+    "dVJb4SQXjNawAcGOnf6I",
+    "KRSxnMJTRJ3WnmTGcYVR"
+   ]
+  },
+  {
+   "use": "toolu_01RuQwDtHDxktwg9SFzYwyos",
+   "time": "2026-12-14T11:59:10.936Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "G06g warm air bloom",
+   "prompt": "A vast soft warm breath of air rising from very far away and filling a wide open space, like dawn breaking over the whole earth: one smooth continuous swell of gentle wind and room tone that grows full and then settles. Smooth and seamless, no particles, no crackle, no sparkle, no whoosh, no impact, no music",
+   "params": {
+    "duration_seconds": 6
+   },
+   "why": "",
+   "node": "L485UTv7lYqppATAgph6",
+   "sessions": [
+    "YOMl5zhWSBrZ8Rqh8Ce5",
+    "l8FOGS8JnE6j5gENCv6q",
+    "C2zVsQjAOTHrBNIhjSrb",
+    "w6agHuICtZGB4pyqZxdK"
+   ]
+  },
+  {
+   "use": "toolu_01PHwPbbkkUB8xGWfFok6Gbn",
+   "time": "2026-12-14T12:15:10.096Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "G06h bloom D major (sound director 17:38)",
+   "prompt": "Reverent cinematic orchestral score in D major, slow 72 BPM, warm and wide. It begins very softly on one held D major chord in sustained strings and warm woodwinds. At about 3 seconds a single slow swell begins: the strings open wider and wider in broad voicing with a soft wordless choir underneath, reaching its fullest, warmest point at about 6 seconds, glowing and spacious but never loud or brassy, while a solo bamboo flute holds one long high note above. From about 7 seconds it gently exhales onto a long sustained D major chord and fades almost to silence by 11 seconds. No drums, no percussion, no piano, no synths, no bells.",
+   "params": {
+    "duration_seconds": 12,
+    "instrumental": true
+   },
+   "why": "",
+   "node": "KSFRz6SKPQmHY7ulO9GZ",
+   "sessions": [
+    "hDMkvZamytZdVN4lRQhi",
+    "UPljkTlpdqbOTbBUnqPR",
+    "WviLPw6zHEjdVfY66qd4",
+    "z2AsA9pmPjWeBg2fhiTp"
+   ]
+  },
+  {
+   "use": "toolu_01VScEtTLoYpV4Fjkp3pkydm",
+   "time": "2026-12-14T12:15:17.346Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:music",
+   "model": "eleven_music_v2_5",
+   "label": "G06i arrival strings+horn D major (sound director 17:38)",
+   "prompt": "Tender cinematic string orchestra in D major, slow 72 BPM, hopeful and calm. It begins almost silent on a sustained D major chord in high strings. At about 3 seconds the low strings and a soft French horn enter and the chord rises step by step in one long unbroken crescendo, arriving at about 6 seconds on a full, radiant D major chord across the whole orchestra, warm like sunrise, never brassy or loud. From about 7 seconds the chord is held and slowly dims, the horn falls silent, and only soft high strings remain, fading to silence by 11 seconds. No drums, no percussion, no piano, no synths, no choir, no bells.",
+   "params": {
+    "duration_seconds": 12,
+    "instrumental": true
+   },
+   "why": "",
+   "node": "xOD2YW6GJQ5X5JDtSFh5",
+   "sessions": [
+    "6U9g865nyE87Tcrp9BA4",
+    "gCuRCWB2hOmxpWwlktRX",
+    "nMFzZzdDaA2kTu8qJ4Fb",
+    "R8O0oRQeyCIoZzxyM4ZF"
+   ]
   }
  ],
  "title": "「kingdom」",

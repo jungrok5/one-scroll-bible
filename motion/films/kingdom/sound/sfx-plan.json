@@ -2854,11 +2854,7 @@
    "p": "m",
    "what": "olivet3d: twelve lines of light leave Jerusalem one by one (0.1 s apart) and arc out over the globe",
    "sound": {
-    "new": {
-     "id": "G06",
-     "dur": 2.6,
-     "prompt": "Twelve thin lines of light shooting out one after another a tenth of a second apart, each a soft rising glassy whoosh arcing far away, delicate and quiet"
-    }
+    "mute": "#293–#295 17:38 사운드 감독안 1 — 말씀 위의 휙 대신 해설 뒤 음악 한 마디(손 큐 M1738)"
    },
    "fit": 9.5
   },
@@ -2882,10 +2878,7 @@
    "p": "m",
    "what": "cut 2 (B6A.cuts)",
    "sound": {
-    "file": "motion/pilot/audio/invite__s3.mp3",
-    "lead": 0.6,
-    "len": 1.4,
-    "soft": 1
+    "mute": "#293–#295 화면이 바뀌지 않는 자리의 컷 휙(B6A.cuts c2는 자막 조각일 뿐)"
    },
    "ko": "장면 전환 휙",
    "fit": -4.8
@@ -2897,10 +2890,7 @@
    "p": "n",
    "what": "→ PENT cut",
    "sound": {
-    "file": "motion/pilot/audio/invite__s3.mp3",
-    "lead": 0.6,
-    "len": 1.4,
-    "soft": 1
+    "mute": "#293–#295 오순절 컷은 음악이 바뀌는 것으로 넘김(사운드 감독안 1)"
    },
    "fit": 2.8,
    "ko": "장면 전환 휙"

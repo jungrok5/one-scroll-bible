@@ -157,6 +157,9 @@
   - negative_style: `hymn, church choir, gospel, organ, trot, backing choir, female vocal` (C에는 `, EDM drop` 더함)
   - 떨어진 것: B 어쿠스틱 인디 · D 록 발라드 · E 피아노 록 발라드 · 합창 찬송풍(V5–V6).
 - 곡 분위기가 크게 다르면(예: 기쁨·찬양) 세 번째 스타일을 하나만 더 시험한다 — 시안은 짧게(120초), 최종 후보는 전곡.
+- **목소리는 곡마다 새로 나온다** — `vocal_gender`는 성별만 정하고 가수는 고정하지 않는다(「빈손」도 고정 목소리 없음, 계정 voices 0개 — 2026-12-14 확인). 같은 가수를 쓰려면:
+  - **Personas**(suno.com 곡 메뉴 → Create → Make Persona): 고른 곡의 목소리·분위기를 다시 쓴다. 똑같은 가수가 보장되지는 않고 **스타일도 같이 따라와** 곡이 비슷해질 수 있다. 지금 커넥터의 audio-create에는 persona 칸이 없어 suno.com 화면에서 만든다.
+  - **Voices**(`voices-start` → suno.com/create/voice): 부른 녹음과 읽은 말소리가 **같은 사람인지 인증**한다 — 사람 가수용이라 Suno가 만든 가수는 등록할 수 없다.
 - 고른 곡을 Suno가 읽은 값(「빈손」 1C-2): B major · 70 BPM · pop/rock · breathy → belting · piano · future bass · 203초 — `theme-song.json`.
 
 ## 7. 시안 행렬과 비용 (2026-12 기준 — 바뀌면 고친다)

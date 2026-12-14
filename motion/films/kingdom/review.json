@@ -4630,6 +4630,24 @@
    "round": 8,
    "applied": "v7(3b31c530) 대비 의도 외 변경 전수 조사(소리·원고·음악·그림 스틸 69곳) → 효과음 v7로 복원 + #258–#289 고침만 다시 얹음(sfx-restore.mjs, rounds/fb258/sound-restore.json) · sfx-cues build: 손 큐 유지·낡은 actions.json 안 따라감·이전 대비 변경 목록+큰 변경은 --accept 없이는 안 씀 · 규칙 nothing-changed-silently · 재믹스 h/v",
    "applied_at": "2026-12-14 07:45 KST"
+  },
+  {
+   "at": "2026-12-14 18:54 KST",
+   "who": "아내",
+   "said": "바울이 통곡할 때 소리가 소 울음처럼 들려서 좀 웃기다 — 웃기면 안 되는 장면",
+   "status": "applied",
+   "round": 8,
+   "applied": "11:22–11:33 베드로 흐느낌 4개(X145–X148): 목소리 100%(106·162Hz) 소리 → 목소리 0% 숨소리(ElevenLabs N18d, 끊기는 숨+떨리는 날숨). 규칙 human-sounds-breath-only, sfx-try 목소리 %·--whole, sound-scene.mjs(장면만 해설·음악과 함께 듣기)",
+   "applied_at": "2026-12-14 19:18 KST"
+  },
+  {
+   "at": "2026-12-14 19:11 KST",
+   "who": "관리자",
+   "said": "베드로 흐느낌 후보 중 섞은 B(5·7·8·5)가 제일 좋음. 그런데 흐느낌 소리가 베드로 나이보다 젊은 사람 같음",
+   "status": "applied",
+   "round": 8,
+   "applied": "B(5·7·8·5 = N18d-1·3·4·1)를 3음 낮춤(N18d-*-low3) — 관리자가 B3 고름. 음량은 비교 영상과 같게(LUFS 맞춤, fit 조정)",
+   "applied_at": "2026-12-14 19:18 KST"
   }
  ],
  "process_changes": [

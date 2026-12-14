@@ -2165,43 +2165,43 @@
   },
   {
    "id": "X145",
-   "file": "motion/films/kingdom/sound/audio/N18.mp3",
+   "file": "motion/films/kingdom/sound/takes-sfx/N18d-1-low3.mp3",
    "at": 682.05,
-   "len": 1.5,
+   "len": 2.05,
    "fin": 0.03,
-   "fout": 0.5,
-   "db": -13.5,
-   "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muff"
+   "fout": 0.6,
+   "db": -8.1,
+   "what": "ROOST bw-rooster-p1: S5 alley: a sob (breath only — #291/#292: stuttering catche"
   },
   {
    "id": "X146",
-   "file": "motion/films/kingdom/sound/takes-sfx/N18-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-sfx/N18d-3-low3.mp3",
    "at": 685.25,
    "len": 2.25,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -5.4,
-   "what": "ROOST bw-rooster-p1: S5 alley: the deepest sob (a catch of breath, then the coll"
+   "db": 16.2,
+   "what": "ROOST bw-rooster-p1: S5 alley: the deepest sob (breath only — #291/#292: stutter"
   },
   {
    "id": "X147",
-   "file": "motion/films/kingdom/sound/takes-sfx/N18-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-sfx/N18d-4-low3.mp3",
    "at": 688.65,
    "len": 2.02,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -3.7,
-   "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muff"
+   "db": -5.4,
+   "what": "ROOST bw-rooster-p1: S5 alley: a sob (breath only — #291/#292: stuttering catche"
   },
   {
    "id": "X148",
-   "file": "motion/films/kingdom/sound/takes-sfx/N18-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-sfx/N18d-1-low3.mp3",
    "at": 692.25,
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -10.6,
-   "what": "ROOST bw-rooster-p1: S5 alley: a small sob (a catch of breath, then the collapse"
+   "db": 5,
+   "what": "ROOST bw-rooster-p1: S5 alley: a small sob (breath only — #291/#292: stuttering "
   },
   {
    "id": "X149",

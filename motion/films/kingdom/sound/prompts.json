@@ -8394,6 +8394,86 @@
     "WqSz5eMDFzUiUXLba4ho",
     "ieTo9t8bZUFJKJbhyzPD"
    ]
+  },
+  {
+   "use": "toolu_01UNfD1GT8PZRpCGiQbkWUGj",
+   "time": "2026-12-14T09:56:56.143Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "N18c breath-only sob",
+   "prompt": "Foley, a grown man crying silently with his face pressed into a wool sleeve: one sharp shaky inhale that catches twice, then a trembling breath out through the nose, a small wet sniff. Breath and air only, unvoiced, no voice, no humming, no moan, no vowel. Close-mic, very quiet stone alley at night",
+   "params": {
+    "duration_seconds": 1.8
+   },
+   "why": "",
+   "node": "SNELSqEceNkpqPLBgmgt",
+   "sessions": [
+    "v0G1PInH3i2ikLfbllR8",
+    "zehjFASov8Z0Q3w3z5rS",
+    "Ics14LeRoeRrVuL3d9Zh",
+    "UNf4MBEtDgPKTAzzOxHB"
+   ]
+  },
+  {
+   "use": "toolu_01BPQh9SCvgg88SWTNHCFUgE",
+   "time": "2026-12-14T09:56:58.394Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "N18d stifled breath",
+   "prompt": "Stifled weeping, breath only: a stuttering inhale in three small catches, then a long shaky exhale muffled by heavy cloth. Whispered air, no voiced sound, no groan, no wail. Intimate and restrained, close-mic, silence around it",
+   "params": {
+    "duration_seconds": 1.8
+   },
+   "why": "",
+   "node": "k7kp8eFSyC52uxM6BZsJ",
+   "sessions": [
+    "hOj13XUfeYFyKwsz6Ogc",
+    "2ArW979s2sLxrXnR35ax",
+    "Oo0fFnbi6ISZKILWFJsi",
+    "7OlPn5dwCQvo7Pn8AQwy"
+   ]
+  },
+  {
+   "use": "toolu_01XewQMmn3NroPdKyhWUX3om",
+   "time": "2026-12-14T10:11:49.665Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "N18e older man breath sob",
+   "prompt": "A heavy-set weathered fisherman in his fifties weeping silently, face buried in a rough wool sleeve: a deep stuttering inhale through the chest in three catches, then a long low rasping breath out through the nose, heavy and broken. Deep chest, rough throat air, breath only, unvoiced, no voice tone, no moan, no vowel. Close-mic, quiet night",
+   "params": {
+    "duration_seconds": 1.8
+   },
+   "why": "",
+   "node": "QiDS8GP3GK8dbX4yI4XZ",
+   "sessions": [
+    "pnabucb5R0qyLwFuEkyJ",
+    "Z2fWQ48Xjwlf8iM3qE54",
+    "nLpT0hU3ASgvOAmZZ0rY",
+    "8cAY1mzKnMcFKLaD0f1z"
+   ]
+  },
+  {
+   "use": "toolu_016UJy4AAGQMZ2xZYDjosGqz",
+   "time": "2026-12-14T10:11:52.017Z",
+   "flow": "ZZzcz1sZv7wDwYT49sj2",
+   "tool": "creative_add_flow_node:sfx",
+   "model": "eleven_text_to_sound_v3",
+   "label": "N18f older man stifled",
+   "prompt": "Stifled weeping of a big middle-aged man, breath only: two or three heavy broken catches of breath deep in a broad chest, then a slow shuddering exhale muffled by thick cloth, a low rough nasal sniff. Mature, heavy, worn; unvoiced air, no voice, no groan, no wail",
+   "params": {
+    "duration_seconds": 1.8
+   },
+   "why": "",
+   "node": "VcBf1tmAzWuDFIS2SKSB",
+   "sessions": [
+    "qDUNnK6l2eepFP71qQRu",
+    "Ps5XgVxH419b561hf5Wp",
+    "7jHCGGDWrn63fRvZ8aZB",
+    "kGZIT1g8Itgb3SRnZIlk"
+   ]
   }
  ],
  "title": "「kingdom」",

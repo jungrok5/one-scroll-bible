@@ -2074,47 +2074,44 @@
    "len": 1.25,
    "kind": "act",
    "p": "n",
-   "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 1 of 6",
+   "what": "ROOST bw-rooster-p1: S5 alley: a sob (breath only — #291/#292: stuttering catches of breath, a shaky breath out, no voice; pitched 3 semitones down for an older man) — 1 of 6",
    "sound": {
-    "new": {
-     "id": "N18",
-     "dur": 1.5,
-     "prompt": "A grown man weeping into his sleeve in a dark alley: one muffled broken sob with a catch of breath, restrained, never wailing, close and quiet"
-    }
+    "file": "motion/films/kingdom/sound/takes-sfx/N18d-1-low3.mp3"
    },
-   "fit": -8
+   "fit": -8.9
   },
   {
    "t": 685.3,
    "len": 1.45,
    "kind": "act",
    "p": "m",
-   "what": "ROOST bw-rooster-p1: S5 alley: the deepest sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 3 of 6",
+   "what": "ROOST bw-rooster-p1: S5 alley: the deepest sob (breath only — #291/#292: stuttering catches of breath, a shaky breath out, no voice; pitched 3 semitones down for an older man) — 3 of 6",
    "sound": {
-    "file": "motion/films/kingdom/sound/takes-sfx/N18-b.mp3"
+    "file": "motion/films/kingdom/sound/takes-sfx/N18d-3-low3.mp3"
    },
-   "fit": 5.2
+   "fit": 5.7
   },
   {
    "t": 688.7,
    "len": 1.22,
    "kind": "act",
    "p": "n",
-   "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 4 of 6",
+   "what": "ROOST bw-rooster-p1: S5 alley: a sob (breath only — #291/#292: stuttering catches of breath, a shaky breath out, no voice; pitched 3 semitones down for an older man) — 4 of 6",
    "sound": {
-    "file": "motion/films/kingdom/sound/takes-sfx/N18-a.mp3"
+    "file": "motion/films/kingdom/sound/takes-sfx/N18d-4-low3.mp3"
    },
-   "fit": 1.8
+   "fit": 1.2
   },
   {
    "t": 692.3,
    "len": 1,
    "kind": "act",
    "p": "m",
-   "what": "ROOST bw-rooster-p1: S5 alley: a small sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 6 of 6",
+   "what": "ROOST bw-rooster-p1: S5 alley: a small sob (breath only — #291/#292: stuttering catches of breath, a shaky breath out, no voice; pitched 3 semitones down for an older man) — 6 of 6",
    "sound": {
-    "file": "motion/films/kingdom/sound/takes-sfx/N18-b.mp3"
-   }
+    "file": "motion/films/kingdom/sound/takes-sfx/N18d-1-low3.mp3"
+   },
+   "fit": 0.2
   },
   {
    "t": 700,

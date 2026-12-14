@@ -57,6 +57,12 @@ const render = (...extra) => { const p = spawnSync(process.execPath, [join(MOT, 
 // 1. outside the ranges, does the current code still draw what the old render shows?
 const pool = []; for (let t = 1; t < dur - 1; t += 1) if (!inR(t)) pool.push(t);
 const at = Array.from({ length: Math.min(NCHK, pool.length) }, (_, i) => pool[Math.floor((i + .5) * pool.length / Math.min(NCHK, pool.length))]);
+// …and right at the edges of every range (2026-12-15, 관리자 "25초에 자막이 뭔가 바뀌는디 나래이션이랑 다르게"): review14 re-rendered
+// 104–112 for N106 but the h caption stays on screen to 112.9 — 0.7 s of the OLD text was left after the splice. The spread samples keep
+// 1 s away from a range, so none saw it, and render-diff (old ↔ new) can't either: there the two are the same. A changed line usually
+// lingers or fades just past where you cut, so look 0.1 / 0.5 / 1 s outside both ends.
+for (const [a, b] of R) for (const d of [.1, .5, 1]) for (const t of [a - d, b + d]) if (t > 0 && t < dur - .1 && !R.some(([p, q]) => t >= p && t < q)) at.push(+t.toFixed(2));
+at.sort((p, q) => p - q);
 const grey = (f, ss) => execFileSync('ffmpeg', ['-v', 'error', ...(ss != null ? ['-ss', String(ss)] : []), '-i', f, '-frames:v', '1', '-vf', 'scale=270:-2:flags=area,format=gray', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 26 });
 const W = 270, H = ori === 'h' ? 152 : 480;
 const worst = (a, b) => { let m = 0, mx = 0, my = 0; for (let y = 0; y + 8 <= H; y += 8) for (let x = 0; x + 8 <= W; x += 8) { let s = 0;

@@ -4755,6 +4755,10 @@
   {
    "date": "2026-12-11",
    "what": "그리기 마무리에서 나온 함정을 공정에 넣음: rerender.mjs — 이어 붙인 뒤 구간 밖 프레임을 옛 렌더와 대조(다르면 멈춤), 1/4프레임 inpoint 수정은 되돌림(가로판 뒤쪽이 1–3프레임 밀려 전체 다시 렌더), 렌더 중 코드가 바뀌면 경고(film.mjs도) · shot-sync.mjs — 콜론 앞 id만 샷의 줄, '#' 피드백 메모는 제외 · rules.json no-edits-during-render·splice-identity·fade-whole-scene 추가, both-orientations·shadow-has-caster·shots-follow-lines 보강 · tasks/anomaly.md 가로판·전환 확인 · make-film SKILL 긴 명령은 백그라운드 · canvas-film LESSONS 4줄"
+  },
+  {
+   "at": "2026-12-15",
+   "what": "review14 마지막 렌더(rerender 세 구간 104–112·526–536·1222–1247, 가로·세로) 뒤 render-diff로 v8.2와 처음부터 끝까지 비교 — 의도 밖 차이 0곳(그림 8×8 블록, 소리 −12 dB/0.5 dB). 소리 잔차(loudnorm·AAC)는 구간 크기 차 중앙값 0.009 dB · 99% 0.06 dB. 바뀐 곳: 1:45 N106 · 8:49 K03 · 20:26 끝 화면. 결과 motion/out/kingdom-{h,v}-diff-v82.json"
   }
  ],
  "pipeline": {

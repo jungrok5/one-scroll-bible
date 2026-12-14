@@ -17,6 +17,9 @@
 //      pool on the pavement);
 //   8. N26b: slow push toward the door; beyond it, faintly, part 2's ink-wash garden with its point of gold.
 //
+// The plan's drawing engine (pen, paper, ink, view, page turn) is the motion-skills canvas-film kit `codex`, vendored unchanged as
+// kit-codex.js (the page loads it before this module: window.Codex); the temple drawn with it and the 3D stay here.
+//
 // Rules kept here: words never drawn into the art (the plan has no labels); light always on the subject's axis (the veil
 // centre, the gap, the door); no person's face (all figures from behind, far, small); God never depicted (light only);
 // one slow primary move per beat, the speed ramp the one big technique.
@@ -149,102 +152,41 @@ export async function build(W, H) {
   const PL = vert ? { s: PLAN.s * SC, cx: W / 2, cy: PLAN.cy * SC, Zc: PLAN.Zc } : { s: 5.4, cx: W / 2, cy: 460, Zc: PLAN.Zc };
   const PCS = pieces();
 
-  // ================================================================ 1. the codex plan (2D strokes in world metres)
-  const INK = [59, 36, 20], RED = [158, 52, 34], SANG = [168, 82, 52];
-  const strokes = [];   // { pts:[[x,z]…], len:[…], w (m), c:[r,g,b], a, t0, t1 }
-  const Rk = rng(1203);
-  const mk = (pts, w, c, a, t0, t1, jit = .1) => {
-    // densify every ~1.6 m with a small hand wobble across the line (seeded), then cumulative lengths
-    const out = []; for (let i = 0; i < pts.length - 1; i++) { const [x0, z0] = pts[i], [x1, z1] = pts[i + 1], L = Math.hypot(x1 - x0, z1 - z0), n = Math.max(1, Math.ceil(L / 1.6)), nx = -(z1 - z0) / (L || 1), nz = (x1 - x0) / (L || 1);
-      for (let k = 0; k < n; k++) { const f = k / n, wob = (Rk() - .5) * jit; out.push([lerp(x0, x1, f) + nx * wob, lerp(z0, z1, f) + nz * wob]); } }
-    const last = pts[pts.length - 1]; out.push([last[0] + (Rk() - .5) * jit * .5, last[1] + (Rk() - .5) * jit * .5]);
-    const len = [0]; for (let i = 1; i < out.length; i++) len.push(len[i - 1] + Math.hypot(out[i][0] - out[i - 1][0], out[i][1] - out[i - 1][1]));
-    strokes.push({ pts: out, len, w, c, a, t0, t1 });
-  };
+  // ================================================================ 1. the codex plan (2D strokes in world metres) — kit codex
+  const CX = globalThis.Codex, { INK, CHALK: SANG } = CX;
+  const pen = CX.pen(1203), { mk, strokes } = pen;
   // construction first, faint red chalk: the axis, the cross line through the veil, a compass circle, two diagonals
   mk([[0, -78], [0, 60]], .22, SANG, .28, 0, .14, .05);
   mk([[-62, -25], [62, -25]], .2, SANG, .24, .04, .17, .05);
-  { const c = []; for (let i = 0; i <= 64; i++) { const a = -Math.PI / 2 + i / 64 * Math.PI * 2; c.push([Math.cos(a) * 50, -18 + Math.sin(a) * 50]); } mk(c, .18, SANG, .2, .02, .24, .2); }
+  mk(CX.ring(0, -18, 50, 50, 64, -Math.PI / 2), .18, SANG, .2, .02, .24, .2);
   mk([[-24, -46], [24, 30]], .16, SANG, .16, .08, .2, .05); mk([[24, -46], [-24, 30]], .16, SANG, .16, .1, .22, .05);
-  // the walls: each piece's outline in ink, hatched (poché) inside, in its drawing order
+  // the walls: each piece's outline in ink, hatched (poché) inside, in its drawing order (the sanctuary heavier and denser)
   const planP = PCS.filter(p => p.plan).sort((a, b) => a.ord - b.ord);
-  for (const p of planP) {
-    const t0 = .08 + p.ord * .95, d = .1;
-    const w = p.g === 'sanct' ? .34 : .26;
-    mk([[p.x0, p.z0], [p.x1, p.z0], [p.x1, p.z1], [p.x0, p.z1], [p.x0, p.z0 - .2]], w, INK, .9, t0, t0 + d, .14);
-    if (!p.hatch) continue;
-    // 45° hatching clipped to the block: x − z = c lines, spaced .55 m (sanctuary .42 m: darker), drawn as the wall is outlined
-    const sp = p.g === 'sanct' ? .42 : .6, cs = [p.x0 - p.z1, p.x1 - p.z0], n = Math.floor((cs[1] - cs[0]) / sp);
-    for (let k = 1; k < n; k++) { const c = cs[0] + k * sp;   // points with x − z = c inside the rectangle
-      const xa = Math.max(p.x0, p.z0 + c), xb = Math.min(p.x1, p.z1 + c); if (xb - xa < .15) continue;
-      const tt = t0 + d * .6 + (k / n) * .14; mk([[xa, xa - c], [xb, xb - c]], .12, INK, .55, tt, tt + .02, .03); }
-  }
+  for (const p of planP) pen.block(p.x0, p.x1, p.z0, p.z1, { w: p.g === 'sanct' ? .34 : .26, t0: .08 + p.ord * .95, d: .1, sp: p.g === 'sanct' ? .42 : .6, hatch: p.hatch });
   // the colonnades: small circles (column bases) along the inside of the outer wall
   const COLS = [];
   for (let z = -66; z <= 46; z += 4.5) { COLS.push([-50.5, z], [50.5, z]); }
   for (let x = -46; x <= 46; x += 4.5) if (Math.abs(x) > 6) { COLS.push([x, -66.5], [x, 48.5]); }
-  COLS.forEach(([x, z], i) => { const c = []; for (let k = 0; k <= 8; k++) { const a = k / 8 * Math.PI * 2; c.push([x + Math.cos(a) * .6, z + Math.sin(a) * .6]); } const tt = .3 + (i / COLS.length) * .25; mk(c, .14, INK, .75, tt, tt + .015, .04); });
+  COLS.forEach(([x, z], i) => { const tt = .3 + (i / COLS.length) * .25; mk(CX.ring(x, z, .6, .6, 8), .14, INK, .75, tt, tt + .015, .04); });
   // the Holy Place furniture, tiny: the lampstand (seven points on an arc), the table, the incense altar before the veil
-  for (let k = 0; k < 7; k++) { const a = Math.PI * (k / 6), x = -3.1 + Math.cos(a) * .8, z = -19 + Math.sin(a) * .25; const c = []; for (let j = 0; j <= 6; j++) c.push([x + Math.cos(j / 6 * 6.283) * .14, z + Math.sin(j / 6 * 6.283) * .14]); mk(c, .1, INK, .8, .74 + k * .006, .75 + k * .006, .01); }
+  for (let k = 0; k < 7; k++) { const a = Math.PI * (k / 6), x = -3.1 + Math.cos(a) * .8, z = -19 + Math.sin(a) * .25; mk(CX.ring(x, z, .14, .14, 6, 0, 6.283), .1, INK, .8, .74 + k * .006, .75 + k * .006, .01); }
   mk([[2.6, -19.6], [3.6, -19.6], [3.6, -18.4], [2.6, -18.4], [2.6, -19.6]], .1, INK, .8, .78, .8, .02);
   mk([[-.4, -22.9], [.4, -22.9], [.4, -22.1], [-.4, -22.1], [-.4, -22.9]], .1, INK, .85, .8, .82, .02);
   // the veil: the one red line, drawn last and a little heavier (the title board's red point becomes this line)
-  mk([[-5, -25.05], [5, -25.05]], .42, [150, 28, 24], .95, .86, .97, .03);
-  mk([[-5, -24.7], [5, -24.75]], .16, [150, 28, 24], .6, .9, .99, .03);
+  mk([[-5, -25.05], [5, -25.05]], .42, CX.RED, .95, .86, .97, .03);
+  mk([[-5, -24.7], [5, -24.75]], .16, CX.RED, .6, .9, .99, .03);
 
   // paper: aged cream, mottled, foxing, fibres — built once at the texture's resolution; the 2D frames sample it
   const TW = Math.round((TEX.X1 - TEX.X0) * TEX.ppm), TH = Math.round((TEX.Z1 - TEX.Z0) * TEX.ppm);
   const mkC = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-  const paper = mkC(TW, TH);
-  { const g = paper.getContext('2d'), R = rng(77);
-    g.fillStyle = '#ddcdab'; g.fillRect(0, 0, TW, TH);
-    // low-frequency mottling (quarter res, upscaled smooth)
-    const lw = TW >> 3, lh = TH >> 3, lo = mkC(lw, lh), lg = lo.getContext('2d'), im = lg.createImageData(lw, lh);
-    for (let j = 0; j < lh; j++) for (let i = 0; i < lw; i++) { const n = .55 * fbm(i * .02, j * .02) + .3 * fbm(i * .09 + 7, j * .09) + .15 * fbm(i * .3, j * .3 + 3), k = (j * lw + i) * 4;
-      const v = (n - .5) * 2; im.data[k] = 120 - v * 60; im.data[k + 1] = 95 - v * 55; im.data[k + 2] = 60 - v * 40; im.data[k + 3] = clamp(.06 + Math.abs(v) * .2) * 255; }
-    lg.putImageData(im, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(lo, 0, 0, TW, TH);
-    // foxing: small brown spots, a few larger water stains
-    for (let k = 0; k < 900; k++) { const x = R() * TW, y = R() * TH, r = (1 + R() * R() * 9) * TEX.ppm * .25, gr = g.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, `rgba(140,88,40,${.08 + R() * .16})`); gr.addColorStop(1, 'rgba(140,88,40,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
-    for (let k = 0; k < 26; k++) { const x = R() * TW, y = R() * TH, r = (8 + R() * 30) * TEX.ppm; g.strokeStyle = `rgba(150,105,55,${.05 + R() * .06})`; g.lineWidth = 2 + R() * 4; g.beginPath(); g.ellipse(x, y, r, r * (.6 + R() * .4), R() * 3, 0, 6.283); g.stroke(); }
-    // fibres: short faint strokes
-    g.lineWidth = 1; for (let k = 0; k < 7000; k++) { const x = R() * TW, y = R() * TH, a = R() * 6.283, l = 3 + R() * 10; g.strokeStyle = `rgba(${R() < .5 ? '120,90,55' : '255,250,235'},${.06 + R() * .08})`; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
-  }
-  // draw the ink strokes into a 2D context through a world→px map, up to drawing progress p (0..1)
-  const drawInk = (g, map, ppm, p) => {
-    g.lineCap = 'round'; g.lineJoin = 'round';
-    for (const s of strokes) {
-      if (p <= s.t0) continue; const f = clamp((p - s.t0) / (s.t1 - s.t0)), L = s.len[s.len.length - 1] * f;
-      const pts = []; for (let i = 0; i < s.pts.length; i++) { if (s.len[i] <= L) pts.push(s.pts[i]); else { const a = s.pts[i - 1], b = s.pts[i], k = (L - s.len[i - 1]) / (s.len[i] - s.len[i - 1]); pts.push([lerp(a[0], b[0], k), lerp(a[1], b[1], k)]); break; } }
-      if (pts.length < 2) continue;
-      const path = () => { g.beginPath(); pts.forEach((q, i) => { const [x, y] = map(q[0], q[1]); i ? g.lineTo(x, y) : g.moveTo(x, y); }); };
-      // the ink bleeds a little into the paper (a faint wide pass), then the line itself
-      path(); g.strokeStyle = `rgba(${s.c[0]},${s.c[1]},${s.c[2]},${s.a * .13})`; g.lineWidth = Math.max(1, s.w * ppm * 2.4); g.stroke();
-      path(); g.strokeStyle = `rgba(${s.c[0]},${s.c[1]},${s.c[2]},${s.a})`; g.lineWidth = Math.max(.8, s.w * ppm); g.stroke();
-      if (f < 1) { const [x, y] = map(pts[pts.length - 1][0], pts[pts.length - 1][1]); g.fillStyle = `rgba(${s.c[0]},${s.c[1]},${s.c[2]},${s.a * .9})`; g.beginPath(); g.arc(x, y, Math.max(1.2, s.w * ppm * .9), 0, 6.283); g.fill(); }   // the wet nib
-    }
-  };
-  // the full plan into the texture (world → texture px)
-  const planCanvas = mkC(TW, TH);
-  { const g = planCanvas.getContext('2d'); g.drawImage(paper, 0, 0); drawInk(g, (x, z) => [(x - TEX.X0) * TEX.ppm, (z - TEX.Z0) * TEX.ppm], TEX.ppm, 1); }
+  const paper = CX.paper(TW, TH, { ppm: TEX.ppm, seed: 77 });
+  const planCanvas = CX.sheet(paper, strokes, TEX);   // the full plan into the texture (world → texture px): the 3D ground's print
 
   // the 2D plan frame: zoom k about the pivot (slow creep while it draws)
-  const plan2D = (k) => {
-    const s = PL.s * k, pv = [PL.cx, PL.cy + (PLAN.pivot[1] - PL.Zc) * PL.s];
-    const map = (x, z) => [pv[0] + (PL.cx + x * PL.s - pv[0]) * k, pv[1] + (PL.cy + (z - PL.Zc) * PL.s - pv[1]) * k];
-    const inv = (sx, sy) => [((sx - pv[0]) / k + pv[0] - PL.cx) / PL.s, ((sy - pv[1]) / k + pv[1] - PL.cy) / PL.s + PL.Zc];
-    return { s, map, inv };
-  };
+  const plan2D = k => CX.view(PL, PLAN.pivot[1], k);
   const planZoom = t => 1 + .3 * sine((t - T.draw0 + .6) / (T.move0 - T.draw0 + .6));   // the sheet pushes in on the sanctuary while it draws (≤ 0.12/s): the 3D descent then starts lower
-  const burn = (() => { const c = mkC(W, H), g = c.getContext('2d'), gr = g.createRadialGradient(W / 2, H * .42, Math.min(W, H) * .3, W / 2, H * .45, Math.max(W, H) * .75);
-    gr.addColorStop(0, 'rgba(90,60,30,0)'); gr.addColorStop(1, 'rgba(90,60,30,.42)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); return c; })();
-  function codex(ctx, t) {
-    const P2 = plan2D(planZoom(t)), [wx0, wz0] = P2.inv(0, 0), [wx1, wz1] = P2.inv(W, H);
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(paper, (wx0 - TEX.X0) * TEX.ppm, (wz0 - TEX.Z0) * TEX.ppm, (wx1 - wx0) * TEX.ppm, (wz1 - wz0) * TEX.ppm, 0, 0, W, H);
-    drawInk(ctx, P2.map, P2.s, clamp((t - T.draw0) / (T.draw1 - T.draw0)));
-    ctx.drawImage(burn, 0, 0); ctx.restore();
-  }
+  const burn = CX.burn(W, H);
+  const codex = (ctx, t) => CX.frame(ctx, W, H, paper, TEX, plan2D(planZoom(t)), strokes, clamp((t - T.draw0) / (T.draw1 - T.draw0)), burn);
 
   // ================================================================ 2. the 3D world (cinematic-3d engine)
   let T = null, tau = null;   // set on the first draw from B
@@ -820,31 +762,9 @@ export async function build(W, H) {
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = k; ctx.imageSmoothingEnabled = true; ctx.drawImage(gB, 0, 0, W, H); ctx.restore();
   }
 
-  // ---- the page turn: the front sheet (charcoal) folds away along a line sweeping from the lower right to the upper left;
-  //      the turned-over flap shows the back of the paper, with a soft shadow on the new sheet
+  // ---- the page turn (kit codex): the charcoal sheet folds away over the plan, the flap showing the back of the paper
   const front = mkC(W, H), fctx = front.getContext('2d'), back = mkC(W, H), bctx = back.getContext('2d');
-  function pageTurn(ctx, k) {
-    k = eio(k); const diag = Math.hypot(W, H), ang = Math.atan2(H, W * .8), nx = Math.cos(ang), ny = Math.sin(ang);
-    // fold line: points q with (q − O)·n = d, d moves from beyond the corner (W,H) back past the origin
-    const d = lerp(W * nx + H * ny + 40, -80, k), half = q => (q[0] * nx + q[1] * ny) - d;   // > 0: turned
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(back, 0, 0);
-    // the part of the front sheet not yet turned
-    const L = 3 * diag, px = nx * d, py = ny * d, tx = -ny, ty = nx;
-    const keep = [[px + tx * L, py + ty * L], [px - tx * L, py - ty * L], [px - tx * L - nx * L, py - ty * L - ny * L], [px + tx * L - nx * L, py + ty * L - ny * L]];
-    ctx.save(); ctx.beginPath(); keep.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); ctx.clip(); ctx.drawImage(front, 0, 0);
-    // the flap's shadow on the front sheet near the fold
-    const sg = ctx.createLinearGradient(px, py, px - nx * 120, py - ny * 120); sg.addColorStop(0, 'rgba(20,14,8,.35)'); sg.addColorStop(1, 'rgba(20,14,8,0)'); ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H); ctx.restore();
-    // the flap: the turned region mirrored across the fold line (back of the paper: plain, lit across the curl)
-    const frame = [[0, 0], [W, 0], [W, H], [0, H]], turned = clipHalf(frame, q => half(q) > 0, half);
-    if (turned.length > 2) { const refl = turned.map(q => { const s = half(q); return [q[0] - 2 * s * nx, q[1] - 2 * s * ny]; });
-      // shadow cast on the new sheet beyond the fold
-      ctx.save(); ctx.beginPath(); turned.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); ctx.clip();
-      const sh = ctx.createLinearGradient(px, py, px + nx * 160, py + ny * 160); sh.addColorStop(0, 'rgba(30,20,10,.45)'); sh.addColorStop(1, 'rgba(30,20,10,0)'); ctx.fillStyle = sh; ctx.fillRect(0, 0, W, H); ctx.restore();
-      ctx.save(); ctx.beginPath(); refl.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath();
-      const fg = ctx.createLinearGradient(px, py, px - nx * 260, py - ny * 260); fg.addColorStop(0, '#b9b2a6'); fg.addColorStop(.35, '#ddd7cc'); fg.addColorStop(1, '#cfc8bb');
-      ctx.fillStyle = fg; ctx.fill(); ctx.strokeStyle = 'rgba(60,50,40,.25)'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore(); }
-    ctx.restore();
-  }
+  const pageTurn = (ctx, k) => CX.pageTurn(ctx, front, back, k, W, H);
 
   // ================================================================ public: one frame at film time t
   function draw(ctx, t, B, o = {}) {
@@ -862,17 +782,10 @@ export async function build(W, H) {
 }
 
 // ---------------------------------------------------------------- small helpers
-// polygon ∩ half-plane (Sutherland–Hodgman, one edge): keeps points where inside(q); f(q) is the signed distance
-function clipHalf(poly, inside, f) {
-  const out = []; for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length], ia = inside(a), ib = inside(b);
-    if (ia) out.push(a); if (ia !== ib) { const fa = f(a), fb = f(b), k = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]); } }
-  return out;
-}
-// value noise / fbm for the paper (JS)
+// value noise (JS) for the veil's weave
 function hash2(x, y) { let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; }
 function vnoise(x, y) { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
   const a = hash2(xi, yi), b = hash2(xi + 1, yi), c = hash2(xi, yi + 1), d = hash2(xi + 1, yi + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; }
-function fbm(x, y) { let s = 0, a = .5, f = 1; for (let i = 0; i < 4; i++) { s += a * vnoise(x * f, y * f); f *= 2; a *= .5; } return s / .9375; }
 const hashGLSL = /* glsl */`
   float hh(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
   float vn(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2. * f); return mix(mix(hh(i), hh(i + vec2(1, 0)), u.x), mix(hh(i + vec2(0, 1)), hh(i + vec2(1, 1)), u.x), u.y); }

@@ -7,6 +7,11 @@ export const meta = {
 // args: { film: '<folder under motion/films>' }. The result is saved by the main session as motion/reviews/film-<film>-script.json
 // and rendered with `node motion/films/pipeline/review-md.mjs <film>` (the gate reads that .md).
 const film = (args && args.film) || args, AT = (args && args.at) || ''  // Date is unavailable in workflow scripts: pass args.at
+// (A named Workflow run uses the copy loaded when the session started — after editing this file, run it by scriptPath or in a new session;
+//  「kingdom」 2026-12-14: only=[theology] was ignored and all four ran.)
+// args.only: reviewer keys to run (e.g. ['theology'] — a re-check of lines added after the full review, on the maintainer's word;
+//            「kingdom」 2026-12-14 "좋아 진행해"); args.focus: line ids added/changed since that review (prefixed to the brief)
+const ONLY = (args && Array.isArray(args.only) && args.only.length) ? args.only : null, FOCUS = (args && args.focus) || ''
 if (!film || typeof film !== 'string') throw new Error('args.film is required')
 
 const BASE = `영상 「${film}」의 원고를 읽고 보고만 한다(파일을 고치지 않는다).
@@ -39,6 +44,7 @@ const SCHEMA = {
 }
 
 phase('Review')
-const results = await parallel(REVIEWERS.map(r => () =>
-  agent(`${BASE}\n\n${r.prompt}`, { label: `review:${r.key}`, phase: 'Review', schema: SCHEMA }).then(v => ({ key: r.key, who: r.who, ...v }))))
+const FOC = FOCUS ? `\n\n지난 리뷰 뒤에 새로 넣거나 바꾼 줄(+ 새 줄 · ~ 바꾼 줄 · - 뺀 줄): ${FOCUS}\n이 줄들을 특히 꼼꼼히 보되, 앞뒤 흐름 속에서 읽는다(원고 전체를 읽는다).` : ''
+const results = await parallel(REVIEWERS.filter(r => !ONLY || ONLY.includes(r.key)).map(r => () =>
+  agent(`${BASE}${FOC}\n\n${r.prompt}`, { label: `review:${r.key}`, phase: 'Review', schema: SCHEMA }).then(v => ({ key: r.key, who: r.who, ...v }))))
 return { film, at: AT, reviewers: results }

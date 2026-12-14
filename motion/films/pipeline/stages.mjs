@@ -471,6 +471,14 @@ export function insightGate(c, stageId) {
 }
 export function stageStatus(c, st) {
   const results = st.gates.map(g => [g, G[g](c)]), ig = insightGate(c, st.id); if (ig) results.push(['insights', ig]);
-  const ok = results.every(([, r]) => r.ok), ap = st.approve ? approved(c, st.id) : true;
+  // waivers: a failing reason the maintainer heard/saw and chose to keep — review.json waivers [{ gate, match (regex on the reason),
+  // said: "관리자: …", at, why }] (「kingdom」 2026-12-14 "좋아 진행해": music 5.7 dB · K07 overlap · Q132 pace · effect cover, accepted by ear
+  // after v8.1). A waived reason stays visible as info; a waiver without the maintainer's words does nothing. Fix first; waive only what
+  // the maintainer decided to keep.
+  const W = (c.review.waivers || []).filter(w => w.gate && w.match && /관리자/.test(w.said || ''));
+  if (W.length) for (const r of results) { const [g, x] = r, keep = [], waived = [];
+    for (const w of x.why || []) (W.some(v => v.gate === g && new RegExp(v.match).test(w)) ? waived : keep).push(w);
+    if (waived.length) r[1] = { ...x, ok: keep.length === 0, why: keep, info: { ...(x.info || {}), waived: waived.map(w => '관리자 판단으로 둠: ' + w) } }; }
+  const ok =results.every(([, r]) => r.ok), ap = st.approve ? approved(c, st.id) : true;
   return { ok, approved: !!ap, done: ok && !!ap, results };
 }

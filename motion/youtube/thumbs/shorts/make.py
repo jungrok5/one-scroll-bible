@@ -36,11 +36,13 @@ def fit(s, size, maxw, st):   # the biggest size up to `size` whose width fits m
 def centred(b, y, s, f, fill, st):
     w = ImageDraw.Draw(b).textbbox((0, 0), s, font=f, stroke_width=st)[2]; text(b, ((VW - w) // 2, y), s, f, fill, st)
 
-def cover(src, words):
+def cover(src, words, focus=None, zoom=1.0):
+    # focus [x, y] (0–1 of the source) + zoom: the subject is put at y 0.3 of the cover, above the band — a frame whose subject sits in the lower
+    # half (a boat on the water, a fire on the shore) is otherwise hidden under the words (2026-12-15 「kingdom」 C1·C3)
     top, big, tail = (list(words) + ['', '', ''])[:3]
     im = Image.open(src).convert('RGB')
-    s = max(VW / im.width, VH / im.height); im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-    x0, y0 = (im.width - VW) // 2, (im.height - VH) // 2; im = im.crop((x0, y0, x0 + VW, y0 + VH)).convert('RGBA')
+    s = max(VW / im.width, VH / im.height) * (zoom or 1); im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    fx, fy = focus or (.5, .5); x0 = min(max(0, round(fx * im.width - VW / 2)), im.width - VW); y0 = min(max(0, round(fy * im.height - (.3 if focus else .5) * VH)), im.height - VH); im = im.crop((x0, y0, x0 + VW, y0 + VH)).convert('RGBA')
     band = Image.new('RGBA', (VW, VH)); d = ImageDraw.Draw(band)   # dark band: fades in from y 760, fades out under the Shorts overlay
     for y in range(VH): d.line([(0, y), (VW, y)], fill=(6, 4, 2, int(235 * min(1, max(0, (y - 760) / 260)) * (1 if y < 1700 else max(0, 1 - (y - 1700) / 220)))))
     im.alpha_composite(band)
@@ -55,7 +57,7 @@ for name in sys.argv[1:] or [d for d in sorted(os.listdir(HERE)) if os.path.exis
     missing = [k for k in sorted(H) if not H[k].get('payoff')]
     if missing: sys.exit(f'{name}: no payoff for {missing} — every cover needs the line in that Short that answers it (rule shorts-cover-hook)')
     for k in sorted(H):
-        im = cover(os.path.join(D, 'src', k + '.jpg'), H[k]['words']); p = os.path.join(D, 'out', k + '.jpg')
+        im = cover(os.path.join(D, 'src', k + '.jpg'), H[k]['words'], H[k].get('focus'), H[k].get('zoom', 1.0)); p = os.path.join(D, 'out', k + '.jpg')
         q = 90
         while True:   # YouTube's thumbnail limit is 2 MB
             im.save(p, quality=q)

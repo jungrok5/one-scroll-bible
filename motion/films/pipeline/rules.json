@@ -431,7 +431,7 @@
    "stages": [
     "clips"
    ],
-   "rule": "본편에서 한 연결(구절 A → B, 질문 → 답)만 담은 20~60초(목표 40) 쇼츠 2편 이상. 해설로 시작하고, 끝이 첫 말로 다시 이어지게.",
+   "rule": "본편에서 한 연결(구절 A → B, 질문 → 답)만 담은 20~60초(목표 40) 쇼츠 2편 이상. 해설로 시작하고, 끝이 첫 말로 다시 이어지게. 긴 영상(format long)은 이것과 별도로 장면 쇼츠를 장면마다 낸다 — 목록은 sound/plan-shorts-music.json scene_shorts(관리자가 정한 수), 자르기·검사는 lib-shorts.mjs 하나로(clips.mjs·shorts-music-check.mjs·clips 검사). 2026-12-15 「kingdom」: 쇼츠 단계가 원고 후보 3편만 읽어 정한 18편 중 15편을 빠뜨릴 뻔함(관리자 \"20분인데 쇼츠 3편이라니\").",
    "gate": "clips",
    "source": "insights shorts-loop"
   },

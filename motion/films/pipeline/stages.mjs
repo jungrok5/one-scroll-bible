@@ -36,6 +36,7 @@ export function thumbTitleWhy(c) {
 // the picture's code as one fingerprint (comments and whitespace dropped, so a comment edit does not demand a re-render);
 // film.mjs run <film> picture writes it next to the render: motion/out/<film>-v-narr.mp4.src.json
 import { createHash } from 'node:crypto';
+import { shortsOf } from '../lib-shorts.mjs';
 export function srcHash(c, o = {}) { const h = createHash('sha256');
   for (const f of c.src().sort()) h.update(f.split(/[\\/]/).pop() + '\n' + readFileSync(f, 'utf8').replace(/const QA_(PLANNED|HOLD) = \[[\s\S]*?\];/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`\\])\/\/[^\n]*/g, '$1').replace(/\s+/g, ' '));
   for (const f of ['script.json']) if (existsSync(join(c.d, f))) h.update(readFileSync(join(c.d, f), 'utf8'));
@@ -278,12 +279,22 @@ const G = {
   // loop Shorts cut from the film (clips.mjs; insight shorts-loop): enough of them, each ~40 s, starting on a word, with the reason it loops
   clips: c => { const K = T.clips, L = c.review.clips || [], why = [];
     if (L.length < K.min) why.push(`review.json clips ${L.length}개 < ${K.min} — 끝이 처음으로 이어지는 짧은 쇼츠(clips.mjs)`);
+    // every Short the owner decided, at the times of the CURRENT script (lib-shorts.mjs; 2026-12-15 「kingdom」: this stage passed with the 3
+    // loop candidates while the owner had decided 15 scene + 3 loop Shorts — #162 — written only in sound/plan-shorts-music.json)
+    { let SH = null; try { SH = shortsOf(c.film); } catch (e) { why.push('쇼츠 목록을 못 읽음: ' + e.message); }
+      if (SH) { const have = new Set(L.map(x => x.id)), miss = SH.list.filter(x => !have.has(x.id)).map(x => x.id);
+        if (miss.length) why.push(`정한 쇼츠 ${SH.list.length}편 중 ${miss.length}편이 clips에 없다(${SH.src}): ${miss.join(' ')} — node motion/films/clips.mjs ${c.film}`);
+        for (const x of SH.list) { const y = L.find(o => o.id === x.id); if (x.missing) why.push(`${x.id}: ${x.missing}`);
+          else if (y && (Math.abs(y.from - x.from) > .2 || Math.abs(y.to - x.to) > .2)) why.push(`clip ${x.id}: ${y.from}–${y.to}s는 지금 원고로 ${x.from}–${x.to}s — 시각이 움직였다, clips.mjs 다시`); } } }
     const R = J(join(OUT, `${c.film}-clips.json`)) || [], vid = join(OUT, `${c.film}-v-narr.mp4`);
     for (const x of L) { const r = R.find(o => o.id === x.id), f = join(OUT, `${c.film}-clip-${x.id}.mp4`);
       if (!r || !existsSync(f)) { why.push(`clip ${x.id}: 아직 안 만듦 — node motion/films/clips.mjs ${c.film}`); continue; }
       if (mt(f) < mt(vid)) why.push(`clip ${x.id}: 본편 렌더보다 오래됨 — clips.mjs 다시`);
-      if (r.len < K.len_min || r.len > K.len_max) why.push(`clip ${x.id}: ${r.len}s — ${K.len_min}–${K.len_max}초(목표 ${K.len_goal})`);
-      if (r.first == null || r.first > K.first_spoken_max) why.push(`clip ${x.id}: 첫 해설이 ${r.first}초 — ${K.first_spoken_max}초 안에`);
+      if (r.len < K.len_min || r.len > (x.max_s || K.len_max) + .5) why.push(`clip ${x.id}: ${r.len}s — ${K.len_min}–${x.max_s || K.len_max}초(목표 ${K.len_goal}${x.max_s ? ', 관리자가 늘림' : ''})`);
+      // the first second must say something: a spoken word, or a chapter title on screen with the voice right after (2026-12-15 S06 opens
+      // on 「예수님이 꿈꾸신 나라」 so that its music starts clean)
+      const FT = K.first_after_title_max || 3.5, titled = ['title', 'label'].includes(r.first_kind) && r.first_text <= K.first_spoken_max && r.first != null && r.first <= FT;
+      if (!titled && (r.first == null || r.first > K.first_spoken_max)) why.push(`clip ${x.id}: 첫 해설이 ${r.first}초 — ${K.first_spoken_max}초 안에(장 제목으로 열면 제목 ${K.first_spoken_max}초·해설 ${FT}초 안)`);
       if (!x.why) why.push(`clip ${x.id}: why(끝이 어떻게 처음으로 이어지는지) 없음`); if (!x.title) why.push(`clip ${x.id}: title 없음`);
       // every Short gets a hook cover (rule shorts-cover-hook, 관리자 2026-11-17)
       if (!existsSync(join(ROOT, 'motion/youtube/thumbs/shorts', `clips-${c.film}`, 'out', `${x.id}.jpg`))) why.push(`clip ${x.id}: 훅 표지 없음 — motion/youtube/thumbs/shorts/clips-${c.film}/hooks.json + src/${x.id}.jpg → py motion/youtube/thumbs/shorts/make.py clips-${c.film}`); }
@@ -442,7 +453,7 @@ export const STAGES = [
   { id: 'picture', n: 4, name: '그리기·렌더', task: 'picture', run: [['node', 'motion/films/shot-sync.mjs', '{film}'], ['node', 'motion/render.mjs', 'v', '--page', 'films/{film}/film.html', '--workers', '6'], ['node', 'motion/films/sound.mjs', '{film}', 'v'], ['node', 'motion/render.mjs', 'h', '--page', 'films/{film}/film.html', '--workers', '6'], ['node', 'motion/films/sound.mjs', '{film}', 'h'], ['py', 'motion/films/shots-sheet.py', '{film}'], ['py', 'motion/films/frame-sheets.py', '{film}'], ['py', 'motion/films/frame-sheets.py', '{film}', '--ori', 'h']], gates: ['picture', 'shotsheet', 'anomaly', 'drift', 'record'], approve: '관리자·가족이 시안 확인', optional: ['lookreview'] }   /* 관리자 2026-11-05: "점수 뽑는 리뷰는 빼자, 내가 요청할 때 해" — the look review runs only on request (film.mjs check <film> picture --review) */,
   { id: 'kits', n: 4.5, name: '새 화풍을 canvas-film 키트로', task: 'kits', gates: ['kits'] },
   { id: 'sound', n: 5, name: '해설·음악·효과음·섞기', task: 'sound', run: [['node', 'motion/films/sound.mjs', '{film}', 'v'], ['node', 'motion/films/sound-prompts.mjs', 'md', 'motion/films/{film}/sound/prompts.json'], ['node', 'motion/films/actions.mjs', '{film}']], gates: ['sound', 'pace', 'tone', 'actions'] },
-  { id: 'clips', n: 5.5, name: '반복용 짧은 쇼츠(끝이 처음으로)', task: 'clips', run: [['node', 'motion/films/clips.mjs', '{film}']], gates: ['clips'] },
+  { id: 'clips', n: 5.5, name: '쇼츠(장면·반복 — 형식에 따라)', task: 'clips', run: [['node', 'motion/films/clips.mjs', '{film}']], gates: ['clips'] },
   { id: 'sheet', n: 6, name: '올릴 글·썸네일', task: 'sheet', gates: ['sheet'] },
   { id: 'publish', n: 7, name: '한국어 채널 올리기·예약', task: 'publish', gates: ['publish'], approve: '관리자가 공개 시각 OK' },
   { id: 'social', n: 8, name: '인스타·스레드', task: 'social', gates: ['social'] },

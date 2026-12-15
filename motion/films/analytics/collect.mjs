@@ -22,7 +22,10 @@ const prevDate = () => readdirSync(A).filter(d => /^\d{4}-\d\d-\d\d$/.test(d) &&
 // what to watch: the 14-min narrated film, every pipeline/film upload (h = long, v = Short), the Korean Shorts already public
 function watched() {
   const v = [{ key: 'film-narr', id: U.film?.['ko-narr']?.id, short: false }, { key: 'film-music', id: U.film?.ko?.id, short: false }];
-  for (const [k, x] of Object.entries(U)) if (x && x.h?.id && x.v?.id) v.push({ key: `${k}-h`, id: x.h.id, short: false }, { key: `${k}-v`, id: x.v.id, short: true });
+  // a long film has h only, or a private long portrait (「kingdom」 2026-12-15) — that v is neither a Short nor watched
+  for (const [k, x] of Object.entries(U)) if (x && x.h?.id && existsSync(join(ROOT, 'motion/films', k, 'review.json')) || (x && x.h?.id && x.v?.id)) {
+    v.push({ key: `${k}-h`, id: x.h.id, short: false });
+    if (x.v?.id && x.v.status !== 'private') v.push({ key: `${k}-v`, id: x.v.id, short: !(x.v.note || '').includes('쇼츠 아님') }); }
   const S = U.shorts?.ko; for (const [n, id] of Object.entries(S?.ids || {})) if ((S.dates || {})[+n] && S.dates[+n] <= today) v.push({ key: `short-${String(+n).padStart(2, '0')}`, id, short: true, n: +n });
   return v.filter(x => x.id);
 }

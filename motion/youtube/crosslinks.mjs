@@ -27,9 +27,11 @@ const args = process.argv.slice(2), film = args.find(a => !a.startsWith('--')), 
 if (!film) { console.error('usage: crosslinks.mjs <film> [--check]'); process.exit(1); }
 const U = JSON.parse(readFileSync(join(HERE, 'uploaded.json'), 'utf8')), F = U[film] || {};
 const ENGINE = 'wrEYqvOU1O8';   // the 14-min narrated film (rules endscreen-newest)
+// the portrait cut: skipped (long format default / owner kept it private — stages.mjs skipV), a long video (portrait_long '올림'), or a Short (format short)
+const S = await import('../films/pipeline/stages.mjs'), C = S.ctx(film), VM = S.skipV(C) ? 'skip' : S.isPortraitLong(C) ? 'long' : 'short';
 const T = Object.fromEntries((F.theme || []).filter(x => x.key).map(x => [x.key, x]));
 const node = (key, label, id, kind) => ({ key, label, id: id || null, kind });
-const N = [node('h', '본편 가로', F.h?.id, 'film'), node('v', '본편 세로', F.v?.id, 'film'),
+const N = [node('h', '본편 가로', F.h?.id, 'film'), ...(VM === 'skip' ? [] : [node('v', '본편 세로', F.v?.id, 'film')]),
   ...Object.entries(F.clips || {}).filter(([k, x]) => x && typeof x === 'object' && x.id).map(([k, x]) => node('clip:' + k, '쇼츠 ' + k, x.id, 'clip')),
   ...['single', 'loop60'].map(k => node('song:' + k, k === 'single' ? '주제곡 한 번' : '주제곡 1시간', T[k]?.id, 'song')),
   ...Object.keys(T).filter(k => k.startsWith('short-')).map(k => node('song:' + k, '주제곡 쇼츠 ' + k.slice(6), T[k].id, 'songshort')),
@@ -44,7 +46,8 @@ W('engine', 'end', 'h', '허브 → 새 본편 카드(rule endscreen-newest)'); 
 W('h', 'end', 'engine', '본편 최종 화면: 14분 + 구독'); W('h', 'desc', 'engine', '본편 설명 — 처음이시면 성경 전체 이야기 14분');
 W('h', 'desc', 'song:single', '같은 이야기의 노래'); W('h', 'desc', 'song:loop60', '1시간 듣기 — 채널에 오래 머묾');
 W('h', 'pin', 'song:single', '고정 댓글 노래 줄'); W('h', 'end', 'song:single', '본편 최종 화면 두 번째: 노래');
-W('v', 'desc', 'engine', '세로 본편 → 14분'); W('v', 'desc', 'song:single', '세로 본편 → 노래'); W('v', 'end', 'engine', '세로 본편 최종 화면: 14분');
+if (VM === 'long') { W('v', 'desc', 'engine', '세로 본편 → 14분'); W('v', 'desc', 'song:single', '세로 본편 → 노래'); W('v', 'end', 'engine', '세로 본편 최종 화면: 14분'); }
+else if (VM === 'short') W('v', 'related', 'engine', '쇼츠 본편의 눌리는 길 = 관련 동영상 14분(rule shorts-to-long-text)');
 for (const c of N.filter(n => n.kind === 'clip')) W(c.key, 'related', 'h', '쇼츠의 유일한 눌리는 길 = 본편 가로(rule shorts-to-long-text)');
 for (const s of N.filter(n => n.kind === 'song')) { W(s.key, 'desc', 'h', '노래 → 이 노래가 나온 본편(설명 첫 줄)');
   W(s.key, 'pin', 'h', '노래 고정 댓글에 본편 줄(본편 공개 뒤 — comments.json에 넣고 yt-api.mjs pin-line <id> "📺" "<줄>")'); }

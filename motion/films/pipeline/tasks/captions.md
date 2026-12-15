@@ -1,4 +1,5 @@
 # 11. 외국어 자막 27개 — {film}
+**세로판(v)을 건너뛰는 영화**(형식 long 기본값 · `publish_plan.portrait_long` 안 올림/비공개 — stages.mjs skipV): 아래의 세로(v) 일은 모두 빼고 가로(h)만 한다. 국제판도 긴 세로판을 만들지 않고, 쇼츠 관련 동영상은 장면 쇼츠가 있을 때만.
 README 4절 8·9: 번역 → 원문 대조 → 원어민 검수 → MED 고치면 재검수 → .vtt 눈 확인 → 업로드. HIGH/MED 남으면 그 언어는 올리지 않는다(번역 품질 관문).
 목록은 `pipeline/targets.json` captions.langs(고정 27개 + ko, 바꾸려면 관리자 결정). **국제판(10단계)과 동시에** 돌린다(관리자 2026-11-15 "병렬로").
 1. 지시문: `node motion/films/i18n-brief.mjs {film} --point "<이 영상의 핵심 낱말>"` → `motion/films/{film}/i18n/CAPTIONS-BRIEF.md`(줄 id·인용·표기는 원고에서 자동).

@@ -22,6 +22,7 @@ import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dropCredit } from './credit.mjs';
 import { accessToken } from './yt-token.mjs';
+import { finalGuard } from '../films/pipeline/stages.mjs';   // no film goes public/scheduled before its final cut is confirmed (rule final-cut-confirm)
 
 const HERE = dirname(fileURLToPath(import.meta.url)), M = join(HERE, '..');
 // an API error (quota, permission) is one readable line, not a stack trace
@@ -289,6 +290,7 @@ if (cmd === 'whoami') {
   // privacy public|private|unlisted <videoId…>: change a video's visibility now (keeps the rest of its status; clears a schedule).
   // Making a video public is an owner decision — run only after the owner's OK. 50 units each (+1 to read)
   const [to, ...ids] = rest; if (!['public', 'private', 'unlisted'].includes(to) || !ids.length) { console.log('usage: privacy public|private|unlisted <id…>'); process.exit(1); }
+  if (to === 'public') { const no = ids.map(finalGuard).filter(Boolean); if (no.length) { console.log(no.join('\n')); process.exit(1); } }
   const j = await api('videos?part=status&id=' + ids.join(','));
   for (const v of j.items || []) {
     const s = { ...v.status, privacyStatus: to }; for (const k of ['publishAt', 'uploadStatus', 'failureReason', 'rejectionReason']) delete s[k];
@@ -360,7 +362,7 @@ if (cmd === 'whoami') {
   // tags, category Education, Korean, and scheduled public at <ISO> (private until then). 50 units.
   const [film, o, id, at] = rest.filter(a => !a.startsWith('--')), f = JSON.parse(readFileSync(join(M, 'films', film, 'youtube.json'), 'utf8'))[o];
   if (!f || !id || !at || !(Date.parse(at) > Date.now() + 15 * 60e3)) { console.log('usage: film-schedule <film> <v|h> <videoId> <ISO at least 15 min ahead>'); process.exit(1); }
-  const when = new Date(at).toISOString();
+  const when = new Date(at).toISOString(); { const no = finalGuard(id); if (no) { console.log(no); process.exit(1); } }
   console.log(`${film} ${o} ${id} → public at ${when} | ${f.title}`); if (rest.includes('--dry')) process.exit(0);
   await api('videos?part=snippet,status', { method: 'PUT', body: JSON.stringify({ id, snippet: { title: f.title, description: f.description, tags: f.tags, categoryId: '27', defaultLanguage: 'ko', defaultAudioLanguage: 'ko' },
     status: { privacyStatus: 'private', publishAt: when, selfDeclaredMadeForKids: false, containsSyntheticMedia: false } }) });

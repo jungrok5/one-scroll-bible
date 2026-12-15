@@ -8,7 +8,9 @@
 //   node motion/films/film.mjs run <film> <stage>        — run the stage's build commands, then its gates
 //   node motion/films/film.mjs approve <film> <stage> "<누가: 한 말>"   — record the maintainer's approval (only when they said it);
 //        approving `review` also freezes the approved script (rounds/script-approved-review.json) for the drift gate
-//   node motion/films/film.mjs new <film> --topic <id>   — a new film folder from the template (review.json with every field the gates read)
+//   node motion/films/film.mjs new <film> --topic <id> --format short|long — a new film folder from the template (review.json with every field the gates read);
+//        the format is asked, never defaulted (targets.json formats — it decides length, which cut is main, and which rules apply)
+//   node motion/films/film.mjs format <film> [short|long] — show / change the format; prints the rules that switch on or off (rules.json formats)
 //   node motion/films/film.mjs feedback <film> "<누가>" "<한 말 그대로>"      — one piece of feedback, open
 //   node motion/films/film.mjs applied <film> <n|last> "<무엇을 바꿨나>" [--declined]  — how it was handled
 //   node motion/films/film.mjs round <film> "<이번 차수 요약>" [--force "<이유>"] — close a round: changed line ids (vs the last round's
@@ -20,13 +22,18 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, copyFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { STAGES, ctx, stageStatus, FILMS, srcHash, INSIGHTS } from './pipeline/stages.mjs';
+import { STAGES, ctx, stageStatus, FILMS, srcHash, INSIGHTS, finalPrint } from './pipeline/stages.mjs';
 
 const argv = process.argv.slice(2), flag = k => { const i = argv.indexOf(k); return i > -1 ? argv.splice(i, 2)[1] ?? true : null; };
-const force = flag('--force'), topicArg = flag('--topic'), declined = argv.includes('--declined') ? (argv.splice(argv.indexOf('--declined'), 1), true) : false;
+const force = flag('--force'), topicArg = flag('--topic'), formatArg = flag('--format'), declined = argv.includes('--declined') ? (argv.splice(argv.indexOf('--declined'), 1), true) : false;
 const [cmd, film, stage, ...rest] = argv;
 const RULES = JSON.parse(readFileSync(join(FILMS, 'pipeline/rules.json'), 'utf8')).rules;
-const rulesFor = id => RULES.filter(r => r.stages.includes(id) || r.stages.includes('all'));
+// a rule tagged formats: ['short'] applies only to films of that format (「kingdom」 2026-12-15: short-only rules misled a long film)
+const filmFmt = () => { try { return JSON.parse(readFileSync(join(FILMS, film, 'review.json'), 'utf8')).format || 'short'; } catch { return null; } };
+const rulesFor = id => { const f = film && cmd !== 'rules' ? filmFmt() : null;
+  return RULES.filter(r => (r.stages.includes(id) || r.stages.includes('all')) && (!f || !r.formats || r.formats.includes(f))); };
+const FORMATS = () => JSON.parse(readFileSync(join(FILMS, 'pipeline/targets.json'), 'utf8')).formats || {};
+const fmtNames = () => Object.keys(FORMATS()).filter(k => !k.startsWith('_')).join('|');
 const printRules = (id, title = '## 규칙 — 이 단계에서 지킬 것 (pipeline/rules.json)') => { const R = rulesFor(id); if (!R.length) return;
   console.log('\n' + title); for (const r of R) console.log(`- ${r.rule}${r.gate ? ` [검사: ${r.gate}]` : ' [판단]'}\n  (${r.source})`); };
 if (cmd === 'rules') { const ids = film ? [film] : [...new Set(STAGES.map(s => s.id))]; for (const id of ids) printRules(id, `## ${id}`); process.exit(0); }
@@ -40,13 +47,25 @@ if (cmd === 'new') {
   if (!t) { console.error('--topic <id> (node motion/films/topic.mjs list)'); process.exit(1); }
   mkdirSync(join(D, 'sound'), { recursive: true });
   const tpl = JSON.parse(readFileSync(join(FILMS, 'pipeline/review-template.json'), 'utf8'));
-  tpl.topic_id = t.id; tpl.topic_evidence = t.evidence; tpl.status = '1단계 주제 — 관리자가 고르기 전';
+  if (!formatArg || !FORMATS()[formatArg]) { console.error(`--format ${fmtNames()} — 관리자에게 묻는다(pipeline/FORMAT-NEXT.md). 형식이 길이·주 화면·규칙을 정한다`); process.exit(1); }
+  tpl.topic_id = t.id; tpl.topic_evidence = t.evidence; tpl.status = '1단계 주제 — 관리자가 고르기 전'; tpl.format = formatArg;
   writeFileSync(RF, JSON.stringify(tpl, null, 1) + '\n');
-  writeFileSync(join(D, 'script.json'), JSON.stringify({ _about: '줄마다 id·part·at·kind(narr|quote|label|title)·text·screen(보이는 것) — 인용은 usfm·cite·hl, 화면 전용은 voice: null. README 3절, rules.json', title: t.title, dur: 179, lines: [] }, null, 1) + '\n');
+  writeFileSync(join(D, 'script.json'), JSON.stringify({ _about: '줄마다 id·part·at·kind(narr|quote|label|title)·text·screen(보이는 것) — 인용은 usfm·cite·hl, 화면 전용은 voice: null. README 3절, rules.json', title: t.title, dur: formatArg === 'long' ? 600 : 179, lines: [] }, null, 1) + '\n');
   t.film = film; if (t.status !== 'made') t.status = 'picked'; writeFileSync(join(FILMS, 'pipeline/topics.json'), JSON.stringify(B, null, 1) + '\n');
   console.log(`motion/films/${film}/ (review.json · script.json · sound/) — 주제 ${t.id}\n다음: node motion/films/film.mjs status ${film}`); process.exit(0);
 }
 if (!existsSync(D)) { console.error(`motion/films/${film} 없음`); process.exit(1); }
+if (cmd === 'format') {   // show/change the format and what it switches (rules.json formats · targets.json formats · stages.mjs skipV)
+  const r = JSON.parse(readFileSync(RF, 'utf8')), was = r.format || 'short', to = stage, FM = FORMATS(), bar = f => JSON.stringify(Object.fromEntries(Object.entries(FM[f] || {}).filter(([k]) => !k.startsWith('_'))));
+  if (!to) { console.log(`「${film}」 형식: ${was} ${bar(was)}`); process.exit(0); }
+  if (!FM[to]) { console.error('format: ' + fmtNames()); process.exit(1); }
+  const on = RULES.filter(x => x.formats?.includes(to) && !x.formats.includes(was)), off = RULES.filter(x => x.formats?.includes(was) && !x.formats.includes(to));
+  r.format = to; writeFileSync(RF, JSON.stringify(r, null, 1) + '\n'); console.log(`「${film}」 형식 ${was} → ${to}`);
+  console.log('\n켜지는 규칙:'); for (const x of on) console.log(`  + ${x.id} — ${x.rule.slice(0, 120)}`);
+  console.log('꺼지는 규칙:'); for (const x of off) console.log(`  - ${x.id} — ${x.rule.slice(0, 120)}`);
+  console.log(`\n기준(targets.json formats): ${bar(was)} → ${bar(to)}`);
+  console.log('세로판: ' + (FM[to].main === 'h' ? '긴 세로판 안 올림 — 세로는 장면 쇼츠(올리려면 publish_plan.portrait_long "올림 — 관리자 …")' : '세로판 = 쇼츠(주 화면)'));
+  console.log(`다시 볼 것: script.json dur·음절·장면 수, publish_plan, node motion/films/film.mjs status ${film}`); process.exit(0); }
 const st = id => { const s = STAGES.find(x => x.id === id); if (!s) { console.error('stage: ' + STAGES.map(x => x.id).join(' | ')); process.exit(1); } return s; };
 const cmdline = (c, f) => c.map(a => a.replace('{film}', f));
 const readR = () => JSON.parse(readFileSync(RF, 'utf8')), writeR = r => writeFileSync(RF, JSON.stringify(r, null, 1) + '\n');
@@ -86,8 +105,11 @@ if (cmd === 'check' || cmd === 'run') {
 if (cmd === 'approve') {
   const s = st(stage), note = rest.join(' ').trim(); if (!s.approve) { console.error(`${s.id}는 승인이 필요 없는 단계`); process.exit(1); }
   if (!note) { console.error('관리자가 한 말을 그대로 적는다: approve <film> <stage> "관리자: 응 진행해"'); process.exit(1); }
+  // the final cut: an OK that waits on something ("끝나는 대로", "되면") is not one, and the files it covers are fingerprinted (rule final-cut-confirm)
+  if (s.id === 'final' && /끝나는 ?대로|되면|고치면|하고 나서|끝나면/.test(note)) { console.error('조건부 말은 최종본 컨펌이 아니다 — 관리자가 올릴 파일을 끝까지 보고 한 말을 적는다'); process.exit(1); }
+  const files = s.id === 'final' ? finalPrint(ctx(film)) : null; if (files && Object.values(files).some(v => !v)) { console.error('올릴 1440 파일이 없다: ' + JSON.stringify(files)); process.exit(1); }
   const r = readR(); r.pipeline = r.pipeline || {}; r.pipeline.approvals = r.pipeline.approvals || {};
-  r.pipeline.approvals[s.id] = { at: new Date().toISOString(), note }; writeR(r);
+  r.pipeline.approvals[s.id] = { at: new Date().toISOString(), note, ...(files ? { files } : {}) }; writeR(r);
   if (s.id === 'review') snap('approved-review');
   console.log(`승인 기록: ${s.id} — ${note}${s.id === 'review' ? ' (승인한 원고를 rounds/script-approved-review.json에)' : ''}`); process.exit(0);
 }

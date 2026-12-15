@@ -219,6 +219,8 @@
   },
   "_groups_source": "「그리스도」 2026-11-15: 묶음마다 번역 에이전트 하나(briefs/translate.md)를 동시에, 끝나는 대로 같은 묶음에 원어민 검수 하나(briefs/review-captions.md) — 26개 언어가 약 40분. 묶음 = 문자·성경 판본 관례가 비슷한 언어끼리(우즈베크·러시아 = 시편 70인역 번호)"
  },
+ "final_grandfathered": ["christ", "messiah", "silence400"],
+ "_final_grandfathered_source": "rule final-cut-confirm(관리자 2026-12-15 「kingdom」 #309) 전에 이미 공개된 영화 — 최종본 컨펌 검사를 하지 않는다. 「kingdom」은 넣지 않음(아직 컨펌 안 받음 — 장면 쇼츠도 컨펌 뒤에).",
  "formats": {
   "_source": "관리자 2026-11-17 결정함 D3 \"8~10분 가로 + 장면 쇼츠\"(FORMAT-NEXT.md 제안). review.json \"format\"이 고른다 — 없으면 short(지금까지의 3분 가로·세로).",
   "short": {

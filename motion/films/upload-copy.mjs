@@ -15,7 +15,9 @@ const ri = args.indexOf('--res'), RES = ri > -1 ? +args.splice(ri, 2)[1] : 1440;
 const [film, ...oris] = args; if (!film) { console.error('usage: upload-copy.mjs <film> [h|v …] [--res 1440]'); process.exit(2); }
 // YouTube's recommended SDR 30 fps bitrates: 1440p 16 Mbps, 2160p 35–45 Mbps — CRF 18 under a cap a little above them
 const CAP = RES >= 2160 ? '45M' : '20M';
-for (const o of oris.length ? oris : ['h', 'v']) {
+// default: the cuts that go up — a long film's long portrait cut is not uploaded unless the owner said so (stages.mjs finalKeys/skipV)
+const keys = oris.length ? oris : await import('./pipeline/stages.mjs').then(S => S.finalKeys(S.ctx(film))).catch(() => ['h', 'v']);
+for (const o of keys) {
   const src = join(OUT, `${film}-${o}-narr.mp4`), dst = join(OUT, `${film}-${o}-${RES}.mp4`);
   if (!existsSync(src)) { console.error(`${src} 없음 — film.mjs run ${film} picture`); process.exitCode = 1; continue; }
   if (existsSync(dst) && statSync(dst).mtimeMs > statSync(src).mtimeMs) { console.log('up to date', dst); continue; }

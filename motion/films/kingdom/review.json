@@ -5006,6 +5006,49 @@
    "round": 9,
    "applied": "세로 20분 FQiYaXRCOiw 비공개(yt-api privacy, 확인) · publish_plan.portrait_long · 규칙 portrait-long-ask + 게이트(portraitLongWhy·skipV: 세로 긴 영상은 올리기 전에 묻고, 안 올림·비공개면 publish·after·국제판이 세로를 요구하지 않음)",
    "applied_at": "2026-12-15 22:07 KST"
+  },
+  {
+   "at": "2026-12-15 22:16 KST",
+   "who": "관리자",
+   "said": "이번에 내가 최종본을 컨펌도 안했는데 올렸어. 절대 그런 일 없게 해",
+   "status": "applied",
+   "round": 9,
+   "applied": "6.5단계 final(최종본 컨펌) 신설 — approve final은 1440 파일 크기·시각 저장, 조건부 말 거절, 바뀌면 컨펌 풀림 · publish 검사가 요구 · yt-api privacy public/film-schedule이 finalGuard로 거절 · rule final-cut-confirm · tasks/final.md · 옛 영화는 targets final_grandfathered",
+   "applied_at": "2026-12-15 22:51 KST"
+  },
+  {
+   "at": "2026-12-15 22:16 KST",
+   "who": "관리자",
+   "said": "(최종본 리뷰 중) 한 곳이 튀긴 해 고민이야 — 위치 미정",
+   "status": "applied",
+   "round": 9,
+   "applied": "관리자가 그냥 두기로(#312) — 공개본 그대로, 최종본 컨펌으로 기록",
+   "applied_at": "2026-12-15 22:35 KST"
+  },
+  {
+   "at": "2026-12-15 22:16 KST",
+   "who": "관리자",
+   "said": "세로 가정 남은 곳 전수 점검 + 영상 형식을 적어 두고 형식 바뀌면 다시 볼 규칙 목록이 뜨게 — 그래 진행해",
+   "status": "applied",
+   "round": 9,
+   "applied": "형식(long)이 이미 '긴 세로판 안 올림'이었는데 글로만 — skipV가 형식 따라 세로 뺌(publish·after·social·captions·intl·intlpub·crosslinks·analytics·upload-copy), rules.json formats 태그 + film.mjs format <film> [short|long](켜지고 꺼지는 규칙 목록) + new --format 필수, 문서(README·SKILL·tasks·insights) 형식별로",
+   "applied_at": "2026-12-15 22:51 KST"
+  },
+  {
+   "at": "2026-12-15 22:35 KST",
+   "who": "관리자",
+   "said": "수정할 곳이 소소하게 있는데 이미 공개했으니 그냥 두자. 다음 단계 진행하면 될 듯 내일이랬지?",
+   "status": "applied",
+   "round": 9,
+   "applied": "approve kingdom final 기록(파일 크기·시각 포함) — 다음: 12/16 자동 자막 2차 + 장면 쇼츠 매일",
+   "applied_at": "2026-12-15 22:35 KST"
+  },
+  {
+   "at": "2026-12-15 22:42 KST",
+   "who": "아내",
+   "said": "(공개본 9:38 장면 캡처 — 바닷가 해 뜰 때 두 사람, '내 양을 먹이라') 이 장면을 썸네일로 해달래 · 관리자: 글자 좀 피해서 우측으로 확대해서",
+   "status": "open",
+   "round": 9
   }
  ],
  "process_changes": [
@@ -5071,6 +5114,13 @@
    "publish": {
     "at": "2026-12-15T09:33:25.475Z",
     "note": "관리자 2026-12-15: 오늘 끝나는 대로 공개해야지"
+   },
+   "final": {
+    "at": "2026-12-15T13:35:45.862Z",
+    "note": "관리자 2026-12-15 (공개본을 보고): 수정할 곳이 소소하게 있는데 이미 공개했으니 그냥 두자. 다음 단계 진행하면 될 듯",
+    "files": {
+     "h": "2309050106:1797308564735"
+    }
    }
   }
  },

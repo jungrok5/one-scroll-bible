@@ -50,10 +50,40 @@ export function thumbPlanWhy(c) {
 // a portrait cut over 3 min is a long video, not a Short: whether it goes up at all is the maintainer's call, asked before upload
 // (2026-12-15 「kingdom」: the 20-min portrait went public by default with the landscape thumbnail — 관리자 "세로판도 올리기로 했나? … 세로는
 // 비공개로 바꿔"; rule portrait-long-ask). publish_plan.portrait_long = '올림 — 관리자 …' | '안 올림 — 관리자 …' | '비공개 — 관리자 …'
-export const isPortraitLong = c => (J(join(c.d, 'script.json'))?.dur || 0) > 185;
-export const skipV = c => isPortraitLong(c) && /^(안 올림|비공개)/.test(c.review?.publish_plan?.portrait_long || '');
+// The long format had already decided it (targets.json formats.long, 관리자 2026-11-17 D3: "긴 세로판은 올리지 않고 장면마다 30–60초 쇼츠") —
+// but only as text, while the publish gate demanded a v id. So: format long → no long portrait unless portrait_long says '올림 — 관리자 …'.
+export const isPortraitLong = c => FMT(c).main === 'h' || (J(join(c.d, 'script.json'))?.dur || 0) > 185;
+export const skipV = c => { if (!isPortraitLong(c)) return false; const pl = c.review?.publish_plan?.portrait_long || '';
+  return /^(안 올림|비공개)/.test(pl) || (!/^올림/.test(pl) && FMT(c).main === 'h'); };
+// The final cut is the maintainer's to confirm, file by file, before anything of the film goes public or gets a public time
+// (관리자 2026-12-15 「kingdom」 #309 "이번에 내가 최종본을 컨펌도 안했는데 올렸어. 절대 그런 일 없게 해" — "오늘 끝나는 대로 공개해야지"
+// was read as a publish OK; rule final-cut-confirm). film.mjs approve <film> final stores the upload copies' size·time; any change
+// after that (a re-render, a new 1440 copy) voids it. Films public before this rule are listed in targets.json final_grandfathered.
+export const finalKeys = c => skipV(c) ? ['h'] : ['h', 'v'];
+export const finalPrint = c => Object.fromEntries(finalKeys(c).map(k => { const f = join(ROOT, 'motion/out', `${c.film}-${k}-1440.mp4`);
+  return [k, existsSync(f) ? `${statSync(f).size}:${Math.round(statSync(f).mtimeMs)}` : null]; }));
+export function finalWhy(c, o = {}) {
+  if ((T.final_grandfathered || []).includes(c.film)) return [];
+  const why = [], p = finalPrint(c);
+  for (const [k, v] of Object.entries(p)) if (!v) why.push(`${k}: 올릴 파일 motion/out/${c.film}-${k}-1440.mp4 없음 — node motion/films/upload-copy.mjs ${c.film} ${k}`);
+  const stale = finalKeys(c).filter(k => mt(join(ROOT, 'motion/out', `${c.film}-${k}-narr.mp4`)) > mt(join(ROOT, 'motion/out', `${c.film}-${k}-1440.mp4`)));
+  if (stale.length) why.push(`1440 사본이 영상보다 오래됨(${stale.join('·')}) — node motion/films/upload-copy.mjs ${c.film} ${stale.join(' ')}`);
+  const ap = (c.review.pipeline?.approvals || {}).final;
+  if (!ap) { if (o.need !== false) why.push(`최종본 컨펌 없음 — 관리자에게 올릴 파일 그대로(${finalKeys(c).map(k => `${c.film}-${k}-1440.mp4`).join(' · ')}) 보여주고, 끝까지 보고 "이걸로 올려"라고 하면 film.mjs approve ${c.film} final "관리자: …". 조건부 말("끝나는 대로", "되면")은 컨펌이 아니다`); }
+  else for (const k of finalKeys(c)) if ((ap.files || {})[k] !== p[k]) why.push(`${k}: 최종본 컨펌(${ap.at.slice(0, 10)}) 뒤에 올릴 파일이 바뀌었다 — 바뀐 것을 보여주고 다시 컨펌받는다`);
+  return why; }
+// the guard the upload tools call before anything becomes public or scheduled (yt-api privacy public · film-schedule · upload --at)
+export function finalGuard(videoId) {
+  const U = J(join(ROOT, 'motion/youtube/uploaded.json')) || {};
+  for (const [film, r] of Object.entries(U)) { if (!r || typeof r !== 'object' || !existsSync(join(FILMS, film, 'review.json'))) continue;
+    const ids = [r.h?.id, r.v?.id, ...Object.values(r.clips || {}).map(x => x?.id), ...Object.values(r.review || {}).map(x => x?.id)].filter(Boolean);
+    if (!ids.includes(videoId)) continue;
+    const c = ctx(film); if (r.v?.id === videoId && skipV(c)) return `「${film}」 ${videoId}: 세로 긴 영상은 공개·예약 안 함 — publish_plan.portrait_long "${c.review?.publish_plan?.portrait_long || '(형식 long: 긴 세로판 안 올림)'}" (rule portrait-long-ask)`;
+    const why = finalWhy(c); return why.length ? `「${film}」 ${videoId}: 공개·예약 안 함 — ${why.join(' / ')}` : null; }
+  return null; }
 export function portraitLongWhy(c) { const pp = c.review?.publish_plan || {};
   if (!isPortraitLong(c) || (!pp.ab && c.up?.h)) return [];
+  if (!pp.portrait_long && FMT(c).main === 'h') return [];   // the long format already says: no long portrait (only scene Shorts)
   if (!/^(올림|안 올림|비공개)/.test(pp.portrait_long || '')) return ["publish_plan.portrait_long 없음 — 세로판이 3분을 넘는 긴 영상이다. 올릴지('올림 …')/안 올릴지('안 올림 …')/비공개('비공개 …') 관리자에게 묻고 적는다. 올리면 썸네일은 가로판 것(9:16 표지 없음)이라고 함께 말한다(rule portrait-long-ask)"];
   return /관리자/.test(pp.portrait_long) ? [] : ['publish_plan.portrait_long에 관리자 말이 없다']; }
 // the picture's code as one fingerprint (comments and whitespace dropped, so a comment edit does not demand a re-render);
@@ -415,18 +445,21 @@ const G = {
     // the international text too (2026-11-16 「그리스도」 — a 7-second chapter at 0:44 in both, which drops YouTube's whole chapter list)
     const yi = J(join(c.d, 'youtube-intl.json')); if (yi) for (const [L, t] of Object.entries(yi.text || {})) why.push(...chapterWhy((t.chapters || []).join('\n'), `국제판 ${L}`));
     return why.length ? { ok: false, why } : pass(); },
+  final: c => { const why = finalWhy(c, { need: false }); return why.length ? { ok: false, why } : pass(); },
   publish: c => { const u = c.up;
     // the 1440p upload copy must be newer than the film it copies (2026-12-15 「kingdom」: the copies were from before the #297 fix — rule upload-1440)
-    { const st = ['h', 'v'].filter(o => mt(join(ROOT, 'motion/out', `${c.film}-${o}-narr.mp4`)) > mt(join(ROOT, 'motion/out', `${c.film}-${o}-1440.mp4`)));
-      if (st.length && !u?.h?.id) return fail(`1440 사본이 영상보다 오래됨(${st.join('·')}) — node motion/films/upload-copy.mjs ${c.film} ${st.join(' ')}`); }
-    const why = [...portraitLongWhy(c)], hv = skipV(c) ? ['h'] : ['h', 'v'];
+    // and the maintainer confirmed exactly these files as the final cut (rule final-cut-confirm — stage 6.5 final)
+    const why = [...portraitLongWhy(c), ...finalWhy(c)], hv = skipV(c) ? ['h'] : ['h', 'v'];
     if (hv.some(k => !u?.[k]?.id)) return fail(`uploaded.json에 ${hv.length > 1 ? '가로·세로' : '가로'} id 없음`);
     for (const k of hv) { const at = u[k].publish_at; if (!at) { why.push(`${k}: publish_at 없음`); continue; }
       const kst = new Date(Date.parse(at) + 9 * 3600e3); if (T.upload.no_sunday_kst && kst.getUTCDay() === 0) why.push(`${k}: 공개가 주일(KST)`); }
     return why.length ? { ok: false, why } : pass(); },
-  social: c => c.up?.instagram && c.up?.threads ? pass() : fail('uploaded.json에 instagram·threads 기록 없음'),
+  // a long film is far over the Reels/Threads limits: its scene Shorts go there instead (rule clips-social; 2026-12-15 「kingdom」 audit)
+  social: c => { if (FMT(c).main !== 'h') return c.up?.instagram && c.up?.threads ? pass() : fail('uploaded.json에 instagram·threads 기록 없음');
+    const cl = Object.entries(c.up?.clips || {}).filter(([, x]) => x?.id); if (!cl.length) return fail('형식 long: 장면 쇼츠가 아직 없다 — 쇼츠를 올린 날 인스타·스레드에도(uploaded.json clips.<id>.instagram·threads)');
+    const miss = cl.filter(([, x]) => !(x.instagram && x.threads)).map(([k]) => k); return miss.length ? fail(`형식 long: 인스타·스레드 기록 없는 장면 쇼츠 ${miss.length}개: ${miss.slice(0, 6).join(' ')}`) : pass(); },
   after: c => { const u = c.up || {}, why = []; if (!u.h?.pinned_comment || (!skipV(c) && !u.v?.pinned_comment)) why.push('고정 댓글 id 없음');
-    if (!/end screen|최종 화면/i.test(JSON.stringify(u.h || {}))) why.push('가로판 최종 화면 기록 없음'); if ((J(join(c.d, 'script.json'))?.dur || 0) <= 185 && !/related/i.test(JSON.stringify(u.v || {}))) why.push('쇼츠 관련 동영상 기록 없음');   // a portrait cut over 3 min is a long video (「kingdom」 20 min), no related video
+    if (!/end screen|최종 화면/i.test(JSON.stringify(u.h || {}))) why.push('가로판 최종 화면 기록 없음'); if (!isPortraitLong(c) && !skipV(c) && !/related/i.test(JSON.stringify(u.v || {}))) why.push('쇼츠 관련 동영상 기록 없음');   // a portrait cut over 3 min is a long video (「kingdom」 20 min), no related video
     // automatic captions off on every video of the film, twice — YouTube grows a new automatic track after publishing
     // (2026-11-16 「그리스도」: removed at upload, back on the landscape cut the same afternoon; rule asr-off-all)
     { const ids = [u.h?.id, u.v?.id, ...Object.values(u.clips || {}).map(x => x?.id)].filter(Boolean), A = u.asr_off || {};
@@ -472,7 +505,7 @@ const G = {
   // 12. the international cut public (maintainer OK) with its related video / end screen
   intlpub: c => { const g = intlRec(c), why = []; if (!g?.h?.id) return fail('국제판이 아직 없다');
     for (const k of skipV(c) ? ['h'] : ['h', 'v']) if (g[k]?.privacy !== 'public') why.push(`국제판 ${k} privacy ${g[k]?.privacy} — 관리자 OK 뒤 yt-api privacy public`);
-    if (!g.related_video) why.push('국제판 쇼츠 관련 동영상 기록 없음'); if (!/end screen|최종 화면/i.test(JSON.stringify(g))) why.push('국제판 가로 최종 화면 기록 없음');
+    if (!g.related_video && !skipV(c)) why.push('국제판 쇼츠 관련 동영상 기록 없음'); if (!/end screen|최종 화면/i.test(JSON.stringify(g))) why.push('국제판 가로 최종 화면 기록 없음');
     return why.length ? { ok: false, why } : pass(); },
   // 13. the site /film page (README 6절): publish.py → film/<slug>/ + films.json line
   site: c => { const F = J(join(ROOT, 'film/films.json')) || [], slug = c.review.site_slug, why = [];
@@ -491,6 +524,7 @@ export const STAGES = [
   { id: 'sound', n: 5, name: '해설·음악·효과음·섞기', task: 'sound', run: [['node', 'motion/films/sound.mjs', '{film}', 'v'], ['node', 'motion/films/sound-prompts.mjs', 'md', 'motion/films/{film}/sound/prompts.json'], ['node', 'motion/films/actions.mjs', '{film}']], gates: ['sound', 'pace', 'tone', 'actions'] },
   { id: 'clips', n: 5.5, name: '쇼츠(장면·반복 — 형식에 따라)', task: 'clips', run: [['node', 'motion/films/clips.mjs', '{film}']], gates: ['clips'] },
   { id: 'sheet', n: 6, name: '올릴 글·썸네일', task: 'sheet', gates: ['sheet'] },
+  { id: 'final', n: 6.5, name: '최종본 컨펌(올릴 파일 그대로)', task: 'final', gates: ['final'], approve: '관리자가 올릴 파일을 끝까지 보고 "이걸로 올려" — 조건부 말은 컨펌 아님' },
   { id: 'publish', n: 7, name: '한국어 채널 올리기·예약', task: 'publish', gates: ['publish'], approve: '관리자가 공개 시각 OK' },
   { id: 'social', n: 8, name: '인스타·스레드', task: 'social', gates: ['social'] },
   { id: 'after', n: 9, name: '공개 직후(고정 댓글·최종 화면·관련 동영상)', task: 'after', gates: ['after'] },

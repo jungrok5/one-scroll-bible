@@ -80,14 +80,16 @@ after 「메시아」 round 1 — "비주얼이 심심하다, 중간에 끄고 �
 새로운 화풍 한두 개를 만들고 추가해서 점점 다양한 화풍을 얻게"). At stage 2 give each scene (or part) its own look from STYLE-INDEX
 (first-film looks, kits, OPUSCAR/Lemo-Opuscar) and make **at least one of them new** (`looks[].style_new: true`, `looks[].kit`). Kit every new one into motion-skills canvas-film (stage `kits`, `film.mjs task <film> kits`)
 when the film ships. Neighbouring scenes in the same look need a reason. One event on screen per verse, and no near-still stretch over 3 s.
-After each render, run `node motion/films/look-check.mjs <film.mp4>` and compare with the first film's Shorts (README 7절): brightness
+After each render, run `node motion/films/look-check.mjs <film.mp4>` and compare with the first film's Shorts (README 7절; for format long compare the landscape main cut and the scene Shorts): brightness
 78–97/255, dark frames 1–11%, still frames 0–1%. 「메시아」 round 1 scored 49, 58% and 24%.
 
-**Drawing (stage 4) — portrait first, legibility first** (maintainer, 2026-11-02): compose every scene for 1080×1920
-(Shorts) and adapt landscape for TV; pilots, stills and preview videos are portrait first. Search STYLE-INDEX, the
+**Drawing (stage 4) — portrait first (format short), legibility first** (maintainer, 2026-11-02): for format short compose every scene for 1080×1920
+(Shorts) and adapt landscape for TV; pilots, stills and preview videos are portrait first. For format long (review.json
+`format`, maintainer 2026-11-17 D3) landscape is the main cut — compose landscape first; the portrait side is the 30–60 s scene
+Shorts cut from it (the long portrait cut is not uploaded unless `publish_plan.portrait_long` says '올림 — 관리자 …'). Search STYLE-INDEX, the
 Lemo-Opuscar repo, the word-log kits (`kits/templates.jpg` — portrait-native, figures that read) AND the claude-drawing-skill gallery (https://github.com/cloveric/claude-drawing-skill/blob/main/docs/GIFS.md · STYLES.md — 91 draw-on styles; 관리자 2026-11-11). Compose each scene for what it must convey first (colour, composition, light), then pick the look that does that best — a repeated look is fine when the scene reads differently (관리자 2026-11-11); reject a look whose
 texture buries the map, the words or the people on a phone (the mosaic pilot did). Pilot 2–3 parts → `review.json`
-`pilot` → draft page + a portrait preview video (SendUserFile) before building the rest.
+`pilot` → draft page + a preview video in the main orientation (portrait for short, landscape for long; SendUserFile) before building the rest.
 
 **Sound (stage 5) — the first film is the bar: read `motion/films/SOUND.md` first** (maintainer, 2026-11-03: "선이 지나갈 땐
 사각사각 소리도 나고 그랬거든 — 첫 번째 영상의 퀄리티가 기준"). Make an action sheet from `film.html` (every line drawn, light
@@ -106,7 +108,7 @@ lengths and move the picture's TEXT times to the voice, not the other way round.
 verses with a line between them. Use `motion/films/lib-link.js`: `['link', 'A', a, b, { to: 'B', style }]`, where style is
 `carry` (light crosses, same place) · `depth` (old recedes, new comes forward) · `horizon` (camera trucks along a gold
 horizon) · `ember` (the shared words become embers and settle into the new ones). The shared words are each line's
-script.json `hl`. For each link in a new film, render the four as 12 s portrait clips (`RENDER_QUERY=link=<style>&lab=1`,
+script.json `hl`. For each link in a new film, render the four as 12 s clips in the main orientation (portrait for short, landscape for long) (`RENDER_QUERY=link=<style>&lab=1`,
 `--from/--to` around the link), join them into one video, and ask which to use. 「메시아」 picked `ember`.
 
 ## 2 · Review loop (stages 2–4)
@@ -121,6 +123,9 @@ script.json `hl`. For each link in a new film, render the four as 12 s portrait 
 ## 3 · Later stages
 Follow README 0절 rows 4–14 with the tools named there (render → sound → upload.md → Studio/API → social → intl → captions →
 /film → routines). Keep `stage`/`status` in `review.json` current at every stop point, and `uploaded.json` for every id.
+- **Before anything goes public — stage 6.5 `final`** (rule final-cut-confirm, maintainer 2026-12-15 「kingdom」 #309): the
+  maintainer watches the exact upload files and confirms them → `film.mjs approve <film> final "관리자: …"`. A conditional OK
+  ("끝나는 대로/되면 공개") is not a confirmation; yt-api refuses public/schedule before it, and a changed file voids it. Scene Shorts too.
 
 ## 4 · Make the process stronger as you go (the point of this skill)
 Whenever something was missing, went wrong, cost a retry, or a better way was found:

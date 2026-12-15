@@ -210,7 +210,18 @@
    "at": "2026-12-15 23:26 KST",
    "who": "관리자",
    "said": "응 라이브는 하지 마, 환호 소리 이런 거 하지 마, 해 달란 거 아니야",
-   "status": "open"
+   "status": "applied",
+   "applied": "환호 막은 두드림 판 GP-1·GP-2",
+   "applied_at": "2026-12-15 23:31 KST"
+  },
+  {
+   "n": 24,
+   "at": "2026-12-15 23:31 KST",
+   "who": "관리자",
+   "said": "목소리는 없나",
+   "status": "applied",
+   "applied": "두드림 판 노래 GPV-1·GPV-2",
+   "applied_at": "2026-12-15 23:31 KST"
   }
  ]
 }

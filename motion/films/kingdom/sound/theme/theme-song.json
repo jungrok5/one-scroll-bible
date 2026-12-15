@@ -381,6 +381,26 @@
       "sec": 213.56
      }
     ]
+   },
+   "vocal": {
+    "idempotency_key": "kingdom-theme-guitar-percussive-vocal-20261215",
+    "said": "관리자: 목소리는 없나",
+    "style": "percussive fingerstyle acoustic guitar ballad, solo male vocal, one steel-string acoustic guitar only, occasional body taps on the guitar top, occasional thumb slap on the soundboard, occasional lengthwise string scrapes on the wound strings, finger slide squeaks on chord changes, close-mic home studio recording, quiet and honest, 70 bpm",
+    "negative_style": "crowd, audience, applause, cheering, clapping, live concert, drums, drum kit, piano, strings, synth, bass, choir, backing vocals, female vocal, orchestral",
+    "clips": [
+     {
+      "label": "GPV-1",
+      "id": "30842646-1b57-49fb-8759-4b5ab987c818",
+      "url": "https://suno.com/song/30842646-1b57-49fb-8759-4b5ab987c818",
+      "sec": 204.52
+     },
+     {
+      "label": "GPV-2",
+      "id": "63d6cf0b-7970-433c-afaf-0c6056610848",
+      "url": "https://suno.com/song/63d6cf0b-7970-433c-afaf-0c6056610848",
+      "sec": 212.64
+     }
+    ]
    }
   }
  }

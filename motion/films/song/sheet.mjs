@@ -34,16 +34,21 @@ const norm = x => x.replace(/[\s\p{P}]/gu, '');
 const tail = code => code === 'ko' ? `\n\n성경 인용: 「성경전서 개역개정판」 © 대한성서공회.\n\n${HASH}` : '';
 const shorts = Object.keys(E.shorts || {});
 
+// the film this song came from, as the first line once the film is out (rule film-song-crosslinks ⑤, 관리자 2026-12-15 "주제곡 링크도 … 촘촘히");
+// Korean only until the international cut exists (then add its id for the other languages)
+const FILM = (() => { const u = J(join(ROOT, 'motion/youtube/uploaded.json'))?.[film]?.h, s = J(join(ROOT, 'motion/films', film, 'script.json'));
+  return u?.id && /public/.test(u.status || '') ? { id: u.id, title: s?.title || '' } : null; })();
+const filmLine = code => code === 'ko' && FILM ? [`📺 이 노래가 나온 영상 「${FILM.title}」: https://youtu.be/${FILM.id}`] : [];
 function text(code, key) {
   const P = I(code), t = P.text, single = yt(id('single')), loop = yt(id('loop60')), pl = PL ? `🎵 ${PLAY[code] || ''}${PLAY[code] ? ': ' : ''}${PL}` : '';
   const read = `${t.read_head}\n${t.read_refs}\n${t.read_link}: ${bible(code)}`;
-  if (key === 'single') return { title: t.title_single, description: [`🔁 ${t.loop}: ${loop}`, pl, '', t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code) };
-  if (key === 'loop60') return { title: t.title_loop, description: [`▶ ${t.full}: ${single}`, pl, '', t.loop_intro, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #1시간반복') };
+  if (key === 'single') return { title: t.title_single, description: [...filmLine(code), `🔁 ${t.loop}: ${loop}`, pl, '', t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code) };
+  if (key === 'loop60') return { title: t.title_loop, description: [...filmLine(code), `▶ ${t.full}: ${single}`, pl, '', t.loop_intro, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #1시간반복') };
   const name = key.slice(6), sh = E.shorts[name], hook = P.lines[sh.hook];
   // 훅이 곡 제목과 같으면(후렴 「오늘도 빈손인가요」) 제목이 두 번 겹친다 → title_short_self
   const title = t.title_short_self && norm(hook) === norm(t.song) ? t.title_short_self : t.title_short.replace('{hook}', hook.charAt(0).toLocaleUpperCase(code) + hook.slice(1)); // 훅이 소문자로 시작하면 제목이 덜 끝난 듯 보인다 (검수 2026-12-10)
   if ([...title].length > 100) console.warn(`⚠ ${code} ${key} 제목 ${[...title].length}자 > 100 — 유튜브가 거절한다: ${title}`);
-  return { title, description: [`🎧 ${t.full}: ${single}`, `🔁 ${t.loop}: ${loop}`, '', t.blurb, t.short_from, '', read, `${t.site}: ${site(code, 'shorts')}`].join('\n') + (code === 'ko' ? `\n\n${HASH}` : '') };
+  return { title, description: [...filmLine(code), `🎧 ${t.full}: ${single}`, `🔁 ${t.loop}: ${loop}`, '', t.blurb, t.short_from, '', read, `${t.site}: ${site(code, 'shorts')}`].join('\n') + (code === 'ko' ? `\n\n${HASH}` : '') };
 }
 function comment(code, key) {
   const t = I(code).text, single = yt(id('single')), loop = yt(id('loop60'));

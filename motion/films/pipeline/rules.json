@@ -865,8 +865,8 @@
     "clips",
     "social"
    ],
-   "rule": "짧은 쇼츠도 인스타 릴스·스레드에 같은 시각으로 올린다(유튜브와 같은 날·같은 저녁 시각, 주일 건너뜀). 표지는 clip_covers.py, 글은 본편 글을 줄여 그 쇼츠의 질문으로 시작. uploaded.json <film>.clips.<id>.instagram·threads에 적는다.",
-   "source": "관리자 2026-11-16 「그리스도」 \"응 인스타랑 스레드도해줘\" · \"400 짧은 쇼츠는 인스타랑 스레드에 올렸었나\" → 짧은 쇼츠 3편 인스타·스레드 예약(decisions_log, commit ebfb1c05)",
+   "rule": "짧은 쇼츠도 인스타 릴스·스레드에 같은 시각으로 올린다(유튜브와 같은 날·같은 저녁 시각, 주일 건너뜀). 계획 파일은 `node motion/social/film_reels_plan.mjs <film>`(날짜 = uploaded.json clips.<id>.publish_at). 표지는 그 쇼츠의 유튜브 훅 표지(thumbs/shorts/clips-<film>/out/<id>.jpg) 그대로. 글은 유튜브 본편을 가리킨다: 스레드는 youtu.be 본편 링크 + 개역개정 읽기 링크, 인스타는 캡션 링크가 안 눌리니 채널 이름 — '프로필 링크'는 프로필에 본편 링크가 실제로 있을 때만(--bio-has-film). uploaded.json <film>.clips.<id>.instagram·threads에 적는다.",
+   "source": "관리자 2026-11-16 「그리스도」 \"응 인스타랑 스레드도해줘\" · \"400 짧은 쇼츠는 인스타랑 스레드에 올렸었나\" → 짧은 쇼츠 3편 인스타·스레드 예약(decisions_log, commit ebfb1c05) · 관리자 2026-12-16 「kingdom」 \"인스타 릴스와 스레드는 유튜브 본편을 가리키고 있지? … 썸네일도 만들어둔 거 쓰는 거지?\" → film_reels_plan.mjs(본편 링크·훅 표지)",
    "gate_todo": "social (짧은 쇼츠가 있으면 clips마다 instagram·threads 기록) — 아직 검사로 만들지 않음(2026-11-16 피드백 정리 제안)"
   },
   {

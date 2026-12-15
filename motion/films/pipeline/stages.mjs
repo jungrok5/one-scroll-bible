@@ -398,7 +398,7 @@ const G = {
     return why.length ? { ok: false, why } : pass(); },
   social: c => c.up?.instagram && c.up?.threads ? pass() : fail('uploaded.json에 instagram·threads 기록 없음'),
   after: c => { const u = c.up || {}, why = []; if (!u.h?.pinned_comment || !u.v?.pinned_comment) why.push('고정 댓글 id 없음');
-    if (!/end screen|최종 화면/i.test(JSON.stringify(u.h || {}))) why.push('가로판 최종 화면 기록 없음'); if (!/related/i.test(JSON.stringify(u.v || {}))) why.push('쇼츠 관련 동영상 기록 없음');
+    if (!/end screen|최종 화면/i.test(JSON.stringify(u.h || {}))) why.push('가로판 최종 화면 기록 없음'); if ((J(join(c.d, 'script.json'))?.dur || 0) <= 185 && !/related/i.test(JSON.stringify(u.v || {}))) why.push('쇼츠 관련 동영상 기록 없음');   // a portrait cut over 3 min is a long video (「kingdom」 20 min), no related video
     // automatic captions off on every video of the film, twice — YouTube grows a new automatic track after publishing
     // (2026-11-16 「그리스도」: removed at upload, back on the landscape cut the same afternoon; rule asr-off-all)
     { const ids = [u.h?.id, u.v?.id, ...Object.values(u.clips || {}).map(x => x?.id)].filter(Boolean), A = u.asr_off || {};

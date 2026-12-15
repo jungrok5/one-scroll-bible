@@ -1,0 +1,13 @@
+# 18. 악보 — 멜로디·코드 악보 + 기타 코드 악보 (교회·사람들이 부르고 연주하게)
+관리자 2026-12-15: 「교회나 사람들이 연주할수 있는 악보로」 · 「주제곡 만들면 같이 전부 준비되도록 도구로」. 도구 설명: motion/films/song/score/README.md
+
+1. 재료(곡 폴더 audio/): 목소리 트랙 `stem-vocals.mp3`(필수)와 반주 `stem-instrumental.mp3`(또는 이름에 mr이 든 mp3). 드럼·베이스 트랙이 있으면 박자·코드가 더 정확하다.
+   Suno stems는 **공식 다운로드만**(관리자 다운로드 OK). theme-song.json에 bpm·key·sections, lyrics-alignment.json·mv-lyrics.json(7단계)이 있어야 한다.
+2. 처음 한 번: `node motion/films/song/score/make.mjs setup` (motion/out/score-tools/ — 파이썬 librosa·music21 + verovio)
+3. `node motion/films/song/song.mjs run {film} score` = `score/make.mjs {film}` — 분석 → 채보 → 확인 음원(score/check.mp3) → 멜로디·코드 악보 PDF → 기타 코드 악보 PDF(카포 자동: G·C·D·A·E 모양) → **PDF 검사**(악보가 바닥 글·머리 글에 닿음, 글자 겹침, 깨지는 Type3 글꼴이면 멈춤).
+4. 직접 본다: 첫 장 PNG(`*-p1.png`)와 PDF 마지막 장. 가사와 음표 사이·구간 이름과 코드가 붙어 보이지 않는지.
+5. **반주자(사람) 확인** — 자동 채보는 초안이다(음높이 일치 ~88%). check.mp3(합성 멜로디 + 원래 목소리)를 들으며 PDF를 따라가 틀린 음·리듬·코드를 적는다.
+   고칠 곳은 `score/fixes.json` `{"<마디>.<박>": {"midi": 71, "d": 1, "syl": "빈"} | "drop"}` → make.mjs 다시. 확인이 끝나면
+   `song.mjs approve {film} score "반주자: …"`, sheet.json subtitle에서 「초안(반주자 확인 전)」을 뺀다.
+6. 이용 범위 글(sheet.json licence)은 **관리자가 정한다** — 정하기 전에는 [초안]으로 남고 관문이 ✗.
+7. 배포(관리자 결정 뒤): 사이트에 무료 PDF 내려받기 + 유튜브 설명·고정 댓글에 링크.

@@ -19,12 +19,12 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="Pf9cd33e4a849f65aae14b2d0f572f7b1">
+    <score-part id="P93ce7798c55b841e3287b92eab62066e">
       <part-name />
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="Pf9cd33e4a849f65aae14b2d0f572f7b1">
+  <part id="P93ce7798c55b841e3287b92eab62066e">
     <!--========================= Measure 1 ==========================-->
     <measure number="1">
       <attributes>
@@ -47,15 +47,6 @@
         <direction-type>
           <rehearsal enclosure="none" halign="center" valign="middle">전주</rehearsal>
         </direction-type>
-      </direction>
-      <direction>
-        <direction-type>
-          <metronome parentheses="no">
-            <beat-unit>quarter</beat-unit>
-            <per-minute>70</per-minute>
-          </metronome>
-        </direction-type>
-        <sound tempo="70" />
       </direction>
       <harmony>
         <root>

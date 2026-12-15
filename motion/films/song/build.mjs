@@ -29,6 +29,21 @@ if (!existsSync(FONT)) {
   spawnSync('py', ['-c', PY, join(OUT, 'fonts/NotoSerifKR.ttf'), FONT]);
 }
 const fontReady = () => { rmSync(join(WK, 'NotoSerifKR.ttf'), { force: true }); copyFileSync(FONT, join(WK, 'BinsonSerif-600.ttf')); };
+// 가사 크기: 본편 글자 배율과 같게(「kingdom」 #255 — 가로 ×1.15 · 세로 ×1.10, 관리자 2026-12-15 「주제곡 영상 가사 텍스트도 키워 줘」).
+// 기준(×1)은 「빈손」 첫 판: 가로 58 · 세로 80. song.json mv.lyric_scale {h, v}로 바꾼다.
+const LS = { h: 1.15, v: 1.10, ...(C.S.mv?.lyric_scale || {}) }, LH = Math.round(58 * LS.h), LV = Math.round(80 * LS.v);
+// 줄이 화면 폭(여백 뺀)보다 길면 가운데 가까운 띄어쓰기에서 두 줄로 — 한글 한 자 ≈ 0.95em, 그 밖 ≈ 0.55em, 띄어쓰기 ≈ 0.3em
+const width = (txt, px) => [...txt].reduce((w, c) => w + px * (c === ' ' ? .3 : /[\u3131-\uD79D]/.test(c) ? .95 : .55), 0);
+const fit = (txt, px, maxW) => { if (width(txt, px) <= maxW) return txt;
+  const sp = [...txt.matchAll(/ /g)].map(m => m.index); if (!sp.length) return txt;
+  const mid = txt.length / 2, k = sp.reduce((p, q) => Math.abs(q - mid) < Math.abs(p - mid) ? q : p); return txt.slice(0, k) + '\\N' + txt.slice(k + 1); };
+// 미리 보기: 줄은 한 박 먼저 나타나는데(lyrics.mjs), 앞 줄을 아직 부르고 있으면 그동안은 아래에 작고 흐리게 — 앞 줄이 끝나면 제자리로
+const cues = L => { const out = []; let prevE = -1, prevMainA = -1;
+  L.forEach((l, i) => { const s = l.s ?? l.a + .3, e = l.e ?? Math.max(s + .5, l.b - 1.4), nx = L[i + 1];
+    const ma = Math.max(l.a, Math.min(prevE + .12, s - .15)), nextMa = nx ? Math.max(nx.a, Math.min(e + .12, (nx.s ?? nx.a + .3) - .15)) : null;   // 앞 줄 끝을 기다리되 이 줄 첫 음보다 늦지 않게
+    const mb = nx && (nx.s ?? nx.a + .3) - e <= 2.5 ? Math.max(nextMa, ma + .3) : Math.max(l.b, ma + .3);
+    out.push({ text: l.text, ma, mb, pa: ma - l.a > .15 ? l.a : null }); prevE = e; });
+  return out; };
 const STYLES = ['Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding'];
 const assHead = (w, h, styles) => ['[Script Info]', 'ScriptType: v4.00+', `PlayResX: ${w}`, `PlayResY: ${h}`, 'WrapStyle: 2', '', '[V4+ Styles]', ...STYLES, ...styles, '', '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text'];
 const writeAss = (name, lines) => writeFileSync(join(WK, name), '﻿' + lines.join('\r\n') + '\r\n');
@@ -62,10 +77,13 @@ if (what === 'single') {
   const segs = E.shots.map(([s0, s1, src]) => ({ s0, s1, src }));
   const [inputs, parts, last] = chain(segs, 'h');
   const ass = assHead(1920, 1080, [
-    'Style: Lyric,Binson Serif,58,&H00E0ECF3,&H00E0ECF3,&H50000000,&H00000000,0,0,0,0,100,100,1,0,1,3.2,0,2,80,80,86,1',
+    `Style: Lyric,Binson Serif,${LH},&H00E0ECF3,&H00E0ECF3,&H50000000,&H00000000,0,0,0,0,100,100,1,0,1,3.4,0,2,80,80,${Math.round(LH * 1.9)},1`,
+    `Style: Next,Binson Serif,${Math.round(LH * .78)},&H60E0ECF3,&H60E0ECF3,&H70000000,&H00000000,0,0,0,0,100,100,1,0,1,2.6,0,2,80,80,${Math.round(LH * .7)},1`,
     'Style: Title,Binson Serif,140,&H00E0ECF3,&H00E0ECF3,&H60000000,&H00000000,0,0,0,0,100,100,14,0,1,3,0,5,80,80,0,1',
     'Style: Sub,Binson Serif,46,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.4,0,5,80,80,0,1']);
-  for (const l of LY) ass.push(`Dialogue: 0,${t(l.a)},${t(l.b)},Lyric,,0,0,0,,{\\fad(350,350)\\blur7}${l.text}`);
+  for (const c of cues(LY)) {
+    if (c.pa != null) ass.push(`Dialogue: 0,${t(c.pa)},${t(c.ma)},Next,,0,0,0,,{\\fad(300,120)\\blur5}${fit(c.text, LH * .78, 1760)}`);
+    ass.push(`Dialogue: 0,${t(c.ma)},${t(c.mb)},Lyric,,0,0,0,,{\\fad(${c.pa != null ? 120 : 350},350)\\blur7}${fit(c.text, LH, 1760)}`); }
   for (const c of [E.title, E.end]) { const y = c.y || 500;
     ass.push(`Dialogue: 1,${t(c.a)},${t(c.b)},Title,,0,0,0,,{\\fad(1200,1200)\\blur6\\pos(960,${y})}${c.main}`);
     ass.push(`Dialogue: 1,${t(c.a + .6)},${t(c.b)},Sub,,0,0,0,,{\\fad(1200,1200)\\blur5\\pos(960,${y + 112})}${c.sub}`); }
@@ -90,10 +108,13 @@ if (what === 'single') {
     const len = S.b - S.a, out = join(OUT, `${C.S.work}-short-${name}.mp4`), ly = S.lyric_y || 1430, segs = segments(S.a, S.b);
     const [inputs, parts, last] = chain(segs, 'v');
     const ass = assHead(1080, 1920, [
-      'Style: Lyric,Binson Serif,80,&H00E0ECF3,&H00E0ECF3,&H28000000,&H70000000,0,0,0,0,100,100,1,0,1,5,2,5,60,60,0,1',
+      `Style: Lyric,Binson Serif,${LV},&H00E0ECF3,&H00E0ECF3,&H28000000,&H70000000,0,0,0,0,100,100,1,0,1,5,2,5,60,60,0,1`,
+      `Style: Next,Binson Serif,${Math.round(LV * .78)},&H60E0ECF3,&H60E0ECF3,&H40000000,&H70000000,0,0,0,0,100,100,1,0,1,4,2,5,60,60,0,1`,
       'Style: Tag,Binson Serif,50,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.6,0,5,60,60,0,1']);
-    for (const l of LY) { if (l.a < S.a - .05 || l.a >= S.b) continue;
-      ass.push(`Dialogue: 0,${t(l.a - S.a)},${t(Math.min(l.b, S.b) - S.a)},Lyric,,0,0,0,,{\\fad(350,350)\\blur7\\pos(540,${ly})}${l.text}`); }
+    for (const c of cues(LY)) { if (c.ma < S.a - .05 || c.ma >= S.b) continue;
+      const two = fit(c.text, LV, 940).includes('\\N'), y = two ? ly - LV * .55 : ly;
+      if (c.pa != null && c.pa >= S.a) ass.push(`Dialogue: 0,${t(c.pa - S.a)},${t(c.ma - S.a)},Next,,0,0,0,,{\\fad(300,120)\\blur5\\pos(540,${Math.round(ly + LV * 1.35)})}${fit(c.text, LV * .78, 940)}`);
+      ass.push(`Dialogue: 0,${t(c.ma - S.a)},${t(Math.min(c.mb, S.b) - S.a)},Lyric,,0,0,0,,{\\fad(${c.pa != null ? 120 : 350},350)\\blur7\\pos(540,${Math.round(y)})}${fit(c.text, LV, 940)}`); }
     ass.push(`Dialogue: 1,${t(.3)},${t(len)},Tag,,0,0,0,,{\\fad(900,900)\\blur5\\pos(540,${S.tag_y || 250})}${S.label || E.shorts_label}`);
     writeAss('short.ass', ass);
     const SHADE = ['import sys', 'from PIL import Image', 'y0 = int(sys.argv[2]); im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); px = im.load()',

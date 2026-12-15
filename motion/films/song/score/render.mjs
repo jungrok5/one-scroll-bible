@@ -18,21 +18,23 @@ const FOOT = JSON.parse(readFileSync(join(OUT, 'sheet.json'), 'utf8'));
 await new Promise(r => { vrv.module.onRuntimeInitialized = r; });
 const tk = new vrv.toolkit();
 tk.setOptions({
-  pageWidth: 2100, pageHeight: 2970, pageMarginTop: 90, pageMarginBottom: 120, pageMarginLeft: 110, pageMarginRight: 110,
-  scale: 42, header: 'none', footer: 'none', breaks: 'line', spacingSystem: 14, spacingStaff: 8,
-  lyricSize: 4.6, lyricTopMinMargin: 2, harmDist: 1.5, adjustPageHeight: false, condenseFirstPage: false,
+  pageWidth: 2100, pageHeight: 2970, pageMarginTop: 400, pageMarginBottom: 250, pageMarginLeft: 110, pageMarginRight: 110,
+  scale: 42, header: 'none', footer: 'none', breaks: 'line', spacingSystem: 18, spacingStaff: 12,
+  lyricSize: 4.2, lyricTopMinMargin: 5, lyricLineThickness: 0.25, bottomMarginHarm: 1.5, harmDist: 2, adjustPageHeight: false, condenseFirstPage: false,
   svgViewBox: true, svgHtml5: true, mmOutput: false, justifyVertically: false, mnumInterval: 4,
 });
 tk.loadData(readFileSync(xml, 'utf8'));
 const pages = tk.getPageCount();
-const svgs = Array.from({ length: pages }, (_, i) => tk.renderToSVG(i + 1));
+// 구간 이름(전주·1절·후렴…)은 코드 이름과 같은 높이에 놓여 붙어 보이므로(관리자 2026-12-15 「겹치네」) 코드 줄 위로 올리고 굵게 — 칸 단위 1/100 mm
+const svgs = Array.from({ length: pages }, (_, i) => tk.renderToSVG(i + 1)
+  .replace(/(class="reh"[^>]*>\s*<text x="-?\d+" y=")(-?\d+)"/g, (m, a, y) => `${a}${+y - 520}"`));
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const html = `<!doctype html><html lang="ko"><meta charset="utf-8"><title>${esc(T.title)} — ${esc(name)}</title>
 <style>
 @page { size: A4; margin: 0 }
 * { box-sizing: border-box }
-body { margin: 0; font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; color: #111 }
+body { margin: 0; font-family: 'Malgun Gothic', 'NanumGothic', sans-serif; color: #111 }
 .page { width: 210mm; height: 297mm; position: relative; page-break-after: always; overflow: hidden }
 .page:last-child { page-break-after: auto }
 .head { padding: 12mm 12mm 0; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: .3mm solid #111; margin: 0 11mm; padding-left: 0; padding-right: 0; padding-bottom: 2mm }
@@ -41,13 +43,17 @@ body { margin: 0; font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; colo
 .head .meta { font-size: 9pt; text-align: right; color: #222; line-height: 1.5 }
 .sheet { width: 210mm }
 .sheet svg { width: 100%; height: auto; display: block }
-.sheet svg text { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif }  /* tspan은 그대로 — 올림표 등 악보 글꼴 글자 */
+.sheet svg text { font-family: 'Malgun Gothic', 'NanumGothic', sans-serif }
+.sheet svg .reh text { font-weight: 700; fill: #7a2a2a }  /* tspan은 그대로 — 올림표 등 악보 글꼴 글자 */
 .foot { position: absolute; left: 11mm; right: 11mm; bottom: 7mm; font-size: 7.6pt; color: #555; line-height: 1.45; border-top: .2mm solid #bbb; padding-top: 1.5mm; display: flex; justify-content: space-between; gap: 6mm }
 .pg { white-space: nowrap }
+.sheet { position: absolute; top: 0; left: 0 }  /* 위 여백은 verovio pageMarginTop(첫 장 머리글 자리) */
+.run { position: absolute; top: 9mm; left: 11mm; right: 11mm; font-size: 9pt; color: #666; border-bottom: .2mm solid #ccc; padding-bottom: 1mm }
+.head { position: relative; z-index: 1 }
 </style>
 ${svgs.map((s, i) => `<section class="page">
 ${i === 0 ? `<div class="head"><div><h1>${esc(T.title)}</h1><div class="sub">${esc(sub || FOOT.subtitle)}</div></div>
-<div class="meta">${esc(name)}<br>${esc(FOOT.credit)}</div></div>` : ''}
+<div class="meta">${esc(name)}<br>${esc(FOOT.credit)}</div></div>` : `<div class="run">${esc(T.title)} · ${esc(name)}</div>`}
 <div class="sheet">${s}</div>
 <div class="foot"><div>${esc(FOOT.licence)}<br>${esc(FOOT.source)}</div><div class="pg">${i + 1} / ${pages}</div></div>
 </section>`).join('\n')}

@@ -34,7 +34,8 @@ for k, w in enumerate(AL):
     for i, c in enumerate(s):
         chars.append((c, w['start_s'] + (end - w['start_s']) * i / len(s)))
 MV = json.load(open(os.path.join(D, 'mv-lyrics.json'), encoding='utf-8'))
-voc, _sr = librosa.load(os.path.join(D, 'audio', 'stem-vocals.mp3'), sr=22050, mono=True)
+TRK = [str(x) for x in Z['tracks']]
+voc, _sr = librosa.load(os.path.join(D, 'audio', TRK[0]), sr=22050, mono=True)
 ons = librosa.onset.onset_detect(y=voc, sr=22050, hop_length=256, units='time', backtrack=False)
 syl = []
 for li, L in enumerate(MV):
@@ -198,7 +199,8 @@ notes = [x for x in notes if not x.get('drop')]
 
 # 코드 — 반 마디(2박)마다 MR chroma를 3화음 틀에 맞춘다, 조성 안의 화음을 조금 더 믿는다
 NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
-KEY_PC = 11  # B
+KEY_PC = NAMES.index(re.match(r'([A-G]#?)', T['key'].replace('Db','C#').replace('Eb','D#').replace('Gb','F#').replace('Ab','G#').replace('Bb','A#')).group(1))
+if 'minor' in T['key'].lower(): KEY_PC = (KEY_PC + 3) % 12   # 단조는 나란한 장조의 화음으로
 DIA = {(KEY_PC + i) % 12: q for i, q in [(0, ''), (2, 'm'), (4, 'm'), (5, ''), (7, ''), (9, 'm')]}
 tmpl = []
 for r in range(12):
@@ -212,7 +214,8 @@ def seg(t_a, t_b, M):
 bars = int(beat(T['duration_s']) // 4) + 1
 # 베이스 트랙이 또렷하면 그 음을 근음으로(이 곡처럼 팝은 베이스가 근음을 친다), 화음 종류는 조성 안의 것(B: B · C#m · D#m · E · F# · G#m).
 # 베이스가 쉬는 곳만 반주 chroma 틀 맞추기로.
-bass_y, _ = librosa.load(os.path.join(D, 'audio', 'stem-bass.mp3'), sr=22050, mono=True)
+bass_y, _ = librosa.load(os.path.join(D, 'audio', TRK[3] or TRK[1]), sr=22050, mono=True)
+if not TRK[3]: bass_y = librosa.effects.harmonic(bass_y)  # 베이스 트랙이 없으면 반주 전체(낮은 음 chroma는 analysis.npz bass)
 brms = librosa.feature.rms(y=bass_y, hop_length=256)[0]; brt = librosa.times_like(brms, sr=22050, hop_length=256)
 BTHR = 0.25 * float(np.percentile(brms, 90))
 def half_chord(a, z):
@@ -238,7 +241,7 @@ for o, c in chords:
 chords = clean
 
 # 구간 표시
-LAB = {'intro': '전주', 'verse1': '1절', 'pre1': '', 'chorus1': '후렴', 'interlude1': '간주', 'verse2': '2절', 'pre2': '', 'chorus2': '후렴', 'bridge': '브리지', 'final_chorus': '마지막 후렴', 'outro': '후주'}
+LAB = {'intro': '전주', 'verse1': '1절', 'pre1': '', 'chorus1': '후렴', 'interlude1': '간주', 'interlude': '간주', 'interlude2': '간주', 'verse3': '3절', 'pre3': '', 'chorus3': '후렴', 'instrumental': '간주', 'verse2': '2절', 'pre2': '', 'chorus2': '후렴', 'bridge': '브리지', 'final_chorus': '마지막 후렴', 'outro': '후주'}
 marks = [(max(0, round(beat(s['start']) / 4) * 4), LAB.get(s['name'], s['name'])) for s in T['sections'] if LAB.get(s['name'], '')]
 
 # 악보
@@ -260,7 +263,7 @@ p = stream.Part(); p.partName = '노래'
 p.insert(0, clef.Treble8vbClef())  # 남성 노래 — 높은음자리표에 8(한 옥타브 낮게 소리 남)
 p.insert(0, meter.TimeSignature('4/4'))
 p.insert(0, key.Key(SHARPS[key_pc].replace('b', '-')))
-p.insert(0, tempo.MetronomeMark(number=70, referent=note.Note(type='quarter')))
+# 빠르기는 머리글(♩=…)에 — 악보 위에 두면 첫 코드·구간 이름과 포개진다
 for x in notes:
     n = note.Note(); n.pitch = m21pitch.Pitch(midi=x['midi'] + TR)
     spell = SHARPS[(x['midi'] + TR) % 12]

@@ -6,13 +6,16 @@ import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
-const [dir, capoArg = '4'] = process.argv.slice(2), CAPO = +capoArg;
+const [dir, capoArg = 'auto'] = process.argv.slice(2);
 const OUT = join(dir, 'score');
 const N = JSON.parse(readFileSync(join(OUT, 'notes.json'), 'utf8'));
 const T = JSON.parse(readFileSync(join(dir, 'theme-song.json'), 'utf8'));
 const MV = JSON.parse(readFileSync(join(dir, 'mv-lyrics.json'), 'utf8'));
 const FOOT = JSON.parse(readFileSync(join(OUT, 'sheet.json'), 'utf8'));
 const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+// 카포: 쉬운 개방 코드 모양(G → C → D → A → E 순으로 좋다)이 되는 가장 앞의 것, 카포 7 이하
+const KEYPC = NAMES.indexOf(T.key.match(/^([A-G]#?)/)[1]) + (/minor/i.test(T.key) ? 3 : 0);
+const CAPO = capoArg !== 'auto' ? +capoArg : ['G', 'C', 'D', 'A', 'E'].map(k => (KEYPC % 12 - NAMES.indexOf(k) + 12) % 12).find(c => c <= 7) ?? 0;
 const FLATS = { 'A#': 'Bb', 'D#': 'Eb', 'G#': 'Ab' };
 const shape = c => c.split('/').map(p => { const m = p.match(/^([A-G]#?)(.*)$/); const n = NAMES[(NAMES.indexOf(m[1]) - CAPO + 120) % 12]; return (FLATS[n] && !m[2].startsWith('m') ? FLATS[n] : n) + m[2]; }).join('/');
 // 흔한 개방 코드 운지(6번 줄 → 1번 줄, x = 치지 않음)
@@ -41,17 +44,18 @@ const barsLine = (from, to) => {
 };
 const html = [];
 // 줄의 구간 = 첫 음절 시각(초)이 들어 있는 곡 구간(theme-song.json sections). 구간이 바뀔 때만 제목
-const SEC = { intro: '전주', verse1: '1절', pre1: '', chorus1: '후렴', interlude1: '간주', verse2: '2절', pre2: '', chorus2: '후렴', bridge: '브리지', final_chorus: '마지막 후렴', outro: '후주' };
-const secOf = t => T.sections.find(z => z.start - 0.8 <= t && t < z.end)?.name;
+const SEC = { intro: '전주', verse1: '1절', pre1: '', chorus1: '후렴', interlude1: '간주', interlude: '간주', interlude2: '간주', verse3: '3절', pre3: '', chorus3: '후렴', instrumental: '간주', verse2: '2절', pre2: '', chorus2: '후렴', bridge: '브리지', final_chorus: '마지막 후렴', outro: '후주' };
+const secOf = t => T.sections.filter(z => z.start - 0.8 <= t).at(-1)?.name;   // 못갖춘마디(구간 시작 조금 전 첫 음)는 다음 구간으로
 let prevEnd = 0, prevSec = null;
 lines.forEach((xs, li) => {
   if (!xs) return;
   const start = xs[0].b, text = MV[li]?.text || xs.map(x => x.syl).join('');
   const sec = secOf(xs[0].t);
   // 이 줄 전에 반주만 있는 마디가 2마디 넘게 있으면 그 구간 이름과 마디 코드 줄
-  if (bar(start) - bar(prevEnd) >= 2) {
-    const s = barsLine(Math.ceil(prevEnd / 4) * 4, Math.floor(start / 4) * 4);
-    const instSec = T.sections.find(z => ['intro', 'interlude1'].includes(z.name) && Math.abs(z.end - xs[0].t) < 8)?.name;
+  // (반주 구간 intro·interlude·instrumental이 그 사이에 있으면 1마디라도 — 「빈손」 간주는 2마디가 안 돼 빠졌었다)
+  const instSec = T.sections.find(z => /intro|interlude|inst/i.test(z.name) && Math.abs(z.end - xs[0].t) < 8)?.name;
+  if (bar(start) - bar(prevEnd) >= (instSec ? 1 : 2)) {
+    const s = barsLine(Math.ceil(prevEnd / 4) * 4, Math.floor(start / 4) * 4) || (instSec ? barsLine(Math.floor(prevEnd / 4) * 4, Math.floor(start / 4) * 4) : '');
     if (s) html.push(`${instSec ? `<h3>${SEC[instSec]}</h3>` : ''}<div class="bars">${s}</div>`);
   }
   if (sec !== prevSec && SEC[sec]) html.push(`<h3>${SEC[sec]}</h3>`);
@@ -86,7 +90,7 @@ const name = `기타 코드 (카포 ${CAPO})`;
 const page = `<!doctype html><html lang="ko"><meta charset="utf-8"><title>${T.title} — ${name}</title>
 <style>
 @page { size: A4; margin: 12mm 13mm 14mm }
-body { font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; color: #111; margin: 0; font-size: 12.5pt }
+body { font-family: 'Malgun Gothic', 'NanumGothic', sans-serif; color: #111; margin: 0; font-size: 12.5pt }
 header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: .3mm solid #111; padding-bottom: 2mm }
 h1 { font-size: 22pt; margin: 0 } .sub { font-size: 9.5pt; color: #444 } .meta { font-size: 9pt; text-align: right; line-height: 1.5 }
 .capo { margin: 3mm 0 1mm; font-size: 10.5pt } .capo b { font-size: 12pt }
@@ -101,7 +105,7 @@ h3 { font-size: 10pt; margin: 3.2mm 0 0; color: #a33; break-after: avoid }
 footer { margin-top: 5mm; font-size: 7.6pt; color: #555; border-top: .2mm solid #bbb; padding-top: 1.5mm; line-height: 1.45 }
 </style>
 <header><div><h1>${T.title}</h1><div class="sub">${FOOT.subtitle}</div></div><div class="meta">${name}<br>${FOOT.credit}</div></header>
-<div class="capo"><b>카포 ${CAPO}</b> — 원래 조 B, ${shape('B')} 코드 모양으로 칩니다 · ♩=70 · 1절은 손가락으로 펴서(아르페지오), 후렴부터 스트로크</div>
+<div class="capo"><b>카포 ${CAPO}</b> — 원래 조 ${T.key.replace(' major', '').replace(' minor', 'm')}, ${shape(NAMES[KEYPC % 12])} 코드 모양으로 칩니다 · ♩=${Math.round(T.bpm)} · 1절은 손가락으로 펴서(아르페지오), 후렴부터 스트로크</div>
 <div class="dgs">${used.map(diagram).join('')}</div>
 <main>${html.join('\n')}</main>
 <footer>${FOOT.licence}<br>${FOOT.source}</footer></html>`;

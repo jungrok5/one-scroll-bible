@@ -1,5 +1,6 @@
 // 주제곡 공정의 단계와 관문 — song.mjs가 읽는다. 관문은 파일·기록을 보고 ✓/✗와 이유를 낸다(사람 기억이 아니라 코드가 쥔다).
-// 1–6 = 곡 만들기(주제 → 전곡, 2026-12-13 관리자 「주제만 주면 같은 수준으로」 — 기준과 이유는 CRAFT.md), 7–17 = 내보내기.
+// 1–6 = 곡 만들기(주제 → 전곡, 2026-12-13 관리자 「주제만 주면 같은 수준으로」 — 기준과 이유는 CRAFT.md), 7–17 = 내보내기,
+// 18–19 = 부르고 연주하기(악보·기타 버전, 2026-12-15 — 7·6 뒤 언제든, 영상 공개를 막지 않는다).
 // 곡 만들기 기록: theme/make.json (reference · drafts · reviews · for_sketch · quotes · sketches · pick · master), 설계서 theme/brief.md.
 import { existsSync, statSync, readdirSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -134,6 +135,23 @@ export const GATES = {
       // → a second pass the day after it is public; studio health flags it and queue.mjs writes asr_off.again (rules asr-off-all)
       else if (have.size && !r.asr_off?.again) f.push(`${k}: 자동 자막 두 번째 확인 안 함 — 공개 다음 날 yt-api.mjs asr-off ${r.id} (uploaded.json asr_off.again)`); }
     return f; },
+  // 18. 악보 — 교회·사람들이 부르고 연주하게(관리자 2026-12-15 「교회나 사람들이 연주할수 있는 악보로」 → 「주제곡 만들면 같이 전부 준비되도록 도구로」)
+  score: C => { const f = [], S = C.path('score'), pdfs = existsSync(S) ? readdirSync(S).filter(x => x.endsWith('.pdf')) : [];
+    if (!existsSync(C.path('lyrics-alignment.json')) || !C.timing) return ['가사 시각 먼저(7. lyrics) — 채보는 음절 시각으로 한다'];
+    const audio = C.path('audio'); if (!existsSync(join(audio, 'stem-vocals.mp3')) && !existsSync(join(audio, 'vocals.mp3'))) f.push('목소리 트랙 없음 — Suno stems(목소리·반주) 공식 다운로드를 곡 폴더 audio/에(관리자 다운로드 OK)');
+    if (!pdfs.some(x => x.startsWith('멜로디'))) f.push('멜로디·코드 악보 PDF 없음 — node motion/films/song/score/make.mjs {film}');
+    if (!pdfs.some(x => x.startsWith('기타'))) f.push('기타 코드 악보 PDF 없음 — make.mjs');
+    const src = Math.max(mt(C.path('mv-lyrics.json')), mt(C.path('theme-song.json')), mt(join(S, 'fixes.json')));
+    for (const p of pdfs) if (mt(join(S, p)) < src) f.push(`${p}가 가사 시각·구간·고친 곳보다 오래됨 — make.mjs 다시`);
+    const lic = J(join(S, 'sheet.json'))?.licence || ''; if (/^\[초안\]/.test(lic)) f.push('이용 범위 글이 [초안] — 관리자가 정한 문구를 score/sheet.json licence에(교회 복사·연주 허락 범위, 판매 여부)');
+    return f; },
+  // 19. 기타 버전 — 같은 곡을 어쿠스틱 기타 한 대로(노래·연주곡), Suno 커버(원곡 선율 유지)
+  guitar: C => { const g = J(C.path('theme-song.json'))?.guitar, f = [];
+    if (!g) return ['theme-song.json guitar 없음 — song.mjs task {film} guitar (Suno 커버 노래·연주곡 각 2곡)'];
+    for (const k of ['vocal', 'instrumental']) if (!g[k]?.clips?.length) f.push(`guitar.${k} 시안 없음`);
+    if (!g.pick) f.push('guitar.pick 없음 — 관리자가 듣고 고른 것 {vocal: 라벨, instrumental: 라벨, said}');
+    else for (const k of ['vocal', 'instrumental']) if (g.pick[k] && !existsSync(C.path(`audio/guitar-${k}.mp3`)) && !existsSync(C.path(`audio/guitar-${k}.wav`))) f.push(`audio/guitar-${k}.mp3 없음 — 고른 곡 공식 다운로드(관리자 OK)`);
+    return f; },
 };
 
 export const STAGES = [
@@ -154,4 +172,6 @@ export const STAGES = [
   { id: 'links', n: 15, name: '서로 가리키기(설명·고정 댓글·최종 화면·관련 동영상)' },
   { id: 'shorts', n: 16, name: '쇼츠 하루 하나 예약(유튜브·인스타·스레드)' },
   { id: 'captions', n: 17, name: '27개 언어 가사 자막 + 번역 제목·설명', run: [['node', 'motion/films/song/captions.mjs', '{film}'], ['node', 'motion/films/song/sheet.mjs', '{film}']] },
+  { id: 'score', n: 18, name: '악보(멜로디·코드 PDF · 기타 코드 PDF) — 7. 가사 시각 뒤 언제든', run: [['node', 'motion/films/song/score/make.mjs', '{film}']], approve: '반주자(사람)가 check.mp3를 들으며 확인' },
+  { id: 'guitar', n: 19, name: '기타 버전(노래·연주곡) — 6. 전곡 뒤 언제든', approve: '관리자가 비용 OK (Suno 크레딧 약 20)' },
 ];

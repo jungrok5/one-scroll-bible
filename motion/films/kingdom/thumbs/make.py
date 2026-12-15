@@ -15,7 +15,7 @@ PLAN = json.load(open(os.path.join(HERE, '..', 'review.json'), encoding='utf-8')
 # name, picture, crop focus (0..1 of width — lands at 66 %), brightness, zoom, shade strength, words key
 PICS = [('A-veil', 'h-812.jpg', .5, 1.05, 1.0, .95, 'A'),
         ('A-peter', 'h-690.jpg!flip', .525, 1.45, .85, .8, 'A'),   # #306 "베드로 더 잘보이게": 크게·오른쪽 끝·벽 밝게   # 관리자 2026-12-15: 베드로 통곡(690 s), 우측으로
-        ('A-feed', 'h-979.jpg', .432, 1.0, 1.3, .95, 'A', .45)]   # #313 아내 "이 장면을 썸네일로"(바닷가 해 뜰 때 '내 양을 먹이라' 979 s) · 관리자 "글자 좀 피해서 우측으로 확대해서"
+        ('A-feed', 'h-979.jpg', .424, 1.0, .8, .95, 'A', .45)]   # #313 아내 "이 장면을 썸네일로"(바닷가 해 뜰 때 '내 양을 먹이라' 979 s) · 관리자 "글자 좀 피해서 우측으로 확대해서" → #314 "좀 더 축소"(1.3 → 0.8, 왼쪽은 거울로 늘림)
 LANG = sys.argv[sys.argv.index('--lang') + 1] if '--lang' in sys.argv else None
 if LANG: PLAN = {**PLAN, 'A': json.load(open(os.path.join(HERE, '..', 'youtube-intl.json'), encoding='utf-8'))['thumb_words'][LANG]}
 
@@ -44,7 +44,10 @@ def make(name, src, focus, bright, z, shade_k=1.0, key='A', yf=.5):   # yf: vert
     if flip: im = im.transpose(Image.FLIP_LEFT_RIGHT)
     # zoom in so the subject fills the right two-thirds; shift so `focus` lands at 66 % of the width
     im = im.resize((int(im.width * z), int(im.height * z)), Image.LANCZOS)
-    x0 = int(min(max(focus * im.width - .66 * W, 0), im.width - W)); y0 = int(min(max(yf * im.height - H / 2, 0), im.height - H))
+    x0 = int(min(focus * im.width - .66 * W, im.width - W))
+    if x0 < 0:   # zoomed out past the frame (#314 "좀 더 축소"): extend the left with its own mirror — it sits under the dark shade and the words
+        pad = Image.new('RGB', (im.width - x0, im.height)); pad.paste(im, (-x0, 0)); pad.paste(im.crop((0, 0, -x0, im.height)).transpose(Image.FLIP_LEFT_RIGHT), (0, 0)); im, x0 = pad, 0
+    y0 = int(min(max(yf * im.height - H / 2, 0), im.height - H))
     im = ImageEnhance.Brightness(im.crop((x0, y0, x0 + W, y0 + H))).enhance(bright).convert('RGBA')
     shade = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(shade)   # darken the left for the words
     for x in range(W): d.line([(x, 0), (x, H)], fill=(6, 4, 2, int(245 * shade_k * min(1, max(0, 1.25 - x / (W * .62))) ** .9)))

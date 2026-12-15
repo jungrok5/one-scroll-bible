@@ -12,3 +12,4 @@
 여러 영상·채널 설명·재생목록 이름을 줄 단위로 고칠 때: `yt-api.mjs text-edit <spec.json> --dry`(앞뒤를 out/에 저장) → `--dry` 빼고 실행.
 이미 올린 영상의 설명 고치기: `yt-api.mjs film-desc <film> <h|v|clip-a…> <videoId> --dry`(지금 설명을 out/에 저장해 원본과 같은지 먼저 확인) → `--dry` 빼고 실행.
 **세로판 설명 첫 줄과 고정 댓글**: "전체 이야기는 관련 동영상(14분 해설판)을 눌러 이어 보세요"(위·아래 말하지 않음 — 자리가 기기마다 다름) — 쇼츠 시청 시간은 수익 기준에 안 들어가 긴 영상으로 보낸다(rules shorts-to-long-text · long-form-watch-hours, 관리자 2026-11-16).
+**허브·노래 연결**(rule film-song-crosslinks, 관리자 2026-12-15): 14분 해설판이 허브. 본편 가로 설명에 "처음이시면 성경 전체 이야기 14분" 줄 + 주제곡 한 번·1시간 줄, 고정 댓글에 노래 줄, 세로 본편 설명에 14분 + 노래. 쇼츠는 링크가 안 눌리니 관련 동영상(본편 가로)을 글로 가리킨다. 지도: `node motion/youtube/crosslinks.mjs {film}`.

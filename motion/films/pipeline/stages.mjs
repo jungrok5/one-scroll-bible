@@ -404,6 +404,13 @@ const G = {
     { const ids = [u.h?.id, u.v?.id, ...Object.values(u.clips || {}).map(x => x?.id)].filter(Boolean), A = u.asr_off || {};
       const miss = ids.filter(id => !(A.ids || []).includes(id)); if (miss.length) why.push(`자동 자막 안 지운 영상: ${miss.join(' ')} — yt-api.mjs asr-off ${miss.join(' ')} → uploaded.json ${c.film}.asr_off { ids, at, again }`);
       else if (!A.again) why.push(`자동 자막 두 번째 확인이 없다 — 공개 다음 날 yt-api.mjs asr-off ${ids.join(' ')} 다시, uploaded.json ${c.film}.asr_off.again = 날짜`); }
+    // the film's family points at itself: film ↔ Shorts ↔ theme song ↔ 14-min (관리자 2026-12-15 「kingdom」 "주제곡 링크도 잘 걸어줘 …
+    // 전략적으로 촘촘히"; rule film-song-crosslinks). Shorts still waiting on their daily slot are listed but do not block.
+    { const f = join(ROOT, 'motion/out', `${c.film}-crosslinks.json`), X = J(f);
+      if (!X) why.push(`링크 점검 없음 — node motion/youtube/crosslinks.mjs ${c.film} --check`);
+      else { if (Math.max(mt(join(ROOT, 'motion/youtube/uploaded.json')), mt(join(ROOT, 'motion/youtube/crosslinks.mjs'))) > Date.parse(X.at) + 6e4) why.push(`링크 점검이 uploaded.json·crosslinks.mjs보다 오래됨 — crosslinks.mjs ${c.film} --check 다시`);
+        const bad = X.rows.filter(r => r.st === '✗' || (r.st === '…' && !/^clip:/.test(r.from)) || r.st === '?');
+        for (const r of bad) why.push(`링크 ${r.st} ${r.fromLabel} ${r.where} → ${r.toLabel}${r.wait ? ' (' + r.wait + ')' : ''}`); } }
     return why.length ? { ok: false, why } : pass(); },
   // every new look of this film is packaged as a motion-skills canvas-film kit (관리자 2026-11-04: "화풍 추가되면 재사용할 수 있게 캔버스필름에 추가")
   kits: c => { const L = (c.review.looks || []).filter(x => x.style_new), why = [];

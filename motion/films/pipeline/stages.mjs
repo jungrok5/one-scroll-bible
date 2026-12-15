@@ -183,7 +183,7 @@ const G = {
     if (!M) return fail(`장면표 시트 없음 — py motion/films/shots-sheet.py ${c.film}`);
     if (stamp && M.render !== stamp.hash) why.push('장면표 시트가 지금 렌더가 아니다 — shots-sheet.py 다시');
     if (!sc || sc.render !== M.render) why.push(`시트를 보고 review.json shots_check = { render: "${M.render}", at, misses: [{id, what}] }를 적는다(그림이 screen 문장과 다른 줄)`);
-    else if ((sc.misses || []).length) why.push('장면표와 다른 화면: ' + sc.misses.map(m => `${m.id} ${m.what}`).join(' / '));
+    else { const open = (sc.misses || []).filter(m => !m.status || m.status === 'open'); if (open.length) why.push('장면표와 다른 화면: ' + open.map(m => `${m.id} ${m.what}`).join(' / ')); }   // status kept/fixed = 관리자가 보고 둠/고침 (anomaly와 같은 방식)
     return why.length ? { ok: false, why } : pass(); },
   // eyes on every 0.5 s of the render (관리자 2026-11-10 "만든 영상을 확인해서 이상유무 판단하는 스텝" → "ㅇㅇ"): frame-sheets.py → tasks/anomaly.md → review.json anomaly_check
   anomaly: c => { const why = [], stamp = J(join(OUT, `${c.film}-v-narr.mp4.src.json`)), M = J(join(OUT, 'frames', c.film, 'manifest.json')), ac = c.review.anomaly_check;

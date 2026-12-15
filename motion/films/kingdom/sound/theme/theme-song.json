@@ -360,6 +360,28 @@
     ]
    },
    "heard": "관리자 2026-12-15: 「사람들 환호성이 들어갔어」 — style의 live one-take 탓. 다음엔 live 빼고 negative에 crowd·applause"
+  },
+  "percussive": {
+   "_about": "관리자 2026-12-15 「줄을 세로로 긁는 소리 간간히 · 기타 나무 자체 치기」 → 「응, 라이브·환호 소리 하지 마」. 연주곡부터(괜찮으면 노래판)",
+   "instrumental": {
+    "idempotency_key": "kingdom-theme-guitar-percussive-inst-20261215",
+    "style": "percussive fingerstyle acoustic guitar instrumental, one steel-string acoustic guitar plays the vocal melody over chords, occasional body taps on the guitar top, occasional thumb slap on the soundboard, occasional lengthwise string scrapes on the wound strings, finger slide squeaks on chord changes, close-mic home studio recording, quiet and intimate, 70 bpm",
+    "negative_style": "crowd, audience, applause, cheering, clapping, live concert, vocals, singing, drums, drum kit, piano, strings, synth, bass, choir, orchestral",
+    "clips": [
+     {
+      "label": "GP-1",
+      "id": "7a4da959-0e28-4cc9-9491-30620bce41c7",
+      "url": "https://suno.com/song/7a4da959-0e28-4cc9-9491-30620bce41c7",
+      "sec": 213.44
+     },
+     {
+      "label": "GP-2",
+      "id": "c44f2f8e-d674-4fc5-a7fb-1e92b1803aaf",
+      "url": "https://suno.com/song/c44f2f8e-d674-4fc5-a7fb-1e92b1803aaf",
+      "sec": 213.56
+     }
+    ]
+   }
   }
  }
 }

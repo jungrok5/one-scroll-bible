@@ -523,7 +523,7 @@
  ],
  "artifact_url": "https://claude.ai/artifact/EMqkzm6bSeJubrJ89kiA12",
  "shots_check": {
-  "render": "d5a5cf88c6c11edf",
+  "render": "e2e23c13d1c64c9d",
   "at": "2026-12-13",
   "misses": [
    {
@@ -535,7 +535,9 @@
     "what": "'큰 나무'가 세로판에 없음(가로판은 오른쪽 위에 보임)"
    }
   ],
-  "note": "#255 글자 크기만 바뀜 — 그림·screen 문장 그대로라 이전 확인을 이어받음 · #256 줄바꿈·2:46 전환만 구간 렌더(스틸·밝기로 확인), render d5a5cf88c6c11edf"
+  "note": "#255 글자 크기만 바뀜 — 그림·screen 문장 그대로라 이전 확인을 이어받음 · #256 줄바꿈·2:46 전환만 구간 렌더(스틸·밝기로 확인), render d5a5cf88c6c11edf",
+  "render_prev": "d5a5cf88c6c11edf",
+  "carried": "나머지 구간은 render-diff로 v8.2(d5a5cf88, 2026-12-13 검수)와 그림이 같음을 확인(motion/out/kingdom-{h,v}-diff-v82.json) — 그 검수 결과를 이어 씀"
  },
  "clips": [
   {
@@ -8747,7 +8749,7 @@
   }
  ],
  "anomaly_check": {
-  "render": "d5a5cf88c6c11edf",
+  "render": "e2e23c13d1c64c9d",
   "at": "2026-12-13",
   "by": "에이전트(그린 사람 아님) — 시트 199장 전부 + 이음매 5곳·전환 프레임 단위",
   "issues": [
@@ -9465,7 +9467,43 @@
   ],
   "clean_ranges": "이음매 5곳(198.5/397.0/595.5/794.0/992.5초) 모두 앞뒤 3프레임 매끈 — 순간이동·깜빡임 없음. 빈 화면·정지 구간 없음(155.8–156.5초 어두움은 깨진 창이 꺼지는 의도). 깨끗한 구간: 65–77, 79–84, 96–114, 175–179, 248–262, 518–541, 550–577초, 그리고 2부 후반 다락방 그림자벽·겟세마네 횃불·칼 그림자·닭 울음(9:37–11:09), 성전 휘장 찢어짐·열린 문(13:07–14:06), 갈릴리 그물·숯불·세 번 물으심(14:52–16:06), 오순절 거리 원경·삼천 명(17:13–17:29), 금빛 마을·창 등불(18:28–19:07). 칼 그림자 손(10:08–10:25)은 0.2초 확인에서 자연스러움.",
   "note": "#255 글자 크기만 바뀜(그림은 v5 render 4e0ea61d086f1c25에서 본 그대로) — 그림 항목은 이어받고, 글자만 416장 다시 봄(확인 에이전트 8, 세로·가로) · #256 줄바꿈·2:46 전환만 구간 렌더(스틸·밝기로 확인), render d5a5cf88c6c11edf",
-  "sheets": "motion/out/frames/kingdom"
+  "sheets": "motion/out/frames/kingdom",
+  "render_prev": "d5a5cf88c6c11edf",
+  "carried": "나머지 구간은 render-diff로 v8.2(d5a5cf88, 2026-12-13 검수)와 그림이 같음을 확인(motion/out/kingdom-{h,v}-diff-v82.json) — 그 검수 결과를 이어 씀",
+  "recheck_1215": {
+   "at": "2026-12-15",
+   "ranges": "103–126 · 524–538 · 1220–1247 s (세로·가로, 0.2초 시트 + 경계 30 fps)",
+   "by": "에이전트(그린 사람 아님)",
+   "result": "새로 생긴 문제 0 — 아래 3건은 v8.2에도 있던 것(관리자가 v8.2 전체를 보고 넘김)",
+   "issues": [
+    {
+     "t": 122.9,
+     "what": "Q102 호숫가 장면에서 배에 베드로 혼자 — 곁의 예수님이 화면 바뀌며 사라짐(가로 같음)",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 529,
+     "what": "K03 동안 그림은 N35의 등불 든 사람이 문 앞 — screen의 식탁 실루엣은 안 보임(가로 같음)",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 1224.5,
+     "what": "바닥 등잔이 켜는 사람 없이 저절로 켜짐(가로 같음)",
+     "severity": "MINOR",
+     "status": "open"
+    }
+   ]
+  },
+  "sheets_recheck": [
+   "motion/out/frames/kingdom-r14fix-v-103",
+   "motion/out/frames/kingdom-r14fix-v-524",
+   "motion/out/frames/kingdom-r14fix-v-1220",
+   "motion/out/frames/kingdom-r14fix-h-103",
+   "motion/out/frames/kingdom-r14fix-h-524",
+   "motion/out/frames/kingdom-r14fix-h-1220"
+  ]
  },
  "confirmed_shots": {
   "CAES": "#145 \"가이사랴는 이걸로 하자\" (5c83f445)",
@@ -9479,7 +9517,7 @@
  },
  "_confirmed_shots_note": "관리자가 확정한 장면(편집표 블록 → 그 말). anomaly-triage.mjs가 이 안의 이상(샷 가장자리 0.3초 밖)을 다시 묻지 않는다(#190). SHORTS 블록은 방·빈 길·골목이 섞여 있어 넣지 않음.",
  "anomaly_check_h": {
-  "render": "d5a5cf88c6c11edf",
+  "render": "e2e23c13d1c64c9d",
   "at": "2026-12-13",
   "issues": [
    {
@@ -9662,7 +9700,35 @@
    }
   ],
   "note": "#255 글자 크기만 바뀜(그림은 v5 render 4e0ea61d086f1c25에서 본 그대로) — 그림 항목은 이어받고, 글자만 416장 다시 봄(확인 에이전트 8, 세로·가로) · #256 줄바꿈·2:46 전환만 구간 렌더(스틸·밝기로 확인), render d5a5cf88c6c11edf",
-  "sheets": "motion/out/frames/kingdom-h"
+  "sheets": "motion/out/frames/kingdom-h",
+  "render_prev": "d5a5cf88c6c11edf",
+  "carried": "나머지 구간은 render-diff로 v8.2(d5a5cf88, 2026-12-13 검수)와 그림이 같음을 확인(motion/out/kingdom-{h,v}-diff-v82.json) — 그 검수 결과를 이어 씀",
+  "recheck_1215": {
+   "at": "2026-12-15",
+   "ranges": "103–126 · 524–538 · 1220–1247 s (세로·가로, 0.2초 시트 + 경계 30 fps)",
+   "by": "에이전트(그린 사람 아님)",
+   "result": "새로 생긴 문제 0 — 아래 3건은 v8.2에도 있던 것(관리자가 v8.2 전체를 보고 넘김)",
+   "issues": [
+    {
+     "t": 122.9,
+     "what": "Q102 호숫가 장면에서 배에 베드로 혼자 — 곁의 예수님이 화면 바뀌며 사라짐(가로 같음)",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 529,
+     "what": "K03 동안 그림은 N35의 등불 든 사람이 문 앞 — screen의 식탁 실루엣은 안 보임(가로 같음)",
+     "severity": "MINOR",
+     "status": "open"
+    },
+    {
+     "t": 1224.5,
+     "what": "바닥 등잔이 켜는 사람 없이 저절로 켜짐(가로 같음)",
+     "severity": "MINOR",
+     "status": "open"
+    }
+   ]
+  }
  },
  "waivers": [
   {

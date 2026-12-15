@@ -4910,6 +4910,15 @@
    "round": 9,
    "applied": "plan-shorts-music.json: S07 from_id N132(446.5–513.4, 66.9s, max_s 67) · C2 end_cue W2a(637–702.6, 65.6s, max_s 66) · S05 end_cue K09 · S06 from C12 — shorts-music-check 18편 모두 ✓",
    "applied_at": "2026-12-15 08:43 KST"
+  },
+  {
+   "at": "2026-12-15 09:00 KST",
+   "who": "관리자",
+   "said": "좋아. 매일 — 쇼츠 18편 훅 표지 문구·그림 그대로, 공개는 본편 다음 날부터 매일 한 편(주일 건너뜀)",
+   "status": "applied",
+   "round": 9,
+   "applied": "plan-shorts-music.json scene_shorts.schedule = 본편 다음 날부터 매일 한 편·주일 건너뜀(영상 순서) — publish 단계 일정에 씀; 표지 18장 확정",
+   "applied_at": "2026-12-15 09:00 KST"
   }
  ],
  "process_changes": [

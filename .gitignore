@@ -65,3 +65,8 @@ token*.json
 /motion/studio/logs/
 /motion/studio/quota.json
 /motion/studio/health.json
+
+# 주제곡 악보 — 다시 만들 수 있는 중간 파일(motion/films/song/score/)
+motion/films/*/sound/*/score/analysis.npz
+motion/films/*/sound/*/score/check.mp3
+motion/films/*/sound/*/score/*-p1.png

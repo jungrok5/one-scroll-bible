@@ -13,7 +13,8 @@ GOLD = (255, 204, 80); WHITE = (255, 255, 255); INK = (12, 10, 8); W, H = 1280, 
 import json
 PLAN = json.load(open(os.path.join(HERE, '..', 'review.json'), encoding='utf-8'))['publish_plan']['thumbs']
 # name, picture, crop focus (0..1 of width — lands at 66 %), brightness, zoom, shade strength, words key
-PICS = [('A-boat', 'h-110.jpg', .5, 1.15, 1.0, .95, 'A'), ('B-sword', 'h-619.jpg', .5, 1.25, 1.0, .9, 'B'), ('C-fire', 'h-947.jpg', .5, 1.2, 1.12, .9, 'C')]
+PICS = [('A-veil', 'h-812.jpg', .5, 1.05, 1.0, .95, 'A'),
+        ('A-peter', 'h-690.jpg!flip', .525, 1.45, .85, .8, 'A')]   # #306 "베드로 더 잘보이게": 크게·오른쪽 끝·벽 밝게   # 관리자 2026-12-15: 베드로 통곡(690 s), 우측으로
 LANG = sys.argv[sys.argv.index('--lang') + 1] if '--lang' in sys.argv else None
 if LANG: PLAN = {**PLAN, 'A': json.load(open(os.path.join(HERE, '..', 'youtube-intl.json'), encoding='utf-8'))['thumb_words'][LANG]}
 
@@ -47,9 +48,16 @@ def make(name, src, focus, bright, z, shade_k=1.0, key='A'):
     shade = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(shade)   # darken the left for the words
     for x in range(W): d.line([(x, 0), (x, H)], fill=(6, 4, 2, int(245 * shade_k * min(1, max(0, 1.25 - x / (W * .62))) ** .9)))
     im.alpha_composite(shade)
-    text(im, (56, 78), TOP, font(64), WHITE, 6)
-    text(im, (40, 160), BIG, fit(BIG, 230, 700, 14), GOLD, 14)
-    text(im, (56, 470), TAIL, font(70), WHITE, 7)
+    if '\n' in BIG:   # the whole question in big gold lines (관리자 2026-12-15 #303 "전체가 금색 큰 글씨로")
+        # 3 lines (#305): one size for all, capped so the block fits the height; block centred vertically
+        L = BIG.split('\n'); cap = min(220, int((H - 90) / (len(L) * 1.18)))
+        f = min((fit(s, cap, 700 if len(L) > 2 else 980, 16) for s in L), key=lambda f: f.size)
+        y = (H - int(f.size * 1.18) * len(L)) // 2 - 10
+        for s in L: text(im, (44, y), s, f, GOLD, 14); y += int(f.size * 1.18)
+    else:
+        text(im, (56, 78), TOP, font(64), WHITE, 6)
+        text(im, (40, 160), BIG, fit(BIG, 230, 700, 14), GOLD, 14)
+        text(im, (56, 470), TAIL, font(70), WHITE, 7)
     out = os.path.join(HERE, name + '.jpg'); im.convert('RGB').save(out, quality=92); print(out)
     return im
 

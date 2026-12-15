@@ -187,6 +187,12 @@ if (cmd === 'whoami') {
       console.log(`  thumbnail set from ${it.thumbnail}`);
     }
   }
+} else if (cmd === 'thumb') {
+  // thumb <videoId> <file.jpg>: thumbnails.set (50 units). 403 on any video that has had a Studio A/B thumbnail test —
+  // even after it is stopped (2026-12-15). Then use studio-publish.js __osbThumb + __osbThumbKeep instead.
+  const [id, file] = rest; if (!id || !file || !existsSync(file)) { console.log('usage: thumb <videoId> <file.jpg>'); process.exit(1); }
+  const j = await api(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${id}`, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: readFileSync(file) });
+  console.log(`${id}: thumbnail set from ${file} → ${j.items?.[0]?.maxres?.url || j.items?.[0]?.default?.url || 'ok'}`);
 } else if (cmd === 'caption-file') {
   // caption-file <videoId> <file.srt|.vtt> [lang=ko]: one caption track from any file (a film's sound/ko.vtt); replaces nothing —
   // skips when the video already has a non-automatic track in that language (400 units)

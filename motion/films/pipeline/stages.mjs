@@ -25,6 +25,7 @@ export function ctx(film) {
 // publish_plan.title and every youtube.json title.
 export function thumbTitleWhy(c) {
   const pp = c.review?.publish_plan, th = pp?.thumbs; if (!th) return [];
+  if (/관리자/.test(pp.thumb_title_overlap_ok || '')) return [];   // the owner chose the title's question on the thumbnail (「kingdom」 #302)
   const toks = s => (String(s).match(/[가-힣A-Za-z0-9]+/g) || []).map(w => w.replace(/(에서|으로|까지|부터|의|은|는|이|가|을|를|도|에|로|과|와|만)$/, '')).filter(w => w.length >= 2);
   const y = J(join(c.d, 'youtube.json')) || {}, yi = Array.isArray(y) ? y : (y.videos || Object.values(y).filter(v => v && typeof v === 'object'));
   const titles = [...new Set([pp.title, ...yi.map(v => v.title)].filter(Boolean))], why = [];
@@ -32,6 +33,18 @@ export function thumbTitleWhy(c) {
     for (const [k, lines] of Object.entries(th)) { if (!Array.isArray(lines) || typeof lines[0] !== 'string') continue;
       const shared = [...new Set(toks(lines.join(' ')))].filter(w => !topic.has(w) && tt.has(w));
       if (shared.length >= 2) why.push(`썸네일 ${k}와 제목 「${T}」이 같은 말(${shared.join('·')}) — 썸네일은 장면, 제목은 약속을 맡긴다(#243)`); } }
+  return why; }
+// one thumbnail or an A/B test is the owner's call, made BEFORE upload (「kingdom」 2026-12-15: an A/B test ran, the owner then wanted one
+// picture — and a video that has had a test refuses a plain thumbnail change, so it cost deleting the test and a Studio workaround).
+// publish_plan.ab = '없음 …' (one picture: thumbs has exactly one key) or 'A/B …' (2–3 keys); thumb_said = the owner's words.
+export function thumbPlanWhy(c) {
+  const pp = c.review?.publish_plan; if (!pp?.thumbs) return [];
+  if (!pp.ab && c.up?.h) return [];   // films uploaded before this rule (「그리스도」 and earlier) are not re-judged
+  const n = Object.keys(pp.thumbs).length, why = [];
+  if (!pp.ab) why.push("publish_plan.ab 없음 — 썸네일 하나('없음 …')로 갈지 A/B('A/B …')로 갈지 올리기 전에 관리자에게 묻고 적는다(rule thumb-one-or-ab)");
+  else if (/^없음/.test(pp.ab) && n !== 1) why.push(`publish_plan.ab가 '없음'인데 thumbs가 ${n}개 — 하나만 남긴다`);
+  else if (/^A\/B/.test(pp.ab) && n < 2) why.push('publish_plan.ab가 A/B인데 thumbs가 1개');
+  if (!/관리자/.test(pp.thumb_said || '')) why.push('publish_plan.thumb_said 없음 — 고른 썸네일에 대한 관리자 말을 적는다');
   return why; }
 // the picture's code as one fingerprint (comments and whitespace dropped, so a comment edit does not demand a re-render);
 // film.mjs run <film> picture writes it next to the render: motion/out/<film>-v-narr.mp4.src.json
@@ -383,7 +396,7 @@ const G = {
     // title/thumbnail from evidence (관리자 2026-11-10 "데이터는 없어? 공정에도 반영해") — same-topic market + our own CTR/A/B
     if (!existsSync(join(c.d, 'research', 'titles.json'))) why.push(`research/titles.json 없음 — node motion/youtube/title-research.mjs "<주제 검색어>" … --json motion/films/${c.film}/research/titles.json`);
     if (!/근거/.test(t)) why.push("upload.md에 제목·썸네일 '근거' 줄이 없다(같은 주제 시장 · 우리 CTR/A/B 중 무엇을 보고 골랐나)");
-    why.push(...thumbTitleWhy(c));
+    why.push(...thumbTitleWhy(c), ...thumbPlanWhy(c));
     const y = J(join(c.d, 'youtube.json')) || {}, items = Array.isArray(y) ? y : (y.videos || Object.values(y).filter(v => v && typeof v === 'object'));
     for (const v of items) { if (v.title && v.title.length > T.upload.title_max) why.push(`제목 ${v.title.length}자 > ${T.upload.title_max}`);
       const first = (v.description || '').split('\n')[0]; if (first && first.length > T.upload.first_line_max) why.push(`설명 첫 줄 ${first.length}자 > ${T.upload.first_line_max}(단톡방 미리보기)`);

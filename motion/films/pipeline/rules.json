@@ -628,9 +628,29 @@
     "review",
     "sheet"
    ],
-   "rule": "제목·썸네일은 근거로 고른다: ① 같은 주제 시장 — node motion/youtube/title-research.mjs \"<주제 검색어 3~5개>\" --json motion/films/<film>/research/titles.json(하루 조회 순, 제목 모양별 중앙값) ② 우리 채널 — ANALYTICS.md의 노출·CTR·썸네일 A/B 승자. 썸네일(위 작은 줄 · 아주 큰 말 · 아래 줄)과 제목은 짝: 썸네일이 궁금하게, 제목이 무엇에 대한 영상인지와 검색어를 맡는다. upload.md에 '근거' 줄로 무엇을 보고 골랐는지 적고, 썸네일 3안은 서로 다른 후킹(예: 반전 진술 · 질문 · 소름 장면)으로 A/B. 공개 2주 뒤 A/B 승자와 CTR을 insights에 쌓는다. 시장 표는 검색 순위 표본이라 원인이 아니라 경향으로만 쓴다.",
+   "rule": "제목·썸네일은 근거로 고른다: ① 같은 주제 시장 — node motion/youtube/title-research.mjs \"<주제 검색어 3~5개>\" --json motion/films/<film>/research/titles.json(하루 조회 순, 제목 모양별 중앙값) ② 우리 채널 — ANALYTICS.md의 노출·CTR·썸네일 A/B 승자. 썸네일(위 작은 줄 · 아주 큰 말 · 아래 줄)과 제목은 짝: 썸네일이 궁금하게, 제목이 무엇에 대한 영상인지와 검색어를 맡는다. upload.md에 '근거' 줄로 무엇을 보고 골랐는지 적고, 썸네일 안은 서로 다른 후킹(예: 반전 진술 · 질문 · 소름 장면)으로 만들어 관리자에게 보이고, 하나로 갈지 A/B로 갈지는 관리자가 정한다(rule thumb-one-or-ab). 공개 2주 뒤 A/B 승자와 CTR을 insights에 쌓는다. 시장 표는 검색 순위 표본이라 원인이 아니라 경향으로만 쓴다.",
    "gate": "sheet",
    "source": "관리자 2026-11-10 「그리스도」 \"제목과 썸네일을 어떻게 하면 좋을지 데이터는 없어? 이번에 하고나면 공정에도 반영해\""
+  },
+  {
+   "id": "thumb-one-or-ab",
+   "stages": [
+    "sheet",
+    "publish"
+   ],
+   "rule": "썸네일을 하나로 갈지 A/B 테스트로 갈지는 올리기 전에 관리자에게 묻고 review.json publish_plan.ab(\"없음 …\" = thumbs 한 개 / \"A/B …\" = 2–3개)와 thumb_said(관리자 말)에 적는다. 묻지 않고 A/B를 걸지 않는다. 관리자가 고른 꼴(「kingdom」): 제목의 질문 전체를 금색 큰 글씨 2–3줄로 왼쪽에, 감정이 보이는 사람 한 명을 오른쪽에(필요하면 좌우 반전), 폰 피드 크기에서 사람이 읽히게. thumbs/make.py가 BIG의 \\n으로 여러 줄을 그린다.",
+   "gate": "sheet (stages.mjs thumbPlanWhy)",
+   "source": "관리자 2026-12-15 「kingdom」 #301–#307 — A/B를 건 뒤 \"썸네일 하나랴?\" → 한 장으로 바꾸는 데 테스트 삭제와 우회가 필요했음"
+  },
+  {
+   "id": "studio-thumb-after-ab",
+   "stages": [
+    "publish",
+    "after"
+   ],
+   "rule": "A/B 테스트를 한 번이라도 돌린 영상은 테스트를 중지해도 썸네일 한 장 바꾸기가 막힌다(Studio 저장 \"동영상을 저장하지 못했습니다\" = metadata_update의 videoStill.success:false, API thumbnails.set 403). 그때는 studio-publish.js __osbThumb(id, 원하는 그림, 다른 그림) → 1분쯤 뒤 __osbThumbKeep(id)(1번으로 끝냄). 새 테스트는 지난 테스트 보고서를 지우므로 관리자에게 먼저 묻는다. 바꾼 뒤 i.ytimg.com/vi/<id>/mqdefault.jpg로 확인한다. Studio 저장이 실패하면 저장을 되풀이하지 말고(실패 알림 창이 브라우저를 멈춘다) 저장 요청의 응답을 먼저 읽어 원인을 확인한 뒤 관리자에게 말한다 — 추측(재로그인·권한)으로 관리자에게 일을 넘기지 않는다.",
+   "gate": "none (Studio 작업 순서)",
+   "source": "「kingdom」 2026-12-15 — 저장 실패를 본인 확인 문제로 잘못 짐작해 관리자에게 재로그인을 부탁함; 관리자 \"지금 겪은것도 다음에 겪지않게 해줘\""
   },
   {
    "id": "thumb-title-roles",

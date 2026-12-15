@@ -154,6 +154,7 @@ curl -LO https://github.com/jungrok5/one-scroll-bible/releases/download/youtube-
 | 1 | 영상 내려받기 | `gh release download youtube-v1 -p 'film-<code>.mp4' -D motion/out/release` | 약 0.9 GB |
 | 2 | 비공개 업로드 | `studio-upload.js` → `__osbChain(['<code>', …])` (업로드 창 `…/videos/upload?d=ud`) | 제목·설명(챕터)·태그·썸네일 A·아동용 아님·AI 아님·알림 끔(한국어만 켬)·동영상 언어 |
 | 3 | 썸네일 A/B + 공개 | `studio-publish.js` → `__osbPublish('<code>', '<id>')` | **처리가 끝난 뒤** 편집 페이지에서(업로드 창에서는 A/B 버튼이 반응 안 함) |
+| 3b | A/B를 돌린 영상의 썸네일을 한 장으로 | `studio-publish.js` → `__osbThumb('<id>', '<원하는 그림>', '<다른 그림>')` → 1분 뒤 `__osbThumbKeep('<id>')` | 테스트를 한 번 돌린 영상은 중지해도 한 장 바꾸기가 막힘(Studio 저장 실패·API 403). 새 테스트가 지난 보고서를 지우니 관리자에게 먼저 묻기 |
 | 4 | 고정 댓글 | `studio-comment.js` → `__osbCommentPrep` → 메뉴 실제 클릭 → `__osbMenuItems` → 고정/수정 (시청 페이지, 파일 머리말 순서대로) | 사이트 FAQ 제목(`faq.h`, 이미 검토된 번역) + 그 언어 첫 페이지 `#faq` |
 | 5 | 사이트 버튼 | `index.html`의 `FILM_YT`에 공개 id 추가 → 빌드 → 배포 | 첫 화면 영상 버튼이 유튜브로 감 |
 | 6 | 설명 링크만 고칠 때 | `studio-describe.js` → `__osbDescribe(id, '<code>', n?)` | 링크 줄만 바꾸고, 쇼츠는 예약 시각·관련 영상이 그대로인지 다시 읽어 확인 |
@@ -256,4 +257,7 @@ API 심사는 보류(`youtube/API-AUDIT.md`)라서 기본 할당량(하루 10,00
 - 한국어 링크는 루트(`/`)라서 저장된 언어 선택·브라우저 언어를 따른다 → 유튜브 링크에는 `?lang=ko`를 붙인다(`manifest.mjs`가 함).
 - 도우미는 한 번도 저장소 밖(대화·임시 폴더)에만 두지 않는다 — 다음 세션이 다시 만들다 실수한다. `serve.mjs`·`studio-publish.js`가
   그렇게 빠져 있었다(2026-10-23에 저장소로).
+- 스튜디오 저장이 "동영상을 저장하지 못했습니다"로 실패하면 **저장을 되풀이하지 않는다** — 5초마다 다시 시도하다 알림 창(alert)을 띄워
+  브라우저 도구가 멈춘다. 먼저 XHR을 감싸 `video_manager/metadata_update` 응답을 읽어 어느 항목이 실패했는지 본다(예: `videoStill.success:false`
+  = 썸네일). 응답을 보기 전에 원인을 짐작해 관리자에게 넘기지 않는다(2026-12-15 「kingdom」: 본인 확인 문제로 잘못 말함 — 실제는 A/B 뒤 썸네일 잠김).
 - 스튜디오 동영상 언어 이름은 한국어 UI 기준(`studio-upload.js`의 `LANG_LABEL`). 새 언어는 거기에 먼저 넣는다.

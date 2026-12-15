@@ -10,3 +10,8 @@
 3. 관리자에게 Suno 링크 4개를 보내 듣고 고르게 → `guitar.pick = {vocal: "G-1", instrumental: "GI-2", said: "관리자: …"}`.
 4. 고른 것만 **공식 다운로드**(관리자 OK) → 곡 폴더 `audio/guitar-vocal.mp3` · `audio/guitar-instrumental.mp3`.
 5. 쓰임: 기타 코드 악보(18)와 함께 — 따라 치며 연습하는 영상(코드 악보 화면 + 연주곡), 예배 반주 MR. 올릴지·어디에 둘지는 관리자 결정.
+
+**줄 소리 판(선택)** — 관리자 2026-12-15 「끼이익 하는 거」: 코드를 바꿀 때 손가락이 감긴 줄을 미끄러지는 소리를 살린 판. style 끝에
+「audible finger slides and string squeaks on chord changes, loud fret squeak noise, wound string squeal, close-mic on the guitar neck, unpolished live one-take」,
+negative에 「polished, clean studio」. 기록은 guitar.squeak.{vocal,instrumental}(라벨 GS-·GSI-). Suno는 소리를 매끈하게 다듬는 편이라 들어갈지 장담 못 함 — 듣고 고른다.
+노래판은 원곡보다 길어질 수 있다(「빈손」 203 s → 241·245 s) — 고르기 전에 빠르기·길이를 본다.

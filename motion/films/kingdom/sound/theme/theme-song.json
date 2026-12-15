@@ -318,6 +318,47 @@
      "sec": 214.4
     }
    ]
+  },
+  "squeak": {
+   "_about": "관리자 2026-12-15 「기타줄 긁는 소리 나는 것도」 → 「끼이익 하는 거」 = 코드 바꿀 때 손가락이 감긴 줄을 미끄러지는 소리. 같은 원곡·audio_influence 0.6",
+   "vocal": {
+    "idempotency_key": "kingdom-theme-guitar-squeak-vocal-20261215",
+    "style": "raw acoustic guitar ballad, solo male vocal, one steel-string acoustic guitar only, audible finger slides and string squeaks on chord changes, loud fret squeak noise, wound string squeal, close-mic on the guitar neck, unpolished live one-take, intimate and honest, 70 bpm",
+    "negative_style": "drums, piano, strings, synth, bass, choir, backing vocals, female vocal, orchestral, cinematic, polished, clean studio",
+    "clips": [
+     {
+      "label": "GS-1",
+      "id": "cd2670d6-efc5-40a0-917f-cf5bf4dd4c92",
+      "url": "https://suno.com/song/cd2670d6-efc5-40a0-917f-cf5bf4dd4c92",
+      "sec": 241.32
+     },
+     {
+      "label": "GS-2",
+      "id": "532ea9a3-0c71-4685-a5ba-80eccd06b4ea",
+      "url": "https://suno.com/song/532ea9a3-0c71-4685-a5ba-80eccd06b4ea",
+      "sec": 244.72
+     }
+    ]
+   },
+   "instrumental": {
+    "idempotency_key": "kingdom-theme-guitar-squeak-inst-20261215",
+    "style": "solo acoustic guitar instrumental, steel-string guitar plays the vocal melody over chords, audible finger slides and string squeaks on every position change, loud fret squeak noise, wound string squeal, close-mic on the guitar neck, unpolished live one-take, intimate, 70 bpm",
+    "negative_style": "vocals, singing, drums, piano, strings, synth, bass, choir, orchestral, polished, clean studio",
+    "clips": [
+     {
+      "label": "GSI-1",
+      "id": "e99df09e-66de-4780-8b23-f12e485c7e02",
+      "url": "https://suno.com/song/e99df09e-66de-4780-8b23-f12e485c7e02",
+      "sec": 209.88
+     },
+     {
+      "label": "GSI-2",
+      "id": "33faac6b-cb7c-4c09-a557-158554caa0e2",
+      "url": "https://suno.com/song/33faac6b-cb7c-4c09-a557-158554caa0e2",
+      "sec": 211.6
+     }
+    ]
+   }
   }
  }
 }

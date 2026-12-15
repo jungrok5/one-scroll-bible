@@ -392,7 +392,11 @@ const G = {
     // the international text too (2026-11-16 「그리스도」 — a 7-second chapter at 0:44 in both, which drops YouTube's whole chapter list)
     const yi = J(join(c.d, 'youtube-intl.json')); if (yi) for (const [L, t] of Object.entries(yi.text || {})) why.push(...chapterWhy((t.chapters || []).join('\n'), `국제판 ${L}`));
     return why.length ? { ok: false, why } : pass(); },
-  publish: c => { const u = c.up; if (!u?.h?.id || !u?.v?.id) return fail('uploaded.json에 가로·세로 id 없음');
+  publish: c => { const u = c.up;
+    // the 1440p upload copy must be newer than the film it copies (2026-12-15 「kingdom」: the copies were from before the #297 fix — rule upload-1440)
+    { const st = ['h', 'v'].filter(o => mt(join(ROOT, 'motion/out', `${c.film}-${o}-narr.mp4`)) > mt(join(ROOT, 'motion/out', `${c.film}-${o}-1440.mp4`)));
+      if (st.length && !u?.h?.id) return fail(`1440 사본이 영상보다 오래됨(${st.join('·')}) — node motion/films/upload-copy.mjs ${c.film} ${st.join(' ')}`); }
+    if (!u?.h?.id || !u?.v?.id) return fail('uploaded.json에 가로·세로 id 없음');
     const why = []; for (const k of ['h', 'v']) { const at = u[k].publish_at; if (!at) { why.push(`${k}: publish_at 없음`); continue; }
       const kst = new Date(Date.parse(at) + 9 * 3600e3); if (T.upload.no_sunday_kst && kst.getUTCDay() === 0) why.push(`${k}: 공개가 주일(KST)`); }
     return why.length ? { ok: false, why } : pass(); },

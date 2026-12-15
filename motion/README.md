@@ -155,6 +155,8 @@ curl -LO https://github.com/jungrok5/one-scroll-bible/releases/download/youtube-
 | 2 | 비공개 업로드 | `studio-upload.js` → `__osbChain(['<code>', …])` (업로드 창 `…/videos/upload?d=ud`) | 제목·설명(챕터)·태그·썸네일 A·아동용 아님·AI 아님·알림 끔(한국어만 켬)·동영상 언어 |
 | 3 | 썸네일 A/B + 공개 | `studio-publish.js` → `__osbPublish('<code>', '<id>')` | **처리가 끝난 뒤** 편집 페이지에서(업로드 창에서는 A/B 버튼이 반응 안 함) |
 | 3b | A/B를 돌린 영상의 썸네일을 한 장으로 | `studio-publish.js` → `__osbThumb('<id>', '<원하는 그림>', '<다른 그림>')` → 1분 뒤 `__osbThumbKeep('<id>')` | 테스트를 한 번 돌린 영상은 중지해도 한 장 바꾸기가 막힘(Studio 저장 실패·API 403). 새 테스트가 지난 보고서를 지우니 관리자에게 먼저 묻기 |
+| 3c | 최종 화면 | 스튜디오 → 엔딩 화면 연필 (도우미 없음, 직접) | 가로: 틀 "동영상 2개"(양옆) + 요소 구독을 아래 가운데로 끌기(겹치면 경고). **세로는 요소 2개까지**, 가로판에서 "동영상에서 가져오기"는 비율이 달라 안 됨 — 요소 2개를 직접 넣고 위 글 아래로 내림. 같은 제목 가로·세로 카드는 DOM에서 id로 구분(`outerHTML`에 영상 id) |
+| 4b | 이미 단 고정 댓글 한 줄 바꾸기 | `yt-api.mjs pin-line <id> <머리말> "<줄>" [--dry]` | 머리말로 시작하는 줄을 바꾸거나(없으면 맨 앞에) — 고정은 그대로. 허브 "▶ 새 영상:"·노래 "📺 이 노래가 나온 영상" |
 | 4 | 고정 댓글 | `studio-comment.js` → `__osbCommentPrep` → 메뉴 실제 클릭 → `__osbMenuItems` → 고정/수정 (시청 페이지, 파일 머리말 순서대로) | 사이트 FAQ 제목(`faq.h`, 이미 검토된 번역) + 그 언어 첫 페이지 `#faq` |
 | 5 | 사이트 버튼 | `index.html`의 `FILM_YT`에 공개 id 추가 → 빌드 → 배포 | 첫 화면 영상 버튼이 유튜브로 감 |
 | 6 | 설명 링크만 고칠 때 | `studio-describe.js` → `__osbDescribe(id, '<code>', n?)` | 링크 줄만 바꾸고, 쇼츠는 예약 시각·관련 영상이 그대로인지 다시 읽어 확인 |

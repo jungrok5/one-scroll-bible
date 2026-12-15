@@ -317,6 +317,27 @@ if (cmd === 'whoami') {
   const snippet = { title: s.title, description: s.description, categoryId: s.categoryId, tags, defaultLanguage: s.defaultLanguage, defaultAudioLanguage: s.defaultAudioLanguage };
   await api('videos?part=snippet', { method: 'PUT', body: JSON.stringify({ id, snippet }) });
   console.log(`${id}: tags ${old.length} → ${tags.length} (+ ${tags.slice(old.length).join(', ')})`);
+} else if (cmd === 'pin-line') {
+  // pin-line <videoId> <tag> "<line>" [--last] [--dry]: put one line into the channel's OWN top-level comment on a video (the pinned one
+  // when there are several): the line that starts with <tag> is replaced, otherwise the line goes first (--last: at the end).
+  // comments.update keeps the pin. For the 14-min hub's "▶ 새 영상:" line (rule endscreen-newest) and a song's "📺 이 노래가 나온 영상"
+  // line (rule film-song-crosslinks). ~51 units. Prints before/after; --dry changes nothing.
+  const dry = rest.includes('--dry'), last = rest.includes('--last'), [id, tag, line] = rest.filter(a => !a.startsWith('--'));
+  if (!id || !tag || !line || !line.startsWith(tag)) { console.log('usage: pin-line <videoId> <tag> "<line starting with tag>" [--last] [--dry]'); process.exit(1); }
+  const me = (await api('channels?part=id&mine=true')).items[0].id;
+  const th = (await api(`commentThreads?part=snippet&videoId=${id}&maxResults=100&textFormat=plainText`)).items || [];
+  const own = th.map(t => t.snippet.topLevelComment).filter(c => c.snippet.authorChannelId?.value === me);
+  if (!own.length) { console.log(`${id}: no comment by the channel — post + pin it first (studio-comment.js)`); process.exit(1); }
+  const c = own.length > 1 ? own.sort((a, b) => b.snippet.textOriginal.length - a.snippet.textOriginal.length)[0] : own[0];   // several: the long (pinned) one
+  // "<line>" may hold several lines ("\n" written literally works too): that many lines are replaced from the tagged one on
+  // (the hub's "▶ 새 영상: <title>" + the URL on the next line)
+  const add = line.replace(/\\n/g, '\n').split('\n');
+  const old = c.snippet.textOriginal, L = old.split('\n'), i = L.findIndex(l => l.startsWith(tag));
+  if (i >= 0) L.splice(i, add.length, ...add); else last ? L.push(...add) : L.unshift(...add);
+  const now = L.join('\n');
+  if (now === old) { console.log(`${id}: unchanged`); process.exit(0); }
+  console.log(`${id} comment ${c.id}${own.length > 1 ? ` (${own.length} own comments — chose the longest)` : ''}\n--- before\n${old}\n--- after\n${now}`);
+  if (!dry) { await api('comments?part=snippet', { method: 'PUT', body: JSON.stringify({ id: c.id, snippet: { textOriginal: now } }) }); console.log('updated'); }
 } else if (cmd === 'comments') {
   // comments [--since ISO|--hours N] [--max N]: viewers' top-level comments on this channel's videos, newest first (the channel's own
   // are left out) — for the daily triage in motion/README.md "댓글 관리". Read-only, ~2–4 units. Default: the last 26 hours.

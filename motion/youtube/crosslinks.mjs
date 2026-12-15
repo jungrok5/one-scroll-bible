@@ -47,7 +47,7 @@ W('h', 'pin', 'song:single', '고정 댓글 노래 줄'); W('h', 'end', 'song:si
 W('v', 'desc', 'engine', '세로 본편 → 14분'); W('v', 'desc', 'song:single', '세로 본편 → 노래'); W('v', 'end', 'engine', '세로 본편 최종 화면: 14분');
 for (const c of N.filter(n => n.kind === 'clip')) W(c.key, 'related', 'h', '쇼츠의 유일한 눌리는 길 = 본편 가로(rule shorts-to-long-text)');
 for (const s of N.filter(n => n.kind === 'song')) { W(s.key, 'desc', 'h', '노래 → 이 노래가 나온 본편(설명 첫 줄)');
-  W(s.key, 'pin', 'h', '노래 고정 댓글에 본편 줄(본편 공개 뒤 — comments.json 고쳐 studio-comment.js로 수정)'); }
+  W(s.key, 'pin', 'h', '노래 고정 댓글에 본편 줄(본편 공개 뒤 — comments.json에 넣고 yt-api.mjs pin-line <id> "📺" "<줄>")'); }
 for (const s of N.filter(n => n.kind === 'songshort')) W(s.key, 'related', 'song:single', '노래 쇼츠 → 전곡');
 W('song:single', 'end', 'h', '노래 최종 화면에 본편');
 

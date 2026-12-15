@@ -643,6 +643,16 @@
    "source": "관리자 2026-12-15 「kingdom」 #301–#307 — A/B를 건 뒤 \"썸네일 하나랴?\" → 한 장으로 바꾸는 데 테스트 삭제와 우회가 필요했음"
   },
   {
+   "id": "portrait-long-ask",
+   "stages": [
+    "sheet",
+    "publish"
+   ],
+   "rule": "세로판이 3분을 넘으면 쇼츠가 아니라 긴 영상이다. 올릴지는 기본값으로 정하지 말고 올리기 전에 관리자에게 묻는다 — 그때 '올리면 썸네일은 가로판 것(9:16 표지 없음)이고, 세로 경험은 장면 쇼츠가 맡는다'를 함께 말한다. 답은 review.json publish_plan.portrait_long(\"올림 — 관리자 …\" / \"안 올림 — 관리자 …\" / \"비공개 — 관리자 …\")에 적는다. 안 올림·비공개면 publish·after·국제판 게이트가 세로판을 요구하지 않는다(국제판 세로 긴 영상도 만들지 않음).",
+   "gate": "sheet·publish (stages.mjs portraitLongWhy · skipV)",
+   "source": "관리자 2026-12-15 「kingdom」 #308 \"세로판도 올리기로 했나? 그런데 세로판 썸네일이 가로판이네 … 세로는 비공개로 바꿔\" — 20분 세로판이 묻지 않고 가로 썸네일로 공개됐음"
+  },
+  {
    "id": "studio-thumb-after-ab",
    "stages": [
     "publish",

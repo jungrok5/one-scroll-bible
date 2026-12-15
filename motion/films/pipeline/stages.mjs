@@ -45,7 +45,17 @@ export function thumbPlanWhy(c) {
   else if (/^없음/.test(pp.ab) && n !== 1) why.push(`publish_plan.ab가 '없음'인데 thumbs가 ${n}개 — 하나만 남긴다`);
   else if (/^A\/B/.test(pp.ab) && n < 2) why.push('publish_plan.ab가 A/B인데 thumbs가 1개');
   if (!/관리자/.test(pp.thumb_said || '')) why.push('publish_plan.thumb_said 없음 — 고른 썸네일에 대한 관리자 말을 적는다');
+  why.push(...portraitLongWhy(c));
   return why; }
+// a portrait cut over 3 min is a long video, not a Short: whether it goes up at all is the maintainer's call, asked before upload
+// (2026-12-15 「kingdom」: the 20-min portrait went public by default with the landscape thumbnail — 관리자 "세로판도 올리기로 했나? … 세로는
+// 비공개로 바꿔"; rule portrait-long-ask). publish_plan.portrait_long = '올림 — 관리자 …' | '안 올림 — 관리자 …' | '비공개 — 관리자 …'
+export const isPortraitLong = c => (J(join(c.d, 'script.json'))?.dur || 0) > 185;
+export const skipV = c => isPortraitLong(c) && /^(안 올림|비공개)/.test(c.review?.publish_plan?.portrait_long || '');
+export function portraitLongWhy(c) { const pp = c.review?.publish_plan || {};
+  if (!isPortraitLong(c) || (!pp.ab && c.up?.h)) return [];
+  if (!/^(올림|안 올림|비공개)/.test(pp.portrait_long || '')) return ["publish_plan.portrait_long 없음 — 세로판이 3분을 넘는 긴 영상이다. 올릴지('올림 …')/안 올릴지('안 올림 …')/비공개('비공개 …') 관리자에게 묻고 적는다. 올리면 썸네일은 가로판 것(9:16 표지 없음)이라고 함께 말한다(rule portrait-long-ask)"];
+  return /관리자/.test(pp.portrait_long) ? [] : ['publish_plan.portrait_long에 관리자 말이 없다']; }
 // the picture's code as one fingerprint (comments and whitespace dropped, so a comment edit does not demand a re-render);
 // film.mjs run <film> picture writes it next to the render: motion/out/<film>-v-narr.mp4.src.json
 import { createHash } from 'node:crypto';
@@ -409,12 +419,13 @@ const G = {
     // the 1440p upload copy must be newer than the film it copies (2026-12-15 「kingdom」: the copies were from before the #297 fix — rule upload-1440)
     { const st = ['h', 'v'].filter(o => mt(join(ROOT, 'motion/out', `${c.film}-${o}-narr.mp4`)) > mt(join(ROOT, 'motion/out', `${c.film}-${o}-1440.mp4`)));
       if (st.length && !u?.h?.id) return fail(`1440 사본이 영상보다 오래됨(${st.join('·')}) — node motion/films/upload-copy.mjs ${c.film} ${st.join(' ')}`); }
-    if (!u?.h?.id || !u?.v?.id) return fail('uploaded.json에 가로·세로 id 없음');
-    const why = []; for (const k of ['h', 'v']) { const at = u[k].publish_at; if (!at) { why.push(`${k}: publish_at 없음`); continue; }
+    const why = [...portraitLongWhy(c)], hv = skipV(c) ? ['h'] : ['h', 'v'];
+    if (hv.some(k => !u?.[k]?.id)) return fail(`uploaded.json에 ${hv.length > 1 ? '가로·세로' : '가로'} id 없음`);
+    for (const k of hv) { const at = u[k].publish_at; if (!at) { why.push(`${k}: publish_at 없음`); continue; }
       const kst = new Date(Date.parse(at) + 9 * 3600e3); if (T.upload.no_sunday_kst && kst.getUTCDay() === 0) why.push(`${k}: 공개가 주일(KST)`); }
     return why.length ? { ok: false, why } : pass(); },
   social: c => c.up?.instagram && c.up?.threads ? pass() : fail('uploaded.json에 instagram·threads 기록 없음'),
-  after: c => { const u = c.up || {}, why = []; if (!u.h?.pinned_comment || !u.v?.pinned_comment) why.push('고정 댓글 id 없음');
+  after: c => { const u = c.up || {}, why = []; if (!u.h?.pinned_comment || (!skipV(c) && !u.v?.pinned_comment)) why.push('고정 댓글 id 없음');
     if (!/end screen|최종 화면/i.test(JSON.stringify(u.h || {}))) why.push('가로판 최종 화면 기록 없음'); if ((J(join(c.d, 'script.json'))?.dur || 0) <= 185 && !/related/i.test(JSON.stringify(u.v || {}))) why.push('쇼츠 관련 동영상 기록 없음');   // a portrait cut over 3 min is a long video (「kingdom」 20 min), no related video
     // automatic captions off on every video of the film, twice — YouTube grows a new automatic track after publishing
     // (2026-11-16 「그리스도」: removed at upload, back on the landscape cut the same afternoon; rule asr-off-all)
@@ -443,23 +454,24 @@ const G = {
     // the state of the translation work lives in the repo, not in a chat (관리자 2026-11-15 "대화에만 남아있지 않게", rules progress-in-repo)
     if (existsSync(join(c.d, 'i18n')) && !c.review.intl_progress) why.push('review.json intl_progress { done, running, owner, next } 없음 — 번역·검수 진행 상태를 적는다(progress-in-repo)');
     for (const [g, codes] of Object.entries(T.captions.groups || {})) if (codes.some(l => existsSync(join(c.d, 'i18n', l + '.json'))) && !existsSync(join(ROOT, 'motion/reviews', `film-${c.film}-captions-${g}.md`))) why.push(`원어민 검수 ${g} 없음 — pipeline/briefs/review-captions.md`);
-    const g = intlRec(c); if (g) for (const k of ['h', 'v']) { const hv = new Set(g[k]?.captions || []), m = T.captions.langs.filter(l => l !== 'ko' && !hv.has(l)); if (m.length) why.push(`국제판 ${k} 자막 없는 언어 ${m.length}개: ${m.join(' ')}`); }
+    const g = intlRec(c); if (g) for (const k of skipV(c) ? ['h'] : ['h', 'v']) { const hv = new Set(g[k]?.captions || []), m = T.captions.langs.filter(l => l !== 'ko' && !hv.has(l)); if (m.length) why.push(`국제판 ${k} 자막 없는 언어 ${m.length}개: ${m.join(' ')}`); }
     return why.length ? { ok: false, why } : pass(); },
   // 10. the English-text master on the international channel with the voice tracks (README 4절 순서와 도구 1–7)
   intl: c => { const why = [], sd = join(c.d, 'sound');
     for (const l of T.intl.voice_langs) { if (!existsSync(join(sd, `place-${l}.json`))) why.push(`${l}: sound/place-${l}.json 없음 — voice-lines → ElevenLabs → fetch-takes → fit-voice`);
       if (l !== 'en' && !existsSync(join(OUT, `${c.film}-${l}-narr.mp3`))) why.push(`${l}: 오디오 트랙 motion/out/${c.film}-${l}-narr.mp3 없음 — sound.mjs ${c.film} v --lang ${l}`); }
-    for (const o of ['v', 'h']) if (!existsSync(join(OUT, `${c.film}-en-${o}-narr.mp4`))) why.push(`영어판 ${o} motion/out/${c.film}-en-${o}-narr.mp4 없음 — render.mjs ${o} --lang en → sound.mjs --lang en`);
+    const hv = skipV(c) ? ['h'] : ['h', 'v'];   // a long portrait cut the maintainer kept off the Korean channel is not made for the international one either
+    for (const o of hv) if (!existsSync(join(OUT, `${c.film}-en-${o}-narr.mp4`))) why.push(`영어판 ${o} motion/out/${c.film}-en-${o}-narr.mp4 없음 — render.mjs ${o} --lang en → sound.mjs --lang en`);
     if (!existsSync(join(c.d, 'youtube-intl.json'))) why.push('youtube-intl.json(언어별 제목·설명) 없음');
     if (!existsSync(join(ROOT, 'motion/reviews', `film-${c.film}-yt.md`))) why.push(`motion/reviews/film-${c.film}-yt.md(제목·설명 원어민 검수) 없음`);
-    const g = intlRec(c); if (!g?.h?.id || !g?.v?.id) why.push(`uploaded.json global.films.${c.film} h·v id 없음 — intl.mjs entry → 스튜디오 → intl.mjs api`);
+    const g = intlRec(c); if (hv.some(k => !g?.[k]?.id)) why.push(`uploaded.json global.films.${c.film} ${hv.join('·')} id 없음 — intl.mjs entry → 스튜디오 → intl.mjs api`);
     // audio_deferred { at, by: the maintainer's words, until }: the channel has no multi-language audio access yet (it is given to *some*
     // channels with Advanced features — YouTube help 13338784), so the cut goes public with captions and the tracks follow (2026-11-16)
-    else if (!g.audio_deferred?.by) for (const k of ['h', 'v']) { const a = new Set(g[k].audio || []), m = T.intl.voice_langs.filter(l => l !== 'en' && !a.has(l)); if (m.length) why.push(`국제판 ${k} 오디오 트랙 없음: ${m.join(' ')} (스튜디오 언어 탭 — 채널에 오디오 접근이 없으면 관리자 말로 global.films.${c.film}.audio_deferred)`); }
+    else if (!g.audio_deferred?.by) for (const k of hv) { const a = new Set(g[k].audio || []), m = T.intl.voice_langs.filter(l => l !== 'en' && !a.has(l)); if (m.length) why.push(`국제판 ${k} 오디오 트랙 없음: ${m.join(' ')} (스튜디오 언어 탭 — 채널에 오디오 접근이 없으면 관리자 말로 global.films.${c.film}.audio_deferred)`); }
     return why.length ? { ok: false, why } : pass(); },
   // 12. the international cut public (maintainer OK) with its related video / end screen
   intlpub: c => { const g = intlRec(c), why = []; if (!g?.h?.id) return fail('국제판이 아직 없다');
-    for (const k of ['h', 'v']) if (g[k]?.privacy !== 'public') why.push(`국제판 ${k} privacy ${g[k]?.privacy} — 관리자 OK 뒤 yt-api privacy public`);
+    for (const k of skipV(c) ? ['h'] : ['h', 'v']) if (g[k]?.privacy !== 'public') why.push(`국제판 ${k} privacy ${g[k]?.privacy} — 관리자 OK 뒤 yt-api privacy public`);
     if (!g.related_video) why.push('국제판 쇼츠 관련 동영상 기록 없음'); if (!/end screen|최종 화면/i.test(JSON.stringify(g))) why.push('국제판 가로 최종 화면 기록 없음');
     return why.length ? { ok: false, why } : pass(); },
   // 13. the site /film page (README 6절): publish.py → film/<slug>/ + films.json line

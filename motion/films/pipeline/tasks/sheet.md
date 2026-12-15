@@ -3,6 +3,7 @@
 만들기: `upload.md`(제목·설명·태그·읽기 목록·고정 댓글·썸네일 칸), `youtube.json`(가로·세로 각각 title·description…).
 제목·썸네일은 근거로: `node motion/youtube/title-research.mjs "<주제 검색어 3~5개>" --json motion/films/{film}/research/titles.json`(같은 주제 영상의 하루 조회·제목 모양) + ANALYTICS.md의 우리 CTR·A/B 승자 → upload.md에 '근거' 줄. 썸네일 안은 서로 다른 후킹(반전 진술 · 질문 · 소름 장면).
 **썸네일 하나 vs A/B는 올리기 전에 관리자에게 묻는다**(rule thumb-one-or-ab) → `publish_plan.ab`·`thumb_said`. A/B를 한 번 건 영상은 나중에 한 장으로 바꾸기 어렵다(rule studio-thumb-after-ab).
+**세로판이 3분을 넘으면(긴 영상) 올릴지도 묻는다**(rule portrait-long-ask) → `publish_plan.portrait_long`("올림/안 올림/비공개 — 관리자 …"). 올리면 썸네일은 가로판 것(9:16 표지 없음)이라고 함께 말한다.
 관리자가 고른 꼴(「kingdom」 2026-12-15): 제목의 질문 전체를 금색 큰 글씨 2–3줄 왼쪽 + 감정이 보이는 사람 한 명 오른쪽 — `motion/films/kingdom/thumbs/make.py`(BIG에 `\n`).
 설명 첫 줄은 단톡방 미리보기에서 한 줄로 읽히게(`targets.json` upload.first_line_max).
 읽기 목록은 구절마다 개역개정 링크(대한성서공회 성경플랫폼, 휴대폰에서 바로 열림): `node motion/youtube/bible-links.mjs "말라기 4:5–6 → 갈라디아서 4:4"`.

@@ -14,6 +14,11 @@
 //      "… 오후 7:00 GMT+9에 게시 예정" · real click 예약. Clicking 완료 right after the date pick in the same batch
 //      often closed the picker without saving.
 // Check: composer → 임시 저장본 lists every scheduled post with its time.
+// 2026-12-16 (「kingdom」 17 posts, one batch each): __moreXY() gives the composer's ⋯ and __btn('완료'|'예약') a button, in the
+// screenshot frame (window.__ratio = screenshot px per CSS px; 0.863 on the 1042-px-wide tab) — the ⋯ moves with the caption's
+// length. With a 2 s wait after __pickDate, clicking 완료 in the same batch saved every time; guard each step with a throwing
+// check (__bannerOk throws) so the batch stops before 예약 if anything is off. Film shorts: window.__osbLang = '<film>' first
+// (plan from motion/social/film_reels_plan.mjs).
 (() => {
   const SRV = 'http://127.0.0.1:8765', LANG = window.__osbLang || 'ko', sleep = ms => new Promise(r => setTimeout(r, ms));
   const oc = HTMLInputElement.prototype.click;
@@ -50,7 +55,14 @@
   window.__dateOk = n => { const [y, m, d] = kst(n), c = cell(y, m, d), hh = document.querySelector('input[placeholder="hh"]')?.value, mm = document.querySelector('input[placeholder="mm"]')?.value;
     return { ok: !!c && c.textContent.includes('선택됨') && hh === '19' && mm === '00', hh, mm }; };
   window.__bannerOk = n => { const [, m, d, wd] = kst(n), w = '일월화수목금토'[wd] + '요일', b = (document.body.innerText.match(/[^\n]*게시 예정/) || [''])[0];
-    if (!/오후 7:00 GMT\+9/.test(b) || !(b.includes(w) || b.includes(`${m}월 ${d}일`) || b.startsWith('내일'))) throw new Error('banner: ' + b); return b; };
+    if (!/오후 7:00 GMT\+9/.test(b) || !(b.includes(w) || b.includes(`${m}월 ${d}일`) || b.startsWith('내일') || b.startsWith('오늘'))) throw new Error('banner: ' + b); return b; };
+  const R = () => window.__ratio || 0.863;
+  window.__xy = el => { const r = el.getBoundingClientRect(); return [Math.round((r.x + r.width / 2) * R()), Math.round((r.y + r.height / 2) * R())]; };
+  window.__btn = t => { const e = [...document.querySelectorAll('[role=button],div')].filter(e => e.offsetParent && e.textContent.trim() === t).pop(); return e ? window.__xy(e) : null; };
+  window.__moreXY = () => { const t = [...document.querySelectorAll('div,span,h1')].filter(e => e.offsetParent && e.textContent.trim() === '새로운 스레드').pop(); if (!t) return null;
+    const ty = t.getBoundingClientRect(), cy = ty.y + ty.height / 2;
+    const s = [...document.querySelectorAll('svg')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && Math.abs(r.y + r.height / 2 - cy) < 14 && r.x > ty.right && r.x < ty.right + 300; })
+      .sort((a, b) => b.getBoundingClientRect().x - a.getBoundingClientRect().x); return s[0] ? window.__xy(s[0]) : null; };
   let b = document.getElementById('osbRelayBtn');
   if (!b) { b = document.createElement('button'); b.id = 'osbRelayBtn'; b.textContent = 'OSB RELAY';
     b.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:2147483647;padding:12px 18px;background:#c00;color:#fff;font:16px sans-serif';

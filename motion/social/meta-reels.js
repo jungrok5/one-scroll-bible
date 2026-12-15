@@ -10,7 +10,12 @@
 //      __finish(n) — checks date/time against the plan and clicks Schedule only if they match.
 // Start each reel from the Content page's "Create reel" (an SPA move keeps the helper); opening the composer by URL reloads
 // the page and the helper + relay must be set up again. A paused-upload "copyright may be found" note clears in ~10 s.
-// The Planner (week view) is the reliable check; the Scheduled list lags by minutes.
+// The Planner (week view) is the reliable check; the Scheduled list lags by minutes (2026-12-16: it stayed "No scheduled posts" for
+// 17 reels while the Planner month view showed every one).
+// 2026-12-16 (「kingdom」 17 reels, two per batch): typing 07 into the hour segment did NOT move focus on — click each segment
+// (__segXY() gives hours/minutes/meridiem in screenshot px) and type 07 · 00 · P. A hashtag list left open after Escape closes with
+// a click on empty space. __chk(n) / __step() / __fin(n) throw instead of returning text, so a batch stops before a wrong Schedule.
+// Film shorts: window.__osbLang = '<film>' first (plan from motion/social/film_reels_plan.mjs).
 (() => {
   const SRV = 'http://127.0.0.1:8765', LANG = window.__osbLang || 'ko';
   const oc = HTMLInputElement.prototype.click;   // a file input's click() is captured instead of opening the OS picker
@@ -53,6 +58,11 @@
       h = sp('hours')?.getAttribute('aria-valuenow'), m = sp('minutes')?.getAttribute('aria-valuenow'), ap = sp('meridiem')?.getAttribute('aria-valuetext');
     if (date !== want || h !== '7' || m !== '0' || ap !== 'PM') return `NOT scheduled: field ${date} ${h}:${m} ${ap}, want ${want} 7:0 PM`;
     window.__ctLast('Schedule'); return `scheduled ${n}: ${date} ${h}:${m} ${ap}`; };
+  window.__chk = n => { const c = window.__capOk(n); if (c !== 'caption ok') throw new Error(c); return c; };
+  window.__step = async () => { const r = await window.__toSchedule(); if (r !== 'on schedule') throw new Error(r); return r; };
+  window.__fin = n => { const r = window.__finish(n); if (!r.startsWith('scheduled')) throw new Error(r); return r; };
+  window.__segXY = () => { const z = window.__ratio || 1; return Object.fromEntries(['hours', 'minutes', 'meridiem'].map(l => { const r = document.querySelector(`[role=spinbutton][aria-label="${l}"]`)?.getBoundingClientRect();
+    return [l, r ? [Math.round((r.x + r.width / 2) * z), Math.round((r.y + r.height / 2) * z)] : null]; })); };
   let b = document.getElementById('osbRelayBtn');
   if (!b) { b = document.createElement('button'); b.id = 'osbRelayBtn'; b.textContent = 'OSB RELAY';
     b.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:2147483647;padding:12px 18px;background:#c00;color:#fff;font:16px sans-serif';

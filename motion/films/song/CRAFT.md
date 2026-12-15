@@ -161,6 +161,7 @@
 - **목소리는 곡마다 새로 나온다** — `vocal_gender`는 성별만 정하고 가수는 고정하지 않는다(「빈손」도 고정 목소리 없음, 계정 voices 0개 — 2026-12-14 확인). 같은 가수를 쓰려면:
   - **Personas**(suno.com 곡 메뉴 → Create → Make Persona): 고른 곡의 목소리·분위기를 다시 쓴다. 똑같은 가수가 보장되지는 않고 **스타일도 같이 따라와** 곡이 비슷해질 수 있다. 지금 커넥터의 audio-create에는 persona 칸이 없어 suno.com 화면에서 만든다.
   - **Voices**(`voices-start` → suno.com/create/voice): 부른 녹음과 읽은 말소리가 **같은 사람인지 인증**한다 — 사람 가수용이라 Suno가 만든 가수는 등록할 수 없다.
+  - **목소리 묶음 `motion/films/song/voices.json`**(2026-12-16 관리자 「그냥 남자 목소리 이렇게 말고」): 'male vocal' 한 마디 대신 Suno 듣기(audio-listen)가 원곡 가수를 듣고 적은 음색·음역·숨·비브라토·벨팅·버릇을 voice_tags로 — style 맨 앞에. 기타 G-1이 원곡과 비슷했던 건 원곡을 원본으로 한 **커버**라서다(새 곡은 매번 다른 가수).
 - 고른 곡을 Suno가 읽은 값(「빈손」 1C-2): B major · 70 BPM · pop/rock · breathy → belting · piano · future bass · 203초 — `theme-song.json`.
 
 ## 7. 시안 행렬과 비용 (2026-12 기준 — 바뀌면 고친다)

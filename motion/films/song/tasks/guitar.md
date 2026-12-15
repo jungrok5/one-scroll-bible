@@ -2,7 +2,7 @@
 관리자 2026-12-15 「기타로 연주한 버전도 만들수있을까?」 → 「응 해줘」. 비용(Suno 크레딧 약 20 = 4곡)은 관리자 OK 뒤에.
 
 1. Suno `audio-covers-create` — clip_id = 고른 전곡(song.json clip), **audio_influence 0.6**(선율은 지키고 편곡만 바꿈), 모델 v6 Pro, idempotency_key `{film}-guitar-<vocal|inst>-<날짜>`.
-   - 노래: 가사 그대로(lyrics = 전곡 가사), style 「intimate acoustic guitar ballad, solo <원곡 목소리> vocal, one fingerpicked steel-string acoustic guitar only, gentle strumming in the chorus, warm close-mic, quiet and honest, <bpm> bpm」,
+   - 노래: 가사 그대로(lyrics = 전곡 가사), style 「<voices.json 그 가수 voice_tags>, intimate acoustic guitar ballad, one fingerpicked steel-string acoustic guitar only, gentle strumming in the chorus, warm close-mic, quiet and honest, <bpm> bpm」,
      negative 「drums, piano, strings, synth, bass, choir, backing vocals, orchestral, cinematic」
    - 연주곡: instrumental true, style 「solo acoustic guitar instrumental, fingerstyle steel-string guitar plays the vocal melody clearly over gentle chords, no vocals, warm and intimate, quiet devotional, <bpm> bpm」,
      negative 「vocals, singing, drums, piano, strings, synth, bass, choir, orchestral」
@@ -16,3 +16,4 @@
 negative에 「polished, clean studio, crowd, audience, applause, cheering, live concert」. **「live」 낱말을 쓰지 않는다** — 「빈손」 GS·GSI 4곡에 관객 환호성이 들어갔다(관리자 2026-12-15).
 몸통 두드리기·줄을 길이 방향으로 긁기는 「percussive fingerstyle acoustic guitar, occasional body taps on the guitar top, occasional lengthwise string scrapes」 — 「occasional」로 드럼처럼 바빠지지 않게. 기록은 guitar.squeak.{vocal,instrumental}(라벨 GS-·GSI-). Suno는 소리를 매끈하게 다듬는 편이라 들어갈지 장담 못 함 — 듣고 고른다.
 노래판은 원곡보다 길어질 수 있다(「빈손」 203 s → 241·245 s) — 고르기 전에 빠르기·길이를 본다.
+- 빠르기는 style의 bpm만 믿지 않는다 — 나온 곡을 audio-analysis로 잰다(「빈손」 G-1: 70 bpm이라 적었는데 66.4).

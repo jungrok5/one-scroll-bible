@@ -1,0 +1,18 @@
+{
+ "_about": "주제곡 가수 목소리 묶음 — 곡마다 다른 가수가 나오지 않게(관리자 2026-12-16 「가수 목소리도 고정시키자」 · 「프롬프트라도 만들어두자. 그냥 남자 목소리 이렇게 말고」). Suno에 AI 가수를 등록할 길은 없다(Voices = 실제 사람 인증, Persona = suno.com 화면 전용·스타일도 따라옴 — CRAFT 6절). 그래서 (1) 목소리를 낱말로 자세히 적은 voice_tags를 style 맨 앞에 넣고 (2) 그 가수가 부른 곡을 원본으로 커버(audio_influence 0.6)하면 가장 가깝다. 묘사는 Suno 듣기(audio-listen)가 원곡을 듣고 한 말 — 사람이 듣고 다르면 고친다.",
+ "binson": {
+  "name": "「빈손」 가수",
+  "source_clips": { "master": "27438897-cbff-4fad-a88e-1bacdf94d13d", "guitar_G-1": "67859b75-f4c2-43e1-863b-b9367daf3735" },
+  "why_similar": "G-1은 새로 부른 곡이 아니라 「빈손」 원곡을 원본으로 한 커버(audio_influence 0.6)라 원곡 가수의 목소리·숨·꺾는 버릇이 따라왔다. style에 'solo male vocal'을 적었지만 목소리는 원본을 따랐다. 새 곡(audio-create)은 원본이 없어서 매번 다른 가수가 나온다.",
+  "heard_by_suno": {
+   "at": "2026-12-16",
+   "master": "20–30대로 들리는 여성 쪽 목소리, 가운데 음역, 후렴에서 높고 밝아짐. 맑고 밝게 울리며 숨이 살짝 섞임(숨 3/10), 비브라토는 자연스럽고 약함, 후렴은 조절된 벨팅(6/10). 발음 또렷, 절은 말하듯 부드럽게, 애틋하고 간절함, 한숨 같은 꺾임이 조금.",
+   "guitar_G-1": "젊은 여성 쪽 목소리, 가운데 음역, 맑고 따뜻함, 숨 4/10, 비브라토 약함, 미끄러지듯 잇는 음, 절은 조용히 말하듯 · 후렴은 울림 있게 열림(벨팅 5/10), 솔직하고 연약한 마음."
+  },
+  "check": "Suno는 두 곡 다 여성 쪽 목소리로 들었다. 채보한 음높이는 가운데값 C#4(남성 테너·여성 낮은 음 둘 다 되는 자리). 관리자가 듣기에 남자 목소리라면 voice_tags의 feminine을 고치고 다시 확인한다 — 성별을 틀리게 적으면 다른 가수가 나온다.",
+  "voice_tags": "youthful lead vocal, clear bright warm resonance, lightly breathy mid-register phrasing, gentle natural vibrato, soft conversational verses, chorus opens into controlled emotive belting on higher notes, expressive slides, subtle sigh-like inflections, precise Korean diction, vulnerable yearning sincere tone",
+  "gender_tag": "feminine (관리자 확인 전)",
+  "negative": "gravelly, raspy, nasal, operatic, auto-tune, vocal fry, rap, choir, backing vocals",
+  "use": "audio-create·커버 style = voice_tags + ', ' + gender_tag 낱말 + 장르·악기. 같은 가수가 꼭 필요하면 원곡(master)을 원본으로 커버."
+ }
+}

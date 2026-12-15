@@ -47,7 +47,9 @@ window.__osbUpload = async (L, { save = true, key = 'film', entry = null, ai = f
   D.querySelector('#language-input ytcp-dropdown-trigger, ytcp-form-language-input ytcp-dropdown-trigger')?.click(); await sleep(900);
   { const items = [...document.querySelectorAll('tp-yt-paper-item')]; for (const lb of labels) { const it = items.find(e => e.innerText.trim() === lb); if (it) { it.click(); break; } } } await sleep(700);
   const checks = { L, title: title.innerText.slice(0, 50), desc: desc.innerText.length, tags: count(), language: (D.innerText.match(/동영상 언어\s*\n\s*(.+)/) || [])[1],
-    notify: nbox?.getAttribute('aria-checked'), ai: D.querySelector('[name=' + AIN + ']')?.getAttribute('aria-checked'), kids: D.querySelector('[name="VIDEO_MADE_FOR_KIDS_NOT_MFK"]').getAttribute('aria-checked') };
+    // ai = "the chosen altered-content radio is checked" — altered says WHICH one (관리자 2026-12-16: the log read ai:"true" on a NO;
+    // films/Shorts are NO like the first 14-min film — the label is for realistic-looking content, YouTube 14328491)
+    altered: ai ? 'YES(합성 표시)' : 'NO', notify: nbox?.getAttribute('aria-checked'), ai: D.querySelector('[name=' + AIN + ']')?.getAttribute('aria-checked'), kids: D.querySelector('[name="VIDEO_MADE_FOR_KIDS_NOT_MFK"]').getAttribute('aria-checked') };
   for (let i = 0; i < 3; i++) { D.querySelector('#next-button').click(); await sleep(1500); }
   D.querySelector('tp-yt-paper-radio-button[name="PRIVATE"]').click(); await sleep(500);
   checks.private = D.querySelector('tp-yt-paper-radio-button[name="PRIVATE"]').getAttribute('aria-checked');

@@ -81,6 +81,11 @@ export function finalGuard(videoId) {
     const c = ctx(film); if (r.v?.id === videoId && skipV(c)) return `「${film}」 ${videoId}: 세로 긴 영상은 공개·예약 안 함 — publish_plan.portrait_long "${c.review?.publish_plan?.portrait_long || '(형식 long: 긴 세로판 안 올림)'}" (rule portrait-long-ask)`;
     const why = finalWhy(c); return why.length ? `「${film}」 ${videoId}: 공개·예약 안 함 — ${why.join(' / ')}` : null; }
   return null; }
+// by film name (film-schedule names the film; a fresh upload is not in uploaded.json yet, so finalGuard(id) cannot see it)
+export function finalFilmGuard(film, key = '') {
+  if (!existsSync(join(FILMS, film, 'review.json'))) return null; const c = ctx(film);
+  if (key === 'v' && skipV(c)) return `「${film}」 v: 세로 긴 영상은 공개·예약 안 함 (rule portrait-long-ask)`;
+  const why = finalWhy(c); return why.length ? `「${film}」: 공개·예약 안 함 — ${why.join(' / ')}` : null; }
 export function portraitLongWhy(c) { const pp = c.review?.publish_plan || {};
   if (!isPortraitLong(c) || (!pp.ab && c.up?.h)) return [];
   if (!pp.portrait_long && FMT(c).main === 'h') return [];   // the long format already says: no long portrait (only scene Shorts)

@@ -18,8 +18,9 @@ const name = (Y.h.title.split(' — ').pop() || '').trim();   // 「하나님 �
 const order = [...R.clips].sort((a, b) => a.from - b.from), tot = order.length;
 const OUT = join(M, 'out', 'insta', `reels-${film}`); mkdirSync(OUT, { recursive: true });
 const tags = k => (Y['clip-' + k].description.match(/#[^\s#]+/g) || []).filter(t => t !== '#shorts');
-// "프로필 링크" only once the Instagram bio really carries the film (--bio-has-film): today the bio is the site (tools/ANALYTICS-SETUP.md C),
-// and a caption sending people to a link that is not the film is worse than no link.
+// "프로필 링크" only once the Instagram bio really carries the film (--bio-has-film). Bio on 2026-12-16 (tools/ANALYTICS-SETUP.md C):
+// 1 "유튜브 · 영상으로 보기" = the channel, 2 "글로 읽는 성경 이야기" = the site — so "유튜브 채널에서" matches link 1; a film link can only
+// be added in the Instagram mobile app (the web says "링크 수정은 모바일에서만 가능합니다").
 // one verse: "📖 마가복음 1:15 개역개정으로 바로 읽기 👉 url"; "A → B": a line per reference, each its own link
 const READ = ref => { const L = ref ? bibleLines(ref) : []; if (!L.length) return '';
   return L.length === 1 ? `📖 ${L[0].ref} 개역개정으로 바로 읽기 👉 ${L[0].url}\n` : `📖 개역개정으로 바로 읽기\n${L.map(l => `${l.ref} 👉 ${l.url}`).join('\n')}\n`; };

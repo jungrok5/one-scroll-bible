@@ -22,3 +22,8 @@ negative에 「polished, clean studio, crowd, audience, applause, cheering, live
   처음부터 빠르게 원하면 첫 커버(원곡 원본) style에 bpm을 적는 것보다, 원곡이 70이면 커버도 대개 66–70으로 나온다는 걸 알고 고른다.
 - 원곡을 원본으로 「빠른 16분 스트로크」를 주문하면 길이가 조금 짧아진다(「빈손」 203 → 188·190 s, 약 70–72 bpm) — 박 수는 원곡을 따르고, 빨라 보이게 하는 건 치는 방식뿐. 한 곡엔 주문 안 한 피아노·드럼이 끼었다 — 듣기(audio-listen)로 악기부터 확인한다.
 - Suno 듣기는 「빈손」 가수를 여성으로 듣는 일이 잦다(관리자: 남자) — 성별은 사람 귀로.
+
+## 빠르기만 바꾸기 (커버로 안 될 때)
+`node motion/films/song/tempo.mjs <film> audio/<받은 곡>.wav <원래 bpm> <목표 bpm>…` — 음높이·목소리 결은 그대로, 길이만 줄인다(ffmpeg rubberband, 포먼트 보존).
+받기는 공식 다운로드(크레딧 1, 관리자 OK 뒤)만. 2026-12-16 「빈손」 G-1 66.4 → 70·72·74 bpm 세 판을 만들어 귀로 고르게 했다(잰 박자 69.8·71.8·73.8, 조 그대로).
+±15 % 넘게 바꾸지 말 것. 고른 판은 theme-song.json guitar.tempo_stretch.pick.

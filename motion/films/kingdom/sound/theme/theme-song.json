@@ -481,7 +481,39 @@
      "audio/guitar-vocal-GF-2.wav (git 밖)",
      "audio/guitar-vocal-GF-2.mp3"
     ]
+   },
+   {
+    "label": "G-1",
+    "id": "67859b75-f4c2-43e1-863b-b9367daf3735",
+    "format": "wav",
+    "at": "2026-12-16",
+    "said": "관리자: 파일 받아서 템포 빠르게 만들어줘 (다운로드 크레딧 1)",
+    "files": [
+     "audio/guitar-vocal-G-1.wav (git 밖)",
+     "audio/guitar-vocal-G-1.mp3"
+    ]
    }
-  ]
+  ],
+  "tempo_stretch": {
+   "src": "G-1",
+   "from_bpm": 66.4,
+   "tool": "song/tempo.mjs (ffmpeg rubberband, 포먼트 보존)",
+   "versions": [
+    {
+     "bpm": 70,
+     "file": "audio/guitar-vocal-G-1-70bpm.mp3"
+    },
+    {
+     "bpm": 72,
+     "file": "audio/guitar-vocal-G-1-72bpm.mp3"
+    },
+    {
+     "bpm": 74,
+     "file": "audio/guitar-vocal-G-1-74bpm.mp3"
+    }
+   ],
+   "measured": "박자 69.8·71.8·73.8, 조 그대로, 목소리 중앙음 47.09→46.99 (0.1반음 — 같음)",
+   "pick": null
+  }
  }
 }

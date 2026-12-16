@@ -62,7 +62,8 @@
  "loop": {
   "name": "L-boat-1h",
   "from": "A-boat",
-  "badge": "1시간 반복 듣기"
+  "badge": "1시간 반복 듣기",
+  "note": true
  },
  "v": [
   {

@@ -8,7 +8,7 @@
   <identification>
     <creator type="composer">작사 한눈에 보는 성경 이야기 · 곡 Suno(AI)</creator>
     <encoding>
-      <encoding-date>2026-12-15</encoding-date>
+      <encoding-date>2026-12-16</encoding-date>
       <software>music21 v.8.3.0</software>
     </encoding>
   </identification>
@@ -19,12 +19,12 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P93ce7798c55b841e3287b92eab62066e">
+    <score-part id="Pe76a88fd7fa0f4111ab6401b74b1e195">
       <part-name />
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P93ce7798c55b841e3287b92eab62066e">
+  <part id="Pe76a88fd7fa0f4111ab6401b74b1e195">
     <!--========================= Measure 1 ==========================-->
     <measure number="1">
       <attributes>
@@ -748,13 +748,11 @@
       </note>
       <note>
         <pitch>
-          <step>C</step>
-          <alter>0</alter>
-          <octave>3</octave>
+          <step>B</step>
+          <octave>2</octave>
         </pitch>
         <duration>5040</duration>
         <type>eighth</type>
-        <accidental>natural</accidental>
         <stem>up</stem>
         <beam number="1">continue</beam>
         <lyric name="1" number="1">
@@ -918,7 +916,6 @@
         </pitch>
         <duration>5040</duration>
         <type>eighth</type>
-        <accidental>sharp</accidental>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <lyric name="1" number="1">
@@ -2333,7 +2330,7 @@
       </note>
       <note>
         <pitch>
-          <step>C</step>
+          <step>D</step>
           <alter>1</alter>
           <octave>3</octave>
         </pitch>

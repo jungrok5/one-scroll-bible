@@ -194,7 +194,7 @@ for x in notes:
     x['pos'] = k
     if k in FIX:
         if FIX[k] == 'drop': x['drop'] = True
-        else: x.update(FIX[k])
+        else: x.update({kk: vv for kk, vv in FIX[k].items() if kk != 'why'})
 notes = [x for x in notes if not x.get('drop')]
 
 # 코드 — 반 마디(2박)마다 MR chroma를 3화음 틀에 맞춘다, 조성 안의 화음을 조금 더 믿는다

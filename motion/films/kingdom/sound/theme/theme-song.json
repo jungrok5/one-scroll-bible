@@ -405,8 +405,8 @@
    }
   },
   "pick": {
-   "vocal": "G-1",
-   "said": "관리자 2026-12-16: 제일 처음 기타 노래 부르는 게 젤 좋다. 템포 좀 빠르게"
+   "vocal": "GF-1 · GF-2",
+   "said": "관리자 2026-12-16: 둘 다 좋네 (G-1 다음, 원곡에서 빠른 스트로크로 다시 뽑은 판)"
   },
   "tempo_try": {
    "_about": "관리자 2026-12-16 「템포만 하자」 — G-1을 원본으로 커버, style 76 bpm·audio_influence 0.6. 결과: 빠르기 그대로(66.4·66.3 bpm, audio-analysis) — 커버는 원본 박자를 따른다, style의 bpm은 무시됨",
@@ -465,6 +465,19 @@
      }
     ]
    }
-  }
+  },
+  "downloads": [
+   {
+    "label": "GF-2",
+    "id": "d12a906a-848e-403c-be76-2bb7df2dcb77",
+    "format": "wav",
+    "at": "2026-12-16",
+    "said": "관리자: 그래 (악보 교차 확인용 다운로드 크레딧 1)",
+    "files": [
+     "audio/guitar-vocal-GF-2.wav (git 밖)",
+     "audio/guitar-vocal-GF-2.mp3"
+    ]
+   }
+  ]
  }
 }

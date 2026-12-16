@@ -70,3 +70,4 @@ token*.json
 motion/films/*/sound/*/score/analysis.npz
 motion/films/*/sound/*/score/check.mp3
 motion/films/*/sound/*/score/*-p1.png
+motion/films/*/sound/*/audio/*.wav

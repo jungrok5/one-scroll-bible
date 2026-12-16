@@ -2,6 +2,7 @@
 처음 한 번 `make.mjs setup` → motion/out/score-tools/(파이썬 venv: librosa·music21·soundfile·pymupdf + npm verovio).
 make.mjs = analyze(목소리·반주가 바뀌었을 때만) → transcribe --check → render(멜로디·코드 PDF) → chords(기타 코드 PDF, 카포 자동) → **check.py**
 (악보↔바닥 글 틈 ≥ 8pt, 글자 겹침, Type3 글꼴 — 하나라도 있으면 멈춤; 관리자 2026-12-15 「겹치네」「글자깨진것」).
+교차 확인: `crosscheck.py` — 같은 노래의 다른 판으로 음·코드를 마디별 비교(tasks/score.md 9).
 조·bpm·구간·트랙 이름은 곡마다 theme-song.json·audio/에서 읽는다(「빈손」에 묶인 값 없음).
 
 # 주제곡 악보 — 교회·사람들이 연주할 수 있게 (2026-12-15)

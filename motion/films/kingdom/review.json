@@ -5087,6 +5087,15 @@
    "round": 9,
    "applied": "「kingdom」 국제판 해설은 영어만(약 11,000크레딧, 1테이크·나쁜 줄만 다시). es·pt-BR 해설 트랙은 만들지 않고 자막(27개)만. targets intl.voice_langs를 앞으로도 바꿀지는 관리자에게 물음",
    "applied_at": "2026-12-17 00:21 KST"
+  },
+  {
+   "at": "2026-12-17 08:09 KST",
+   "who": "관리자",
+   "said": "응 영어만 나머지는 요청있울때 / 디스크지우는건 영상끝나면하고 도구는 수정하자 진짜 임시랑 불필요하고 끝나면 삭제되도록",
+   "status": "applied",
+   "round": 9,
+   "applied": "해설 영어만을 정책으로: targets intl.voice_langs=[en](+_voice_langs_source), rules two-masters, README §4 표, LANGUAGES.md(새 영상 정책·해설 트랙 표·세 영상 문단), tasks/intl.md. 디스크: 7a7b3a4e scratchpad(16G)는 13단계 뒤 지움(디스크 정리 세션에 전달). 도구: sfx-try·sound-scene·stills-sheet 임시 폴더 자동 삭제(9bad6055 cherry-pick), 나머지 도구 점검은 디스크 정리 세션에 요청",
+   "applied_at": "2026-12-17 08:09 KST"
   }
  ],
  "process_changes": [

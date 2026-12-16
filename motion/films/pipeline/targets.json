@@ -134,10 +134,9 @@
  "intl": {
   "_source": "README 4절 — 해설 트랙은 반응이 확인된 언어부터(ANALYTICS: 국제 채널 스페인어 쇼츠 · 한국어 채널 포르투갈어 쇼츠 868회), 2026-11-01",
   "voice_langs": [
-   "en",
-   "es",
-   "pt-BR"
+   "en"
   ],
+  "_voice_langs_source": "2026-12-17 「kingdom」 관리자 \"응 영어만 나머지는 요청있을때\" — 새 영상의 해설은 영어만. 다른 언어 해설은 관리자가 요청할 때만(그때 intl.voices의 목소리를 씀). 그 전: en·es·pt-BR(2026-11-01).",
   "voices": {
    "ko": "HYALOqtTLlRjxo4uBKeg",
    "en": "wfDOIda26ysF4KJAAUlG",

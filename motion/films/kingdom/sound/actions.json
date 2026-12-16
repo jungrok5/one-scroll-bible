@@ -1,10 +1,11 @@
 {
  "film": "kingdom",
  "dur": 1246.9,
+ "sync": "f8bd16a625aa24ab",
  "ori": "h",
  "read": "page",
- "made": "2026-12-14T14:11",
- "cover": 0.56,
+ "made": "2026-12-16T04:34",
+ "cover": 0.55,
  "cover_of": "must",
  "need": 557,
  "need_kinds": [
@@ -286,6 +287,7 @@
   "motion/films/kingdom/jericho3d.js",
   "motion/films/kingdom/jerusalem-weep3d.js",
   "motion/films/kingdom/kit-charcoal.js",
+  "motion/films/kingdom/kit-codex.js",
   "motion/films/kingdom/kit-fresco.js",
   "motion/films/kingdom/kit-illuminated.js",
   "motion/films/kingdom/kit-lamplit.js",
@@ -1432,7 +1434,7 @@
    "t": 105.2,
    "len": 8.05,
    "kind": "sub",
-   "what": "sub N106 «그런데 베드로는 고기에는 눈길도 주지 않고, 그분의»",
+   "what": "sub N106 «베드로는 그 고기 앞에서 놀라, 그분의 무릎 아래 »",
    "src": "text",
    "covered": true,
    "sfx": [
@@ -1454,31 +1456,27 @@
    "part": 1
   },
   {
-   "t": 108.75,
+   "t": 107.51,
    "len": 1.3,
    "kind": "act",
    "what": "LAKE1 lake-peter3d-b: Peter drops to his knees on the deck before the seated man (knees on wooden boards, robe)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X012"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
-   "priority": "must",
+   "priority": "nice",
    "part": 1
   },
   {
-   "t": 109.55,
+   "t": 108.31,
    "len": 1.5,
    "kind": "act",
    "what": "LAKE1 lake-peter3d-b: he bows forward low to the deck (robe rustle, a breath)",
    "src": "module",
-   "covered": true,
-   "sfx": [
-    "X012"
-   ],
+   "covered": false,
+   "sfx": [],
    "as": "spot",
-   "priority": "nice",
+   "priority": "must",
    "part": 1
   },
   {
@@ -7124,7 +7122,7 @@
    "t": 528.67,
    "len": 5.25,
    "kind": "sub",
-   "what": "sub K03 «손가락질받던 사람이, 왕을 집에 모시고 한 식탁에 »",
+   "what": "sub K03 «손가락질받던 사람이, 왕을 자기 집에 모셨습니다.»",
    "src": "text",
    "covered": false,
    "sfx": [],
@@ -15305,7 +15303,7 @@
    "t": 1224.1,
    "len": 24.8,
    "kind": "end",
-   "what": "end E1 «영상 속 주요 말씀 · 마가복음 1장 · 마태복음 »",
+   "what": "end E1 «영상 속 주요 말씀 · 마가복음 1장 · 누가복음 »",
    "src": "text",
    "covered": false,
    "sfx": [],

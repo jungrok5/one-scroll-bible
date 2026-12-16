@@ -74,7 +74,9 @@ if (cmd === 'status') {
   const f = F(s); console.log(`${s.n}. ${s.name}: ${f.length ? '✗' : '✓'}`); for (const x of f) console.log('  - ' + x);
 } else if (cmd === 'approve') { const s = st(stage), said = rest.join(' ');
   if (!said) { console.error('관리자가 한 말을 그대로'); process.exit(1); }
-  C.S.approvals = { ...(C.S.approvals || {}), [s.id]: { said, at: now() } };
+  // an earlier OK for the same stage is kept in .prev — a later approval (e.g. a guitar version's upload) must not erase it (2026-12-17)
+  const old = C.S.approvals?.[s.id];
+  C.S.approvals = { ...(C.S.approvals || {}), [s.id]: { said, at: now(), ...(old ? { prev: [...(old.prev || []), { said: old.said, at: old.at }] } : {}) } };
   W(C.path('song.json'), C.S); console.log(`${s.id} 승인 기록: ${said}`);
 } else if (cmd === 'feedback') { const who = stage, said = rest.join(' ');
   if (!who || !said) { console.error('song.mjs feedback <film> "<누가>" "<한 말>"'); process.exit(1); }

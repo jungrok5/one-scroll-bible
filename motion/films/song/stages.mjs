@@ -5,7 +5,7 @@
 import { existsSync, statSync, readdirSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { OUT, J, MOTION, isSundayKST } from './lib.mjs';
+import { OUT, J, MOTION, ROOT, isSundayKST } from './lib.mjs';
 import { parseDrafts, hashOf } from './lyric-stats.mjs';
 
 const mt = f => existsSync(f) ? statSync(f).mtimeMs : 0;
@@ -13,7 +13,9 @@ const dur = f => +spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=
 const LANGS = () => J(join(MOTION, 'films/pipeline/targets.json')).captions.langs;
 const vids = C => ['single', 'loop60', ...Object.keys(C.edit?.shorts || {}).map(n => 'short-' + n)];
 const rec = (C, k) => C.up.find(u => u.key === k);
+// vfull = 전곡 세로 3분 안(인스타 릴스·스레드 — 관리자 2026-12-17), -1440 = 유튜브에 올릴 1440p 사본(본편 규칙 upload-1440, 관리자 2026-12-17 「본편은 1440P로」)
 const files = C => ({ single: join(OUT, `${C.S.work}.mp4`), loop60: join(OUT, `${C.S.work}-${C.S.loop_minutes || 60}min.mp4`),
+  vfull: join(OUT, `${C.S.work}-vfull.mp4`), 'single-1440': join(OUT, `${C.S.work}-1440.mp4`), 'vfull-1440': join(OUT, `${C.S.work}-vfull-1440.mp4`),
   ...Object.fromEntries(Object.keys(C.edit?.shorts || {}).map(n => ['short-' + n, join(OUT, `${C.S.work}-short-${n}.mp4`)])) });
 
 const M = C => J(C.path('make.json')) || {};
@@ -94,6 +96,8 @@ export const GATES = {
       if (mt(p) < src && !rec(C, k)?.id) f.push(`${k}: 편집표·가사보다 오래됨 — 다시 만들기`); }
     if (existsSync(F.single) && Math.abs(dur(F.single) - C.edit.duration) > .2) f.push(`single 길이 ${dur(F.single)} ≠ ${C.edit.duration}`);
     if (existsSync(F.loop60) && dur(F.loop60) < (C.S.loop_minutes || 60) * 60) f.push('loop가 정한 분보다 짧다');
+    if (existsSync(F.vfull) && dur(F.vfull) > 180) f.push(`vfull ${dur(F.vfull).toFixed(1)} s > 180 — 릴스 추천은 3분 이하만`);
+    for (const k of ['single', 'vfull']) if (existsSync(F[k]) && existsSync(F[k + '-1440']) && mt(F[k + '-1440']) < mt(F[k])) f.push(`${k}-1440이 ${k}보다 오래됨 — upload-copy.mjs 다시`);
     return f; },
   thumbs: C => { const T = J(C.path('thumbs.json')); if (!T) return ['thumbs.json 없음'];
     const need = [...(T.h || []).map(x => x.name), T.loop?.name, ...(T.v || []).map(x => x.name)].filter(Boolean);
@@ -150,7 +154,11 @@ export const GATES = {
     if (!g) return ['theme-song.json guitar 없음 — song.mjs task {film} guitar (Suno 커버 노래·연주곡 각 2곡)'];
     for (const k of ['vocal', 'instrumental']) if (!g[k]?.clips?.length) f.push(`guitar.${k} 시안 없음`);
     if (!g.pick) f.push('guitar.pick 없음 — 관리자가 듣고 고른 것 {vocal: 라벨, instrumental: 라벨, said}');
-    else for (const k of ['vocal', 'instrumental']) if (g.pick[k] && !existsSync(C.path(`audio/guitar-${k}.mp3`)) && !existsSync(C.path(`audio/guitar-${k}.wav`))) f.push(`audio/guitar-${k}.mp3 없음 — 고른 곡 공식 다운로드(관리자 OK)`);
+    // 노래 영상(관리자 2026-12-16 「영상으로 만들어서 빈손 기타 버전으로 등록하자」): 고른 판(빠르기 바꿨으면 tempo_stretch.pick) → versions/guitar → 가로·세로·1440 사본
+    const V = J(C.path('versions/guitar/version.json'));
+    if (g.pick && !V) f.push('versions/guitar 없음 — song/version.mjs {film} guitar <음원> <정렬> <배율> "… · 기타 버전" (tasks/guitar.md)');
+    if (V) { if (!existsSync(join(ROOT, V.audio))) f.push(`기타판 음원 ${V.audio} 없음 — 고른 곡 공식 다운로드(관리자 OK)`);
+      for (const x of ['', '-vfull', '-1440', '-vfull-1440']) if (!existsSync(join(OUT, `${C.S.work}-guitar${x}.mp4`))) f.push(`${C.S.work}-guitar${x}.mp4 없음 — build.mjs {film}@guitar single·vfull, upload-copy.mjs`); }
     return f; },
 };
 
@@ -164,7 +172,7 @@ export const STAGES = [
   { id: 'lyrics', n: 7, name: '가사 시각·줄 id', run: [['node', 'motion/films/song/lyrics.mjs', '{film}']] },
   { id: 'edit', n: 8, name: '장면 편집표·쇼츠 고르기', approve: null },
   { id: 'render', n: 9, name: '글자 없는 화면(가로·세로)', run: [['node', 'motion/films/song/render.mjs', '{film}', 'h'], ['node', 'motion/films/song/render.mjs', '{film}', 'v']] },
-  { id: 'build', n: 10, name: '한 번·1시간·쇼츠 만들기', run: [['node', 'motion/films/song/build.mjs', '{film}', 'single'], ['node', 'motion/films/song/build.mjs', '{film}', 'loop'], ['node', 'motion/films/song/build.mjs', '{film}', 'shorts']] },
+  { id: 'build', n: 10, name: '한 번·1시간·쇼츠·전곡 세로 만들기 + 유튜브 1440p 사본', run: [['node', 'motion/films/song/build.mjs', '{film}', 'single'], ['node', 'motion/films/song/build.mjs', '{film}', 'loop'], ['node', 'motion/films/song/build.mjs', '{film}', 'shorts'], ['node', 'motion/films/song/build.mjs', '{film}', 'vfull'], ['node', 'motion/films/song/build.mjs', '{film}', 'upload-copy']] },
   { id: 'thumbs', n: 11, name: '썸네일·세로 표지', run: [['py', 'motion/films/song/thumbs.py', '{film}']] },
   { id: 'sheet', n: 12, name: '올릴 글(서로 가리키는 링크)', run: [['node', 'motion/films/song/sheet.mjs', '{film}']] },
   { id: 'upload', n: 13, name: '비공개 올리기(AI 표시) → 일부 공개로 관리자 확인', approve: '관리자가 일부 공개로 보고 OK' },

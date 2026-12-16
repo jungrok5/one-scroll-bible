@@ -3,6 +3,10 @@
 //   node motion/films/song/build.mjs <film> loop [분]       → motion/out/<work>-<분>min.mp4 (한 번짜리를 CRF 24로 다시 인코딩해 이음, 곡 수 = ceil)
 //   node motion/films/song/build.mjs <film> short <이름>    → motion/out/<work>-short-<이름>.mp4 (세로 1080×1920, mv-edit.json shorts[이름])
 //   node motion/films/song/build.mjs <film> shorts          → shorts 모두
+//   node motion/films/song/build.mjs <film> vfull [초]      → motion/out/<work>-vfull.mp4 (세로 전곡, 기본 179.5 s 안 — 인스타 릴스·스레드)
+//   node motion/films/song/build.mjs <film> upload-copy     → <work>-1440.mp4 · <work>-vfull-1440.mp4 (유튜브용)
+//   <film> 자리에 <곡>@<판>(예: kingdom@guitar)이면 같은 곡의 다른 판 — song/version.mjs가 만든 versions/<판>/ 편집표·가사 시각, 파일은 <work>-<판>…
+// 가사: 본편 내레이션 크기, 노래방식 두 줄(위·아래 자리, 다음 줄은 제자리에서 흐리게 → 부를 때 밝게) — slots()·lyricLine() 주석
 // 화면 재료: motion/out/<work>/<h|v>-rNN.mp4 (song/render.mjs). 가사 = 본편 자막 모양(Noto Serif KR 600, #f3ece0, 그림자) — libass는 가변 글꼴을
 // ExtraLight로 읽으므로 굵기 600으로 고정한 사본(motion/out/fonts/BinsonSerif-600.ttf, fontTools instancer)을 쓴다.
 // 쇼츠: shots 표에서 [a, b]에 걸친 장면들(이어지는 본편 시각은 한 덩어리로, 끝 조각이 1.5초 안 되면 앞 장면을 늘려서), 가사는 가운데 아래 +
@@ -29,21 +33,36 @@ if (!existsSync(FONT)) {
   spawnSync('py', ['-c', PY, join(OUT, 'fonts/NotoSerifKR.ttf'), FONT]);
 }
 const fontReady = () => { rmSync(join(WK, 'NotoSerifKR.ttf'), { force: true }); copyFileSync(FONT, join(WK, 'BinsonSerif-600.ttf')); };
-// 가사 크기: 본편 글자 배율과 같게(「kingdom」 #255 — 가로 ×1.15 · 세로 ×1.10, 관리자 2026-12-15 「주제곡 영상 가사 텍스트도 키워 줘」).
-// 기준(×1)은 「빈손」 첫 판: 가로 58 · 세로 80. song.json mv.lyric_scale {h, v}로 바꾼다.
-const LS = { h: 1.15, v: 1.10, ...(C.S.mv?.lyric_scale || {}) }, LH = Math.round(58 * LS.h), LV = Math.round(80 * LS.v);
+// 가사 크기 = 본편 내레이션 글자와 같게: 가로 56 px × 1.15 · 세로 62 px × 1.10 (lib-film.js F.sz · film.html Film.TS, 「kingdom」 #255).
+// libass는 글꼴을 (winAscent+winDescent)/em 배(BinsonSerif 1.437)만큼 작게 그리므로 ASS 크기 = em × K — 이걸 빠뜨려 첫 판들이 본편의 0.7배였다
+// (관리자 2026-12-17 「가사 폰트 크기 너무 작은 거 아니야?」). song.json mv.lyric_scale {h, v}로 배율을 바꾼다.
+const K = 1.437, LS = { h: 1.15, v: 1.10, ...(C.S.mv?.lyric_scale || {}) }, EH = 56 * LS.h, EV = 62 * LS.v, LH = Math.round(EH * K), LV = Math.round(EV * K);
+const MAXH = 1920 * .84, MAXV = 1080 * .88;   // 본편 글줄 폭(Film.WH · Film.WV)
 // 줄이 화면 폭(여백 뺀)보다 길면 가운데 가까운 띄어쓰기에서 두 줄로 — 한글 한 자 ≈ 0.95em, 그 밖 ≈ 0.55em, 띄어쓰기 ≈ 0.3em
 const width = (txt, px) => [...txt].reduce((w, c) => w + px * (c === ' ' ? .3 : /[\u3131-\uD79D]/.test(c) ? .95 : .55), 0);
 const fit = (txt, px, maxW) => { if (width(txt, px) <= maxW) return txt;
   const sp = [...txt.matchAll(/ /g)].map(m => m.index); if (!sp.length) return txt;
   const mid = txt.length / 2, k = sp.reduce((p, q) => Math.abs(q - mid) < Math.abs(p - mid) ? q : p); return txt.slice(0, k) + '\\N' + txt.slice(k + 1); };
-// 미리 보기: 줄은 한 박 먼저 나타나는데(lyrics.mjs), 앞 줄을 아직 부르고 있으면 그동안은 아래에 작고 흐리게 — 앞 줄이 끝나면 제자리로
+// 줄이 밝게 있는 때 [ma, mb]: 한 박 먼저(lyrics.mjs a) 밝아지되 앞 줄을 아직 부르면 그 끝까지 기다린다(이 줄 첫 음보다 늦지 않게)
 const cues = L => { const out = []; let prevE = -1, prevMainA = -1;
   L.forEach((l, i) => { const s = l.s ?? l.a + .3, e = l.e ?? Math.max(s + .5, l.b - 1.4), nx = L[i + 1];
     const ma = Math.max(l.a, Math.min(prevE + .12, s - .15)), nextMa = nx ? Math.max(nx.a, Math.min(e + .12, (nx.s ?? nx.a + .3) - .15)) : null;   // 앞 줄 끝을 기다리되 이 줄 첫 음보다 늦지 않게
     const mb = nx && (nx.s ?? nx.a + .3) - e <= 2.5 ? Math.max(nextMa, ma + .3) : Math.max(l.b, ma + .3);
     out.push({ text: l.text, ma, mb, pa: ma - l.a > .15 ? l.a : null }); prevE = e; });
   return out; };
+// 노래방식 두 줄 (관리자 2026-12-17 「다음 가사 나오는 게 이상하네」 — 아래에 잠깐 흐리게 떴다가 위로 뛰어오르던 첫 방식을 바꿈):
+// 줄은 위·아래 자리를 번갈아 쓰고 움직이지 않는다. 부르기 전엔 제자리에서 흐리게(= 다음 가사), 부를 차례(ma, 한 박 먼저)에 밝아지고,
+// 다 부르면 사라져 그 자리를 다다음 줄이 받는다. 앞 줄이 사라지고 1.5 s 넘게 비면(간주) 위 자리부터 다시, 첫 줄은 1.2 s 먼저 흐리게.
+const slots = L => { const Q = cues(L), out = []; let k = 0, at = 0;
+  Q.forEach((c, i) => { const p = Q[i - 1];
+    if (!i || c.ma - p.mb > 1.5) { k = 0; at = Math.max(p ? p.mb + .2 : 0, c.ma - 1.2); } else k++;
+    out.push({ ...c, slot: k % 2, show: Math.min(k < 2 ? at : Math.max(Q[i - 2].mb, at), c.ma) }); });
+  return out; };
+// 한 줄 → ASS 대사 (흐림 → 밝음은 \t로 제자리에서)
+const DIM = '&H9A&';
+const lyricLine = (c, x, y, em, maxW, off = 0) => { const d = Math.round((c.ma - c.show) * 1000), txt = fit(c.text, em, maxW);
+  if (txt.includes('\\N')) console.warn(`! 두 줄로 접힘: ${c.text}`);
+  return `Dialogue: 0,${t(c.show - off)},${t(c.mb - off)},Lyric,,0,0,0,,{\\an2\\pos(${x},${Math.round(y)})\\fad(300,350)\\blur6${d > 40 ? `\\alpha${DIM}\\t(${d},${d + 220},\\alpha&H00&)` : ''}}${txt}`; };
 const STYLES = ['Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding'];
 const assHead = (w, h, styles) => ['[Script Info]', 'ScriptType: v4.00+', `PlayResX: ${w}`, `PlayResY: ${h}`, 'WrapStyle: 2', '', '[V4+ Styles]', ...STYLES, ...styles, '', '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text'];
 const writeAss = (name, lines) => writeFileSync(join(WK, name), '﻿' + lines.join('\r\n') + '\r\n');
@@ -77,13 +96,11 @@ if (what === 'single') {
   const segs = E.shots.map(([s0, s1, src]) => ({ s0, s1, src }));
   const [inputs, parts, last] = chain(segs, 'h');
   const ass = assHead(1920, 1080, [
-    `Style: Lyric,Binson Serif,${LH},&H00E0ECF3,&H00E0ECF3,&H50000000,&H00000000,0,0,0,0,100,100,1,0,1,3.4,0,2,80,80,${Math.round(LH * 1.9)},1`,
-    `Style: Next,Binson Serif,${Math.round(LH * .78)},&H60E0ECF3,&H60E0ECF3,&H70000000,&H00000000,0,0,0,0,100,100,1,0,1,2.6,0,2,80,80,${Math.round(LH * .7)},1`,
+    `Style: Lyric,Binson Serif,${LH},&H00E0ECF3,&H00E0ECF3,&H50000000,&H00000000,0,0,0,0,100,100,1,0,1,3.6,0,2,80,80,0,1`,
     'Style: Title,Binson Serif,140,&H00E0ECF3,&H00E0ECF3,&H60000000,&H00000000,0,0,0,0,100,100,14,0,1,3,0,5,80,80,0,1',
     'Style: Sub,Binson Serif,46,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.4,0,5,80,80,0,1']);
-  for (const c of cues(LY)) {
-    if (c.pa != null) ass.push(`Dialogue: 0,${t(c.pa)},${t(c.ma)},Next,,0,0,0,,{\\fad(300,120)\\blur5}${fit(c.text, LH * .78, 1760)}`);
-    ass.push(`Dialogue: 0,${t(c.ma)},${t(c.mb)},Lyric,,0,0,0,,{\\fad(${c.pa != null ? 120 : 350},350)\\blur7}${fit(c.text, LH, 1760)}`); }
+  const yb = 1080 - 56, yt = yb - EH * 1.62;   // 아래 자리 = 화면 아래에서 56 px, 위 자리 = 그 위 한 줄(본편 줄 간격 ≈ 1.6)
+  for (const c of slots(LY)) ass.push(lyricLine(c, 960, c.slot ? yb : yt, EH, MAXH));
   for (const c of [E.title, E.end]) { const y = c.y || 500;
     ass.push(`Dialogue: 1,${t(c.a)},${t(c.b)},Title,,0,0,0,,{\\fad(1200,1200)\\blur6\\pos(960,${y})}${c.main}`);
     ass.push(`Dialogue: 1,${t(c.a + .6)},${t(c.b)},Sub,,0,0,0,,{\\fad(1200,1200)\\blur5\\pos(960,${y + 112})}${c.sub}`); }
@@ -102,28 +119,49 @@ if (what === 'single') {
   console.log(`→ ${out} (${n}곡, ${(n * E.duration / 60).toFixed(1)}분)`);
 } else if (what === 'short' || what === 'shorts') {
   const names = what === 'shorts' ? Object.keys(E.shorts || {}) : [arg];
-  for (const name of names) {
-    const S = E.shorts?.[name]; if (!S) { console.error(`mv-edit.json shorts.${name} 없음`); process.exit(1); }
-    fontReady();
-    const len = S.b - S.a, out = join(OUT, `${C.S.work}-short-${name}.mp4`), ly = S.lyric_y || 1430, segs = segments(S.a, S.b);
-    const [inputs, parts, last] = chain(segs, 'v');
-    const ass = assHead(1080, 1920, [
-      `Style: Lyric,Binson Serif,${LV},&H00E0ECF3,&H00E0ECF3,&H28000000,&H70000000,0,0,0,0,100,100,1,0,1,5,2,5,60,60,0,1`,
-      `Style: Next,Binson Serif,${Math.round(LV * .78)},&H60E0ECF3,&H60E0ECF3,&H40000000,&H70000000,0,0,0,0,100,100,1,0,1,4,2,5,60,60,0,1`,
-      'Style: Tag,Binson Serif,50,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.6,0,5,60,60,0,1']);
-    for (const c of cues(LY)) { if (c.ma < S.a - .05 || c.ma >= S.b) continue;
-      const two = fit(c.text, LV, 940).includes('\\N'), y = two ? ly - LV * .55 : ly;
-      if (c.pa != null && c.pa >= S.a) ass.push(`Dialogue: 0,${t(c.pa - S.a)},${t(c.ma - S.a)},Next,,0,0,0,,{\\fad(300,120)\\blur5\\pos(540,${Math.round(ly + LV * 1.35)})}${fit(c.text, LV * .78, 940)}`);
-      ass.push(`Dialogue: 0,${t(c.ma - S.a)},${t(Math.min(c.mb, S.b) - S.a)},Lyric,,0,0,0,,{\\fad(${c.pa != null ? 120 : 350},350)\\blur7\\pos(540,${Math.round(y)})}${fit(c.text, LV, 940)}`); }
-    ass.push(`Dialogue: 1,${t(.3)},${t(len)},Tag,,0,0,0,,{\\fad(900,900)\\blur5\\pos(540,${S.tag_y || 250})}${S.label || E.shorts_label}`);
-    writeAss('short.ass', ass);
-    const SHADE = ['import sys', 'from PIL import Image', 'y0 = int(sys.argv[2]); im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); px = im.load()',
-      'for y in range(1920):', '    d = abs(y - y0) / 260; a = int(115 * max(0, 1 - d * d))', '    for x in range(1080): px[x, y] = (0, 0, 0, a)', 'im.save(sys.argv[1])'].join('\n');
-    spawnSync('py', ['-c', SHADE, join(WK, 'short-shade.png'), String(ly)]);
-    const ai = segs.length, si = segs.length + 1;
-    parts.push(`[${last}]setsar=1[b];[b][${si}:v]overlay=0:0,format=yuv420p,subtitles=short.ass:fontsdir=.,fade=t=in:st=0:d=0.5,fade=t=out:st=${(len - 1.5).toFixed(2)}:d=1.5[v]`,
-      `[${ai}:a]afade=t=in:st=0:d=0.6,afade=t=out:st=${(len - 2).toFixed(2)}:d=2[a]`);
-    ff([...inputs, '-ss', String(S.a), '-t', len.toFixed(3), '-i', AUDIO, '-i', 'short-shade.png', '-filter_complex', parts.join(';'), '-map', '[v]', '-map', '[a]', '-t', len.toFixed(3), ...ENC, out]);
-    console.log(`→ ${out} (${len.toFixed(1)}초, 장면 ${segs.length}개)`);
-  }
-} else { console.error('single | loop [분] | short <이름> | shorts'); process.exit(1); }
+  for (const name of names) { const S = E.shorts?.[name]; if (!S) { console.error(`mv-edit.json shorts.${name} 없음`); process.exit(1); }
+    portrait(S, join(OUT, `${C.S.work}-short-${name}.mp4`)); }
+} else if (what === 'vfull') {
+  // 전곡 세로 (인스타 릴스·스레드·유튜브 쇼츠 — 관리자 2026-12-17 「세로로도 만들고 인스타랑 스레드에도… 최대한 시간 다 써서 다 들어가게」):
+  // 릴스는 3분 이하만 팔로워 밖으로 추천된다(스레드 5분·쇼츠 3분) → 가사는 다 넣고 전주·후주만 줄여 MAX(기본 179.5 s) 안에.
+  // 남는 시간은 전주 40 % · 후주 60 %. 처음엔 제목(가운데), 끝엔 끝 글자.
+  const MAX = +(arg || 179.5), first = LY[0], last = LY.at(-1), lo = first.a - 1.2, hi = last.b + .6, spare = MAX - (hi - lo);
+  if (spare < 3) { console.error(`가사만 ${(hi - lo).toFixed(1)} s — ${MAX} s 안에 못 넣는다`); process.exit(1); }
+  const pre = Math.min(lo, spare * .4), post = Math.min(E.duration - hi, spare - pre), a = +(lo - pre).toFixed(2), b = +(hi + post).toFixed(2);
+  portrait({ a, b, label: `${E.title.main} · ${E.title.sub}`, full: true }, join(OUT, `${C.S.work}-vfull.mp4`));
+} else if (what === 'upload-copy') {
+  // 유튜브에 올릴 1440p 사본 — 본편과 같은 규칙(rules.json upload-1440: 1080p는 유튜브가 낮은 비트레이트로만 다시 압축). 인스타·스레드는 1080 그대로
+  const fs = [single, join(OUT, `${C.S.work}-vfull.mp4`)].filter(existsSync);
+  const r = spawnSync('node', [join(ROOT, 'motion/films/upload-copy.mjs'), ...fs], { stdio: 'inherit' }); if (r.status) process.exit(r.status);
+} else { console.error('single | loop [분] | short <이름> | shorts | vfull [최대 초] | upload-copy'); process.exit(1); }
+
+// 세로 영상 [S.a, S.b] — 장면 조각(v 렌더) + 두 줄 가사(가운데 아래, 뒤에 부드러운 어둠 띠) + 위 꼬리표 (+ full이면 처음 제목·끝 글자)
+function portrait(S, out) {
+  fontReady();
+  const len = S.b - S.a, ly = S.lyric_y || (S.full ? 1380 : 1430), segs = segments(S.a, S.b), yt = ly - EV * .78, yb = ly + EV * .84;
+  const [inputs, parts, last] = chain(segs, 'v');
+  const ass = assHead(1080, 1920, [
+    `Style: Lyric,Binson Serif,${LV},&H00E0ECF3,&H00E0ECF3,&H28000000,&H70000000,0,0,0,0,100,100,1,0,1,5,2,5,60,60,0,1`,
+    'Style: Tag,Binson Serif,50,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.6,0,5,60,60,0,1',
+    'Style: Title,Binson Serif,150,&H00E0ECF3,&H00E0ECF3,&H60000000,&H00000000,0,0,0,0,100,100,14,0,1,3.4,0,5,60,60,0,1',
+    'Style: Sub,Binson Serif,54,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.6,0,5,60,60,0,1']);
+  for (const c of slots(LY)) { if (c.mb <= S.a + .2 || c.show >= S.b) continue;
+    ass.push(lyricLine({ ...c, show: Math.max(c.show, S.a), mb: Math.min(c.mb, S.b) }, 540, c.slot ? yb : yt, EV, MAXV, S.a)); }
+  ass.push(`Dialogue: 1,${t(.3)},${t(len)},Tag,,0,0,0,,{\\fad(900,900)\\blur5\\pos(540,${S.tag_y || 250})}${S.label || E.shorts_label}`);
+  if (S.full) { const ta = LY[0].a - 1.2 - S.a;   // 첫 가사가 흐리게 뜨기 전까지 제목
+    if (ta > 2.5) { ass.push(`Dialogue: 1,${t(.4)},${t(ta)},Title,,0,0,0,,{\\fad(900,700)\\blur6\\pos(540,820)}${E.title.main}`);
+      ass.push(`Dialogue: 1,${t(.9)},${t(ta)},Sub,,0,0,0,,{\\fad(900,700)\\blur5\\pos(540,935)}${fit(E.title.sub, 54 / K, 960)}`); }
+    const ea = Math.max(LY.at(-1).b - S.a + .3, len - 9);
+    if (len - ea > 3) { ass.push(`Dialogue: 1,${t(ea)},${t(len)},Title,,0,0,0,,{\\fad(1200,900)\\blur6\\pos(540,820)}${E.end.main}`);
+      ass.push(`Dialogue: 1,${t(ea + .6)},${t(len)},Sub,,0,0,0,,{\\fad(1200,900)\\blur5\\pos(540,935)}${fit(E.end.sub, 54 / K, 960)}`); } }
+  writeAss('short.ass', ass);
+  const SHADE = ['import sys', 'from PIL import Image', 'y0 = int(sys.argv[2]); im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); px = im.load()',
+    'for y in range(1920):', '    d = abs(y - y0) / 300; a = int(115 * max(0, 1 - d * d))', '    for x in range(1080): px[x, y] = (0, 0, 0, a)', 'im.save(sys.argv[1])'].join('\n');
+  spawnSync('py', ['-c', SHADE, join(WK, 'short-shade.png'), String(Math.round((yt + yb) / 2 - EV * .4))]);
+  const ai = segs.length, si = segs.length + 1;
+  parts.push(`[${last}]setsar=1[b];[b][${si}:v]overlay=0:0,format=yuv420p,subtitles=short.ass:fontsdir=.,fade=t=in:st=0:d=${S.full ? 1.2 : .5},fade=t=out:st=${(len - (S.full ? 2.5 : 1.5)).toFixed(2)}:d=${S.full ? 2.5 : 1.5}[v]`,
+    `[${ai}:a]afade=t=in:st=0:d=${S.full ? 1.5 : .6},afade=t=out:st=${(len - (S.full ? 3.5 : 2)).toFixed(2)}:d=${S.full ? 3.5 : 2}[a]`);
+  ff([...inputs, '-ss', String(S.a), '-t', len.toFixed(3), '-i', AUDIO, '-i', 'short-shade.png', '-filter_complex', parts.join(';'), '-map', '[v]', '-map', '[a]', '-t', len.toFixed(3), ...ENC, out]);
+  console.log(`→ ${out} (${len.toFixed(1)}초, ${S.a}–${S.b}, 장면 ${segs.length}개)`);
+}
+

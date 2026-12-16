@@ -6,7 +6,7 @@
 #   → motion/out/frames/<film>[-h]/sheet-01.jpg … + manifest.json { render, video, every, sheets: [{file, from, to}] }
 # Without --video it reads motion/out/<film>-<ori>-narr.mp4 (render = its .src.json hash, as shots-sheet.py). A pilot or a part
 # render: --video (render = size + head hash of that file). Then the anomaly check writes review.json anomaly_check (see the gate).
-import hashlib, json, os, subprocess, sys
+import atexit, glob, hashlib, json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -36,6 +36,8 @@ if not out_opt and not video and (opt('--from') or t_to or every != 0.5):
 os.makedirs(dest, exist_ok=True)
 for f in os.listdir(dest):
     if f.startswith('sheet-') or f.startswith('_f'): os.remove(os.path.join(dest, f))
+# the _f*.png frames are only the sheets' material — removed on any exit, a failed run too (before: left until the next run there)
+atexit.register(lambda: [os.remove(p) for p in glob.glob(os.path.join(glob.escape(dest), '_f*.png')) if os.path.exists(p)])
 # frames: one ffmpeg pass at 2 fps (every 0.5 s), small
 tw = 270 if ori == 'v' else 400
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(t_from), '-to', str(end), '-i', vid, '-vf', f'fps={1 / every},scale={tw}:-2', os.path.join(dest, '_f%05d.png')], check=True)

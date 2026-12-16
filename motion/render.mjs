@@ -163,9 +163,13 @@ console.log(`${ori}: ${W}×${H}, ${(t1 - t0).toFixed(1)}s, ${total} frames, ${wo
 // splice there and refused, squashed frames). With whole-GOP segments every key of a full render sits on the grid.
 const GOPF = 2 * fps, per = Math.ceil(total / workers / GOPF) * GOPF;
 let done = 0;
+// the worker segments and the concat list are this run's intermediates (the result is <name>-<ori>.mp4; a re-run renders them anew) —
+// removed on any exit, a failed render too (2026-12-17: seg-film-en-h-0…5.mp4 were left in motion/out by a render that stopped)
+const segPath = w => join(out, `seg-${name}-${ori}-${w}.mp4`), list = join(out, `list-${name}-${ori}.txt`);
+process.on('exit', () => { for (const f of [...Array.from({ length: workers }, (_, w) => segPath(w)), list]) try { rmSync(f, { force: true }); } catch {} });
 const segs = await Promise.all(Array.from({ length: workers }, async (_, w) => {
   const a = w * per, b = Math.min(total, a + per); if (a >= b) return null;
-  const seg = join(out, `seg-${name}-${ori}-${w}.mp4`);
+  const seg = segPath(w);
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-',
     ...VENC, '-pix_fmt', 'yuv420p', '-r', String(fps), seg], { stdio: ['pipe', 'inherit', 'inherit'] });
   const page = await openPage(browser);
@@ -181,7 +185,6 @@ const segs = await Promise.all(Array.from({ length: workers }, async (_, w) => {
 }));
 await browser.close();
 
-const list = join(out, `list-${name}-${ori}.txt`);
 writeFileSync(list, segs.filter(Boolean).map(s => `file '${s}'`).join('\n'));
 const final = join(out, `${name}-${ori}.mp4`);
 const audioIn = existsSync(wav) ? `-i "${wav}" -map 0:v -map 1:a -c:a aac -b:a 192k -shortest` : '';

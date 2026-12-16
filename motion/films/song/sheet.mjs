@@ -94,7 +94,7 @@ if (!cmd) {
     ig.push({ ...base, caption: `${head}1시간 반복 듣기는 유튜브 「${t.channel}」에서 「${t.song}」${josa(t.song, '을', '를')} 찾아 주세요. 성경 전체 이야기는 프로필 링크에서.\n\n${HASH}${ver ? ' #기타버전' : ''}` });
     th.push({ ...base, caption: `${head}${ver ? `▶ 원곡 듣기 👉 ${yt(id('single'))}${C.up.find(u => u.key === 'guitar')?.status === 'public' ? `\n🎸 기타 버전(가로) 👉 ${yt(id('guitar'))}` : ''}` : `▶ 가사와 함께(가로) 👉 ${yt(id('single'))}`}\n🔁 ${t.loop} 👉 ${yt(id('loop60'))}\n\n#성경` }); });
   const old = J(C.path('social.json')) || {};
-  const keep = (arr, prev = []) => arr.map(p => { const o = prev.find(x => x.scene === p.scene || x.scene?.endsWith('-' + p.scene)); return o?.published ? { ...p, published: o.published, ...(o.url ? { url: o.url } : {}) } : p; }); // 옛 이름(binson-chorus1)도 찾는다
+  const keep = (arr, prev = []) => arr.map(p => { const o = prev.find(x => x.scene === p.scene || x.scene?.endsWith('-' + p.scene)); return o?.published ? { ...p, published: o.published, ...(o.url ? { url: o.url } : {}), ...(o.archived ? { archived: o.archived } : {}), ...(o.hide ? { hide: o.hide } : {}) } : p; }); // 옛 이름(binson-chorus1)도 찾는다
   W(C.path('social.json'), { _about: '쇼츠 — 인스타 릴스·스레드 글. sheet.mjs가 만든다. 게시한 것(published)은 그대로 둔다. out/insta/reels-<work>/plan.json·threads.json으로 복사해 meta-reels.js / threads-reels.js (__osbLang = work)',
     instagram: keep(ig, old.instagram), threads: keep(th, old.threads) });
   console.log(`youtube.json · comments.json · social.json — 영상 ${KEYS.length}개, 언어 ${ok.length}개 (${ok.join(' ')})`);

@@ -55,10 +55,22 @@ function Register-OsbRetry([string]$Name, [string]$Script, [string]$Log, [long]$
   "usage limit — retry $($Attempt + 1) registered as \OSB\$Name-retry at $($at.ToString('s'))" | Out-File $Log -Append -Encoding utf8
 }
 
+# 2026-12-17: Claude started with CLAUDE_CODE_OAUTH_TOKEN (the `claude setup-token` token, added 2026-12-05) has NO Claude-in-Chrome tools —
+# from then on every run reported "채널 크롬 연결 없음" yet ended exit 0 (tested: same command, token → no mcp__claude-in-chrome__*,
+# the CLI's own sign-in → both browsers listed). So the token is taken out of the environment (Task Scheduler passes user variables in)
+# and the CLI's own sign-in is used. If that sign-in has expired, Test-OsbAuthError lets the caller retry once with the token (no Chrome).
+function Hide-OsbToken { Remove-Item env:CLAUDE_CODE_OAUTH_TOKEN -ErrorAction SilentlyContinue }
+function Use-OsbToken { $t = [Environment]::GetEnvironmentVariable('CLAUDE_CODE_OAUTH_TOKEN', 'User'); if ($t) { $env:CLAUDE_CODE_OAUTH_TOKEN = $t }; return [bool]$t }
+function Get-OsbLogPart([string]$Log, [long]$From) { $all = Get-Content $Log -Raw -Encoding UTF8; if ($null -eq $all -or $From -ge $all.Length) { return '' }; return $all.Substring([int]$From) }
+function Test-OsbAuthError([string]$Text) { return $Text -match 'Not logged in|Please run /login|Invalid API key|OAuth token has expired|authentication_error' }
+# a run that could not reach the channel Chrome did nothing useful — make it a failure (exit 3) instead of "성공"
+function Test-OsbNoChrome([string]$Text) { return $Text -match '채널 크롬 연결 없음' }
+
 function Invoke-ClaudeJob([string]$Name, [string]$Prompt, [string[]]$Tools, [string]$Script, [int]$Attempt = 0) {
   Enter-OsbLive
-  # YT_* for the YouTube tools; CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`, 2026-12-05) so the run does not stop when the browser sign-in expires.
-  foreach ($k in [Environment]::GetEnvironmentVariables('User').Keys) { if ($k -like 'YT_*' -or $k -eq 'CLAUDE_CODE_OAUTH_TOKEN') { Set-Item "env:$k" ([Environment]::GetEnvironmentVariable($k, 'User')) } }
+  # YT_* for the YouTube tools
+  foreach ($k in [Environment]::GetEnvironmentVariables('User').Keys) { if ($k -like 'YT_*') { Set-Item "env:$k" ([Environment]::GetEnvironmentVariable($k, 'User')) } }
+  Hide-OsbToken
   $log = "motion\studio\logs\$(Get-Date -Format 'yyyy-MM-dd')-$Name.log"
   $from = if (Test-Path $log) { (Get-Content $log -Raw -Encoding UTF8).Length } else { 0 }
   "=== $(Get-Date -Format s) start$(if ($Attempt) { " (retry $Attempt)" })" | Out-File $log -Append -Encoding utf8
@@ -66,6 +78,12 @@ function Invoke-ClaudeJob([string]$Name, [string]$Prompt, [string[]]$Tools, [str
   # 2026-11-16: claude prints UTF-8; PowerShell 5.1 read it as CP949. The prompt is one line without quotes (5.1 breaks native args at quotes).
   & (Get-OsbClaude) -p $Prompt --chrome --output-format text --allowedTools @Tools 2>&1 | Out-File $log -Append -Encoding utf8
   $code = $LASTEXITCODE
+  if ($code -ne 0 -and (Test-OsbAuthError (Get-OsbLogPart $log $from)) -and (Use-OsbToken)) {
+    '--- CLI sign-in expired: once more with the setup-token (no Chrome tools) — open claude once to sign in again' | Out-File $log -Append -Encoding utf8
+    & (Get-OsbClaude) -p $Prompt --chrome --output-format text --allowedTools @Tools 2>&1 | Out-File $log -Append -Encoding utf8
+    $code = $LASTEXITCODE; Hide-OsbToken
+  }
+  if ($code -eq 0 -and (Test-OsbNoChrome (Get-OsbLogPart $log $from))) { $code = 3 }
   "=== $(Get-Date -Format s) end (exit $code)" | Out-File $log -Append -Encoding utf8
   if ($code -ne 0) { Register-OsbRetry -Name $Name -Script $Script -Log $log -From $from -Attempt $Attempt }
   return $code

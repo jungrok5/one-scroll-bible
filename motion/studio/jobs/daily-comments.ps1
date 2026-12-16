@@ -17,8 +17,8 @@ $ErrorActionPreference = 'Continue'
 Enter-OsbLive
 $keys = 'YT_CLIENT_ID','YT_CLIENT_SECRET','YT_REFRESH_TOKEN','YT_REFRESH_TOKEN_GLOBAL'
 foreach ($k in $keys) { Set-Item "env:$k" ([Environment]::GetEnvironmentVariable($k,'User')) }
-# the Claude sign-in token (claude setup-token) — not a YouTube secret, and claude itself needs it
-$tok = [Environment]::GetEnvironmentVariable('CLAUDE_CODE_OAUTH_TOKEN','User'); if ($tok) { $env:CLAUDE_CODE_OAUTH_TOKEN = $tok }
+# no setup-token: with it Claude has no Chrome tools (job-common.ps1 Hide-OsbToken) — the CLI's own sign-in is used
+Hide-OsbToken
 $log = "motion\studio\logs\$(Get-Date -Format 'yyyy-MM-dd')-daily.log"
 $from = if (Test-Path $log) { (Get-Content $log -Raw -Encoding UTF8).Length } else { 0 }
 "=== $(Get-Date -Format s) start$(if ($Attempt) { " (retry $Attempt)" })" | Out-File $log -Append -Encoding utf8
@@ -35,6 +35,10 @@ $prompt | & (Get-OsbClaude) -p --chrome --output-format text `
   --disallowedTools 'Bash' 'PowerShell' 'Write' 'Edit' 'NotebookEdit' 'WebFetch' 'WebSearch' 2>&1 |
   Out-File $log -Append -Encoding utf8
 $code = $LASTEXITCODE
+$part = Get-OsbLogPart $log $from
+# CLI sign-in expired: a token run would have no Chrome either, so only say so (exit 4) — open claude once to sign in again
+if ($code -ne 0 -and (Test-OsbAuthError $part)) { '--- CLI sign-in expired — open claude once to sign in again' | Out-File $log -Append -Encoding utf8; $code = 4 }
+if ($code -eq 0 -and (Test-OsbNoChrome $part)) { $code = 3 }
 "=== $(Get-Date -Format s) end (exit $code)" | Out-File $log -Append -Encoding utf8
 if ($code -ne 0) { Register-OsbRetry -Name 'daily-comments' -Script $PSCommandPath -Log $log -From $from -Attempt $Attempt }
 exit $code

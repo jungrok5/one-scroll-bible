@@ -407,6 +407,24 @@
   "pick": {
    "vocal": "G-1",
    "said": "관리자 2026-12-16: 제일 처음 기타 노래 부르는 게 젤 좋다. 템포 좀 빠르게"
+  },
+  "tempo_try": {
+   "_about": "관리자 2026-12-16 「템포만 하자」 — G-1을 원본으로 커버, style 76 bpm·audio_influence 0.6. 결과: 빠르기 그대로(66.4·66.3 bpm, audio-analysis) — 커버는 원본 박자를 따른다, style의 bpm은 무시됨",
+   "idempotency_key": "kingdom-theme-guitar-vocal-g1-76bpm-20261216",
+   "clips": [
+    {
+     "label": "G1T-1",
+     "id": "61765620-82a4-4880-99f6-44b309eed7df",
+     "sec": 202,
+     "bpm_measured": 66.4
+    },
+    {
+     "label": "G1T-2",
+     "id": "54b4d9b3-36b3-4108-a802-0071b63e787f",
+     "sec": 202.36,
+     "bpm_measured": 66.3
+    }
+   ]
   }
  }
 }

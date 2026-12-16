@@ -27,3 +27,11 @@ negative에 「polished, clean studio, crowd, audience, applause, cheering, live
 `node motion/films/song/tempo.mjs <film> audio/<받은 곡>.wav <원래 bpm> <목표 bpm>…` — 음높이·목소리 결은 그대로, 길이만 줄인다(ffmpeg rubberband, 포먼트 보존).
 받기는 공식 다운로드(크레딧 1, 관리자 OK 뒤)만. 2026-12-16 「빈손」 G-1 66.4 → 70·72·74 bpm 세 판을 만들어 귀로 고르게 했다(잰 박자 69.8·71.8·73.8, 조 그대로).
 ±15 % 넘게 바꾸지 말 것. 고른 판은 theme-song.json guitar.tempo_stretch.pick.
+
+## 기타 버전 노래 영상
+1. 빠르기 고른 판이 있으면 그 wav, Suno 정렬(audio-lyrics-alignment, 무료)을 `guitar/<label>-lyrics-alignment.json`에.
+2. `node motion/films/song/version.mjs <곡> guitar audio/<판>.wav guitar/<label>-lyrics-alignment.json <배율 = 새 bpm/원래 bpm> "「…」 주제곡 · 기타 버전"`
+   → theme/versions/guitar/ (원곡 편집표의 장면·제목·쇼츠 구간을 이 판 시각으로 옮김; 두 판 가사 줄이 다르면 멈춘다).
+3. `node motion/films/song/build.mjs <곡>@guitar single` (loop·shorts도 같은 방식) → motion/out/<work>-guitar.mp4.
+   가사 크기·한 박 먼저·다음 줄 미리 보기는 원곡 영상과 같은 build.mjs 그대로. 렌더(h-r*.mp4)는 원곡 것을 쓴다.
+「빈손」 2026-12-16: G-1 70 bpm(×1.0542) → 193.9 s, 36줄·16장면, 렌더 모자람 없음.

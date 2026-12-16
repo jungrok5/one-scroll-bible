@@ -1,0 +1,54 @@
+#!/usr/bin/env node
+// 같은 곡의 다른 판(기타 버전 등)으로 노래 영상 — 원곡 영상의 장면·가사를 그 판의 시각으로 옮긴다 (관리자 2026-12-16 「영상으로 만들어서 빈손 기타 버전으로 등록하자」)
+//   node motion/films/song/version.mjs <곡> <판> <음원> <그 판 Suno 정렬.json> [배율] [부제]
+//     음원 = 그 판 소리(theme 폴더 기준 경로), 정렬 = Suno audio-lyrics-alignment 결과(빠르기를 바꿨으면 원래 판의 것 + 배율 = 새 bpm/원래 bpm)
+//   → theme/versions/<판>/ version.json · lyrics-alignment.json(배율 적용) · mv-lyrics.json · mv-edit.json
+//   그다음 build.mjs <곡>@<판> single | loop | shorts — 렌더(화면 재료)는 원곡 것을 그대로 쓰고 나오는 파일만 <work>-<판>.mp4
+// 시각 옮기기: 두 판의 가사 줄 시작·끝을 짝지어 조각별 직선으로 잇는다(줄 사이 장면 경계·쇼츠 구간도 같이). 전주·후주는 길이 비율대로.
+//   끝 글자는 곡 끝에서 원곡과 같은 거리에. 장면이 길어져 렌더를 넘으면 그 장면의 본편 시작을 앞당긴다(알려 줌).
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { song, J, W, ROOT, alignLines, lineTimes } from './lib.mjs';
+
+const [ref, ver, audio, alignFile, ratioArg = '1', sub] = process.argv.slice(2);
+if (!ref || !ver || !audio || !alignFile) { console.error('사용: version.mjs <곡> <판> <음원> <정렬.json> [배율] [부제]'); process.exit(2); }
+const C = song(ref), E = C.edit, ratio = +ratioArg, vd = C.path(join('versions', ver)); mkdirSync(vd, { recursive: true });
+const AUD = existsSync(C.path(audio)) ? C.path(audio) : audio;
+if (!existsSync(AUD)) { console.error('음원 없음:', AUD); process.exit(1); }
+const dur = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', AUD]).toString().trim();
+const A0 = J(existsSync(C.path(alignFile)) ? C.path(alignFile) : alignFile);
+const A = { ...A0, words: A0.words.map(w => ({ ...w, start_s: +(w.start_s / ratio).toFixed(3), end_s: +(w.end_s / ratio).toFixed(3) })) };
+W(join(vd, 'lyrics-alignment.json'), A);
+
+const TS = J(C.path('theme-song.json')), LEAD = C.S.mv?.lyric_lead_s ?? +(60 / (TS?.bpm || C.S.bpm || 70)).toFixed(2);
+const orig = alignLines(J(C.path('lyrics-alignment.json'))), mine = alignLines(A);
+const key = s => s.replace(/\s/g, '');
+if (orig.length !== mine.length || orig.some((l, i) => key(l.text) !== key(mine[i].text))) {
+  console.error('두 판의 가사 줄이 다르다 — 줄마다 짝을 못 짓는다:'); orig.forEach((l, i) => console.error(i, l.text, '|', mine[i]?.text)); process.exit(1); }
+// 원곡 시각 → 이 판 시각
+const P = []; orig.forEach((l, i) => { P.push([l.start, mine[i].start], [l.end, mine[i].end]); });
+P.sort((p, q) => p[0] - q[0]);
+const warp = t => { if (t <= P[0][0]) return t * P[0][1] / P[0][0];   // 전주: 0 → 0, 첫 줄 → 첫 줄 비율대로
+  if (t >= P.at(-1)[0]) return Math.min(dur, P.at(-1)[1] + (t - P.at(-1)[0]) * (dur - P.at(-1)[1]) / (E.duration - P.at(-1)[0]));   // 후주: 끝 줄 → 곡 끝 비율대로
+  const k = P.findIndex(p => p[0] >= t), [a0, a1] = P[k - 1], [b0, b1] = P[k]; return b0 === a0 ? a1 : a1 + (t - a0) * (b1 - a1) / (b0 - a0); };
+const r2 = x => +x.toFixed(2);
+
+const timing = lineTimes(mine, LEAD);
+W(join(vd, 'mv-lyrics.json'), timing);
+const notes = [];
+const shots = E.shots.map(([s0, s1, src, memo], i) => { const a = i ? warp(s0) : 0, b = i === E.shots.length - 1 ? dur : warp(s1);
+  let s = src; const len = b - a + (i < E.shots.length - 1 ? E.xfade : 0), r = E.renders.find(([, f, to]) => src >= f - .01 && src < to);
+  if (r && s + len > r[2] + .05) { s = Math.max(r[1], r[2] - len); notes.push(`장면 ${i} (${memo.split(' — ')[0]}) 길어져 본편 시작 ${src} → ${r2(s)}`);
+    if (s + len > r[2] + .05) notes.push(`! 장면 ${i} 렌더 ${r[0]}로도 모자람 (${r2(len)} s 필요, ${r2(r[2] - r[1])} s 있음)`); }
+  return [r2(a), r2(b), r2(s), memo]; });
+const endOff = E.duration - E.end.a;
+const edit = { _about: `「${C.S.title}」 ${ver} 판 — 원곡 편집표(theme/mv-edit.json)를 이 판 시각으로 옮긴 것. song/version.mjs가 만든다, 손대지 말 것(원곡 편집표를 고치고 다시 돌린다).`,
+  duration: r2(dur), xfade: E.xfade, renders: E.renders, shots,
+  title: { ...E.title, a: r2(warp(E.title.a)), b: r2(warp(E.title.b)), sub: sub || E.title.sub },
+  end: { ...E.end, a: r2(dur - endOff), b: r2(dur) },
+  shorts: Object.fromEntries(Object.entries(E.shorts || {}).map(([k, s]) => [k, { ...s, a: r2(warp(s.a)), b: r2(Math.min(dur, warp(s.b))) }])),
+  shorts_label: E.shorts_label };
+W(join(vd, 'mv-edit.json'), edit);
+W(join(vd, 'version.json'), { name: ver, audio: AUD.replace(ROOT + '\\', '').replace(ROOT + '/', '').replace(/\\/g, '/'), align: alignFile, ratio, duration: r2(dur), sub: edit.title.sub, made: new Date().toISOString().slice(0, 10) });
+console.log(JSON.stringify({ version: ver, duration: r2(dur), lines: timing.length, shots: shots.length, title: [edit.title.a, edit.title.b], end: [edit.end.a, edit.end.b], notes }, null, 1));

@@ -24,7 +24,13 @@ export function songsOf(film) {
   return (existsSync(base) ? readdirSync(base) : []).filter(d => /^theme(-[a-z0-9-]+)?$/.test(d) && existsSync(join(base, d, 'song.json')))
     .map(d => ({ ref: d === 'theme' ? film : `${film}:${d.slice(6)}`, key: d, dir: join(base, d), title: J(join(base, d, 'song.json'))?.title || null }));
 }
+// 같은 곡의 다른 판(기타 버전 등) = <곡 이름>@<판>: theme/versions/<판>/ 의 version.json·mv-edit.json·mv-lyrics.json을 쓴다(song/version.mjs가 만든다).
+//   화면 재료(렌더)는 원곡 것을 그대로(work), 나오는 파일 이름만 <work>-<판>.
 export function song(ref) {
+  const [base, ver] = String(ref).split('@');
+  if (ver) { const C = song(base), vd = join(C.dir, 'versions', ver), V = J(join(vd, 'version.json'));
+    if (!V) { console.error(`${vd}/version.json 없음 — node motion/films/song/version.mjs ${base} ${ver}`); process.exit(1); }
+    return { ...C, ver, V, S: { ...C.S, audio: V.audio, work: `${C.S.work}-${ver}`, title_sub: V.sub }, edit: J(join(vd, 'mv-edit.json')), timing: J(join(vd, 'mv-lyrics.json')), vpath: f => join(vd, f) }; }
   const R = songRef(ref), { film, dir, key } = R, S = J(join(dir, 'song.json'));
   if (!S) { console.error(`${dir}/song.json 없음${songsOf(film).length ? ' — 이 영상의 곡: ' + songsOf(film).map(s => s.ref).join(' · ') : ''}`); process.exit(1); }
   const work = join(OUT, S.work);
@@ -35,3 +41,18 @@ export function song(ref) {
 export const filmAt = (E, s) => { const k = E.shots.findIndex(([a, b]) => s >= a && s < b); const i = k < 0 ? E.shots.length - 1 : k; return [E.shots[i][2] + s - E.shots[i][0], i]; };
 export const kst = d => new Date(+d + 9 * 3600e3);
 export const isSundayKST = iso => kst(new Date(iso)).getUTCDay() === 0;
+// Suno 낱말 정렬 → 가사 줄 [{ text, start, end }] — 줄바꿈으로 나누고, 정렬기가 같은 줄을 두 번 잡으면(「텅 빈 배 위에」) 하나로
+export function alignLines(A) {
+  const lines = []; let cur = null;
+  for (const w of A.words) w.word.split('\n').forEach((p, i) => {
+    if (i > 0 || !cur) { if (cur) lines.push(cur); cur = { text: '', start: w.start_s, end: w.end_s }; }
+    cur.text += p; if (p.trim()) cur.end = w.end_s; });
+  if (cur) lines.push(cur);
+  const L = [];
+  for (const l of lines) { l.text = l.text.trim(); if (!l.text) continue; const prev = L.at(-1);
+    if (prev && prev.text.replace(/\s/g, '') === l.text.replace(/\s/g, '')) { prev.end = l.end; continue; } L.push(l); }
+  return L;
+}
+// 줄 → 화면 시각: 한 박(lead) 먼저 나타나 다음 줄까지(멀면 끝 + 1.4 s). s·e = 실제 부르기 시작·끝
+export const lineTimes = (L, lead) => L.map((l, i) => { const nx = L[i + 1]; const a = +(l.start - lead).toFixed(2);
+  const b = +(nx && nx.start - l.end <= 2.5 ? nx.start - lead : l.end + 1.4).toFixed(2); return { text: l.text, a, b, s: +l.start.toFixed(2), e: +l.end.toFixed(2) }; });

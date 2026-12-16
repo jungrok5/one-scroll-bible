@@ -5,24 +5,12 @@
 // 기본 = 60/bpm, 「빈손」 70 bpm → 0.86 s). 다음 줄이 나타날 때까지 두고, 다음 줄이 멀면(> 2.5 s) 마지막 낱말 끝 + 1.4 s에서 사라진다.
 // s·e = 부르기 시작·끝(build.mjs가 앞 줄을 아직 부르는 동안 다음 줄을 아래에 작게 미리 보여 줄 때 쓴다).
 // lyrics.json: 같은 말은 같은 id(후렴 반복), 이미 있는 id·echo(성경 구절)는 그대로 둔다 — echo는 손으로 적는다(번역이 그 성경 낱말을 따르게).
-import { song, J, W } from './lib.mjs';
+import { song, J, W, alignLines, lineTimes } from './lib.mjs';
 
 const C = song(process.argv[2]), A = J(C.path('lyrics-alignment.json'));
 if (!A) { console.error('theme/lyrics-alignment.json 없음 — Suno audio-lyrics-alignment(clip id = song.json clip)'); process.exit(1); }
-const lines = []; let cur = null;
-for (const w of A.words) {
-  w.word.split('\n').forEach((p, i) => {
-    if (i > 0 || !cur) { if (cur) lines.push(cur); cur = { text: '', start: w.start_s, end: w.end_s }; }
-    cur.text += p; if (p.trim()) cur.end = w.end_s;
-  });
-}
-if (cur) lines.push(cur);
-const L = [];
-for (const l of lines) { l.text = l.text.trim(); if (!l.text) continue; const prev = L.at(-1);
-  if (prev && prev.text.replace(/\s/g, '') === l.text.replace(/\s/g, '')) { prev.end = l.end; continue; } L.push(l); }
 const TS = J(C.path('theme-song.json')), LEAD = C.S.mv?.lyric_lead_s ?? +(60 / (TS?.bpm || C.S.bpm || 70)).toFixed(2);
-const out = L.map((l, i) => { const nx = L[i + 1]; const a = +(l.start - LEAD).toFixed(2);
-  const b = +(nx && nx.start - l.end <= 2.5 ? nx.start - LEAD : l.end + 1.4).toFixed(2); return { text: l.text, a, b, s: +l.start.toFixed(2), e: +l.end.toFixed(2) }; });
+const out = lineTimes(alignLines(A), LEAD);
 W(C.path('mv-lyrics.json'), out);
 const old = C.lyrics || { lines: [] }, byText = new Map(old.lines.map(l => [l.ko, l])), ids = new Map();
 let n = old.lines.length;

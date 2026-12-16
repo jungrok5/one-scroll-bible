@@ -8,6 +8,7 @@
 //        motion/out/<film>-clip-K.ko.vtt (node motion/films/clip-vtt.mjs <film> makes them)
 //   --budget <units> (default 9000): stop before the run would pass it — the Data API gives 10,000 a day, reset at 17:00 KST; a
 //        Short costs ~451 (schedule 50 + read 1 + caption 400). 「kingdom」 ran dry at the 16th of 18 (2026-12-16) → plan shows the split.
+//        go schedules EVERY clip first (~51 each, all dates fixed the same day), then uploads captions with what is left.
 // After: covers `node motion/youtube/thumbs/shorts/apply.mjs clips-<film>`, related video = the film's landscape cut (Studio
 // studio-related.js __osbRelated), automatic captions `yt-api.mjs asr-off <ids>`, Instagram/Threads the same day (rule clips-social).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -30,25 +31,30 @@ function dates() { const pub = F.h?.publish_at; if (!pub) { console.log(`uploade
 const kst = iso => new Date(Date.parse(iso) + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' KST';
 const save = () => writeFileSync(UF, JSON.stringify(U, null, 1) + '\n');
 if (cmd === 'plan') { const D = dates(); for (const k of order) console.log(`${k.padEnd(4)} ${kst(D[k])}  ${F.clips[k]?.id || '-'}  ${Y['clip-' + k]?.title || ''}`);
-  const todo = order.filter(k => !F.clips[k]?.publish_at), per = k => COST.schedule + (existsSync(join(ROOT, 'motion/out', `${film}-clip-${k}.ko.vtt`)) ? COST.caption : 0);
-  const units = todo.reduce((a, k) => a + per(k), 0), perRun = Math.max(1, Math.floor(budget / (COST.schedule + COST.caption)));
-  if (todo.length) console.log(`\nAPI: 남은 ${todo.length}편 ≈ ${units} units — go 한 번에 ${perRun}편(--budget ${budget}), ${Math.ceil(todo.length / perRun)}번(하루 한도 10,000, 17:00 KST에 새로)`); }
+  const todo = order.filter(k => !F.clips[k]?.publish_at), caps = order.filter(k => !F.clips[k]?.captions?.includes('ko') && existsSync(join(ROOT, 'motion/out', `${film}-clip-${k}.ko.vtt`)));
+  const sU = todo.length * COST.schedule, cU = caps.length * COST.caption, capRun = Math.max(1, Math.floor(Math.max(0, budget - sU) / COST.caption));
+  if (todo.length || caps.length) console.log(`\nAPI: 예약 ${todo.length}편 ≈ ${sU} + 자막 ${caps.length}편 ≈ ${cU} units — go는 예약을 먼저 모두 하고(날짜가 한 번에 다 잡힘), 자막은 남는 예산으로 ${Math.min(caps.length, capRun)}편 · 나머지는 17:00 KST 뒤 go(하루 한도 10,000, --budget ${budget})`); }
 else if (cmd === 'record') {
   const HF = join(ROOT, 'motion/youtube/thumbs/shorts', `clips-${film}`, 'hooks.json'), H = existsSync(HF) ? J(HF) : null;
   for (const a of rest) { const [k, id] = a.split('='); if (!order.includes(k) || !/^[\w-]{11}$/.test(id || '')) { console.log('skip', a); continue; }
     F.clips[k] = { ...(F.clips[k] || {}), id, title: Y['clip-' + k]?.title, related_target: F.h?.id, uploaded: new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10) };
     if (H?.items?.[k]) H.items[k].id = id; console.log(k, id); }
   save(); if (H) writeFileSync(HF, JSON.stringify(H, null, 1) + '\n'); }
-else if (cmd === 'go') { const D = dates(); let spent = 0;
+else if (cmd === 'go') { const D = dates(); let spent = 0, stop = false;
+  // Two passes (「kingdom」 2026-12-16: schedule+caption per clip ran the quota dry at the 16th, so S15 had no date for a day and its
+  // Instagram/Threads waited): 1) every schedule first — cheap (51), fixes all dates the same day, so the social posts can all be set;
+  // 2) captions (400 each) with what is left; missing ones are picked up by the next go (they need no date).
+  const run = a => { const r = spawnSync(process.execPath, [join(ROOT, 'motion/youtube/yt-api.mjs'), ...a], { encoding: 'utf8' }); return (r.stdout || '') + (r.stderr || ''); };
+  const vttOf = k => join(ROOT, 'motion/out', `${film}-clip-${k}.ko.vtt`);
   for (const k of order) { const c = F.clips[k]; if (!c?.id || c.publish_at) continue;
     if (Date.parse(D[k]) < Date.now() + 15 * 60e3) { console.log(`${k}: ${kst(D[k])} 이미 지남/임박 — 건너뜀(직접 정한다)`); continue; }
-    const run = a => { const r = spawnSync(process.execPath, [join(ROOT, 'motion/youtube/yt-api.mjs'), ...a], { encoding: 'utf8' }); return (r.stdout || '') + (r.stderr || ''); };
-    const vtt0 = join(ROOT, 'motion/out', `${film}-clip-${k}.ko.vtt`), need = COST.schedule + (existsSync(vtt0) ? COST.caption : 0);
-    if (spent + need > budget) { console.log(`예산 ${budget} units에서 멈춤(쓴 것 ≈ ${spent}) — 나머지는 17:00 KST 뒤에 go 다시`); break; }
-    console.log(`${k} ${c.id} → ${kst(D[k])}`); spent += need; if (dry) continue;
-    const s = run(['film-schedule', film, 'clip-' + k, c.id, D[k]]); if (!/saved/.test(s)) { console.log('  ✗ ' + s.trim() + (/quota/i.test(s) ? '\n  할당량 끝 — 17:00 KST 뒤에 go 다시' : '')); break; }
-    c.publish_at = D[k]; c.privacy = 'private (scheduled)';
-    const vtt = join(ROOT, 'motion/out', `${film}-clip-${k}.ko.vtt`);
-    if (existsSync(vtt)) { const t = run(['caption-file', c.id, vtt, 'ko']); console.log('  ' + t.trim().split('\n').pop()); if (!/error|usage|✗|quota/i.test(t)) c.captions = ['ko']; else if (/quota/i.test(t)) { save(); console.log('  할당량 끝 — 자막은 17:00 KST 뒤에 yt-api caption-file로'); break; } }
-    save(); } }
+    if (spent + COST.schedule > budget) { console.log(`예산 ${budget} units에서 멈춤(쓴 것 ≈ ${spent}) — 나머지는 17:00 KST 뒤에 go 다시`); stop = true; break; }
+    console.log(`${k} ${c.id} → ${kst(D[k])}`); spent += COST.schedule; if (dry) continue;
+    const s = run(['film-schedule', film, 'clip-' + k, c.id, D[k]]); if (!/saved/.test(s)) { console.log('  ✗ ' + s.trim() + (/quota/i.test(s) ? '\n  할당량 끝 — 17:00 KST 뒤에 go 다시' : '')); stop = true; break; }
+    c.publish_at = D[k]; c.privacy = 'private (scheduled)'; save(); }
+  if (!stop) for (const k of order) { const c = F.clips[k]; if (!c?.id || (!c.publish_at && !dry) || c.captions?.includes('ko') || !existsSync(vttOf(k))) continue;
+    if (spent + COST.caption > budget) { console.log(`자막: 예산 ${budget} units에서 멈춤(쓴 것 ≈ ${spent}) — 남은 자막은 17:00 KST 뒤에 go 다시`); break; }
+    console.log(`${k} 자막`); spent += COST.caption; if (dry) continue;
+    const t = run(['caption-file', c.id, vttOf(k), 'ko']); console.log('  ' + t.trim().split('\n').pop());
+    if (!/error|usage|✗|quota/i.test(t)) { c.captions = ['ko']; save(); } else if (/quota/i.test(t)) { console.log('  할당량 끝 — 남은 자막은 17:00 KST 뒤에 go 다시'); break; } } }
 else console.log('cmd: plan | record | go');

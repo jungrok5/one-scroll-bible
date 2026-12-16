@@ -17,6 +17,6 @@ negative에 「polished, clean studio, crowd, audience, applause, cheering, live
 몸통 두드리기·줄을 길이 방향으로 긁기는 「percussive fingerstyle acoustic guitar, occasional body taps on the guitar top, occasional lengthwise string scrapes」 — 「occasional」로 드럼처럼 바빠지지 않게. 기록은 guitar.squeak.{vocal,instrumental}(라벨 GS-·GSI-). Suno는 소리를 매끈하게 다듬는 편이라 들어갈지 장담 못 함 — 듣고 고른다.
 노래판은 원곡보다 길어질 수 있다(「빈손」 203 s → 241·245 s) — 고르기 전에 빠르기·길이를 본다.
 - 빠르기는 style의 bpm만 믿지 않는다 — 나온 곡을 audio-analysis로 잰다(「빈손」 G-1: 70 bpm이라 적었는데 66.4).
-- **커버로는 빠르기를 못 바꾼다**(2026-12-16): G-1을 원본으로 style 76 bpm 커버 → 66.4 · 66.3 bpm 그대로(약 10크레딧 헛씀). 커버는 원본 박자를 따른다.
+- **커버로는 빠르기를 못 바꾼다**(2026-12-16): G-1을 원본으로 style 76 bpm 커버 → 66.4 · 66.3 bpm 그대로, audio_influence 0.35 · style_influence 0.8로 낮춰도 66.2 · 66.7(두 번 · 약 20크레딧 헛씀). 커버는 원본 박자를 따른다 — 다시 시도하지 않는다.
   빠르기를 바꾸려면 고른 곡을 공식 다운로드(다운로드 크레딧 1) → 음높이 그대로 속도만(`ffmpeg -af rubberband=tempo=<비율>` 또는 atempo) — 같은 연주가 그대로 남는다.
   처음부터 빠르게 원하면 첫 커버(원곡 원본) style에 bpm을 적는 것보다, 원곡이 70이면 커버도 대개 66–70으로 나온다는 걸 알고 고른다.

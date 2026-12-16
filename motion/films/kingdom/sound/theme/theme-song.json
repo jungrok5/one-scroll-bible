@@ -424,7 +424,27 @@
      "sec": 202.36,
      "bpm_measured": 66.3
     }
-   ]
+   ],
+   "second": {
+    "_about": "관리자 「2」 — audio_influence 0.35 · style_influence 0.8 · style 맨 앞 76 bpm. 결과: 역시 66 bpm(Suno 듣기 66.2·66.7). G1T2-1은 피아노·작은 타악기가 끼고 Suno 듣기로 여성 목소리, G1T2-2는 기타+남자 목소리만",
+    "idempotency_key": "kingdom-theme-guitar-vocal-g1-76bpm-ai035-20261216",
+    "clips": [
+     {
+      "label": "G1T2-1",
+      "id": "0fc50c7f-6b49-4f14-865f-c949224cf62b",
+      "sec": 197.88,
+      "bpm_heard": 66.2,
+      "extra": "piano, soft percussion"
+     },
+     {
+      "label": "G1T2-2",
+      "id": "d2b84d10-f9ce-4148-a728-2aaf48f2b288",
+      "sec": 198.8,
+      "bpm_heard": 66.7,
+      "extra": "none"
+     }
+    ]
+   }
   }
  }
 }

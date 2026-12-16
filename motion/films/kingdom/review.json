@@ -5096,6 +5096,15 @@
    "round": 9,
    "applied": "해설 영어만을 정책으로: targets intl.voice_langs=[en](+_voice_langs_source), rules two-masters, README §4 표, LANGUAGES.md(새 영상 정책·해설 트랙 표·세 영상 문단), tasks/intl.md. 디스크: 7a7b3a4e scratchpad(16G)는 13단계 뒤 지움(디스크 정리 세션에 전달). 도구: sfx-try·sound-scene·stills-sheet 임시 폴더 자동 삭제(9bad6055 cherry-pick), 나머지 도구 점검은 디스크 정리 세션에 요청",
    "applied_at": "2026-12-17 08:09 KST"
+  },
+  {
+   "at": "2026-12-17 08:36 KST",
+   "who": "관리자",
+   "said": "자막 27개 언어 원어민 검수: 목록대로 (MED 15줄 고치고 LOW·N172 삼천 명·원문 오탈자 3곳은 그대로)",
+   "status": "applied",
+   "round": 9,
+   "applied": "MED 15건(19줄) 반영: fr N09c · ja Q7 · zh-Hans/zh-Hant N122 · th N146 + ไม้กางเขน→กางเขน 7줄 · ru N165 · id N121b · ar K08 · fa N43b · bn N10 N124 · my N170. 모두 검수 파일 원문과 대조 일치, check-quotes 11개 언어 38/38. 고친 줄 재검수 → motion/reviews/film-kingdom-captions-fixes.md. LOW 125·N172·원문 오탈자 3곳은 그대로",
+   "applied_at": "2026-12-17 08:42 KST"
   }
  ],
  "process_changes": [
@@ -10110,13 +10119,14 @@
    "영어판 가로 렌더 motion/out/film-en-h.mp4",
    "영어 해설 156줄 녹음(flow BYDs9snhCZMLuPSyaLD5, 1테이크, 5,483크레딧) · takes-en · place-en.json(156줄 모두 자리 맞음) · prompts.json",
    "번역 묶음 끝: es-pt-fr-it-de (5개 38/38) · zh-ja-vi-th (5개 38/38)",
-   "fetch-verse 고침(bible.com 마크업 바뀜)"
+   "fetch-verse 고침(bible.com 마크업 바뀜)",
+   "원어민 검수 5묶음(27개 언어 HIGH 0) → 관리자 OK #319 → MED 19줄 반영, check-quotes 통과",
+   "영어판 가로 재렌더(F.tallH) · 78ed6ef9 cherry-pick"
   ],
   "running": [
-   "소리 섞기 kingdom h --lang en",
-   "영어 글자 배치 검사(en-layout)",
-   "원어민 검수 es-pt-fr-it-de · zh-ja-vi-th",
-   "번역 pl-ru-tr-uz-id · ar-fa-hi-bn-ta-ne · tl-sw-km-mn-my"
+   "고친 줄 재검수(film-kingdom-captions-fixes.md)",
+   "영어 글자 배치 재검사",
+   "영어 소리 섞기 kingdom h --lang en"
   ],
   "owner": [],
   "next": [
@@ -10124,7 +10134,9 @@
    "검수 HIGH/MED 정리 → 관리자 확인 → 고치고 재검수",
    "자막 vtt(captions-on-ko · --timing en) → 업로드(한국어판 가로 + 국제판 가로)",
    "국제판 제목·설명·썸네일 → 국제 채널 비공개 업로드",
-   "12 국제판 공개(관리자 OK) · 13 사이트·피드백 정리"
+   "12 국제판 공개(관리자 OK) · 13 사이트·피드백 정리",
+   "렌더 끝나면: git cherry-pick 78ed6ef9(디스크 정리 세션 2차 — render·preview·frame-sheets·assemble 중간 파일 자동 삭제)",
+   "영상 끝(13단계 뒤): 이전 세션 scratchpad 7a7b3a4e-…(16G) 지움(관리자 2026-12-17 \"디스크지우는건 영상끝나면\") + motion/out/seg-film-en-h-4·5.mp4(꺼진 렌더가 남김)"
   ]
  }
 }

@@ -1,0 +1,163 @@
+{
+ "note": "International channel (@bibleinonescroll), films README §4: ONE English-text video (landscape only — this film skips the portrait long cut). Narration: English only (owner 2026-12-17). 27 caption tracks + localized title/description for en/es/pt-BR. Reviewed sentences: intro = narration lines N01+N09 / N101+N102 of each language file, chapter titles = the reviewed chapter labels C10–C5, book names = each site pack, Scripture notice = the christ/silence400 reviewed lines. New sentences (title, first chapter, read header reuse, tags, thumb_words) → native review motion/reviews/film-kingdom-yt.md.",
+ "default_language": "en",
+ "audio_tracks": {},
+ "captions": {
+  "en": "films/kingdom/sound/en.vtt",
+  "es": "films/kingdom/sound/es.en-timing.vtt",
+  "pt-BR": "films/kingdom/sound/pt-BR.en-timing.vtt",
+  "de": "films/kingdom/sound/de.en-timing.vtt",
+  "fr": "films/kingdom/sound/fr.en-timing.vtt",
+  "it": "films/kingdom/sound/it.en-timing.vtt",
+  "pl": "films/kingdom/sound/pl.en-timing.vtt",
+  "ru": "films/kingdom/sound/ru.en-timing.vtt",
+  "tr": "films/kingdom/sound/tr.en-timing.vtt",
+  "zh-Hans": "films/kingdom/sound/zh-Hans.en-timing.vtt",
+  "zh-Hant": "films/kingdom/sound/zh-Hant.en-timing.vtt",
+  "ja": "films/kingdom/sound/ja.en-timing.vtt",
+  "ar": "films/kingdom/sound/ar.en-timing.vtt",
+  "fa": "films/kingdom/sound/fa.en-timing.vtt",
+  "hi": "films/kingdom/sound/hi.en-timing.vtt",
+  "bn": "films/kingdom/sound/bn.en-timing.vtt",
+  "ta": "films/kingdom/sound/ta.en-timing.vtt",
+  "id": "films/kingdom/sound/id.en-timing.vtt",
+  "vi": "films/kingdom/sound/vi.en-timing.vtt",
+  "th": "films/kingdom/sound/th.en-timing.vtt",
+  "tl": "films/kingdom/sound/tl.en-timing.vtt",
+  "sw": "films/kingdom/sound/sw.en-timing.vtt",
+  "uz": "films/kingdom/sound/uz.en-timing.vtt",
+  "ne": "films/kingdom/sound/ne.en-timing.vtt",
+  "km": "films/kingdom/sound/km.en-timing.vtt",
+  "mn": "films/kingdom/sound/mn.en-timing.vtt",
+  "my": "films/kingdom/sound/my.en-timing.vtt"
+ },
+ "thumbnail": "films/kingdom/thumbs/A-peter-{lang}.jpg",
+ "related": {},
+ "h": {
+  "path": "out/kingdom-en-h-narr.mp4",
+  "file": "kingdom-en-h-narr.mp4"
+ },
+ "tags": {
+  "en": [
+   "Bible",
+   "Bible story",
+   "kingdom of God",
+   "what is the kingdom of God",
+   "kingdom of heaven",
+   "Peter",
+   "Peter denies Jesus",
+   "charcoal fire",
+   "Lord’s Prayer",
+   "Your kingdom come",
+   "Luke 22",
+   "John 21",
+   "Mark 1:15",
+   "Bible animation"
+  ],
+  "es": [
+   "Biblia",
+   "historia de la Biblia",
+   "reino de Dios",
+   "qué es el reino de Dios",
+   "reino de los cielos",
+   "Pedro",
+   "Pedro niega a Jesús",
+   "Padre Nuestro",
+   "venga tu reino",
+   "Lucas 22",
+   "Juan 21",
+   "Marcos 1:15",
+   "animación bíblica"
+  ],
+  "pt-BR": [
+   "Bíblia",
+   "história da Bíblia",
+   "Reino de Deus",
+   "o que é o Reino de Deus",
+   "Reino dos céus",
+   "Pedro",
+   "Pedro nega Jesus",
+   "Pai Nosso",
+   "venha o teu Reino",
+   "Lucas 22",
+   "João 21",
+   "Marcos 1:15",
+   "animação bíblica"
+  ]
+ },
+ "text": {
+  "en": {
+   "title": "What Did Jesus Talk About Most? The Kingdom of God",
+   "intro": "What did Jesus talk about more than anything else? The news Jesus proclaimed most of all: the kingdom of God.\nYet even the man who heard these words most closely for three years misunderstood them, all the way to the cross. A fisherman of Galilee, Peter.",
+   "read": "📖 Read this story in your Bible\nMark 1:15 · Luke 5:1–11 · Matthew 16:13–23 · Mark 10:35–45 · Luke 19:1–10 · Luke 22:31–62 · Luke 23:39–43 · John 21:1–17 · Acts 2:36–41 · Matthew 6:9–10",
+   "more_h": "▶ The whole story of the Bible in one film (14 min): https://youtu.be/MFH3Hj4V6KA",
+   "site": "one-scroll-bible.com",
+   "legal": "Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. ESV Text Edition: 2025. The ESV text may not be quoted in any publication made available to the public by a Creative Commons license. The ESV may not be translated in whole or in part into any other language. Used by permission. All rights reserved.",
+   "chapters": [
+    "0:00 What did Jesus talk about most? · The fisherman who left his nets",
+    "2:20 Where the King came",
+    "4:19 The king Peter waited for",
+    "6:30 The kingdom Jesus had in mind",
+    "9:46 When the rooster crowed",
+    "11:40 The King on the cross",
+    "14:23 The morning he called again",
+    "17:01 To the end of the earth"
+   ]
+  },
+  "es": {
+   "title": "¿De qué habló Jesús más que de nada? El reino de Dios",
+   "intro": "¿De qué habló Jesús más que de ninguna otra cosa? La noticia que Jesús más proclamó: el reino de Dios.\nPero aun el hombre que oyó estas palabras más de cerca durante tres años las entendió mal, hasta llegar a la cruz. Un pescador de Galilea: Pedro.",
+   "read": "📖 Lee esta historia en tu Biblia\nMarcos 1:15 · Lucas 5:1–11 · Mateo 16:13–23 · Marcos 10:35–45 · Lucas 19:1–10 · Lucas 22:31–62 · Lucas 23:39–43 · Juan 21:1–17 · Hechos 2:36–41 · Mateo 6:9–10",
+   "more_h": "▶ Toda la historia de la Biblia en una sola película (14 min): https://youtu.be/20CdOZWWDIw",
+   "site": "one-scroll-bible.com",
+   "legal": "El texto bíblico ha sido tomado de la versión Reina-Valera © 1960 Sociedades Bíblicas en América Latina; © renovado 1988 Sociedades Bíblicas Unidas. Utilizado con permiso. Reina-Valera 1960® es una marca registrada de Sociedades Bíblicas Unidas, y se puede usar solamente bajo licencia.",
+   "chapters": [
+    "0:00 ¿De qué habló Jesús más? · El pescador que dejó sus redes",
+    "2:20 Donde vino el Rey",
+    "4:19 El rey que Pedro esperaba",
+    "6:30 El reino que Jesús tenía en mente",
+    "9:46 Cuando cantó el gallo",
+    "11:40 El Rey en la cruz",
+    "14:23 La mañana en que volvió a llamarlo",
+    "17:01 Hasta lo último de la tierra"
+   ]
+  },
+  "pt-BR": {
+   "title": "Sobre o que Jesus mais falou? O Reino de Deus",
+   "intro": "Sobre o que Jesus falou mais do que sobre qualquer outra coisa? A notícia que Jesus mais anunciou: o Reino de Deus.\nMas até o homem que ouviu essas palavras mais de perto durante três anos as entendeu mal, até chegar à cruz. Um pescador da Galileia: Pedro.",
+   "read": "📖 Leia esta história na sua Bíblia\nMarcos 1:15 · Lucas 5:1–11 · Mateus 16:13–23 · Marcos 10:35–45 · Lucas 19:1–10 · Lucas 22:31–62 · Lucas 23:39–43 · João 21:1–17 · Atos 2:36–41 · Mateus 6:9–10",
+   "more_h": "▶ A história completa da Bíblia em um só filme (14 min): https://youtu.be/mqLeYW8YAQ8",
+   "site": "one-scroll-bible.com",
+   "legal": "Citações bíblicas: Almeida Revista e Corrigida (ARC) — citadas com indicação da fonte; quaisquer direitos sobre essa tradução permanecem com a editora dessa tradução.",
+   "chapters": [
+    "0:00 Sobre o que Jesus mais falou? · O pescador que deixou as redes",
+    "2:20 Onde o Rei chegou",
+    "4:19 O rei que Pedro esperava",
+    "6:30 O Reino que Jesus tinha em mente",
+    "9:46 Quando o galo cantou",
+    "11:40 O Rei na cruz",
+    "14:23 A manhã em que chamou de novo",
+    "17:01 Até aos confins da terra"
+   ]
+  }
+ },
+ "thumb_words": {
+  "en": [
+   "",
+   "WHAT DID\nJESUS SAY\nMOST?",
+   ""
+  ],
+  "es": [
+   "",
+   "¿QUÉ DIJO\nJESÚS\nMÁS VECES?",
+   ""
+  ],
+  "pt-BR": [
+   "",
+   "O QUE\nJESUS MAIS\nFALOU?",
+   ""
+  ]
+ },
+ "license": "youtube",
+ "reviews": ""
+}

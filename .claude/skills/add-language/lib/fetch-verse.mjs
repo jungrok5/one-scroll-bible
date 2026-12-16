@@ -67,7 +67,8 @@ function parseChapterContent(contentHtml) {
     if (m[1]) {                      // 여는 태그
       const tag = m[1], attrs = m[2] || '';
       if (VOID.test(tag) || /\/\s*$/.test(attrs)) continue; // self-closing 무시
-      const cls = (attrs.match(/class="([^"]*)"/) || [, ''])[1].split(/\s+/);
+      // 2026-12-17: bible.com now hashes class names ("cat7xG_verse", "cat7xG_content", "cat7xG_note") — strip the prefix
+      const cls = (attrs.match(/class="([^"]*)"/) || [, ''])[1].split(/\s+/).map(c => c.replace(/^[A-Za-z0-9]+_(?=(verse|content|note|label|body|heading)$)/, ''));
       const usfm = (attrs.match(/data-usfm="([^"]*)"/) || [])[1];
       const f = { tag, isVerse: cls.includes('verse'), isNote: cls.includes('note'), isContent: cls.includes('content'), usfm };
       stack.push(f);
@@ -122,6 +123,9 @@ function chapterVerses(chap) {
       const j = nextData(curlText(`https://www.bible.com/bible/${yv}/${refForm}`));
       content = j?.props?.pageProps?.chapterInfo?.content || '';
     }
+    // 3차(2026-12-17): the API answers 406 and the page has no chapterInfo any more, but the www chapter page itself carries
+    //   the same data-usfm verse spans in its HTML — parse the page.
+    if (!content) { const html = curlText(`https://www.bible.com/bible/${yv}/${refForm}`) || ''; if (/data-usfm="[A-Z0-9]+\.\d+/.test(html)) content = html; }
     if (content && !/available in audio format/i.test(content)) { verses = parseChapterContent(content); if (Object.keys(verses).length) break; }
   }
   chapCache.set(chap, verses);

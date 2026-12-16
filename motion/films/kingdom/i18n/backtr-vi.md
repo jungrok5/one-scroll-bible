@@ -1,0 +1,130 @@
+# 「예수님이 가장 많이 하신 말은? — 하나님 나라」 (kingdom) vi (Truyền Thống) — 직역 역번역
+
+나레이션 + T1만 (인용 구절은 성경 본문 그대로라 생략).
+
+- N01 Điều Chúa Giê-xu nói đến nhiều nhất / là gì? — 예수께서 가장 많이 말씀하신 것은 / 무엇일까요?
+- N03 Trong bốn sách Phúc Âm, / có một cụm từ xuất hiện hơn tám mươi lần. — 네 권의 복음서 안에, / 여든 번 넘게 나오는 한 어구가 있습니다.
+- N09 Tin mà Chúa Giê-xu rao giảng nhiều nhất: / nước Đức Chúa Trời. — 예수께서 가장 많이 전파하신 소식: / 하나님의 나라.
+- T1 Nước Đức Chúa Trời — 하나님의 나라
+- N07 “Nước thiên đàng” và “nước Đức Chúa Trời” có cùng một nghĩa. — '천국(하늘나라)'과 '하나님의 나라'는 같은 한 뜻입니다.
+- N09c Nghe đến “thiên đàng”, / người ta dễ chỉ nghĩ đến nơi mình sẽ đến sau khi chết. — '천국'이라는 말을 들으면, / 사람들은 죽은 뒤에 자기가 갈 곳만 쉽게 생각합니다.
+- N09d Nước Đức Chúa Trời / là nơi Đức Chúa Trời làm Vua cai trị. — 하나님의 나라는 / 하나님이 왕이 되어 다스리시는 곳입니다.
+- N100 Đó chính là nước mà chúng ta luôn cầu xin trong Bài Cầu Nguyện Chung: / “Nước Cha được đến.” — 그것이 바로 우리가 주기도문(Bài Cầu Nguyện Chung)에서 늘 구하는 나라입니다: / '아버지의 나라가 오게 하소서.'
+- A01 Nước mà Vua cai trị ấy, / trông như thế nào? — 왕이 다스리시는 그 나라는, / 어떤 모습일까요?
+- A02 Khi phim này kết thúc, / chúng ta sẽ gom câu trả lời lại thành một câu. — 이 영화가 끝날 때, / 우리는 답을 모아 한 문장으로 만들 것입니다.
+- N101 Thế nhưng, ngay cả người đã nghe lời này gần nhất suốt ba năm / cũng hiểu lầm, cho đến tận thập tự giá. — 그런데, 삼 년 내내 이 말을 가장 가까이서 들은 사람조차 / 오해했습니다, 십자가에 이르기까지.
+- N102 Một người đánh cá xứ Ga-li-lê, Phi-e-rơ. — 갈릴리 지방의 한 어부, 베드로.
+- N103 Một lần kia, Phi-e-rơ thả lưới suốt đêm / mà chẳng bắt được con cá nào. — 한번은, 베드로가 밤새 그물을 내렸지만 / 물고기 한 마리도 잡지 못했습니다.
+- N104 Chúa Giê-xu bảo ông / chèo ra chỗ sâu mà thả lưới. — 예수께서 그에게 이르셨습니다, / 깊은 곳으로 저어 나가 그물을 내리라고.
+- N105 Cá lên nhiều đến nỗi lưới gần đứt. — 물고기가 너무 많이 올라와 그물이 거의 찢어질 지경이었습니다.
+- N106 Kinh ngạc trước mẻ cá ấy, / Phi-e-rơ sấp mình xuống ngang đầu gối Chúa Giê-xu. — 그 많은 고기 앞에 놀라, / 베드로는 예수의 무릎 앞에 엎드렸습니다.
+- N107 Chúa Giê-xu không lìa bỏ ông. — 예수께서는 그를 떠나 버리지 않으셨습니다.
+- N108 Phi-e-rơ bỏ hết mọi sự / mà theo Ngài. — 베드로는 모든 것을 버리고 / 그분을 따랐습니다.
+- N40 Muốn biết vì sao “nước Đức Chúa Trời đã đến gần” là tin mừng, / chúng ta phải trở về lúc ban đầu. / Từ ban đầu, Vua của thế gian là Đức Chúa Trời. — '하나님의 나라가 가까이 왔다'가 왜 기쁜 소식인지 알려면, / 우리는 태초로 돌아가야 합니다. / 태초부터, 세상의 왕은 하나님이십니다.
+- N41 Nhưng người đầu tiên muốn được giống như Đức Chúa Trời, / nên đã chống lại lời của Vua. — 그러나 첫 사람은 하나님과 같아지고 싶어서, / 왕의 말씀을 거역했습니다.
+- N42 Từ ngày ấy, thế gian mang bệnh. / Bệnh tật và sự chết, thù ghét và nước mắt. — 그날부터, 세상은 병을 지니게 되었습니다. / 질병과 죽음, 미움과 눈물.
+- N43 Vậy lời “nước Đức Chúa Trời đã đến gần” có nghĩa là: / chính Vua mà loài người đã xua đuổi, nay đích thân đến để cai trị lại. — 그러므로 '하나님의 나라가 가까이 왔다'는 말은 이런 뜻입니다: / 인류가 쫓아냈던 바로 그 왕이, 이제 친히 오셔서 다시 다스리신다는 것.
+- N43b Chúa Giê-xu, Con Đức Chúa Trời, / đã đến làm chính Vua ấy. — 하나님의 아들이신 예수께서 / 바로 그 왕으로 오셨습니다.
+- N44 Nơi Vua đến, / điều gì đã xảy ra? — 왕이 오신 곳에서, / 무슨 일이 일어났을까요?
+- N111 Trong nhà Phi-e-rơ, / bà gia đang nằm sốt đã chỗi dậy / hầu hạ Chúa Giê-xu và những người đi với Ngài. — 베드로의 집에서는, / 열병으로 누워 있던 장모가 일어나 / 예수와 그분과 함께 다니는 사람들을 시중들었습니다.
+- N45 Bốn người dỡ mái nhà, dòng một người bại xuống. / Trước khi chữa lành người ấy, Chúa Giê-xu phán thế này: — 네 사람이 지붕을 뜯고, 중풍병자 한 사람을 달아 내렸습니다. / 그 사람을 고치시기 전에, 예수께서 이렇게 말씀하셨습니다:
+- N46 Những người bị gạt ra ngoài / được ngồi chung bàn với Ngài. — 밖으로 밀려나 있던 사람들이 / 그분과 한 식탁에 함께 앉게 되었습니다.
+- N46b Lời nói ra để chê bai / lại cho thấy rõ nhất nước ấy là nước thế nào. — 흉보려고 한 말이 / 오히려 그 나라가 어떤 나라인지를 가장 분명하게 보여 주었습니다.
+- K01 Nơi Vua đến, / người ngã được đứng dậy, kẻ có tội được tha, / người bị gạt ra được ngồi vào bàn của Vua. — 왕이 오신 곳에서는, / 넘어진 사람이 일어서고, 죄 있는 자가 용서받고, / 밀려난 사람이 왕의 식탁에 앉게 되었습니다.
+- K02 Đây / chính là nước Đức Chúa Trời. — 이것이 / 바로 하나님의 나라입니다.
+- N10 Nghe tin Vua đã đến, / lòng Phi-e-rơ cũng rộn ràng. — 왕이 오셨다는 소식을 듣고, / 베드로의 마음도 설레었습니다.
+- N11 Thời quân Rô-ma giày xéo đất nước, / điều nhiều người trông đợi / là một vị vua sẽ đánh đuổi Rô-ma. — 로마 군대가 나라를 짓밟던 시절, / 많은 사람들이 기다린 것은 / 로마를 쫓아낼 한 왕이었습니다.
+- N12 Ngày mà năm cái bánh mạch nha và hai con cá / cho năm ngàn người ăn no, — 보리떡 다섯 개와 물고기 두 마리가 / 오천 명을 배불리 먹인 그날,
+- N12c dân chúng xôn xao rằng / Đấng họ trông đợi đã đến. — 백성들은 웅성거렸습니다, / 자기들이 기다리던 분이 오셨다고.
+- N119 Khi họ muốn ép Ngài làm vua, / Chúa Giê-xu lui lên núi một mình. — 그들이 억지로 그분을 왕으로 삼으려 하자, / 예수께서는 홀로 산으로 물러가셨습니다.
+- N120 Một ngày kia, Chúa Giê-xu hỏi các môn đồ: / “Còn các ngươi thì xưng ta là ai?” — 어느 날, 예수께서 제자들에게 물으셨습니다: / '그러면 너희는 나를 누구라 하느냐?'
+- N121 Phi-e-rơ thưa. — 베드로가 여쭈었습니다.
+- N121b “Christ” nghĩa là “Đấng chịu xức dầu”, / là Vua mà Đức Chúa Trời đã hứa sẽ sai đến. — '그리스도'는 '기름 부음 받은 분'이라는 뜻으로, / 하나님이 보내시겠다고 약속하신 왕입니다.
+- N122 Đó là lời xưng nhận đúng. / Nhưng khi Chúa Giê-xu phán rằng Ngài phải chịu khổ tại Giê-ru-sa-lem, / bị giết, rồi sống lại, — 그것은 올바른 고백이었습니다. / 그러나 예수께서 자신이 예루살렘에서 고난을 받고, / 죽임을 당하고, 다시 살아나야 한다고 말씀하시자,
+- N123 Phi-e-rơ kéo Ngài riêng ra mà can gián. — 베드로는 그분을 따로 끌고 가서 말렸습니다.
+- N124 Vị vua Phi-e-rơ trông đợi / không phải là một vị vua phải chết. — 베드로가 기다린 왕은 / 죽어야 하는 왕이 아니었습니다.
+- N126 Gia-cơ và Giăng, những người cùng Phi-e-rơ bỏ lưới, / xin được ngồi trong vinh hiển, một người bên hữu và một người bên tả Ngài. — 베드로와 함께 그물을 버린 야고보와 요한은, / 영광 가운데, 한 사람은 그분의 오른편에 한 사람은 왼편에 앉게 해 달라고 구했습니다.
+- N22d Tự gọi mình là Con người, / Chúa Giê-xu cho biết vì sao Ngài đã đến. — 자신을 인자(사람의 아들)라 부르시며, / 예수께서는 왜 오셨는지 알려 주셨습니다.
+- N22e Giá chuộc / là cái giá trả thay cho tội lỗi của nhiều người. — 대속물(giá chuộc)은 / 많은 사람의 죄를 대신하여 치르는 값입니다.
+- N130 Vậy nước mà Chúa Giê-xu đã hình dung, / là nước như thế nào? — 그러면 예수께서 그리셨던(hình dung) 나라는, / 어떤 나라일까요?
+- N131 Như hạt giống nhỏ nhất lớn lên thành cây cho chim chóc làm tổ, / nước ấy bắt đầu với Chúa Giê-xu và vài người đánh cá xứ Ga-li-lê. — 가장 작은 씨가 자라 새들이 둥지를 트는 나무가 되듯, / 그 나라는 예수와 갈릴리 지방 어부 몇 사람으로 시작되었습니다.
+- N20 Vậy ai sẽ được vào nước ấy? / Khi người ta đem con trẻ đến cùng Ngài, môn đồ trách họ. — 그러면 누가 그 나라에 들어가게 될까요? / 사람들이 어린아이들을 그분께 데려오자, 제자들이 그들을 꾸짖었습니다.
+- N20b Thấy vậy, Chúa Giê-xu giận. — 그것을 보시고, 예수께서 노하셨습니다.
+- N21 Không phải nước giành lấy bằng sức mạnh, / mà là nước nhận lấy bằng đôi tay trắng. — 힘으로 빼앗는 나라가 아니라, / 빈손(đôi tay trắng)으로 받는 나라입니다.
+- N132 Tại Giê-ri-cô, Ngài tìm đến / một người mà ai cũng chỉ trỏ. — 여리고에서, 그분은 / 누구나 손가락질하던 한 사람을 찾아가셨습니다.
+- N32 Đó là Xa-chê, người đứng đầu những kẻ thâu thuế. / Ông là người giàu có, thu thuế cho Rô-ma, / và người ta gọi ông là kẻ có tội. — 그는 삭개오, 세리들의 우두머리였습니다. / 그는 부자였고, 로마를 위해 세금을 걷었으며, / 사람들은 그를 죄인이라 불렀습니다.
+- N33 Người ta lằm bằm rằng Ngài vào nhà kẻ có tội, / nhưng Xa-chê vui mừng rước Vua vào nhà. — 사람들은 그분이 죄인의 집에 들어갔다고 수군거렸지만, / 삭개오는 기뻐하며 왕을 집으로 모셔 들였습니다.
+- N33b Rồi Xa-chê đứng dậy thưa: — 그리고 삭개오가 일어서서 여쭈었습니다:
+- N33c Chúa Giê-xu phán: — 예수께서 말씀하셨습니다:
+- N34 Không ai bảo ông làm thế. / Ông không trở nên tốt rồi mới gặp Vua, / mà vì gặp Vua nên ông đã đổi khác. — 아무도 그에게 그렇게 하라고 하지 않았습니다. / 그는 선해진 다음에 왕을 만난 것이 아니라, / 왕을 만났기 때문에 달라진 것입니다.
+- N35 Vì Vua đã tìm đến và tiếp nhận ông trước, / nên giờ đây ông cũng sẽ tìm đến người khác. — 왕이 먼저 찾아와 그를 받아 주셨기에, / 이제 그도 다른 사람을 찾아가게 될 것입니다.
+- K03 Người bị mọi người chỉ trỏ / đã rước Vua vào nhà mình. — 모든 사람에게 손가락질받던 사람이 / 왕을 자기 집에 모셔 들였습니다.
+- K04 Đây / chính là nước Đức Chúa Trời. — 이것이 / 바로 하나님의 나라입니다.
+- N133 Và cuối cùng, con đường nhìn thấy Giê-ru-sa-lem. / Khi dân chúng reo hò rằng Vua đang đến, — 그리고 마침내, 예루살렘이 보이는 길. / 백성들이 왕이 오신다고 환호할 때,
+- N134 Chúa Giê-xu, / nhìn thành mà khóc. — 예수께서는, / 성을 바라보며 우셨습니다.
+- N135b Vua đích thân đến để ban bình an, / thành ấy lại không nhận biết. — 평안을 주시려고 친히 오신 왕을, / 그 성은 알아보지 못했습니다.
+- N136 Nước Chúa Giê-xu đã hình dung là nước mà những người bị mất như Xa-chê / trở về cùng Đức Chúa Trời. — 예수께서 그리셨던 나라는 삭개오 같은 잃어버린 사람들이 / 하나님께로 돌아오는 나라였습니다.
+- N137 Dù vậy, Ngài / vẫn đi vào thành ấy. — 그래도, 그분은 / 여전히 그 성으로 들어가셨습니다.
+- N140 Đêm cuối cùng, Phi-e-rơ hứa chắc với Chúa Giê-xu. — 마지막 밤, 베드로는 예수께 굳게 약속했습니다.
+- N141 Chúa Giê-xu phán với ông / rằng hôm nay trước khi gà gáy, ông sẽ chối Ngài ba lần. — 예수께서 그에게 말씀하셨습니다, / 오늘 닭이 울기 전에, 그가 세 번 그분을 부인할 것이라고.
+- N142 Đêm ấy, một đoàn người cầm gươm và gậy / đến bắt Chúa Giê-xu. — 그날 밤, 한 무리가 칼과 몽둥이를 들고 / 예수를 잡으러 왔습니다.
+- N143 Phi-e-rơ rút gươm, / chém đứt tai đầy tớ của thầy cả thượng phẩm. — 베드로는 칼을 뽑아, / 대제사장의 종의 귀를 베어 떨어뜨렸습니다.
+- N144 Ông vẫn còn / nghĩ đến một nước được dựng nên bằng gươm. — 그는 아직도 / 칼로 세워지는 나라를 생각하고 있었습니다.
+- N145 Chúa Giê-xu bảo ông tra gươm vào vỏ, / rờ tai người ấy chữa lành, rồi bị điệu đi. — 예수께서는 그에게 칼을 칼집에 꽂으라 하시고, / 그 사람의 귀를 만져 고치신 뒤, 끌려가셨습니다.
+- N146 Phi-e-rơ theo xa xa, / rồi sưởi bên lửa than trong sân nhà thầy cả thượng phẩm. — 베드로는 멀찍이 따라가, / 대제사장 집 뜰의 숯불(lửa than) 곁에서 불을 쬐었습니다.
+- N147 Khi một đầy tớ gái nhận ra ông, Phi-e-rơ nói: / “Ta không biết người đó.” — 한 여종이 그를 알아보자, 베드로가 말했습니다: / '나는 그 사람을 모른다.'
+- N148 Hai lần, rồi ba lần. — 두 번, 그리고 세 번.
+- N149 Lời thứ ba chưa dứt, / thì gà gáy. — 세 번째 말이 끝나기도 전에, / 닭이 울었습니다.
+- K05 Nước mà Phi-e-rơ định dựng nên bằng gươm / đã sụp đổ trong đêm ấy. — 베드로가 칼로 세우려던 나라는 / 그 밤에 무너졌습니다.
+- N14 Khi trời sáng, Chúa Giê-xu / đứng trước quan tổng đốc Phi-lát. — 날이 밝자, 예수께서는 / 총독 빌라도 앞에 서셨습니다.
+- N14b Thanh gươm Phi-e-rơ rút ra mấy giờ trước / không bao giờ dựng nên được nước này. — 몇 시간 전 베드로가 뽑은 칼은 / 결코 이 나라를 세울 수 없습니다.
+- N23c Vị Vua đến để hầu việc người ta / đã bị đóng đinh trên thập tự giá. — 사람들을 섬기러 오신 왕이 / 십자가에 못 박히셨습니다.
+- N151 Trên tấm bảng phía trên thập tự giá / có ghi: “Vua dân Giu-đa.” — 십자가 위쪽 패에는 / '유대인의 왕'이라고 쓰여 있었습니다.
+- N24 Tội danh họ ghi lên để kết án Ngài / thật ra lại là sự thật. — 그분을 정죄하려고 그들이 써 붙인 죄목이 / 사실은 진실이었습니다.
+- N152 Hai kẻ cướp / bị đóng đinh bên hữu và bên tả Ngài. — 강도 둘이 / 그분의 오른편과 왼편에 못 박혔습니다.
+- N24c Bên hữu và bên tả mà các môn đồ từng xin, / nơi ấy dựng những cây thập tự. — 제자들이 구했던 오른편과 왼편, / 그곳에 십자가들이 서 있었습니다.
+- N150 Phi-e-rơ, người đã hứa chết với Ngài, không có ở bên Ngài. — 그분과 함께 죽겠다고 약속한 베드로는, 그분 곁에 없었습니다.
+- N25 Lúc đầu cả hai kẻ cướp đều nhạo báng Chúa Giê-xu. / Nhưng rồi một người trong họ đã đổi khác. — 처음에는 두 강도 모두 예수를 조롱했습니다. / 그러나 그 가운데 한 사람이 달라졌습니다.
+- N25d Người ấy trách kẻ cướp kia, / và nhận thật tội mình. — 그는 다른 강도를 꾸짖고, / 자기 죄를 솔직히 인정했습니다.
+- N25b Người ấy không còn thời gian để làm điều lành, / cũng chẳng có gì để đền đáp. — 그에게는 선한 일을 할 시간이 더는 없었고, / 갚아 드릴 것도 아무것도 없었습니다.
+- N25c Với đôi tay trắng, người ấy đã vào nước ấy. — 빈손으로, 그는 그 나라에 들어갔습니다.
+- K06 Trước hơi thở cuối cùng, / một kẻ có tội đã được tha. — 마지막 숨 앞에서, / 한 죄인이 용서받았습니다.
+- K07 Đây / chính là nước Đức Chúa Trời. — 이것이 / 바로 하나님의 나라입니다.
+- N25e Khi Chúa Giê-xu tắt hơi, / trong đền thờ đã xảy ra điều này. — 예수께서 숨을 거두실 때, / 성전 안에서 이런 일이 일어났습니다.
+- N25f Sâu trong đền thờ là nơi chí thánh, mỗi năm chỉ thầy cả thượng phẩm được vào một lần. / Bức màn của nơi ấy ngăn cách Đức Chúa Trời với loài người. — 성전 깊숙한 곳에 지성소가 있었고, 해마다 대제사장만 한 번 들어갈 수 있었습니다. / 그곳의 휘장이 하나님과 사람을 갈라놓고 있었습니다.
+- N25g Giờ đây, hễ ai tin Chúa Giê-xu, / đều có thể nhờ huyết Ngài mà đến trước mặt Đức Chúa Trời. — 이제, 예수를 믿는 사람은 누구든지 / 그분의 피를 힘입어 하나님 앞에 나아갈 수 있습니다.
+- N26 Cánh cửa của nước ấy, vốn đóng lại vì tội lỗi chúng ta, / Vua đã mở ra bằng chính mạng sống của Ngài. — 우리 죄 때문에 닫혀 있던 그 나라의 문을, / 왕이 자기 목숨으로 여셨습니다.
+- N26b Ngài đã trả thay giá tội lỗi của chúng ta, / để chúng ta, những kẻ đã xua đuổi Đức Chúa Trời, có thể trở về cùng Vua. — 그분이 우리 죄의 값을 대신 치르셔서, / 하나님을 쫓아냈던 우리가 왕께로 돌아갈 수 있게 하셨습니다.
+- N27 Đến ngày thứ ba sau khi chết trên thập tự giá, Vua ấy / đã thắng sự chết và sống lại. — 십자가에서 죽으신 뒤 셋째 날에, 그 왕은 / 죽음을 이기고 다시 살아나셨습니다.
+- N159 Các môn đồ, và Phi-e-rơ. / Người đã chối Ngài ba lần được gọi đích danh. — 제자들, 그리고 베드로. / 그분을 세 번 부인한 사람이 이름으로 콕 집어 불렸습니다.
+- N160 Sau khi gặp Chúa Giê-xu sống lại, theo như lời Ngài, / Phi-e-rơ trở về Ga-li-lê và lại cầm lấy lưới. — 다시 살아나신 예수를 만난 뒤, 그분의 말씀대로, / 베드로는 갈릴리로 돌아가 다시 그물을 잡았습니다.
+- N161 Đêm ấy, họ cũng chẳng bắt được gì. — 그 밤에도, 그들은 아무것도 잡지 못했습니다.
+- N162 Khi trời vừa sáng, có ai đó đứng trên bờ / bảo họ thả lưới bên hữu thuyền. — 날이 막 밝을 때, 누군가가 물가에 서서 / 그들에게 배 오른편에 그물을 던지라고 했습니다.
+- N163 Cá nhiều đến nỗi họ không kéo lưới lên được. / Như ngày Ngài kêu gọi ông lần đầu. — 물고기가 너무 많아 그물을 끌어 올릴 수 없었습니다. / 그분이 처음 그를 부르시던 날처럼.
+- N163b Nhưng lần này, dù kéo vào tận bờ, / lưới vẫn không đứt. — 그러나 이번에는, 물가까지 끌어오는데도 / 그물이 찢어지지 않았습니다.
+- N164 Nghe nói “Ấy là Chúa!”, Phi-e-rơ lấy áo quấn mình / rồi nhảy xuống nước. — '주시라!'는 말을 듣고, 베드로는 옷을 몸에 두르고 / 물로 뛰어들었습니다.
+- N165 “Lửa than”: trong nguyên văn Hy Lạp, chữ này chỉ xuất hiện hai lần trong Tân Ước. / Ngọn lửa của đêm Phi-e-rơ chối Chúa, và buổi sáng này. — '숯불(lửa than)': 그리스어 원문에서 이 낱말은 신약에 단 두 번 나옵니다. / 베드로가 주를 부인한 밤의 불, 그리고 이 아침.
+- N166 Với người đã chối Ngài ba lần, / Chúa Giê-xu gọi ông bằng tên cũ là Si-môn, và hỏi ông ba lần. — 자기를 세 번 부인한 사람에게, / 예수께서는 그의 옛 이름 시몬으로 부르시며, 세 번 물으셨습니다.
+- N167 Hai lần Phi-e-rơ thưa / rằng ông yêu Chúa. — 두 번 베드로는 여쭈었습니다, / 자기가 주님을 사랑한다고.
+- N168 Ngài không quở trách ông. / Ngài giao lại công việc ấy cho ông. — 그분은 그를 꾸짖지 않으셨습니다. / 그분은 그 일을 그에게 다시 맡기셨습니다.
+- K13 Ngay trong đêm ấy, trước khi Phi-e-rơ chối Ngài, / Chúa Giê-xu đã phán với ông điều này. — 바로 그 밤, 베드로가 그분을 부인하기 전에, / 예수께서는 이미 그에게 이렇게 말씀하셨습니다.
+- K08 Người đã ngã / lại đứng dậy. — 넘어졌던 사람이 / 다시 일어섰습니다.
+- K09 Đây / chính là nước Đức Chúa Trời. — 이것이 / 바로 하나님의 나라입니다.
+- N15c Nhưng ngay trước khi Ngài được cất lên trời, / các môn đồ hỏi Ngài. — 그런데 그분이 하늘로 들려 올라가시기 바로 전, / 제자들이 그분께 물었습니다.
+- N15d Đến lúc ấy, họ vẫn còn trông đợi / một nước Y-sơ-ra-ên được lập lại trước mắt. — 그때까지도, 그들은 여전히 / 눈앞에 다시 세워지는 이스라엘 나라를 기다리고 있었습니다.
+- N28c Thay vì cho họ biết thời điểm, / Chúa Giê-xu hứa ban Đức Thánh Linh và giao việc cho họ. — 그들에게 때를 알려 주시는 대신, / 예수께서는 성령을 주시겠다고 약속하시고 그들에게 일을 맡기셨습니다.
+- N170 Vào ngày Đức Thánh Linh đến như lời hứa, / chính Phi-e-rơ từng run sợ trước một đầy tớ gái đã đứng lên rao giảng về Chúa Giê-xu. — 약속대로 성령이 오신 날, / 한 여종 앞에서 떨던 바로 그 베드로가 일어서서 예수를 전파했습니다.
+- K11 Người từng trông đợi một nước được dựng nên bằng gươm / đã lớn tiếng tuyên bố: — 칼로 세워지는 나라를 기다리던 사람이 / 소리 높여 선포했습니다:
+- K12 Đấng đã bị đóng đinh trên thập tự giá / chính là Vua ấy. — 십자가에 못 박히신 분이 / 바로 그 왕이십니다.
+- N172 Ngày ấy, ba ngàn người chịu phép báp-têm, / đúng như lời Ngài: “Ngươi sẽ nên tay đánh lưới người.” — 그날, 삼천 명이 세례를 받았습니다, / 그분의 말씀 그대로: '네가 사람을 낚는 자가 되리라.'
+- N173 Không ai bảo, nhưng những người tin / đã chia của mình cho người nào có cần. — 아무도 시키지 않았지만, 믿는 사람들은 / 필요가 있는 누구에게나 자기 것을 나누어 주었습니다.
+- N174 Người đánh cá đã nghe “Hãy chăn chiên ta” bên lửa than / về sau viết trong một bức thư: — 숯불 곁에서 '내 양을 치라'는 말씀을 들은 그 어부는 / 훗날 한 편지에 이렇게 썼습니다:
+- N36 Trong ngày Chúa Giê-xu trở lại, / Vua sẽ phán với dân của nước Ngài như vầy. — 예수께서 다시 오시는 날, / 왕은 자기 나라의 백성에게 이렇게 말씀하실 것입니다.
+- S1 Vậy nước Đức Chúa Trời / là bất cứ nơi nào Vua Giê-xu cai trị. — 그러므로 하나님의 나라는 / 왕이신 예수께서 다스리시는 곳이면 어디든지입니다.
+- S2 Là nơi người ngã được đứng dậy, kẻ có tội được tha, / người bị gạt ra được ngồi vào bàn của Vua. — 넘어진 사람이 일어서고, 죄인이 용서받고, / 밀려난 사람이 왕의 식탁에 앉는 곳입니다.
+- S3 Vua đã mở nước ấy / không phải bằng gươm, mà bằng thập tự giá. — 왕은 그 나라를 여셨습니다, / 칼이 아니라 십자가로.
+- S4 Giờ đây nước ấy lớn lên như hột cải, / và trong ngày Vua trở lại, sẽ được trọn vẹn. — 이제 그 나라는 겨자씨처럼 자라고, / 왕이 다시 오시는 날, 온전하게 될 것입니다.
+- N180 Cho đến ngày ấy, khi chúng ta hiểu lầm, vấp ngã và khóc như Phi-e-rơ, / Vua lại tìm đến chúng ta và gọi chúng ta trở về. — 그날까지, 우리가 베드로처럼 오해하고, 넘어지고, 울 때, / 왕은 다시 우리를 찾아오시고 우리를 돌아오라 부르십니다.
+- N29d Khi chúng ta đáp lại lời kêu gọi ấy, tin và theo Chúa Giê-xu là Vua của mình, / nước ấy đến trong đời sống chúng ta ngay bây giờ. — 우리가 그 부르심에 응답하여, 예수를 자기 왕으로 믿고 따를 때, / 그 나라는 바로 지금 우리 삶에 옵니다.
+- N29e Vì Vua đã tìm đến chúng ta trước, / chúng ta cũng tìm đến một người rất hèn mọn bên cạnh mình. — 왕이 먼저 우리를 찾아오셨기에, / 우리도 곁에 있는 아주 작은 한 사람을 찾아갑니다.
+- N30 “Nước Cha được đến” trong Bài Cầu Nguyện Chung / là lời cầu nguyện: “Lạy Đức Chúa Trời, xin hãy làm Vua cai trị / cả thế gian và đời sống con.” — 주기도문의 '아버지의 나라가 오게 하소서'는 / 이런 기도입니다: '하나님, 왕이 되어 다스려 주소서 / 온 세상과 제 삶을.'

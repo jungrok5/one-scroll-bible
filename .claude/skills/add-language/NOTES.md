@@ -256,3 +256,7 @@ non-derivable gotchas live here:
   script) instead of via a sub-agent.
 - **Deploy is standing-authorized per-batch under "auto mode"** but each batch must pass the gate + review first.
   ff-only: `git checkout main → git pull --ff-only → git merge --ff-only <work> → git push → checkout <work>`.
+- **bible.com markup change (2026-12-17)**: the `nodejs.bible.com` chapter API answers **406**, the www page has no
+  `chapterInfo`, and class names are hashed (`cat7xG_verse` / `cat7xG_content` / `cat7xG_note`). Symptom: every verse
+  `MISSING` and every check-quotes line `MISMATCH`. `fetch-verse.mjs` now strips the hash prefix and parses the www
+  chapter page HTML itself (3rd fallback). If it breaks again, look at the page's `data-usfm` spans first.

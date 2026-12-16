@@ -138,6 +138,14 @@
    "job": "sfx",
    "used": 44,
    "note": "#226·#227 R29 성 무너짐·R30 환호 × 2가지"
+  },
+  {
+   "at": "2026-12-16T16:15",
+   "service": "elevenlabs",
+   "job": "narration-en",
+   "before": 80349,
+   "after": 85832,
+   "used": 5483
   }
  ]
 }

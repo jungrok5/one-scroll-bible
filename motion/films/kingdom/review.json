@@ -5069,6 +5069,24 @@
    "round": 9,
    "applied": "썸네일 A/B 2개 실행 중 — 1번 A-feed(바닷가 내 양을 먹이라, 아내) · 2번 A-peter(베드로 통곡), 글자 같고 그림만 비교. 앞 테스트 기록 지워짐(관리자 OK). publish_plan.ab·uploaded.json h.thumb_ab",
    "applied_at": "2026-12-15 23:31 KST"
+  },
+  {
+   "at": "2026-12-17 00:21 KST",
+   "who": "관리자",
+   "said": "영어 원고 검수 수정: 목록대로 반영 (HIGH 1 + MED 17 + LOW 일부)",
+   "status": "applied",
+   "round": 9,
+   "applied": "en.json 28줄 고침 — N25b·N03·N43·N45·N121b·C12·N130·N136·N137·N14·N27·N25f·N159·N166·K13·N170·K11·S1·N180 + 인용 첫 글자 대문자(Q41·Q10·Q132·Q140)·끝 쉼표(Q19b·Q21)·L100·N165·N172; 나머지 LOW 35개는 안 함(motion/reviews/film-kingdom-en.md)",
+   "applied_at": "2026-12-17 00:21 KST"
+  },
+  {
+   "at": "2026-12-17 00:21 KST",
+   "who": "관리자",
+   "said": "영어만 만들고 다국어 자막을 넣는게 아니었나? 어쨋든 영어만 하자 이번에",
+   "status": "applied",
+   "round": 9,
+   "applied": "「kingdom」 국제판 해설은 영어만(약 11,000크레딧, 1테이크·나쁜 줄만 다시). es·pt-BR 해설 트랙은 만들지 않고 자막(27개)만. targets intl.voice_langs를 앞으로도 바꿀지는 관리자에게 물음",
+   "applied_at": "2026-12-17 00:21 KST"
   }
  ],
  "process_changes": [
@@ -10072,19 +10090,32 @@
   "portrait_long": "비공개 — 관리자 2026-12-15 #308 \"세로는 비공개로 바꿔\" (공개 18:34 → 같은 날 비공개, FQiYaXRCOiw)"
  },
  "intl_progress": {
-  "at": "2026-12-15",
+  "at": "2026-12-17",
   "done": [
-   "한국어 본편 가로·세로 공개(2026-12-15) · 한국어 자막 · 자동 자막 1차 삭제"
+   "한국어 본편 가로·세로 공개(2026-12-15) · 한국어 자막 · 자동 자막 1차 삭제",
+   "1~9단계 끝(2026-12-16)",
+   "10-1 en.json(ESV) 197줄 작성 · check-quotes 36/36 ok (2026-12-17)",
+   "CAPTIONS-BRIEF.md (i18n-brief --point/--notes)",
+   "영어 검수(film-kingdom-en.md) → 관리자 OK(#316) en.json 28줄 고침 · check-quotes en 38/38",
+   "해설은 이번엔 영어만(관리자 #317) — es·pt-BR 해설 트랙 없음, 자막만",
+   "영어판 가로 렌더 motion/out/film-en-h.mp4",
+   "영어 해설 156줄 녹음(flow BYDs9snhCZMLuPSyaLD5, 1테이크, 5,483크레딧) · takes-en · place-en.json(156줄 모두 자리 맞음) · prompts.json",
+   "번역 묶음 끝: es-pt-fr-it-de (5개 38/38) · zh-ja-vi-th (5개 38/38)",
+   "fetch-verse 고침(bible.com 마크업 바뀜)"
   ],
-  "running": [],
+  "running": [
+   "소리 섞기 kingdom h --lang en",
+   "영어 글자 배치 검사(en-layout)",
+   "원어민 검수 es-pt-fr-it-de · zh-ja-vi-th",
+   "번역 pl-ru-tr-uz-id · ar-fa-hi-bn-ta-ne · tl-sw-km-mn-my"
+  ],
   "owner": [],
   "next": [
-   "9 공개 직후: 고정 댓글·최종 화면(가로·세로) · 14분 허브 카드/고정 댓글/설명 첫 줄 → 본편 · 주제곡 설명·고정 댓글·최종 화면 → 본편 · 썸네일 B·C 테스트 · crosslinks --check · 다음 날 asr-off 2차",
-   "5.5 쇼츠 18편 올리기·예약(다음 날부터 매일, 주일 건너뜀)",
-   "8 인스타·스레드",
-   "10 국제판: en.json(본 세션) → 영어 검수 → 영어판 렌더 → 해설 트랙(intl.voice_langs) → 국제 채널",
-   "11 자막 27개 언어: i18n-brief → 묶음별 번역 에이전트 → 원어민 검수 → 업로드(한국어판·국제판) — 10과 동시에",
-   "12 국제판 공개 · 13 사이트 /film·피드백 정리"
+   "영어 해설 받아쓰기 검사(Scribe, 약 12분×430 ≈ 5,200 — 관리자 허락 필요) 또는 의심 줄만",
+   "검수 HIGH/MED 정리 → 관리자 확인 → 고치고 재검수",
+   "자막 vtt(captions-on-ko · --timing en) → 업로드(한국어판 가로 + 국제판 가로)",
+   "국제판 제목·설명·썸네일 → 국제 채널 비공개 업로드",
+   "12 국제판 공개(관리자 OK) · 13 사이트·피드백 정리"
   ]
  }
 }

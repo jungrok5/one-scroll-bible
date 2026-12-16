@@ -18,16 +18,15 @@ Narration (`kind: narr`): {narr}
 Quotes (`kind: quote`, usfm): {quotes}
 
 ## Rules (AGENTS.md — the site's translation rules apply)
-1. **Scripture verbatim** from the site pack's Bible: `node .claude/skills/add-language/lib/fetch-verse.mjs <yv> JHN.1.41,1SA.16.13,…`
+1. **Scripture verbatim** from the site pack's Bible: `node .claude/skills/add-language/lib/fetch-verse.mjs <yv> <USFM,…>` (the list below)
    (WebFetch is forbidden — it invents verses). Take the contiguous fragment(s) that match what the Korean line shows; `…` only where
-   the Korean skips words (K3, Q5, Q9, Q11, Q14 start or contain `…`, like en.json). Each quote gets `"cite"` (book name + chapter:verse
+   the Korean skips words (exactly where en.json's text starts with or contains `…`). Each quote gets `"cite"` (book name + chapter:verse
    in that Bible's own style and **its own numbering**) and, when that Bible numbers the verse differently, `"usfm"` with that edition's
    USFM (Psalm 22 is Psalm 21 in LXX/Slavonic-numbered Bibles — ru/uz etc.; check by fetching). God's name exactly as that Bible prints it.
    `"voice"`: the part read aloud / shown as the caption when the Korean has `voice` — verbatim, contiguous, from the same verse; for
-   verb-final languages pick the contiguous clause that carries the Korean voice's meaning (see en.json K3/Q2/Q3/Q5/Q9/Q11/Q14/Q13).
-   `"hl"`: copy only when en.json has it — the gold word, a phrase that appears literally in your text (Q1/Q2/Q13 = the word
-   "Christ" as your Bible prints it in that verse; K1 "oil", K2 "on Aaron's head", K3 "anoint", Q3 "far be it", Q4 "pierced",
-   Q5/Q6 "forsaken me", Q7 "cast lots", Q9 "anointed", Q11 "hanging him on a tree", Q12 "raised him", Q14 "through his name").
+   verb-final languages pick the contiguous clause that carries the Korean voice's meaning (see the en.json lines that have `voice`).
+   `"hl"`: copy only when en.json has it — the gold word: the phrase of YOUR text that carries the meaning of en.json's `hl`,
+   copied literally from your text (it must appear in it). Film-specific gold words are in the key point below.
 2. **The film's key point** (written by hand for each film — the words that must tie visibly to the quoted verses):
    {point}
 3. **Narration prose**: translate from the Korean, faithful in meaning (en.json is the reviewed English rendering — use it to check
@@ -44,5 +43,5 @@ Quotes (`kind: quote`, usfm): {quotes}
 `node -e "JSON.parse(require('fs').readFileSync('motion/films/{film}/i18n/<code>.json','utf8'))"`.
 
 ## Report (final message — short)
-Per language: the check-quotes result; any versification differences (which `usfm`); which words you used for Christ / Messiah /
-anoint; and a **literal Korean back-translation** of every narration line + T1, written to `motion/films/{film}/i18n/backtr-<code>.md` (not in the message). Do not edit any other file.
+Per language: the check-quotes result; any versification differences (which `usfm`); which words you used for the film's
+key terms (key point below); and a **literal Korean back-translation** of every narration line + T1, written to `motion/films/{film}/i18n/backtr-<code>.md` (not in the message). Do not edit any other file.

@@ -421,8 +421,14 @@ const G = {
     if (existsSync(wf)) {
       const usesSync = /Film\.(hlk|timed)\(/.test(c.html || (existsSync(join(c.d, 'film.html')) ? readFileSync(join(c.d, 'film.html'), 'utf8') : ''));
       if (usesSync && !existsSync(sf)) why.push(`sound/sync-ko.json 없음 — node motion/films/word-sync.mjs ${c.film}`);
-      else if (existsSync(sf) && [wf, join(c.d, 'script.json')].some(f => mt(f) > mt(sf))) why.push(`단어 시각·원고가 바뀐 뒤 word-sync.mjs ${c.film}를 다시 돌리지 않았다`);
-      if (existsSync(sf) && existsSync(join(sd, 'actions.json')) && mt(sf) > mt(join(sd, 'actions.json'))) why.push(`sync-ko.json이 바뀐 뒤 그림을 다시 재지 않았다 — actions.mjs ${c.film}`);
+      // content, not file times (2026-12-16): sync-ko.src.json = hash of the words + script word-sync read; actions.json.sync = hash of
+      // the sync it measured. Older films without the stamps fall back to file times.
+      const H16 = f => createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 16), stamp = J(join(sd, 'sync-ko.src.json'));
+      const srcNow = existsSync(wf) && existsSync(join(c.d, 'script.json')) ? createHash('sha256').update(readFileSync(wf) + '\0' + readFileSync(join(c.d, 'script.json'))).digest('hex').slice(0, 16) : null;
+      if (usesSync && !existsSync(sf)) { /* reported above */ }
+      else if (existsSync(sf) && (stamp ? stamp.src !== srcNow : [wf, join(c.d, 'script.json')].some(f => mt(f) > mt(sf)))) why.push(`단어 시각·원고가 바뀐 뒤 word-sync.mjs ${c.film}를 다시 돌리지 않았다`);
+      const aj = J(join(sd, 'actions.json'));
+      if (existsSync(sf) && aj && (aj.sync ? aj.sync !== H16(sf) : mt(sf) > mt(join(sd, 'actions.json')))) why.push(`sync-ko.json이 바뀐 뒤 그림을 다시 재지 않았다 — actions.mjs ${c.film}`);
       const w = node([join(FILMS, 'word-sync.mjs'), c.film, 'ko', '--json']), arr = JSON.parse((w.stdout || '[]').trim() || '[]');
       // films already public before #184 are measured but not blocked (targets.json word_sync_published)
       if (!(T.sound.word_sync_published || []).includes(c.film)) for (const o of arr) { if (o.note) { if (o.hl) why.push(`${o.id} 「${o.hl}」 ${o.note}`); continue; }

@@ -108,8 +108,13 @@ if (cmd === 'approve') {
   // the final cut: an OK that waits on something ("끝나는 대로", "되면") is not one, and the files it covers are fingerprinted (rule final-cut-confirm)
   if (s.id === 'final' && /끝나는 ?대로|되면|고치면|하고 나서|끝나면/.test(note)) { console.error('조건부 말은 최종본 컨펌이 아니다 — 관리자가 올릴 파일을 끝까지 보고 한 말을 적는다'); process.exit(1); }
   const files = s.id === 'final' ? finalPrint(ctx(film)) : null; if (files && Object.values(files).some(v => !v)) { console.error('올릴 1440 파일이 없다: ' + JSON.stringify(files)); process.exit(1); }
+  // the final cut seals everything before it: 「kingdom」 went public with stage 4 never approved and stage 5 out of date (2026-12-16) —
+  // so a final OK is taken only when every earlier stage is done; --force "<why>" records the exception next to the OK
+  if (s.id === 'final') { const c = ctx(film), open = STAGES.filter(x => x.n < s.n).map(x => [x, stageStatus(c, x)]).filter(([, r]) => !r.done);
+    if (open.length && !force) { console.error('앞 단계가 끝나지 않아 최종본 컨펌을 받지 않는다:\n' + open.map(([x, r]) => `  ✗ ${x.n} ${x.name}${r.ok ? ' — 승인 대기: ' + x.approve : ''}`).join('\n') + `\n고치거나 승인을 기록한 뒤 다시. 그대로 둘 이유가 있으면 --force "<이유>"`); process.exit(1); }
+    if (open.length) console.log(`⚠ 앞 단계 ${open.map(([x]) => x.n).join('·')} 미완 — 이유를 기록: ${force}`); }
   const r = readR(); r.pipeline = r.pipeline || {}; r.pipeline.approvals = r.pipeline.approvals || {};
-  r.pipeline.approvals[s.id] = { at: new Date().toISOString(), note, ...(files ? { files } : {}) }; writeR(r);
+  r.pipeline.approvals[s.id] = { at: new Date().toISOString(), note, ...(files ? { files } : {}), ...(s.id === 'final' && typeof force === 'string' ? { forced: force } : {}) }; writeR(r);
   if (s.id === 'review') snap('approved-review');
   console.log(`승인 기록: ${s.id} — ${note}${s.id === 'review' ? ' (승인한 원고를 rounds/script-approved-review.json에)' : ''}`); process.exit(0);
 }

@@ -300,7 +300,8 @@ for (const [p, v] of Object.entries(parts)) { const ls = PL.filter(l => String(l
 const kinds = {}; for (const x of acts) kinds[x.kind] = (kinds[x.kind] || 0) + 1;
 const srcFiles = ['film.html', 'script.json', 'sound/cues.json', 'sound/actions-manual.json', ...readdirSync(D).filter(f => f.endsWith('.js'))].filter(f => existsSync(join(D, f))).map(f => `motion/films/${film}/${f}`).concat(video ? [video.file] : []);
 const pm = n => +(n / (dur / 60)).toFixed(1);
-const outFile = { film, dur, ori: ORI, read: P ? 'page' : 'static', made: new Date().toISOString().slice(0, 16), cover, cover_of: ranked ? 'must' : 'need', need: need.length, need_kinds: NEED,
+const syncF = join(S, 'sync-ko.json'), syncHash = existsSync(syncF) ? (await import('node:crypto')).createHash('sha256').update(readFileSync(syncF)).digest('hex').slice(0, 16) : null;   // stage-5 gate: measured with this sync
+const outFile = { film, dur, sync: syncHash, ori: ORI, read: P ? 'page' : 'static', made: new Date().toISOString().slice(0, 16), cover, cover_of: ranked ? 'must' : 'need', need: need.length, need_kinds: NEED,
   spot: spots.length, must: musts.length, bed: beds.length, ranked, spot_rule: { spot_kinds: SPOT_KINDS, spot_max: SPOT_MAX, spot_cap: SPOT_CAP, must_gap: MUST_GAP },
   per_min: { need: pm(need.length), spot: pm(spots.length), must: pm(musts.length), all: pm(acts.filter(x => x.kind !== 'sub').length) }, kinds, parts, video, sources: srcFiles, warn: warns, actions: acts };
 writeFileSync(join(S, 'actions.json'), JSON.stringify(outFile, null, 1) + '\n');

@@ -9,8 +9,11 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bibleUrl, bibleLines } from '../youtube/bible-links.mjs';
+import { finalFilmGuard } from '../films/pipeline/stages.mjs';
 const M = join(dirname(fileURLToPath(import.meta.url)), '..'), film = process.argv[2];
 if (!film) { console.log('usage: film_reels_plan.mjs <film>'); process.exit(1); }
+// these posts go public on their own at 19:00 — the same final-cut confirmation as YouTube (rule final-cut-confirm)
+{ const no = finalFilmGuard(film); if (no) { console.error(no); process.exit(1); } }
 const J = f => JSON.parse(readFileSync(f, 'utf8'));
 const U = J(join(M, 'youtube', 'uploaded.json'))[film], R = J(join(M, 'films', film, 'review.json')), Y = J(join(M, 'films', film, 'youtube.json'));
 const H = U?.h?.id; if (!H) { console.log(`uploaded.json ${film}.h.id 없음`); process.exit(1); }

@@ -12,6 +12,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 const HERE = dirname(fileURLToPath(import.meta.url)), args = process.argv.slice(2), JSONOUT = args.includes('--json');
 const [film, lang = 'ko'] = args.filter(a => !a.startsWith('--'));
 const HL_LEAD = 0.05, CUT_LEAD = 0.12;
@@ -73,7 +74,14 @@ const PUB = (json(join(HERE, 'pipeline', 'targets.json')).sound?.word_sync_publi
 if (PUB && !existsSync(SF) && !args.includes('--write')) {
   for (const r of report) if (r.note || (r.delta != null && Math.abs(r.delta) > .1)) console.log(`  ${r.id} 「${r.hl ?? ''}」 ${r.note ?? `말 ${r.spoken}s · 그림의 금빛 ${r.drawn ?? '없음'} (${r.delta > 0 ? '+' : ''}${r.delta}s)`}`);
   console.log(`${film}: 공개된 영상 — 재기만 했다(sync-${lang}.json 안 씀; 다시 낼 때만 --write)`); process.exit(0); }
-writeFileSync(SF, JSON.stringify({ _: `word-sync.mjs from words-${lang}.json — hlAt: gold word (spoken − ${HL_LEAD} s) · cuts: piece i+1 turns (its first word − ${CUT_LEAD} s), null = length share`, ...sync }, null, 0).replace(/,"/g, ',\n"') + '\n');
+// unchanged → leave the file alone, and stamp what it was made from in sync-<lang>.src.json (hash of words + script, hash of the
+// output): the stage-5 gate compares these hashes, not file times — an identical rewrite used to make actions.json look stale and
+// asked for a needless re-measure, and a label-only script edit looked like an unsynced voice (2026-12-16 「kingdom」)
+{ const txt = JSON.stringify({ _: `word-sync.mjs from words-${lang}.json — hlAt: gold word (spoken − ${HL_LEAD} s) · cuts: piece i+1 turns (its first word − ${CUT_LEAD} s), null = length share`, ...sync }, null, 0).replace(/,"/g, ',\n"') + '\n';
+  const H = x => createHash('sha256').update(x).digest('hex').slice(0, 16), src = H(readFileSync(wf) + '\0' + readFileSync(join(d, 'script.json')));
+  writeFileSync(SF.replace(/\.json$/, '.src.json'), JSON.stringify({ src, out: H(txt), at: new Date().toISOString() }) + '\n');
+  if (existsSync(SF) && readFileSync(SF, 'utf8') === txt) { console.log(`sync-${lang}.json 그대로(내용 같음) — 파일을 다시 쓰지 않음`); process.exit(0); }
+  writeFileSync(SF, txt); }
 const nc = Object.values(sync).filter(o => o.cuts).length, nh = Object.values(sync).filter(o => o.hlAt != null).length;
 const pc = Object.values(sync).flatMap(o => o.cuts || []), hit = pc.filter(c => c != null).length;
 console.log(`→ ${SF}: ${nh} gold words · ${nc} lines turn piece by piece on the voice (${hit}/${pc.length} turns from words, the rest by length)`);

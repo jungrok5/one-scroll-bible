@@ -10,6 +10,8 @@ const [dir, capoArg = 'auto'] = process.argv.slice(2);
 const OUT = join(dir, 'score');
 const N = JSON.parse(readFileSync(join(OUT, 'notes.json'), 'utf8'));
 const T = JSON.parse(readFileSync(join(dir, 'theme-song.json'), 'utf8'));
+// 곡 제목은 song.json title이 정본(theme-song.json title은 설계 때 이름 — 「빈손」 → 「오늘도 빈손인가요」, 관리자 2026-12-10·17)
+try { T.title = JSON.parse(readFileSync(join(dir, 'song.json'), 'utf8')).title || T.title; } catch {}
 const MV = JSON.parse(readFileSync(join(dir, 'mv-lyrics.json'), 'utf8'));
 const FOOT = JSON.parse(readFileSync(join(OUT, 'sheet.json'), 'utf8'));
 const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];

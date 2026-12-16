@@ -18,6 +18,9 @@ import { song, OUT, ROOT } from './lib.mjs';
 
 const [film, what = 'single', arg] = process.argv.slice(2);
 const C = song(film), E = C.edit, LY = C.timing, X = E.xfade, WK = C.work, AUDIO = join(ROOT, C.S.audio || E.song);
+// 곡 제목은 song.json title 하나에서 — 편집표 title.main·end.main은 무시(관리자 2026-12-17 「노래 제목은 오늘도 빈손인가요로 바뀌었잖아」:
+// 2026-12-10에 제목을 바꿨는데 편집표에 옛 제목 「빈손」이 남아 새 영상에 구워질 뻔. 이미 올린 한 번·1시간·쇼츠에 구운 「빈손」은 그대로 — song.json title_note)
+for (const c of [E.title, E.end]) if (c && C.S.title) c.main = C.S.title;
 const ff = (args, cwd = WK) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...args], { cwd, encoding: 'utf8', maxBuffer: 1 << 26 }); if (r.status) { console.error(r.stderr); process.exit(1); } };
 const single = join(OUT, `${C.S.work}.mp4`);
 const t = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = (s % 60).toFixed(2).padStart(5, '0'); return `${h}:${String(m).padStart(2, '0')}:${x}`; };
@@ -143,7 +146,7 @@ function portrait(S, out) {
   const ass = assHead(1080, 1920, [
     `Style: Lyric,Binson Serif,${LV},&H00E0ECF3,&H00E0ECF3,&H28000000,&H70000000,0,0,0,0,100,100,1,0,1,5,2,5,60,60,0,1`,
     'Style: Tag,Binson Serif,50,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.6,0,5,60,60,0,1',
-    'Style: Title,Binson Serif,150,&H00E0ECF3,&H00E0ECF3,&H60000000,&H00000000,0,0,0,0,100,100,14,0,1,3.4,0,5,60,60,0,1',
+    'Style: Title,Binson Serif,124,&H00E0ECF3,&H00E0ECF3,&H60000000,&H00000000,0,0,0,0,100,100,14,0,1,3.4,0,5,60,60,0,1',
     'Style: Sub,Binson Serif,54,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.6,0,5,60,60,0,1']);
   for (const c of slots(LY)) { if (c.mb <= S.a + .2 || c.show >= S.b) continue;
     ass.push(lyricLine({ ...c, show: Math.max(c.show, S.a), mb: Math.min(c.mb, S.b) }, 540, c.slot ? yb : yt, EV, MAXV, S.a)); }

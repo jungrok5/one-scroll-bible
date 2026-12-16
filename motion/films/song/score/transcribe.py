@@ -12,6 +12,8 @@ TR = int(sys.argv[sys.argv.index('--transpose') + 1]) if '--transpose' in sys.ar
 OUT = os.path.join(D, 'score')
 Z = np.load(os.path.join(OUT, 'analysis.npz'))
 T = json.load(open(os.path.join(D, 'theme-song.json'), encoding='utf-8'))
+# 곡 제목은 song.json title이 정본(theme-song.json title은 설계 때 이름)
+if os.path.exists(os.path.join(D, 'song.json')): T['title'] = json.load(open(os.path.join(D, 'song.json'), encoding='utf-8')).get('title') or T['title']
 AL = json.load(open(os.path.join(D, 'lyrics-alignment.json'), encoding='utf-8'))['words']
 FIX = json.load(open(os.path.join(OUT, 'fixes.json'), encoding='utf-8')) if os.path.exists(os.path.join(OUT, 'fixes.json')) else {}
 t0, P = float(Z['t0']), float(Z['period'])

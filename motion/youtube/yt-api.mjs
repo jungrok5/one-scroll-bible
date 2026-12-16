@@ -8,6 +8,7 @@
 //   node motion/youtube/yt-api.mjs stats [<lang…>] [--from D] [--each]  → YouTube Analytics per language: views, minutes, avg % viewed (--each: per video)
 //   node motion/youtube/yt-api.mjs playlist-add <playlistId> <videoId…> → append (playlist ids in uploaded.json "playlists")
 //   node motion/youtube/yt-api.mjs playlist-remove <playlistId> <videoId…> → take out of the playlist (videos untouched)
+//   node motion/youtube/yt-api.mjs category <categoryId> <videoId…> → change only the category (10 Music)
 //   node motion/youtube/yt-api.mjs playlist-new <public|unlisted|private> <title> [description] → create one, prints its id
 //   node motion/youtube/yt-api.mjs playlist-privacy <public|unlisted|private> <playlistId>  (owner's OK first)
 //   node motion/youtube/yt-api.mjs privacy public|private|unlisted <id…>  (owner's OK first) · delete <id…> [--yes] (owner's OK, irreversible)
@@ -157,6 +158,20 @@ if (cmd === 'whoami') {
       body: JSON.stringify({ snippet: { playlistId: pl, resourceId: { kind: 'youtube#video', videoId: id } } }) });
     console.log(`${id}: added to ${pl}`);
   }
+} else if (cmd === 'category') {
+  // category <categoryId> <videoId…>: change only the category (10 = Music, 27 = Education) — title·description·tags·languages kept as they are
+  // (관리자 2026-12-17 「이미 올린 세 영상도 음악으로 바꿔 줘」 — 노래는 음악 분류여야 유튜브·구글이 노래로 알아본다)
+  const [cat, ...ids] = rest; if (!/^\d+$/.test(cat || '') || !ids.length) { console.log('usage: category <categoryId> <videoId…>'); process.exit(1); }
+  for (const id of ids) { const v = (await api(`videos?part=snippet&id=${id}`)).items?.[0]; if (!v) { console.log(`${id}: not found`); continue; }
+    const sn = v.snippet; if (sn.categoryId === cat) { console.log(`${id}: already ${cat}`); continue; }
+    const keep = ['title', 'description', 'tags', 'defaultLanguage', 'defaultAudioLanguage'].reduce((o, k) => (sn[k] !== undefined ? { ...o, [k]: sn[k] } : o), {});
+    await api('videos?part=snippet', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, snippet: { ...keep, categoryId: cat } }) });
+    console.log(`${id}: ${sn.categoryId} → ${cat}  ${sn.title.slice(0, 40)}`); }
+} else if (cmd === 'thumbnail') {
+  // thumbnail <videoId> <file.jpg>: replace only the thumbnail (50 units)
+  const [id, file] = rest; if (!id || !file) { console.log('usage: thumbnail <videoId> <file.jpg>'); process.exit(1); }
+  await api(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${id}`, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: readFileSync(file) });
+  console.log(`${id}: thumbnail ← ${file}`);
 } else if (cmd === 'playlist-remove') {
   // playlist-remove <playlistId> <videoId…>: take videos out of a playlist (50 units each) — the videos themselves stay as they are
   // (관리자 2026-12-17 「주제곡 모아보기의 쇼츠 잘린 3개는 숨겨 줘」 — 전곡 세로판이 생겨 조각 쇼츠는 모아 보기에서만 뺌)

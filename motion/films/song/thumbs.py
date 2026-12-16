@@ -87,7 +87,7 @@ def make_v(c):
 
 hs = [save(make_h(c), c['name']) for c in CFG.get('h', [])]
 if CFG.get('loop'):
-    L = CFG['loop']; base = next(c for c in CFG['h'] if c['name'] == L['from']); hs.append(save(make_h(base, L['badge']), L['name']))
+    L = CFG['loop']; base = {**next(c for c in CFG['h'] if c['name'] == L['from']), 'note': L.get('note', False)}; hs.append(save(make_h(base, L['badge']), L['name']))
 vs = [save(make_v(c), c['name']) for c in CFG.get('v', [])]
 sheet = Image.new('RGB', (len(hs) * 350 + len(vs) * 118 + 10, 211), (24, 24, 24)); x = 10
 for im in hs: sheet.paste(im.convert('RGB').resize((340, 191), Image.LANCZOS), (x, 10)); x += 350

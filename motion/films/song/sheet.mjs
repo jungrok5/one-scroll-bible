@@ -77,7 +77,7 @@ if (!cmd) {
     const file = short ? `${S.work}-short-${n}.mp4` : k === 'single' ? `${S.work}.mp4` : k === 'guitar' ? `${S.work}-guitar-1440.mp4` : `${S.work}-${S.loop_minutes || 60}min.mp4`;
     Y[k] = { id: id(k) || null, path: `out/${file}`, file,
       ...(short ? { publish_at: at[n], related: 'single' } : { thumbnail: `${C.rel.slice(7)}/thumbs/${k === 'single' ? 'A-boat' : k === 'guitar' ? 'G-dusk' : 'L-boat-1h'}.jpg` }),
-      ...(k === 'guitar' ? { category: '10' } : {}),
+      category: '10',   // 노래는 음악 분류(관리자 2026-12-17 「이미 올린 세 영상도 음악으로 바꿔 줘」 — 그 전엔 27 교육)
       title: ko.title, description: ko.description, tags: S.tags || [], localizations: loc };
   }
   W(C.path('youtube.json'), Y);
@@ -108,7 +108,7 @@ if (!cmd) {
     const e = Y[k]; if (!e?.id) { console.log(`${k}: 아직 안 올림`); continue; }
     const v = (await api(`videos?part=snippet,localizations&id=${e.id}`)).items?.[0]; if (!v) { console.log(`${k}: ${e.id} 없음`); continue; }
     const loc = Object.fromEntries(Object.entries(e.localizations).map(([c, x]) => [YT_LANG[c] || c, x]));
-    const body = { id: e.id, snippet: { title: e.title, description: e.description, tags: e.tags.length ? e.tags : v.snippet.tags, categoryId: e.category || '27', defaultLanguage: 'ko', defaultAudioLanguage: 'ko' }, localizations: loc };
+    const body = { id: e.id, snippet: { title: e.title, description: e.description, tags: e.tags.length ? e.tags : v.snippet.tags, categoryId: e.category || '10', defaultLanguage: 'ko', defaultAudioLanguage: 'ko' }, localizations: loc };
     console.log(`${k} ${e.id}: ${e.title} + ${Object.keys(loc).length}개 언어${dry ? ' (dry)' : ''}`);
     if (dry) continue;
     await api('videos?part=snippet,localizations', { method: 'PUT', body: JSON.stringify(body) });

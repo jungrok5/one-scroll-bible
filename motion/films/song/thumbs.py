@@ -32,29 +32,44 @@ def fit(s, size, maxw, stroke):
 
 def save(im, name): out = os.path.join(HERE, name + '.jpg'); im.convert('RGB').save(out, quality=92); print(out); return im
 
+def grab(c, ori):   # 그림이 없으면 frame [렌더, 본편 초]에서 뽑는다(motion/out/<work>/<h|v>-<렌더>.mp4)
+    src = os.path.join(HERE, 'src', c['src'])
+    if not os.path.exists(src) and c.get('frame'):
+        r, t = c['frame']; f0 = next(x[1] for x in EDIT['renders'] if x[0] == r)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t - f0), '-i', os.path.join(ROOT, 'motion', 'out', SONG['work'], f'{ori}-{r}.mp4'), '-frames:v', '1', '-q:v', '2', src], check=True)
+    return src
+
+def make_badge(im, badge, color, x1, y0):   # 오른쪽 위(가로) / 가운데 위(세로) 띠 — 1시간 = 빨강, 다른 판(기타 버전 등) = 나무색 (관리자 2026-12-17)
+    f = font(54); bw = ImageDraw.Draw(im).textbbox((0, 0), badge, font=f)[2]
+    x0 = x1 - bw - 58 if x1 else (im.width - bw - 58) // 2
+    ImageDraw.Draw(im).rounded_rectangle((x0, y0, x0 + bw + 58, y0 + 94), 18, fill=tuple(color) + (255,))
+    ImageDraw.Draw(im).text((x0 + 29, y0 + 10), badge, font=f, fill=WHITE)
+
 def make_h(c, badge=None):
-    im = Image.open(os.path.join(HERE, 'src', c['src'])).convert('RGB'); z = c.get('zoom', 1.0)
+    badge = badge or c.get('badge')
+    im = Image.open(grab(c, 'h')).convert('RGB'); z = c.get('zoom', 1.0)
     im = im.resize((int(W * z), int(W * z * im.height / im.width)), Image.LANCZOS)
     x0 = int(min(max(c.get('focus', .5) * im.width - .66 * W, 0), im.width - W)); y0 = (im.height - H) // 2
-    im = ImageEnhance.Brightness(im.crop((x0, y0, x0 + W, y0 + H))).enhance(c.get('bright', 1.0)).convert('RGBA')
+    im = im.crop((x0, y0, x0 + W, y0 + H))
+    if c.get('shift'):   # 그림을 오른쪽으로 밀기(px) — 왼쪽 빈 곳은 거울로 비친 그림을 흐려 채운다(어차피 글 뒤 어둠 띠 아래). 관리자 2026-12-17 「이미지를 우측으로 좀 보내야 배랑 사람이 조금 더 보이겠다」
+        k = int(c['shift']); moved = Image.new('RGB', (W, H)); moved.paste(im, (k, 0))
+        moved.paste(im.crop((0, 0, k, H)).transpose(Image.FLIP_LEFT_RIGHT).filter(ImageFilter.GaussianBlur(18)), (0, 0)); im = moved
+    im = ImageEnhance.Brightness(im).enhance(c.get('bright', 1.0)).convert('RGBA')
     shade = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(shade)
     for x in range(W): d.line([(x, 0), (x, H)], fill=(6, 4, 2, int(235 * c.get('shade', 1.0) * min(1, max(0, 1.2 - x / (W * .6))) ** .9)))
     im.alpha_composite(shade)
     text(im, (56, 110), c['top'], fit(c['top'], 72, 640, 6), WHITE, 6)
     text(im, (40, 205), c['big'], fit(c['big'], 190, 660, 14), GOLD, 14)
-    text(im, (58, 560), c.get('tail', TAG), font(44, 'Bold'), WHITE, 5)
-    if badge:
-        f = font(54); bw = ImageDraw.Draw(im).textbbox((0, 0), badge, font=f)[2]
-        ImageDraw.Draw(im).rounded_rectangle((W - bw - 92, 34, W - 34, 128), 18, fill=(196, 30, 30, 255))
-        ImageDraw.Draw(im).text((W - bw - 63, 44), badge, font=f, fill=WHITE)
+    tail = c.get('tail', TAG); x = 58
+    if c.get('note'):   # 노래라는 표시 — 금색 ♫ (관리자 2026-12-17 「노래인 것을 인지할 다른 것도… 음악 아이콘이나?」)
+        fn = font(58, 'Bold'); text(im, (x, 548), '♫', fn, GOLD, 5); x += ImageDraw.Draw(im).textbbox((0, 0), '♫', font=fn)[2] + 14
+    text(im, (x, 560), tail, font(44, 'Bold'), WHITE, 5)
+    if badge: make_badge(im, badge, c.get('badge_color', (196, 30, 30)), W - 34, 34)
     return im
 
 def make_v(c):
-    VW, VH = 1080, 1920; src = os.path.join(HERE, 'src', c['src'])
-    if not os.path.exists(src) and c.get('frame'):
-        r, t = c['frame']; f0 = next(x[1] for x in EDIT['renders'] if x[0] == r)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t - f0), '-i', os.path.join(ROOT, 'motion', 'out', SONG['work'], f'v-{r}.mp4'), '-frames:v', '1', '-q:v', '2', src], check=True)
-    im = Image.open(src).convert('RGB').resize((VW, VH), Image.LANCZOS)
+    VW, VH = 1080, 1920
+    im = Image.open(grab(c, 'v')).convert('RGB').resize((VW, VH), Image.LANCZOS)
     im = ImageEnhance.Brightness(im).enhance(c.get('bright', 1.05)).convert('RGBA')
     shade = Image.new('RGBA', (VW, VH)); d = ImageDraw.Draw(shade)
     for y in range(VH): d.line([(0, y), (VW, y)], fill=(6, 4, 2, int(200 * max(0, 1 - abs(y - 560) / 420) ** 1.2)))
@@ -62,7 +77,12 @@ def make_v(c):
     def centered(y, s, f, fill, stroke):
         w = ImageDraw.Draw(im).textbbox((0, 0), s, font=f, stroke_width=stroke)[2]; text(im, ((VW - w) // 2, y), s, f, fill, stroke)
     centered(330, c['top'], fit(c['top'], 96, 980, 8), WHITE, 8); centered(450, c['big'], fit(c['big'], 200, 980, 16), GOLD, 16)
-    centered(1560, c.get('tail', TAG), font(52, 'Bold'), WHITE, 6)
+    tail = c.get('tail', TAG); ft = font(52, 'Bold')
+    if c.get('note'):
+        fn = font(68, 'Bold'); d = ImageDraw.Draw(im); wn = d.textbbox((0, 0), '♫', font=fn)[2]; wt = d.textbbox((0, 0), tail, font=ft, stroke_width=6)[2]; x = (VW - wn - 16 - wt) // 2
+        text(im, (x, 1546), '♫', fn, GOLD, 6); text(im, (x + wn + 16, 1560), tail, ft, WHITE, 6)
+    else: centered(1560, tail, ft, WHITE, 6)
+    if c.get('badge'): make_badge(im, c['badge'], c.get('badge_color', (196, 30, 30)), None, 740)   # 큰 글 바로 아래 — 인스타 격자(가운데 3:4, y 240–1680) 안
     return im
 
 hs = [save(make_h(c), c['name']) for c in CFG.get('h', [])]

@@ -7,6 +7,7 @@
 //   node motion/youtube/yt-api.mjs status [<lang…>]           → public / scheduled / private + views per language (film, Shorts)
 //   node motion/youtube/yt-api.mjs stats [<lang…>] [--from D] [--each]  → YouTube Analytics per language: views, minutes, avg % viewed (--each: per video)
 //   node motion/youtube/yt-api.mjs playlist-add <playlistId> <videoId…> → append (playlist ids in uploaded.json "playlists")
+//   node motion/youtube/yt-api.mjs playlist-remove <playlistId> <videoId…> → take out of the playlist (videos untouched)
 //   node motion/youtube/yt-api.mjs playlist-new <public|unlisted|private> <title> [description] → create one, prints its id
 //   node motion/youtube/yt-api.mjs playlist-privacy <public|unlisted|private> <playlistId>  (owner's OK first)
 //   node motion/youtube/yt-api.mjs privacy public|private|unlisted <id…>  (owner's OK first) · delete <id…> [--yes] (owner's OK, irreversible)
@@ -156,6 +157,17 @@ if (cmd === 'whoami') {
       body: JSON.stringify({ snippet: { playlistId: pl, resourceId: { kind: 'youtube#video', videoId: id } } }) });
     console.log(`${id}: added to ${pl}`);
   }
+} else if (cmd === 'playlist-remove') {
+  // playlist-remove <playlistId> <videoId…>: take videos out of a playlist (50 units each) — the videos themselves stay as they are
+  // (관리자 2026-12-17 「주제곡 모아보기의 쇼츠 잘린 3개는 숨겨 줘」 — 전곡 세로판이 생겨 조각 쇼츠는 모아 보기에서만 뺌)
+  const [pl, ...ids] = rest; if (!pl || !ids.length) { console.log('usage: playlist-remove <playlistId> <videoId…>'); process.exit(1); }
+  const items = []; let tokn = '';
+  do { const j = await api(`playlistItems?part=contentDetails&maxResults=50&playlistId=${pl}${tokn ? '&pageToken=' + tokn : ''}`);
+    items.push(...(j.items || [])); tokn = j.nextPageToken || ''; } while (tokn);
+  for (const id of ids) { const it = items.filter(x => x.contentDetails.videoId === id);
+    if (!it.length) { console.log(`${id}: not in ${pl}`); continue; }
+    for (const x of it) await api(`playlistItems?id=${x.id}`, { method: 'DELETE' });
+    console.log(`${id}: removed from ${pl}`); }
 } else if (cmd === 'upload') {
   // upload <lang> film|<n…> [--publish-at <ISO>] [--dry]: videos.insert (resumable) from the upload sheet (manifest.json):
   // title, description, tags, category Education (27), the language, made-for-kids no; private, or scheduled with

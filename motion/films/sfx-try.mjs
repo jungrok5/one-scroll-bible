@@ -12,7 +12,7 @@
 //   10 ms… frames that are voiced (pitched, 60–500 Hz). A human sound that should be breath only must read 목소리 0%: the #291 sobs
 //   read 100% at 106/162 Hz and the owner's wife heard "소 울음" (a cow lowing) in Peter's weeping.
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, copyFileSync, existsSync, rmSync } from 'node:fs';
 import { join, basename, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { ratchet } from './sfx-audit.mjs';
@@ -24,6 +24,9 @@ const [film, from, to, at, out, ...cands] = a;
 if (!cands.length) { console.error('sfx-try.mjs <film> <from> <to> <at> <out.mp4> <file|label=file …> [--now "label"] [--ori h|v] [--max 1.6] [--whole]'); process.exit(1); }
 const ROOT = resolve(import.meta.dirname, '../..'), vid = join(ROOT, 'motion/out', `${film}-${ori}-narr.mp4`);
 const W = join(tmpdir(), `sfx-try-${process.pid}`); mkdirSync(W, { recursive: true });
+// W holds only this run's intermediates (the result is <out.mp4>); a new run never reads them (pid-named) — remove on any exit
+// (2026-12-17: 8 left-over sfx-try-* folders in %TEMP%)
+process.on('exit', () => rmSync(W, { recursive: true, force: true }));
 copyFileSync('C:/Windows/Fonts/malgunbd.ttf', join(W, 'f.ttf'));
 const ff = args => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...args], { cwd: W, encoding: 'utf8' }); if (r.status) throw new Error(r.stderr); };
 const len = +to - +from, lead = +at - +from;

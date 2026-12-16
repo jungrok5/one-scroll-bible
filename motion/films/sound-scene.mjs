@@ -17,7 +17,7 @@
 // sound.mjs (music ducked by the voice in 1.2–4.5 kHz; effects never ducked), then the final loudness gain of that mix
 // (= <film>-narr.wav ÷ pre-narr.wav over the segment — loudnorm there is linear). Prints how close the "now" variant is to the
 // real mix (should be ≈ 0 dB, corr ≈ 1) — if it isn't, the stems are stale: run sound.mjs first.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, rmSync } from 'node:fs';
 import { spawnSync, execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -29,6 +29,9 @@ if (!vars.length) { console.error('sound-scene.mjs <film> <from> <to> <out.mp4> 
 const ROOT = resolve(import.meta.dirname, '../..'), OUT = join(ROOT, 'motion/out'), S = join(ROOT, 'motion/films', film, 'sound');
 const C = JSON.parse(readFileSync(join(S, 'cues.json'), 'utf8').replace(/^\uFEFF/, ''));
 const W = join(tmpdir(), `sound-scene-${process.pid}`); mkdirSync(W, { recursive: true });
+// W holds only this run's intermediates (the result is <out.mp4>); a new run never reads them (pid-named) — remove on any exit
+// (2026-12-17: 16 left-over sound-scene-* folders, 0.5 GB, in %TEMP%)
+process.on('exit', () => rmSync(W, { recursive: true, force: true }));
 copyFileSync('C:/Windows/Fonts/malgunbd.ttf', join(W, 'f.ttf'));
 const ff = args => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...args], { cwd: W, encoding: 'utf8', maxBuffer: 1 << 28 }); if (r.status) throw new Error(r.stderr); };
 const pcm = (f, extra = []) => { const b = execFileSync('ffmpeg', ['-v', 'error', ...extra, '-i', f, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], { maxBuffer: 1 << 30 });

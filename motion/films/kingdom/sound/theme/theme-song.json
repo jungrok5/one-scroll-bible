@@ -444,6 +444,26 @@
       "extra": "none"
      }
     ]
+   },
+   "third": {
+    "_about": "관리자 「그냥 처음처럼 빈손으로 가지고 템포 빠른 기타 치는 걸로 다시 뽑으면 될 듯」 — 원곡(70 bpm) 원본, audio_influence 0.6, 빠른 16분 스트로크 주문. 결과: 길이 188·190 s(G-1 204 s) = 약 70–72 bpm(G-1보다 8% 빠름, Suno 듣기 140 반박 = 70). GF-1은 피아노·드럼이 끼고 스트로크, GF-2는 기타+목소리만 핑거피킹",
+    "idempotency_key": "kingdom-theme-guitar-vocal-drivingstrum-20261216",
+    "clips": [
+     {
+      "label": "GF-1",
+      "id": "4330eb85-6d7d-40c9-a95c-d76a4f26e757",
+      "sec": 188,
+      "extra": "piano, drums",
+      "guitar": "strummed"
+     },
+     {
+      "label": "GF-2",
+      "id": "d12a906a-848e-403c-be76-2bb7df2dcb77",
+      "sec": 189.6,
+      "extra": "none",
+      "guitar": "fingerpicked"
+     }
+    ]
    }
   }
  }

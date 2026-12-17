@@ -1300,6 +1300,15 @@
    "rule": "브라우저·스튜디오 일이 \"안 된다\"고 말하기 전에, 전에 그 일을 한 방법(motion/youtube/studio-*.js, 이전 영상의 기록, 메모리)을 찾아 먼저 해 본다.",
    "gate": "judgement",
    "source": "관리자 2026-12-10 · 12-15 「kingdom」 (sweep T12)"
+  },
+  {
+   "id": "site-youtube-player",
+   "stages": [
+    "site"
+   ],
+   "rule": "사이트 /film/<slug>/ 페이지의 기본은 가벼운 유튜브 플레이어다: node motion/films/site-yt.mjs <film> — 포스터를 누르면 그 자리에서 youtube-nocookie가 열린다(누르기 전엔 유튜브를 불러오지 않음), 장 버튼은 그 시각부터, 읽을 말씀은 youtube.json 설명의 성경 링크, films.json 맨 앞 한 줄. 조회수가 유튜브에 쌓이고 긴 영상·3D도 폰·TV에서 가볍다. 국제판이 올라가면 다시 돌려 \"English · 다른 언어 자막\" 링크를 넣는다. 브라우저에서 직접 그리는 페이지(publish.py)는 짧은 2D 영상이고 관리자가 원할 때만. 사이트 CSP는 frame-src https://www.youtube-nocookie.com 하나만 허용한다.",
+   "gate": "site",
+   "source": "관리자 2026-12-17 「kingdom」 \"가벼운 유튜브 플레이어\" (바람직한 것 → 앞으로의 기본)"
   }
  ]
 }

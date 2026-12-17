@@ -13,11 +13,13 @@ const wi = args.indexOf('--widths'), widths = (wi > -1 ? args[wi + 1] : '1280,40
 const browser = await chromium.launch({ args: ['--font-render-hinting=none', '--allow-file-access-from-files'] });
 for (const w of widths) {
   const p = await browser.newPage({ viewport: { width: w, height: w > 600 ? 900 : 860 }, deviceScaleFactor: 1 });
-  await p.goto(pathToFileURL(resolve(page)).href, { waitUntil: 'networkidle' }).catch(() => {});
+  // a site page (film/<slug>/index.html) uses root paths like /film/film.css — pass its http://127.0.0.1:<port>/… URL (2026-12-17)
+  await p.goto(/^https?:/.test(page) ? page : pathToFileURL(resolve(page)).href, { waitUntil: 'networkidle' }).catch(() => {});
   await p.waitForTimeout(600);
   const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   const si = args.indexOf('--el'), sel = si > -1 ? args[si + 1] : null;   // one section only, e.g. --el '#direction'
-  const out = resolve(page).replace(/\.html$/, `${sel ? '-' + sel.replace(/\W+/g, '') : ''}-${w}.png`);
+  const out = /^https?:/.test(page) ? resolve('motion/out', `page-shot${sel ? '-' + sel.replace(/\W+/g, '') : ''}-${w}.png`)
+    : resolve(page).replace(/\.html$/, `${sel ? '-' + sel.replace(/\W+/g, '') : ''}-${w}.png`);
   if (sel) { const el = await p.$(sel); if (!el) { console.error('no element ' + sel); process.exit(1); } await el.screenshot({ path: out }); }
   else await p.screenshot({ path: out, fullPage: full });
   console.log(out + (overflow > 1 ? `  ⚠ 가로 넘침 ${overflow}px` : ''));

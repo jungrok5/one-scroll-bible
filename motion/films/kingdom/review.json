@@ -727,7 +727,7 @@
    "why": "왕이 먼저 찾아오셨기에 우리도 → 「증인으로 나갈 차례는, 우리입니다」 → 주기도문의 뜻 → 마 6:10 「나라가 임하시오며」 → 끝 화면(가장 큰 고조가 맺히는 곳까지). S01의 주기도문과 수미상관."
   }
  ],
- "site_slug": "",
+ "site_slug": "kingdom",
  "rounds": [
   {
    "n": 1,
@@ -5123,6 +5123,15 @@
    "round": 9,
    "applied": "rules thumb-title-roles에 예외(제목이 가장 궁금한 질문이면 썸네일에 써도 됨, 새 영상마다 두 안 모두 보임) · feedback_sweep 105건 정리(moved 100 · film-only 5)",
    "applied_at": "2026-12-17 10:27 KST"
+  },
+  {
+   "at": "2026-12-17 10:44 KST",
+   "who": "관리자",
+   "said": "바람직한건뭐야? 앞으로도 비슷한고민있을텐데 → 가벼운 유튜브 플레이어",
+   "status": "applied",
+   "round": 9,
+   "applied": "site-yt.mjs(새 도구) · rules site-youtube-player · tasks/site.md 기본으로 · vercel.json CSP frame-src youtube-nocookie · film/kingdom/ + films.json · page-shot.mjs가 http URL도 받게",
+   "applied_at": "2026-12-17 10:44 KST"
   }
  ],
  "process_changes": [
@@ -10139,22 +10148,19 @@
    "번역 묶음 끝: es-pt-fr-it-de (5개 38/38) · zh-ja-vi-th (5개 38/38)",
    "fetch-verse 고침(bible.com 마크업 바뀜)",
    "원어민 검수 5묶음(27개 언어 HIGH 0) → 관리자 OK #319 → MED 19줄 반영, check-quotes 통과",
-   "영어판 가로 재렌더(F.tallH) · 78ed6ef9 cherry-pick"
+   "영어판 가로 재렌더(F.tallH) · 78ed6ef9 cherry-pick",
+   "영어판 확정: kingdom-en-h-narr.mp4 (글자 배치 4차 MAJOR 0)",
+   "국제판 제목·설명 검수 반영(#320) · 썸네일 A-peter-en/es/pt-BR",
+   "13단계 대화 피드백 정리 105건(#321)"
   ],
-  "running": [
-   "고친 줄 재검수(film-kingdom-captions-fixes.md)",
-   "영어 글자 배치 재검사",
-   "영어 소리 섞기 kingdom h --lang en"
-  ],
+  "running": [],
   "owner": [],
   "next": [
-   "영어 해설 받아쓰기 검사(Scribe, 약 12분×430 ≈ 5,200 — 관리자 허락 필요) 또는 의심 줄만",
-   "검수 HIGH/MED 정리 → 관리자 확인 → 고치고 재검수",
-   "자막 vtt(captions-on-ko · --timing en) → 업로드(한국어판 가로 + 국제판 가로)",
-   "국제판 제목·설명·썸네일 → 국제 채널 비공개 업로드",
-   "12 국제판 공개(관리자 OK) · 13 사이트·피드백 정리",
-   "렌더 끝나면: git cherry-pick 78ed6ef9(디스크 정리 세션 2차 — render·preview·frame-sheets·assemble 중간 파일 자동 삭제)",
-   "영상 끝(13단계 뒤): 이전 세션 scratchpad 7a7b3a4e-…(16G) 지움(관리자 2026-12-17 \"디스크지우는건 영상끝나면\") + motion/out/seg-film-en-h-4·5.mp4(꺼진 렌더가 남김)"
+   "사이트 /film/kingdom/ — 가벼운 유튜브 플레이어(관리자 2026-12-17), CSP frame-src youtube-nocookie · main 배포는 관리자 허락 뒤",
+   "국제 채널 비공개 업로드(Studio) → intl.mjs api --no-captions → 자막 26개(studio-caption.js) → asr-off",
+   "한국어판 가로 자막 27개(ko-timing) → asr-off",
+   "12 국제판 공개 — 관리자가 업로드본을 보고 OK한 뒤",
+   "영상 끝: 7a7b3a4e scratchpad 16G + seg-film-en-h-4·5.mp4 지우기"
   ]
  },
  "feedback_sweep": {
@@ -10687,5 +10693,25 @@
     "status": "moved"
    }
   ]
+ },
+ "en_layout_check": {
+  "render": "film-en-h.mp4 2026-12-17 (4th)",
+  "at": "2026-12-17",
+  "issues": "MAJOR 0 · MINOR 22 (line-break positions inside a piece, text on a few bright backgrounds) — accepted: each further pass is a 1-hour render for diminishing returns. Checks: scratchpad en-layout 1–4 (MAJOR 5 → 0 via lib-film F.tallH + no-break phrases)."
+ },
+ "site": {
+  "slug": "kingdom",
+  "title": "하나님 나라",
+  "h1": "하나님 나라",
+  "date": "2026-12-15",
+  "len": "20:47",
+  "secs": 1247,
+  "kicker": "21분 · 해설과 함께",
+  "sub": "예수님이 가장 많이 하신 말, 하나님 나라. 그 말을 끝까지 잘못 알아들은 어부 베드로의 이야기로 따라가 봅니다.",
+  "llms": {
+   "name": "The Kingdom of God / 하나님 나라",
+   "text": "a 21-minute narrated film (Korean; an English version with captions in 26 languages is on the international channel) on the kingdom of God, the message Jesus spoke of most: what it means that God reigns as King, told through Peter, who left his nets, drew his sword, denied Jesus three times by a charcoal fire and was called again by another charcoal fire, with Zacchaeus, the thief on the cross, the torn curtain and Pentecost, and the chapters to read."
+  },
+  "_source": "관리자 2026-12-17 \"가벼운 유튜브 플레이어\" — motion/films/site-yt.mjs"
  }
 }

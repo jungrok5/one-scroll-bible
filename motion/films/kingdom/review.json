@@ -5138,6 +5138,15 @@
    "round": 9,
    "applied": "site-yt.mjs(새 도구) · rules site-youtube-player · tasks/site.md 기본으로 · vercel.json CSP frame-src youtube-nocookie · film/kingdom/ + films.json · page-shot.mjs가 http URL도 받게",
    "applied_at": "2026-12-17 10:44 KST"
+  },
+  {
+   "at": "2026-12-17 23:46 KST",
+   "who": "관리자",
+   "said": "응 둘다해 (사이트 배포 + 그리스도 국제판 연결)",
+   "status": "applied",
+   "round": 9,
+   "applied": "그리스도 연결: xlinks gl-series christ h·v + ko-series christ v ko(4/4·3/3). 배포: origin/main(보안 점검 1a05454f) 합친 뒤 ff로 main — 사이트 변경은 /film/kingdom/·films.json·vercel.json CSP frame-src youtube-nocookie(+문서)",
+   "applied_at": "2026-12-17 23:49 KST"
   }
  ],
  "process_changes": [
@@ -10166,21 +10175,12 @@
    "13단계 대화 피드백 정리 105건(#321)",
    "국제판 비공개 업로드 VsErViajopM(1440p, 2026-12-17) · es·pt-BR 제목·설명 · 자막 국제판 27/한국어판 27 · 10·11단계 통과",
    "사이트 /film/kingdom/ (site-yt.mjs, 국제판 링크 포함) — 배포 전",
-   "12 국제판 공개(관리자: 공개해, 2026-12-17) · 언어 재생목록 19 + 시리즈 재생목록 · 홈 탭 추천 영상 · xlinks · 최종 화면(14분 영어 + 구독, 끝 5초) · 자동 자막 en 지움"
+   "12 국제판 공개(관리자: 공개해, 2026-12-17) · 언어 재생목록 19 + 시리즈 재생목록 · 홈 탭 추천 영상 · xlinks · 최종 화면(14분 영어 + 구독, 끝 5초) · 자동 자막 en 지움",
+   "「그리스도」 국제판·한국어 세로 연결(관리자 \"응 둘다해\")",
+   "사이트 main 배포(관리자 \"응 둘다해\") — /film/kingdom/"
   ],
   "running": [],
-  "owner": [
-   {
-    "what": "사이트 main 배포(vercel.json CSP + /film/kingdom/)",
-    "why": "main 병합 = 배포, 관리자 허락 필요",
-    "proposal": "배포해 하시면 ff-only"
-   },
-   {
-    "what": "「그리스도」 국제판 가로·세로 연결(xlinks gl-series) 3개 빠짐",
-    "why": "공개된 영상 설명 수정이라 따로 허락",
-    "proposal": "14분·재생목록·한국어 원본 줄 추가"
-   }
-  ],
+  "owner": [],
   "next": [
    "영상 끝: 7a7b3a4e scratchpad 16G + seg-film-en-h-4·5.mp4 지우기(관리자 \"디스크지우는건 영상끝나면\")"
   ]

@@ -1948,7 +1948,7 @@
    {
     "key": "vfull",
     "id": "wubcL_Cq5hU",
-    "status": "private",
+    "status": "public",
     "file": "binson-mv-vfull.mp4 (1080×1920, 179.5 s — 쇼츠)",
     "ai": true,
     "category": "10",
@@ -1959,7 +1959,10 @@
     "related": "hub",
     "related_id": "o1cm71qC7Cg",
     "related_at": "2026-12-17 (studio-related.js __osbRelated — 쇼츠로 잡힘)",
-    "desc_at": "2026-12-17 (올릴 때 youtube.json vfull)"
+    "desc_at": "2026-12-17 (올릴 때 youtube.json vfull)",
+    "published": "2026-12-17 09:48 KST (관리자 OK: 응 봤어 공개해줘)",
+    "pinned_comment": "2026-12-17 (comments.json vfull — 본편·가로 원곡·기타·1시간, 쇼츠 페이지에서 게시+고정, check pinned/text true)",
+    "playlist": "넣지 않음 — 모아 보기는 가로 판들(조각 쇼츠도 뺐음)"
    }
   ],
   "theme_playlist": {

@@ -50,8 +50,6 @@ for (const f of files.filter(f => f.endsWith('.pdf'))) {
     what: melody ? `원래 조 ${(m?.[1] || '').replace('#', '♯')} · 멜로디·코드·가사 · 노래·건반·반주용` : `카포 ${m?.[2]} · ${shape(T.key, +m?.[2] || 0)} 코드 모양으로 · 코드·가사 · 기타 치며 부르기용` });
 }
 scores.sort((a, b) => a.kind === 'melody' ? -1 : 1);
-const mrSrc = T.mixes?.mr_full?.file ? C.path(T.mixes.mr_full.file) : null, mr = mrSrc && existsSync(mrSrc) ? { out: `${P.slug}-mr.mp3`, size: mb(mrSrc) } : null;
-if (mr) copyFileSync(mrSrc, join(DIR, mr.out));
 
 // ── 가사: 구간별(악기만인 구간은 뺌), 앞뒤 같은 이름(1절+프리)은 한 덩이
 const blocks = lyricBlocks(C, T);
@@ -72,6 +70,14 @@ else addVid(H.id, '성경 전체 이야기, 14분 영상', '한눈에 보는 성
 
 // ── 글
 const title = S.title || C.lyrics?.song, key = (T.key || '').replace(' major', '').replace(' minor', 'm').replace('#', '♯');
+// MR — 원곡 반주(mixes.mr_full) + 다른 판 반주(guitar.mr: 그 판에서 목소리만 뺀 것, 관리자 2026-12-17 「기타 버전도 mr … 같이 올리자」)
+const durOf = f => +sh('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString();
+const mrs = [
+  T.mixes?.mr_full?.file && { src: C.path(T.mixes.mr_full.file), out: `${P.slug}-mr.mp3`, name: 'MR', s: `원곡에서 목소리만 뺀 반주입니다. 원래 조 ${key}, 원곡과 같은 길이.` },
+  T.guitar?.mr?.file && { src: C.path(T.guitar.mr.file), out: `${P.slug}-guitar-mr.mp3`, name: '기타 버전 MR', s: T.guitar.mr.desc || '기타 버전에서 목소리만 뺀 통기타 반주입니다.' },
+].filter(m => m && existsSync(m.src)).map(m => ({ ...m, size: mb(m.src), sec: durOf(m.src) }));
+for (const m of mrs) copyFileSync(m.src, join(DIR, m.out));
+const mr = mrs[0];
 const lead = P.lead || '';
 const licence = P.licence || SH.licence || '';
 const url = `https://one-scroll-bible.com/songs/${P.slug}/`;
@@ -174,14 +180,14 @@ ${DRAFT ? `<div class="draft">초안 — 아직 공개 전 페이지입니다 (�
   </div>
 </section>
 
-${mr ? `<section>
+${mrs.length ? `<section>
   <h2>MR (반주만)</h2>
-  <div class="dl mr">
-    <span class="dl-t">「${esc(title)}」 MR <em>mp3 · ${mmss(S.duration || 203)} · ${mr.size}</em></span>
-    <span class="dl-s">원곡에서 목소리만 뺀 반주입니다. 원래 조 ${esc(key)}, 원곡과 같은 길이.</span>
-    <audio controls preload="none" src="${mr.out}"></audio>
-    <a class="dl-b" href="${mr.out}" download data-file="mr">↓ 내려받기</a>
-  </div>
+  ${mrs.map(m => `<div class="dl mr">
+    <span class="dl-t">「${esc(title)}」 ${esc(m.name)} <em>mp3 · ${mmss(m.sec)} · ${m.size}</em></span>
+    <span class="dl-s">${esc(m.s)}</span>
+    <audio controls preload="none" src="${m.out}"></audio>
+    <a class="dl-b" href="${m.out}" download data-file="${m.out.replace(/\.mp3$/, '').replace(P.slug + '-', '')}">↓ 내려받기</a>
+  </div>`).join('\n  ')}
 </section>` : ''}
 
 <section>
@@ -233,4 +239,4 @@ ${all.map(s => `<li><a href="/songs/${s.slug}/">${esc(s.title)}</a> <span>「${e
 </ul><p><a href="/">← 한눈에 보는 성경 이야기</a></p></div></body></html>
 `);
 console.log(`${PUBLISH ? '사이트' : '초안'} → ${DIR}`);
-console.log(`  악보 ${scores.map(s => `${s.out}(${s.n}쪽)`).join(' · ')} · MR ${mr ? mr.out : '없음'} · 영상 ${vids.length} · 가사 ${blocks.length}덩이 ${blocks.reduce((n, b) => n + b.lines.length, 0)}줄`);
+console.log(`  악보 ${scores.map(s => `${s.out}(${s.n}쪽)`).join(' · ')} · MR ${mrs.length ? mrs.map(m => m.out).join(', ') : '없음'} · 영상 ${vids.length} · 가사 ${blocks.length}덩이 ${blocks.reduce((n, b) => n + b.lines.length, 0)}줄`);

@@ -518,6 +518,35 @@
     "file": "audio/guitar-vocal-G-1-70bpm.mp3",
     "said": "관리자 2026-12-16: 70"
    }
+  },
+  "stems": {
+   "_about": "기타 버전 MR — 관리자 2026-12-17 「기타 버전도 mr파일있을껄 같이 올리자」 → 「그래 그럼해」(노래 크레딧 10, G-1은 이미 받은 곡이라 다운로드 크레딧 0)",
+   "group": "stemgrp_f7b7b806-d12b-4528-bd81-2f4e552da39d",
+   "src": "G-1",
+   "mode": "two",
+   "instrumental": [
+    {
+     "take": 1,
+     "id": "024f3456-5888-4bbf-bfd6-165419a450fe",
+     "file": "audio/guitar-inst-G-1-t1.wav (git 밖)",
+     "listen": "Suno 듣기: 숨·치찰음 등 목소리 흔적이 군데군데 들린다고 함(clear), 기타는 대체로 온전"
+    },
+    {
+     "take": 2,
+     "id": "bfe3227c-71f9-4c77-b7f6-2131828af0cd",
+     "file": "audio/guitar-inst-G-1-t2.wav (git 밖)",
+     "listen": "Suno 듣기 실패"
+    }
+   ],
+   "measured": "두 take 측정값 거의 같음(1–4kHz 대역 목소리 상관 0.279·0.273) → take 1",
+   "key": "B major(Suno 듣기, 원곡과 같음)"
+  },
+  "mr": {
+   "file": "audio/guitar-inst-G-1-t1-70bpm.mp3",
+   "from": "stems take 1을 tempo.mjs로 66.4→70bpm(유튜브 기타 버전과 같은 길이 193.85 s)",
+   "lufs": -16.7,
+   "desc": "기타 버전에서 목소리만 뺀 통기타 반주입니다. 원래 조 B, ♩=70, 기타 버전과 같은 길이.",
+   "ear": "관리자가 들어 보고 목소리 흔적이 거슬리지 않는지 확인"
   }
  }
 }

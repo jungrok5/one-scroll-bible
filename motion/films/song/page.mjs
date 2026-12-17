@@ -168,13 +168,6 @@ ${DRAFT ? `<div class="draft">초안 — 아직 공개 전 페이지입니다 (�
 </header>
 
 <section>
-  <div class="note">
-    <p><b>AI로 만든 노래와 악보입니다.</b> 곡은 AI(Suno)로 만들었고, 악보는 원곡 소리를 듣고 자동으로 받아 적었습니다.</p>
-    <p>그래서 <b>틀린 음·박자·코드가 있을 수 있어요.</b> 원곡 영상을 들으며 맞춰 보시고, 부르기 편하게 고쳐 쓰셔도 됩니다.</p>
-  </div>
-</section>
-
-<section>
   <h2>악보 내려받기</h2>
   <div class="grid">
     ${scores.map(card).join('\n    ')}
@@ -208,6 +201,7 @@ ${mr ? `<section>
 <section class="use">
   <h2>이용 안내</h2>
   <p>${esc(licence)}</p>
+  <p>AI로 만든 노래와 악보입니다. 곡은 AI(Suno)로 만들었고, 악보는 원곡 소리를 듣고 자동으로 받아 적었습니다.</p>
   ${SH.credit ? `<p class="sub">${esc(SH.credit.replace(' · 채보 초안', ' · 악보 자동 채보'))}</p>` : ''}
 </section>
 </main>

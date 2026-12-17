@@ -5,7 +5,7 @@
 import { existsSync, statSync, readdirSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { OUT, J, MOTION, ROOT, isSundayKST } from './lib.mjs';
+import { OUT, J, MOTION, ROOT, isSundayKST, hubOf } from './lib.mjs';
 import { parseDrafts, hashOf } from './lyric-stats.mjs';
 
 const mt = f => existsSync(f) ? statSync(f).mtimeMs : 0;
@@ -114,8 +114,10 @@ export const GATES = {
     .concat(vids(C).filter(k => rec(C, k)?.id && rec(C, k).ai !== true).map(k => `${k}: AI 표시('변경·합성 콘텐츠' 예) 없음 — 올릴 때 studio-upload.js ai:true, 이미 올린 것은 관리자 OK 뒤 바꾸고 uploaded.json ai:true`)),
   publish: C => { const f = ['single', 'loop60'].filter(k => rec(C, k)?.status !== 'public').map(k => `${k} 공개 아님 (${rec(C, k)?.status || '없음'})`);
     if (!C.S.playlist) f.push('재생목록 없음 — yt-api.mjs playlist-new / playlist-add (이름은 관리자가: 「주제곡 모아 보기」)'); return f; },
-  links: C => { const f = [];
+  links: C => { const f = [], H = hubOf(C.film, C.S.film_title);
     for (const k of vids(C)) { const r = rec(C, k); if (!r?.id) continue;
+      // 허브(본편, 없으면 14분)를 가리키는지 — 본편이 공개되면 14분 → 본편으로 다시(설명 api·고정 댓글·최종 화면)
+      if (r.hub !== H.id) f.push(`${k}: ${H.kind === 'film' ? '본편' : '14분 영상'} ${H.id}을 아직 안 가리킴 — sheet.mjs {film} api ${k} + 고정 댓글 첫 줄${['short-'].some(p => k.startsWith(p)) ? '' : ' + 최종 화면 첫 칸'} → uploaded.json hub`);
       if (!r.desc_at) f.push(`${k}: 설명(서로 가리키는 링크) 안 올림 — sheet.mjs {film} api ${k}`);
       if (!r.pinned_comment) f.push(`${k}: 고정 댓글 없음 — comments.json ${k}, 스튜디오 studio-comment.js`);
       if (k.startsWith('short-') && r.related !== 'single') f.push(`${k}: 관련 동영상 = 전곡 아님`);

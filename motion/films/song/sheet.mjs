@@ -11,7 +11,7 @@
 // 번역 언어: song.json captions.ok(원어민 검수 HIGH/MED 정리 끝난 언어)만 localizations에 넣는다.
 import { join } from 'node:path';
 import { readFileSync, utimesSync } from 'node:fs';
-import { song, J, W, ROOT, MOTION, kst, isSundayKST } from './lib.mjs';
+import { song, J, W, ROOT, MOTION, kst, isSundayKST, hubOf } from './lib.mjs';
 import { accessToken } from '../../youtube/yt-token.mjs';
 
 const argv = process.argv.slice(2), dry = argv.includes('--dry'), thumbs = argv.includes('--thumbs'), [film, cmd, ...keys] = argv.filter(a => !a.startsWith('--'));
@@ -35,29 +35,34 @@ const tail = code => code === 'ko' ? `\n\n성경 인용: 「성경전서 개역�
 const shorts = Object.keys(E.shorts || {});
 // 다른 판(기타 버전)이 공개되면 원곡·1시간이 그 판을 가리킨다 — 판끼리 서로 링크(관리자 2026-12-17). 한국어만(그 판 제목·설명이 한국어뿐).
 // 말: 다른 판에서 이 곡을 가리킬 땐 「원곡」, 쇼츠·조각에서 다 들을 곳을 가리킬 땐 「전곡」.
+// 허브(관리자 2026-12-17): 노래는 늘 **본편**을 먼저 가리킨다 — 본편이 공개됐으면 그 가로판, 아직이거나 본편 없는 노래면
+// 「한눈에 보는 성경 이야기」 14분 첫 영상(해설판, 모든 것의 핵심). 설명 첫 줄·고정 댓글 첫 줄·최종 화면 첫 칸. 남는 자리는 판끼리 서로.
+const HUB = hubOf(C.film, S.film_title);
+const hub = code => code === 'ko' && HUB.id ? [`${HUB.ko}: ${yt(HUB.id)}`] : [];   // 다른 언어: 그 언어 14분 영상은 국제 채널 — 번역 공정과 함께
+const hubC = code => code === 'ko' && HUB.id ? `${HUB.ko} 👉 ${yt(HUB.id)}\n` : '';
 const gtr = code => code === 'ko' && C.up.find(u => u.key === 'guitar')?.status === 'public' ? yt(id('guitar')) : '';
 
 function text(code, key) {
   const P = I(code), t = P.text, single = yt(id('single')), loop = yt(id('loop60')), pl = PL ? `🎵 ${PLAY[code] || ''}${PLAY[code] ? ': ' : ''}${PL}` : '';
   const read = `${t.read_head}\n${t.read_refs}\n${t.read_link}: ${bible(code)}`;
-  if (key === 'single') return { title: t.title_single, description: [`🔁 ${t.loop}: ${loop}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), pl, '', t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code) };
-  if (key === 'loop60') return { title: t.title_loop, description: [`▶ ${gtr(code) ? '원곡 듣기' : t.full}: ${single}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), pl, '', t.loop_intro, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #1시간반복') };
+  if (key === 'single') return { title: t.title_single, description: [...hub(code), `🔁 ${t.loop}: ${loop}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), pl, '', t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code) };
+  if (key === 'loop60') return { title: t.title_loop, description: [...hub(code), `▶ ${gtr(code) ? '원곡 듣기' : t.full}: ${single}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), pl, '', t.loop_intro, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #1시간반복') };
   if (key === 'guitar') {   // 기타 버전(가로, 관리자 2026-12-16·17) — 한국어만(다른 언어 제목·설명은 번역 공정을 거쳐야 넣는다)
     if (code !== 'ko') return null;
-    return { title: t.title_single.replace(t.song, `${t.song} (기타 버전)`), description: [`▶ 원곡 듣기: ${single}`, `🔁 ${t.loop}: ${loop}`, pl, '',
+    return { title: t.title_single.replace(t.song, `${t.song} (기타 버전)`), description: [...hub(code), `▶ 원곡 듣기: ${single}`, `🔁 ${t.loop}: ${loop}`, pl, '',
       `기타 한 대와 목소리로 다시 부른 「${t.song}」입니다.`, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #기타버전') };
   }
   const name = key.slice(6), sh = E.shorts[name], hook = P.lines[sh.hook];
   // 훅이 곡 제목과 같으면(후렴 「오늘도 빈손인가요」) 제목이 두 번 겹친다 → title_short_self
   const title = t.title_short_self && norm(hook) === norm(t.song) ? t.title_short_self : t.title_short.replace('{hook}', hook.charAt(0).toLocaleUpperCase(code) + hook.slice(1)); // 훅이 소문자로 시작하면 제목이 덜 끝난 듯 보인다 (검수 2026-12-10)
   if ([...title].length > 100) console.warn(`⚠ ${code} ${key} 제목 ${[...title].length}자 > 100 — 유튜브가 거절한다: ${title}`);
-  return { title, description: [`🎧 ${t.full}: ${single}`, `🔁 ${t.loop}: ${loop}`, '', t.blurb, t.short_from, '', read, `${t.site}: ${site(code, 'shorts')}`].join('\n') + (code === 'ko' ? `\n\n${HASH}` : '') };
+  return { title, description: [...hub(code), `🎧 ${t.full}: ${single}`, `🔁 ${t.loop}: ${loop}`, '', t.blurb, t.short_from, '', read, `${t.site}: ${site(code, 'shorts')}`].join('\n') + (code === 'ko' ? `\n\n${HASH}` : '') };
 }
 function comment(code, key) {
   const t = I(code).text, single = yt(id('single')), loop = yt(id('loop60'));
-  if (key === 'single') return `🔁 ${t.loop} 👉 ${loop}${gtr(code) ? `\n🎸 기타 버전 👉 ${gtr(code)}` : ''}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
-  if (key === 'guitar') return `▶ 원곡 듣기 👉 ${single}\n🔁 ${t.loop} 👉 ${loop}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
-  if (key === 'loop60') return `▶ ${gtr(code) ? '원곡 듣기' : t.full} 👉 ${single}${gtr(code) ? `\n🎸 기타 버전 👉 ${gtr(code)}` : ''}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
+  if (key === 'single') return `${hubC(code)}🔁 ${t.loop} 👉 ${loop}${gtr(code) ? `\n🎸 기타 버전 👉 ${gtr(code)}` : ''}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
+  if (key === 'guitar') return `${hubC(code)}▶ 원곡 듣기 👉 ${single}\n🔁 ${t.loop} 👉 ${loop}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
+  if (key === 'loop60') return `${hubC(code)}▶ ${gtr(code) ? '원곡 듣기' : t.full} 👉 ${single}${gtr(code) ? `\n🎸 기타 버전 👉 ${gtr(code)}` : ''}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
   return `🎧 ${t.full} 👉 ${single}\n🔁 ${t.loop} 👉 ${loop}`;
 }
 // 쇼츠 게시 시각: song.json shorts[이름].at 이 있으면 그대로, 없으면 schedule.start부터 하루 하나(주일 KST 건너뜀) schedule.time

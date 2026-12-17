@@ -1476,7 +1476,7 @@
     "at": "2026-12-10",
     "note": "주제곡 「빈손」 노래 영상 한 번짜리 (#216·#217, motion/films/kingdom/sound/theme/youtube.json single) — 2026-12-10 일부 공개(관리자 「일부공개로 해서 올려줘봐 썸네일은 오늘도 빈손인가요로」) · 2026-12-10 공개(관리자 「공개가주아!!」)",
     "key": "single",
-    "desc_at": "2026-12-17 08:58 KST",
+    "desc_at": "2026-12-17 09:19 KST",
     "localizations": [
      "en",
      "es",
@@ -1506,7 +1506,7 @@
      "mn",
      "my"
     ],
-    "pinned_comment": "2026-12-10 (comments.json single)",
+    "pinned_comment": "2026-12-15 + 2026-12-17 다시 (comments.json single: 📺 본편 줄 + 판끼리 링크)",
     "end_screen": "2026-12-10 동영상(loop60 WZBy-s5uTnk) + 재생목록(주제곡 모아 보기), 마지막 20초",
     "captions": [
      "ko",
@@ -1545,7 +1545,7 @@
       "TMJbAr0E1jE"
      ]
     },
-    "pinned_guitar": "2026-12-17 고정 댓글에 기타 버전 링크"
+    "hub": "o1cm71qC7Cg"
    },
    {
     "id": "WZBy-s5uTnk",
@@ -1555,7 +1555,7 @@
     "at": "2026-12-10",
     "note": "「빈손」 1시간 반복 듣기 (18번, 60.9분, CRF 24로 다시 인코딩해 이음 1.39 GB; youtube.json loop60) — 2026-12-10 일부 공개(관리자 「일부공개로 해서 올려줘봐 썸네일은 오늘도 빈손인가요로」) · 2026-12-10 공개(관리자 「공개가주아!!」)",
     "key": "loop60",
-    "desc_at": "2026-12-17 08:58 KST",
+    "desc_at": "2026-12-17 09:19 KST",
     "localizations": [
      "en",
      "es",
@@ -1585,7 +1585,7 @@
      "mn",
      "my"
     ],
-    "pinned_comment": "2026-12-10 (comments.json loop60)",
+    "pinned_comment": "2026-12-15 + 2026-12-17 다시 (comments.json loop60: 📺 본편 줄 + 판끼리 링크)",
     "end_screen": "2026-12-10 동영상(single TMJbAr0E1jE), 마지막 20초",
     "captions": [
      "ko",
@@ -1625,7 +1625,7 @@
      ],
      "note": "2026-12-10 첫 번째 뒤 한국어 자동 자막이 다시 생김(관리자 발견) → 같은 날 다시 지움"
     },
-    "pinned_guitar": "2026-12-17 고정 댓글에 기타 버전 링크"
+    "hub": "o1cm71qC7Cg"
    },
    {
     "id": "eYlMn77IrNA",
@@ -1635,7 +1635,7 @@
     "at": "2026-12-10",
     "note": "「빈손」 후렴 세로 Shorts 25.6초 (관리자 「2번 하자」) · 관련 동영상 = TMJbAr0E1jE · 재생목록 주제곡 모아 보기",
     "key": "short-chorus1",
-    "desc_at": "2026-12-10 09:29 KST",
+    "desc_at": "2026-12-17 09:19 KST",
     "localizations": [
      "en",
      "es",
@@ -1703,7 +1703,8 @@
      "ids": [
       "eYlMn77IrNA"
      ]
-    }
+    },
+    "hub": "o1cm71qC7Cg"
    },
    {
     "id": "lFSr_tgZ5eo",
@@ -1715,7 +1716,7 @@
     "note": "「오늘도 빈손인가요」 쇼츠 2 — 닭 울기 전 세 번 부인 (30.8초), 스튜디오 업로드(AI 변경 콘텐츠 예) · 관리자 「숏츠 한두 개 더 … 하루에 하나씩 예약」",
     "publish_at": "2026-12-11T19:00:00+09:00",
     "ai": true,
-    "desc_at": "2026-12-10 10:13 KST",
+    "desc_at": "2026-12-17 09:19 KST",
     "localizations": [
      "en",
      "es",
@@ -1782,7 +1783,8 @@
      "ids": [
       "lFSr_tgZ5eo"
      ]
-    }
+    },
+    "hub": "o1cm71qC7Cg"
    },
    {
     "id": "ZWai5ALQVUo",
@@ -1794,7 +1796,7 @@
     "note": "「오늘도 빈손인가요」 쇼츠 3 — 바닷가 아침 → 빈손 그대로 나아가요 (41.9초), 스튜디오 업로드(AI 변경 콘텐츠 예)",
     "publish_at": "2026-12-12T19:00:00+09:00",
     "ai": true,
-    "desc_at": "2026-12-10 10:13 KST",
+    "desc_at": "2026-12-17 09:19 KST",
     "localizations": [
      "en",
      "es",
@@ -1861,7 +1863,8 @@
      "ids": [
       "ZWai5ALQVUo"
      ]
-    }
+    },
+    "hub": "o1cm71qC7Cg"
    },
    {
     "key": "guitar",
@@ -1874,7 +1877,10 @@
     "said": "관리자 2026-12-17: 응 올려줘",
     "published": "2026-12-17 08:55 KST (관리자 OK: 응 봤어 공개해줘)",
     "playlist": "PLDmQG6JQXMdo",
-    "pinned_comment": true
+    "pinned_comment": "2026-12-17 (comments.json guitar: 📺 본편 줄 + 판끼리 링크)",
+    "desc_at": "2026-12-17 09:19 KST",
+    "localizations": [],
+    "hub": "o1cm71qC7Cg"
    }
   ],
   "theme_playlist": {
@@ -1883,6 +1889,46 @@
    "status": "public",
    "at": "2026-12-10",
    "note": "관리자 「재생목록이름은 주제곡 모아 보기」 — 주제곡 노래 영상(한 번·1시간)을 모음. 2026-12-10 공개(yt-api.mjs playlist-privacy). 다음 영상 주제곡도 여기에"
+  },
+  "h": {
+   "id": "o1cm71qC7Cg",
+   "file": "kingdom-h-1440.mp4",
+   "title": "예수님이 가장 많이 하신 말은? — 하나님 나라",
+   "status": "public",
+   "uploaded": "2026-12-15",
+   "thumbnail": "films/kingdom/thumbs/A-feed.jpg",
+   "thumb_ab": {
+    "at": "2026-12-15",
+    "options": [
+     "films/kingdom/thumbs/A-feed.jpg",
+     "films/kingdom/thumbs/A-peter.jpg"
+    ],
+    "said": "관리자 2026-12-15 \"또 ab테스트로 만들어줘 기존꺼 지워져도 어쩔 수 없지\" (1번 바닷가 = 아내 #313)",
+    "how": "studio-publish.js __osbThumb — 새 테스트(그림만), 실행 중; 앞 테스트(베드로 1번으로 끝냄) 기록 지워짐"
+   },
+   "note": "관리자 2026-12-15 \"최종버전을 유튜브에 올려줘 일부공개로\"",
+   "publish_at": "2026-12-15T09:34:00.078Z",
+   "published_said": "관리자 2026-12-15 \"오늘 끝나는 대로 공개해야지\"",
+   "captions": [
+    "ko"
+   ],
+   "playlist": "PLaTgTvGcbOng 본편 모아 보기 (2026-12-15)",
+   "thumb_note": "2026-12-15 단일(베드로 통곡) — A/B 새 테스트로 넣고 1번으로 끝냄",
+   "pinned_comment": {
+    "at": "2026-12-15",
+    "text": "youtube.json h.pinned (말씀 3곳 · 주제곡 TMJbAr0E1jE · 14분 wrEYqvOU1O8 · 사이트)",
+    "how": "studio-comment.js 게시 + 고정"
+   },
+   "end_screen": {
+    "at": "2026-12-15",
+    "range": "20:26:27–20:46:27 (마지막 20초)",
+    "items": [
+     "14분 해설판 wrEYqvOU1O8 (왼쪽)",
+     "주제곡 한 번 TMJbAr0E1jE (오른쪽)",
+     "구독 (아래 가운데)"
+    ],
+    "how": "스튜디오 최종 화면 → 동영상 2개 틀 + 구독 요소"
+   }
   }
  }
 }

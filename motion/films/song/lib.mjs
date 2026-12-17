@@ -39,6 +39,13 @@ export function song(ref) {
 }
 // 노래 시각 s → [본편 시각, 장면 번호] (mv-edit.json shots: [노래 시작, 노래 끝, 본편 시작, 메모])
 export const filmAt = (E, s) => { const k = E.shots.findIndex(([a, b]) => s >= a && s < b); const i = k < 0 ? E.shots.length - 1 : k; return [E.shots[i][2] + s - E.shots[i][0], i]; };
+// 노래의 허브(관리자 2026-12-17): 본편 가로판이 공개됐으면 그것, 아니면(아직이거나 본편 없는 노래) 14분 첫 영상 해설판.
+// 노래 영상의 설명 첫 줄·고정 댓글 첫 줄·최종 화면 첫 칸이 이것을 가리킨다(sheet.mjs, stages links).
+export function hubOf(film, filmTitle) {
+  const U = J(join(MOTION, 'youtube/uploaded.json')) || {}, h = film ? U[film]?.h : null;
+  if (h?.id && [h.privacy, h.status].includes('public')) return { id: h.id, kind: 'film', ko: `📺 이 노래가 나온 영상 「${h.title || filmTitle || film}」` };   // 문구는 본편 공개 때(2026-12-15) 쓴 그대로
+  return { id: U.film?.['ko-narr']?.id || U.film?.ko?.id, kind: '14min', ko: '🎬 성경 전체 이야기, 14분 영상' };
+}
 export const kst = d => new Date(+d + 9 * 3600e3);
 export const isSundayKST = iso => kst(new Date(iso)).getUTCDay() === 0;
 // Suno 낱말 정렬 → 가사 줄 [{ text, start, end }] — 줄바꿈으로 나누고, 정렬기가 같은 줄을 두 번 잡으면(「텅 빈 배 위에」) 하나로

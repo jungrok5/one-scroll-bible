@@ -22,7 +22,7 @@ const desc = (L, o) => { const t = Y.text[L], link = `${SITE}?lang=${L}&utm_sour
   // lead_v: the Short's first line (its links do not click — it points to the related video); more_h: a clickable line after the
   // reading list (rules shorts-to-long-text, 2026-11-16). Films without them (silence400) are unchanged.
   return [o === 'v' && t.lead_v, t.intro, t.read, o === 'h' && t.more_h, `${t.site}\n${link}`, dropCredit(t.legal),
-    ...(o === 'h' ? [t.chapters.join('\n')] : [])].filter(Boolean).join('\n\n'); };
+    ...(o === 'h' ? [t.chapters.join('\n')] : []), t.hashtags].filter(Boolean).join('\n\n'); };   // hashtags: the last line, as in the Korean descriptions (2026-12-17 「kingdom」)
 
 if (cmd === 'entry') {
   const e = { path: Y[ori].path, file: Y[ori].file, title: Y.text[D].title, description: desc(D, ori), tags: Y.tags[D] };

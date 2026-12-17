@@ -45,14 +45,21 @@
    "what is the kingdom of God",
    "kingdom of heaven",
    "Peter",
-   "Peter denies Jesus",
+   "Peter's denial",
+   "Jesus restores Peter",
+   "Feed my sheep",
    "charcoal fire",
-   "Lord’s Prayer",
+   "Lord's Prayer",
    "Your kingdom come",
    "Luke 22",
    "John 21",
    "Mark 1:15",
-   "Bible animation"
+   "Bible study",
+   "Bible animation",
+   "reino de Dios",
+   "Pedro niega a Jesús",
+   "Reino de Deus",
+   "a negação de Pedro"
   ],
   "es": [
    "Biblia",
@@ -102,17 +109,18 @@
     "11:40 The King on the cross",
     "14:23 The morning he called again",
     "17:01 To the end of the earth"
-   ]
+   ],
+   "hashtags": "#Bible #KingdomOfGod #Peter"
   },
   "es": {
-   "title": "¿De qué habló Jesús más que de nada? El reino de Dios",
-   "intro": "¿De qué habló Jesús más que de ninguna otra cosa? La noticia que Jesús más proclamó: el reino de Dios.\nPero aun el hombre que oyó estas palabras más de cerca durante tres años las entendió mal, hasta llegar a la cruz. Un pescador de Galilea: Pedro.",
+   "title": "¿De qué habló más Jesús? El reino de Dios",
+   "intro": "¿De qué habló Jesús más que de ninguna otra cosa? La noticia que Jesús más proclamó: el reino de Dios.\nPero aun el hombre que oyó estas palabras más de cerca durante tres años las entendió mal, hasta llegar a la cruz. Un pescador de Galilea: Pedro.\n\n🔤 Narración en inglés, con subtítulos en español (actívalos con el botón CC).",
    "read": "📖 Lee esta historia en tu Biblia\nMarcos 1:15 · Lucas 5:1–11 · Mateo 16:13–23 · Marcos 10:35–45 · Lucas 19:1–10 · Lucas 22:31–62 · Lucas 23:39–43 · Juan 21:1–17 · Hechos 2:36–41 · Mateo 6:9–10",
    "more_h": "▶ Toda la historia de la Biblia en una sola película (14 min): https://youtu.be/20CdOZWWDIw",
    "site": "one-scroll-bible.com",
    "legal": "El texto bíblico ha sido tomado de la versión Reina-Valera © 1960 Sociedades Bíblicas en América Latina; © renovado 1988 Sociedades Bíblicas Unidas. Utilizado con permiso. Reina-Valera 1960® es una marca registrada de Sociedades Bíblicas Unidas, y se puede usar solamente bajo licencia.",
    "chapters": [
-    "0:00 ¿De qué habló Jesús más? · El pescador que dejó sus redes",
+    "0:00 ¿De qué habló más Jesús? · El pescador que dejó sus redes",
     "2:20 Donde vino el Rey",
     "4:19 El rey que Pedro esperaba",
     "6:30 El reino que Jesús tenía en mente",
@@ -120,11 +128,12 @@
     "11:40 El Rey en la cruz",
     "14:23 La mañana en que volvió a llamarlo",
     "17:01 Hasta lo último de la tierra"
-   ]
+   ],
+   "hashtags": "#Biblia #ReinoDeDios #Pedro"
   },
   "pt-BR": {
    "title": "Sobre o que Jesus mais falou? O Reino de Deus",
-   "intro": "Sobre o que Jesus falou mais do que sobre qualquer outra coisa? A notícia que Jesus mais anunciou: o Reino de Deus.\nMas até o homem que ouviu essas palavras mais de perto durante três anos as entendeu mal, até chegar à cruz. Um pescador da Galileia: Pedro.",
+   "intro": "Sobre o que Jesus falou mais do que sobre qualquer outra coisa? A notícia que Jesus mais anunciou: o Reino de Deus.\nMas até o homem que ouviu essas palavras mais de perto durante três anos as entendeu mal, até chegar à cruz. Um pescador da Galileia: Pedro.\n\n🔤 Narração em inglês, com legendas em português (ative no botão CC).",
    "read": "📖 Leia esta história na sua Bíblia\nMarcos 1:15 · Lucas 5:1–11 · Mateus 16:13–23 · Marcos 10:35–45 · Lucas 19:1–10 · Lucas 22:31–62 · Lucas 23:39–43 · João 21:1–17 · Atos 2:36–41 · Mateus 6:9–10",
    "more_h": "▶ A história completa da Bíblia em um só filme (14 min): https://youtu.be/mqLeYW8YAQ8",
    "site": "one-scroll-bible.com",
@@ -138,7 +147,8 @@
     "11:40 O Rei na cruz",
     "14:23 A manhã em que chamou de novo",
     "17:01 Até aos confins da terra"
-   ]
+   ],
+   "hashtags": "#Bíblia #ReinoDeDeus #Pedro"
   }
  },
  "thumb_words": {
@@ -149,7 +159,7 @@
   ],
   "es": [
    "",
-   "¿QUÉ DIJO\nJESÚS\nMÁS VECES?",
+   "¿DE QUÉ\nHABLÓ MÁS\nJESÚS?",
    ""
   ],
   "pt-BR": [
@@ -159,5 +169,5 @@
   ]
  },
  "license": "youtube",
- "reviews": ""
+ "reviews": "2026-12-17 native review en/es/pt-BR motion/reviews/film-kingdom-yt.md: HIGH 0 · MED 3 · LOW 15. Applied with the owner OK (\"목록대로\"): MED E1 es title (+ chapter 0:00), E2/P1 es/pt-BR intro line \"narration in English, captions via CC\"; LOW: es thumb_words like the title, es/pt phrases + search phrases moved into the English tags (only tags[default_language] is uploaded), hashtags line. Other LOWs kept."
 }

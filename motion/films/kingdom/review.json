@@ -5105,6 +5105,15 @@
    "round": 9,
    "applied": "MED 15건(19줄) 반영: fr N09c · ja Q7 · zh-Hans/zh-Hant N122 · th N146 + ไม้กางเขน→กางเขน 7줄 · ru N165 · id N121b · ar K08 · fa N43b · bn N10 N124 · my N170. 모두 검수 파일 원문과 대조 일치, check-quotes 11개 언어 38/38. 고친 줄 재검수 → motion/reviews/film-kingdom-captions-fixes.md. LOW 125·N172·원문 오탈자 3곳은 그대로",
    "applied_at": "2026-12-17 08:42 KST"
+  },
+  {
+   "at": "2026-12-17 09:46 KST",
+   "who": "관리자",
+   "said": "국제판 제목·설명 검수: 목록대로 (MED 3 + es 썸네일 문구·태그 합치기·해시태그)",
+   "status": "applied",
+   "round": 9,
+   "applied": "youtube-intl.json: es 제목·0:00 장, es·pt-BR 소개에 '해설 영어·자막 CC' 한 줄, es 썸네일 문구, 영어 태그에 es·pt 문구+검색어(21개 300자), 해시태그 줄(intl.mjs hashtags 칸 추가). 썸네일 A-peter-en/es/pt-BR",
+   "applied_at": "2026-12-17 09:46 KST"
   }
  ],
  "process_changes": [

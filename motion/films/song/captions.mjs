@@ -6,12 +6,29 @@
 // 한국어(ko)도 만든다: 화면에 새긴 가사는 검색이 못 읽는다 — 자막 트랙이 있어야 검색·자동 번역이 된다(본편 자막과 같은 이유).
 // 화면 아래(가로)·가운데 아래(세로)에 한국어 가사가 새겨져 있으므로 번역 자막은 화면 위쪽(line:8%)에 둔다.
 // 원어민 검수에서 HIGH/MED가 남은 언어는 만들지 않는다 — song.json captions.blocked[code] = "이유".
+//   node motion/films/song/captions.mjs <film> record [키…] → 유튜브에 실제로 있는 자막 트랙을 읽어 uploaded.json captions(우리 트랙)·auto(자동 트랙)에 적는다
+//     (50단위/편). 관문(stages captions)이 이 기록을 본다 — 전에는 손으로 적어 빠뜨리기 쉬웠다(2026-12-18 기타·세로 전곡).
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { song, J, OUT } from './lib.mjs';
+import { song, J, W, OUT, MOTION } from './lib.mjs';
 
 const [film, ...want] = process.argv.slice(2), C = song(film), E = C.edit, T = C.timing, ids = C.lyrics.sung;
+if (want[0] === 'record') {
+  const { accessToken } = await import('../../youtube/yt-token.mjs'), tok = await accessToken();
+  const UP = join(MOTION, 'youtube/uploaded.json'), U = J(UP), list = U[C.film]?.[C.key] || [], keys = want.slice(1);
+  const BACK = { fil: 'tl' };
+  for (const r of list.filter(r => r.id && r.key && (!keys.length || keys.includes(r.key)))) {
+    const j = await (await fetch(`https://www.googleapis.com/youtube/v3/captions?part=snippet&videoId=${r.id}`, { headers: { Authorization: 'Bearer ' + tok } })).json();
+    if (j.error) { console.log(r.key, r.id, j.error.message); continue; }
+    const items = j.items || [], mine = items.filter(c => c.snippet.trackKind !== 'asr').map(c => BACK[c.snippet.language] || c.snippet.language);
+    const auto = items.filter(c => c.snippet.trackKind === 'asr').map(c => c.snippet.language);
+    r.captions = [...new Set(mine)].sort(); r.captions_checked = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' KST';
+    if (auto.length) r.auto_tracks = auto; else delete r.auto_tracks;
+    console.log(`${r.key} ${r.id}: 우리 자막 ${r.captions.length}개${auto.length ? ' · 자동 ' + auto.join(',') + ' — yt-api.mjs asr-off ' + r.id : ''}`);
+  }
+  W(UP, U); process.exit(0);
+}
 const langs = want.length ? want : J(join(C.dir, '../../../pipeline/targets.json')).captions.langs;
 const blocked = C.S.captions?.blocked || {};
 const ts = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = (s % 60).toFixed(3).padStart(6, '0'); return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${x}`; };

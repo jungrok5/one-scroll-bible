@@ -164,6 +164,15 @@ export const GATES = {
     const lic = J(join(S, 'sheet.json'))?.licence || ''; if (/^\[초안\]/.test(lic)) f.push('이용 범위 글이 [초안] — 관리자가 정한 문구를 score/sheet.json licence에(교회 복사·연주 허락 범위, 판매 여부)');
     return f; },
   // 19. 기타 버전 — 같은 곡을 어쿠스틱 기타 한 대로(노래·연주곡), Suno 커버(원곡 선율 유지)
+  // 20. 다른 언어로 부르는 판(관리자 2026-12-17 「해외 채널은 B로 가자」) — versions/<code>/lyrics-<code>.md → 세 검토 → sketches.json(pick) → version.json → 국제 채널 기록
+  sung: C => { const f = [], vd = C.path('versions'), codes = existsSync(vd) ? readdirSync(vd).filter(d => existsSync(join(vd, d, `lyrics-${d}.md`))) : [];
+    if (!codes.length) return ['부르는 판 없음 — tasks/sung.md (해외 채널은 처음부터 노래판)'];
+    for (const c of codes) { const md = readFileSync(join(vd, c, `lyrics-${c}.md`), 'utf8'), sk = J(join(vd, c, 'sketches.json'));
+      if (!/## 세 검토/.test(md)) f.push(`${c}: 세 검토 기록 없음(관점·작사가·청중)`);
+      if (!sk?.sketches?.length) f.push(`${c}: Suno 커버 시안 없음 — sketches.json`); else if (!sk.pick) f.push(`${c}: 두 분이 듣고 고르기(sketches.json pick)`);
+      else if (!J(join(vd, c, 'version.json'))) f.push(`${c}: 고른 곡 다운로드(OK) → version.mjs(다른 언어는 줄 순서로 짝 — tasks/sung.md 5)`);
+      if (!C.up.find(u => u.key === `sung-${c}`)) f.push(`${c}: 국제 채널 올리기 기록 없음(uploaded.json key sung-${c})`); }
+    return f; },
   guitar: C => { const g = J(C.path('theme-song.json'))?.guitar, f = [];
     if (!g) return ['theme-song.json guitar 없음 — song.mjs task {film} guitar (Suno 커버 노래·연주곡 각 2곡)'];
     for (const k of ['vocal', 'instrumental']) if (!g[k]?.clips?.length) f.push(`guitar.${k} 시안 없음`);
@@ -196,4 +205,5 @@ export const STAGES = [
   { id: 'captions', n: 17, name: '27개 언어 가사 자막 + 번역 제목·설명', run: [['node', 'motion/films/song/captions.mjs', '{film}'], ['node', 'motion/films/song/sheet.mjs', '{film}']] },
   { id: 'score', n: 18, name: '악보(멜로디·코드 PDF · 기타 코드 PDF) — 7. 가사 시각 뒤 언제든', run: [['node', 'motion/films/song/score/make.mjs', '{film}']], approve: '반주자(사람)가 check.mp3를 들으며 확인' },
   { id: 'guitar', n: 19, name: '기타 버전(노래·연주곡) — 6. 전곡 뒤 언제든', approve: '관리자가 비용 OK (Suno 크레딧 약 20)' },
+  { id: 'sung', n: 20, name: '다른 언어로 부르는 판(해외 채널) — 6. 전곡 뒤 언제든', approve: '관리자가 비용 OK · 고르기 · 다운로드 OK' },
 ];

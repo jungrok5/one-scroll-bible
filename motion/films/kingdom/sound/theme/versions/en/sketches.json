@@ -1,0 +1,81 @@
+{
+ "_about": "영어로 부르는 판(해외 채널) — 관리자 2026-12-17 「해외 채널은 B로 가자」. 원곡 master를 Suno v6 커버(같은 선율·편곡)로 영어 가사 C를 부르게 함. 고르기 = 두 분이 suno.com 링크로 듣고, 내려받기는 고른 곡만 관리자 OK 뒤.",
+ "lyrics": "versions/en/lyrics-en.md 가사안 C",
+ "source": "27438897-cbff-4fad-a88e-1bacdf94d13d",
+ "model": "v6.1",
+ "made": "2026-12-18 KST",
+ "style": "pop rock ballad, male solo vocal, breathy, soft delivery, belting final chorus, piano, backing vocals, emotional, uplifting, English lyrics, clear English diction",
+ "sketches": [
+  {
+   "n": 1,
+   "id": "baef7e90-ef51-422b-9122-bea78df51d46",
+   "audio_influence": 0.85,
+   "key": "kingdom-binson-en-cover-C-ai85-20261218",
+   "sec": 198.64,
+   "listen": {
+    "clarity": 8,
+    "hook": 9,
+    "vocal": 9,
+    "overall": 8,
+    "unclear": [
+     "0:21 dripping",
+     "0:30",
+     "1:14",
+     "1:30"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "id": "c0af0393-d66b-4108-9bfe-699fecef01bd",
+   "audio_influence": 0.85,
+   "key": "kingdom-binson-en-cover-C-ai85-20261218",
+   "sec": 207.2,
+   "listen": {
+    "clarity": 9,
+    "hook": 9,
+    "vocal": 9,
+    "overall": 9,
+    "unclear": []
+   }
+  },
+  {
+   "n": 3,
+   "id": "b3026e82-1693-4f8c-8147-f5856c22b4ce",
+   "audio_influence": 0.6,
+   "key": "kingdom-binson-en-cover-C-ai60-20261218",
+   "sec": 197.6,
+   "listen": {
+    "clarity": 8,
+    "hook": 9,
+    "vocal": 8,
+    "overall": 8,
+    "unclear": [
+     "0:21",
+     "0:31–0:34 knees 급함",
+     "1:12–1:15",
+     "2:14–2:18 by my name 묻힘"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "id": "e6db1032-b4fa-4473-955f-839834cdb058",
+   "audio_influence": 0.6,
+   "key": "kingdom-binson-en-cover-C-ai60-20261218",
+   "sec": 199.72,
+   "listen": {
+    "clarity": 8,
+    "hook": 9,
+    "vocal": 8,
+    "overall": 8,
+    "unclear": [
+     "1:12–1:16",
+     "1:46–1:48 there→then"
+    ]
+   }
+  }
+ ],
+ "listen_note": "Suno 듣기(무료) — 모두 70bpm·B장조, 빠진 줄 없음. 처음 질문은 「accent」 낱말 때문에 내용 검열로 거절됨 → 질문을 평이하게.",
+ "pick": null
+}

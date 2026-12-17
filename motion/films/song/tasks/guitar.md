@@ -38,3 +38,11 @@ negative에 「polished, clean studio, crowd, audience, applause, cheering, live
 순서 요약(관리자 2026-12-16 「파일 받아서 템포 빠르게 만들어줘. 그거 통과하면 영상으로 만들어서 빈손 기타 버전으로 등록하자」):
 시안 듣기 → 고름 → 공식 다운로드(OK 뒤) → 필요하면 tempo.mjs로 빠르기 판 2–3개 → 고름 → version.mjs → build → 미리보기 → 등록.
 「빈손」 2026-12-16: G-1 70 bpm(×1.0542) → 193.9 s, 36줄·16장면, 렌더 모자람 없음.
+
+## 기타 버전 MR (관리자 2026-12-17 「기타 버전도 mr파일있을껄 같이 올리자」 → 「그래 그럼해」)
+- **연주곡(GI-)은 MR이 아니다** — 다른 연주라 노래판과 박·길이가 안 맞는다. MR = 고른 노래판(G-1)에서 목소리만 뺀 것.
+- `audio-stems-create` id = G-1, mode two(노래 크레딧 10; 이미 받은 곡이라 줄기 다운로드 크레딧 0) → take 1·2 반주를 wav로 받아 audio/guitar-inst-<label>-t<n>.wav.
+  다운로드를 연달아 부르면 rate_limited(1초) — 하나씩.
+- 두 take 비교: audio-listen(하나는 실패할 수 있음) + 1–4 kHz 목소리 띠 상관(두 take 거의 같았음 0.279·0.273). 목소리 흔적(숨·치찰음)이 남는다 — 관리자 귀로 확인.
+- 노래판을 빠르기 바꿨으면 MR도 같은 배율로: `tempo.mjs <film> audio/guitar-inst-<label>-t1.wav <원래 bpm> <목표 bpm>` → 길이가 노래판과 같은지(193.85 s) 확인.
+- theme-song.json guitar.stems(take·id·듣기) · guitar.mr {file, desc} → page.mjs가 MR 칸에 원곡 MR과 나란히(<slug>-guitar-mr.mp3).

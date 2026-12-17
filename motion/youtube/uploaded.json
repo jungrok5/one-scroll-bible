@@ -1553,7 +1553,8 @@
      "at": "2026-12-10",
      "ids": [
       "TMJbAr0E1jE"
-     ]
+     ],
+     "again": "2026-12-18"
     },
     "hub": "o1cm71qC7Cg",
     "cards": [
@@ -1652,7 +1653,8 @@
      "ids": [
       "WZBy-s5uTnk"
      ],
-     "note": "2026-12-10 첫 번째 뒤 한국어 자동 자막이 다시 생김(관리자 발견) → 같은 날 다시 지움"
+     "note": "2026-12-10 첫 번째 뒤 한국어 자동 자막이 다시 생김(관리자 발견) → 같은 날 다시 지움",
+     "again": "2026-12-18"
     },
     "hub": "o1cm71qC7Cg",
     "cards": [
@@ -1746,7 +1748,8 @@
      "at": "2026-12-10",
      "ids": [
       "eYlMn77IrNA"
-     ]
+     ],
+     "again": "2026-12-18"
     },
     "hub": "o1cm71qC7Cg",
     "thumbnail": "films/kingdom/sound/theme/thumbs/V-boat.jpg",
@@ -1828,7 +1831,8 @@
      "at": "2026-12-10",
      "ids": [
       "lFSr_tgZ5eo"
-     ]
+     ],
+     "again": "2026-12-18"
     },
     "hub": "o1cm71qC7Cg",
     "thumbnail": "films/kingdom/sound/theme/thumbs/V-fire.jpg",
@@ -1910,7 +1914,8 @@
      "at": "2026-12-10",
      "ids": [
       "ZWai5ALQVUo"
-     ]
+     ],
+     "again": "2026-12-18"
     },
     "hub": "o1cm71qC7Cg",
     "thumbnail": "films/kingdom/sound/theme/thumbs/V-shore.jpg",
@@ -1977,7 +1982,44 @@
       "teaser": "이 노래가 나온 영상 보기",
       "why": "마지막 후렴(143.7 s)"
      }
-    ]
+    ],
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-18 00:17 KST",
+    "asr_off": {
+     "at": "2026-12-18",
+     "ids": [
+      "ub_yBNyk0HE"
+     ]
+    }
    },
    {
     "key": "vfull",
@@ -2027,7 +2069,44 @@
      "km",
      "mn",
      "my"
-    ]
+    ],
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-18 00:17 KST",
+    "asr_off": {
+     "at": "2026-12-18",
+     "ids": [
+      "wubcL_Cq5hU"
+     ]
+    }
    }
   ],
   "theme_playlist": {

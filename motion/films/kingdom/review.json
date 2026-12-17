@@ -519,6 +519,11 @@
    "status": "1안 다듬는 중(그분 쪽에서 본 컷·횃불·통곡 끝 자세·밝기) → 이상 확인 → 확정",
    "lake": "관리자 2026-11-24: 호수는 B + 물속만 A의 그물(소용돌이 뺌) — 1부 A 물속 77.7–80.55 → B 밧줄 끊어짐, 7부 A 물속 824.2–831.4 → B 밧줄 버팀",
    "rooster": "관리자 2026-11-24: 5부는 B. 칼 구간 떨림 제거, 돌아보심을 베드로 시점으로, 통곡을 도망·쓰러짐·흐느낌으로(rounds/r10-pilot/rooster-b2.md). 돌아보심 약 12초·통곡 약 20초로 늘림 — 합칠 때 script at에 반영 · 2026-11-24 관리자: 끌려가심(2)은 괜찮음, 통곡(1)은 서 있는 부분 빼기 + 영화감독을 불러 베드로의 감정이 전달될 연출을 처음부터(rounds/r10-pilot/director-brief.md → director-plan.md) · 2026-11-24 관리자: 감독안 1안 「뜰 건너 한 시선」으로 결정(bw-rooster-p1.js)"
+  },
+  {
+   "at": "2026-12-17",
+   "what": "Korean render stamps re-stamped e2e23c13d1c64c9d → cc3d349d40c31d93 without re-rendering",
+   "why": "only lib-film.js changed (F.tallH for translated landscape renders; it returns false for Korean). Verified: srcHash with the pre-change lib-film.js equals the stamped hash."
   }
  ],
  "artifact_url": "https://claude.ai/artifact/EMqkzm6bSeJubrJ89kiA12",
@@ -5208,6 +5213,10 @@
    "picture": {
     "at": "2026-12-16T11:09:52.229Z",
     "note": "관리자: 승인기록해 (2026-12-16, 본편 공개 뒤 소급 기록 — 그림은 공개본으로 확인)"
+   },
+   "intlpub": {
+    "at": "2026-12-17T06:58:34.115Z",
+    "note": "관리자: 공개해"
    }
   }
  },
@@ -10151,16 +10160,26 @@
    "영어판 가로 재렌더(F.tallH) · 78ed6ef9 cherry-pick",
    "영어판 확정: kingdom-en-h-narr.mp4 (글자 배치 4차 MAJOR 0)",
    "국제판 제목·설명 검수 반영(#320) · 썸네일 A-peter-en/es/pt-BR",
-   "13단계 대화 피드백 정리 105건(#321)"
+   "13단계 대화 피드백 정리 105건(#321)",
+   "국제판 비공개 업로드 VsErViajopM(1440p, 2026-12-17) · es·pt-BR 제목·설명 · 자막 국제판 27/한국어판 27 · 10·11단계 통과",
+   "사이트 /film/kingdom/ (site-yt.mjs, 국제판 링크 포함) — 배포 전",
+   "12 국제판 공개(관리자: 공개해, 2026-12-17) · 언어 재생목록 19 + 시리즈 재생목록 · 홈 탭 추천 영상 · xlinks · 최종 화면(14분 영어 + 구독, 끝 5초) · 자동 자막 en 지움"
   ],
   "running": [],
-  "owner": [],
+  "owner": [
+   {
+    "what": "사이트 main 배포(vercel.json CSP + /film/kingdom/)",
+    "why": "main 병합 = 배포, 관리자 허락 필요",
+    "proposal": "배포해 하시면 ff-only"
+   },
+   {
+    "what": "「그리스도」 국제판 가로·세로 연결(xlinks gl-series) 3개 빠짐",
+    "why": "공개된 영상 설명 수정이라 따로 허락",
+    "proposal": "14분·재생목록·한국어 원본 줄 추가"
+   }
+  ],
   "next": [
-   "사이트 /film/kingdom/ — 가벼운 유튜브 플레이어(관리자 2026-12-17), CSP frame-src youtube-nocookie · main 배포는 관리자 허락 뒤",
-   "국제 채널 비공개 업로드(Studio) → intl.mjs api --no-captions → 자막 26개(studio-caption.js) → asr-off",
-   "한국어판 가로 자막 27개(ko-timing) → asr-off",
-   "12 국제판 공개 — 관리자가 업로드본을 보고 OK한 뒤",
-   "영상 끝: 7a7b3a4e scratchpad 16G + seg-film-en-h-4·5.mp4 지우기"
+   "영상 끝: 7a7b3a4e scratchpad 16G + seg-film-en-h-4·5.mp4 지우기(관리자 \"디스크지우는건 영상끝나면\")"
   ]
  },
  "feedback_sweep": {

@@ -12,7 +12,8 @@
  "series_order": [
   "silence400",
   "christ",
-  "manna"
+  "manna",
+  "kingdom"
  ],
  "series_playlist": {
   "_note": "The international twin of the Korean 「해설 영상 모아 보기」: the series films (horizontal) in story order. English title + localized titles (reviewed lines only). Wording reviewed 2026-11-13 (motion/reviews/intl-series-playlist.md), MINOR suggestions applied with the maintainer's OK. After creating it, check that a Brazilian viewer sees the Portuguese title (key pt-BR is accepted on our videos; YouTube's own code is pt).",

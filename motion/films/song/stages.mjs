@@ -128,6 +128,8 @@ export const GATES = {
         if (!items.includes(H.id)) f.push(`${k}: 최종 화면에 허브 ${H.id} 없음 — 스튜디오(원곡에서 가져오기 → 자기 칸을 다른 판으로)`);
         if (!/구독/.test(items)) f.push(`${k}: 최종 화면에 구독 없음`);
         if (!(r.cards || []).some(c => c.to === H.id)) f.push(`${k}: 허브 카드 없음 — 스튜디오 카드(마지막 후렴 즈음, 시각은 분:초:프레임)`); } }
+    const rv = C.S.links_review;   // 2주 뒤 최종 화면·카드 요소별 클릭률로 안 눌리는 칸 바꾸기(관리자 2026-12-17)
+    if (rv?.at && !rv.done && new Date() >= new Date(rv.at)) f.push(`클릭률 점검 날(${rv.at}) — 유튜브 분석 최종 화면·카드 요소별 클릭률 → 안 눌리는 칸 바꾸고 song.json links_review.done`);
     const So = J(C.path('social.json')) || {};
     for (const [pl, arr] of Object.entries({ instagram: So.instagram || [], threads: So.threads || [] }))
       for (const x of arr) if (x.published && !x.archived && !x.hide && !x.caption_edited && !x.replied && !x.hub_posted)

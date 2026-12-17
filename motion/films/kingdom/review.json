@@ -4,7 +4,7 @@
  "_about": "A film's state and decisions — every field a gate reads (film.mjs new copies this). Fill by stage: topic → logline·topic_*; script → story_spine·ending·parts·looks·message_check; review → artifact_url; picture → shots_check; clips → clips; site → site_slug. Feedback and rounds only through film.mjs feedback/applied/round.",
  "stage": "picture",
  "round": 9,
- "status": "4묶음 제작 중(10-4 가이사랴·삭개오·마 25)",
+ "status": "완료 — 한국어판·국제판 공개, 자막 27개 언어, 사이트 /film/kingdom/ (2026-12-18)",
  "logline": "예수님이 가장 많이 하신 말은 하나님 나라 — 하나님이 왕으로 다스리시는 것이다. 그 말을 삼 년 동안 곁에서 들은 베드로도 끝까지 잘못 알아들어 칼을 뽑고 세 번 부인하고 통곡했지만, 왕은 십자가로 문을 여시고 숯불 앞에서 그를 다시 부르셨으며, 그는 땅 끝까지 그 나라를 들고 나갔다. 이제 그 차례는 우리다.",
  "topic_id": "kingdom",
  "topic_evidence": [
@@ -10156,7 +10156,7 @@
   "portrait_long": "비공개 — 관리자 2026-12-15 #308 \"세로는 비공개로 바꿔\" (공개 18:34 → 같은 날 비공개, FQiYaXRCOiw)"
  },
  "intl_progress": {
-  "at": "2026-12-17",
+  "at": "2026-12-18",
   "done": [
    "한국어 본편 가로·세로 공개(2026-12-15) · 한국어 자막 · 자동 자막 1차 삭제",
    "1~9단계 끝(2026-12-16)",
@@ -10177,13 +10177,13 @@
    "사이트 /film/kingdom/ (site-yt.mjs, 국제판 링크 포함) — 배포 전",
    "12 국제판 공개(관리자: 공개해, 2026-12-17) · 언어 재생목록 19 + 시리즈 재생목록 · 홈 탭 추천 영상 · xlinks · 최종 화면(14분 영어 + 구독, 끝 5초) · 자동 자막 en 지움",
    "「그리스도」 국제판·한국어 세로 연결(관리자 \"응 둘다해\")",
-   "사이트 main 배포(관리자 \"응 둘다해\") — /film/kingdom/"
+   "사이트 main 배포(관리자 \"응 둘다해\") — /film/kingdom/",
+   "1~13단계 모두 통과(2026-12-18) · 9단계 링크 점검 다시 35/35",
+   "정리(관리자 \"디스크지우는건 영상끝나면\"): 이전 세션 scratchpad 7a7b3a4e-… 16G · motion/out/seg-film-en-h-4·5.mp4 지움"
   ],
   "running": [],
   "owner": [],
-  "next": [
-   "영상 끝: 7a7b3a4e scratchpad 16G + seg-film-en-h-4·5.mp4 지우기(관리자 \"디스크지우는건 영상끝나면\")"
-  ]
+  "next": []
  },
  "feedback_sweep": {
   "at": "2026-12-17",

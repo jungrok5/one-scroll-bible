@@ -480,7 +480,7 @@ const G = {
     // 전략적으로 촘촘히"; rule film-song-crosslinks). Shorts still waiting on their daily slot are listed but do not block.
     { const f = join(ROOT, 'motion/out', `${c.film}-crosslinks.json`), X = J(f);
       if (!X) why.push(`링크 점검 없음 — node motion/youtube/crosslinks.mjs ${c.film} --check`);
-      else { if (Math.max(mt(join(ROOT, 'motion/youtube/uploaded.json')), mt(join(ROOT, 'motion/youtube/crosslinks.mjs'))) > Date.parse(X.at) + 6e4) why.push(`링크 점검이 uploaded.json·crosslinks.mjs보다 오래됨 — crosslinks.mjs ${c.film} --check 다시`);
+      else { if (Math.max(mt(join(ROOT, 'motion/youtube/uploaded.json')), mt(join(ROOT, 'motion/youtube/crosslinks.mjs'))) > Date.parse(X.at) + 6e4) why.push(`링크 점검이 uploaded.json·crosslinks.mjs보다 오래됨 — node motion/youtube/crosslinks.mjs ${c.film} --check 다시`);
         const bad = X.rows.filter(r => r.st === '✗' || (r.st === '…' && !/^clip:/.test(r.from)) || r.st === '?');
         for (const r of bad) why.push(`링크 ${r.st} ${r.fromLabel} ${r.where} → ${r.toLabel}${r.wait ? ' (' + r.wait + ')' : ''}`); } }
     return why.length ? { ok: false, why } : pass(); },

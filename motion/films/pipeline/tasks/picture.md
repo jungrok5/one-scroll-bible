@@ -14,3 +14,4 @@
 보이기: 버전 비교 페이지 `node motion/films/compare.mjs {film} <이전>=<커밋> 새=WORK --audio` → `motion/out/compare/{film}/`를 비공개 아티팩트로(index.html + files.json의 파일들), 720p 미리보기와 밀착 시트를 SendUserFile로. 시안을 보이기 전에 피드백·차수: 관리자·가족 의견은 `film.mjs feedback`, 반영은 `applied`, 다시 보낼 때 `film.mjs round {film} "<요약>"`(지금 단계까지 검사가 통과해야 닫힌다 — 섞기·짧은 쇼츠가 오래됐으면 run부터).
 멈춤: `approve {film} picture "관리자: …"`.
 그림 시험은 화풍(장면)마다 하위 에이전트 하나로 동시에 — 공통 지시(캔버스 크기·시간표·Film API·금지 목록) + 장면별 지시. 본 세션은 시간표·글자 층(film.html이 script.json at에서 글자 시각을 읽음)과 검수를 맡는다(「그리스도」 2026-11-10, 다섯 화풍 동시 — 피드백 정리 2026-11-16).
+- 시안을 고칠 때 비교용: `preview.mjs --from/--to`(구간만) · `ab-video.mjs` · `side-by-side.mjs`(고치기 전·후). 2D→3D 전환은 rules `depth-reveal-2d3d`. (2026-12-17 sweep T4·T8)

@@ -7,3 +7,4 @@
    - 컨펌 뒤에 다시 렌더하거나 1440을 새로 만들면 컨펌이 풀린다(검사가 막음) → 바뀐 곳을 보여주고 다시 컨펌.
 4. 관리자가 "한 곳이 튄다"처럼 말하면 위치(시각)를 묻고, 고친 뒤 2부터 다시.
 검사 도구: `yt-api privacy public`·`film-schedule`은 컨펌이 없거나 파일이 바뀌었으면 거절한다(stages.mjs finalGuard). 스튜디오에서 공개·예약할 때는 먼저 `node motion/films/film.mjs check {film} final`이 ✓인지 본다.
+- 관리자가 물어본 부분만 모아 보여 줄 때: `node motion/films/preview.mjs <film> --from <s> --to <s>`(구간) · `ab-video.mjs`(두 판 번갈아) · `side-by-side.mjs`(두 판 나란히) — 「kingdom」에서 만든 도구(#200 "물어본 부분만 모아서 줘", 2026-12-17 sweep T8).

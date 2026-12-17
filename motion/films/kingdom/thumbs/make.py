@@ -99,7 +99,7 @@ def make_v(name, src, dy, z, key='A'):
     return im
 
 if LANG:   # the international video: picture A only, landscape (main / per-language thumbnail) and portrait (the Short's cover)
-    make('A-boat-' + LANG, *PICS[0][1:]); sys.exit(0)
+    make('A-peter-' + LANG, *PICS[1][1:]); sys.exit(0)   # the Korean main thumbnail's picture (A-peter, 2026-12-15) — was 'A-boat' from before the picture changed
 vims = [make_v(*p) for p in VPICS]
 if not vims: sys.exit(0)
 vsheet = Image.new('RGB', (3 * 240 + 40, 427 + 20), (24, 24, 24))   # the Shorts / Reels grid size

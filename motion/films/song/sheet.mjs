@@ -33,12 +33,15 @@ const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xac00; retur
 const norm = x => x.replace(/[\s\p{P}]/gu, '');
 const tail = code => code === 'ko' ? `\n\n성경 인용: 「성경전서 개역개정판」 © 대한성서공회.\n\n${HASH}` : '';
 const shorts = Object.keys(E.shorts || {});
+// 다른 판(기타 버전)이 공개되면 원곡·1시간이 그 판을 가리킨다 — 판끼리 서로 링크(관리자 2026-12-17). 한국어만(그 판 제목·설명이 한국어뿐).
+// 말: 다른 판에서 이 곡을 가리킬 땐 「원곡」, 쇼츠·조각에서 다 들을 곳을 가리킬 땐 「전곡」.
+const gtr = code => code === 'ko' && C.up.find(u => u.key === 'guitar')?.status === 'public' ? yt(id('guitar')) : '';
 
 function text(code, key) {
   const P = I(code), t = P.text, single = yt(id('single')), loop = yt(id('loop60')), pl = PL ? `🎵 ${PLAY[code] || ''}${PLAY[code] ? ': ' : ''}${PL}` : '';
   const read = `${t.read_head}\n${t.read_refs}\n${t.read_link}: ${bible(code)}`;
-  if (key === 'single') return { title: t.title_single, description: [`🔁 ${t.loop}: ${loop}`, pl, '', t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code) };
-  if (key === 'loop60') return { title: t.title_loop, description: [`▶ ${t.full}: ${single}`, pl, '', t.loop_intro, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #1시간반복') };
+  if (key === 'single') return { title: t.title_single, description: [`🔁 ${t.loop}: ${loop}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), pl, '', t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code) };
+  if (key === 'loop60') return { title: t.title_loop, description: [`▶ ${gtr(code) ? '원곡 듣기' : t.full}: ${single}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), pl, '', t.loop_intro, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #1시간반복') };
   if (key === 'guitar') {   // 기타 버전(가로, 관리자 2026-12-16·17) — 한국어만(다른 언어 제목·설명은 번역 공정을 거쳐야 넣는다)
     if (code !== 'ko') return null;
     return { title: t.title_single.replace(t.song, `${t.song} (기타 버전)`), description: [`▶ 원곡 듣기: ${single}`, `🔁 ${t.loop}: ${loop}`, pl, '',
@@ -52,9 +55,9 @@ function text(code, key) {
 }
 function comment(code, key) {
   const t = I(code).text, single = yt(id('single')), loop = yt(id('loop60'));
-  if (key === 'single') return `🔁 ${t.loop} 👉 ${loop}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
+  if (key === 'single') return `🔁 ${t.loop} 👉 ${loop}${gtr(code) ? `\n🎸 기타 버전 👉 ${gtr(code)}` : ''}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
   if (key === 'guitar') return `▶ 원곡 듣기 👉 ${single}\n🔁 ${t.loop} 👉 ${loop}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
-  if (key === 'loop60') return `▶ ${t.full} 👉 ${single}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
+  if (key === 'loop60') return `▶ ${gtr(code) ? '원곡 듣기' : t.full} 👉 ${single}${gtr(code) ? `\n🎸 기타 버전 👉 ${gtr(code)}` : ''}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
   return `🎧 ${t.full} 👉 ${single}\n🔁 ${t.loop} 👉 ${loop}`;
 }
 // 쇼츠 게시 시각: song.json shorts[이름].at 이 있으면 그대로, 없으면 schedule.start부터 하루 하나(주일 KST 건너뜀) schedule.time

@@ -5114,6 +5114,15 @@
    "round": 9,
    "applied": "youtube-intl.json: es 제목·0:00 장, es·pt-BR 소개에 '해설 영어·자막 CC' 한 줄, es 썸네일 문구, 영어 태그에 es·pt 문구+검색어(21개 300자), 해시태그 줄(intl.mjs hashtags 칸 추가). 썸네일 A-peter-en/es/pt-BR",
    "applied_at": "2026-12-17 09:46 KST"
+  },
+  {
+   "at": "2026-12-17 10:27 KST",
+   "who": "관리자",
+   "said": "썸네일 규칙: 예외로 규칙에 적기 (12-15 제목 질문을 썸네일에)",
+   "status": "applied",
+   "round": 9,
+   "applied": "rules thumb-title-roles에 예외(제목이 가장 궁금한 질문이면 썸네일에 써도 됨, 새 영상마다 두 안 모두 보임) · feedback_sweep 105건 정리(moved 100 · film-only 5)",
+   "applied_at": "2026-12-17 10:27 KST"
   }
  ],
  "process_changes": [
@@ -10146,6 +10155,537 @@
    "12 국제판 공개(관리자 OK) · 13 사이트·피드백 정리",
    "렌더 끝나면: git cherry-pick 78ed6ef9(디스크 정리 세션 2차 — render·preview·frame-sheets·assemble 중간 파일 자동 삭제)",
    "영상 끝(13단계 뒤): 이전 세션 scratchpad 7a7b3a4e-…(16G) 지움(관리자 2026-12-17 \"디스크지우는건 영상끝나면\") + motion/out/seg-film-en-h-4·5.mp4(꺼진 렌더가 남김)"
+  ]
+ },
+ "feedback_sweep": {
+  "at": "2026-12-17",
+  "report": "motion/reviews/film-kingdom-feedback-sweep.md",
+  "items": [
+   {
+    "said": "3D 카메라 무빙 · 청사진 2D → 3D 전환 (#6)",
+    "to": "rules.json:look-per-scene",
+    "status": "moved"
+   },
+   {
+    "said": "새 화풍 기본 1–2개, 어울리면 더 (#7)",
+    "to": "rules.json:look-per-scene",
+    "status": "moved"
+   },
+   {
+    "said": "모든 것은 영화 연출·기법으로 (#8)",
+    "to": "rules.json:direction-per-scene · cinematic",
+    "status": "moved"
+   },
+   {
+    "said": "보고도 '그래서 하나님 나라가 뭐지' (#9 #57 #248 #249)",
+    "to": "rules.json:one-sentence-answer · core-question-plain · tasks/review.md",
+    "status": "moved"
+   },
+   {
+    "said": "억지 질문 말고 영상에 나온 장 (#12)",
+    "to": "rules.json:ending-hook",
+    "status": "moved"
+   },
+   {
+    "said": "끝 카드 읽을 목록 너무 많아 (#236 #237)",
+    "to": "rules.json:ending-hook + targets.json script.end_card_refs_max + gate ending",
+    "status": "moved"
+   },
+   {
+    "said": "기적 너무 빠름 · 컷 쪼개 카메라 휙휙 (#17, P4)",
+    "to": "rules.json:camera-fx-gentle · long-film-cadence",
+    "status": "moved"
+   },
+   {
+    "said": "뒤뚱·가만히·팔꿈치·경쾌한 발걸음·팔 반대로 (#18 #26 #28 #43)",
+    "to": "rules.json:body-motion · motion-meter-pilot",
+    "status": "moved"
+   },
+   {
+    "said": "단순한 사람이 가까이 적나라 (#19)",
+    "to": "rules.json:cinematic",
+    "status": "moved"
+   },
+   {
+    "said": "카메라 튐 · 팔 사라졌다 나타남 · 슬라이딩 (#20 #21)",
+    "to": "rules.json:no-jump-cut · frame-qa.mjs flicker · body-motion",
+    "status": "moved"
+   },
+   {
+    "said": "프레임 간격으로 확인 · 계단식 움직임 (#30 #50 #56, P5)",
+    "to": "rules.json:frame-anomaly · motion-continuity · tasks/anomaly.md",
+    "status": "moved"
+   },
+   {
+    "said": "3D 나무·물가 그림자 떨림 (#32 #34)",
+    "to": "tasks/anomaly.md",
+    "status": "moved"
+   },
+   {
+    "said": "바다 반사·칼 든 구간 덜덜 (#73 #74)",
+    "to": "tasks/anomaly.md 확인 지시문",
+    "status": "moved"
+   },
+   {
+    "said": "상단 글씨 안 보임 · 그라데이션이 나음 (#37 #86 #126 #127)",
+    "to": "rules.json:label-legible",
+    "status": "moved"
+   },
+   {
+    "said": "배가 물 위 허공에 (#38)",
+    "to": "tasks/anomaly.md",
+    "status": "moved"
+   },
+   {
+    "said": "그림자가 남자 성기 같아 (#46)",
+    "to": "tasks/anomaly.md 확인 지시문",
+    "status": "moved"
+   },
+   {
+    "said": "무슨 의미야 · 왜 우시지 (#44 #49 #51 #89 #108 #110 #265 #267 #268)",
+    "to": "rules.json:meaning-question-script-first · symbol-must-read · scene-reads-without-bible",
+    "status": "moved"
+   },
+   {
+    "said": "보고 사명 결심하게 (#54)",
+    "to": "film-only",
+    "status": "film-only"
+   },
+   {
+    "said": "길어진 만큼 지루하면 안 돼 — 21번 바꿈 (#68)",
+    "to": "rules.json:long-film-cadence",
+    "status": "moved"
+   },
+   {
+    "said": "영화감독 · 네 명 대책 · 과감한 숏 제안 (#76 #92 #98 #99)",
+    "to": "rules.json:directors-propose-bold · fresh-builder-per-scene · shot-table-brief",
+    "status": "moved"
+   },
+   {
+    "said": "급격한 퀄리티 저하 (#96 #97)",
+    "to": "rules.json:fix-round-no-technique-switch · round-no-regression",
+    "status": "moved"
+   },
+   {
+    "said": "그림자는 있는데 사람이 없음 (#101)",
+    "to": "rules.json:shadow-has-caster",
+    "status": "moved"
+   },
+   {
+    "said": "지금 만드는 장면만 신경 (#102)",
+    "to": "rules.json:no-reask-confirmed",
+    "status": "moved"
+   },
+   {
+    "said": "너무 문자 그대로 · 비슷한 구도 컷 튐 (#104 #118 #128)",
+    "to": "rules.json:not-literal · no-jump-cut",
+    "status": "moved"
+   },
+   {
+    "said": "별똥별 오른쪽 → 왼쪽, 한두 번 (#142 #147 #158)",
+    "to": "rules.json:meteors-right-to-left",
+    "status": "moved"
+   },
+   {
+    "said": "motion-skills 찾아봐 · 부족하면 스킬 (#135, 11-19)",
+    "to": "rules.json:skills-first",
+    "status": "moved"
+   },
+   {
+    "said": "구름 일러스트 안 돼 (#136)",
+    "to": "rules.json:cinematic",
+    "status": "moved"
+   },
+   {
+    "said": "관점 검수 꼭 · 시청자 리뷰도 · 반영은 내가 고름 (#150)",
+    "to": "rules.json:confirm-agent-fixes · tasks/review.md",
+    "status": "moved"
+   },
+   {
+    "said": "가로·세로 꽉 차게 · 가로판 지구 작음 · 귀 잘리는 종 (#154 #163 #234 #235)",
+    "to": "rules.json:both-orientations · tasks/anomaly.md",
+    "status": "moved"
+   },
+   {
+    "said": "떡 쥔 손 · 손목 잘린 부분 · 팔만 보임 (#155 #156 #276)",
+    "to": "tasks/anomaly.md 확인 지시문",
+    "status": "moved"
+   },
+   {
+    "said": "2D → 3D 됨이 안 느껴짐 · 잘림 · 어긋남 (#160 #228 #280 #288)",
+    "to": "rules.json:look-per-scene or new flat-to-3d-reads",
+    "status": "moved"
+   },
+   {
+    "said": "OST → 배경음악은 첫 영상처럼 ElevenLabs (#161 #191 #194 #195)",
+    "to": "rules.json:score-like-first-film · ost-after-film",
+    "status": "moved"
+   },
+   {
+    "said": "장면 쇼츠 12–15 + 3 · 20분인데 3편 이상 (#162, 12-15)",
+    "to": "rules.json:music-shorts-boundaries · clips-plan-cadence",
+    "status": "moved"
+   },
+   {
+    "said": "도구가 영상 구조를 읽어 효과음 (#166)",
+    "to": "rules.json:sound-bar",
+    "status": "moved"
+   },
+   {
+    "said": "주제곡: 트렌디·독창·따라 부를 멜로디 · 과정 다 기록 (#171–#175 #177 #179, 12-13)",
+    "to": "rules.json:theme-song-method · song/CRAFT.md · README §11",
+    "status": "moved"
+   },
+   {
+    "said": "선 긋는 소리는 첫 영상 것 · 맞으면 재활용 (#182 #183)",
+    "to": "rules.json:sfx-reuse · title-no-duck",
+    "status": "moved"
+   },
+   {
+    "said": "받아쓰기 한 번 · 토큰·크레딧 최적화 · 품질 먼저 (#184 #187 #188)",
+    "to": "rules.json:word-sync · paid-generation-economy · claude-token-economy · credit-caps",
+    "status": "moved"
+   },
+   {
+    "said": "유튜브 일부공개로 보고 피드백 (#185 #199 #244)",
+    "to": "rules.json:upload-1440 · family-preview-on-youtube · tasks/final.md",
+    "status": "moved"
+   },
+   {
+    "said": "1440으로 (#186)",
+    "to": "rules.json:upload-1440",
+    "status": "moved"
+   },
+   {
+    "said": "해설을 먼저 할 수 없다 (#189)",
+    "to": "rules.json:timing-from-voice",
+    "status": "moved"
+   },
+   {
+    "said": "통과한 것을 다시 수정해 올렸나 (#190)",
+    "to": "rules.json:no-reask-confirmed · tasks/anomaly.md",
+    "status": "moved"
+   },
+   {
+    "said": "시험은 VARCO · 이 영상은 ElevenLabs 바로 · CLAP (#196 #213 #214)",
+    "to": "rules.json:drafts-on-varco · SOUND.md",
+    "status": "moved"
+   },
+   {
+    "said": "가로·세로 나란히 검토 영상 (#200)",
+    "to": "tasks/final.md + tasks/picture.md: preview/ab-video/side-by-side",
+    "status": "moved"
+   },
+   {
+    "said": "노래 구슬픔 · 첫 영상 기준 · 더 큰 역할 · 날카로움 = 긁는 소리 (#201 #203 #204)",
+    "to": "rules.json:score-like-first-film · sound-role-per-scene · sound-soft-warm · SOUND.md",
+    "status": "moved"
+   },
+   {
+    "said": "효과음이 거의 안 들림 (#202)",
+    "to": "rules.json:sound-soft-warm",
+    "status": "moved"
+   },
+   {
+    "said": "무슨 효과음이 언제 나는지 보이게 (#205)",
+    "to": "rules.json:sfx-designed-per-scene (pilot-reel --map)",
+    "status": "moved"
+   },
+   {
+    "said": "끼리리릭 원인 · 전부 검토 (#206 #207)",
+    "to": "rules.json:sfx-prompt-one-sound · sfx-audit.mjs",
+    "status": "moved"
+   },
+   {
+    "said": "주제곡 먼저 · 썸네일 · 1시간 반복 · 다국어 · 서로 가리키게 (#216 #217, 12-10)",
+    "to": "rules.json:theme-song-method · song-release-policy · film-song-crosslinks · README §11",
+    "status": "moved"
+   },
+   {
+    "said": "시장 소리가 해설 묻음 · 카페 웅성 · 축구장 환호 (#218 #260 #273)",
+    "to": "rules.json:voice-over-bed · sfx-heard-as-what",
+    "status": "moved"
+   },
+   {
+    "said": "동전·의자·씨 누르는 소리 길이는 동작에 (#219 #222 #232)",
+    "to": "rules.json:paid-generation-economy · sfx-designed-per-scene",
+    "status": "moved"
+   },
+   {
+    "said": "삭개오 집 음악 너무 경쾌 (#221)",
+    "to": "rules.json:sound-role-per-scene",
+    "status": "moved"
+   },
+   {
+    "said": "자리마다 두 가지씩 (#223)",
+    "to": "rules.json:paid-generation-economy",
+    "status": "moved"
+   },
+   {
+    "said": "제목 금색선·밑줄 소리·금빛 글자 소리 (#225 #229 #246 #247)",
+    "to": "rules.json:sfx-heard-as-what · title-no-duck",
+    "status": "moved"
+   },
+   {
+    "said": "무너짐·환호·떨어지는 소리 넣어 (#226 #227 #275)",
+    "to": "rules.json:sfx-designed-per-scene",
+    "status": "moved"
+   },
+   {
+    "said": "거의 멈춘 장면에 천천히 밀기 (#241 #242)",
+    "to": "rules.json:one-event-per-verse",
+    "status": "moved"
+   },
+   {
+    "said": "피클 책 1·2 (#243)",
+    "to": "rules.json:thumb-title-roles · analysis-stage-diagnosis",
+    "status": "moved"
+   },
+   {
+    "said": "이 소리 뭐지 (#245 #259 #269 #277 #281 #284)",
+    "to": "rules.json:sfx-heard-as-what",
+    "status": "moved"
+   },
+   {
+    "said": "유리 깨짐·붙음 소리가 영상대로 (#252)",
+    "to": "rules.json:sfx-from-simulation",
+    "status": "moved"
+   },
+   {
+    "said": "탁자 아래 예수님 팔·다리 (#253 #271)",
+    "to": "rules.json:seated-figure-at-table",
+    "status": "moved"
+   },
+   {
+    "said": "동산으로 가시는 전후 갑작스러움 (#254)",
+    "to": "rules.json:story-turn-no-hard-cut",
+    "status": "moved"
+   },
+   {
+    "said": "글자 10–15% 키우기 (#255)",
+    "to": "rules.json:text-size-keeps-lines",
+    "status": "moved"
+   },
+   {
+    "said": "자막이 '일 / 년'처럼 갈림 (#256)",
+    "to": "rules.json:text-size-keeps-lines · lib-film F.bindKo",
+    "status": "moved"
+   },
+   {
+    "said": "'네 복음서'가 '니'로 들림 (#258)",
+    "to": "rules.json:voice",
+    "status": "moved"
+   },
+   {
+    "said": "문장 가운데서 음악이 사라짐 · 갑자기 멈춤 (#263 #279 #285)",
+    "to": "rules.json:music-under-voice-per-cue + sound gate",
+    "status": "moved"
+   },
+   {
+    "said": "'인자가 온 것은'만 왼쪽 (#272)",
+    "to": "tasks/anomaly.md 확인 지시문",
+    "status": "moved"
+   },
+   {
+    "said": "하품·소 울음·젊은 흐느낌 (#282 #291 #292)",
+    "to": "rules.json:human-sounds-breath-only",
+    "status": "moved"
+   },
+   {
+    "said": "의도치 않게 고친 곳 · 위험하면 다시 묻기 (#290, 12-14)",
+    "to": "rules.json:nothing-changed-silently · feedback-checked-at-its-timestamp · ask-again-when-risky",
+    "status": "moved"
+   },
+   {
+    "said": "17:38 폭죽 소리 → 다른 접근 (#293–#295)",
+    "to": "rules.json:light-is-not-particles",
+    "status": "moved"
+   },
+   {
+    "said": "쇼츠 경계 · 매일 한 편 · 주일 건너뜀 (#298 #299)",
+    "to": "rules.json:clips-plan-cadence · shorts-cover-hook · no-sunday",
+    "status": "moved"
+   },
+   {
+    "said": "이 영상의 시작은 '가장 많이 하신 말씀'(목장님) · 처음 주제 말이 압축으로 사라짐 (#300, 11-22)",
+    "to": "tasks/topic.md + rules.json:approval-stops: review.json topic_ask",
+    "status": "moved"
+   },
+   {
+    "said": "제목이 가장 궁금 → 썸네일에 제목 질문 (#301–#307)",
+    "to": "rules.json:thumb-title-roles (예외)",
+    "status": "moved"
+   },
+   {
+    "said": "세로판 썸네일이 가로판 · 세로 비공개 (#308)",
+    "to": "rules.json:portrait-long-ask",
+    "status": "moved"
+   },
+   {
+    "said": "컨펌 안 했는데 올렸어 (#309)",
+    "to": "rules.json:final-cut-confirm · tasks/final.md",
+    "status": "moved"
+   },
+   {
+    "said": "형식 바뀌면 다시 볼 규칙 목록 (#311)",
+    "to": "rules.json · README · tasks",
+    "status": "moved"
+   },
+   {
+    "said": "아내가 고른 장면 썸네일 · A/B (#313–#315)",
+    "to": "rules.json:thumb-one-or-ab · studio-thumb-after-ab",
+    "status": "moved"
+   },
+   {
+    "said": "영어만 해설 · 자막 검수 · 임시 파일 정리 (#316–#320)",
+    "to": "tasks/intl.md · tasks/captions.md · README · tools",
+    "status": "moved"
+   },
+   {
+    "said": "(아내) 왜 십자가인지 다른 영상에서 (#1)",
+    "to": "topics.json why-cross",
+    "status": "moved"
+   },
+   {
+    "said": "(process 11-18) 리뷰어 인용은 krv로",
+    "to": "rules.json:perspective · reviewer-verse-perspective",
+    "status": "moved"
+   },
+   {
+    "said": "(process 11-17) long 형식 retime 값",
+    "to": "targets.json formats.long · stages.mjs",
+    "status": "moved"
+   },
+   {
+    "said": "나머지 feedback_log — 원고 차수·장면 고르기·샷 고침·소리 고르기·진행",
+    "to": "film-only",
+    "status": "film-only"
+   },
+   {
+    "said": "(process 11-18) 다음 영상 재료 구절",
+    "to": "film-only",
+    "status": "film-only"
+   },
+   {
+    "said": "썸네일은 누르고 싶게 (11-17)",
+    "to": "rules.json:title-thumb-evidence · thumb-title-roles",
+    "status": "moved"
+   },
+   {
+    "said": "앞으로 가로·세로 썸네일 · 인스타 표지도 유튜브와 같게 (11-17)",
+    "to": "rules.json:shorts-cover-hook · clips-social",
+    "status": "moved"
+   },
+   {
+    "said": "영상 더 길어져도 됨 (11-18)",
+    "to": "film-only",
+    "status": "film-only"
+   },
+   {
+    "said": "둘 다 만들어 비교 (11-21)",
+    "to": "film-only",
+    "status": "film-only"
+   },
+   {
+    "said": "전체 원고를 아티팩트로 (11-22, 12-02)",
+    "to": "tasks/review.md",
+    "status": "moved"
+   },
+   {
+    "said": "테스트한 씬들도 깃에 → 그래 (11-24)",
+    "to": "rules.json:record-everything",
+    "status": "moved"
+   },
+   {
+    "said": "크레딧 한도 · 더 써도 돼 (11-24, 12-07)",
+    "to": "rules.json:credit-caps",
+    "status": "moved"
+   },
+   {
+    "said": "댓글 관리·분석 새벽 3·4시 (11-26)",
+    "to": "motion/studio/jobs/register.ps1",
+    "status": "moved"
+   },
+   {
+    "said": "바로 보내 줘 · 영상만, 장면표 없어도 (12-04)",
+    "to": "memory pilots-send-directly",
+    "status": "moved"
+   },
+   {
+    "said": "세로랑 다르게 가로판에서 빼 버린 게 또 있어? (12-05)",
+    "to": "rules.json:both-orientations",
+    "status": "moved"
+   },
+   {
+    "said": "첫 영상에서 가져올 점 휘발되지 않게 (12-05)",
+    "to": "rules.json:first-film-sound-keep",
+    "status": "moved"
+   },
+   {
+    "said": "한국어 자동 자막 삭제를 공정에 (12-10)",
+    "to": "rules.json:asr-off-all",
+    "status": "moved"
+   },
+   {
+    "said": "함정·개선은 도구·규칙·공정에 (12-11)",
+    "to": "rules.json:record-everything",
+    "status": "moved"
+   },
+   {
+    "said": "물어본 부분만 모아서 줘 (12-11)",
+    "to": "tasks/final.md: preview.mjs --from/--to",
+    "status": "moved"
+   },
+   {
+    "said": "눈으로 볼 단계 남았어? 일부공개로 (12-12)",
+    "to": "rules.json:family-preview-on-youtube · tasks/final.md",
+    "status": "moved"
+   },
+   {
+    "said": "전체 렌더링 다시 하지 마 — 다 보고 나면 한 번에 (12-14)",
+    "to": "rules.json:no-edits-during-render",
+    "status": "moved"
+   },
+   {
+    "said": "주제곡 링크 촘촘히 (12-15)",
+    "to": "rules.json:film-song-crosslinks",
+    "status": "moved"
+   },
+   {
+    "said": "지금 겪은 것도 다음에 겪지 않게 — Studio 썸네일 (12-15)",
+    "to": "rules.json:studio-thumb-after-ab",
+    "status": "moved"
+   },
+   {
+    "said": "세로판 썸네일 — 공정은 문서야 도구야? (12-15)",
+    "to": "rules.json:portrait-long-ask",
+    "status": "moved"
+   },
+   {
+    "said": "릴스·스레드는 본편을 가리키지? (12-16)",
+    "to": "rules.json:clips-social",
+    "status": "moved"
+   },
+   {
+    "said": "아까도 크롬으로 다 했는데 못 한다고 (12-10, 12-15)",
+    "to": "rules.json (publish) check-past-method-first",
+    "status": "moved"
+   },
+   {
+    "said": "본편 재생목록 「본편 모아 보기」 (12-06)",
+    "to": "rules.json:main-film-playlist",
+    "status": "moved"
+   },
+   {
+    "said": "motion/out 오래된 것 정리 (12-09)",
+    "to": "rules.json:delete-local-after-upload · tools temp cleanup",
+    "status": "moved"
+   },
+   {
+    "said": "남은 작업·결정 안 한 것 (11-20 외)",
+    "to": "rules.json:progress-in-repo",
+    "status": "moved"
+   }
   ]
  }
 }

@@ -153,6 +153,17 @@
   "date": null,
   "songwriter": null,
   "status": "prep",
-  "cover_said": "관리자 2026-12-17: 「기타 버전의 배에 있는 장면」"
+  "cover_said": "관리자 2026-12-17: 「기타 버전의 배에 있는 장면」",
+  "tracks": [
+   {
+    "label": ""
+   },
+   {
+    "version": "guitar",
+    "label": "기타 버전",
+    "how": "Suno v6 Pro 커버(원곡 기반) G-1을 정식 다운로드해 70bpm으로 맞춘 판 — 유튜브 기타 버전과 같은 음원"
+   }
+  ],
+  "tracks_said": "관리자 2026-12-17: 「곡수 제한없으면 기타 버전도 올리자」"
  }
 }

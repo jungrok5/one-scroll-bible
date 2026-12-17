@@ -18,6 +18,7 @@
 1. `py motion/films/song/thumbs.py <film>` → 표지 시안(thumbs.json `sq`, 3000×3000. 글은 제목과 가수명만, 주소·SNS·가격 글 금지) → 관리자가 고름 → `release.cover`
 2. 발매일 `release.date`: 금요일(세계 공통 신곡 요일). 올리고 2주 뒤쯤으로 잡아야 스포티파이 편집자 추천 신청 여유가 있다. 일요일 금지.
 3. 작사·작곡가 이름 `release.songwriter`: 가게가 실명을 요구하는 경우가 많다. 개인정보라 관리자가 정해 직접 입력한다.
+4. 같이 낼 다른 판(기타 버전 등)이 있으면 `release.tracks`에 적는다: `[{label:""},{version:"guitar",label:"기타 버전",how:"…"}]` — 곡 수 제한이 없으니 유튜브에 올린 판은 함께 낸다(관리자 2026-12-17 「곡수 제한없으면 기타 버전도 올리자」). 한 발매로 묶는다(튠코어 Album, 가게에서는 싱글). 다른 판 음원은 versions/<판>/version.json audio = 유튜브에 올린 그 판 그대로.
 4. `node motion/films/song/release.mjs <film>[:<곡>]` → `motion/out/release/<slug>/`
    - `<slug>-master.wav`: Suno 정식 다운로드 원곡을 44.1kHz·16비트로
    - 표지, 가사(`<slug>-lyrics.txt`), `release.md`(칸마다 넣을 것)

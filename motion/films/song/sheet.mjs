@@ -52,6 +52,11 @@ function text(code, key) {
     return { title: t.title_single.replace(t.song, `${t.song} (기타 버전)`), description: [...hub(code), `▶ 원곡 듣기: ${single}`, `🔁 ${t.loop}: ${loop}`, pl, '',
       `기타 한 대와 목소리로 다시 부른 「${t.song}」입니다.`, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #기타버전') };
   }
+  if (key === 'vfull') {   // 세로 전곡(3분 안) = 유튜브 쇼츠 하나(관리자 2026-12-17 「싹 다 그렇게 해」) — 눌리는 길은 관련 동영상 하나, 그것은 허브(본편). 한국어만.
+    if (code !== 'ko') return null;
+    return { title: `${t.song} — 전곡 | 「${S.film_title}」 주제곡(OST)`, description: [...hub(code), `▶ 가로 영상(가사): ${single}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), `🔁 ${t.loop}: ${loop}`, pl, '',
+      t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'shorts')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code) };
+  }
   const name = key.slice(6), sh = E.shorts[name], hook = P.lines[sh.hook];
   // 훅이 곡 제목과 같으면(후렴 「오늘도 빈손인가요」) 제목이 두 번 겹친다 → title_short_self
   const title = t.title_short_self && norm(hook) === norm(t.song) ? t.title_short_self : t.title_short.replace('{hook}', hook.charAt(0).toLocaleUpperCase(code) + hook.slice(1)); // 훅이 소문자로 시작하면 제목이 덜 끝난 듯 보인다 (검수 2026-12-10)
@@ -63,6 +68,7 @@ function comment(code, key) {
   if (key === 'single') return `${hubC(code)}🔁 ${t.loop} 👉 ${loop}${gtr(code) ? `\n🎸 기타 버전 👉 ${gtr(code)}` : ''}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
   if (key === 'guitar') return `${hubC(code)}▶ 원곡 듣기 👉 ${single}\n🔁 ${t.loop} 👉 ${loop}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
   if (key === 'loop60') return `${hubC(code)}▶ ${gtr(code) ? '원곡 듣기' : t.full} 👉 ${single}${gtr(code) ? `\n🎸 기타 버전 👉 ${gtr(code)}` : ''}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
+  if (key === 'vfull') return `${hubC(code)}▶ 가로 영상(가사) 👉 ${single}${gtr(code) ? `\n🎸 기타 버전 👉 ${gtr(code)}` : ''}\n🔁 ${t.loop} 👉 ${loop}`;
   return `🎧 ${t.full} 👉 ${single}\n🔁 ${t.loop} 👉 ${loop}`;
 }
 // 쇼츠 게시 시각: song.json shorts[이름].at 이 있으면 그대로, 없으면 schedule.start부터 하루 하나(주일 KST 건너뜀) schedule.time
@@ -75,34 +81,38 @@ function schedule() {
 }
 
 const VER = J(C.path('versions/guitar/version.json'));   // 기타 버전이 있으면 가로 한 편(유튜브) + 전곡 세로(인스타·스레드)
-const KEYS = ['single', 'loop60', ...shorts.map(n => 'short-' + n), ...(VER ? ['guitar'] : [])];
+const KEYS = ['single', 'loop60', ...shorts.map(n => 'short-' + n), ...(VER ? ['guitar'] : []), ...(S.youtube_vfull ? ['vfull'] : [])];
 if (!cmd) {
   const at = schedule(), Y = { _about: '올릴 글 — motion/films/song/sheet.mjs가 만든다(손으로 고치지 말 것: i18n/<code>.json·song.json을 고치고 다시 돌린다)' };
   for (const k of KEYS) {
     const ko = text('ko', k), loc = {}; for (const c of ok) if (c !== 'ko') { const x = text(c, k); if (x) loc[c] = x; }
     const short = k.startsWith('short-'), n = k.slice(6);
     // 유튜브에는 1440p 사본(<file>-1440.mp4, 본편 규칙 upload-1440) — 기타 버전부터(이미 올린 것은 1080 그대로)
-    const file = short ? `${S.work}-short-${n}.mp4` : k === 'single' ? `${S.work}.mp4` : k === 'guitar' ? `${S.work}-guitar-1440.mp4` : `${S.work}-${S.loop_minutes || 60}min.mp4`;
+    const file = short ? `${S.work}-short-${n}.mp4` : k === 'vfull' ? `${S.work}-vfull.mp4` : k === 'single' ? `${S.work}.mp4` : k === 'guitar' ? `${S.work}-guitar-1440.mp4` : `${S.work}-${S.loop_minutes || 60}min.mp4`;
     Y[k] = { id: id(k) || null, path: `out/${file}`, file,
-      ...(short ? { publish_at: at[n], related: 'single' } : { thumbnail: `${C.rel.slice(7)}/thumbs/${k === 'single' ? 'A-boat' : k === 'guitar' ? 'G-dusk' : 'L-boat-1h'}.jpg` }),
+      ...(short ? { publish_at: at[n], related: 'single' } : k === 'vfull' ? { publish_at: null, related: 'hub', related_id: HUB.id, thumbnail: `${C.rel.slice(7)}/thumbs/VF-full.jpg` } : { thumbnail: `${C.rel.slice(7)}/thumbs/${k === 'single' ? 'A-boat' : k === 'guitar' ? 'G-dusk' : 'L-boat-1h'}.jpg` }),
       category: '10',   // 노래는 음악 분류(관리자 2026-12-17 「이미 올린 세 영상도 음악으로 바꿔 줘」 — 그 전엔 27 교육)
       title: ko.title, description: ko.description, tags: S.tags || [], localizations: loc };
   }
   W(C.path('youtube.json'), Y);
   W(C.path('comments.json'), Object.fromEntries(KEYS.map(k => [k, { id: id(k) || null, ko: comment('ko', k) }])));
   const ig = [], th = []; const t = I('ko').text;
+  // 허브(본편, 없으면 14분)가 먼저(관리자 2026-12-17): 인스타는 캡션 링크가 안 눌려 제목만 글로(첫 줄 = 노래 제목 다음 줄), 스레드는 첫 링크 줄.
+  // 이미 게시한 스레드 글은 고칠 수 없어(게시 15분 뒤) 같은 줄을 답글로 단다 → social.json replied.
+  const hubIG = HUB.id ? (HUB.kind === 'film' ? `${HUB.ko} — 유튜브 「${t.channel}」에서\n` : `🎬 성경 전체 이야기 14분 영상 — 유튜브 「${t.channel}」에서\n`) : '';
+  const hubTH = HUB.id ? `${HUB.ko} 👉 ${yt(HUB.id)}\n` : '';
   shorts.forEach((n, i) => { const sh = E.shorts[n], hook = I('ko').lines[sh.hook], base = { n: i + 1, scene: n, at: at[n], video: `motion/out/${S.work}-short-${n}.mp4`, cover: `${C.rel}/thumbs/${sh.cover}.jpg` };
     const head = `${hook}\n\n${t.blurb}\n${t.short_from}\n\n오늘 읽어 볼 말씀: 누가복음 5장 · 22장 · 요한복음 21장\n${t.ai_note}\n`;
-    ig.push({ ...base, caption: `${head}전곡과 1시간 반복 듣기는 유튜브 「${t.channel}」에서 「${t.song}」${josa(t.song, '을', '를')} 찾아 주세요. 성경 전체 이야기는 프로필 링크에서.\n\n${HASH}` });
-    th.push({ ...base, caption: `${head}🎧 ${t.full} 👉 ${yt(id('single'))}\n🔁 ${t.loop} 👉 ${yt(id('loop60'))}\n\n#성경` }); });
+    ig.push({ ...base, caption: `${head.replace('\n', '\n' + hubIG)}전곡과 1시간 반복 듣기는 유튜브 「${t.channel}」에서 「${t.song}」${josa(t.song, '을', '를')} 찾아 주세요. 성경 전체 이야기는 프로필 링크에서.\n\n${HASH}` });
+    th.push({ ...base, hub_line: hubTH.trim(), caption: `${head}${hubTH}🎧 ${t.full} 👉 ${yt(id('single'))}\n🔁 ${t.loop} 👉 ${yt(id('loop60'))}\n\n#성경` }); });
   // 전곡 세로(3분 안) — 인스타 릴스·스레드 (관리자 2026-12-17 「세로 2분 59초 일반이랑 기타 버전은 인스타랑 스레드에 올려 줘」)
   const fulls = [['vfull', '', 'VF-full'], ...(VER ? [['guitar-vfull', ' (기타 버전)', 'VG-full']] : [])];
   fulls.forEach(([scene, ver, cover], i) => { const at = S.social_full?.[scene]?.at || null, base = { n: shorts.length + i + 1, scene, at, video: `motion/out/${S.work}-${scene}.mp4`, cover: `${C.rel}/thumbs/${cover}.jpg` };
     const head = `${t.song}${ver} — 전곡\n\n${t.blurb}\n「${S.film_title}」 주제곡 「${t.song}」${ver ? ', 기타 한 대와 목소리로 다시 부른 판' : ''}.\n\n오늘 읽어 볼 말씀: 누가복음 5장 · 22장 · 요한복음 21장\n${t.ai_note}\n`;
-    ig.push({ ...base, caption: `${head}1시간 반복 듣기는 유튜브 「${t.channel}」에서 「${t.song}」${josa(t.song, '을', '를')} 찾아 주세요. 성경 전체 이야기는 프로필 링크에서.\n\n${HASH}${ver ? ' #기타버전' : ''}` });
-    th.push({ ...base, caption: `${head}${ver ? `▶ 원곡 듣기 👉 ${yt(id('single'))}${C.up.find(u => u.key === 'guitar')?.status === 'public' ? `\n🎸 기타 버전(가로) 👉 ${yt(id('guitar'))}` : ''}` : `▶ 가사와 함께(가로) 👉 ${yt(id('single'))}`}\n🔁 ${t.loop} 👉 ${yt(id('loop60'))}\n\n#성경` }); });
+    ig.push({ ...base, caption: `${head.replace('\n', '\n' + hubIG)}1시간 반복 듣기는 유튜브 「${t.channel}」에서 「${t.song}」${josa(t.song, '을', '를')} 찾아 주세요. 성경 전체 이야기는 프로필 링크에서.\n\n${HASH}${ver ? ' #기타버전' : ''}` });
+    th.push({ ...base, hub_line: hubTH.trim(), caption: `${head}${hubTH}${ver ? `▶ 원곡 듣기 👉 ${yt(id('single'))}${C.up.find(u => u.key === 'guitar')?.status === 'public' ? `\n🎸 기타 버전(가로) 👉 ${yt(id('guitar'))}` : ''}` : `▶ 가사와 함께(가로) 👉 ${yt(id('single'))}`}\n🔁 ${t.loop} 👉 ${yt(id('loop60'))}\n\n#성경` }); });
   const old = J(C.path('social.json')) || {};
-  const keep = (arr, prev = []) => arr.map(p => { const o = prev.find(x => x.scene === p.scene || x.scene?.endsWith('-' + p.scene)); return o?.published ? { ...p, published: o.published, ...(o.url ? { url: o.url } : {}), ...(o.archived ? { archived: o.archived } : {}), ...(o.hide ? { hide: o.hide } : {}) } : p; }); // 옛 이름(binson-chorus1)도 찾는다
+  const keep = (arr, prev = []) => arr.map(p => { const o = prev.find(x => x.scene === p.scene || x.scene?.endsWith('-' + p.scene)); return o?.published ? { ...p, published: o.published, ...(o.url ? { url: o.url } : {}), ...(o.archived ? { archived: o.archived } : {}), ...(o.hide ? { hide: o.hide } : {}), ...(o.replied ? { replied: o.replied } : {}), ...(o.caption_edited ? { caption_edited: o.caption_edited } : {}) } : p; }); // 옛 이름(binson-chorus1)도 찾는다
   W(C.path('social.json'), { _about: '쇼츠 — 인스타 릴스·스레드 글. sheet.mjs가 만든다. 게시한 것(published)은 그대로 둔다. out/insta/reels-<work>/plan.json·threads.json으로 복사해 meta-reels.js / threads-reels.js (__osbLang = work)',
     instagram: keep(ig, old.instagram), threads: keep(th, old.threads) });
   console.log(`youtube.json · comments.json · social.json — 영상 ${KEYS.length}개, 언어 ${ok.length}개 (${ok.join(' ')})`);

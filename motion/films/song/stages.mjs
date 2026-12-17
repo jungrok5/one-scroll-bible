@@ -11,7 +11,7 @@ import { parseDrafts, hashOf } from './lyric-stats.mjs';
 const mt = f => existsSync(f) ? statSync(f).mtimeMs : 0;
 const dur = f => +spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], { encoding: 'utf8' }).stdout.trim();
 const LANGS = () => J(join(MOTION, 'films/pipeline/targets.json')).captions.langs;
-const vids = C => ['single', 'loop60', ...Object.keys(C.edit?.shorts || {}).map(n => 'short-' + n)];
+const vids = C => ['single', 'loop60', ...Object.keys(C.edit?.shorts || {}).map(n => 'short-' + n), ...(C.up.find(u => u.key === 'guitar') ? ['guitar'] : []), ...(C.up.find(u => u.key === 'vfull') ? ['vfull'] : [])];
 const rec = (C, k) => C.up.find(u => u.key === k);
 // vfull = 전곡 세로 3분 안(인스타 릴스·스레드 — 관리자 2026-12-17), -1440 = 유튜브에 올릴 1440p 사본(본편 규칙 upload-1440, 관리자 2026-12-17 「본편은 1440P로」)
 const files = C => ({ single: join(OUT, `${C.S.work}.mp4`), loop60: join(OUT, `${C.S.work}-${C.S.loop_minutes || 60}min.mp4`),
@@ -114,15 +114,24 @@ export const GATES = {
     .concat(vids(C).filter(k => rec(C, k)?.id && rec(C, k).ai !== true).map(k => `${k}: AI 표시('변경·합성 콘텐츠' 예) 없음 — 올릴 때 studio-upload.js ai:true, 이미 올린 것은 관리자 OK 뒤 바꾸고 uploaded.json ai:true`)),
   publish: C => { const f = ['single', 'loop60'].filter(k => rec(C, k)?.status !== 'public').map(k => `${k} 공개 아님 (${rec(C, k)?.status || '없음'})`);
     if (!C.S.playlist) f.push('재생목록 없음 — yt-api.mjs playlist-new / playlist-add (이름은 관리자가: 「주제곡 모아 보기」)'); return f; },
-  links: C => { const f = [], H = hubOf(C.film, C.S.film_title);
+  // 서로 가리키기(관리자 2026-12-17 「싹 다 그렇게 해」 — README §11 노래 링크 규칙). 허브 = 본편 가로(공개됐으면), 아니면 14분 해설판.
+  // 가로 노래(원곡·1시간·기타): 설명 첫 줄·고정 댓글 첫 줄 = 허브, 최종 화면 4칸 = 허브 + 다른 판 둘 + 구독, 카드 = 허브(마지막 후렴 즈음).
+  // 노래 쇼츠 조각: 관련 동영상 = 원곡. 세로 전곡 쇼츠: 관련 동영상 = 허브. 인스타: 캡션에 허브 제목(글), 스레드: 허브 링크 줄(게시 뒤면 답글).
+  links: C => { const f = [], H = hubOf(C.film, C.S.film_title), long = k => ['single', 'loop60', 'guitar'].includes(k);
     for (const k of vids(C)) { const r = rec(C, k); if (!r?.id) continue;
-      // 허브(본편, 없으면 14분)를 가리키는지 — 본편이 공개되면 14분 → 본편으로 다시(설명 api·고정 댓글·최종 화면)
-      if (r.hub !== H.id) f.push(`${k}: ${H.kind === 'film' ? '본편' : '14분 영상'} ${H.id}을 아직 안 가리킴 — sheet.mjs {film} api ${k} + 고정 댓글 첫 줄${['short-'].some(p => k.startsWith(p)) ? '' : ' + 최종 화면 첫 칸'} → uploaded.json hub`);
+      if (r.hub !== H.id) f.push(`${k}: ${H.kind === 'film' ? '본편' : '14분 영상'} ${H.id}을 아직 안 가리킴 — sheet.mjs {film} api ${k} + 고정 댓글 첫 줄${long(k) ? ' + 최종 화면·카드' : ''} → uploaded.json hub`);
       if (!r.desc_at) f.push(`${k}: 설명(서로 가리키는 링크) 안 올림 — sheet.mjs {film} api ${k}`);
-      if (!r.pinned_comment) f.push(`${k}: 고정 댓글 없음 — comments.json ${k}, 스튜디오 studio-comment.js`);
-      if (k.startsWith('short-') && r.related !== 'single') f.push(`${k}: 관련 동영상 = 전곡 아님`);
-      if (k === 'single' && !r.end_screen) f.push('single: 최종 화면(1시간 + 재생목록) 없음 — 스튜디오');
-      if (k === 'loop60' && !r.end_screen) f.push('loop60: 최종 화면(한 번 듣기) 없음 — 스튜디오'); }
+      if (!r.pinned_comment && r.status === 'public') f.push(`${k}: 고정 댓글 없음 — comments.json ${k}, 스튜디오 studio-comment.js`);
+      if (k.startsWith('short-') && r.related !== 'single') f.push(`${k}: 관련 동영상 = 원곡 아님`);
+      if (k === 'vfull' && r.related_id !== H.id) f.push(`vfull: 관련 동영상 = 허브(${H.id}) 아님 — studio-related.js`);
+      if (long(k)) { const items = (r.end_screen?.items || []).join(' ');
+        if (!items.includes(H.id)) f.push(`${k}: 최종 화면에 허브 ${H.id} 없음 — 스튜디오(원곡에서 가져오기 → 자기 칸을 다른 판으로)`);
+        if (!/구독/.test(items)) f.push(`${k}: 최종 화면에 구독 없음`);
+        if (!(r.cards || []).some(c => c.to === H.id)) f.push(`${k}: 허브 카드 없음 — 스튜디오 카드(마지막 후렴 즈음, 시각은 분:초:프레임)`); } }
+    const So = J(C.path('social.json')) || {};
+    for (const [pl, arr] of Object.entries({ instagram: So.instagram || [], threads: So.threads || [] }))
+      for (const x of arr) if (x.published && !x.archived && !x.hide && !x.caption_edited && !x.replied && !x.hub_posted)
+        f.push(`${pl} ${x.scene}: 허브 줄 없음 — ${pl === 'threads' ? '답글로 social.json hub_line(→ replied)' : '캡션 수정(→ caption_edited)'}`);
     return f; },
   shorts: C => { const f = [], So = J(C.path('social.json')) || {};
     for (const n of Object.keys(C.edit.shorts || {})) { const r = rec(C, 'short-' + n), at = r?.publish_at;

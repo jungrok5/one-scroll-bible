@@ -1507,7 +1507,17 @@
      "my"
     ],
     "pinned_comment": "2026-12-15 + 2026-12-17 다시 (comments.json single: 📺 본편 줄 + 판끼리 링크)",
-    "end_screen": "2026-12-10 동영상(loop60 WZBy-s5uTnk) + 재생목록(주제곡 모아 보기), 마지막 20초",
+    "end_screen": {
+     "at": "2026-12-17 KST",
+     "items": [
+      "1시간 WZBy-s5uTnk",
+      "기타 ub_yBNyk0HE (모아 보기 재생목록 자리)",
+      "본편 o1cm71qC7Cg",
+      "구독"
+     ],
+     "how": "스튜디오 최종 화면(규칙 song-links: 허브 본편 먼저 · 남는 칸 판끼리 · 구독)",
+     "was": "2026-12-10 동영상(loop60 WZBy-s5uTnk) + 재생목록(주제곡 모아 보기), 마지막 20초"
+    },
     "captions": [
      "ko",
      "en",
@@ -1545,7 +1555,16 @@
       "TMJbAr0E1jE"
      ]
     },
-    "hub": "o1cm71qC7Cg"
+    "hub": "o1cm71qC7Cg",
+    "cards": [
+     {
+      "at": "2:26",
+      "to": "o1cm71qC7Cg",
+      "msg": "이 노래가 나온 영상",
+      "teaser": "이 노래가 나온 영상 보기",
+      "why": "마지막 후렴(146.9 s)"
+     }
+    ]
    },
    {
     "id": "WZBy-s5uTnk",
@@ -1586,7 +1605,17 @@
      "my"
     ],
     "pinned_comment": "2026-12-15 + 2026-12-17 다시 (comments.json loop60: 📺 본편 줄 + 판끼리 링크)",
-    "end_screen": "2026-12-10 동영상(single TMJbAr0E1jE), 마지막 20초",
+    "end_screen": {
+     "at": "2026-12-17 KST",
+     "items": [
+      "원곡 TMJbAr0E1jE",
+      "기타 ub_yBNyk0HE",
+      "본편 o1cm71qC7Cg",
+      "구독"
+     ],
+     "how": "스튜디오 최종 화면(규칙 song-links: 허브 본편 먼저 · 남는 칸 판끼리 · 구독) — 원곡에서 가져오기 뒤 1시간 칸을 원곡으로",
+     "was": "2026-12-10 원곡 하나"
+    },
     "captions": [
      "ko",
      "en",
@@ -1625,7 +1654,22 @@
      ],
      "note": "2026-12-10 첫 번째 뒤 한국어 자동 자막이 다시 생김(관리자 발견) → 같은 날 다시 지움"
     },
-    "hub": "o1cm71qC7Cg"
+    "hub": "o1cm71qC7Cg",
+    "cards": [
+     {
+      "at": "3:30",
+      "to": "o1cm71qC7Cg",
+      "msg": "이 노래가 나온 영상",
+      "teaser": "이 노래가 나온 영상 보기"
+     },
+     {
+      "at": "30:00",
+      "to": "ub_yBNyk0HE",
+      "msg": "기타 한 대와 목소리로",
+      "teaser": "기타 버전으로 듣기",
+      "why": "카드는 같은 영상을 두 번 못 가리킴(스튜디오)"
+     }
+    ]
    },
    {
     "id": "eYlMn77IrNA",
@@ -1880,7 +1924,42 @@
     "pinned_comment": "2026-12-17 (comments.json guitar: 📺 본편 줄 + 판끼리 링크)",
     "desc_at": "2026-12-17 09:19 KST",
     "localizations": [],
-    "hub": "o1cm71qC7Cg"
+    "hub": "o1cm71qC7Cg",
+    "end_screen": {
+     "at": "2026-12-17 KST",
+     "items": [
+      "1시간 WZBy-s5uTnk",
+      "원곡 TMJbAr0E1jE",
+      "본편 o1cm71qC7Cg",
+      "구독"
+     ],
+     "how": "스튜디오 최종 화면(규칙 song-links: 허브 본편 먼저 · 남는 칸 판끼리 · 구독) — 원곡에서 가져오기 뒤 기타 칸을 원곡으로"
+    },
+    "cards": [
+     {
+      "at": "2:23",
+      "to": "o1cm71qC7Cg",
+      "msg": "이 노래가 나온 영상",
+      "teaser": "이 노래가 나온 영상 보기",
+      "why": "마지막 후렴(143.7 s)"
+     }
+    ]
+   },
+   {
+    "key": "vfull",
+    "id": "wubcL_Cq5hU",
+    "status": "private",
+    "file": "binson-mv-vfull.mp4 (1080×1920, 179.5 s — 쇼츠)",
+    "ai": true,
+    "category": "10",
+    "uploaded": "2026-12-17 09:42 KST (스튜디오 studio-upload.js, 비공개)",
+    "said": "관리자 2026-12-17: 싹다 마음에 들어 그렇게 해 (세로 전곡도 유튜브 쇼츠로)",
+    "hub": "o1cm71qC7Cg",
+    "note": "공개는 관리자가 올라간 영상을 본 뒤(final-cut-confirm). 관련 동영상 = 본편 o1cm71qC7Cg",
+    "related": "hub",
+    "related_id": "o1cm71qC7Cg",
+    "related_at": "2026-12-17 (studio-related.js __osbRelated — 쇼츠로 잡힘)",
+    "desc_at": "2026-12-17 (올릴 때 youtube.json vfull)"
    }
   ],
   "theme_playlist": {
@@ -1928,7 +2007,17 @@
      "구독 (아래 가운데)"
     ],
     "how": "스튜디오 최종 화면 → 동영상 2개 틀 + 구독 요소"
-   }
+   },
+   "cards": [
+    {
+     "at": "11:24",
+     "to": "TMJbAr0E1jE",
+     "msg": "지금 흐르는 노래 「오늘도 빈손인가요」",
+     "teaser": "주제곡 듣기",
+     "why": "W2a 창 음악(683.8 s) — 베드로 통곡, 「빈손」 선율"
+    }
+   ],
+   "cards_at": "2026-12-17 KST"
   }
  }
 }

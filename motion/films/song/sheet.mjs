@@ -47,14 +47,19 @@ function text(code, key) {
   const read = `${t.read_head}\n${t.read_refs}\n${t.read_link}: ${bible(code)}`;
   if (key === 'single') return { title: t.title_single, description: [...hub(code), `🔁 ${t.loop}: ${loop}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), pl, '', t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code) };
   if (key === 'loop60') return { title: t.title_loop, description: [...hub(code), `▶ ${gtr(code) ? '원곡 듣기' : t.full}: ${single}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), pl, '', t.loop_intro, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #1시간반복') };
-  if (key === 'guitar') {   // 기타 버전(가로, 관리자 2026-12-16·17) — 한국어만(다른 언어 제목·설명은 번역 공정을 거쳐야 넣는다)
-    if (code !== 'ko') return null;
-    return { title: t.title_single.replace(t.song, `${t.song} (기타 버전)`), description: [...hub(code), `▶ 원곡 듣기: ${single}`, `🔁 ${t.loop}: ${loop}`, pl, '',
-      `기타 한 대와 목소리로 다시 부른 「${t.song}」입니다.`, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #기타버전') };
+  if (key === 'guitar') {   // 기타 버전(가로, 관리자 2026-12-16·17). 다른 언어(2026-12-18 「한국버전에는 언어 자막 넣어주고」): 번역·원어민 검수한 text.guitar·guitar_intro·title_full로
+    // 제목 = 「곡 (기타 버전) | title_full의 | 뒤」 — title_single에 (기타 버전)을 끼우면 14개 언어가 100자를 넘는다(검수 2026-12-18)
+    if (code !== 'ko' && !(t.guitar && t.guitar_intro && t.title_full)) return null;
+    const par = /^(zh|ja)/.test(code) ? ['（', '）'] : [' (', ')'];
+    const title = code === 'ko' ? t.title_single.replace(t.song, `${t.song} (기타 버전)`) : `${t.song}${par[0]}${t.guitar}${par[1]} | ${t.title_full.split(/\s?[|｜]\s?/).slice(1).join(' | ')}`;
+    if ([...title].length > 100) { console.warn(`⚠ ${code} guitar 제목 ${[...title].length}자 > 100 — 뺀다: ${title}`); return null; }
+    return { title, description: [...hub(code), `▶ ${code === 'ko' ? '원곡 듣기' : t.full}: ${single}`, `🔁 ${t.loop}: ${loop}`, pl, '',
+      t.guitar_intro || `기타 한 대와 목소리로 다시 부른 「${t.song}」입니다.`, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #기타버전') };
   }
   if (key === 'vfull') {   // 세로 전곡(3분 안) = 유튜브 쇼츠 하나(관리자 2026-12-17 「싹 다 그렇게 해」) — 눌리는 길은 관련 동영상 하나, 그것은 허브(본편). 한국어만.
-    if (code !== 'ko') return null;
-    return { title: `${t.song} — 전곡 | 「${S.film_title}」 주제곡(OST)`, description: [...hub(code), `▶ 가로 영상(가사): ${single}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), `🔁 ${t.loop}: ${loop}`, pl, '',
+    if (code !== 'ko' && !t.title_full) return null;   // 다른 언어: 번역·검수한 text.title_full (2026-12-18)
+    if (t.title_full && [...t.title_full].length > 100) { console.warn(`⚠ ${code} vfull 제목 100자 넘음`); return null; }
+    return { title: t.title_full || `${t.song} — 전곡 | 「${S.film_title}」 주제곡(OST)`, description: [...hub(code), `▶ ${code === 'ko' ? '가로 영상(가사)' : t.full}: ${single}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), `🔁 ${t.loop}: ${loop}`, pl, '',
       t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'shorts')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code) };
   }
   const name = key.slice(6), sh = E.shorts[name], hook = P.lines[sh.hook];

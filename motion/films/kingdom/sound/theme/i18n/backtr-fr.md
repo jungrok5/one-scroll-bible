@@ -47,3 +47,11 @@
 | lyrics_head | [Paroles — traduction française] | [가사 — 프랑스어 번역] |  |
 | short_from | Extrait de « Les mains vides », la chanson du film « Le Royaume de Dieu ». | 「하나님의 나라」의 노래 「빈손」에서 발췌. |  |
 | ai_note | La chanson a été créée avec l'IA. | 노래는 AI로 만들었습니다. |  |
+
+## 2026-12-17 guitar / title_full
+
+| key | text | 한국어 역번역 |
+|---|---|---|
+| guitar | Version guitare | 기타 버전 |
+| guitar_intro | Voici « Aujourd'hui encore, as-tu les mains vides ? », chantée à nouveau avec une seule guitare et une voix. | 기타 한 대와 목소리로 다시 부른 「오늘도 빈손인가요」입니다. |
+| title_full | Aujourd'hui encore, as-tu les mains vides ? — Chanson complète \| « Le Royaume de Dieu » (OST) | 오늘도 빈손인가요 — 전곡 \| 「하나님 나라」(OST) (93자) |

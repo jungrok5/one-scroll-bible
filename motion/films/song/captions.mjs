@@ -1,5 +1,8 @@
 // 가사 자막 파일 — 영상마다 · 언어마다 .vtt (가사 시각 mv-lyrics.json + 줄 id lyrics.json sung + 번역 i18n/<code>.json lines)
-//   node motion/films/song/captions.mjs <film> [code…]   → motion/out/<work>/captions/<영상>/<code>.vtt   (영상 = single · loop · short-<이름>)
+//   node motion/films/song/captions.mjs <film> [code…]   → motion/out/<work>/captions/<영상>/<code>.vtt   (영상 = single · loop · short-<이름> · vfull)
+//   node motion/films/song/captions.mjs <film>@<판> [code…] → …/captions/<판>/<code>.vtt (기타 버전 등 — 그 판의 가사 시각 versions/<판>/mv-lyrics.json)
+// vfull(세로 전곡)은 build.mjs vfull과 같은 창 [a, b]를 같은 식으로 계산한다(전주 40 %·후주 60 %, MAX 179.5 s) — 식을 바꾸면 둘 다 바꾼다.
+// (관리자 2026-12-17 「한국버전에는 언어 자막 넣어주고」 — 기타 버전·세로 전곡이 자막 도구 밖에 있어 관문에 9개 남아 있었다)
 // 한국어(ko)도 만든다: 화면에 새긴 가사는 검색이 못 읽는다 — 자막 트랙이 있어야 검색·자동 번역이 된다(본편 자막과 같은 이유).
 // 화면 아래(가로)·가운데 아래(세로)에 한국어 가사가 새겨져 있으므로 번역 자막은 화면 위쪽(line:8%)에 둔다.
 // 원어민 검수에서 HIGH/MED가 남은 언어는 만들지 않는다 — song.json captions.blocked[code] = "이유".
@@ -16,8 +19,13 @@ const dur = f => +spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=
 const single = join(OUT, `${C.S.work}.mp4`), one = existsSync(single) ? dur(single) : E.duration;
 const loopN = Math.ceil((C.S.loop_minutes || 60) * 60 / E.duration);
 // 영상마다 [노래 시각 a, b, 영상 시각 = 노래 시각 + shift] 목록
-const videos = { single: [[0, E.duration, 0]], loop: Array.from({ length: loopN }, (_, k) => [0, E.duration, k * one]) };
-for (const [name, S] of Object.entries(E.shorts || {})) videos['short-' + name] = [[S.a, S.b, -S.a]];
+const videos = C.ver ? { [C.ver]: [[0, E.duration, 0]] } : { single: [[0, E.duration, 0]], loop: Array.from({ length: loopN }, (_, k) => [0, E.duration, k * one]) };
+if (!C.ver) for (const [name, S] of Object.entries(E.shorts || {})) videos['short-' + name] = [[S.a, S.b, -S.a]];
+if (!C.ver && existsSync(join(OUT, `${C.S.work}-vfull.mp4`))) {   // build.mjs vfull과 같은 식
+  const MAX = C.S.vfull_max || 179.5, lo = T[0].a - 1.2, hi = T.at(-1).b + .6, spare = MAX - (hi - lo);
+  const pre = Math.min(lo, spare * .4), a = +(lo - pre).toFixed(2), post = Math.min(E.duration - hi, spare - pre), b = +(hi + post).toFixed(2);
+  videos.vfull = [[a, b, -a]];
+}
 let made = 0;
 for (const code of langs) {
   if (blocked[code]) { console.log(`${code}: 막음 — ${blocked[code]}`); continue; }

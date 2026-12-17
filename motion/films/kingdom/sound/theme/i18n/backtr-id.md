@@ -52,3 +52,11 @@
 | lyrics_head | [Lirik — terjemahan bahasa Indonesia] | [가사 — 인도네시아어 번역] | |
 | short_from | Dari “Tangan Hampa”, lagu tema film “Kerajaan Allah”. | 「하나님 나라」 영화 주제곡 「빈손」에서. | |
 | ai_note | Lagu ini dibuat dengan AI. | 이 노래는 AI로 만들었습니다. | |
+
+## 2026-12-17 guitar / title_full
+
+| key | text | 한국어 역번역 |
+|---|---|---|
+| guitar | Versi Gitar | 기타 버전 |
+| guitar_intro | “Apakah hari ini pun tanganmu hampa?” dinyanyikan ulang hanya dengan satu gitar dan satu suara. | 「오늘도 빈손인가요」를 기타 한 대와 목소리 하나만으로 다시 불렀습니다. |
+| title_full | Apakah hari ini pun tanganmu hampa? — Lagu Lengkap \| Lagu Tema Film “Kerajaan Allah” (OST) | 오늘도 빈손인가요 — 전곡 \| 영화 「하나님 나라」 주제곡(OST) (90자) |

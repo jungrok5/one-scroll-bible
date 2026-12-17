@@ -19,8 +19,15 @@
 4. 두 분이 suno.com 링크로 듣고 고름 → sketches.json pick {n, said}. 고른 곡만 공식 다운로드(관리자 OK — 고르는 질문에 번호로 답하면 그것이 다운로드 OK, 다운로드 크레딧 1) → audio/sung-<code>-<n>.wav(git 밖) + .mp3.
    **기타판(그 언어의 판이 기타로 정해졌거나 영어 시험)**: 한국어 기타판 G-1 clip(theme-song.json guitar.vocal.clips)을 같은 가사로 커버, style = guitar.vocal.style + 「<언어> lyrics, clear <언어> diction」, negative_style 같게, audio_influence 0.85.
    가사의 [Final Chorus – full band, key up] 같은 편곡 태그는 [Final Chorus]로. G-1이 66.4bpm이라 결과도 66bpm대 → 고르면 tempo.mjs로 70bpm(한국어 기타판과 같게, guitar.md). 기록 sketches.json guitar.
-5. 영상: Suno 정렬(audio-lyrics-alignment) → version.mjs — **version.mjs는 두 판 가사 줄 글자가 같아야 짝을 짓는다 → 다른 언어 판은 줄 순서(index)로 짝짓도록 고쳐서 쓴다**(아직 안 고침, 첫 영어판 때 고친다).
-   build.mjs <곡>@<code> single · vfull · upload-copy — 화면 가사는 그 판 글자(라틴 글꼴 확인), 렌더는 원곡 것.
+5. 영상(2026-12-18 영어판으로 처음 — 도구 고침):
+   - Suno 정렬(audio-lyrics-alignment, 무료) → versions/<code>/<n>-lyrics-alignment.json. 줄 시각만 쓰므로 줄 단위로 줄여 적어도 된다(줄 첫 낱말 시작 · 끝 낱말 끝, _note에 밝힘).
+   - `version.mjs <곡> <판> <음원> <정렬> <배율> "<부제>" --lang=<code> --title="<그 언어 제목>" --end-sub="<끝 글자 아랫줄>" --label="<쇼츠 꼬리표>" [--end=<초>]`
+     판 이름: 원곡풍 = <code>, 기타 = <code>-guitar. --lang이면 줄 순서로 짝짓는다(원곡과 줄 수가 같아야 함 — 「빈손」 36 = 36).
+     영어 문구: 부제 「Theme Song of “The Kingdom of God”」(기타는 「… · Guitar Version」), 끝 「Bible in One Scroll · Theme Song of “The Kingdom of God”」.
+   - **함정 — 그 판이 원곡보다 길면 마지막 장면이 렌더를 넘는다**(영어 207.2 s vs 원곡 203.2 s, notes에 「! 렌더로도 모자람」): 꼬리가 이미 무음이면(ffmpeg volumedetect, 206 s부터 -75 dB) --end로 자른다(영어 206.6).
+   - `build.mjs <곡>@<판> vfull · single · upload-copy`. **함정 — 영어 한 줄은 한국어보다 길어 세로에서 대부분 두 줄로 접힌다**: 접히는 줄이 하나라도 있으면 build.mjs가 위·아래 자리 간격을 두 줄 높이로 벌린다.
+     제목은 자간까지 넣어 재고 넘치면 글자를 줄이고(\fscx), 부제·끝 글자 아랫줄은 접히면 반 줄 내린다, 「A · B」는 가운데 점에서 접는다(2026-12-18 첫 렌더: 제목이 화면 끝에 닿고 끝 글자 부제가 제목과 겹쳤다).
+     렌더 뒤 제목 화면 · 가사 두세 곳 · 끝 글자를 눈으로 본다.
 6. 올리기: **국제 채널**(Browser 2 채널 전환 — 한국 채널 아님), AI 표시, 미리보기 → 관리자가 올린 그 영상 보고 OK → 공개(일요일 아님 — 국제 채널도 KST 기준 규칙 확인). 자막: 그 언어 가사 자막 + 나머지 언어는 i18n lines(뜻이 같은 줄).
    서로 링크: 국제 채널 본편 영어판 · 원곡(한국 채널)은 설명에만.
 7. 음원 유통(관리자 2026-12-18 「그래 영어는 따로 등록해줘」): 한국어 발매에 끼우지 않고 그 언어 제목으로 따로 낸 발매 하나(원곡풍 + 기타판이 있으면 함께).

@@ -20,7 +20,8 @@ const [film, what = 'single', arg] = process.argv.slice(2);
 const C = song(film), E = C.edit, LY = C.timing, X = E.xfade, WK = C.work, AUDIO = join(ROOT, C.S.audio || E.song);
 // 곡 제목은 song.json title 하나에서 — 편집표 title.main·end.main은 무시(관리자 2026-12-17 「노래 제목은 오늘도 빈손인가요로 바뀌었잖아」:
 // 2026-12-10에 제목을 바꿨는데 편집표에 옛 제목 「빈손」이 남아 새 영상에 구워질 뻔. 이미 올린 한 번·1시간·쇼츠에 구운 「빈손」은 그대로 — song.json title_note)
-for (const c of [E.title, E.end]) if (c && C.S.title) c.main = C.S.title;
+// 다른 언어로 부르는 판은 version.json title(그 언어 제목 — version.mjs --title)
+for (const c of [E.title, E.end]) if (c && (C.V?.title || C.S.title)) c.main = C.V?.title || C.S.title;
 const ff = (args, cwd = WK) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...args], { cwd, encoding: 'utf8', maxBuffer: 1 << 26 }); if (r.status) { console.error(r.stderr); process.exit(1); } };
 const single = join(OUT, `${C.S.work}.mp4`);
 const t = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = (s % 60).toFixed(2).padStart(5, '0'); return `${h}:${String(m).padStart(2, '0')}:${x}`; };
@@ -41,11 +42,26 @@ const fontReady = () => { rmSync(join(WK, 'NotoSerifKR.ttf'), { force: true }); 
 // (관리자 2026-12-17 「가사 폰트 크기 너무 작은 거 아니야?」). song.json mv.lyric_scale {h, v}로 배율을 바꾼다.
 const K = 1.437, LS = { h: 1.15, v: 1.10, ...(C.S.mv?.lyric_scale || {}) }, EH = 56 * LS.h, EV = 62 * LS.v, LH = Math.round(EH * K), LV = Math.round(EV * K);
 const MAXH = 1920 * .84, MAXV = 1080 * .88;   // 본편 글줄 폭(Film.WH · Film.WV)
-// 줄이 화면 폭(여백 뺀)보다 길면 가운데 가까운 띄어쓰기에서 두 줄로 — 한글 한 자 ≈ 0.95em, 그 밖 ≈ 0.55em, 띄어쓰기 ≈ 0.3em
-const width = (txt, px) => [...txt].reduce((w, c) => w + px * (c === ' ' ? .3 : /[\u3131-\uD79D]/.test(c) ? .95 : .55), 0);
-const fit = (txt, px, maxW) => { if (width(txt, px) <= maxW) return txt;
-  const sp = [...txt.matchAll(/ /g)].map(m => m.index); if (!sp.length) return txt;
-  const mid = txt.length / 2, k = sp.reduce((p, q) => Math.abs(q - mid) < Math.abs(p - mid) ? q : p); return txt.slice(0, k) + '\\N' + txt.slice(k + 1); };
+// 줄이 화면 폭(여백 뺀)보다 길면 접는다 — 한글 한 자 ≈ 0.95em, 그 밖 ≈ 0.55em, 띄어쓰기 ≈ 0.3em
+// sp = 자간(스타일 Spacing, 글자마다 더해지는 px) — 제목·꼬리표
+const width = (txt, px, sp = 0) => [...txt].reduce((w, c) => w + sp + px * (c === ' ' ? .3 : /[\u3131-\uD79D]/.test(c) ? .95 : .55), 0);
+// 「A · B」·「A · B · C」는 가운데 점에서 먼저 접는다(두 줄로 되는 점 중 더 고른 쪽, 안 되면 점마다 세 줄), 그다음 가운데 가까운 띄어쓰기
+const fit = (txt, px, maxW, sp = 0) => { if (width(txt, px, sp) <= maxW) return txt;
+  const parts = txt.split(' · ');
+  if (parts.length > 1) {
+    const two = parts.slice(1).map((_, k) => [parts.slice(0, k + 1).join(' · '), parts.slice(k + 1).join(' · ')]).map(p => ({ p, w: Math.max(...p.map(x => width(x, px, sp))) })).filter(o => o.w <= maxW).sort((a, b) => a.w - b.w)[0];
+    if (two) return two.p.join('\\N');
+    if (parts.every(x => width(x, px, sp) <= maxW)) return parts.join('\\N'); }
+  const sps = [...txt.matchAll(/ /g)].map(m => m.index); if (!sps.length) return txt;
+  const mid = txt.length / 2, k = sps.reduce((p, q) => Math.abs(q - mid) < Math.abs(p - mid) ? q : p); return txt.slice(0, k) + '\\N' + txt.slice(k + 1); };
+// 다른 언어(영어 등)는 한 줄이 길어 접힌다 → 한 줄이라도 접히면 두 자리 간격을 두 줄 높이로(줄은 \an2라 위로 자란다 — 아래 자리 두 줄이 위 자리를 덮지 않게)
+const wraps = (em, maxW) => LY.some(l => fit(l.text, em, maxW).includes('\\N'));
+// 제목·부제: 자간까지 재서 접고, 접고도 한 줄이 maxW보다 넓으면(영어 제목이 화면 끝에 닿았다, 2026-12-18) 글자를 줄인다(\fscx·\fscy).
+// 접히면 여러 줄 가운데가 같은 자리에 오도록 제목은 올리고, sub(제목 밑 부제·끝 글자 아랫줄)는 내린다
+const titleFit = (txt, size, spacing, maxW, sub = false) => { const s = fit(txt, size / K, maxW, spacing), n = s.split('\\N').length;
+  const w = Math.max(...s.split('\\N').map(p => width(p, size / K, spacing))), k = w > maxW ? Math.floor(maxW / w * 100) : 100;
+  const dy = Math.round(size * k / 100 / 2 * (n - 1)) * (sub ? -1 : 1);
+  return { s: (k < 100 ? `{\\fscx${k}\\fscy${k}}` : '') + s, dy }; };
 // 줄이 밝게 있는 때 [ma, mb]: 한 박 먼저(lyrics.mjs a) 밝아지되 앞 줄을 아직 부르면 그 끝까지 기다린다(이 줄 첫 음보다 늦지 않게)
 const cues = L => { const out = []; let prevE = -1, prevMainA = -1;
   L.forEach((l, i) => { const s = l.s ?? l.a + .3, e = l.e ?? Math.max(s + .5, l.b - 1.4), nx = L[i + 1];
@@ -102,11 +118,12 @@ if (what === 'single') {
     `Style: Lyric,Binson Serif,${LH},&H00E0ECF3,&H00E0ECF3,&H50000000,&H00000000,0,0,0,0,100,100,1,0,1,3.6,0,2,80,80,0,1`,
     'Style: Title,Binson Serif,140,&H00E0ECF3,&H00E0ECF3,&H60000000,&H00000000,0,0,0,0,100,100,14,0,1,3,0,5,80,80,0,1',
     'Style: Sub,Binson Serif,46,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.4,0,5,80,80,0,1']);
-  const yb = 1080 - 56, yt = yb - EH * 1.62;   // 아래 자리 = 화면 아래에서 56 px, 위 자리 = 그 위 한 줄(본편 줄 간격 ≈ 1.6)
+  const yb = 1080 - 56, yt = yb - EH * 1.62 * (wraps(EH, MAXH) ? 2 : 1);   // 아래 자리 = 화면 아래에서 56 px, 위 자리 = 그 위 한 줄(본편 줄 간격 ≈ 1.6)
   for (const c of slots(LY)) ass.push(lyricLine(c, 960, c.slot ? yb : yt, EH, MAXH));
-  for (const c of [E.title, E.end]) { const y = c.y || 500;
-    ass.push(`Dialogue: 1,${t(c.a)},${t(c.b)},Title,,0,0,0,,{\\fad(1200,1200)\\blur6\\pos(960,${y})}${c.main}`);
-    ass.push(`Dialogue: 1,${t(c.a + .6)},${t(c.b)},Sub,,0,0,0,,{\\fad(1200,1200)\\blur5\\pos(960,${y + 112})}${c.sub}`); }
+  for (const c of [E.title, E.end]) { const y = c.y || 500, T = titleFit(c.main, 140, 14, MAXH);
+    ass.push(`Dialogue: 1,${t(c.a)},${t(c.b)},Title,,0,0,0,,{\\fad(1200,1200)\\blur6\\pos(960,${y - T.dy})}${T.s}`);
+    const U = titleFit(c.sub, 46, 4, MAXH, true);
+    ass.push(`Dialogue: 1,${t(c.a + .6)},${t(c.b)},Sub,,0,0,0,,{\\fad(1200,1200)\\blur5\\pos(960,${y + 112 - U.dy})}${U.s}`); }
   writeAss('lyrics.ass', ass);
   parts.push(`[${last}]subtitles=lyrics.ass:fontsdir=.,fade=t=in:st=0:d=1.2,fade=t=out:st=${(E.duration - 1.8).toFixed(2)}:d=1.8[v]`);
   ff([...inputs, '-i', AUDIO, '-filter_complex', parts.join(';'), '-map', '[v]', '-map', `${segs.length}:a`, '-t', String(E.duration), ...ENC, single]);
@@ -141,7 +158,7 @@ if (what === 'single') {
 // 세로 영상 [S.a, S.b] — 장면 조각(v 렌더) + 두 줄 가사(가운데 아래, 뒤에 부드러운 어둠 띠) + 위 꼬리표 (+ full이면 처음 제목·끝 글자)
 function portrait(S, out) {
   fontReady();
-  const len = S.b - S.a, ly = S.lyric_y || (S.full ? 1380 : 1430), segs = segments(S.a, S.b), yt = ly - EV * .78, yb = ly + EV * .84;
+  const len = S.b - S.a, ly = S.lyric_y || (S.full ? 1380 : 1430), segs = segments(S.a, S.b), yb = ly + EV * .84, yt = wraps(EV, MAXV) ? yb - EV * 1.62 * 2 : ly - EV * .78;
   const [inputs, parts, last] = chain(segs, 'v');
   const ass = assHead(1080, 1920, [
     `Style: Lyric,Binson Serif,${LV},&H00E0ECF3,&H00E0ECF3,&H28000000,&H70000000,0,0,0,0,100,100,1,0,1,5,2,5,60,60,0,1`,
@@ -150,13 +167,14 @@ function portrait(S, out) {
     'Style: Sub,Binson Serif,54,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.6,0,5,60,60,0,1']);
   for (const c of slots(LY)) { if (c.mb <= S.a + .2 || c.show >= S.b) continue;
     ass.push(lyricLine({ ...c, show: Math.max(c.show, S.a), mb: Math.min(c.mb, S.b) }, 540, c.slot ? yb : yt, EV, MAXV, S.a)); }
-  ass.push(`Dialogue: 1,${t(.3)},${t(len)},Tag,,0,0,0,,{\\fad(900,900)\\blur5\\pos(540,${S.tag_y || 250})}${S.label || E.shorts_label}`);
+  ass.push(`Dialogue: 1,${t(.3)},${t(len)},Tag,,0,0,0,,{\\fad(900,900)\\blur5\\pos(540,${S.tag_y || 250})}${fit(S.label || E.shorts_label, 50 / K, 960, 4)}`);
   if (S.full) { const ta = LY[0].a - 1.2 - S.a;   // 첫 가사가 흐리게 뜨기 전까지 제목
-    if (ta > 2.5) { ass.push(`Dialogue: 1,${t(.4)},${t(ta)},Title,,0,0,0,,{\\fad(900,700)\\blur6\\pos(540,820)}${E.title.main}`);
-      ass.push(`Dialogue: 1,${t(.9)},${t(ta)},Sub,,0,0,0,,{\\fad(900,700)\\blur5\\pos(540,935)}${fit(E.title.sub, 54 / K, 960)}`); }
+    const TT = titleFit(E.title.main, 124, 14, 960), TE = titleFit(E.end.main, 124, 14, 960);
+    if (ta > 2.5) { ass.push(`Dialogue: 1,${t(.4)},${t(ta)},Title,,0,0,0,,{\\fad(900,700)\\blur6\\pos(540,${820 - TT.dy})}${TT.s}`);
+      const U = titleFit(E.title.sub, 54, 4, 960, true); ass.push(`Dialogue: 1,${t(.9)},${t(ta)},Sub,,0,0,0,,{\\fad(900,700)\\blur5\\pos(540,${935 - U.dy})}${U.s}`); }
     const ea = Math.max(LY.at(-1).b - S.a + .3, len - 9);
-    if (len - ea > 3) { ass.push(`Dialogue: 1,${t(ea)},${t(len)},Title,,0,0,0,,{\\fad(1200,900)\\blur6\\pos(540,820)}${E.end.main}`);
-      ass.push(`Dialogue: 1,${t(ea + .6)},${t(len)},Sub,,0,0,0,,{\\fad(1200,900)\\blur5\\pos(540,935)}${fit(E.end.sub, 54 / K, 960)}`); } }
+    if (len - ea > 3) { ass.push(`Dialogue: 1,${t(ea)},${t(len)},Title,,0,0,0,,{\\fad(1200,900)\\blur6\\pos(540,${820 - TE.dy})}${TE.s}`);
+      const U = titleFit(E.end.sub, 54, 4, 960, true); ass.push(`Dialogue: 1,${t(ea + .6)},${t(len)},Sub,,0,0,0,,{\\fad(1200,900)\\blur5\\pos(540,${935 - U.dy})}${U.s}`); } }
   writeAss('short.ass', ass);
   const SHADE = ['import sys', 'from PIL import Image', 'y0 = int(sys.argv[2]); im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); px = im.load()',
     'for y in range(1920):', '    d = abs(y - y0) / 300; a = int(115 * max(0, 1 - d * d))', '    for x in range(1080): px[x, y] = (0, 0, 0, a)', 'im.save(sys.argv[1])'].join('\n');

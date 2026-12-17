@@ -90,7 +90,7 @@ if (!cmd) {
     // 유튜브에는 1440p 사본(<file>-1440.mp4, 본편 규칙 upload-1440) — 기타 버전부터(이미 올린 것은 1080 그대로)
     const file = short ? `${S.work}-short-${n}.mp4` : k === 'vfull' ? `${S.work}-vfull.mp4` : k === 'single' ? `${S.work}.mp4` : k === 'guitar' ? `${S.work}-guitar-1440.mp4` : `${S.work}-${S.loop_minutes || 60}min.mp4`;
     Y[k] = { id: id(k) || null, path: `out/${file}`, file,
-      ...(short ? { publish_at: at[n], related: 'single' } : k === 'vfull' ? { publish_at: null, related: 'hub', related_id: HUB.id, thumbnail: `${C.rel.slice(7)}/thumbs/VF-full.jpg` } : { thumbnail: `${C.rel.slice(7)}/thumbs/${k === 'single' ? 'A-boat' : k === 'guitar' ? 'G-dusk' : 'L-boat-1h'}.jpg` }),
+      ...(short ? { publish_at: at[n], related: 'single' } : k === 'vfull' ? { publish_at: null, related: 'hub', related_id: HUB.id, thumbnail: `${C.rel.slice(7)}/thumbs/${S.youtube_vfull?.thumb || 'VF-full'}.jpg` } : { thumbnail: `${C.rel.slice(7)}/thumbs/${k === 'single' ? 'A-boat' : k === 'guitar' ? 'G-dusk' : 'L-boat-1h'}.jpg` }),
       category: '10',   // 노래는 음악 분류(관리자 2026-12-17 「이미 올린 세 영상도 음악으로 바꿔 줘」 — 그 전엔 27 교육)
       title: ko.title, description: ko.description, tags: S.tags || [], localizations: loc };
   }

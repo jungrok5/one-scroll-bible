@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site-draft",
+      "runtimeExecutable": "py",
+      "runtimeArgs": ["-m", "http.server", "8781", "--directory", "motion/out/site-draft"],
+      "port": 8781, "autoPort": false
+    }
+  ]
+}

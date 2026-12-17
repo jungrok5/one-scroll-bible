@@ -6,7 +6,8 @@
 // Returns a check list; nothing is published — the final "저장" saves it as 비공개 (private).
 //   key: which manifest entry — 'film' (default) or 'film_narr' (the Korean narrated cut)
 //   entry: a ready entry instead of the manifest one ({ path, file, title, description, tags, thumbnail? } — e.g. a film's
-//          youtube.json: fetch('http://127.0.0.1:8765/films/silence400/youtube.json')); no thumbnail = leave YouTube's (Shorts)
+//          youtube.json: fetch('http://127.0.0.1:8765/films/silence400/youtube.json')); no thumbnail = leave YouTube's — but a Short then shows a random mid-video frame: set the cover after upload with
+//          `yt-api.mjs thumbnail <id> <cover.jpg>` (the API accepts a 9:16 cover for Shorts — 2026-12-17 wubcL_Cq5hU)
 // ai: true = 'altered or synthetic content' YES (AI-generated music — the theme songs, YouTube policy 14328491; 2026-12-10)
 window.__osbUpload = async (L, { save = true, key = 'film', entry = null, ai = false } = {}) => {
   const AIN = ai ? 'VIDEO_HAS_ALTERED_CONTENT_YES' : 'VIDEO_HAS_ALTERED_CONTENT_NO';

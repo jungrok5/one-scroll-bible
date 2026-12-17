@@ -123,6 +123,7 @@ export const GATES = {
       if (!r.desc_at) f.push(`${k}: 설명(서로 가리키는 링크) 안 올림 — sheet.mjs {film} api ${k}`);
       if (!r.pinned_comment && r.status === 'public') f.push(`${k}: 고정 댓글 없음 — comments.json ${k}, 스튜디오 studio-comment.js`);
       if (k.startsWith('short-') && r.related !== 'single') f.push(`${k}: 관련 동영상 = 원곡 아님`);
+      if (k === 'vfull' && !r.thumbnail_at) f.push('vfull: 썸네일 없음(유튜브가 가사 장면을 골라 씀) — yt-api.mjs thumbnail <id> thumbs/VF-full.jpg → uploaded.json thumbnail_at');
       if (k === 'vfull' && r.related_id !== H.id) f.push(`vfull: 관련 동영상 = 허브(${H.id}) 아님 — studio-related.js`);
       if (long(k)) { const items = (r.end_screen?.items || []).join(' ');
         if (!items.includes(H.id)) f.push(`${k}: 최종 화면에 허브 ${H.id} 없음 — 스튜디오(원곡에서 가져오기 → 자기 칸을 다른 판으로)`);

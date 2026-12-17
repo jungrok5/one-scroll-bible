@@ -11,6 +11,6 @@
     Escape는 누르지 않는다(인스타 웹에서는 "게시물을 삭제하시겠어요?"가 뜬다) — 제목 쪽을 눌러 제안 창을 닫는다.
   - 스레드 글의 다른 판 유튜브 링크는 그 영상이 **공개된 뒤에만** 넣는다(sheet.mjs가 uploaded.json status로 거른다).
   - 캡션·글의 허브 줄(본편, 없으면 14분)은 sheet.mjs가 넣는다 — 인스타는 제목 다음 줄에 글로, 스레드는 첫 링크 줄. 게시 기록에 hub_posted(15단계 links가 본다, tasks/links.md).
-  - **유튜브에도 세로 전곡을 쇼츠로**(song.json youtube_vfull → youtube.json vfull): studio-upload.js(ai:true) 비공개 → studio-related.js로 관련 동영상 = 허브 → 관리자가 보고 공개. 179.5 s처럼 3분 안(180.0 s는 3:01로 잡혀 쇼츠가 아니었다).
+  - **유튜브에도 세로 전곡을 쇼츠로**(song.json youtube_vfull → youtube.json vfull): studio-upload.js(ai:true) 비공개 → **썸네일 = 인스타와 같은 표지**(`yt-api.mjs thumbnail <id> thumbs/VF-full.jpg` — 안 하면 유튜브가 가사 장면 아무거나 고른다) → studio-related.js로 관련 동영상 = 허브 → 관리자가 보고 공개. 179.5 s처럼 3분 안(180.0 s는 3:01로 잡혀 쇼츠가 아니었다).
   - 전곡이 올라가면 같은 곡의 쇼츠 조각은 유튜브 모아 보기에서 빼고(playlist-remove), 인스타·스레드에서는 관리자 OK 뒤 보관(숨기기)한다.
     스레드는 웹 글 ⋯ → 보관(되돌릴 수 있음). **인스타 보관은 웹 메뉴에 없다**(앱에서만) — 웹엔 '프로필 그리드에서 삭제'뿐. social.json에 archived/hide를 적는다.

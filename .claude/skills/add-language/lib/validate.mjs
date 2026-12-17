@@ -3,6 +3,7 @@
 // repo 루트에서 실행한다고 가정(또는 첫 인자 뒤 --root 경로).
 import fs from 'fs';
 import path from 'path';
+import { packHtmlIssues } from './html-check.mjs';
 
 const code = process.argv[2];
 const root = process.argv[3] || process.cwd();
@@ -72,6 +73,11 @@ let refNad = [];
 pack.epochs.forEach((e,i)=>{ if(devDigit.test(e.cite)) refNad.push('epochs['+i+'].cite'); });
 pack.core.forEach((c,i)=>{ if(devDigit.test(c.vref)) refNad.push('core['+i+'].vref'); });
 if (refNad.length) console.log('  ⚠ 참조에 비-ASCII 숫자(' + refNad.join(',') + ') — convert-digits.mjs 로 ASCII 변환 권장');
+
+// 5b) HTML 허용 목록 — 팩 문자열은 innerHTML 로 들어가고 빌드가 그대로 프리렌더하므로(CSP 'unsafe-inline'),
+//     기여 PR 에 숨은 <img onerror=…>·javascript: 같은 것이 그대로 실행된다. 쓰는 태그·속성만 허용(보안 리뷰 2026-12-13).
+const htmlBad = packHtmlIssues(pack);
+htmlBad.length ? bad('HTML 허용 목록 위반 ' + htmlBad.length + '건:\n      ' + htmlBad.slice(0, 15).join('\n      ')) : ok('HTML 허용 목록(태그·속성·href) OK');
 
 // 6) index.html 앱 스크립트 파싱(APP_JS_OK)
 try {

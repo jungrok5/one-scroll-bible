@@ -126,7 +126,12 @@
     }
    }
   ],
-  "pick": null,
+  "pick": {
+   "n": "EG-1",
+   "id": "ce87e475-4b56-48f5-b862-85329cd0227a",
+   "said": "관리자 2026-12-18 「기타는 EG-1로」",
+   "downloaded": "2026-12-18 정식 WAV(다운로드 크레딧 1) → audio/sung-en-guitar-EG-1.wav → tempo.mjs 66.4→70bpm → audio/sung-en-guitar-EG-1-70bpm.wav/.mp3(197.23초, ×1.0542)"
+  },
   "listen_note": "처음 질문(「artifact·glitch」 낱말 포함)은 둘 다 「could not answer」 → 평이하게 다시 물음. 둘 다 한국어 기타판처럼 66.4bpm이라 고르면 tempo.mjs로 70bpm에 맞춘다(guitar.md)."
  }
 }

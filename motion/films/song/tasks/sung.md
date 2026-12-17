@@ -23,4 +23,6 @@
    build.mjs <곡>@<code> single · vfull · upload-copy — 화면 가사는 그 판 글자(라틴 글꼴 확인), 렌더는 원곡 것.
 6. 올리기: **국제 채널**(Browser 2 채널 전환 — 한국 채널 아님), AI 표시, 미리보기 → 관리자가 올린 그 영상 보고 OK → 공개(일요일 아님 — 국제 채널도 KST 기준 규칙 확인). 자막: 그 언어 가사 자막 + 나머지 언어는 i18n lines(뜻이 같은 줄).
    서로 링크: 국제 채널 본편 영어판 · 원곡(한국 채널)은 설명에만.
-7. 음원 유통(**관리자 결정 대기** — 2026-12-18 「영어도 그러면 튠코어에 등록?」): 제안은 한국어 발매에 끼우지 않고 그 언어 제목으로 따로 낸 발매 하나(원곡풍+기타). 정해지면 release.md·release.mjs에 반영.
+7. 음원 유통(관리자 2026-12-18 「그래 영어는 따로 등록해줘」): 한국어 발매에 끼우지 않고 그 언어 제목으로 따로 낸 발매 하나(원곡풍 + 기타판이 있으면 함께).
+   song.json release.also.<code> {title, language, tracks:[{version, audio, label}], lyrics:{file, from:'## 가사안 C'}, cover, date} → `release.mjs <film> --as=<code>` → motion/out/release/<slug>-<code>/.
+   표지 = 한국어 표지와 같은 그림에 그 언어 제목(thumbs.json sq `SQ-<code>-…`, py thumbs.py). **가수명은 원곡과 똑같이**(원스크롤바이블) — 다르면 가게마다 가수 페이지가 따로 생긴다. 발매일 = 그 언어 영상 공개 뒤 금요일.

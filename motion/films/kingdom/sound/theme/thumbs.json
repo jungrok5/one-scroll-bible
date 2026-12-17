@@ -208,6 +208,23 @@
    "for": "음원 표지 — 관리자 2026-12-17 「기타 버전의 배에 있는 장면」(G-dusk와 같은 노을 배)"
   },
   {
+   "name": "SQ-en-dusk",
+   "src": "r01-7.jpg",
+   "frame": [
+    "r01",
+    71
+   ],
+   "ori": "h",
+   "focus": 0.5,
+   "zoom": 1.1,
+   "bright": 1.05,
+   "place": "top",
+   "top": "Are Your Hands",
+   "big": "Still Empty Today?",
+   "artist": "원스크롤바이블",
+   "for": "영어 발매 표지 — 한국어 표지(SQ-dusk)와 같은 그림, 글만 영어 제목. 가수명은 등록 정보와 같게 원스크롤바이블"
+  },
+  {
    "name": "SQ-boat",
    "src": "r01-44.jpg",
    "ori": "h",

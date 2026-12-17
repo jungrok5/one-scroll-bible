@@ -528,7 +528,7 @@
  ],
  "artifact_url": "https://claude.ai/artifact/EMqkzm6bSeJubrJ89kiA12",
  "shots_check": {
-  "render": "e2e23c13d1c64c9d",
+  "render": "cc3d349d40c31d93",
   "at": "2026-12-13",
   "misses": [
    {
@@ -546,7 +546,8 @@
   ],
   "note": "#255 글자 크기만 바뀜 — 그림·screen 문장 그대로라 이전 확인을 이어받음 · #256 줄바꿈·2:46 전환만 구간 렌더(스틸·밝기로 확인), render d5a5cf88c6c11edf",
   "render_prev": "d5a5cf88c6c11edf",
-  "carried": "나머지 구간은 render-diff로 v8.2(d5a5cf88, 2026-12-13 검수)와 그림이 같음을 확인(motion/out/kingdom-{h,v}-diff-v82.json) — 그 검수 결과를 이어 씀"
+  "carried": "나머지 구간은 render-diff로 v8.2(d5a5cf88, 2026-12-13 검수)와 그림이 같음을 확인(motion/out/kingdom-{h,v}-diff-v82.json) — 그 검수 결과를 이어 씀",
+  "restamped": "2026-12-17 same video, fingerprint re-stamped (only lib-film.js changed, Korean-neutral) — check carried over from e2e23c13d1c64c9d"
  },
  "clips": [
   {
@@ -8984,7 +8985,7 @@
   }
  ],
  "anomaly_check": {
-  "render": "e2e23c13d1c64c9d",
+  "render": "cc3d349d40c31d93",
   "at": "2026-12-13",
   "by": "에이전트(그린 사람 아님) — 시트 199장 전부 + 이음매 5곳·전환 프레임 단위",
   "issues": [
@@ -9807,7 +9808,8 @@
    "motion/out/frames/kingdom-r14fix-h-103",
    "motion/out/frames/kingdom-r14fix-h-524",
    "motion/out/frames/kingdom-r14fix-h-1220"
-  ]
+  ],
+  "restamped": "2026-12-17 same video, fingerprint re-stamped (only lib-film.js changed, Korean-neutral) — check carried over from e2e23c13d1c64c9d"
  },
  "confirmed_shots": {
   "CAES": "#145 \"가이사랴는 이걸로 하자\" (5c83f445)",
@@ -9821,7 +9823,7 @@
  },
  "_confirmed_shots_note": "관리자가 확정한 장면(편집표 블록 → 그 말). anomaly-triage.mjs가 이 안의 이상(샷 가장자리 0.3초 밖)을 다시 묻지 않는다(#190). SHORTS 블록은 방·빈 길·골목이 섞여 있어 넣지 않음.",
  "anomaly_check_h": {
-  "render": "e2e23c13d1c64c9d",
+  "render": "cc3d349d40c31d93",
   "at": "2026-12-13",
   "issues": [
    {
@@ -10049,7 +10051,8 @@
      "kept": "관리자 2026-12-15 \"최종버전을 유튜브에 올려줘 일부공개로 컨펌 다 했잖아\" — v8.2 전체를 보고 넘긴 그림을 이 렌더(e2e23c13)로 확정"
     }
    ]
-  }
+  },
+  "restamped": "2026-12-17 same video, fingerprint re-stamped (only lib-film.js changed, Korean-neutral) — check carried over from e2e23c13d1c64c9d"
  },
  "waivers": [
   {

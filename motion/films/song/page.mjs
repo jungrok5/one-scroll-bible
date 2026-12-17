@@ -8,7 +8,7 @@
 import { existsSync, mkdirSync, copyFileSync, readdirSync, writeFileSync, readFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { ROOT, MOTION, OUT, J, song, songsOf, hubOf } from './lib.mjs';
+import { ROOT, MOTION, OUT, J, song, songsOf, hubOf, lyricBlocks } from './lib.mjs';
 
 const [ref, ...flags] = process.argv.slice(2);
 const PUBLISH = flags.includes('--publish');
@@ -54,15 +54,7 @@ const mrSrc = T.mixes?.mr_full?.file ? C.path(T.mixes.mr_full.file) : null, mr =
 if (mr) copyFileSync(mrSrc, join(DIR, mr.out));
 
 // ── 가사: 구간별(악기만인 구간은 뺌), 앞뒤 같은 이름(1절+프리)은 한 덩이
-const label = n => /^verse(\d)/.test(n) ? `${n.match(/\d/)[0]}절` : /^pre(\d)/.test(n) ? `${n.match(/\d/)[0]}절` : n === 'final_chorus' ? '마지막 후렴' : /^chorus/.test(n) ? '후렴' : n === 'bridge' ? '브리지' : null;
-const blocks = [];
-for (const s of T.sections || []) {
-  const L = label(s.name); if (!L) continue;
-  const at = l => l.s ?? l.a + 0.4;   // a = 한 박 먼저 뜨는 화면 시각, s = 실제로 부르기 시작
-  const lines = (C.timing || []).filter(l => at(l) >= s.start - 1.2 && at(l) < s.end).map(l => l.text);
-  if (!lines.length) continue;
-  const last = blocks.at(-1); if (last && last.L === L) last.lines.push(...lines); else blocks.push({ L, lines });
-}
+const blocks = lyricBlocks(C, T);
 
 // ── 영상(우리 썸네일 → 유튜브 링크)
 const up = k => C.up.find(x => x.key === k && [x.status, x.privacy].includes('public'));

@@ -85,10 +85,28 @@ def make_v(c):
     if c.get('badge'): make_badge(im, c['badge'], c.get('badge_color', (196, 30, 30)), None, 740)   # 큰 글 바로 아래 — 인스타 격자(가운데 3:4, y 240–1680) 안
     return im
 
+def make_sq(c):   # 음원 표지(정사각 3000 — 튠코어·스포티파이). 글은 곡 제목과 가수명만(가게 규칙: 주소·SNS·가격 글 금지, 글은 등록 정보와 똑같이) — release.mjs
+    Q = 3000; im = Image.open(grab(c, c.get('ori', 'h'))).convert('RGB'); z = c.get('zoom', 1.0)
+    s = int(min(im.size) / z); f = c.get('focus', .5)
+    x0 = int(min(max(f * im.width - s / 2, 0), im.width - s)) if im.width > im.height else (im.width - s) // 2
+    y0 = int(min(max(f * im.height - s / 2, 0), im.height - s)) if im.height > im.width else (im.height - s) // 2
+    im = im.crop((x0, y0, x0 + s, y0 + s)).resize((Q, Q), Image.LANCZOS)
+    im = ImageEnhance.Brightness(im).enhance(c.get('bright', 1.0)).convert('RGBA')
+    shade = Image.new('RGBA', (Q, Q)); d = ImageDraw.Draw(shade)
+    up = c.get('place') == 'top'   # 글 자리: 아래(기본) 또는 위(그림 아래쪽에 사람·배가 있을 때)
+    for y in range(Q): k = (1 - y / Q) if up else y / Q; d.line([(0, y), (Q, y)], fill=(6, 4, 2, int(225 * c.get('shade', 1.0) * max(0, (k - .42) / .58) ** 1.1)))
+    im.alpha_composite(shade)
+    def left(y, t, f, fill, stroke): text(im, (200, y), t, f, fill, stroke)
+    y = 220 if up else 1700
+    left(y, c['top'], fit(c['top'], 230, 2600, 16), WHITE, 16); left(y + 280, c['big'], fit(c['big'], 470, 2600, 30), GOLD, 30)
+    left(y + 900, c['artist'], font(130, 'Bold'), WHITE, 10)
+    return im
+
 hs = [save(make_h(c), c['name']) for c in CFG.get('h', [])]
 if CFG.get('loop'):
     L = CFG['loop']; base = {**next(c for c in CFG['h'] if c['name'] == L['from']), 'note': L.get('note', False)}; hs.append(save(make_h(base, L['badge']), L['name']))
 vs = [save(make_v(c), c['name']) for c in CFG.get('v', [])]
+for c in CFG.get('sq', []): save(make_sq(c), c['name'])
 sheet = Image.new('RGB', (len(hs) * 350 + len(vs) * 118 + 10, 211), (24, 24, 24)); x = 10
 for im in hs: sheet.paste(im.convert('RGB').resize((340, 191), Image.LANCZOS), (x, 10)); x += 350
 for im in vs: sheet.paste(im.convert('RGB').resize((108, 191), Image.LANCZOS), (x, 10)); x += 118

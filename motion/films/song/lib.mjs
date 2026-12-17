@@ -63,3 +63,15 @@ export function alignLines(A) {
 // 줄 → 화면 시각: 한 박(lead) 먼저 나타나 다음 줄까지(멀면 끝 + 1.4 s). s·e = 실제 부르기 시작·끝
 export const lineTimes = (L, lead) => L.map((l, i) => { const nx = L[i + 1]; const a = +(l.start - lead).toFixed(2);
   const b = +(nx && nx.start - l.end <= 2.5 ? nx.start - lead : l.end + 1.4).toFixed(2); return { text: l.text, a, b, s: +l.start.toFixed(2), e: +l.end.toFixed(2) }; });
+// 가사 덩이 — theme-song.json sections로 나누고(악기만인 구간은 뺌), 앞뒤 같은 이름(1절+프리)은 한 덩이. page.mjs·release.mjs가 같이 쓴다
+export const sectionLabel = n => /^verse(\d)/.test(n) ? `${n.match(/\d/)[0]}절` : /^pre(\d)/.test(n) ? `${n.match(/\d/)[0]}절` : n === 'final_chorus' ? '마지막 후렴' : /^chorus/.test(n) ? '후렴' : n === 'bridge' ? '브리지' : null;
+export function lyricBlocks(C, T) {
+  const blocks = [], at = l => l.s ?? l.a + 0.4;   // a = 한 박 먼저 뜨는 화면 시각, s = 실제로 부르기 시작
+  for (const s of T?.sections || []) {
+    const L = sectionLabel(s.name); if (!L) continue;
+    const lines = (C.timing || []).filter(l => at(l) >= s.start - 1.2 && at(l) < s.end).map(l => l.text);
+    if (!lines.length) continue;
+    const last = blocks.at(-1); if (last && last.L === L) last.lines.push(...lines); else blocks.push({ L, lines });
+  }
+  return blocks;
+}

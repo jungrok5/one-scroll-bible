@@ -2112,7 +2112,7 @@
     "key": "sung-en",
     "id": "ldiMelox_-Y",
     "channel": "global",
-    "status": "private",
+    "status": "public",
     "file": "binson-mv-en-vfull-1440.mp4",
     "ai": true,
     "category": "10",
@@ -2149,13 +2149,14 @@
      "zh-Hans",
      "zh-Hant"
     ],
-    "captions_checked": "2026-12-18 09:45 KST"
+    "captions_checked": "2026-12-18 09:45 KST",
+    "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)"
    },
    {
     "key": "sung-en-h",
     "id": "hN9ncZWn3Dk",
     "channel": "global",
-    "status": "private",
+    "status": "public",
     "file": "binson-mv-en-1440.mp4",
     "ai": true,
     "category": "10",
@@ -2192,13 +2193,14 @@
      "zh-Hans",
      "zh-Hant"
     ],
-    "captions_checked": "2026-12-18 09:45 KST"
+    "captions_checked": "2026-12-18 09:45 KST",
+    "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)"
    },
    {
     "key": "sung-en-guitar",
     "id": "EmdQvJfMezI",
     "channel": "global",
-    "status": "private",
+    "status": "public",
     "file": "binson-mv-en-guitar-vfull-1440.mp4",
     "ai": true,
     "category": "10",
@@ -2235,13 +2237,14 @@
      "zh-Hans",
      "zh-Hant"
     ],
-    "captions_checked": "2026-12-18 09:45 KST"
+    "captions_checked": "2026-12-18 09:45 KST",
+    "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)"
    },
    {
     "key": "sung-en-guitar-h",
     "id": "0miqETzCyps",
     "channel": "global",
-    "status": "private",
+    "status": "public",
     "file": "binson-mv-en-guitar-1440.mp4",
     "ai": true,
     "category": "10",
@@ -2278,7 +2281,8 @@
      "zh-Hans",
      "zh-Hant"
     ],
-    "captions_checked": "2026-12-18 09:45 KST"
+    "captions_checked": "2026-12-18 09:45 KST",
+    "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)"
    }
   ],
   "theme_playlist": {

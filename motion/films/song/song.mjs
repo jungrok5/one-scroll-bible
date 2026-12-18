@@ -90,7 +90,8 @@ if (cmd === 'status') {
     console.log('| 곡 | 가사안 | 스타일 | 듣기 |\n|---|---|---|---|');
     for (const c of R.calls || []) for (const k of c.clips || []) console.log(`| ${k.label || ''} | ${c.lyrics || ''} | ${(c.title || '').replace(/^.*\(|\)$/g, '')} | ${k.url || 'https://suno.com/song/' + k.id} |`); console.log(''); }
   if (!(m.sketches || []).length) console.log('make.json sketches 없음 — sketch 단계 먼저');
-} else if (cmd === 'brief') { const name = stage, file = rest[0] || J(C.path('make.json'))?.for_sketch || J(C.path('make.json'))?.drafts?.at(-1)?.file || '';
+} else if (cmd === 'brief') { const name = stage, file = (rest[0] || '').split(/[\\/]/).pop() ||   // 곡 폴더 안 파일 이름만 — 경로를 주면 지시문에 경로가 두 번 붙었다(2026-12-18)
+    J(C.path('make.json'))?.for_sketch || J(C.path('make.json'))?.drafts?.at(-1)?.file || '';
   const p = join(import.meta.dirname, 'briefs', `${name}.md`); if (!existsSync(p)) { console.error('지시문: lyrics-theology | lyrics-lyricist | lyrics-listener | reference | translate | review'); process.exit(1); }
   console.log(sub(readFileSync(p, 'utf8')).replaceAll('{file}', file).replaceAll('{film_title}', C.S.film_title || C.film));
 } else { console.error('songs | new | status | task | check | run | approve | feedback | applied | listen | brief'); process.exit(1); }

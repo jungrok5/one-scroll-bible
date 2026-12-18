@@ -6,7 +6,17 @@
   "analysis": "motion/films/song/CRAFT.md 2절",
   "why": "기본 기준곡(관리자 2026-12-06 #173)"
  },
- "drafts": [],
+ "drafts": [
+  {
+   "round": "v1",
+   "file": "lyrics-v1.md",
+   "ids": [
+    "1",
+    "2"
+   ],
+   "note": "훅은 관리자가 고른 「아직 날 놓지 않으셨나요」 하나 — 안마다 마음의 결을 바꿈(1 기억 · 2 오늘)"
+  }
+ ],
  "reviews": [],
  "for_sketch": null,
  "quotes": {},

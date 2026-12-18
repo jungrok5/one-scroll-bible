@@ -15,6 +15,39 @@
     "2"
    ],
    "note": "훅은 관리자가 고른 「아직 날 놓지 않으셨나요」 하나 — 안마다 마음의 결을 바꿈(1 기억 · 2 오늘)"
+  },
+  {
+   "round": "v2",
+   "file": "lyrics-v2.md",
+   "ids": [
+    "1",
+    "2"
+   ],
+   "note": "검토 셋 반영 — 1차 시안(suno-songs-v1)에 씀"
+  },
+  {
+   "round": "v3",
+   "file": "lyrics-v3.md",
+   "ids": [
+    "1"
+   ],
+   "note": "관리자 #2 「하나님 입장에서」를 v2 입장만 바꿔 씀 → #3 「입장만 바꾼 것 말고 주제를 가지고」로 버림"
+  },
+  {
+   "round": "v4",
+   "file": "lyrics-v4.md",
+   "ids": [
+    "1"
+   ],
+   "note": "주제에서 새로 — 하나님이 연약한 우리에게 「내가 널 잊을 줄 알았니」(관리자 「가사 마음에 들어」)"
+  },
+  {
+   "round": "v5",
+   "file": "lyrics-v5.md",
+   "ids": [
+    "1"
+   ],
+   "note": "v4 검토 권장안 셋(브리지 · 프리1 · 프리2) — 관리자 「네 권장안대로 반영하자」"
   }
  ],
  "reviews": [
@@ -49,9 +82,34 @@
      "2": "다시 듣겠다"
     }
    }
+  },
+  {
+   "round": "v4",
+   "file": "lyrics-v4.md",
+   "applied_in": "lyrics-v5.md",
+   "at": "2026-12-18",
+   "theology": {
+    "blocker": 0,
+    "major": {
+     "1": 1
+    },
+    "open": 0,
+    "note": "브리지 고후 12:9가 죄를 약함으로 → 사 44:22"
+   },
+   "lyricist": {
+    "scores": {
+     "1": 8
+    }
+   },
+   "listener": {
+    "verdict": {
+     "1": "다시 듣겠다"
+    },
+    "remembered": "내가 널 잊을 줄 알았니 · 내 사랑하는 아이야 · 손바닥"
+   }
   }
  ],
- "for_sketch": "lyrics-v2.md",
+ "for_sketch": "lyrics-v5.md",
  "quotes": {
   "lyrics-v2.md": {
    "ok": true,
@@ -59,6 +117,13 @@
    "refs": 10,
    "hash": "43df7c618fc4",
    "at": "2026-12-18 15:33 KST"
+  },
+  "lyrics-v5.md": {
+   "ok": true,
+   "bad": [],
+   "refs": 7,
+   "hash": "8970f7802bdc",
+   "at": "2026-12-18 23:19 KST"
   }
  },
  "styles": [
@@ -68,9 +133,16 @@
   "W 모던 워십 발라드"
  ],
  "sketches": [
-  "suno-songs-v1.json"
+  "suno-songs-v1.json",
+  "suno-songs-v2.json"
  ],
  "pick": null,
  "master": null,
- "title_check": "2026-12-18 웹 검색: 「아직 날 놓지 않으셨나요」 같은 제목 곡 못 찾음(멜론·유튜브 직접 확인은 공개 전에)"
+ "title_check": "2026-12-18 웹 검색: 「내가 널 잊을 줄 알았니」 같은 제목 곡 못 찾음(멜론·유튜브 직접 확인은 공개 전에)",
+ "first_round_liked": {
+  "clip": "2W-2",
+  "id": "6e8b8cb1-efca-40b3-b719-37ab5168a553",
+  "said": "관리자: 2W-2 제일 마음에 들어 · 모던 워십 좋고 2W-2가 특히 도입부 전반부 부분을 아내가 많이 마음에 들어하더라",
+  "lyrics": "v2 가사는 버림 → v5"
+ }
 }

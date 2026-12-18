@@ -8,7 +8,7 @@
   <identification>
     <creator type="composer">작사 한눈에 보는 성경 이야기 · 곡 Suno(AI)</creator>
     <encoding>
-      <encoding-date>2026-12-17</encoding-date>
+      <encoding-date>2026-12-18</encoding-date>
       <software>music21 v.8.3.0</software>
     </encoding>
   </identification>
@@ -19,12 +19,12 @@
     </scaling>
   </defaults>
   <part-list>
-    <score-part id="P8894dde9086e3afea6e8ee381b8f5cc9">
+    <score-part id="P6ed9898ba28395ad4dd0ffc019b3aa14">
       <part-name />
     </score-part>
   </part-list>
   <!--=========================== Part 1 ===========================-->
-  <part id="P8894dde9086e3afea6e8ee381b8f5cc9">
+  <part id="P6ed9898ba28395ad4dd0ffc019b3aa14">
     <!--========================= Measure 1 ==========================-->
     <measure number="1">
       <attributes>

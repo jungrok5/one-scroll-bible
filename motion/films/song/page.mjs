@@ -207,7 +207,7 @@ ${mrs.length ? `<section>
 <section class="use">
   <h2>이용 안내</h2>
   <p>${esc(licence)}</p>
-  <p>AI로 만든 노래와 악보입니다. 곡은 AI(Suno)로 만들었고, 악보는 원곡 소리를 듣고 자동으로 받아 적었습니다.</p>
+  <p>AI로 만든 노래와 악보입니다. 곡은 AI(Suno)로 만들었고, 악보는 원곡 소리를 듣고 자동으로 받아 적었습니다.${SH.warn ? ' ' + esc(SH.warn) : ''}</p>
   ${SH.credit ? `<p class="sub">${esc(SH.credit.replace(' · 채보 초안', ' · 악보 자동 채보'))}</p>` : ''}
 </section>
 </main>

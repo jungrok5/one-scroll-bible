@@ -48,6 +48,14 @@
     "1"
    ],
    "note": "v4 검토 권장안 셋(브리지 · 프리1 · 프리2) — 관리자 「네 권장안대로 반영하자」"
+  },
+  {
+   "round": "v6",
+   "file": "lyrics-v6.md",
+   "ids": [
+    "1"
+   ],
+   "note": "아내 「가사가 너무 길다(느낌)」 → 프리2=프리1 · 브리지 2줄(십자가 줄은 남김) · 곡 210초 — 관리자 「1 2 3 하면 될 듯」"
   }
  ],
  "reviews": [
@@ -109,7 +117,7 @@
    }
   }
  ],
- "for_sketch": "lyrics-v5.md",
+ "for_sketch": "lyrics-v6.md",
  "quotes": {
   "lyrics-v2.md": {
    "ok": true,
@@ -124,6 +132,13 @@
    "refs": 7,
    "hash": "8970f7802bdc",
    "at": "2026-12-18 23:19 KST"
+  },
+  "lyrics-v6.md": {
+   "ok": true,
+   "bad": [],
+   "refs": 5,
+   "hash": "b49d8b58cc6c",
+   "at": "2026-12-18 23:38 KST"
   }
  },
  "styles": [
@@ -134,7 +149,8 @@
  ],
  "sketches": [
   "suno-songs-v1.json",
-  "suno-songs-v2.json"
+  "suno-songs-v2.json",
+  "suno-songs-v3.json"
  ],
  "pick": null,
  "master": null,

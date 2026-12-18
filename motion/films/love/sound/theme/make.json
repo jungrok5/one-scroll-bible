@@ -156,14 +156,19 @@
   "W 모던 워십 발라드",
   "A2 어쿠스틱 워십(5V-1 커버)",
   "S 피아노·현악 시네마틱(5V-1 커버)",
-  "K 한국 발라드(5V-1 커버)"
+  "K 한국 발라드(5V-1 커버)",
+  "I 인디 팝 발라드",
+  "R R&B 소울 발라드",
+  "F 어쿠스틱 포크 팝",
+  "C 모던 시네마틱 팝"
  ],
  "sketches": [
   "suno-songs-v1.json",
   "suno-songs-v2.json",
   "suno-songs-v3.json",
   "suno-songs-v4.json",
-  "suno-songs-v5.json"
+  "suno-songs-v5.json",
+  "suno-songs-v6.json"
  ],
  "pick": null,
  "master": null,

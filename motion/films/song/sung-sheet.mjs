@@ -30,7 +30,7 @@ const vids = [
   { key: `sung-${code}-guitar`, ver: `${code}-guitar`, file: `${C.S.work}-${code}-guitar-vfull-1440.mp4`, kind: 'vfull', guitar: true, thumb: CP.thumbs?.guitar_vfull },
   { key: `sung-${code}-guitar-h`, ver: `${code}-guitar`, file: `${C.S.work}-${code}-guitar-1440.mp4`, kind: 'h', guitar: true, thumb: CP.thumbs?.guitar_h },
 ].filter(v => existsSync(C.path(`versions/${v.ver}/version.json`)));
-const links = self => CP.links.map(([k, label]) => k === 'hub' ? `${label}: https://youtu.be/${CP.hub}` : (k !== self && idOf(k) ? `${label}: https://youtu.be/${idOf(k)}` : null)).filter(Boolean);
+const links = self => CP.links.map(([k, label]) => k === 'hub' ? `${label}: https://youtu.be/${CP.hub}` : (k !== self && idOf(k) ? `${label}: https://youtu.be/${idOf(k)}` : null)).concat(CP.playlist ? [`${CP.playlist[1]}: https://www.youtube.com/playlist?list=${CP.playlist[0]}`] : []).filter(Boolean);
 const out = { _about: `「${C.S.title}」 ${code} 부르는 판 — 국제 채널 올리기 표. sung-sheet.mjs가 만든다(손대지 말 것, copy.json을 고친다)` };
 for (const v of vids) {
   const title = CP.titles[v.key.replace(`sung-${code}`, 'main').replace('main-', '')] || CP.titles.main;

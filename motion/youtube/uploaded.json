@@ -1081,6 +1081,10 @@
    "id": "Il9eo92zvBM",
    "at": "2026-11-16",
    "note": "관리자 \"홈 화면 추천 영상 칸 만들어줘\" — 홈 탭이 꺼져 있어 켜고, 재방문 구독자 대상 추천 동영상 섹션을 트레일러 아래 두 번째로 추가 = 「그리스도」 가로판. 새 시리즈 영상마다 바꾼다(intl-layout.mjs가 알려 줌)."
+  },
+  "playlists_songs": {
+   "en": "PLV6FjidKe2IU",
+   "_note": "Theme Songs — Bible in One Scroll (public, 2026-12-18, 관리자 「응 새로 만들어서 넣어줘」) — 영어로 부르는 노래들. 영화 목록(playlists.en)과 따로"
   }
  },
  "silence400": {
@@ -2153,7 +2157,8 @@
     "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)",
     "hub": "VsErViajopM",
     "comment": "2026-12-18 KST 채널 댓글(고정 안 됨 — 국제 채널 「고급 기능」 휴대전화 인증이 있어야 고정 가능, 관리자 몫) — youtube.json comment (API)",
-    "related": "못 함 — 「일회성 인증 필요」(Shorts 관련 동영상도 고급 기능). 인증 뒤 studio-related.js __osbRelated('en','ldiMelox_-Y','What Did Jesus Talk About Most? The Kingdom of God')"
+    "related": "못 함 — 「일회성 인증 필요」(Shorts 관련 동영상도 고급 기능). 인증 뒤 studio-related.js __osbRelated('en','ldiMelox_-Y','What Did Jesus Talk About Most? The Kingdom of God')",
+    "playlist": "PLV6FjidKe2IU"
    },
    {
     "key": "sung-en-h",
@@ -2208,7 +2213,8 @@
       "구독"
      ],
      "how": "스튜디오 최종 화면 3:06:18–3:26:18, 아래 줄(끝 화면 제목 가림 피함)"
-    }
+    },
+    "playlist": "PLV6FjidKe2IU"
    },
    {
     "key": "sung-en-guitar",
@@ -2255,7 +2261,8 @@
     "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)",
     "hub": "VsErViajopM",
     "comment": "2026-12-18 KST 채널 댓글(고정 안 됨 — 국제 채널 「고급 기능」 휴대전화 인증이 있어야 고정 가능, 관리자 몫) — youtube.json comment (API)",
-    "related": "못 함 — 위와 같음(EmdQvJfMezI)"
+    "related": "못 함 — 위와 같음(EmdQvJfMezI)",
+    "playlist": "PLV6FjidKe2IU"
    },
    {
     "key": "sung-en-guitar-h",
@@ -2310,7 +2317,8 @@
       "구독"
      ],
      "how": "스튜디오 최종 화면 2:57:07–3:17:07, 아래 줄. 「동영상에서 가져오기」는 새 영상이 검색에 안 잡혀 손으로"
-    }
+    },
+    "playlist": "PLV6FjidKe2IU"
    }
   ],
   "theme_playlist": {

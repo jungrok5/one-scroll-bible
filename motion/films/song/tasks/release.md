@@ -19,6 +19,7 @@
 2. 발매일 `release.date`: 금요일(세계 공통 신곡 요일). 올리고 2주 뒤쯤으로 잡아야 스포티파이 편집자 추천 신청 여유가 있다. 일요일 금지.
 3. 작사·작곡가 이름 `release.songwriter`: 가게가 실명을 요구하는 경우가 많다. 개인정보라 관리자가 정해 직접 입력한다.
 4. 같이 낼 다른 판(기타 버전 등)이 있으면 `release.tracks`에 적는다: `[{label:""},{version:"guitar",label:"기타 버전",how:"…"}]` — 곡 수 제한이 없으니 유튜브에 올린 판은 함께 낸다(관리자 2026-12-17 「곡수 제한없으면 기타 버전도 올리자」). 한 발매로 묶는다(튠코어 Album, 가게에서는 싱글). 다른 판 음원은 versions/<판>/version.json audio = 유튜브에 올린 그 판 그대로.
+4. 장르 `release.genre`: 튠코어는 **주 장르 + 보조 장르** 둘을 고른다(모든 가게에 공통인 목록만). 권하는 값 = 주 **Christian/Gospel**(사람들이 CCM을 찾는 칸), 보조 **Pop**(소리는 시네마틱 팝). 「Inspirational」을 고르면 애플·아마존이 Christian/Gospel로 바꿀 수 있다고 튠코어가 밝힌다. 곡 언어(한국어 / 영어판은 English)도 함께 고른다. 관리자가 정하면 적는다.
 4. `node motion/films/song/release.mjs <film>[:<곡>]` → `motion/out/release/<slug>/`
    - `<slug>-master.wav`: Suno 정식 다운로드 원곡을 44.1kHz·16비트로
    - 표지, 가사(`<slug>-lyrics.txt`), `release.md`(칸마다 넣을 것)

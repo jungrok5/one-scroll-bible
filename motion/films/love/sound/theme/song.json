@@ -1,0 +1,15 @@
+{
+ "_about": "주제곡 한 곡의 정보 — motion/films/song/ 공정이 읽는다 (node motion/films/song/song.mjs status love)",
+ "title": null,
+ "film_title": "끝까지 놓지 않으신 사랑",
+ "clip": null,
+ "audio": null,
+ "duration": null,
+ "work": "love-song",
+ "loop_minutes": 60,
+ "approvals": {},
+ "authorship": {
+  "lyrics": "관리자가 주제와 마음을 직접 말함(2026-12-18 「계속 죄짓고 하나님 은혜 까먹고 놓치고 해도 끊임없는 하나님의 사랑 … 어릴 때 하나님이 나를 키우셨고 지키셨고 사랑하는 아들 딸 하시고」) — 노래를 먼저, 영상은 그 뒤(뮤직비디오 = 영상 장면). 가사: AI 초안 → 관리자가 고름·다듬음; 초안 lyrics-v*.md 보관",
+  "music": "Suno v6.1 Pro (CRAFT 6-2)"
+ }
+}

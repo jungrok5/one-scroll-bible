@@ -470,7 +470,7 @@ const G = {
     const cl = Object.entries(c.up?.clips || {}).filter(([, x]) => x?.id); if (!cl.length) return fail('형식 long: 장면 쇼츠가 아직 없다 — 쇼츠를 올린 날 인스타·스레드에도(uploaded.json clips.<id>.instagram·threads)');
     const miss = cl.filter(([, x]) => !(x.instagram && x.threads)).map(([k]) => k); return miss.length ? fail(`형식 long: 인스타·스레드 기록 없는 장면 쇼츠 ${miss.length}개: ${miss.slice(0, 6).join(' ')}`) : pass(); },
   after: c => { const u = c.up || {}, why = []; if (!u.h?.pinned_comment || (!skipV(c) && !u.v?.pinned_comment)) why.push('고정 댓글 id 없음');
-    if (!/end screen|최종 화면/i.test(JSON.stringify(u.h || {}))) why.push('가로판 최종 화면 기록 없음'); if (!isPortraitLong(c) && !skipV(c) && !/related/i.test(JSON.stringify(u.v || {}))) why.push('쇼츠 관련 동영상 기록 없음');   // a portrait cut over 3 min is a long video (「kingdom」 20 min), no related video
+    if (!/end.?screen|최종 화면/i.test(JSON.stringify(u.h || {}))) why.push('가로판 최종 화면 기록 없음'); if (!isPortraitLong(c) && !skipV(c) && !/related/i.test(JSON.stringify(u.v || {}))) why.push('쇼츠 관련 동영상 기록 없음');   // a portrait cut over 3 min is a long video (「kingdom」 20 min), no related video
     // automatic captions off on every video of the film, twice — YouTube grows a new automatic track after publishing
     // (2026-11-16 「그리스도」: removed at upload, back on the landscape cut the same afternoon; rule asr-off-all)
     { const ids = [u.h?.id, u.v?.id, ...Object.values(u.clips || {}).map(x => x?.id)].filter(Boolean), A = u.asr_off || {};
@@ -516,12 +516,15 @@ const G = {
   // 12. the international cut public (maintainer OK) with its related video / end screen
   intlpub: c => { const g = intlRec(c), why = []; if (!g?.h?.id) return fail('국제판이 아직 없다');
     for (const k of skipV(c) ? ['h'] : ['h', 'v']) if (g[k]?.privacy !== 'public') why.push(`국제판 ${k} privacy ${g[k]?.privacy} — 관리자 OK 뒤 yt-api privacy public`);
-    if (!g.related_video && !skipV(c)) why.push('국제판 쇼츠 관련 동영상 기록 없음'); if (!/end screen|최종 화면/i.test(JSON.stringify(g))) why.push('국제판 가로 최종 화면 기록 없음');
+    if (!g.related_video && !skipV(c)) why.push('국제판 쇼츠 관련 동영상 기록 없음'); if (!/end.?screen|최종 화면/i.test(JSON.stringify(g))) why.push('국제판 가로 최종 화면 기록 없음');
     return why.length ? { ok: false, why } : pass(); },
   // 13. the site /film page (README 6절): publish.py → film/<slug>/ + films.json line
   site: c => { const F = J(join(ROOT, 'film/films.json')) || [], slug = c.review.site_slug, why = [];
     if (!slug) return fail(`review.json site_slug(사이트 주소 /film/<slug>/) 없음`);
-    if (!F.some(x => x.id === slug)) why.push(`film/films.json에 ${slug} 줄 없음`); if (!existsSync(join(ROOT, 'film', slug, 'index.html'))) why.push(`film/${slug}/index.html 없음 — py motion/films/publish.py ${c.film} ${slug}`);
+    if (!F.some(x => x.id === slug)) why.push(`film/films.json에 ${slug} 줄 없음`); if (!existsSync(join(ROOT, 'film', slug, 'index.html'))) why.push(`film/${slug}/index.html 없음 — node motion/films/site-yt.mjs ${c.film}`);
+    // nothing of this film left uncommitted (「kingdom」 2026-12-18: 원고 8회차·효과음 4개·썸네일 후보가 지난 세션부터 커밋 밖에 있었다); gitignored files don't count
+    try { const left = execFileSync('git', ['status', '--porcelain', '--', `motion/films/${c.film}`, `film/${slug}`], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
+      if (left.length) why.push(`커밋 안 된 파일 ${left.length}개 — 기록이면 커밋, 임시면 지운다: ${left.slice(0, 6).map(l => l.slice(3)).join(', ')}${left.length > 6 ? ' …' : ''}`); } catch {}
     return why.length ? { ok: false, why } : pass(); },
 };
 

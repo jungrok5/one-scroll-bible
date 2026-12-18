@@ -128,6 +128,8 @@ language PR (now removed: build-pages no longer has its own LANGS array).
 3. **Deploy**: push the work branch → checkout `main` → `git merge --ff-only <branch>` →
    `git push origin main` → **Vercel auto-deploys** (it runs build-pages.mjs and serves the freshly
    generated pages — live output is identical whether or not the pages were committed).
+   Other sessions push `main` too, so use **`node tools/deploy-main.mjs`** (preview), then `--yes` after the OK: it fetches and
+   merges `origin/main` into the branch first (stops on a conflict), pushes the branch and fast-forwards `main`.
 
 ## Git rules
 - Work branch: **`claude/bible-timeline-mobile-site-cb8u6x`** (work & push here).

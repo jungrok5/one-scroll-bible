@@ -61,8 +61,15 @@
    "at": "2026-12-18 15:33 KST"
   }
  },
- "styles": [],
- "sketches": [],
+ "styles": [
+  "A",
+  "C",
+  "L 6/8 자장가 발라드",
+  "W 모던 워십 발라드"
+ ],
+ "sketches": [
+  "suno-songs-v1.json"
+ ],
  "pick": null,
  "master": null,
  "title_check": "2026-12-18 웹 검색: 「아직 날 놓지 않으셨나요」 같은 제목 곡 못 찾음(멜론·유튜브 직접 확인은 공개 전에)"

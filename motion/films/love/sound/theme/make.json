@@ -125,7 +125,7 @@
    }
   }
  ],
- "for_sketch": "lyrics-v7.md",
+ "for_sketch": "lyrics-v5.md",
  "quotes": {
   "lyrics-v2.md": {
    "ok": true,
@@ -153,13 +153,17 @@
   "A",
   "C",
   "L 6/8 자장가 발라드",
-  "W 모던 워십 발라드"
+  "W 모던 워십 발라드",
+  "A2 어쿠스틱 워십(5V-1 커버)",
+  "S 피아노·현악 시네마틱(5V-1 커버)",
+  "K 한국 발라드(5V-1 커버)"
  ],
  "sketches": [
   "suno-songs-v1.json",
   "suno-songs-v2.json",
   "suno-songs-v3.json",
-  "suno-songs-v4.json"
+  "suno-songs-v4.json",
+  "suno-songs-v5.json"
  ],
  "pick": null,
  "master": null,
@@ -169,5 +173,13 @@
   "id": "6e8b8cb1-efca-40b3-b719-37ab5168a553",
   "said": "관리자: 2W-2 제일 마음에 들어 · 모던 워십 좋고 2W-2가 특히 도입부 전반부 부분을 아내가 많이 마음에 들어하더라",
   "lyrics": "v2 가사는 버림 → v5"
+ },
+ "favorite": {
+  "clip": "5V-1",
+  "id": "436a2043-61f4-44d2-83ca-8ab537e702c8",
+  "by": "아내(관리자 전달)",
+  "said": "5V-1이 좋다 · 5V-2는 도입부가 다르다 · 나중에 템포만 올리면 될 듯",
+  "at": "2026-12-19",
+  "note": "5W-2를 「가장 좋아한 곡」으로 적었던 것(#5)은 잘못 — 두 분 처음부터 2W-2 계열. 가사는 v5 원래대로(v6·v7은 쓰지 않음). 다른 풍 5차(8A·8S·8K)와 비교 후 pick."
  }
 }

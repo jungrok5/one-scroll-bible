@@ -1,0 +1,145 @@
+{
+ "_about": "「love」 시안 5차 — 아내가 고른 5V-1(2W-2를 가사 v5로 커버)을 다른 풍 세 가지로 커버. 가사 v5 그대로(아내가 빼자던 곳 살림). 빠르기는 커버로 안 바뀐다(tasks/guitar.md) — 6곡 모두 68 bpm 그대로, 고른 곡을 받은 뒤 tempo.mjs로 72.",
+ "at": "2026-12-19 00:45 KST",
+ "service": "Suno Pro",
+ "model": "v6.1",
+ "approval": "관리자: 다른 풍으로도 몇 가지 더 만들어 줘, 템포 72 정도로 (#7)",
+ "source": {
+  "label": "5V-1",
+  "id": "436a2043-61f4-44d2-83ca-8ab537e702c8"
+ },
+ "calls": [
+  {
+   "idempotency_key": "love-v5-cover-5V1-acoustic-20261219",
+   "kind": "cover of 5V-1 (436a2043, audio_influence 0.7)",
+   "lyrics": "lyrics-v5.md (Suno 입력만 「니가」 · 구간 머리 [Intro – solo piano, short] · [Bridge – soft, voice and few instruments] · [Final Chorus – fullest, key up, loudest part of the song] · [Outro – soft])",
+   "title": "내가 널 잊을 줄 알았니",
+   "style": "acoustic worship ballad, tender warm sincere male vocal, intimate close-mic, solo piano intro, fingerpicked acoustic guitar and soft piano, warm cello, brushed percussion enters at the second chorus, fuller final chorus with strings, singable congregational melody, 72 bpm, hopeful",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop, electric guitar",
+   "clips": [
+    {
+     "label": "8A-1",
+     "id": "890b88cb-2093-49ad-8898-a25e5cd37b91",
+     "url": "https://suno.com/song/890b88cb-2093-49ad-8898-a25e5cd37b91",
+     "sec": 263.2,
+     "heard": {
+      "bpm": 68.1,
+      "intro": "피아노만 · 노래 0:13",
+      "instruments": "피아노 · 어쿠스틱 기타(처음부터) · 첼로 · 현 · 타악",
+      "bridge_quieter": true,
+      "final_loudest": true,
+      "key_up": "3:21",
+      "ending": "자연스러움",
+      "unclear": "없음"
+     }
+    },
+    {
+     "label": "8A-2",
+     "id": "a09c3d50-913d-45a0-84bd-4e58b654dea1",
+     "url": "https://suno.com/song/a09c3d50-913d-45a0-84bd-4e58b654dea1",
+     "sec": 262.5,
+     "heard": {
+      "bpm": 68.1,
+      "intro": "피아노만 · 노래 0:14",
+      "instruments": "피아노 · 현 · 드럼",
+      "bridge_quieter": true,
+      "final_loudest": true,
+      "key_up": true,
+      "ending": "자연스러움",
+      "unclear": "없음"
+     }
+    }
+   ]
+  },
+  {
+   "idempotency_key": "love-v5-cover-5V1-strings-20261219",
+   "kind": "cover of 5V-1 (436a2043, audio_influence 0.7)",
+   "lyrics": "lyrics-v5.md (Suno 입력만 「니가」 · 구간 머리 [Intro – solo piano, short] · [Bridge – soft, voice and few instruments] · [Final Chorus – fullest, key up, loudest part of the song] · [Outro – soft])",
+   "title": "내가 널 잊을 줄 알았니",
+   "style": "cinematic piano and string orchestra ballad, tender warm sincere male vocal, solo piano intro, cello and violins swell from the first chorus, no drums until the final chorus, soaring final chorus with full strings and soft timpani, reverent, singable melody, 72 bpm, hopeful",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop, electric guitar",
+   "clips": [
+    {
+     "label": "8S-1",
+     "id": "74e526c9-33d8-477e-897e-8215b4ea4508",
+     "url": "https://suno.com/song/74e526c9-33d8-477e-897e-8215b4ea4508",
+     "sec": 273.2,
+     "heard": {
+      "bpm": 68,
+      "intro": "피아노만 · 노래 0:19(도입이 6초 김)",
+      "instruments": "피아노 · 현 · 옅은 타악",
+      "bridge_quieter": false,
+      "final_loudest": true,
+      "key_up": true,
+      "ending": "피아노 페이드",
+      "unclear": "없음",
+      "note": "브리지가 작아지지 않고 커짐"
+     }
+    },
+    {
+     "label": "8S-2",
+     "id": "6cb8664b-aa25-4a62-9b89-93e36036ae82",
+     "url": "https://suno.com/song/6cb8664b-aa25-4a62-9b89-93e36036ae82",
+     "sec": 268,
+     "heard": {
+      "bpm": 68.1,
+      "intro": "피아노만 · 노래 0:17",
+      "instruments": "피아노 · 현 · 타악",
+      "bridge_quieter": true,
+      "final_loudest": true,
+      "key_up": true,
+      "ending": "피아노 페이드",
+      "unclear": "마지막 줄 끝이 짧게 끊겼을 수 있음 — 귀로 확인"
+     }
+    }
+   ]
+  },
+  {
+   "idempotency_key": "love-v5-cover-5V1-kballad-20261219",
+   "kind": "cover of 5V-1 (436a2043, audio_influence 0.7)",
+   "lyrics": "lyrics-v5.md (Suno 입력만 「니가」 · 구간 머리 [Intro – solo piano, short] · [Bridge – soft, voice and few instruments] · [Final Chorus – fullest, key up, loudest part of the song] · [Outro – soft])",
+   "title": "내가 널 잊을 줄 알았니",
+   "style": "Korean ballad, emotional tender warm male vocal, solo piano intro, piano-led with string section, soft drums enter at the second chorus, powerful final chorus with key change, heartfelt, singable melody, 72 bpm",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop, rap",
+   "clips": [
+    {
+     "label": "8K-1",
+     "id": "5eb8ac57-8054-479a-b658-26967b2ba953",
+     "url": "https://suno.com/song/5eb8ac57-8054-479a-b658-26967b2ba953",
+     "sec": 262.1,
+     "heard": {
+      "bpm": 67.9,
+      "intro": "피아노만 · 노래 0:17",
+      "instruments": "피아노 중심 · 옅은 현 · 가벼운 타악",
+      "bridge_quieter": true,
+      "final_loudest": true,
+      "key_up": false,
+      "ending": "자연스러운 페이드",
+      "unclear": "0:53 한 구절 조금 눌림"
+     }
+    },
+    {
+     "label": "8K-2",
+     "id": "b27a69b3-0600-418b-ac60-520c1742a0ed",
+     "url": "https://suno.com/song/b27a69b3-0600-418b-ac60-520c1742a0ed",
+     "sec": 264.4,
+     "heard": {
+      "bpm": 67.7,
+      "intro": "피아노만 · 노래 0:13",
+      "instruments": "피아노 · 어쿠스틱 기타 · 옅은 현",
+      "bridge_quieter": true,
+      "final_loudest": true,
+      "key_up": false,
+      "ending": "자연스러운 페이드",
+      "unclear": "「내가 널 잊을 줄 알았니」 되풀이에서 꾸밈음으로 뭉개짐(0:57 · 2:15 · 3:22)"
+     }
+    }
+   ]
+  }
+ ],
+ "findings": [
+  "커버 6곡 모두 68 bpm — style의 72 bpm은 무시됨(tasks/guitar.md 「커버로는 빠르기를 못 바꾼다」 다시 확인). 빠르기는 받은 뒤 tempo.mjs.",
+  "세 풍 모두 2W-2/5V-1의 피아노 도입을 살림(노래 0:13–0:19)."
+ ],
+ "downloaded": false
+}

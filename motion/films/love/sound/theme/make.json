@@ -56,6 +56,14 @@
     "1"
    ],
    "note": "아내 「가사가 너무 길다(느낌)」 → 프리2=프리1 · 브리지 2줄(십자가 줄은 남김) · 곡 210초 — 관리자 「1 2 3 하면 될 듯」"
+  },
+  {
+   "round": "v7",
+   "file": "lyrics-v7.md",
+   "ids": [
+    "1"
+   ],
+   "note": "5W-2 소리 그대로 · 아내 #5 표시한 곳 빼고 십자가 한 줄(B) — 관리자 「B로 하자」"
   }
  ],
  "reviews": [
@@ -117,7 +125,7 @@
    }
   }
  ],
- "for_sketch": "lyrics-v6.md",
+ "for_sketch": "lyrics-v7.md",
  "quotes": {
   "lyrics-v2.md": {
    "ok": true,
@@ -150,7 +158,8 @@
  "sketches": [
   "suno-songs-v1.json",
   "suno-songs-v2.json",
-  "suno-songs-v3.json"
+  "suno-songs-v3.json",
+  "suno-songs-v4.json"
  ],
  "pick": null,
  "master": null,

@@ -17,11 +17,53 @@
    "note": "훅은 관리자가 고른 「아직 날 놓지 않으셨나요」 하나 — 안마다 마음의 결을 바꿈(1 기억 · 2 오늘)"
   }
  ],
- "reviews": [],
- "for_sketch": null,
- "quotes": {},
+ "reviews": [
+  {
+   "round": "v1",
+   "file": "lyrics-v1.md",
+   "applied_in": "lyrics-v2.md",
+   "at": "2026-12-18",
+   "theology": {
+    "blocker": 0,
+    "major": {
+     "1": 2,
+     "2": 2
+    },
+    "open": 0,
+    "recheck": "v2 재검수 BLOCKER 0 · MAJOR 0(두 안)",
+    "strongest": "1 (v1) → v2에서 둘 다 단단"
+   },
+   "lyricist": {
+    "scores": {
+     "1": 6.5,
+     "2": 8
+    },
+    "strongest": "2",
+    "combo": "2안 + 1안의 「몇 번을 놓았는데요 → 한 번도 놓지 않으셨네요」"
+   },
+   "listener": {
+    "pick": "2",
+    "remembered": "문 앞에 불 켜 두셨나요 · 아침 알람만 또 울려요",
+    "verdict": {
+     "1": "모르겠다",
+     "2": "다시 듣겠다"
+    }
+   }
+  }
+ ],
+ "for_sketch": "lyrics-v2.md",
+ "quotes": {
+  "lyrics-v2.md": {
+   "ok": true,
+   "bad": [],
+   "refs": 10,
+   "hash": "43df7c618fc4",
+   "at": "2026-12-18 15:33 KST"
+  }
+ },
  "styles": [],
  "sketches": [],
  "pick": null,
- "master": null
+ "master": null,
+ "title_check": "2026-12-18 웹 검색: 「아직 날 놓지 않으셨나요」 같은 제목 곡 못 찾음(멜론·유튜브 직접 확인은 공개 전에)"
 }

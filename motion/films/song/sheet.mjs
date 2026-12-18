@@ -1,6 +1,8 @@
 // 올릴 글 — 제목·설명·태그·고정 댓글·인스타·스레드 글을 영상마다, 서로 촘촘히 가리키게 (관리자 2026-12-10 「숏츠에는 노래 전체 듣기 링크,
 // 주제곡에는 1시간 반복 듣기 링크 — 서로서로 촘촘하게 가리키도록, 1시간 반복 듣기가 제일 좋아」 · 「첫 댓글이나 설명 같은 거 활용해줘 영상처럼」)
 //   node motion/films/song/sheet.mjs <film>                → theme/youtube.json · comments.json · social.json (한국어 + 검수 통과한 언어의 localizations)
+//   node motion/films/song/sheet.mjs <film> comment-api [키…] [--dry] → 채널의 고정 댓글 글만 comments.json 것으로 고침(comments.update 50단위 — 고정은 그대로)
+//        (2026-12-18 「🎼 악보·MR」 줄 — 브라우저 수정은 메뉴 실제 클릭이 필요해 느리다)
 //   node motion/films/song/sheet.mjs <film> api [키…] [--dry] [--thumbs] → 올린 영상의 제목·설명·태그·localizations를 유튜브에 (한국어 채널, 50단위/편)
 //        --thumbs: 가로 영상(single·loop60)의 썸네일도 다시 올린다(thumbs/ 를 다시 만든 뒤 — 제목을 바꿨을 때)
 // 가리키는 길 (모든 길은 1시간 반복으로 모인다):
@@ -40,20 +42,25 @@ const shorts = Object.keys(E.shorts || {});
 const HUB = hubOf(C.film, S.film_title);
 const hub = code => code === 'ko' && HUB.id ? [`${HUB.ko}: ${yt(HUB.id)}`] : [];   // 다른 언어: 그 언어 14분 영상은 국제 채널 — 번역 공정과 함께
 const hubC = code => code === 'ko' && HUB.id ? `${HUB.ko} 👉 ${yt(HUB.id)}\n` : '';
+// 노래 페이지(악보·MR, /songs/<slug>/)가 공개되면 가로 영상(원곡·1시간·기타)의 설명·고정 댓글에 한 줄(관리자 2026-12-18 「응 넣어줘」).
+// 한국어만(페이지가 한국어). 쇼츠(조각·세로 전곡)는 설명·댓글 링크가 안 눌려서 넣지 않는다.
+const SCORE = S.page?.status === 'public' && S.page?.published ? `https://one-scroll-bible.com/songs/${S.page.slug}/?utm_source=youtube&utm_medium=video&utm_campaign=song_${film}` : '';
+const sc = code => code === 'ko' && SCORE ? [`🎼 악보·MR 받기: ${SCORE}`] : [];
+const scC = code => code === 'ko' && SCORE ? `\n🎼 악보·MR 받기 👉 ${SCORE}` : '';
 const gtr = code => code === 'ko' && C.up.find(u => u.key === 'guitar')?.status === 'public' ? yt(id('guitar')) : '';
 
 function text(code, key) {
   const P = I(code), t = P.text, single = yt(id('single')), loop = yt(id('loop60')), pl = PL ? `🎵 ${PLAY[code] || ''}${PLAY[code] ? ': ' : ''}${PL}` : '';
   const read = `${t.read_head}\n${t.read_refs}\n${t.read_link}: ${bible(code)}`;
-  if (key === 'single') return { title: t.title_single, description: [...hub(code), `🔁 ${t.loop}: ${loop}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), pl, '', t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code) };
-  if (key === 'loop60') return { title: t.title_loop, description: [...hub(code), `▶ ${gtr(code) ? '원곡 듣기' : t.full}: ${single}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), pl, '', t.loop_intro, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #1시간반복') };
+  if (key === 'single') return { title: t.title_single, description: [...hub(code), `🔁 ${t.loop}: ${loop}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), pl, ...sc(code), '', t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code) };
+  if (key === 'loop60') return { title: t.title_loop, description: [...hub(code), `▶ ${gtr(code) ? '원곡 듣기' : t.full}: ${single}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), pl, ...sc(code), '', t.loop_intro, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #1시간반복') };
   if (key === 'guitar') {   // 기타 버전(가로, 관리자 2026-12-16·17). 다른 언어(2026-12-18 「한국버전에는 언어 자막 넣어주고」): 번역·원어민 검수한 text.guitar·guitar_intro·title_full로
     // 제목 = 「곡 (기타 버전) | title_full의 | 뒤」 — title_single에 (기타 버전)을 끼우면 14개 언어가 100자를 넘는다(검수 2026-12-18)
     if (code !== 'ko' && !(t.guitar && t.guitar_intro && t.title_full)) return null;
     const par = /^(zh|ja)/.test(code) ? ['（', '）'] : [' (', ')'];
     const title = code === 'ko' ? t.title_single.replace(t.song, `${t.song} (기타 버전)`) : `${t.song}${par[0]}${t.guitar}${par[1]} | ${t.title_full.split(/\s?[|｜]\s?/).slice(1).join(' | ')}`;
     if ([...title].length > 100) { console.warn(`⚠ ${code} guitar 제목 ${[...title].length}자 > 100 — 뺀다: ${title}`); return null; }
-    return { title, description: [...hub(code), `▶ ${code === 'ko' ? '원곡 듣기' : t.full}: ${single}`, `🔁 ${t.loop}: ${loop}`, pl, '',
+    return { title, description: [...hub(code), `▶ ${code === 'ko' ? '원곡 듣기' : t.full}: ${single}`, `🔁 ${t.loop}: ${loop}`, pl, ...sc(code), '',
       t.guitar_intro || `기타 한 대와 목소리로 다시 부른 「${t.song}」입니다.`, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #기타버전') };
   }
   if (key === 'vfull') {   // 세로 전곡(3분 안) = 유튜브 쇼츠 하나(관리자 2026-12-17 「싹 다 그렇게 해」) — 눌리는 길은 관련 동영상 하나, 그것은 허브(본편). 한국어만.
@@ -70,9 +77,9 @@ function text(code, key) {
 }
 function comment(code, key) {
   const t = I(code).text, single = yt(id('single')), loop = yt(id('loop60'));
-  if (key === 'single') return `${hubC(code)}🔁 ${t.loop} 👉 ${loop}${gtr(code) ? `\n🎸 기타 버전 👉 ${gtr(code)}` : ''}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
-  if (key === 'guitar') return `${hubC(code)}▶ 원곡 듣기 👉 ${single}\n🔁 ${t.loop} 👉 ${loop}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
-  if (key === 'loop60') return `${hubC(code)}▶ ${gtr(code) ? '원곡 듣기' : t.full} 👉 ${single}${gtr(code) ? `\n🎸 기타 버전 👉 ${gtr(code)}` : ''}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}`;
+  if (key === 'single') return `${hubC(code)}🔁 ${t.loop} 👉 ${loop}${gtr(code) ? `\n🎸 기타 버전 👉 ${gtr(code)}` : ''}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}${scC(code)}`;
+  if (key === 'guitar') return `${hubC(code)}▶ 원곡 듣기 👉 ${single}\n🔁 ${t.loop} 👉 ${loop}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}${scC(code)}`;
+  if (key === 'loop60') return `${hubC(code)}▶ ${gtr(code) ? '원곡 듣기' : t.full} 👉 ${single}${gtr(code) ? `\n🎸 기타 버전 👉 ${gtr(code)}` : ''}${PL ? `\n🎵 ${PLAY[code] || ''} 👉 ${PL}` : ''}${scC(code)}`;
   if (key === 'vfull') return `${hubC(code)}▶ 가로 영상(가사) 👉 ${single}${gtr(code) ? `\n🎸 기타 버전 👉 ${gtr(code)}` : ''}\n🔁 ${t.loop} 👉 ${loop}`;
   return `🎧 ${t.full} 👉 ${single}\n🔁 ${t.loop} 👉 ${loop}`;
 }
@@ -122,6 +129,20 @@ if (!cmd) {
     instagram: keep(ig, old.instagram), threads: keep(th, old.threads) });
   console.log(`youtube.json · comments.json · social.json — 영상 ${KEYS.length}개, 언어 ${ok.length}개 (${ok.join(' ')})`);
   for (const n of shorts) console.log(`  쇼츠 ${n}: ${at[n] || '(시각 없음 — song.json schedule.start)'}`);
+} else if (cmd === 'comment-api') {
+  const CM = J(C.path('comments.json')), tok = await accessToken('ko'), H = { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' };
+  const me = (await (await fetch('https://www.googleapis.com/youtube/v3/channels?part=id&mine=true', { headers: H })).json()).items[0].id;
+  const flat = x => (x || '').replace(/\s/g, '');
+  for (const k of keys.length ? keys : KEYS) {
+    const e = CM[k]; if (!e?.id || !e.ko) { console.log(`${k}: 댓글 글 또는 id 없음`); continue; }
+    const th = await (await fetch(`https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&videoId=${e.id}&maxResults=100&textFormat=plainText`, { headers: H })).json();
+    const mine = (th.items || []).map(t => t.snippet.topLevelComment).filter(c => c.snippet.authorChannelId?.value === me);
+    if (mine.length !== 1) { console.log(`${k} ${e.id}: 채널 댓글 ${mine.length}개 — 손으로 확인`); continue; }
+    const c = mine[0]; if (flat(c.snippet.textOriginal) === flat(e.ko)) { console.log(`${k}: 같음`); continue; }
+    if (dry) { console.log(`${k} ${e.id}: 바꿀 것 (dry)`); continue; }
+    const r = await fetch('https://www.googleapis.com/youtube/v3/comments?part=snippet', { method: 'PUT', headers: H, body: JSON.stringify({ id: c.id, snippet: { textOriginal: e.ko } }) });
+    const j = await r.json(); console.log(`${k} ${e.id}: ${r.ok ? '고침' : '실패 ' + j.error?.message}`);
+  }
 } else if (cmd === 'api') {
   const Y = J(C.path('youtube.json')), tok = await accessToken('ko');
   const api = async (p, o = {}) => { const r = await fetch('https://www.googleapis.com/youtube/v3/' + p, { ...o, headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json', ...(o.headers || {}) } });

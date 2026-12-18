@@ -13,4 +13,4 @@ PPT는 필요 없고 연주에 필요한 자료·따라 부를 악보·MR 받기
    (예전 초안 문구 「교회·예배·모임에서… 판매 금지」·「초안(반주자 확인 전)」이 PDF에 남아 있으면 페이지와 어긋난다).
 6. 공개(관리자 OK 뒤): status public → `page.mjs <film> --publish` → songs/ 커밋(.gitignore가 루트 폴더를 다 막으므로 `!/songs/`가 있어야 한다 — 2026-12-18 첫 공개 때 넣음) → main(배포는 따로 허락).
    이 가지가 main과 갈라져 있으면 가지 전체를 합치지 말고 origin/main 위에 songs/와 .gitignore 줄만 얹어 ff로 올린다(첫 공개가 그렇게 함).
-   그 뒤 유튜브 설명·고정 댓글에 「🎼 악보·MR」 줄을 넣는다(sheet.mjs).
+   그 뒤 유튜브 설명·고정 댓글에 「🎼 악보·MR 받기」 줄: song.json page.published를 적고 `sheet.mjs <film>` → `sheet.mjs <film> api single loop60 guitar` → `sheet.mjs <film> comment-api single loop60 guitar`(글만 바꿔 고정 유지). 가로 영상만 — 쇼츠는 링크가 안 눌린다.

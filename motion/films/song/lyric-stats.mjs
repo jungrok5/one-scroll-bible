@@ -56,7 +56,9 @@ export function stats(d) {
   const q = d.sections.flatMap(s => s.lines.flatMap(l => quotes(l).map(t => ({ t, where: s.tag }))));
   return { lines: sung.length, map: d.sections.map(s => `${abbr(s)} ${s.lines.length}`).join(' · '), choruses: ch.length, same, hook, hookN,
     endTop, chEnds: [...chEnds], syl: { min: Math.min(...sy), med: med(sy), max: Math.max(...sy), in811, of: sy.length },
-    questions: sung.filter(isQ).length, quotes: q, long: sung.filter((l, i) => sy[i] > 13), short: sung.filter((l, i) => sy[i] < 6) };
+    questions: sung.filter(isQ).length, quotes: q,
+    // 외울 말 — 아내 2026-12-18 「가사가 너무 긴데 반복이 적은가? 빈손은 많이 반복됐던 것 같은데」: 서로 다른 줄과 그 음절, 부른 줄 중 되풀이
+    uniq: (() => { const u = [...new Set(sung)]; return { lines: u.length, syl: u.map(syl).reduce((x, y) => x + y, 0), rep: Math.round((sung.length - u.length) / sung.length * 100) }; })(), long: sung.filter((l, i) => sy[i] > 13), short: sung.filter((l, i) => sy[i] < 6) };
 }
 const abbr = s => ({ verse: 'V', pre: 'P', chorus: /final/i.test(s.tag) ? 'C끝' : 'C', bridge: 'B', edge: s.tag.split(/\s/)[0].slice(0, 5) }[s.kind] || s.tag.slice(0, 6));
 
@@ -98,6 +100,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename
       console.log(`  후렴 ${s.choruses}번 중 첫 후렴과 글자까지 같은 것 ${s.same}번 | 훅 「${s.hook}」 ${s.hookN}번 | 질문 줄 ${s.questions}`);
       console.log(`  줄 끝: ${s.endTop.slice(0, 5).map(([e, n]) => `-${e} ${n}`).join(' · ')} (가장 많은 끝 ${Math.round(s.endTop[0][1] / s.lines * 100)}%) | 후렴 끝소리: ${s.chEnds.map(e => '-' + e).join(' ')}`);
       console.log(`  음절: ${s.syl.min}–${s.syl.max}(가운데 ${s.syl.med}) · 8–11음절 ${s.syl.in811}/${s.syl.of}줄${s.long.length ? ` · 14음절 이상:${s.long.map(l => `「${l}」`).join(' ')}` : ''}${s.short.length ? ` · 5음절 이하: ${s.short.length}줄` : ''}`);
+      console.log(`  외울 말: 서로 다른 줄 ${s.uniq.lines} · 그 음절 ${s.uniq.syl} · 부른 줄 중 되풀이 ${s.uniq.rep}% (「빈손」 실제 녹음 27줄 · 240음절 · 25%)`);
       console.log(`  인용 ${s.quotes.length}개${s.quotes.length ? ': ' + s.quotes.map(q => `「${q.t}」(${q.where})`).join(' ') : ''}\n`); }
     if (wantQ) { const r = checkQuotes(text);
       console.log(`  개역개정 대조 — 장절 ${r.refs.length}개 받음${r.err ? ' (krv 오류: ' + r.err.trim().slice(0, 120) + ')' : ''}`);

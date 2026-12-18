@@ -2150,7 +2150,10 @@
      "zh-Hant"
     ],
     "captions_checked": "2026-12-18 09:45 KST",
-    "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)"
+    "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)",
+    "hub": "VsErViajopM",
+    "comment": "2026-12-18 KST 채널 댓글(고정 안 됨 — 국제 채널 「고급 기능」 휴대전화 인증이 있어야 고정 가능, 관리자 몫) — youtube.json comment (API)",
+    "related": "못 함 — 「일회성 인증 필요」(Shorts 관련 동영상도 고급 기능). 인증 뒤 studio-related.js __osbRelated('en','ldiMelox_-Y','What Did Jesus Talk About Most? The Kingdom of God')"
    },
    {
     "key": "sung-en-h",
@@ -2194,7 +2197,18 @@
      "zh-Hant"
     ],
     "captions_checked": "2026-12-18 09:45 KST",
-    "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)"
+    "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)",
+    "hub": "VsErViajopM",
+    "comment": "2026-12-18 KST 채널 댓글(고정 안 됨 — 국제 채널 「고급 기능」 휴대전화 인증이 있어야 고정 가능, 관리자 몫) — youtube.json comment (스튜디오 아닌 watch 페이지 — 처음엔 활성 채널이 한국 채널이라 @one-scroll-bible로 달려 지우고 채널 전환 뒤 다시, 끝나고 한국 채널로 되돌림)",
+    "end_screen": {
+     "at": "2026-12-18 KST",
+     "items": [
+      "본편 VsErViajopM",
+      "기타 가로 0miqETzCyps",
+      "구독"
+     ],
+     "how": "스튜디오 최종 화면 3:06:18–3:26:18, 아래 줄(끝 화면 제목 가림 피함)"
+    }
    },
    {
     "key": "sung-en-guitar",
@@ -2238,7 +2252,10 @@
      "zh-Hant"
     ],
     "captions_checked": "2026-12-18 09:45 KST",
-    "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)"
+    "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)",
+    "hub": "VsErViajopM",
+    "comment": "2026-12-18 KST 채널 댓글(고정 안 됨 — 국제 채널 「고급 기능」 휴대전화 인증이 있어야 고정 가능, 관리자 몫) — youtube.json comment (API)",
+    "related": "못 함 — 위와 같음(EmdQvJfMezI)"
    },
    {
     "key": "sung-en-guitar-h",
@@ -2282,7 +2299,18 @@
      "zh-Hant"
     ],
     "captions_checked": "2026-12-18 09:45 KST",
-    "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)"
+    "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)",
+    "hub": "VsErViajopM",
+    "comment": "2026-12-18 KST 채널 댓글(고정 안 됨 — 국제 채널 「고급 기능」 휴대전화 인증이 있어야 고정 가능, 관리자 몫) — youtube.json comment",
+    "end_screen": {
+     "at": "2026-12-18 KST",
+     "items": [
+      "본편 VsErViajopM",
+      "원곡 가로 hN9ncZWn3Dk",
+      "구독"
+     ],
+     "how": "스튜디오 최종 화면 2:57:07–3:17:07, 아래 줄. 「동영상에서 가져오기」는 새 영상이 검색에 안 잡혀 손으로"
+    }
    }
   ],
   "theme_playlist": {

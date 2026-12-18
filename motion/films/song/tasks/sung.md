@@ -40,6 +40,10 @@
    - 첫 줄 링크(hub) = 국제 채널의 **그 언어 본편**(영어: VsErViajopM) — 14분 영화가 아니다(한국어판 규칙 hubOf와 같게).
    - 자막: 그 언어 트랙은 `YT_AS=GLOBAL yt-api.mjs caption-file <id> <판>/<code>.vtt <code>`(영상 자체 언어 줄은 스튜디오에 없다), 나머지 27개는 스튜디오 `video/<id>/translations` → studio-caption.js `__osbCaption`(언어당 ~15초). 끝나면 `captions.mjs <film> record` · 자동 자막은 `asr-off`.
    - 미리보기 → 관리자가 올린 그 영상 보고 OK → 공개(국제 채널은 일요일 규칙 밖).
+   - 공개 뒤 링크(links.md 규칙): 채널 댓글 `sung-sheet.mjs <film> <code> comment`(API) · 가로 두 편 최종 화면(본편 · 다른 판 · 구독, 끝 화면 제목을 가리지 않게 아래 줄) · 세로 두 편 관련 동영상 = 본편.
+     **함정(2026-12-18)**: ① watch 페이지에서 댓글을 달면 **브라우저의 활성 채널**(한국 채널)로 달린다 — API로 달거나 youtube.com/channel_switcher로 바꾸고 꼭 되돌린다.
+     ② 국제 채널은 댓글 **고정**과 쇼츠 **관련 동영상**에 「고급 기능/일회성 인증」(휴대전화)이 필요 — 관리자 몫, 인증 뒤 다시.
+     ③ 새 영상은 최종 화면 「동영상에서 가져오기」(내 동영상 검색)에 바로 안 잡힌다 — '다른 채널의 동영상 검색' 칸에 주소로 한 칸씩.
    서로 링크: 국제 채널 본편 영어판 · 원곡(한국 채널)은 설명에만.
 7. 음원 유통(관리자 2026-12-18 「그래 영어는 따로 등록해줘」): 한국어 발매에 끼우지 않고 그 언어 제목으로 따로 낸 발매 하나(원곡풍 + 기타판이 있으면 함께).
    song.json release.also.<code> {title, language, tracks:[{version, audio, label}], lyrics:{file, from:'## 가사안 C'}, cover, date} → `release.mjs <film> --as=<code>` → motion/out/release/<slug>-<code>/.

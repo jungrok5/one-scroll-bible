@@ -4,6 +4,8 @@
 //   문구는 versions/<code>/copy.json(그 언어로 쓴 것 — 사람이 쓰고 검수), 가사는 그 판 mv-lyrics.json(부른 그대로), 구간 빈 줄은 theme-song.json sections.
 //   영상 네 개: sung-<code>(세로 전곡 = 쇼츠, 주력) · sung-<code>-h(가로) · sung-<code>-guitar · sung-<code>-guitar-h — 판(version.json)이 있는 것만.
 //   서로 링크는 uploaded.json <film>.<곡 key>에 id가 있는 것만 넣는다 → 다 올린 뒤 다시 돌려 설명을 고친다.
+//   node motion/films/song/sung-sheet.mjs <film> <code> comment [키…] → 채널 댓글(entry.comment)을 API로(50단위) — 이미 채널 댓글이 있으면 건너뜀.
+//     쇼츠 페이지엔 댓글 창이 안 열려(창 폭) 스크립트로 못 달았고, 브라우저는 한국 채널로 다는 함정이 있다(활성 채널). 고정은 국제 채널 「고급 기능」(휴대전화 인증) 뒤에만.
 //   node motion/films/song/sung-sheet.mjs <film> <code> api [키…] [--dry] → 국제 채널(토큰 global) 제목·설명·태그·언어 + 세로판 표지(썸네일) — 50+50단위/편
 import { existsSync, readFileSync } from 'node:fs';
 import { accessToken } from '../../youtube/yt-token.mjs';
@@ -36,7 +38,10 @@ for (const v of vids) {
   const desc = [...links(v.key), '', CP.lead, v.guitar ? CP.guitar_line : null, '', ...CP.read, '', CP.site, '', CP.lyrics_head, lyricsOf(v.ver), '', CP.credit, '', CP.hashtags].filter(x => x !== null).join('\n');
   if (desc.length > 5000) { console.error(`! ${v.key} 설명 ${desc.length}자`); process.exit(1); }
   out[v.key] = { id: idOf(v.key) || null, channel: 'global', path: `out/${v.file}`, file: v.file, kind: v.kind, thumbnail: v.thumb ? `films/${C.film}/sound/${C.key}/thumbs/${v.thumb}.jpg` : null,
-    category: '10', default_language: code, title, description: desc, tags: CP.tags, ai: true, made_for_kids: false };
+    category: '10', default_language: code, title, description: desc, tags: CP.tags, ai: true, made_for_kids: false,
+    // 고정 댓글(tasks/links.md 규칙: 허브 먼저, 남는 줄은 판끼리) — 허브 줄엔 본편 제목을 글로(쇼츠 댓글 링크는 안 눌린다)
+    comment: [`📺 ${CP.links[0][1].replace(/^📺 /, '')}: “${CP.hub_title}” 👉 https://youtu.be/${CP.hub}`,
+      ...CP.links.slice(1).filter(([k]) => k !== v.key && idOf(k)).map(([k, label]) => `${label} 👉 https://youtu.be/${idOf(k)}`)].join('\n') };
 }
 W(join(vd, 'youtube.json'), out);
 console.log(`${vd}/youtube.json — ${Object.keys(out).length - 1}편`); for (const [k, e] of Object.entries(out)) if (e.title) console.log(` ${k}: ${e.title} (${[...e.title].length}자, 설명 ${e.description.length}자${e.id ? ', ' + e.id : ''})`);
@@ -54,4 +59,15 @@ if (cmd === 'api') {
     if (e.kind === 'vfull' && e.thumbnail) {   // 쇼츠는 올리기 창에 표지 칸이 없다 → API로(9:16 표지를 받는다, 2026-12-17)
       await api('https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=' + e.id, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: readFileSync(join(MOTION, e.thumbnail)) });
       console.log('  표지 ← ' + e.thumbnail); } }
+}
+
+if (cmd === 'comment') {
+  const tok = await accessToken('global'), H = { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' };
+  const me = (await (await fetch('https://www.googleapis.com/youtube/v3/channels?part=id&mine=true', { headers: H })).json()).items[0].id;
+  for (const [k, e] of Object.entries(out)) { if (!e.comment || !e.id || (only.length && !only.includes(k))) continue;
+    const th = await (await fetch(`https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&videoId=${e.id}&maxResults=50`, { headers: H })).json();
+    if ((th.items || []).some(t => t.snippet.topLevelComment.snippet.authorChannelId?.value === me)) { console.log(`${k}: 채널 댓글 있음 — 건너뜀`); continue; }
+    if (dry) { console.log(`${k}: (dry)\n${e.comment}`); continue; }
+    const r = await fetch('https://www.googleapis.com/youtube/v3/commentThreads?part=snippet', { method: 'POST', headers: H, body: JSON.stringify({ snippet: { videoId: e.id, topLevelComment: { snippet: { textOriginal: e.comment } } } }) });
+    const j = await r.json(); console.log(`${k} ${e.id}: ${r.ok ? '댓글 ' + j.id : '실패 ' + j.error?.message}`); }
 }

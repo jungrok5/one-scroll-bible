@@ -40,7 +40,8 @@ export function parseDrafts(text, file = '') {
 const kindOf = t => /pre/i.test(t) ? 'pre' : /chorus/i.test(t) ? 'chorus' : /verse/i.test(t) ? 'verse' : /bridge/i.test(t) ? 'bridge' : /intro|outro/i.test(t) ? 'edge' : 'other';
 const syl = l => (l.match(HANGUL) || []).length;
 const lastSyl = l => { const m = l.replace(/["“”'‘’「」,.!?…\s)]+$/g, '').match(/[가-힣]$/); return m ? m[0] : '?'; };
-const isQ = l => /\?|(까요|나요|가요|는지|을까|ㄹ까|느냐|니까요)["”」]?$/.test(l.trim());
+// 반말 물음(「-니」「-냐」「-까」)도 — 하나님이 부르는 노래 「내가 널 잊을 줄 알았니」(love v4, 2026-12-18)가 0으로 나왔다
+const isQ = l => /\?|(까요|나요|가요|는지|을까|ㄹ까|느냐|니까요|니|냐|까)["”」]?$/.test(l.trim());
 const quotes = l => [...l.matchAll(/["“]([^"”]+)["”]/g)].map(m => m[1]);
 const med = a => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : 0; };
 

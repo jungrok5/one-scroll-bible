@@ -9,7 +9,7 @@
 4. **줄** — `script.json` 줄마다 `id`·`part`·`at`·`kind`(narr|quote|label|title)·`text`·**`screen`**(그 줄 동안 화면에 보이는 것 한 문장 = 장면표). 인용은 `usfm`·`cite`·`hl`, 문장은 `node motion/narration/krv.mjs <usfm>`로 가져온다(손으로 치지 않는다). 화면 전용 줄은 `voice: null`.
 5. 뼈대·끝 칸에 줄 id를 채운다.
 6. **세기** — `node motion/films/script-stats.mjs {film}`: 음절(short ≤ 640 · long 1,500–2,900), 부별 길이, 질문 위치, 끝 화면.
-7. **화풍** — `review.json` `parts[]`(name·feel·key·story·samples), `looks[]` = 장면마다 `{at, scene, look, source, style_new?, kit?, same_reason?}`.
+7. **화풍** — `review.json` `parts[]`(name·feel·key·story·samples), `looks[]` = 장면마다 `{at, scene, look, source, style_new?, kit?, same_reason?, grammar}` — `grammar` = 그 장면의 숏 계획(크기·앵글·관객 자리·구도 장치·박자·이유, `pipeline/briefs/shot-grammar.md`; 단조롭지 않게 고르게 섞는다 — rule shot-grammar).
 8. **메시지 점검** — `message_check` 12문항.
 확인: `node motion/films/film.mjs check {film} script` → 모두 ✓일 때까지(원문 대조·뼈대·장면표·화풍·음절·끝).
 

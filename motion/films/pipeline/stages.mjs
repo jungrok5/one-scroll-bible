@@ -267,6 +267,7 @@ const G = {
     for (let i = 1; i < L.length; i++) if (L[i].look === L[i - 1].look && !L[i].same_reason) why.push(`${L[i - 1].scene} → ${L[i].scene}: 같은 화풍이 이어진다(same_reason 없음)`);
     // rule direction-per-scene (관리자 2026-11-18): films made with a format (from 「kingdom」 on) name a film reference, a camera line and the hand-off per scene
     if (c.review.format) for (const l of L) { const miss = ['film_ref', 'camera', 'out'].filter(k => !l[k]); if (miss.length) why.push(`${l.scene}: 연출 ${miss.join('·')} 없음(rule direction-per-scene)`); }
+    why.push(...shotGrammar(c, L));
     return why.length ? { ok: false, why } : pass(); },
   reviews: c => { const f = join(ROOT, 'motion/reviews', `film-${c.film}-script.md`); if (!existsSync(f)) return fail(`motion/reviews/film-${c.film}-script.md 없음`);
     const t = readFileSync(f, 'utf8'), why = []; if (!/관점 검수/.test(t)) why.push('리뷰 기록에 관점 검수가 없다'); if (!/성경 잘 모르는/.test(t)) why.push('리뷰 기록에 1번 대상(성경 잘 모르는 크리스천) 리뷰가 없다');
@@ -527,6 +528,25 @@ const G = {
       if (left.length) why.push(`커밋 안 된 파일 ${left.length}개 — 기록이면 커밋, 임시면 지운다: ${left.slice(0, 6).map(l => l.slice(3)).join(', ')}${left.length > 6 ? ' …' : ''}`); } catch {}
     return why.length ? { ok: false, why } : pass(); },
 };
+
+// rule shot-grammar (관리자 2026-12-18 "단조롭게 하지 말고 … 영화적 연출 카메라 구도" → "응 그래"): looks[].grammar = the shots planned per scene —
+// size · angle · viewer (where the audience stands) · device (foreground, frame, …) · beat · why; mixed across the film (briefs/shot-grammar.md)
+function shotGrammar(c, L) { const G = T.shot_grammar; if (!G || (G.exempt || []).includes(c.film)) return [];
+  const why = [], all = [];
+  for (const l of L) { const g = l.grammar; if (!Array.isArray(g) || !g.length) { why.push(`${l.scene}: 숏 계획(grammar) 없음 — briefs/shot-grammar.md`); continue; }
+    g.forEach((s, i) => { const at = `${l.scene} 숏 ${i + 1}`, bad = [];
+      if (!G.sizes.includes(s.size)) bad.push('size'); if (!G.angles.includes(s.angle)) bad.push('angle'); if (!G.devices.includes(s.device || 'none')) bad.push('device');
+      if (!s.viewer) bad.push('viewer(관객 자리)'); if (!s.why) bad.push('why');
+      if (bad.length) why.push(`${at}: ${bad.join('·')} 없음/틀림`);
+      if (s.beat === 'peak' && !G.peak_sizes.includes(s.size)) why.push(`${at}: 정점(peak)인데 ${s.size} — ${G.peak_sizes.join('/')}로 가까이`);
+      all.push({ ...s, at }); }); }
+  let run = 1; for (let i = 1; i < all.length; i++) { run = all[i].size === all[i - 1].size && !all[i].motif ? run + 1 : 1;
+    if (run === G.run_max + 1) why.push(`같은 숏 크기 ${all[i].size}가 ${run}번 이어짐(${all[i - G.run_max].at} → ${all[i].at}) — 크기·각도를 바꾼다`); }
+  const n = k => new Set(all.map(s => s[k]).filter(v => v && v !== 'none')).size;
+  if (all.length) { if (n('size') < G.sizes_min) why.push(`숏 크기 ${n('size')}가지 — 적어도 ${G.sizes_min}가지`);
+    if (n('angle') < G.angles_min) why.push(`앵글 ${n('angle')}가지 — 적어도 ${G.angles_min}가지`);
+    if (n('device') < G.devices_min) why.push(`구도 장치 ${n('device')}가지 — 적어도 ${G.devices_min}가지(앞에 걸기·틀 안의 틀·실루엣 …)`); }
+  return why; }
 
 // ---------------------------------------------------------------------------------------------------- stages
 export const STAGES = [

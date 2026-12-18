@@ -3,7 +3,7 @@
 CRAFT.md 6절(소리) · 7절(시안 행렬과 비용)을 읽는다.
 
 1. **먼저 관리자 비용 OK**: 「가사 N안 × 스타일 2개 = M번 호출(곡 2M개), 약 10M 크레딧」을 말하고, OK면 `song.mjs approve {film} sketch "관리자: …"`. OK 전에는 생성하지 않는다.
-2. Suno `audio-create`(Pro, model v6, `vocal_gender: "male"`), 호출마다:
+2. Suno `audio-create`(Pro, model **v6.1** + 같은 가사·스타일로 v6 한 칸 비교 — CRAFT 6-2, `vocal_gender: "male"`), 호출마다:
    - `lyrics` = for_sketch 파일의 그 안 전체(꼬리표 포함), `title` = 「훅 (가사안 N · 스타일)」
    - `style` / `negative_style` = CRAFT 6절의 A · C 원문 그대로(다른 스타일을 시험하면 brief.md 「소리」에 이유)
    - `idempotency_key` = `{film}-lyr<N>-<A|C>-<YYYYMMDD>` — 같은 키로만 다시 보낸다(두 번 과금 방지)
@@ -11,3 +11,5 @@ CRAFT.md 6절(소리) · 7절(시안 행렬과 비용)을 읽는다.
 3. 기록: `{dir}/suno-songs-v<N>.json` — `{ _about, model, vocal_gender, calls: [{ idempotency_key, lyrics: "lyrics-v2.md 가사안 1", title, style, negative_style, clips: [{label:"1C-1", id, url, sec}] }] }`.
    라벨 = 가사안 번호 + 스타일 글자 + take(1C-2). `make.json` `sketches`에 파일 이름, `styles`에 쓴 스타일.
 4. 생성 결과는 내려받지 않는다(다운로드 크레딧) — 고르기는 Suno 링크로 듣는다.
+5. 곡마다 Suno 듣기(`audio-listen`, 무료)로 구간을 묻고 `clips[].heard`에(브리지가 작아졌나 · 마지막 후렴이 가장 큰가 · 조 올림 · 들린 브리지 진행 · 박자). 크기는 Suno 추정치(실측은 고른 곡을 받은 뒤).
+   **진행은 「구간 라벨 말고 피아노 음으로」라고 물어야 한다** — 그냥 물으면 가사 칸의 `[Bridge – … chords IV–V–iii–vi]`를 그대로 읽어 돌려준다(love 2026-12-18).

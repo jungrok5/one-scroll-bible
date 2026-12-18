@@ -195,6 +195,11 @@
 - `v6.1-wild` = 생성마다 선율 변화가 큰 실험판 — 찬양 발라드엔 기본 v6.1, wild는 시안 한 칸만.
 **프롬프트 기록**: 호출마다 `suno-songs-v<N>.json`(가사 출처·style·negative_style·키·clip), 커버·판은 `theme-song.json`(기타 버전 style·audio_influence 등). 잃어도 Suno에서 되찾는다 — `audio-retrieve <clip id>`가 그 곡의 가사(구간 머리 포함)·style·negative_style·model을 돌려준다.
 **다음 곡 시안 행렬**: 기본 모델 `v6.1`(같은 가사·스타일로 v6 한 칸을 비교로 두면 바뀐 점을 귀로 확인). 가사 칸 구간 머리에 다이나믹 지시, 브리지 진행 지시(`[Bridge — chords IV–V–iii–vi]` — 따르는지는 시험해 보고 여기 적는다).
+**첫 시험 「love」(2026-12-18, 14곡 — `love/sound/theme/suno-songs-v1.json` findings)**: 구간 머리를 구체적으로(`[Bridge – piano and voice only, soft, chords IV–V–iii–vi]` · `[Final Chorus – full band, strings, key up, loudest part of the song]`) 적었더니
+- 14곡 모두 브리지가 후렴2보다 작고 마지막 후렴이 가장 컸다(Suno 듣기 추정). v6 비교 2곡도 따랐다 → 「빈손」과의 차이는 모델만이 아니라 **지시를 구체적으로 쓴 것**일 수 있다. 다음 곡도 이 두 머리를 그대로 쓴다.
+- 조 올림은 v6.1 12곡 중 8곡.
+- **진행 지시는 안 따른다** — 라벨 말고 피아노 음으로 다시 물으면 대부분 다른 진행(I–IV–ii–V · vi–IV–I–V …). 진행을 꼭 바꾸려면 고른 곡을 편집(Replace Section)하거나 MIDI 시험.
+- 박자 지시(6/8)는 2곡 중 1곡만.
 
 ## 7. 시안 행렬과 비용 (2026-12 기준 — 바뀌면 고친다)
 

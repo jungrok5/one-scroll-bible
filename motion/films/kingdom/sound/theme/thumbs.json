@@ -57,6 +57,43 @@
    "for": "유튜브 기타 버전(가로) — 관리자 2026-12-17 1안으로, 배·사람 보이게 오른쪽으로",
    "shift": 330,
    "note": true
+  },
+  {
+   "name": "EN-A-boat",
+   "src": "r01-44.jpg",
+   "focus": 0.5,
+   "bright": 1.05,
+   "zoom": 1,
+   "shade": 1,
+   "top": "Are Your Hands",
+   "big": "Still Empty Today?",
+   "tail": "“The Kingdom of God” Theme Song",
+   "note": true,
+   "for": "국제 채널 영어 가로(원곡풍) — 한국어 A-boat와 같은 그림"
+  },
+  {
+   "name": "EN-G-dusk",
+   "src": "r01-7.jpg",
+   "frame": [
+    "r01",
+    71
+   ],
+   "focus": 0.5,
+   "bright": 1.08,
+   "zoom": 1,
+   "shade": 0.95,
+   "top": "Are Your Hands",
+   "big": "Still Empty Today?",
+   "tail": "“The Kingdom of God” Theme Song · Guitar Version",
+   "badge": "Guitar Version",
+   "badge_color": [
+    176,
+    108,
+    44
+   ],
+   "for": "국제 채널 영어 가로(기타판) — 한국어 G-dusk와 같은 그림",
+   "shift": 330,
+   "note": true
   }
  ],
  "loop": {
@@ -187,6 +224,44 @@
    ],
    "note": true,
    "draft": "유튜브 세로 전곡 쇼츠 표지 시안 — 후렴 조각(V-boat)과 같은 배 그림이라 바꿈(관리자 2026-12-17 「시안 보여줘」) — 안 고름"
+  },
+  {
+   "name": "EN-VF-net",
+   "src": "v-r01-94.jpg",
+   "frame": [
+    "r01",
+    94
+   ],
+   "top": "Are Your Hands",
+   "big": "Still Empty Today?",
+   "tail": "“The Kingdom of God” Theme Song",
+   "badge": "Full Song",
+   "badge_color": [
+    60,
+    90,
+    140
+   ],
+   "note": true,
+   "for": "국제 채널 영어 세로 전곡 쇼츠 표지 — 한국어 VF-yt-net과 같은 그림"
+  },
+  {
+   "name": "EN-VG-full",
+   "src": "v-r01-7.jpg",
+   "frame": [
+    "r01",
+    71
+   ],
+   "top": "Are Your Hands",
+   "big": "Still Empty Today?",
+   "tail": "“The Kingdom of God” Theme Song",
+   "badge": "Guitar Version",
+   "badge_color": [
+    176,
+    108,
+    44
+   ],
+   "for": "국제 채널 영어 기타판 세로 전곡 쇼츠 표지 — 한국어 VG-full과 같은 그림",
+   "note": true
   }
  ],
  "sq": [

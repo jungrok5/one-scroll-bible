@@ -28,7 +28,18 @@
    - `build.mjs <곡>@<판> vfull · single · upload-copy`. **함정 — 영어 한 줄은 한국어보다 길어 세로에서 대부분 두 줄로 접힌다**: 접히는 줄이 하나라도 있으면 build.mjs가 위·아래 자리 간격을 두 줄 높이로 벌린다.
      제목은 자간까지 넣어 재고 넘치면 글자를 줄이고(\fscx), 부제·끝 글자 아랫줄은 접히면 반 줄 내린다, 「A · B」는 가운데 점에서 접는다(2026-12-18 첫 렌더: 제목이 화면 끝에 닿고 끝 글자 부제가 제목과 겹쳤다).
      렌더 뒤 제목 화면 · 가사 두세 곳 · 끝 글자를 눈으로 본다.
-6. 올리기: **국제 채널**(Browser 2 채널 전환 — 한국 채널 아님), AI 표시, 미리보기 → 관리자가 올린 그 영상 보고 OK → 공개(일요일 아님 — 국제 채널도 KST 기준 규칙 확인). 자막: 그 언어 가사 자막 + 나머지 언어는 i18n lines(뜻이 같은 줄).
+6. 올리기(2026-12-18 영어판으로 처음 — 도구로):
+   - 문구: `versions/<code>/copy.json`(그 언어 제목 네 개·첫 줄 링크·소개·성경 범위·사이트 UTM·해시태그·태그·표지 이름). 바탕은 한국어 영상의 검수된 그 언어 설명(youtube.json localizations.<code>). **도구 이름 줄(Made with AI) 넣지 않음** — AI 표시는 스튜디오 「변경·합성 콘텐츠」.
+   - 표지: thumbs.json에 `EN-…`처럼 한국어 표지를 복사해 글만 그 언어로(`py motion/films/song/thumbs.py <film>`). 세로 꼬리 줄은 짧게 — 「· Full Song」을 붙이면 1080 폭을 넘어 잘린다(배지가 이미 말함).
+   - 표: `node motion/films/song/sung-sheet.mjs <film> <code>` → versions/<code>/youtube.json(가사 = 그 판 mv-lyrics, 구간 빈 줄).
+   - 자막 파일: `node motion/films/song/captions.mjs <film>@<code>` · `@<code>-guitar` → captions/<판>/ · <판>-vfull/ (그 언어 = 부른 가사 그대로 아래, 다른 언어 = i18n 뜻 줄 위 line:8%).
+   - 파일 서버(127.0.0.1:8765)는 **본 체크아웃** motion/을 보낸다 — 1440 사본·표지·youtube.json·자막 폴더를 거기 out/로 복사.
+   - 업로드: Browser 2(채널 계정) → `studio.youtube.com/channel/UCOI5LbYpQGgHkcbMEStvnlw/videos/upload?d=ud` → studio-upload.js `__osbUpload('<code>', {entry, ai:true})` 한 편씩, **편마다 페이지를 새로 연다**(`__osbChain`식 SPA 재열기는 「upload dialog not open」으로 멈췄다). 가로는 올리기 창에서 표지, 세로는 표지 칸이 없다.
+   - id: `YT_AS=GLOBAL node motion/youtube/yt-api.mjs recent 6` → uploaded.json <film>.<곡 key>에 `sung-<code>`·`-h`·`-guitar`·`-guitar-h` (channel global).
+   - 그다음 `sung-sheet.mjs <film> <code>` 다시(판끼리 링크가 들어감) → `… <code> api`(국제 채널 토큰: 제목·설명·태그·언어 + 세로판 표지).
+   - 첫 줄 링크(hub) = 국제 채널의 **그 언어 본편**(영어: VsErViajopM) — 14분 영화가 아니다(한국어판 규칙 hubOf와 같게).
+   - 자막: 그 언어 트랙은 `YT_AS=GLOBAL yt-api.mjs caption-file <id> <판>/<code>.vtt <code>`(영상 자체 언어 줄은 스튜디오에 없다), 나머지 27개는 스튜디오 `video/<id>/translations` → studio-caption.js `__osbCaption`(언어당 ~15초). 끝나면 `captions.mjs <film> record` · 자동 자막은 `asr-off`.
+   - 미리보기 → 관리자가 올린 그 영상 보고 OK → 공개(국제 채널은 일요일 규칙 밖).
    서로 링크: 국제 채널 본편 영어판 · 원곡(한국 채널)은 설명에만.
 7. 음원 유통(관리자 2026-12-18 「그래 영어는 따로 등록해줘」): 한국어 발매에 끼우지 않고 그 언어 제목으로 따로 낸 발매 하나(원곡풍 + 기타판이 있으면 함께).
    song.json release.also.<code> {title, language, tracks:[{version, audio, label}], lyrics:{file, from:'## 가사안 C'}, cover, date} → `release.mjs <film> --as=<code>` → motion/out/release/<slug>-<code>/.

@@ -15,11 +15,11 @@ import { song, J, W, OUT, MOTION } from './lib.mjs';
 
 const [film, ...want] = process.argv.slice(2), C = song(film), E = C.edit, T = C.timing, ids = C.lyrics.sung;
 if (want[0] === 'record') {
-  const { accessToken } = await import('../../youtube/yt-token.mjs'), tok = await accessToken();
+  const { accessToken } = await import('../../youtube/yt-token.mjs');   // 국제 채널 영상(channel global — 다른 언어로 부르는 판)은 그 채널 토큰
   const UP = join(MOTION, 'youtube/uploaded.json'), U = J(UP), list = U[C.film]?.[C.key] || [], keys = want.slice(1);
   const BACK = { fil: 'tl' };
   for (const r of list.filter(r => r.id && r.key && (!keys.length || keys.includes(r.key)))) {
-    const j = await (await fetch(`https://www.googleapis.com/youtube/v3/captions?part=snippet&videoId=${r.id}`, { headers: { Authorization: 'Bearer ' + tok } })).json();
+    const j = await (await fetch(`https://www.googleapis.com/youtube/v3/captions?part=snippet&videoId=${r.id}`, { headers: { Authorization: 'Bearer ' + await accessToken(r.channel === 'global' ? 'global' : 'ko') } })).json();
     if (j.error) { console.log(r.key, r.id, j.error.message); continue; }
     const items = j.items || [], mine = items.filter(c => c.snippet.trackKind !== 'asr').map(c => BACK[c.snippet.language] || c.snippet.language);
     const auto = items.filter(c => c.snippet.trackKind === 'asr').map(c => c.snippet.language);
@@ -38,11 +38,13 @@ const loopN = Math.ceil((C.S.loop_minutes || 60) * 60 / E.duration);
 // 영상마다 [노래 시각 a, b, 영상 시각 = 노래 시각 + shift] 목록
 const videos = C.ver ? { [C.ver]: [[0, E.duration, 0]] } : { single: [[0, E.duration, 0]], loop: Array.from({ length: loopN }, (_, k) => [0, E.duration, k * one]) };
 if (!C.ver) for (const [name, S] of Object.entries(E.shorts || {})) videos['short-' + name] = [[S.a, S.b, -S.a]];
-if (!C.ver && existsSync(join(OUT, `${C.S.work}-vfull.mp4`))) {   // build.mjs vfull과 같은 식
+// 다른 판도 세로 전곡이 있으면 그 창으로(<판>-vfull) — 영어로 부르는 판(2026-12-18)
+if (existsSync(join(OUT, `${C.S.work}-vfull.mp4`))) {   // build.mjs vfull과 같은 식
   const MAX = C.S.vfull_max || 179.5, lo = T[0].a - 1.2, hi = T.at(-1).b + .6, spare = MAX - (hi - lo);
   const pre = Math.min(lo, spare * .4), a = +(lo - pre).toFixed(2), post = Math.min(E.duration - hi, spare - pre), b = +(hi + post).toFixed(2);
-  videos.vfull = [[a, b, -a]];
+  videos[C.ver ? C.ver + '-vfull' : 'vfull'] = [[a, b, -a]];
 }
+const SUNG = C.V?.lang || 'ko';
 let made = 0;
 for (const code of langs) {
   if (blocked[code]) { console.log(`${code}: 막음 — ${blocked[code]}`); continue; }
@@ -51,7 +53,9 @@ for (const code of langs) {
   for (const [v, spans] of Object.entries(videos)) {
     const cues = [];
     for (const [a, b, shift] of spans) T.forEach((l, i) => { if (l.a < a - .05 || l.a >= b) return;
-      const s = Math.max(l.a, a) + shift, e = Math.min(l.b, b) + shift; cues.push(`${ts(s)} --> ${ts(e)}${code === 'ko' ? '' : ' line:8%'}\n${P.lines[ids[i]]}`); });
+      const s = Math.max(l.a, a) + shift, e = Math.min(l.b, b) + shift;
+      // 화면에 새긴 언어(원곡 ko, 다른 언어로 부르는 판은 그 언어 — 자막 = 부른 가사 그대로)는 아래, 번역은 위
+      cues.push(`${ts(s)} --> ${ts(e)}${code === SUNG ? '' : ' line:8%'}\n${code === C.V?.lang ? l.text : P.lines[ids[i]]}`); });
     const dir = join(C.work, 'captions', v); mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, `${code}.vtt`), 'WEBVTT\n\n' + cues.join('\n\n') + '\n'); made++;
   }

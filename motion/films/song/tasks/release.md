@@ -37,7 +37,7 @@
 - **이용 문구에서 「틀기 자유」를 뺀다**: 「제3자에게 이미 사용 허락한 곡」은 Content ID·메타 자격이 없다(위반 시 계정 영구 차단 가능). 문구 = score/sheet.json licence(악보 PDF·노래 페이지가 함께 씀) → render.mjs·chords.mjs 다시 → page.mjs --publish → 배포(관리자 OK).
 - **우리 채널 화이트리스트**: web.tunecore.com/youtube_preferences(Channel Preferences) — 채널 연결(구글 권한 = 관리자) 뒤 「No … whitelist (exclude) my channel」. 안 하면 우리 뮤직비디오·쇼츠·1시간에도 튠코어 주장과 광고가 붙는다. 발매 전에.
 - 켜기는 나중에도 되지만 끄기는 고객센터를 거쳐야 한다.
-- **화이트리스트 함정(2026-12-19)**: 구글 팝업은 브라우저 도구 밖 별창이라 관리자가 직접. 처음엔 개인 채널로 붙는다 → 「use another account」로 풀고 다시. 브랜드 채널을 골라도 저장 때 「We couldn't confirm that you own this YouTube channel」이 날 수 있다— 원인: 로그인한 계정이 채널 「관리자」(소유자는 채널 전용 구글 계정) → 팝업에서 소유자 계정으로 로그인. 확인한다고 그 페이지를 새로 고치지 말 것(관리자가 작업 중일 수 있다 — 확인은 새 탭에서).
+- **화이트리스트 함정(2026-12-19)**: 구글 팝업은 브라우저 도구 밖 별창이라 관리자가 직접. 처음엔 개인 채널로 붙는다 → 「use another account」로 풀고 다시. 브랜드 채널을 골라도 저장 때 「We couldn't confirm that you own this YouTube channel」이 날 수 있다— 원인: 로그인한 계정이 채널 「관리자」(소유자는 채널 전용 구글 계정) → 팝업에서 소유자 계정으로 로그인. 그래도 안 되면(2026-12-19 그랬다) Chat Support에 「agent」 → **Create a Video Rights Ticket** → Request Type 「Whitelisting/Channel Preference」, Video/Channel Link에 채널 주소, 국가 South Korea(목록 스크롤)로 손 화이트리스트 요청. 화이트리스트는 권리자가 수익을 포기하는 쪽이라 남의 채널을 적어도 그 채널이 손해 보지 않는다. 확인한다고 그 페이지를 새로 고치지 말 것(관리자가 작업 중일 수 있다 — 확인은 새 탭에서).
 
 ## 제출 전 요령 (조사 2026-12-19 — 튠코어 도움말·애플/스포티파이 안내·커뮤니티)
 - **AI 기준**: 튠코어(빌리브)는 학습 데이터 허가된 모델만 받는다 — Suno **v6 이상, 유료(Pro) 플랜으로 만들고 받은 것**만. v5.5 이하·그 리마스터·연장은 막힌다. 제출 때 음향 판별기가 걸러 돌려보낸 사례가 있다(튠코어 재팬, 11-24부터): 줄기 분리·재조립한 판은 반려, 가볍게만 손본 판은 통과 → **Suno 정식 다운로드 원본에 가까운 WAV**를 낸다. 다시 내는 건 무료.

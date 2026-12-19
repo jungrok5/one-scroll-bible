@@ -58,7 +58,8 @@ if (!R.date) problems.push('발매일 정하기(금요일, 올리고 2주 뒤쯤
 else { const wd = new Date(R.date + 'T00:00:00Z').getUTCDay(); if (wd === 0) problems.push('발매일이 일요일 — 금지'); else if (wd !== 5) problems.push(`발매일 ${R.date}은 금요일이 아님(권장일 뿐)`); }
 if (!R.songwriter) problems.push('작사·작곡가 이름(가게들이 실명을 요구하는 경우가 많다) — 관리자가 정해 직접 입력');
 
-const title = R.title || S.title, year = (R.date || new Date().toISOString()).slice(0, 4), many = tracks.length > 1;
+// ℗ = 녹음이 처음 공개된 해(유튜브 첫 공개) — 발매일 해가 아니다. release.p_year가 있으면 그것
+const title = R.title || S.title, year = String(R.p_year || (R.date || new Date().toISOString()).slice(0, 4)), many = tracks.length > 1;
 const trackRows = tracks.map(t => `| ${t.n} | ${t.title || title} | ${t.label || '(비움)'} | ${t.sec ? mmss(t.sec) : '?'} | ${t.file} |`).join('\n');
 const md = `# ${title} — ${R.distributor} 등록 정보 (release.mjs가 만듦, 손으로 고치지 말 것)
 

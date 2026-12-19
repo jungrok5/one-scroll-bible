@@ -63,6 +63,8 @@
 - 결제 수단 바꾸기(Payment Preferences)·결제는 관리자가 한다.
 - **지원 문의 길**(2026-12-19): Core 플랜에는 사람이 받는 실시간 채팅이 없다 — 화면 아래 Chat Support는 봇(Frankie)이 도움말만 주고, 「agent」라고 치면 티켓 양식(Create a Music Distribution Ticket)으로 보낸다. 양식: 이름·이메일·제목·국가(목록에서 South Korea, 글자 입력으로 안 찾아짐 — 스크롤)·설명·종류(검색 칸에 「account」 → My Account). 기존 티켓 메일에 답이 없으면 이 양식으로 새로 낸다 — 단, 먼저 관리자 메일함에 이미 온 답이 없는지 물어 기록부터 맞춘다(12-17 답 「같은 계정에선 다시 청구 불가 → 새 계정」을 놓쳐 같은 질문을 또 냄). 지원 사이트(support.tunecore.com)는 따로 로그인이라 티켓 목록을 우리가 볼 수 없다 — 답장은 계정 메일로 온다.
 
+- **Accelerator**: 제출하면 TuneCore Accelerator에 자동 가입된다(Spotify Discovery Mode = 추천 노출 대신 로열티 깎음 · YouTube Creator Music 등). 관리자 2026-12-19 「그대로 둬」 — 유지.
+
 ## 하지 않는 것
 - 녹음·스트림 리핑으로 음원 얻기(Suno 약관 위반). 원곡 WAV는 Suno 정식 다운로드만 쓴다.
 - Content ID 켜기

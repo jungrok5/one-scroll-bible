@@ -212,7 +212,19 @@
     },
     "cover": "SQ-en-dusk",
     "date": "2027-01-22",
-    "date_note": "영어 영상(국제 채널)을 공개한 뒤의 금요일. 한국어 발매와 따로"
+    "date_note": "영어 영상(국제 채널)을 공개한 뒤의 금요일. 한국어 발매와 따로",
+    "tunecore": {
+     "release_id": "1234655434",
+     "url": "https://web.tunecore.com/releases/1234655434",
+     "state": "2026-12-19 초안 입력 끝(4/4 Ready to Submit) — 제출 안 함. 관리자 「응 초안 넣어둬」. 튠코어도 「첫 발매가 승인되기 전엔 준비만 되고 제출 불가」라고 막아 둠",
+     "filled": "발매: 제목·가수 원스크롤바이블·English·Christian/Gospel+Pop(Dance 밑 Pop 아닌 단독 Pop)·2027-01-22·이전 발매 아니요 · 가게 27곳 자동·소셜 5곳(release.content_id 물려받음) · 곡1 「Are Your Hands Still Empty Today?」 3:28 / 곡2 같은 제목 + 판 「Guitar Version」 3:18 · 작사·작곡 JEONGROK OH(Composer and Lyricist, 한국어 발매와 같음)·역할 programming+producer·커버 아님·가사 영어(binson-en-lyrics.txt)·성인 아님·틱톡 시작 0:43(1번, 첫 후렴 en-2 정렬 43.4초) · 표지 binson-en-cover.jpg",
+     "before_submit": [
+      "가수 칸: 「스포티파이에 음악 있나」가 아니요(새 프로필)로 들어가 있음 → 한국어판이 스포티파이에 들어가면 「예」+ 그 아티스트 ID로 바꾼다(발매 정보와 곡 둘 다). 애플은 발매 칸에 「예」가 미리 찍혀 있었다(ID 칸 없이) — 제출 전 확인",
+      "소셜 5곳 켬은 한국어판을 물려받은 기본값 — 영어판 Content ID 결정(국제 채널 영어 노래 영상 4개 화이트리스트)과 함께 확인",
+      "제출(장바구니 Release Music)은 관리자 OK"
+     ]
+    },
+    "status": "draft(튠코어 입력 끝, 제출 전)"
    }
   },
   "date_said": "관리자 2026-12-19 「응 1월 8일로 해」 → 조사(새 가수 첫 발매 둘을 같은 날 내면 가수 페이지 갈라짐) 뒤 「응 그렇게 나눠서 해」: 한국어 2027-01-08, 영어 2027-01-22 — 영어는 한국어 발매로 생긴 스포티파이·애플 가수 ID를 골라 낸다",
@@ -250,7 +262,7 @@
   "todo": [
    "튠코어 승인 메일 → UPC·ISRC를 release에 기록",
    "채널 화이트리스트 티켓 답(Gmail) — 증명 요구 시 채널 정보란 문구",
-   "스포티파이·애플 아티스트 ID 받기 → 영어판(release.also.en, 01-22) 입력, 영어판 Content ID 켤지 결정",
+   "스포티파이·애플 아티스트 ID 받기 → 영어판 초안(튠코어 1234655434, 입력 끝·제출 전)의 가수 칸에 넣고, 영어판 Content ID 켤지 결정 → 관리자 OK 뒤 제출",
    "발매 7일 전까지 Spotify for Artists 프로필 받고 편집 추천 신청(01-01 전)",
    "01-08 뒤: release.status live + 가게 링크, 유튜브 OAC, Musixmatch 가사"
   ]

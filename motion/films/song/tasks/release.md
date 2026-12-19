@@ -24,8 +24,9 @@
    - `<slug>-master.wav`: Suno 정식 다운로드 원곡을 44.1kHz·16비트로
    - 표지, 가사(`<slug>-lyrics.txt`), `release.md`(칸마다 넣을 것)
 5. **관리자**: 튠코어 가입·결제(우리가 대신하지 않는다)
-6. 올리기: `release.md` 표대로 채운다. AI 사용은 「예」로 밝힌다. Content ID는 끔. 마지막 「제출」은 관리자 OK를 받고 누른다.
-7. 나온 뒤: `release.status`를 `live`로 바꾸고, 가게 링크(스포티파이 등)를 song.json에 적는다. 노래 페이지(page.mjs)와 유튜브 설명에 링크를 넣을지는 관리자와 정한다. 스포티파이 가사는 Musixmatch로 따로 올린다.
+6. 올리기: `release.md` 표대로 채운다. AI 사용을 묻는 칸이 있으면 「예」로 밝힌다(2026-12-19엔 없었다). 소셜 5곳 모두 켠다(아래 「Content ID·릴스」). 장바구니($0)의 「Release Music」 = 제출 + 약관 동의 → 관리자 OK를 받고 누른다. 누르면 TuneCore Accelerator에 자동 가입된다(아래 함정).
+7. 제출 뒤(메일은 Gmail 커넥터로 우리가 직접 본다 — 관리자 2026-12-19 「메일은 수시로 확인」): 「Order Confirmation」·「Music Submitted」 → 검토(영업일 2일쯤) → 승인 메일에서 UPC·ISRC를 release에 적는다 → 스포티파이·애플 아티스트 ID를 받아 다른 언어판에 쓴다 → 발매 7일 전까지 Spotify for Artists 편집 추천 신청. 할 일 목록은 song.json release.todo(song.mjs status에 보인다).
+8. 나온 뒤: `release.status`를 `live`로 바꾸고, 가게 링크(스포티파이 등)를 song.json에 적는다. 노래 페이지(page.mjs)와 유튜브 설명에 링크를 넣을지는 관리자와 정한다. 스포티파이 가사는 Musixmatch로 따로 올린다.
 
 ## 다른 언어로 부르는 판 (관리자 2026-12-18 「그래 영어는 따로 등록해줘」)
 - 한국어 발매에 끼우지 않고 따로 낸다: 발매마다 제목·언어 표시가 하나라, 섞으면 그 언어권 검색·추천에 덜 잡힌다. 정액이라 돈은 더 들지 않는다.

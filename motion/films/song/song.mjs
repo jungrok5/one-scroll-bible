@@ -61,6 +61,10 @@ const fb = () => fbAll.items, saveFb = () => W(FB(), fbAll);
 if (cmd === 'status') {
   console.log(`주제곡 「${C.S.title || '(제목 전)'}」 — ${film} · ${C.rel} (기준서 motion/films/song/CRAFT.md)`); let next = null;
   for (const s of STAGES) { const f = F(s); console.log(`${f.length ? '✗' : '✓'} ${String(s.n).padStart(2)} ${s.id.padEnd(9)} ${s.name}${f.length ? ` — ${f.length}개` : ''}`); if (f.length && !next) next = [s, f]; }
+  // 음원 발매(release.mjs·tasks/release.md) — 단계 표 밖이라 여기서 따로 보인다(다음 세션이 status만 봐도 어디까지 왔는지)
+  const R = C.S.release; if (R) { console.log(`\n음원 발매(release) — ${R.status || '?'} · 한국어 ${R.date || '?'}${R.also ? ' · ' + Object.entries(R.also).map(([k, v]) => `${k} ${v.date || '?'}${v.status ? ' ' + v.status : ''}`).join(' · ') : ''}`);
+    for (const [k, v] of [['튠코어', R.tunecore?.state], ['제출', R.submitted], ['화이트리스트', R.whitelist && (R.whitelist.state + (R.whitelist.how ? '' : ''))], ['남은 일', R.todo]]) if (v) console.log(`  ${k}: ${String(Array.isArray(v) ? v.join(' / ') : v).slice(0, 220)}`);
+    console.log('  지시문: motion/films/song/tasks/release.md · 도구: release.mjs · 튠코어 메일은 Gmail 커넥터로 직접 확인'); }
   const open = fb().filter(x => x.status !== 'applied'); if (open.length) console.log(`\n열린 피드백 ${open.length}개: ${open.map(x => `#${x.n} ${x.said.slice(0, 30)}`).join(' / ')}`);
   if (!next) { console.log('\n모든 단계 ✓'); process.exit(0); }
   const [s, f] = next; console.log(`\nNEXT: ${s.n}. ${s.name} (song.mjs task ${film} ${s.id})`); for (const x of f.slice(0, 12)) console.log('  - ' + x); if (f.length > 12) console.log(`  … ${f.length - 12}개 더`);

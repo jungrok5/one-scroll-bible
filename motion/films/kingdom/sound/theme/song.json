@@ -221,7 +221,7 @@
   "tunecore": {
    "release_id": "1234654862",
    "url": "https://web.tunecore.com/releases/1234654862",
-   "state": "2026-12-19 Ready to Submit — 장바구니에 담김($0, Core 포함). 「Release Music」(=제출·약관 동의)은 관리자 OK 뒤",
+   "state": "2026-12-19 제출됨(주문 24258175) — 검토 대기",
    "filled": "발매: 제목·가수 원스크롤바이블(스포티파이·애플 새 프로필)·Korean·Christian/Gospel+Pop·2027-01-08·이전 발매 아니요 · 소셜: 5곳 모두(YouTube Music·Content ID/Shorts·TikTok·Facebook/Instagram·CapCut — 2026-12-19 관리자 「켜자」) · 곡: 작사·작곡 JEONGROK OH(Composer and Lyricist)·가수 역할 programming+producer·커버 아님·가사 한국어·성인 아님·틱톡 시작 0:46(1번, 첫 후렴) · 2번 판 이름 「기타 버전」 · 표지 SQ-dusk",
    "songwriter_said": "관리자 2026-12-19 「응 그렇게 넣어」 — JEONGROK OH, Composer and Lyricist",
    "ai_question": "양식 어디에도 AI 사용 질문이 없었다(발매·곡·소셜·장바구니) — 제출 전 확인 필요"
@@ -246,6 +246,13 @@
   "submitted": "2026-12-19 12:5x KST 「Release Music」 누름(관리자 「아니야 날짜 바꾸지 말자 제출해」 — 약관 동의 포함, $0) · 주문 24258175 · 발매일 2027-01-08 · 27개 가게 + 소셜 5곳. 다음: 튠코어 검토(영업일 2일쯤) → 승인 메일 → UPC·ISRC 기록 → 스포티파이·애플 아티스트 ID 받기(영어판 01-22용)",
   "accelerator": "제출 화면: 「TuneCore Accelerator — You're opted in!」(자동 가입: Spotify Discovery Mode·YouTube Creator Music·Artist Pitches 등). Discovery Mode는 추천 노출 대신 그 재생분 로열티를 깎는다 — 관리자 2026-12-19 「그대로 둬」 → 유지(해제하려면 대시보드 Accelerate Your Career)",
   "date_debate": "관리자 2026-12-19 「발매일을 25일로 하면 안되나?」 → 연말 가게 휴무(12/24–1/2)·스포티파이 추천 7일 전·한국 가게 2–3주 설명 → 「날짜 바꾸지 말자」",
-  "mail": "2026-12-19 관리자 「구글 지메일 연결해뒀으니 네가 메일 확인」 → 튠코어 메일(제출 확인 #24258175·Music Submitted·화이트리스트 티켓 자동 접수)은 Gmail 커넥터로 직접 본다"
+  "mail": "2026-12-19 관리자 「구글 지메일 연결해뒀으니 네가 메일 확인」 → 튠코어 메일(제출 확인 #24258175·Music Submitted·화이트리스트 티켓 자동 접수)은 Gmail 커넥터로 직접 본다",
+  "todo": [
+   "튠코어 승인 메일 → UPC·ISRC를 release에 기록",
+   "채널 화이트리스트 티켓 답(Gmail) — 증명 요구 시 채널 정보란 문구",
+   "스포티파이·애플 아티스트 ID 받기 → 영어판(release.also.en, 01-22) 입력, 영어판 Content ID 켤지 결정",
+   "발매 7일 전까지 Spotify for Artists 프로필 받고 편집 추천 신청(01-01 전)",
+   "01-08 뒤: release.status live + 가게 링크, 유튜브 OAC, Musixmatch 가사"
+  ]
  }
 }

@@ -47,6 +47,8 @@
 - **표지**: 제목·가수명 외 글자·주소·로고·「Out Now」 금지, 흐림·잘림 금지.
 
 ## 함정
+- **튠코어 입력 실제 순서**(2026-12-19 「빈손」 한국어): Add Release → Album → ① Release Details(제목·가수·스포티파이/애플 「기존 음악 있나」 아니요 → 「새 프로필 만들기」 확인 창 두 번·언어·장르(「Pop」이 둘: Dance 밑 Pop 말고 위쪽 단독 Pop)·발매일 MM/DD/YYYY·이전 발매 아니요·레이블·UPC는 잠김(PRO)) → ② Stores 27곳 자동 · Social Platforms에서 **YouTube Content ID/Shorts·Facebook/Instagram 체크 해제**, YouTube Music·TikTok·CapCut은 둔다 → ③ Tracks: WAV는 10MB가 넘어 확장 file_upload 불가 → `PORT=8767 node motion/youtube/serve.mjs`(origin에 web.tunecore.com 있음) + 페이지에서 fetch→File→DataTransfer→input[type=file](multiple) 주입. 곡마다 Track Info: 제목, **작사·작곡가 칸 필수(법적 실명)** — 없으면 저장이 안 된다, 가수 역할 performer 1개+producer 1개 필수, 이전 발매·커버·가사(textarea는 값 넣은 뒤 진짜 키 입력 한 번)·성인 표시·틱톡 시작(선택). 2번 곡은 「Copy From Previous」로 작사가·가수 복사. **판 이름(Version Name)은 자동완성 칸이라 글자만 치면 저장 안 된다 — 목록의 「Add "…"」를 눌러 칩으로 만들어야 한다**(미리보기 「제목 (기타 버전)」 확인). → ④ Artwork: 1MB 미만이라 file_upload로 됨 → Ready to Submit → CONTINUE TO REVIEW는 바로 **장바구니**($0)로 간다. 「Release Music」 = 제출+약관 동의 → 관리자 OK.
+- 튠코어 양식에는 AI 사용을 묻는 칸이 보이지 않았다(2026-12-19) — 다른 곳(제출 뒤·계정)에서 묻는지 확인하고 여기 적는다.
 - **환불해도 구독이 「활성」으로 남는다**(2026-12-18): PayPal 결제 환불이 끝났는데 Subscriptions 탭에 Core가 갱신일 2027-12-17로 그대로 있고, 결제 수단도 예전 PayPal로 남아 있었다.
   돈을 내지 않은 플랜이라 언제든 꺼질 수 있고(발매를 올린 뒤 꺼지면 발매가 멈춘다), 1년 뒤 갱신은 끊어 둔 결제 수단으로 가서 실패한다 → 이 상태로 발매하지 않는다.
   지원팀(같은 티켓)에 「이 플랜을 새 결제 수단으로 결제하려면 어떻게 하나」를 묻고, 답대로 결제한 뒤 Order History에 새 주문이 보이면 발매 정보를 넣는다.

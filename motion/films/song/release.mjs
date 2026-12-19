@@ -2,7 +2,7 @@
 //   node motion/films/song/release.mjs <film>[:<곡>]   → motion/out/release/<slug>/ : 음원 WAV(44.1kHz·16비트) · 표지 3000 · 가사 · 입력할 것(release.md)
 // 설정: song.json release{distributor, artist, content_id, cover, date, songwriter, tracks?} · tracks = [{version?: 'guitar', label: '기타 버전'}] — 없으면 원곡 1곡.
 //   다른 판(version)은 versions/<판>/version.json의 audio(유튜브에 올린 그 판 그대로). 여러 곡이면 한 발매(가게에서는 3곡 이하·30분 미만 = 싱글) · 표지 = thumbs.json sq(py thumbs.py) · 원곡 WAV = Suno 정식 다운로드(motion/out/<film>/theme/song.wav)
-// 발매일은 금요일(세계 공통 신곡 요일), 한국 시각 일요일 금지. Content ID는 늘 끈다(부르기·틀기·커버 자유와 부딪힘).
+// 발매일은 금요일(세계 공통 신곡 요일), 한국 시각 일요일 금지. Content ID·Facebook/Instagram은 song.json release.content_id를 따른다(2026-12-19부터 켬 — tasks/release.md 「Content ID·릴스」).
 //   node motion/films/song/release.mjs <film>[:<곡>] --as=<code>  → 다른 언어로 부르는 판의 따로 낸 발매(관리자 2026-12-18 「그래 영어는 따로 등록해줘」)
 //   설정 song.json release.also.<code> = {title, language, tracks:[{version, audio?, label}], lyrics:{file, from}, cover, date} — distributor·artist·songwriter·content_id는 release를 물려받는다
 //   (가수명은 원곡과 같게 — 다르면 스포티파이 등에 가수 페이지가 따로 생긴다). 묶음은 motion/out/release/<slug>-<code>/
@@ -80,9 +80,9 @@ const md = `# ${title} — ${R.distributor} 등록 정보 (release.mjs가 만듦
 | ℗ / © | ${year} ${R.artist} |
 | ISRC·UPC | 비워 두면 유통사가 무료로 붙여 준다 |
 | AI 사용 | 예 — 곡·노래는 Suno v6(Pro, 상업 이용 플랜)로 생성, 가사는 사람이 주제를 정하고 다듬음 |
-| **YouTube Content ID / 유튜브 수익화** | **끔** (켜면 교회·커버 영상에 클레임이 걸린다) |
-| **Facebook·Instagram 수익화(Rights Manager)** | **끔** (남의 영상에 클레임을 거는 서비스 — 커버 자유와 부딪힌다) |
-| 가게 | 위 둘 말고 전부(스포티파이·애플뮤직·유튜브 뮤직·아마존·틱톡 …). 한국 가게는 2–3주 걸리고 AI 곡이면 빠질 수 있다 |
+| **YouTube Content ID / Shorts** | ${R.content_id ? '**켬** — 쇼츠 음악 목록에 들어감. 우리 채널은 화이트리스트(youtube_preferences)' : '**끔**'} |
+| **Facebook·Instagram·Reels** | ${R.content_id ? '**켬** — 릴스 음악 목록(수익화 필수)' : '**끔**'} |
+| 가게 | 전부(스포티파이·애플뮤직·유튜브 뮤직·아마존·틱톡 …). 한국 가게는 2–3주 걸리고 AI 곡이면 빠질 수 있다 |
 | 작사·작곡 칸 | 사람 실명만 — 「Suno」·「AI」 금지 |
 
 ## 곡 목록

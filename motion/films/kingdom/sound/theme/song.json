@@ -152,7 +152,7 @@
   "_about": "음원 유통(스포티파이·애플뮤직 등) — motion/films/song/release.mjs가 올릴 묶음을 만든다(tasks/release.md)",
   "distributor": "TuneCore",
   "artist": "원스크롤바이블",
-  "content_id": false,
+  "content_id": true,
   "said": "관리자 2026-12-17: 「우리가 먼저 등록하자 튠코어?」 → 「응 튠코어로 하고 Content ID는 꺼. 원스크롤바이블로 해야지 가수명은」",
   "why": "남이 먼저 자기 곡으로 올리기 전에 날짜 찍힌 공식 발매 기록을 남긴다. Content ID는 끈다 — 켜면 교회 예배·커버 영상에 클레임이 걸려 「부르기·틀기·커버 자유」와 부딪힌다",
   "cover": "SQ-dusk",
@@ -221,9 +221,22 @@
    "release_id": "1234654862",
    "url": "https://web.tunecore.com/releases/1234654862",
    "state": "2026-12-19 Ready to Submit — 장바구니에 담김($0, Core 포함). 「Release Music」(=제출·약관 동의)은 관리자 OK 뒤",
-   "filled": "발매: 제목·가수 원스크롤바이블(스포티파이·애플 새 프로필)·Korean·Christian/Gospel+Pop·2027-01-08·이전 발매 아니요 · 소셜: YouTube Music·TikTok·CapCut만(Content ID/Shorts·Facebook/Instagram 끔) · 곡: 작사·작곡 JEONGROK OH(Composer and Lyricist)·가수 역할 programming+producer·커버 아님·가사 한국어·성인 아님·틱톡 시작 0:46(1번, 첫 후렴) · 2번 판 이름 「기타 버전」 · 표지 SQ-dusk",
+   "filled": "발매: 제목·가수 원스크롤바이블(스포티파이·애플 새 프로필)·Korean·Christian/Gospel+Pop·2027-01-08·이전 발매 아니요 · 소셜: 5곳 모두(YouTube Music·Content ID/Shorts·TikTok·Facebook/Instagram·CapCut — 2026-12-19 관리자 「켜자」) · 곡: 작사·작곡 JEONGROK OH(Composer and Lyricist)·가수 역할 programming+producer·커버 아님·가사 한국어·성인 아님·틱톡 시작 0:46(1번, 첫 후렴) · 2번 판 이름 「기타 버전」 · 표지 SQ-dusk",
    "songwriter_said": "관리자 2026-12-19 「응 그렇게 넣어」 — JEONGROK OH, Composer and Lyricist",
    "ai_question": "양식 어디에도 AI 사용 질문이 없었다(발매·곡·소셜·장바구니) — 제출 전 확인 필요"
+  },
+  "social": {
+   "youtube_music": true,
+   "content_id_shorts": true,
+   "facebook_instagram": true,
+   "tiktok": true,
+   "capcut": true
+  },
+  "content_id_said": "관리자 2026-12-19 「쇼츠릴스에서 음악이 안나오는건 아쉬운데」 → 머무르 「꿈꾸던 어른이 되었나요?」 쇼츠 사운드: 공식 음악 6.8만 Shorts vs 원본 사운드 509 → 「거기 문구를 바꿔 그리고 켜자」 — Content ID/Shorts·Facebook/Instagram 켬(튠코어 저장 확인), 이용 문구에서 「틀기 자유」 뺌",
+  "content_id_facts": "튠코어 안내(2026-12-19 읽음): 녹음(소리)만 찾는다 — 정확히 같은 음원만, 라이브·커버는 못 잡는다 → 부르기·커버는 자유 그대로. 원곡 음원을 쓴 남의 영상엔 광고+「TuneCore가 녹음 주장」 알림(막지 않음·경고 아님), 광고 수익 80%가 우리 몫. 우리 채널도 화이트리스트(Channel Preferences, web.tunecore.com/youtube_preferences — 유튜브 채널 연결 필요)를 안 하면 걸린다. 자격: 독점 권리·「제3자에게 이미 사용 허락한 곡」 아님(페북 글엔 「독점」 단서 없음) — 공개 이용 문구가 걸릴 수 있어 문구를 바꿈. 위반하면 계정 영구 차단 가능",
+  "whitelist": {
+   "state": "todo",
+   "how": "web.tunecore.com/youtube_preferences ① 유튜브 채널 연결(구글 로그인·권한 허락 = 관리자) ② 「No. … whitelist (exclude) my channel」 → 저장. 채널이 둘(한국·국제)이라 둘째 채널을 받는지 튠코어에 물어야 함. 발매(2027-01-08) 전에 끝낸다"
   }
  }
 }

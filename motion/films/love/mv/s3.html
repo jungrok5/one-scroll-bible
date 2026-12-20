@@ -102,8 +102,9 @@ function drawOutside(ctx, s) {
 const M = () => Cave.MAN;
 const BT = { stop: 81.6, turn: [82.1, 82.5], crouch: [82.55, 83.55], slump: [83.55, 84.35],
   g1: [90.2, 91.55], g2: [92.4, 93.3], speak: [89.6, 93.7] };
-// sitting: (lean, nod) keys — slumped (.95,.6); L17 straightens + face up; sinks back; L20 lifts his head to the light (two moves)
-const SITK = [[84.35, .95, .6], [88.8, .95, .6], [89.5, .62, .45], [90.1, .55, -.22], [93.7, .55, -.22], [94.35, .8, .2], [95.0, .95, .6], [103.3, .95, .6], [104.45, .32, .52], [105.5, .3, -.12]];
+// sitting: (lean, nod) keys — slumped (Cast.SLUMP); L17 straightens + face up; sinks back; L20 lifts his head to the light (two moves)
+const SL0 = Cast.SLUMP.lean, SD0 = Cast.SLUMP.nod;
+const SITK = [[84.35, SL0, SD0], [88.8, SL0, SD0], [89.5, .45, .5], [90.1, .4, -.22], [93.7, .4, -.22], [94.35, .45, .3], [95.0, SL0, SD0], [103.3, SL0, SD0], [104.45, .32, .52], [105.5, .3, -.12]];
 function sitAt(s) {
   if (s <= SITK[0][0]) return [SITK[0][1], SITK[0][2]];
   for (let i = 0; i < SITK.length - 1; i++) if (s <= SITK[i + 1][0]) { const a = SITK[i], b = SITK[i + 1], k = eio((s - a[0]) / (b[0] - a[0])); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
@@ -111,7 +112,7 @@ function sitAt(s) {
 }
 function manIn(s) {
   const MAN = M(), W = Cave.WALK, XM = Cave.XM, FEET = Cave.FEET, S = Cave.S;
-  const SL = () => MAN.seated(XM, FEET, .95, .6);
+  const SL = () => MAN.seated(XM, FEET, SL0, SD0);
   if (s < W.t1) return MAN.walk(s, W);
   if (s < (BT.turn[0] + BT.turn[1]) / 2) return MAN.stop(W, (s - BT.stop) / .45);
   let F = MAN.standLeft(W);

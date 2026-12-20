@@ -94,7 +94,7 @@ function manPose(s, cx) {
   const feetAt = k => ST.feet.map((q, i) => [lerp(SF[i][0], q[0], eio(k)), G - 7 * S * Math.sin(Math.PI * clamp(k)) * (i ? 1 : .4)]);   // drawn in to standing feet before he rises
   if (s < BT.up1[0]) {   // seated; the head lifts in two moves (back first, then the head)
     const u = (s - BT.lift[0]) / (BT.lift[1] - BT.lift[0]);
-    return seatedR(xh, SF, lerp(.74, .3, eio(u / .7)), lerp(.62, -.12, eio((u - .35) / .65)));
+    return seatedR(xh, SF, lerp(Cast.SLUMP.lean, .3, eio(u / .7)), lerp(Cast.SLUMP.nod, -.12, eio((u - .35) / .65)));
   }
   if (s < BT.up1[1]) { const k = (s - BT.up1[0]) / (BT.up1[1] - BT.up1[0]), fk = feetAt(k), A = seatedR(xh, fk, .3, -.12), B = seatedR(xh, fk, .62, .2, 48); B.sit = false;
     const F = K.mix(A, B, eio(k)); F.sit = true; F.hem = lerp(A.hem, B.hem, eio(k)); F.feet = fk; return F; }

@@ -41,13 +41,15 @@ function headT(F) {
   const Hc = [N[0] + hu[0] * 22 * F.s + hf[0] * F.s, N[1] + hu[1] * 22 * F.s + hf[1] * F.s];
   return ([u, v]) => [Hc[0] + (hf[0] * u - hu[0] * v) * F.s, Hc[1] + (hf[1] * u - hu[1] * v) * F.s];
 }
-// the mantle drawn over his head and across his face (19:13): a hood + a veil over the face's profile, plus the bag
-const VEIL = [[1, -21.5], [10, -19], [16.5, -13.5], [20, -6], [21.5, 1], [21, 8], [18.5, 14.5], [13, 19.5], [6, 23], [-3, 24], [-7, 19], [-3, 9], [-1, -6]];
+// the mantle drawn over his head and across his face (19:13): a hood + the cloth falling from the brow over the face down to
+// the hands held together at his chest, plus the bag. Owner 2026-12-21: hands held at the jaw read as choking himself — so the
+// hands never stop near the neck: they rise above the head (drawing it over) and come down to the chest, holding it closed.
+const VEIL = [[1, -21.5], [10, -19], [16.5, -13.5], [20, -6], [22, 2], [23, 12], [23.5, 24], [23, 36], [22, 48], [19, 56], [8, 58], [-2, 52], [-4, 38], [-6, 26], [-7, 19], [-3, 9], [-1, -6]];
 function wrapHold(F, k) {
   const bag = MAN.bag(F);
   return (c, col) => { bag(c, col); if (k < .5) return; const T = headT(F); c.fillStyle = col; c.beginPath(); VEIL.forEach((p, i) => { const q = T(p); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.closePath(); c.fill(); };
 }
-const faceHands = F => { const T = headT(F); return [T([12, 15]), T([17, 10])]; };
+const faceHands = F => { const T = headT(F); return [T([17, 54]), T([21, 49])]; };   // at the chest, holding the mantle closed
 
 function man(s) {
   const XM = Cave.XM, FEET = Cave.FEET, br = .015 * Math.sin(2 * Math.PI * s / 3.6);
@@ -71,7 +73,7 @@ function man(s) {
   if (s > BT.stop[1]) F.ang += .008 * Math.sin(2 * Math.PI * s / 4);   // breathing
   // hands: up the arc to the head, across the face (the mantle), down again at the release
   const hang = [0, 1].map(i => { const sh = K.shoulder(F, i); return [sh[0] - F.f * 4 * S, sh[1] + 70 * S]; });
-  const face = faceHands(F), arc = [0, 1].map(i => K.armTo({ ...F, hands: [null, null] }, i, 1.45 + .1 * i, 54).hands[i]);
+  const face = faceHands(F), arc = [0, 1].map(i => K.armTo({ ...F, hands: [null, null] }, i, 2.65 + .1 * i, 60).hands[i]);   // above the head
   const open = [0, 1].map(i => K.armTo({ ...F, hands: [null, null] }, i, .32 + .06 * i, 70).hands[i]);
   F.hands = [0, 1].map(i => {
     let h = F.hands && F.hands[i] && s < BT.wrap[0] ? F.hands[i] : hang[i];

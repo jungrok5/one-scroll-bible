@@ -38,6 +38,9 @@
   const K = ShadowStage, C = K.C, TAU = Math.PI * 2;
   const Cast = {};
   Cast.EMBER = '#d8533a';
+  // the slumped sit under the shrub / in the cave: sitting on the ground hugging his knees, the back only a little forward and the
+  // head dropped onto the knees (owner 2026-12-21: lean .95 nod .6 read as lying face-down — 「쪼그려 앉아 고개를 숙인 느낌」)
+  Cast.SLUMP = { lean: .5, nod: .85 };
   const toHex = Cast.toHex = c => '#' + c.map(v => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('');
 
   // ---------------------------------------------------------------- sky

@@ -45,7 +45,7 @@
   const k01 = (s, [a, b]) => eio((s - a) / (b - a));
 
   // ---------------- the man ----------------
-  const SL = () => MAN.seated(XM, FEET, .95, .6), UP = () => MAN.seated(XM, FEET, .28, -.05);
+  const SLN = Cast.SLUMP.lean, SLD = Cast.SLUMP.nod, SL = () => MAN.seated(XM, FEET, SLN, SLD), UP = () => MAN.seated(XM, FEET, .28, -.05);
   function walkX(s) {
     if (s < BT.walkA[1]) return lerp(LY.x0, XP, ramp((s - BT.walkA[0]) / (BT.walkA[1] - BT.walkA[0]), 0, .3));
     return lerp(XP, LY.xEnd, ramp((s - BT.walkB[0]) / (BT.walkB[1] - BT.walkB[0]), .2, .3));
@@ -75,12 +75,12 @@
       const sob = s < BT.sob[1] ? Math.max(0, Math.sin(2 * Math.PI * (s - BT.sob[0]) / 1.05)) * (1 - ss(BT.sob[1] - 1.2, BT.sob[1], s)) * (s > BT.sob[0] ? 1 : 0) : 0;
       const breath = .012 * Math.sin(2 * Math.PI * s / 3.6) * ss(BT.sob[1], BT.sob[1] + 1, s);
       const st = Math.sin(Math.PI * clamp((s - BT.stir[0]) / (BT.stir[1] - BT.stir[0])));
-      return MAN.seated(XM, FEET, .95 - .05 * sob + breath - .04 * st, .6 + .05 * sob - .1 * st);
+      return MAN.seated(XM, FEET, SLN - .05 * sob + breath - .04 * st, SLD + .05 * sob - .1 * st);
     }
     if (s < BT.reach[0]) {
       // the lift in two moves: the back straightens first (the bowed head comes back, away from the visitor), then the head rises
       const u = (s - BT.lift[0]) / (BT.lift[1] - BT.lift[0]);
-      F = MAN.seated(XM, FEET, lerp(.95, .28, eio(u / .7)), lerp(.6, -.05, eio((u - .35) / .65)));
+      F = MAN.seated(XM, FEET, lerp(SLN, .28, eio(u / .7)), lerp(SLD, -.05, eio((u - .35) / .65)));
       const br = k01(s, BT.branches) * (1 - k01(s, BT.branchesDown)), him = k01(s, BT.toHim) * (1 - k01(s, BT.toHimEnd));
       F.tilt += .42 * br + .16 * him; F.ang += .05 * br;   // f = −1: + tilt lifts the face
       return F;

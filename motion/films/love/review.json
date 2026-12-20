@@ -72,8 +72,10 @@
    "at": "2026-12-20 21:41 KST",
    "who": "관리자",
    "said": "(2026-12-20) 뮤직비디오 초안 페이지 만들어줘 → 「기존 문법말고 다른 문법대로 만들어도되는데 비슷한것들만 고르것 같은데」 「내가 기존에 영상만들면서 지시했던것들말고 이 노래에 가장 어울리는거 찾아봐」",
-   "status": "open",
-   "round": 0
+   "status": "applied",
+   "round": 0,
+   "applied": "방향 페이지 https://claude.ai/artifact/ETfhmSVuE7bRJTLquHmt8g — 기존 영상 규칙 빼고 motion-skills 전체에서 A 마음마다 바뀌는 종이(추천) · B 감성 애니 · C 살아 있는 파스텔화 · 1시간판 painted-cinemagraph",
+   "applied_at": "2026-12-20 21:41 KST"
   }
  ],
  "process_changes": [],

@@ -53,6 +53,14 @@ for (const s of N.filter(n => n.kind === 'song')) { W(s.key, 'desc', 'h', '노�
   W(s.key, 'pin', 'h', '노래 고정 댓글에 본편 줄(본편 공개 뒤 — comments.json에 넣고 yt-api.mjs pin-line <id> "📺" "<줄>")'); }
 for (const s of N.filter(n => n.kind === 'songshort')) W(s.key, 'related', 'song:single', '노래 쇼츠 → 전곡');
 W('song:single', 'end', 'h', '노래 최종 화면에 본편');
+// rule yt-surfaces (관리자 2026-12-20 "다 하자"): cards, the playlist on the end screen, ?list= links, the subscribe-confirm line,
+// the channel home highlight for returning subscribers and the community post (no polls)
+W('engine', 'card', 'h', '허브의 그 시대 장면에 새 본편 카드(스튜디오 정보 카드 → uploaded.json film.ko-narr.cards)');
+W('engine', 'list', 'h', '허브 설명의 새 본편 링크에 ?list=본편 모아 보기(desc-links.mjs)'); W('h', 'list', 'engine', '본편 설명의 14분 링크에 ?list=(desc-links.mjs)');
+W('h', 'sub', 'h', '본편 설명에 구독 확인 줄(desc-links.mjs)'); W('h', 'endpl', 'h', '본편 최종 화면에 재생목록 「본편 모아 보기」');
+for (const k of ['song:single', 'song:loop60']) W(k, 'sub', k, '노래 설명에 구독 확인 줄(desc-links.mjs)');
+W('engine', 'hl', 'h', '채널 홈 「하이라이트(재방문 구독자 대상)」 = 새 본편(스튜디오 → uploaded.json _channel_ko.returning_highlight)');
+W('h', 'post', 'h', '공개 날 커뮤니티 게시물(투표 없음, 글은 관리자 확인 → uploaded.json {film}.community_post)');
 
 let desc = {};
 if (CHECK) {
@@ -64,14 +72,21 @@ if (CHECK) {
     for (const v of j.items || []) desc[v.id] = { d: v.snippet.description || '', privacy: v.status.privacyStatus, at: v.status.publishAt || null };
   }
 }
+const PL = 'PLaTgTvGcbOng', CH = U._channel_ko || {};
 const rec = n => n.key === 'h' ? F.h : n.key === 'v' ? F.v : n.key.startsWith('clip:') ? F.clips?.[n.key.slice(5)] : n.key.startsWith('song:') ? T[n.key.slice(5)] : n.key === 'engine' ? (F.points_from_14min || null) : null;
 const rows = want.map(w0 => { let w = w0; const a = by(w.from), b = by(w.to); let st;
   if (!a?.id || !b?.id) { st = '…'; w = { ...w, wait: [a, b].filter(n => !n?.id).map(n => n?.label || '?').join('·') + ' 아직 안 올림' }; }
   else if (w.where === 'desc') st = !CHECK ? '?' : desc[a.id] ? (desc[a.id].d.includes(b.id) ? '✓' : '✗') : '?';
+  else if (w.where === 'list') st = !CHECK ? '?' : desc[a.id] ? (new RegExp(b.id + '[?&]list=' + PL).test(desc[a.id].d) ? '✓' : '✗') : '?';
+  else if (w.where === 'sub') st = !CHECK ? '?' : desc[a.id] ? (desc[a.id].d.includes('sub_confirmation=1') ? '✓' : '✗') : '?';
+  else if (w.where === 'card') st = JSON.stringify((a.key === 'engine' ? U.film?.['ko-narr']?.cards : rec(a)?.cards) || []).includes(b.id) ? '✓' : '✗';
+  else if (w.where === 'endpl') st = JSON.stringify(rec(a)?.end_screen || rec(a)?.endscreen || '').includes(PL) ? '✓' : '✗';
+  else if (w.where === 'hl') st = CH.returning_highlight?.id === b.id ? '✓' : '✗';
+  else if (w.where === 'post') st = F.community_post ? '✓' : '✗';
   else { const r = rec(a) || {}, v = w.where === 'pin' ? r.pinned_comment : w.where === 'end' ? (r.end_screen || r.endscreen) : r.related; st = v && (String(JSON.stringify(v)).includes(b.id) || (w.where === 'related' && String(v) === b.key.split(':').pop())) ? '✓' : '✗'; }
   return { ...w, fromLabel: a?.label || w.from, toLabel: b?.label || w.to, st }; });
 const W1 = Math.max(...rows.map(r => r.fromLabel.length));
-for (const r of rows) console.log(`${r.st} ${r.fromLabel.padEnd(W1)}  ${({ desc: '설명', pin: '고정 댓글', end: '최종 화면', related: '관련 동영상' })[r.where].padEnd(5)} → ${r.toLabel}   (${r.why})${r.wait ? ' — ' + r.wait : ''}`);
+for (const r of rows) console.log(`${r.st} ${r.fromLabel.padEnd(W1)}  ${({ desc: '설명', pin: '고정 댓글', end: '최종 화면', related: '관련 동영상', list: '링크 목록', sub: '구독 줄', card: '카드', endpl: '끝 재생목록', hl: '홈 하이라이트', post: '게시물' })[r.where].padEnd(5)} → ${r.toLabel}   (${r.why})${r.wait ? ' — ' + r.wait : ''}`);
 const miss = rows.filter(r => r.st === '✗'), wait = rows.filter(r => r.st === '…');
 console.log(`\n${rows.length}개 중 ✓ ${rows.filter(r => r.st === '✓').length} · ✗ ${miss.length} · 대상이 아직 없음 ${wait.length}${CHECK ? '' : ' · 설명은 --check로 확인'}`);
 if (CHECK) writeFileSync(join(OUT, `${film}-crosslinks.json`), JSON.stringify({ at: new Date().toISOString(), rows }, null, 1));

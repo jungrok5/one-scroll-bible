@@ -11,7 +11,7 @@ CRAFT.md 6절(소리) · 7절(시안 행렬과 비용)을 읽는다.
 3. 기록: `{dir}/suno-songs-v<N>.json` — `{ _about, model, vocal_gender, calls: [{ idempotency_key, lyrics: "lyrics-v2.md 가사안 1", title, style, negative_style, clips: [{label:"1C-1", id, url, sec}] }] }`.
    라벨 = 가사안 번호 + 스타일 글자 + take(1C-2). `make.json` `sketches`에 파일 이름, `styles`에 쓴 스타일.
 4. 생성 결과는 내려받지 않는다(다운로드 크레딧) — 고르기는 Suno 링크로 듣는다.
-5. **AI 티**(CRAFT 6-3): 같은 질문(목소리만 — 음정 흔들림 · 뭉개진 음절 · 얇고 유리 같은 긴 음, 시각과 함께)을 「빈손」 1C-2(27438897)에도 던져 1분당 지적 수를 나란히 적는다(). 판별기 는 받은 곡에만, 참고로(「빈손」도 1.00).
+5. **AI 티**(CRAFT 6-3): 같은 질문(목소리만 — 음정 흔들림 · 뭉개진 음절 · 얇고 유리 같은 긴 음, 시각과 함께)을 「빈손」 1C-2(27438897)에도 던져 1분당 지적 수를 나란히 적는다(clips[].heard.per_min). 판별기 ai-check.py는 받은 곡에만, 참고로(「빈손」도 1.00).
 6. 곡마다 Suno 듣기(`audio-listen`, 무료)로 구간을 묻고 `clips[].heard`에(브리지가 작아졌나 · 마지막 후렴이 가장 큰가 · 조 올림 · 들린 브리지 진행 · 박자). 크기는 Suno 추정치(실측은 고른 곡을 받은 뒤).
    **진행은 「구간 라벨 말고 피아노 음으로」라고 물어야 한다** — 그냥 물으면 가사 칸의 `[Bridge – … chords IV–V–iii–vi]`를 그대로 읽어 돌려준다(love 2026-12-18).
    **커버를 물을 때 원곡 id나 「cover of another song」을 질문에 쓰지 않는다** — 「content moderation」으로 거절된다(love 2026-12-18, 두 번). 커버와 원곡을 따로 물어 비교한다. 커버는 새 가사의 구간 머리(`[Final Chorus – … loudest part of the song]`)보다 **원곡의 흐름**을 따르는 듯하다(5V-1 마지막 후렴이 가장 크지 않음) — 원곡이 그 흐름을 갖췄는지 먼저 본다.

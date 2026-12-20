@@ -45,7 +45,13 @@
       "per_min": 2.6,
       "final_chorus_loudest": true,
       "bridge_softer": true,
-      "missing_lines": false
+      "missing_lines": false,
+      "final_chorus_loudest_measured": false,
+      "lufs": {
+       "chorus2": -14.4,
+       "bridge": -13.5,
+       "final_chorus": -14.9
+      }
      }
     },
     {
@@ -103,7 +109,7 @@
    ]
   }
  ],
- "downloaded": false,
+ "downloaded": "17H-1 (wav+mp3, 2026-12-20)",
  "owners": {
   "at": "2026-12-20 KST",
   "said": "17H-1 · 17H-2 둘 중 고르는 중 · 17W-2는 완전 AI 노래 같다 · H 1·2 더 들어 보겠다"

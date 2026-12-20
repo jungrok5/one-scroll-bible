@@ -1,6 +1,7 @@
 """받은 곡(Suno)의 한 자리 결함만 고친다 — 마스터 단계. 고친 자리 밖은 한 샘플도 바꾸지 않는다.
 
   python motion/films/song/repair.py <in.wav> --scan <t0> <t1> [<ref_t0>]     # 끊김(가운데 소리가 주변보다 12 dB+ 빠짐)·위상 뒤집힘(S > M) 찾기
+  python motion/films/song/repair.py <stems/vocals-1.wav> --spikes <t0> <t1> [--db 6]     # 목소리 트랙에서 홀로 튄 「뚝·딱」 찾기
   python motion/films/song/repair.py <in.wav> --compare <t> <ref_t> [--len 0.2] # 같은 가사를 부른 다른 후렴과 대역별 크기 비교
   python motion/films/song/repair.py <in.wav> <out.wav> patch <from> <to>       # 끊긴 자리를 바로 앞 소리로 메움(파형이 가장 잘 맞는 지연을 찾아 15 ms씩 겹침)
   python motion/films/song/repair.py <in.wav> <out.wav> comp <from> <to> --vocal <stems/vocals-1.wav> --lag <초>  # 목소리 조각을 같은 가사의 다른 후렴 목소리로 바꿔 끼움(가장 확실)
@@ -40,6 +41,21 @@ def scan(x, sr, t0, t1):
         nb = np.r_[r[i - 10:i - 3, 1], r[i + 4:i + 11, 1]].mean()
         if nb - r[i, 1] > 12 or (r[i, 2] - r[i, 1] > 0 and r[i, 1] > -50):
             hits.append(f'{r[i, 0]:.3f}  M {r[i, 1]:.0f} dB (주변 {nb:.0f})  S-M {r[i, 2] - r[i, 1]:+.0f}')
+    return hits
+
+
+def spikes(x, sr, t0, t1, db=6.0):
+    """10 ms 칸의 봉우리가 앞뒤 0.1 s 중앙값보다 db 이상 높고 홀로 선 칸 — 목소리 트랙(stems)에서 「뚝·딱」 찾기.
+    「love」 #32: 목소리 트랙 2:46.16에 홀로 8 dB 높은 칸(후렴 2 같은 자리엔 없음)."""
+    m, h = x.mean(1), int(0.01 * sr)
+    a0, a1 = int(t0 * sr), min(int(t1 * sr), len(m))
+    pk = np.array([np.abs(m[i:i + h]).max() for i in range(a0, a1 - h, h)])
+    pk = 20 * np.log10(pk + 1e-9)
+    hits = []
+    for i in range(10, len(pk) - 10):
+        nb = np.median(np.r_[pk[i - 10:i], pk[i + 1:i + 11]])
+        if pk[i] - nb >= db and pk[i] - max(pk[i - 1], pk[i + 1]) >= db / 2 and pk[i] > -30:
+            hits.append(f'{t0 + i * 0.01:.2f}  봉우리 {pk[i]:.1f} dBFS (주변 {nb:.1f})')
     return hits
 
 
@@ -114,6 +130,9 @@ def main():
         if len(sys.argv) > 5 and not sys.argv[5].startswith('--'):
             r0 = float(sys.argv[5])
             print(f'비교 {r0}-{r0 + t1 - t0}:', *(scan(x, sr, r0, r0 + t1 - t0) or ['없음']), sep='\n  ')
+        return
+    if sys.argv[2] == '--spikes':
+        print(*(spikes(x, sr, float(sys.argv[3]), float(sys.argv[4]), arg('--db', 6.0)) or ['없음']), sep='\n')
         return
     if sys.argv[2] == '--compare':
         a, b = bands(x, sr, float(sys.argv[3]), arg('--len', 0.2)), bands(x, sr, float(sys.argv[4]), arg('--len', 0.2))

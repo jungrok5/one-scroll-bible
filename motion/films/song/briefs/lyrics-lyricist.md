@@ -16,5 +16,7 @@ Review as a lyricist:
 This is a report only. Do not edit files. In Korean, under 750 words:
 - Per draft: the 2-2 checklist as a compact table (# · ✓/△/✗ · the lines it concerns), then strengths, weak lines with concrete rewrites, and a 10-point score.
 - Which draft is strongest and why.
-- 2–3 alternative chorus hook lines that keep the same meaning.
+- 2–3 alternative chorus hook lines that keep the same meaning — only for a first round of several drafts; skip them once the owners have picked a draft.
 Do not change the theology: no new claims about what Jesus said or felt.
+
+Restraint (CRAFT 5 — one voice): a lyric that many reviewers have edited line by line loses its single voice and stops moving the owners (「love」 v14–v16, 2026-12-20). Once the owners have picked a draft, first name the lines that must NOT be touched (「건드리면 안 되는 줄」). Then list at most 3 broken lines, most important first: a doctrine error, a mishearing, or a line the listener cannot follow. Give at most one minimal replacement each, with the same syllable count and voice. Do not rewrite whole sections or add polish for its own sake. "No change needed" is a good answer.

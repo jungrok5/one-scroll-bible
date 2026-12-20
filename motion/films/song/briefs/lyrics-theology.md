@@ -11,3 +11,5 @@ Check each draft line by line:
 6. Note any line that is fine theologically but could mislead a novice.
 
 This is a report only. Do not edit files. Reply in Korean, under 600 words. Per draft: BLOCKER / MAJOR / MINOR items, each with the line, the problem and a suggested replacement line that keeps the line's syllable count (8–11) and its ending sound. Then a one-line verdict per draft and which draft is theologically strongest.
+
+Restraint (CRAFT 5 — one voice): a lyric that many reviewers have edited line by line loses its single voice (「love」 v14–v16, 2026-12-20). Suggest a replacement only for BLOCKER and MAJOR items, keep each one minimal, and name the lines that must not be touched. MINOR items are notes for the record, not edits.

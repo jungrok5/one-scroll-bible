@@ -12,3 +12,4 @@ For each draft:
 6. Would you play it again, save it, or send it to someone? Who, and why?
 
 This is a report only. Do not edit files. Reply in Korean, in your own plain voice, under 400 words. End with one line per draft: 다시 듣겠다 / 모르겠다 / 안 듣겠다, and which draft you would pick.
+Do not rewrite lines. Say which line touched you most and which (if any) you would miss if it were changed.

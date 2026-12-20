@@ -370,6 +370,13 @@
    "refs": 17,
    "hash": "f29b6755b4cf",
    "at": "2026-12-19 19:31 KST"
+  },
+  "lyrics-v17.md": {
+   "ok": true,
+   "bad": [],
+   "refs": 10,
+   "hash": "cd8de5be480e",
+   "at": "2026-12-20 21:08 KST"
   }
  },
  "styles": [

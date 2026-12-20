@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>그만하고 싶은가요 MV · S4 (109.5–136.8)</title>
+</head>
+<body>
+<script src="lib.js"></script>
+<script src="kit-shadowstage.js"></script>
+<script src="frame.js"></script>
+<script src="cast.js"></script>
+<script>
+/* S4 — chorus 2 (L08–L13), song 109.5–136.8 s. NOT MADE YET: an empty black gate in the theatre (so render.mjs can always join all six parts).
+   Plan (review.json mv_plan.parts S4): he covers his face with his cloak (19:13) and stands in the light at the cave mouth.
+   To make it: draw the 1440×1080 picture in picture(ctx, t, s) — t = local 0…DUR, s = song seconds; time beats in song
+   seconds against sound/theme/mv-lyrics.json. Use Cast.* for the man / visitor / shrub / fire (see cast.js), keep the
+   lyric bands calm (frame.js), no words in the picture. See s2.html for a finished part. */
+const T0 = 109.5, DUR = 27.3;
+Frame.run({ T0, dur: DUR /* , init, picture: (ctx, t, s) => { … }, lit: t => .5 */ });
+</script>
+</body>
+</html>

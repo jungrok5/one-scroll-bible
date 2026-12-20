@@ -110,7 +110,21 @@ function segments(a, b) {
   return segs;
 }
 
-if (what === 'single') {
+if (what === 'range') {
+  // 구간 미리 보기(가사 새김) — node build.mjs <film> range h|v <a> <b>  → motion/out/<work>-range-<h|v>-<a>-<b>.mp4
+  // 그림을 새로 그리는 뮤비(love 그림자 극장)는 구간이 하나씩 나오므로 가사까지 얹어 관리자에게 보인다(2026-12-21 「노래 가사가 나와야지 영상에」)
+  const [ori, a, b] = [arg, +process.argv[5], +process.argv[6]], out = join(OUT, `${C.S.work}-range-${ori}-${a}-${b}.mp4`);
+  if (!/^[hv]$/.test(ori) || !(b > a)) { console.error('range h|v <a> <b>'); process.exit(1); }
+  if (ori === 'v') portrait({ a, b, label: ' ', lyric_y: E.lyric_y_v }, out);
+  else { fontReady(); const len = b - a, segs = segments(a, b), [inputs, parts, last] = chain(segs, 'h');
+    const ass = assHead(1920, 1080, [`Style: Lyric,Binson Serif,${LH},&H00E0ECF3,&H00E0ECF3,&H50000000,&H00000000,0,0,0,0,100,100,1,0,1,3.6,0,2,80,80,0,1`]);
+    const yb = 1080 - 56, yt = yb - EH * 1.62 * (wraps(EH, MAXH) ? 2 : 1);
+    for (const c of slots(LY)) { if (c.mb <= a + .2 || c.show >= b) continue; ass.push(lyricLine({ ...c, show: Math.max(c.show, a), mb: Math.min(c.mb, b) }, 960, c.slot ? yb : yt, EH, MAXH, a)); }
+    writeAss('range.ass', ass);
+    parts.push(`[${last}]subtitles=range.ass:fontsdir=.,fade=t=in:st=0:d=0.5,fade=t=out:st=${(len - 1).toFixed(2)}:d=1[v]`);
+    ff([...inputs, '-ss', String(a), '-t', len.toFixed(3), '-i', AUDIO, '-filter_complex', parts.join(';'), '-map', '[v]', '-map', `${segs.length}:a`, '-t', len.toFixed(3), ...ENC, out]);
+    console.log('→', out); }
+} else if (what === 'single') {
   fontReady();
   const segs = E.shots.map(([s0, s1, src]) => ({ s0, s1, src }));
   const [inputs, parts, last] = chain(segs, 'h');
@@ -120,7 +134,7 @@ if (what === 'single') {
     'Style: Sub,Binson Serif,46,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.4,0,5,80,80,0,1']);
   const yb = 1080 - 56, yt = yb - EH * 1.62 * (wraps(EH, MAXH) ? 2 : 1);   // 아래 자리 = 화면 아래에서 56 px, 위 자리 = 그 위 한 줄(본편 줄 간격 ≈ 1.6)
   for (const c of slots(LY)) ass.push(lyricLine(c, 960, c.slot ? yb : yt, EH, MAXH));
-  for (const c of [E.title, E.end]) { const y = c.y || 500, T = titleFit(c.main, 140, 14, MAXH);
+  for (const c of [E.title, E.end]) { if (!c) continue; const y = c.y || 500, T = titleFit(c.main, 140, 14, MAXH);   // title: null = 처음 제목 없음(노래가 바로 시작하는 곡 — love)
     ass.push(`Dialogue: 1,${t(c.a)},${t(c.b)},Title,,0,0,0,,{\\fad(1200,1200)\\blur6\\pos(960,${y - T.dy})}${T.s}`);
     const U = titleFit(c.sub, 46, 4, MAXH, true);
     ass.push(`Dialogue: 1,${t(c.a + .6)},${t(c.b)},Sub,,0,0,0,,{\\fad(1200,1200)\\blur5\\pos(960,${y + 112 - U.dy})}${U.s}`); }
@@ -158,7 +172,7 @@ if (what === 'single') {
 // 세로 영상 [S.a, S.b] — 장면 조각(v 렌더) + 두 줄 가사(가운데 아래, 뒤에 부드러운 어둠 띠) + 위 꼬리표 (+ full이면 처음 제목·끝 글자)
 function portrait(S, out) {
   fontReady();
-  const len = S.b - S.a, ly = S.lyric_y || (S.full ? 1380 : 1430), segs = segments(S.a, S.b), yb = ly + EV * .84, yt = wraps(EV, MAXV) ? yb - EV * 1.62 * 2 : ly - EV * .78;
+  const len = S.b - S.a, ly = S.lyric_y || E.lyric_y_v || (S.full ? 1380 : 1430), segs = segments(S.a, S.b), yb = ly + EV * .84, yt = wraps(EV, MAXV) ? yb - EV * 1.62 * 2 : ly - EV * .78;
   const [inputs, parts, last] = chain(segs, 'v');
   const ass = assHead(1080, 1920, [
     `Style: Lyric,Binson Serif,${LV},&H00E0ECF3,&H00E0ECF3,&H28000000,&H70000000,0,0,0,0,100,100,1,0,1,5,2,5,60,60,0,1`,
@@ -169,8 +183,8 @@ function portrait(S, out) {
     ass.push(lyricLine({ ...c, show: Math.max(c.show, S.a), mb: Math.min(c.mb, S.b) }, 540, c.slot ? yb : yt, EV, MAXV, S.a)); }
   ass.push(`Dialogue: 1,${t(.3)},${t(len)},Tag,,0,0,0,,{\\fad(900,900)\\blur5\\pos(540,${S.tag_y || 250})}${fit(S.label || E.shorts_label, 50 / K, 960, 4)}`);
   if (S.full) { const ta = LY[0].a - 1.2 - S.a;   // 첫 가사가 흐리게 뜨기 전까지 제목
-    const TT = titleFit(E.title.main, 124, 14, 960), TE = titleFit(E.end.main, 124, 14, 960);
-    if (ta > 2.5) { ass.push(`Dialogue: 1,${t(.4)},${t(ta)},Title,,0,0,0,,{\\fad(900,700)\\blur6\\pos(540,${820 - TT.dy})}${TT.s}`);
+    const TT = titleFit(E.title?.main || '', 124, 14, 960), TE = titleFit(E.end.main, 124, 14, 960);
+    if (E.title && ta > 2.5) { ass.push(`Dialogue: 1,${t(.4)},${t(ta)},Title,,0,0,0,,{\\fad(900,700)\\blur6\\pos(540,${820 - TT.dy})}${TT.s}`);
       const U = titleFit(E.title.sub, 54, 4, 960, true); ass.push(`Dialogue: 1,${t(.9)},${t(ta)},Sub,,0,0,0,,{\\fad(900,700)\\blur5\\pos(540,${935 - U.dy})}${U.s}`); }
     const ea = Math.max(LY.at(-1).b - S.a + .3, len - 9);
     if (len - ea > 3) { ass.push(`Dialogue: 1,${t(ea)},${t(len)},Title,,0,0,0,,{\\fad(1200,900)\\blur6\\pos(540,${820 - TE.dy})}${TE.s}`);

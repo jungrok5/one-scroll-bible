@@ -138,8 +138,10 @@
    "at": "2026-12-21 00:17 KST",
    "who": "관리자",
    "said": "(2026-12-21) v3에: 「응 이 틀로 전체 만들어줘 그런데 노래 가사가 나와야지 영상에. 로뎀나무 글씨 나올 일이 있나」",
-   "status": "open",
-   "round": 0
+   "status": "applied",
+   "round": 0,
+   "applied": "가사를 화면에 새김(build.mjs range/single — 노래방식 두 줄), 「로뎀나무 아래」 상자·여는 카드 뺌. 1절~후렴1 세로 미리보기 보냄",
+   "applied_at": "2026-12-21 00:46 KST"
   }
  ],
  "process_changes": [],

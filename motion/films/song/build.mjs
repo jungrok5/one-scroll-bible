@@ -162,7 +162,7 @@ if (what === 'range') {
   const MAX = +(arg || 179.5), first = LY[0], last = LY.at(-1), lo = first.a - 1.2, hi = last.b + .6, spare = MAX - (hi - lo);
   if (spare < 3) { console.error(`가사만 ${(hi - lo).toFixed(1)} s — ${MAX} s 안에 못 넣는다`); process.exit(1); }
   const pre = Math.min(lo, spare * .4), post = Math.min(E.duration - hi, spare - pre), a = +(lo - pre).toFixed(2), b = +(hi + post).toFixed(2);
-  portrait({ a, b, label: `${E.title.main} · ${E.title.sub}`, full: true }, join(OUT, `${C.S.work}-vfull.mp4`));
+  portrait({ a, b, label: `${(E.title || E.end).main} · ${(E.title || E.end).sub}`, full: true }, join(OUT, `${C.S.work}-vfull.mp4`));
 } else if (what === 'upload-copy') {
   // 유튜브에 올릴 1440p 사본 — 본편과 같은 규칙(rules.json upload-1440: 1080p는 유튜브가 낮은 비트레이트로만 다시 압축). 인스타·스레드는 1080 그대로
   const fs = [single, join(OUT, `${C.S.work}-vfull.mp4`)].filter(existsSync);

@@ -437,6 +437,24 @@
     "db": 2,
     "said": "관리자: 마지막 후렴 올려줘",
     "file": "audio/love-master.mp3"
+   },
+   {
+    "at": "2026-12-20T12:46:25.106Z",
+    "section": "final_chorus",
+    "db": 2,
+    "said": "다시 만듦 — 2:45 잡음 고친 원본 위에",
+    "file": "audio/love-master.mp3"
+   }
+  ],
+  "repair": [
+   {
+    "at": "2026-12-20T12:46:18.104Z",
+    "kind": "click-fade",
+    "from": 165.15,
+    "to": 165.3,
+    "fade_out_s": 0.05,
+    "said": "관리자: 2분45초에 소리가 튄다/잡음 (러브 마스터)",
+    "left": []
    }
   ]
  },

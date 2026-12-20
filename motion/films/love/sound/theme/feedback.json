@@ -241,6 +241,15 @@
    "status": "applied",
    "applied": "pick.why · CRAFT 1절",
    "applied_at": "2026-12-20 21:25 KST"
+  },
+  {
+   "n": 28,
+   "at": "2026-12-20 21:32 KST",
+   "who": "관리자",
+   "said": "(2026-12-20) 「마지막 후렴 올려줘」",
+   "status": "applied",
+   "applied": "section-gain.mjs final_chorus +2 dB → love-master(마지막 후렴 −12.9 > 브리지 −13.5)",
+   "applied_at": "2026-12-20 21:32 KST"
   }
  ]
 }

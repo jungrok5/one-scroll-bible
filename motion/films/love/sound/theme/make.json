@@ -429,7 +429,16 @@
     "wav": "motion/out/love/theme/love-song.wav (커밋 안 함)"
    },
    "wav": "48 kHz 16-bit stereo"
-  }
+  },
+  "gain": [
+   {
+    "at": "2026-12-20T12:32:13.654Z",
+    "section": "final_chorus",
+    "db": 2,
+    "said": "관리자: 마지막 후렴 올려줘",
+    "file": "audio/love-master.mp3"
+   }
+  ]
  },
  "title_check": "2026-12-18 웹 검색: 「내가 널 잊을 줄 알았니」 같은 제목 곡 못 찾음(멜론·유튜브 직접 확인은 공개 전에)",
  "first_round_liked": {

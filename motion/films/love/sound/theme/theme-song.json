@@ -118,5 +118,29 @@
   ],
   "note": "후렴 첫 줄 — 세 번 모두 같은 선율"
  },
- "dynamics_note": "가장 큰 곳은 브리지(-13.5)이고 마지막 후렴(-14.9)은 후렴2(-14.4)보다도 작다 — Suno 듣기는 「마지막 후렴이 가장 큼」이라 답했지만 실측은 아니다(「빈손」과 같은 모양). 마스터에서 마지막 후렴을 +1–2 dB 올릴지 귀로 판단."
+ "dynamics_note": "가장 큰 곳은 브리지(-13.5)이고 마지막 후렴(-14.9)은 후렴2(-14.4)보다도 작다 — Suno 듣기는 「마지막 후렴이 가장 큼」이라 답했지만 실측은 아니다(「빈손」과 같은 모양). 마스터에서 마지막 후렴을 +1–2 dB 올릴지 귀로 판단.",
+ "master": {
+  "file": "love-master.wav · audio/love-master.mp3",
+  "gain": {
+   "section": "final_chorus",
+   "db": 2,
+   "ramp_in_s": 1,
+   "ramp_out_s": 2.3
+  },
+  "integrated_lufs": -15.2,
+  "true_peak_dbfs": -3.1,
+  "sections_lufs": {
+   "intro": -58.7,
+   "verse1": -20.6,
+   "pre1": -17.1,
+   "chorus1": -15.4,
+   "interlude1": -20.4,
+   "verse2": -15.9,
+   "pre2": -14.3,
+   "chorus2": -14.4,
+   "bridge": -13.5,
+   "final_chorus": -12.9,
+   "outro": -19.7
+  }
+ }
 }

@@ -3,6 +3,7 @@
   python motion/films/song/repair.py <in.wav> --scan <t0> <t1> [<ref_t0>]     # 끊김(가운데 소리가 주변보다 12 dB+ 빠짐)·위상 뒤집힘(S > M) 찾기
   python motion/films/song/repair.py <in.wav> --compare <t> <ref_t> [--len 0.2] # 같은 가사를 부른 다른 후렴과 대역별 크기 비교
   python motion/films/song/repair.py <in.wav> <out.wav> patch <from> <to>       # 끊긴 자리를 바로 앞 소리로 메움(파형이 가장 잘 맞는 지연을 찾아 15 ms씩 겹침)
+  python motion/films/song/repair.py <in.wav> <out.wav> comp <from> <to> --vocal <stems/vocals-1.wav> --lag <초>  # 목소리 조각을 같은 가사의 다른 후렴 목소리로 바꿔 끼움(가장 확실)
   python motion/films/song/repair.py <in.wav> <out.wav> deess <from> <to> [--above 3000] [--cut 14] [--ramp 0.02]  # 거친 「ㅅ」만 줄임
 
 --scan에 ref_t0(같은 가사를 부른 다른 후렴의 시작)를 주면 그 자리도 같이 훑는다 — 거기 없고 여기만 있으면 결함이다.
@@ -65,6 +66,26 @@ def patch(x, sr, t0, t1):
     return out, lag / sr, best / 2
 
 
+def comp(x, sr, t0, t1):
+    """목소리 한 조각을 같은 가사를 부른 다른 후렴의 목소리로 바꿔 끼운다(녹음 엔지니어의 comp).
+    --vocal <목소리 트랙 wav>(Suno stems) --lag <초>(여기 − 다른 후렴; 목소리 크기 곡선으로 찾은 값) [--xf 0.02]
+    섞인 소리 = 원래 섞인 소리 − 이 자리 목소리 + 다른 후렴 목소리(크기 맞춤), 양 끝 --xf 초 코사인."""
+    v, vsr = sf.read(sys.argv[sys.argv.index('--vocal') + 1], always_2d=True)
+    assert vsr == sr
+    lag, xfs = arg('--lag', 0), arg('--xf', 0.02)
+    a, b, d = int((t0 - xfs) * sr), int((t1 + xfs) * sr), int(round(lag * sr))
+    here, there = v[a:b], v[a - d:b - d]
+    ref = slice(int((t0 - 0.45) * sr), int((t0 - 0.05) * sr))          # 바로 앞 0.4 s로 크기 맞춤
+    g = np.sqrt(np.mean(v[ref] ** 2) / (np.mean(v[ref.start - d:ref.stop - d] ** 2) + 1e-12))
+    n, xf = b - a, int(xfs * sr)
+    w = np.ones(n)
+    ramp = 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, xf))
+    w[:xf], w[-xf:] = ramp, ramp[::-1]
+    out = x.copy()
+    out[a:b] = x[a:b] + w[:, None] * (g * there - here)
+    return out, f'목소리를 {lag:+.3f} s 앞 후렴에서 가져옴(크기 ×{g:.2f}, 겹침 {xfs * 1000:.0f} ms)'
+
+
 def deess(x, sr, t0, t1):
     above, cut, ramp = arg('--above', 3000), arg('--cut', 14), arg('--ramp', 0.02)
     pad, xf = 0.1, int(0.01 * sr)
@@ -103,6 +124,8 @@ def main():
     if mode == 'patch':
         out, lag, c = patch(x, sr, t0, t1)
         note = f'바로 앞 {lag * 1000:.0f} ms의 소리로 메움(양 끝 파형 상관 {c:.2f})'
+    elif mode == 'comp':
+        out, note = comp(x, sr, t0, t1)
     else:
         out = deess(x, sr, t0, t1)
         note = f'{arg("--above", 3000):.0f} Hz 위 -{arg("--cut", 14):.0f} dB'

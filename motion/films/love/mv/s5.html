@@ -92,7 +92,7 @@ function init() {
   ONLOOK = spec.map(([x, f, head, dress], i) => { const xEnd = f > 0 ? -70 : FW + 70, stride = K.stopStride(Math.abs(xEnd - x), 120 * S * .95);
     return { x, f, head, dress, s: S * (i % 3 === 2 ? .94 : 1), xEnd, stride, turn: BT.turns[i] }; });
   const r = rng(77);
-  for (let i = 0; i < 6; i++) CLOUDS.push({ x: r() * FW * 1.3 - 200, y: 120 + i * 62 + r() * 30, w: 260 + r() * 260, v: 4 + r() * 7, seed: 3 + i, at: i < 3 ? 0 : BT.dark[0] + i * .7 });
+  [[60, 0], [150, 0], [105, BT.dark[0] + .5], [230, BT.dark[0] + 1.6]].forEach(([y, at], i) => CLOUDS.push({ x: r() * FW, y, w: 300 + r() * 200, v: 5 + r() * 6, seed: 3 + i, at }));
   window.__dbg = { CROSSES: CROSSES.map(c => [c.x, c.top, c.base]) };
 }
 
@@ -107,7 +107,7 @@ function picture(ctx, t, s) {
   // sky: deep night, then darker still (heaviest at the top and the sides; the horizon behind the hill keeps a little)
   const pal = K.sky(ctx, K.skyTrack(s, [[BT.dawn[0], 3], [BT.dawn[1] + 2, 2.4]]), { y1: G, below: 120 });
   const dg = ctx.createLinearGradient(0, -200, 0, G);
-  const a0 = .34 + .5 * dk - .22 * dawn, a1 = .12 + .4 * dk;
+  const a0 = .3 + .42 * dk - .22 * dawn, a1 = .1 + .3 * dk;
   dg.addColorStop(0, `rgba(3,2,8,${clamp(a0 + .12)})`); dg.addColorStop(.6, `rgba(3,2,8,${clamp(a0)})`); dg.addColorStop(1, `rgba(3,2,8,${clamp(a1)})`);
   ctx.fillStyle = dg; ctx.fillRect(-FW, -FH, 3 * FW, G + 120 + FH);
   const vg = ctx.createRadialGradient(HILL.cx, 520, 160, HILL.cx, 520, 900);
@@ -125,8 +125,8 @@ function picture(ctx, t, s) {
   }
   // dark paper clouds drifting (the light warms them)
   for (const c of CLOUDS) { const a = c.at ? ss(c.at, c.at + 2.5, s) : 1; if (a <= 0) continue;
-    const x = ((c.x + c.v * (s - T0)) % (FW + 700)) - 300;
-    const col = mix(mix(pal.mid, [8, 6, 14], .55 + .25 * dk), [120, 78, 64], .4 * lk);
+    const x = ((c.x + c.v * (s - T0)) % (FW + 800)) - 600;
+    const col = mix(mix(pal.mid, [8, 6, 14], .45 + .3 * dk), [130, 86, 70], .35 * lk);
     ctx.globalAlpha = a; K.cloud(ctx, x, c.y, c.w, col, c.seed); ctx.globalAlpha = 1; }
 
   // far ridge, then the hill flat with its crosses (rising from below the stage)
@@ -138,14 +138,13 @@ function picture(ctx, t, s) {
   for (let i = CROSSES.length - 1; i >= 0; i--) {
     const c = CROSSES[i], side = i > 0, rim = side ? lk * .25 : lk;
     // L22–L23: the two side crosses sink into the dark (the far-layer idiom: ink → haze), so the centre one stands alone
-    ctx.globalAlpha = side ? 1 - .7 * dk : 1;
+    const haze = side ? .62 * dk * (1 - .6 * lk) : 0, ink = haze > 0 ? rgb(mix(hex(C.ink), mix(pal.low, [3, 2, 8], .55), haze)) : C.ink;
     if (rim > 0) {   // a thin backlit rim: the wood and the figure lit from behind
       ctx.save(); ctx.filter = `blur(${2.2 * c.u}px)`; ctx.fillStyle = `rgba(255,214,150,${.75 * rim})`;
       ctx.translate(0, -1.5); ctx.fill(c.wood); ctx.fill(c.body); ctx.restore();
     }
-    K.layer(ctx, c.wood, C.ink, { liftA: side ? 0 : .18, lift: [3, 4] });
-    ctx.fillStyle = C.ink; ctx.fill(c.body);
-    ctx.globalAlpha = 1;
+    K.layer(ctx, c.wood, ink, { liftA: side ? .08 : .18, lift: [3, 4] });
+    ctx.fillStyle = ink; ctx.fill(c.body);
   }
   ctx.restore();
   // the onlookers at the foot of the hill

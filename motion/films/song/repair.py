@@ -84,15 +84,17 @@ def patch(x, sr, t0, t1):
 
 def comp(x, sr, t0, t1):
     """목소리 한 조각을 같은 가사를 부른 다른 후렴의 목소리로 바꿔 끼운다(녹음 엔지니어의 comp).
-    --vocal <목소리 트랙 wav>(Suno stems) --lag <초>(여기 − 다른 후렴; 목소리 크기 곡선으로 찾은 값) [--xf 0.02]
+    --vocal <목소리 트랙 wav>(Suno stems) --lag <초>(여기 − 다른 후렴; 목소리 크기 곡선으로 찾은 값) [--xf 0.02] [--gain g]
+    경계는 쉼(목소리 없는 곳)에 둔다 — 줄 하나를 통째로 바꾸면 이음매가 들리지 않는다(love #33: 2:45.22–2:48.74 한 줄).
     섞인 소리 = 원래 섞인 소리 − 이 자리 목소리 + 다른 후렴 목소리(크기 맞춤), 양 끝 --xf 초 코사인."""
     v, vsr = sf.read(sys.argv[sys.argv.index('--vocal') + 1], always_2d=True)
     assert vsr == sr
     lag, xfs = arg('--lag', 0), arg('--xf', 0.02)
     a, b, d = int((t0 - xfs) * sr), int((t1 + xfs) * sr), int(round(lag * sr))
     here, there = v[a:b], v[a - d:b - d]
-    ref = slice(int((t0 - 0.45) * sr), int((t0 - 0.05) * sr))          # 바로 앞 0.4 s로 크기 맞춤
-    g = np.sqrt(np.mean(v[ref] ** 2) / (np.mean(v[ref.start - d:ref.stop - d] ** 2) + 1e-12))
+    # 크기 맞춤: --gain이 있으면 그 값, 없으면 바꿀 구간 전체의 목소리 크기 비(줄 하나를 통째로 바꿀 때 — 앞이 쉼이어도 맞다)
+    ref = slice(int(t0 * sr), int(t1 * sr))
+    g = arg('--gain', 0) or np.sqrt(np.mean(v[ref] ** 2) / (np.mean(v[ref.start - d:ref.stop - d] ** 2) + 1e-12))
     n, xf = b - a, int(xfs * sr)
     w = np.ones(n)
     ramp = 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, xf))

@@ -52,7 +52,19 @@
     "C 살아 있는 파스텔화 — feeling-pastel"
    ],
    "also": "걷는 사람: 오늘의 사람 · 엘리야 · 겹쳐 보이게. 1시간 반복판: painted-cinemagraph 또는 C",
-   "at": "2026-12-20"
+   "at": "2026-12-20",
+   "decided": {
+    "pick": "그림자 극장(shadowstage, canvas-film/kits/shadowstage) — 처음부터 끝까지 한 화풍",
+    "said": "관리자: 그림자극장으로 해줘",
+    "at": "2026-12-20",
+    "before": "A/B/C 페이지 뒤 시험 4개(printmade·sketch-cartoon·engraving-collage·colored-pencil, motion/out/love/mv-tests/) — 넷 다 얼굴·근접에서 인형/만화처럼 무너짐",
+    "notes": [
+     "실루엣은 얼굴이 없어 넷의 공통 약점(근접 얼굴)을 피함 — 지침은 자세·고개 각도",
+     "명판(가사 글씨)은 쓰지 않음: 가사는 27개 언어 자막 트랙",
+     "kit는 세로 전용(가로는 필러박스) — TV 본편용 가로 무대 필요",
+     "카메라가 못 움직임(무대 고정) → 3분 30초 단조로움은 무대 바꿈·하늘 시간·빛으로 풀어야"
+    ]
+   }
   }
  ],
  "artifact_url": null,
@@ -85,6 +97,13 @@
    "round": 0,
    "applied": "같은 구간(첫 후렴 0:40.6–0:56.6, 실제 노래) 4화풍 시험 — printmade-scene·sketch-cartoon-short·engraving-collage-film·colored-pencil-world, motion/out/love/mv-tests/ · 관리자 고름 대기",
    "applied_at": "2026-12-20 23:27 KST"
+  },
+  {
+   "at": "2026-12-20 23:49 KST",
+   "who": "관리자",
+   "said": "(2026-12-20) motion-skills 갤러리 shadowstage(그림자 극장, prompt-motion.com @x4b47x) 캡처와 함께: 「그림자극장으로 해줘」",
+   "status": "open",
+   "round": 0
   }
  ],
  "process_changes": [],

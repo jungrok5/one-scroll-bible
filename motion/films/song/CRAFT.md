@@ -253,7 +253,7 @@ v3(-요 통일)는 「밤새 그물을 던졌어요 / 아무것도 잡히지 않
 | love 17W-1 | 〃 + weirdness 0.25 | 5.2 | ✗ |
 | love 17W-2 | 〃 + weirdness 0.25 | 1.7 | ✗ |
 **두 분의 귀(같은 날): 17H-1 · 17H-2 둘 중에서 고르는 중, 17W-2는 「완전 AI 노래 같다」** — Suno 듣기 값이 가장 낮던(1.7) 곡이다. **Suno 듣기 값은 AI 티를 거르지 못한다**(이번 한 번으로 확인) — 흠 자리를 찾는 데만 쓰고, 고르기는 귀로.
-**받은 곡은 끝까지 한 번 듣고, 쉼 뒤 다시 들어오는 자리를 특히 본다** — 17H-1은 마지막 후렴 앞 쉼(−50 dB)이 끝나는 2:45.18에 Suno가 이은 자국인 「딱」 소리가 있었다(관리자가 들음, love #29). 크기를 올리면 더 잘 들린다. click-fade.mjs로 그 자리만 눌러 없앤 뒤 마스터를 만든다.
+**받은 곡은 끝까지 한 번 듣고, 쉼 뒤 다시 들어오는 자리를 특히 본다** — 17H-1은 마지막 후렴 앞 쉼(−50 dB)이 끝나는 2:45.18에 Suno가 이은 자국인 「딱」 소리가 있었다(관리자가 들음, love #29). 크기를 올리면 더 잘 들린다. click-fade.mjs로 그 자리만 눌러 없앤 뒤 마스터를 만든다. 그래도 남았던 진짜 결함은 바로 뒤 2:45.93의 35 ms 끊김 + 위상 뒤집힘(#30) — **같은 가사를 부른 다른 후렴과 나란히 재면 찾는다**: repair.py --scan <여기> <끝> <다른 후렴 시작>(거기 없고 여기만 있으면 결함), 고치기는 repair.py patch. Suno 듣기는 두 번 물어 한 번은 「없음」이라 했다 — 귀(관리자)가 먼저다.
 **「마지막 후렴이 가장 큼」도 Suno 듣기를 믿지 않는다** — 17H-1을 받아 재 보니 브리지 −13.5 · 후렴2 −14.4 · 마지막 후렴 −14.9 LUFS(「빈손」과 같은 모양). 크기는 받은 뒤 ffmpeg로 잰다.
 → 바꾼 스타일 네 곡 중 셋이 「빈손」 수준 이하(Suno 듣기 기준). weirdness를 낮춘 것은 효과가 분명하지 않다(5.2 · 1.7). 최종 판정은 두 분의 귀 — 「음이 이상해지는 곳」을 시각으로 받아 그 구간만 고친다.
 출처(요약): Deezer research.deezer.com/publication/2025/06/22/ismir-dafchar.html · arxiv.org/abs/2501.10111 · SONICS arxiv.org/abs/2408.14080 · MuseBench arxiv.org/html/2610.20310v1 · huggingface.co/lofcz/ai-music-detector · intrect.io/blog/remove-shimmer-ai-vocals · techcrunch.com/2025/06/20/deezer-starts-labeling-ai-generated-music-to-tackle-streaming-fraud · support.google.com/youtube/answer/14328491.

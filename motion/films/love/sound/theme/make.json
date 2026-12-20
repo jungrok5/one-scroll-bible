@@ -444,6 +444,13 @@
     "db": 2,
     "said": "다시 만듦 — 2:45 잡음 고친 원본 위에",
     "file": "audio/love-master.mp3"
+   },
+   {
+    "at": "2026-12-20T12:58:13.536Z",
+    "section": "final_chorus",
+    "db": 2,
+    "said": "다시 만듦 — 2:45.93 끊김 메운 원본 위에(#30)",
+    "file": "audio/love-master.mp3"
    }
   ],
   "repair": [

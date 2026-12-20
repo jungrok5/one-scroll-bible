@@ -227,6 +227,32 @@ v3(-요 통일)는 「밤새 그물을 던졌어요 / 아무것도 잡히지 않
 - **진행 지시는 안 따른다** — 라벨 말고 피아노 음으로 다시 물으면 대부분 다른 진행(I–IV–ii–V · vi–IV–I–V …). 진행을 꼭 바꾸려면 고른 곡을 편집(Replace Section)하거나 MIDI 시험.
 - 박자 지시(6/8)는 2곡 중 1곡만.
 
+### 6-3. 「AI 티」 — 무엇이고 어떻게 줄이나 (2026-12-20 조사, 관리자 「AI 티 나는 게 무엇인지 샅샅이 조사해서 AI 티 안 나게」)
+계기: 아내 「9I가 마음에 든다 — 다만 AI로 만든 노래 특유의 음이 이상해지는 곳이 있어 통과는 못 함」(love #9). 「빈손」은 두 분이 「티가 덜 난다」고 들었다.
+**AI 티는 두 가지이고 서로 다른 문제다.**
+1. **귀에 들리는 티** — 줄일 수 있다.
+   - 길게 끄는 음이 유리처럼 얇게 반짝임(shimmer, 목소리가 멈추면 같이 사라짐) · 음정이 미끄러지거나 흔들림 · 한국어 음절이 뭉개짐(특히 긴 줄을 선율에 욱여넣을 때) · 숨 없는 프레이징 · 고역이 씻긴 듯한 잔향.
+   - **스타일 낱말이 키운다**: `soft breathy intimate vocal` · `airy reverb` · `subtle electronic textures`(9I)는 숨소리와 고역 잔향을 드러낸다 — shimmer가 사는 대역. 「빈손」의 `deep warm male vocal` + 서브 베이스·신스·현악으로 꽉 찬 편곡은 가린다(조사 에이전트의 추론, 실험은 아래 한 번).
+   - 쓸 말: `natural warm male vocal in chest voice, close-mic dry vocal with only a short plate reverb, audible natural breaths` + 생악기. 뺄 말(negative): `breathy whisper vocal, shimmer reverb, heavy reverb, glassy synth pad, autotune, vocoder, robotic vocal`.
+   - 남은 곳은 마스터 단계에서: WAV → 목소리 분리(UVR · `audio-separator`, 무료) → 디에서 → 3–6 kHz·8 kHz 이상 **다이내믹** EQ(넘칠 때만 2–4 dB — 고정 하이컷은 소리를 죽인다) → 원래 잔향 대신 새 잔향. 흔들리는 프레이즈 자체는 EQ로 못 고친다 → 그 구간만 다시 생성(Replace Section — 믿기 어려움, sketch.md).
+   - 가장 확실한 길은 사람이 목소리를 다시 부르는 것.
+2. **판별기가 잡는 티** — 없앨 대상이 아니다.
+   - 생성기 디코더가 남기는 1–8 kHz의 뾰족한 스펙트럼 봉우리(Deezer ISMIR 2025 — 학습 데이터가 아니라 구조에서 옴, 귀에 안 들림).
+   - 우리 도구 `ai-check.py`(lofcz/ai-music-detector, MIT, CPU): **「빈손」 1.00 · 기타판 G-1 1.00 · 피아노 커버 1.00 · 스템 1.00 / Windows 벨소리 0.00.** — 두 분이 「티가 덜 난다」고 고른 곡도 판별기에는 100% AI다. 판별기 점수는 「AI처럼 들림」의 잣대가 아니다.
+   - 플랫폼: Deezer는 완전 AI곡에 표시를 붙이고 추천·에디토리얼에서 뺀다(2025-06~). YouTube는 사실적인 AI 음악에 공개 의무. → 피하지 말고 **AI로 만들었다고 밝힌다**(12장 「AI 표시」). 품질의 기준은 두 분의 귀.
+**Suno 듣기로 잰 귀 쪽 값** — 같은 질문(목소리만: 음정 흔들림 · 뭉개진 음절 · 얇고 유리 같은 긴 음, 시각과 함께)을 모든 곡에 똑같이 던져 1분당 지적 수를 비교한다. **물으면 어느 곡에서나 무언가 찾아내므로 기준곡과 나란히만 읽는다**(곡당 한 번 — 흔들림이 크다).
+| 곡 | 스타일 | 1분당 | 마지막 후렴이 가장 큼 |
+|---|---|---|---|
+| 「빈손」 1C-2 (기준) | 시네마틱 팝, deep warm | 2.4 (「slight」 위주) | ✓ |
+| love 9I-1 | 인디팝, soft breathy · airy reverb | 7.9 | — |
+| love 9I-2 | 〃 | 3.9 | — |
+| love 17H-1 | 인디팝, dry close-mic · chest · 생악기 | 2.6 | ✓ |
+| love 17H-2 | 〃 | 1.8 | ✗ |
+| love 17W-1 | 〃 + weirdness 0.25 | 5.2 | ✗ |
+| love 17W-2 | 〃 + weirdness 0.25 | 1.7 | ✗ |
+→ 바꾼 스타일 네 곡 중 셋이 「빈손」 수준 이하. weirdness를 낮춘 것은 효과가 분명하지 않다(5.2 · 1.7). 최종 판정은 두 분의 귀 — 「음이 이상해지는 곳」을 시각으로 받아 그 구간만 고친다.
+출처(요약): Deezer research.deezer.com/publication/2025/06/22/ismir-dafchar.html · arxiv.org/abs/2501.10111 · SONICS arxiv.org/abs/2408.14080 · MuseBench arxiv.org/html/2610.20310v1 · huggingface.co/lofcz/ai-music-detector · intrect.io/blog/remove-shimmer-ai-vocals · techcrunch.com/2025/06/20/deezer-starts-labeling-ai-generated-music-to-tackle-streaming-fraud · support.google.com/youtube/answer/14328491.
+
 ## 7. 시안 행렬과 비용 (2026-12 기준 — 바뀌면 고친다)
 
 - **가사 2–3안 × 스타일 2개 = 4–6번 호출**, 호출마다 2곡 → 8–12곡. 「빈손」: 6번 · 12곡 · 60크레딧(호출당 10).

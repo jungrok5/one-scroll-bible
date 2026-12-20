@@ -41,7 +41,20 @@
  "parts": [],
  "looks": [],
  "message_check": {},
- "decisions": [],
+ "decisions": [
+  {
+   "id": "mv-direction",
+   "q": "뮤직비디오 방향",
+   "detail": "관리자: 기존 영상 문법 말고 이 노래에 가장 어울리는 것. 방향 페이지 https://claude.ai/artifact/ETfhmSVuE7bRJTLquHmt8g (motion/out/review/love-mv/)",
+   "options": [
+    "A 마음마다 바뀌는 종이 — torn-page-journey 문법, 구간마다 재료(목탄·수채·파스텔·칠판·유화), 프리2 = 세 번 찢김 → 흰 종이에 선 하나 (추천)",
+    "B 감성 애니 — painted-anime-short",
+    "C 살아 있는 파스텔화 — feeling-pastel"
+   ],
+   "also": "걷는 사람: 오늘의 사람 · 엘리야 · 겹쳐 보이게. 1시간 반복판: painted-cinemagraph 또는 C",
+   "at": "2026-12-20"
+  }
+ ],
  "artifact_url": null,
  "shots_check": null,
  "clips": [],
@@ -54,10 +67,18 @@
    "said": "(2026-12-18) 새 노래를 이 주제로 — 「계속 죄짓고 하나님 은혜 까먹고 놓치고 해도 끊임없는 하나님의 사랑이 성경에 무수히 나오잖아. 어릴 때 하나님이 나를 키우셨고 지키셨고 사랑하는 아들 딸 하시고」 → 노래를 먼저(2번: 다음 영상의 노래, 「뮤비를 영상으로 한 첫 번째 형태야」) · 그림: 「2D 위주로 할까 내용 전달에 효과적이면 3D도 필요하면 넣고」",
    "status": "open",
    "round": 0
+  },
+  {
+   "at": "2026-12-20 21:41 KST",
+   "who": "관리자",
+   "said": "(2026-12-20) 뮤직비디오 초안 페이지 만들어줘 → 「기존 문법말고 다른 문법대로 만들어도되는데 비슷한것들만 고르것 같은데」 「내가 기존에 영상만들면서 지시했던것들말고 이 노래에 가장 어울리는거 찾아봐」",
+   "status": "open",
+   "round": 0
   }
  ],
  "process_changes": [],
  "pipeline": {
   "approvals": {}
- }
+ },
+ "mv_direction_url": "https://claude.ai/artifact/ETfhmSVuE7bRJTLquHmt8g"
 }

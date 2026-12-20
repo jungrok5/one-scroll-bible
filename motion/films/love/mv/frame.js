@@ -11,11 +11,12 @@
    in afterwards by motion/films/song/build.mjs; the end card's title too).
 
    LYRIC-SAFE AREAS (build.mjs burns two lines of karaoke lyrics here — keep them clear):
-     landscape: over the bottom of the gate, y ≈ 900–1050 of 1080 (= picture y 900–1050, since the gate is the full
-                height). Keep that band DARK GROUND: no key action, no faces, no hands, no bright light; a soft ground pool
-                of light may reach into it, nothing with edges.
-                With a push-in, check where your subject lands on screen, not in picture space.
-     portrait:  just below the gate, on the seats, y ≈ 1340–1560 of 1920. The top seat rows are kept dark and calm here
+     landscape: over the bottom of the gate, y ≈ 820–1040 of 1080 (= picture y, since the gate is the full height;
+                measured on the first burn-in 2026-12-21: two lines, bottoms at 920 and 1024). Keep every key prop, hand
+                and face above y ≈ 800 at ALL times, push-ins included — check where things land on SCREEN, not in picture
+                space. The band itself stays dark ground; a soft ground pool of light may reach into it, nothing with edges.
+                (S1/S2 do it by lifting the h camera 70 px and aiming the push-in at y 540 instead of 670 — elijah.js.)
+     portrait:  just below the gate, on the seats, y ≈ 1340–1570 of 1920. The top seat rows are kept dark and calm here
                 (frame.js dims them); nothing in the picture can reach this band, but do not add effects that spill onto
                 the seats there.
      ?safe=1 on any part page draws both bands as thin outlines, for checking.
@@ -38,7 +39,7 @@
   const F = {}, V = Pilot.ori === 'v';
   F.FW = 1440; F.FH = 1080; F.V = V;
   F.G = V ? { x: 20, y: 560, w: 1040, h: 780 } : { x: 240, y: 0, w: 1440, h: 1080 };
-  F.LYRICS = V ? { y0: 1340, y1: 1560 } : { y0: 900, y1: 1050 };   // screen px, see LYRIC-SAFE AREAS
+  F.LYRICS = V ? { y0: 1340, y1: 1570 } : { y0: 820, y1: 1040 };   // screen px, see LYRIC-SAFE AREAS
   let curtainsC = null, seatsC = null;
 
   function buildCurtains() {
@@ -61,7 +62,7 @@
         g.fillStyle = 'rgb(14,8,8)'; g.beginPath(); g.ellipse(x, y + 60 * s, 60 * s, 70 * s, 0, Math.PI, 0); g.lineTo(x + 60 * s, y + 200 * s); g.lineTo(x - 60 * s, y + 200 * s); g.fill();
         g.strokeStyle = 'rgba(150,120,90,.28)'; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y + 60 * s, 60 * s, 70 * s, 0, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); } }
     // the lyric band (screen y 1340–1560): the top rows stay dark and calm under the words
-    const y0 = F.LYRICS.y0 - F.G.y - F.G.h - 10, y1 = F.LYRICS.y1 - F.G.y - F.G.h + 40, dg = g.createLinearGradient(0, y0, 0, y1);
+    const y0 = 1340 - F.G.y - F.G.h - 10, y1 = 1560 - F.G.y - F.G.h + 40,   /* fixed: the seats look the same in every render */ dg = g.createLinearGradient(0, y0, 0, y1);
     dg.addColorStop(0, 'rgba(0,0,0,.35)'); dg.addColorStop(.25, 'rgba(0,0,0,.5)'); dg.addColorStop(.8, 'rgba(0,0,0,.5)'); dg.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = dg; g.fillRect(0, Math.max(0, y0), W, y1 - Math.max(0, y0));
     return c;

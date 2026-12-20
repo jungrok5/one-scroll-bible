@@ -34,6 +34,9 @@
     lie: [64.4, 66.2], coalsOff: 64.9, coalsDur: 2.6, dim: [65.4, 68.2], pullBack: [64.2, 68.2],
   };
   const PUSH = { at: 28.6, dur: 5.0 };
+  // landscape: the lyrics burn in over screen y 820–1040 (frame.js), so the h camera sits 70 px higher (feet above 800 in the
+  // wide shots) and the push-in lands its focus at y 540, not 670 (coals, loaf, jar, hands above 800). Portrait as it was.
+  const CAM = Frame.V ? { lift: 0, ty: FH * .62 } : { lift: 70, ty: 540 };
   let MAN, VIS, FIRE, LAND, TOWN, SHRUB, WALK, XP, XT, XM, XS, XA, XF, YF, FEET, LIT_ORDER = [], OFF_ORDER = [], STARS2 = [];
 
   // position along a path with an eased start (a) and stop (d): a trapezoid speed profile, 0..1
@@ -144,7 +147,7 @@
     LAND = {
       bare: K.hillPath({ y: G - 150, amp: 70, freq: .0026, seed: 11, bottom: FH + 300 }),
       hills: K.hillPath({ y: G - 22, amp: 13, freq: .006, seed: 5 }),
-      ground: K.flatGround({ y: G, bottom: FH + 8, seed: 8 }),
+      ground: K.flatGround({ y: G, bottom: FH + 200, seed: 8 }),
     };
     SHRUB = Cast.broom(XS, G, S, 17);
     const rs = rng(41);
@@ -156,8 +159,9 @@
   const lamp = s => K.lightOn(s, BT.lamp, 1.4);
   function picture(ctx, t, s) {
     const zk = eio((s - PUSH.at) / PUSH.dur) * (1 - .45 * k01(s, BT.pullBack)), Z = 1 + (LY.zoom - 1) * zk;
-    if (zk > 0) { const fx = (XA + XM) / 2 + 4 * S, fy = G - 40 * S;
-      ctx.save(); ctx.translate(lerp(fx, FW / 2, zk), lerp(fy, FH * .62, zk)); ctx.scale(Z, Z); ctx.translate(-fx, -fy); }
+    const camOn = zk > 0 || CAM.lift > 0;
+    if (camOn) { const fx = (XA + XM) / 2 + 4 * S, fy = G - 40 * S;
+      ctx.save(); ctx.translate(lerp(fx, FW / 2, zk), lerp(fy - CAM.lift, CAM.ty, zk)); ctx.scale(Z, Z); ctx.translate(-fx, -fy); }
     const pal = K.sky(ctx, K.skyTrack(s, [[0, 2.0], [12, 2.35], [22, 2.75], [30, 3]]), { y1: G });
     K.stars(ctx, ss(14, 32, s), s, { y1: G - 260 });
     const [mx, my, mr] = LY.moon; K.moon(ctx, mx, my + 110 - 150 * eo(clamp(s / 68)), mr, pal, .95);
@@ -178,7 +182,7 @@
     if (ap > 0 && !/noangel/.test(location.search)) VIS.draw(ctx, visitor(s, M), { appear: ap, pal, rim });
     const eaten = (s >= BT.take ? .3 : 0) + .12 * eio((s - BT.bite1[0]) / .5) + .12 * eio((s - BT.bite2[0]) / .5);
     FIRE.draw(ctx, s, { glow: g, appear: fap, pal, loaf: 1 - eaten });
-    if (zk > 0) ctx.restore();
+    if (camOn) ctx.restore();
     for (const st of STARS2) { const a = K.lightOn(s, st.at, .5) * (.75 + .25 * Math.sin(s * 2.3 + st.ph)) * (1 - ss(BT.dim[0], BT.dim[1] - .6, s));
       if (a <= 0) continue; ctx.fillStyle = `rgba(255,248,230,${.92 * a})`; ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.283); ctx.fill();
       ctx.fillStyle = `rgba(255,248,230,${.35 * a})`; ctx.fillRect(st.x - 6, st.y - .7, 12, 1.4); ctx.fillRect(st.x - .7, st.y - 6, 1.4, 12); }

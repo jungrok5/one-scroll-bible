@@ -401,7 +401,24 @@
   "suno-songs-v6.json",
   "suno-songs-v7.json"
  ],
- "pick": null,
+ "pick": {
+  "first": "17H-1",
+  "clip": "3988fb3d-bfff-461e-bb6e-2bc2f6c826bd",
+  "second": "17H-2",
+  "second_clip": "70a17026-2ebd-43f6-be38-7b9ad6c6db64",
+  "draft": {
+   "file": "lyrics-v17.md",
+   "id": "1"
+  },
+  "style": "9I를 AI 티 덜 나게 고친 인디팝(dry close-mic · chest voice · 생악기) — suno-songs-v7.json",
+  "by": "관리자·아내",
+  "said": "「17h 1 2 둘 중에 고르는중 w2는 완전 ai노래같데」 → 「노래는 H1으로 결정함」 · 「가사 분위기랑 어울린데 아내가」",
+  "why": "아내: H-1이 가사 분위기와 어울린다. (AI 티가 덜한 H 두 곡으로 좁힌 뒤.) 참고: 네 곡 중 마지막 후렴이 가장 크게 터지는 곡은 H-1뿐(Suno 듣기).",
+  "feedback": [
+   26,
+   27
+  ]
+ },
  "master": null,
  "title_check": "2026-12-18 웹 검색: 「내가 널 잊을 줄 알았니」 같은 제목 곡 못 찾음(멜론·유튜브 직접 확인은 공개 전에)",
  "first_round_liked": {

@@ -211,7 +211,9 @@
    "at": "2026-12-20 21:05 KST",
    "who": "관리자·아내",
    "said": "(2026-12-20) 「17h 1 2 둘 중에 고르는중 w2는 완전 ai노래같데. 아까 요청한건 참고로 Ai티 숨겨서 아닌척 올리려는게 아니고 ai티 나는 노래가 싫어서 그런거지. 아무튼 h 1 2 더들어볼께」",
-   "status": "open"
+   "status": "applied",
+   "applied": "H 두 곡으로 좁힘 → pick",
+   "applied_at": "2026-12-20 21:25 KST"
   },
   {
    "n": 25,
@@ -221,6 +223,24 @@
    "status": "applied",
    "applied": "song.json title 「그만하고 싶은가요」 · title_plan(썸네일/설명란 첫 줄에 대답)",
    "applied_at": "2026-12-20 21:08 KST"
+  },
+  {
+   "n": 26,
+   "at": "2026-12-20 21:25 KST",
+   "who": "관리자·아내",
+   "said": "(2026-12-20) 「노래는 H1으로 결정함」",
+   "status": "applied",
+   "applied": "make.json pick 17H-1(2위 17H-2)",
+   "applied_at": "2026-12-20 21:25 KST"
+  },
+  {
+   "n": 27,
+   "at": "2026-12-20 21:25 KST",
+   "who": "아내(관리자 전달)",
+   "said": "(2026-12-20) H1 — 「가사 분위기랑 어울린데 아내가」",
+   "status": "applied",
+   "applied": "pick.why · CRAFT 1절",
+   "applied_at": "2026-12-20 21:25 KST"
   }
  ]
 }

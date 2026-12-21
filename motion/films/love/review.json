@@ -160,6 +160,15 @@
    "round": 0,
    "applied": "노래: v6 목소리 바꿔 끼우기(comp) 끝 168.74가 후렴 2의 「나」 첫소리를 끌어와 「나-나」+끊김 → 끝을 두 목소리 다 쉬는 168.62로(마스터 v7, 나머지는 v6과 같음). repair.py comp가 경계에 목소리가 있으면 경고",
    "applied_at": "2026-12-21 09:11 KST"
+  },
+  {
+   "at": "2026-12-21 09:13 KST",
+   "who": "관리자",
+   "said": "완벽해 노래. 영상은 필요한것들 피드백줄께",
+   "status": "applied",
+   "round": 0,
+   "applied": "마스터 v7 확정(make.json master final) — 영상 피드백 기다림",
+   "applied_at": "2026-12-21 09:13 KST"
   }
  ],
  "process_changes": [],

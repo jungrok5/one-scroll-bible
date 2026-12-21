@@ -571,7 +571,7 @@
   "final": {
    "version": "v7",
    "file": "audio/love-master.mp3 · motion/out/love/theme/love-master.wav",
-   "said": "v6 관리자 OK 뒤, 뮤비에서 2:48–49 「나 혼자」 튐(#9) → comp 끝만 옮김(165.3–168.5는 v6과 −61 dB 차이, 사실상 같음)",
+   "said": "관리자: 완벽해 노래 (v7, 2026-12-21)",
    "at": "2026-12-21",
    "chain": "원본 → click-fade 165.15–165.30 → comp 165.22–168.62(후렴 2 목소리, ×0.56) → section-gain final_chorus +2 dB"
   }

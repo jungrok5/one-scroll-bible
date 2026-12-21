@@ -15,13 +15,15 @@
 /* S4 — chorus 2, song 109.5–136.8 s (L08–L13 again). No words in the picture. All beats in SONG seconds.
    Continues S3's last frame exactly (the cave set in s3-props.js, camera Z 1.42, he sits facing the small light).
    L08 「그만하고 싶은가요」 109.5–113.0   he gets up (sit → crouch → stand), facing the light.
-   L09 「나 혼자라 느끼나요」 113.0–116.3   he wraps his face in his mantle (19:13: both hands draw it over his head and hold
-                                           it across his face), then walks slowly, head bowed, to the mouth.
+   L09 「나 혼자라 느끼나요」 113.0–116.3   he bows his head low before the light (reverence — 19:13's face-covering mantle was
+                                           tried twice and dropped, owner #8/#12: in silhouette a cloth over the head reads as a
+                                           swollen head / a helmet, and hands at the face as choking), then walks slowly, head
+                                           bowed, to the mouth.
    L10 「로뎀나무 아래」 116.3–118.7       he stops at the mouth in the light. On the wall behind him, in the light, his shadow;
                                            beside it the shadow of the broom shrub comes up, a memory.
    L11 「날 깨우는 손이 있었죠」 118.7–123.6 a shadow hand comes to rest on his shadow's shoulder (S2's waking touch), stays,
                                            lifts away; shrub and hand fade. (The real him is untouched: only the light remembers.)
-   L12 「다 말하지 않아도」 123.6–127.0    the release: his hands come down from his face and hang open; his head comes up level,
+   L12 「다 말하지 않아도」 123.6–127.0    the release: his hands open a little at his sides; his head comes up level,
                                            shoulders ease. Gentle, not a triumph.
    L13 「그분은 다 아셨죠」 127.0–136.8    the light widens around him; the camera eases back to the whole dark mountain with a
                                            small figure standing in the light at its mouth; the lamp dims to a near-black
@@ -35,54 +37,32 @@ const BT = { rise1: [110.0, 110.8], rise2: [110.8, 111.8], wrap: [112.3, 113.9],
 const XSTOP = 505;
 let MAN, S, G, STRIDE, XW, DIST, ENDW;
 
-// head space of a pose (the kit's headPath frame): T([u forward, v down]) → world point
-function headT(F) {
-  const { P } = K.frame(F), tilt = F.ang + (F.tilt || 0), N = P(3, 64), hu = [Math.sin(tilt), -Math.cos(tilt)], hf = [F.f * Math.cos(tilt), F.f * Math.sin(tilt)];
-  const Hc = [N[0] + hu[0] * 22 * F.s + hf[0] * F.s, N[1] + hu[1] * 22 * F.s + hf[1] * F.s];
-  return ([u, v]) => [Hc[0] + (hf[0] * u - hu[0] * v) * F.s, Hc[1] + (hf[1] * u - hu[1] * v) * F.s];
-}
-// the mantle drawn over his head and across his face (19:13): a hood + the cloth falling from the brow over the face down to
-// the hands held together at his chest, plus the bag. Owner 2026-12-21: hands held at the jaw read as choking himself — so the
-// hands never stop near the neck: they rise above the head (drawing it over) and come down to the chest, holding it closed.
-const VEIL = [[1, -21.5], [10, -19], [16.5, -13.5], [20, -6], [22, 2], [23, 12], [23.5, 24], [23, 36], [22, 48], [19, 56], [8, 58], [-2, 52], [-4, 38], [-6, 26], [-7, 19], [-3, 9], [-1, -6]];
-function wrapHold(F, k) {
-  const bag = MAN.bag(F);
-  return (c, col) => { bag(c, col); if (k < .5) return; const T = headT(F); c.fillStyle = col; c.beginPath(); VEIL.forEach((p, i) => { const q = T(p); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.closePath(); c.fill(); };
-}
-const faceHands = F => { const T = headT(F); return [T([17, 54]), T([21, 49])]; };   // at the chest, holding the mantle closed
-
 function man(s) {
   const XM = Cave.XM, FEET = Cave.FEET, br = .015 * Math.sin(2 * Math.PI * s / 3.6);
   const SEAT = MAN.seated(XM, FEET, .3 + br, -.12), CR = MAN.crouch(XM, FEET), ST = { ...Cave.STAND, hands: [null, null], tilt: 0 };
-  let F, wk = eio((s - BT.wrap[0]) / (BT.wrap[1] - BT.wrap[0]));
+  let F, bw = eio((s - BT.wrap[0]) / (BT.wrap[1] - BT.wrap[0]));   // the bow before the light (f = −1: − tilt bows)
+  const BOW = -.2 - .22 * bw;
   if (s < BT.rise1[0]) return SEAT;
   if (s < BT.rise1[1]) { const C2 = { ...CR, sit: true }; F = K.mix(SEAT, C2, eio((s - BT.rise1[0]) / (BT.rise1[1] - BT.rise1[0]))); F.sit = true; F.hands = SEAT.hands; return F; }
   if (s < BT.rise2[1]) { F = K.mix(CR, ST, eio((s - BT.rise2[0]) / (BT.rise2[1] - BT.rise2[0]))); F.sit = false; return F; }
   // standing; then the walk (a first half-step from the stand into the walk's both-feet-down phase), then the close-step
-  if (s < BT.step[0]) F = { ...ST, tilt: lerp(0, -.18, wk) };
+  if (s < BT.step[0]) F = { ...ST, tilt: lerp(0, BOW, ss(0, .3, bw) + .7 * bw) };
   else if (s < BT.step[1]) {
     const k = eio((s - BT.step[0]) / (BT.step[1] - BT.step[0])), W0 = Object.assign(K.walk(XW, G, S, -1, .5, STRIDE, { lift: 8, lean: .13 }), MAN.DRESS);
-    F = K.mix(ST, W0, k); F.feet = F.feet.slice(); F.feet[1] = [F.feet[1][0], G - 9 * S * Math.sin(Math.PI * k)]; F.tilt = -.2;
+    F = K.mix(ST, W0, k); F.feet = F.feet.slice(); F.feet[1] = [F.feet[1][0], G - 9 * S * Math.sin(Math.PI * k)]; F.tilt = BOW;
   } else if (s < BT.walk[1]) {
     const w = K.walkAlong(s, BT.walk[0], BT.walk[1], XW, XSTOP, STRIDE, .35);
-    F = Object.assign(K.walk(w.x, G, S, -1, .5 + w.ph, STRIDE, { lift: 8, lean: .13 }), MAN.DRESS); F.tilt = -.22; F.bob = Math.sin(4 * Math.PI * (.5 + w.ph));
-  } else { F = Object.assign(K.closeStep(ENDW, (s - BT.stop[0]) / (BT.stop[1] - BT.stop[0])), MAN.DRESS); F.ang = -.05; F.tilt = -.2; }
+    F = Object.assign(K.walk(w.x, G, S, -1, .5 + w.ph, STRIDE, { lift: 8, lean: .13 }), MAN.DRESS); F.tilt = BOW; F.bob = Math.sin(4 * Math.PI * (.5 + w.ph));
+  } else { F = Object.assign(K.closeStep(ENDW, (s - BT.stop[0]) / (BT.stop[1] - BT.stop[0])), MAN.DRESS); F.ang = -.05; F.tilt = BOW; }
   // the release: head comes up level, shoulders ease back a little
   const rl = eio((s - BT.release[0]) / (BT.release[1] - BT.release[0]));
   F.tilt = lerp(F.tilt, .06 + .02 * Math.sin(s * .9), rl); F.ang = lerp(F.ang, .0, rl);
   if (s > BT.stop[1]) F.ang += .008 * Math.sin(2 * Math.PI * s / 4);   // breathing
-  // hands: up the arc to the head, across the face (the mantle), down again at the release
+  // hands: hanging (the walk's own swing while walking), opening a little at the release
   const hang = [0, 1].map(i => { const sh = K.shoulder(F, i); return [sh[0] - F.f * 4 * S, sh[1] + 70 * S]; });
-  const face = faceHands(F), arc = [0, 1].map(i => K.armTo({ ...F, hands: [null, null] }, i, 2.65 + .1 * i, 60).hands[i]);   // above the head
   const open = [0, 1].map(i => K.armTo({ ...F, hands: [null, null] }, i, .32 + .06 * i, 70).hands[i]);
-  F.hands = [0, 1].map(i => {
-    let h = F.hands && F.hands[i] && s < BT.wrap[0] ? F.hands[i] : hang[i];
-    if (wk > 0) { const a = ss(0, .55, wk), b = ss(.45, 1, wk); h = [lerp(lerp(h[0], arc[i][0], a), face[i][0], b), lerp(lerp(h[1], arc[i][1], a), face[i][1], b)]; }
-    if (rl > 0) h = [lerp(h[0], open[i][0], rl), lerp(h[1], open[i][1], rl)];
-    return h;
-  });
-  if (wk > 0) F.head = wk >= .5 ? 'hood' : MAN.DRESS.head;
-  F.hold = wrapHold(F, wk);
+  F.hands = [0, 1].map(i => { const h = F.hands && F.hands[i] ? F.hands[i] : hang[i]; return rl > 0 ? [lerp(h[0], open[i][0], rl), lerp(h[1], open[i][1], rl)] : h; });
+  F.hold = MAN.bag(F);
   return F;
 }
 

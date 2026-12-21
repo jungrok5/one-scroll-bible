@@ -139,7 +139,8 @@
    "proceed": false,
    "status": "answered",
    "answer": "관리자: ㄱㄱ (2026-12-21, D9·D11 추천대로)",
-   "answered": "2026-12-21"
+   "answered": "2026-12-21",
+   "applied": "motion/social/reels-log.mjs + reels-log.json(50편) · collect.mjs report 인기 릴스에 클립 이름 · film_reels_plan.mjs가 계획 만들 때 기록 (커밋 1392ca83)"
   },
   {
    "id": "D10",
@@ -172,7 +173,8 @@
    "proceed": false,
    "status": "answered",
    "answer": "관리자: ㄱㄱ (2026-12-21, D9·D11 추천대로)",
-   "answered": "2026-12-21"
+   "answered": "2026-12-21",
+   "applied": "2026-12-21 스튜디오 A/B 테스팅(썸네일만) 시작 — 1 A-boat(지금) · 2 B-fire 「세 번 부인한 그에게 사랑하느냐」 · 3 C-shore 「빈손 그대로 나아가요」, 상태 '실행 중'. 결과는 정기 분석이 스튜디오에서 읽어 보고"
   }
  ]
 }

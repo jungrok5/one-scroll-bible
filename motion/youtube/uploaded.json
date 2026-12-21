@@ -2601,7 +2601,44 @@
      "km",
      "mn",
      "my"
-    ]
+    ],
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-21 23:54 KST",
+    "asr_off": {
+     "at": "2026-12-21",
+     "ids": [
+      "WyFYJOJu-cc"
+     ]
+    }
    }
   ]
  }

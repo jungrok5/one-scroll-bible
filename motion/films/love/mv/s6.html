@@ -109,9 +109,10 @@ function manPose(s, cx) {
   return Object.assign(K.closeStep(E, (s - tEnd) / .45), DRESS, { ang: .04, tilt: .1 });
 }
 // the one in the doorway: stands in the right half of the opening facing left, beckons, holds each one who arrives
-// (owner #15), then, after the last, steps back into the house. Whoever lives there: one of the household of today.
+// (owner #15), then, after the last, steps back into the house. Stands far enough right that two heads and the arms show,
+// and is drawn warm brown like the household in the window, so in an embrace the two never merge into one shape (#18). Whoever lives there: one of the household of today.
 function welcomer(d) {
-  const F = Object.assign(K.stand(d.x + d.w * .72, d.y + d.h, 1.05, -1, { spread: 9 }), { head: 'bob', dress: 'apron' });
+  const F = Object.assign(K.stand(d.x + d.w * .74, d.y + d.h, 1.05, -1, { spread: 9 }), { head: 'bob', dress: 'apron' });
   return F;
 }
 // the embrace: both lean in, heads bowed to each other's shoulder, each one's arms round the other's back
@@ -121,9 +122,9 @@ function embrace(Wf, F, k) {
   const wrap = (A, B, tg) => { A.flex = true; for (const i of [1, 0]) { const sh = K.shoulder(A, i), q = tg[i];
     K.armTo(A, i, lerp(0, Math.atan2(A.f * (q[0] - sh[0]), q[1] - sh[1]), k), lerp(70, Math.hypot(q[0] - sh[0], q[1] - sh[1]) / A.s, k)); } };
   const pw = K.frame(Wf).P, pf = K.frame(F).P;
-  wrap(F, Wf, [pw(-15, 50), pw(-13, 42)]); wrap(Wf, F, [pf(-16, 46), pf(-14, 38)]);
-  F.ang += F.f * .08 * k; F.tilt = lerp(F.tilt || 0, F.f * .3, k);
-  Wf.ang += Wf.f * .08 * k; Wf.tilt = lerp(Wf.tilt || 0, Wf.f * .26, k);
+  wrap(F, Wf, [pw(-21, 52), pw(-18, 42)]); wrap(Wf, F, [pf(-22, 48), pf(-19, 38)]);
+  F.ang += F.f * .06 * k; F.tilt = lerp(F.tilt || 0, F.f * .3, k);   // the guest's head bows onto the other's shoulder (lower)
+  Wf.ang += Wf.f * .05 * k; Wf.tilt = lerp(Wf.tilt || 0, -Wf.f * .04, k);   // the welcomer's head stays up, over it — two heads, not one
 }
 
 function init() {
@@ -145,7 +146,7 @@ function init() {
     pts.push([x + n * 5 + 6, G + 2]); K.addPoly(TUFTS, pts); } }
   SHRUB = Cast.broom(230, G, S, 17);
   HOUSE = { x: DOORX - 105, gy: G, w: 420, wallH: 318, roofH: 188, seed: 33, chimney: { x: 320, top: 468 },
-    door: { x: 40, w: 130, h: 262 }, windows: [{ x: 238, y: 236, w: 120, h: 104 }] };
+    door: { x: 30, w: 176, h: 262 }, windows: [{ x: 238, y: 236, w: 120, h: 104 }] };
   // the far procession (1 Kgs 19:18): small figures on the far ridge, walking right
   const r = rng(91), heads = ['short', 'bun', 'cap', 'bob', 'short', 'hat', 'bun'], dress = ['coat', 'skirt', 'jacket', 'skirt', 'coat', 'coat', 'apron'];
   for (let i = 0; i < 6; i++) PROC.push({ x0: 700 + i * 105 + r() * 30, s: .34 + r() * .04, v: 44 + r() * 8, at: 169.3 + i * .42 + r() * .25, head: heads[i], dress: dress[i] });
@@ -169,6 +170,7 @@ function inDoor(ctx, F, k1, k2, col = C.ink) {
   K.person(fx, F, { col }); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = al; ctx.drawImage(FADE, 0, 0); ctx.restore();
 }
 let FADE = null;
+const WCOL = () => toHex(mix(hex(C.ink), hex(C.prop), .45));   // the welcomer: a warmer dark than the guests, still dark against the door's light (#18)
 
 function picture(ctx, t, s) {
   const cx = cam(s);
@@ -233,7 +235,7 @@ function picture(ctx, t, s) {
       const bk = eio((s - BT.beckon[0]) / (BT.beckon[1] - BT.beckon[0])) * (1 - eio((s - BT.hug.man[0] + .7) / .6))   /* the beckoning hand comes down before the first embrace */;
       K.beckon(Wf, 1, bk); K.lookAt(Wf, [d.x - cx - 200, G - 200], .3);
       if (hk[1] > 0) embrace(Wf, { man: M, c1: A, c2: B }[hk[0]], hk[1]);
-      inDoor(c, Wf, 0, clamp((s - BT.welcomerBack[0]) / .9));
+      inDoor(c, Wf, 0, clamp((s - BT.welcomerBack[0]) / .9), WCOL());   // warm brown like the household in the window: the two in an embrace stay two (#18)
       for (const [F, t0] of [[M, BT.enter.man], [A, BT.enter.c1], [B, BT.enter.c2]]) { const [k1, k2] = enterK(t0); if (k1 > 0) inDoor(c, F, k1, k2); }
       c.restore();
     },

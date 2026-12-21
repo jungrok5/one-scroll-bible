@@ -21,7 +21,7 @@
                                            bowed, to the mouth.
    L10 「로뎀나무 아래」 116.3–118.7       he stops at the mouth in the light. On the wall behind him, in the light, his shadow;
                                            beside it the shadow of the broom shrub comes up, a memory.
-   L11 「날 깨우는 손이 있었죠」 118.7–123.6 the visitor's shadow (S2's waking touch) comes to his shadow from the front and holds it,
+   L11 「날 깨우는 손이 있었죠」 118.7–123.6 the visitor's shadow (S2's waking touch) comes to his shadow from the front and holds it, pats his back three times,
                                            his bowed head on its shoulder; lets go; shrub and visitor fade (owner #13/#14/#17). (The real him is untouched: only the light remembers.)
    L12 「다 말하지 않아도」 123.6–127.0    the release: his hands open a little at his sides; his head comes up level,
                                            shoulders ease. Gentle, not a triumph.
@@ -34,7 +34,7 @@ const T0 = 109.5, DUR = 27.3;
 const FW = Frame.FW, FH = Frame.FH;
 const BT = { rise1: [110.0, 110.8], rise2: [110.8, 111.8], wrap: [112.3, 113.9], step: [114.2, 114.6], walk: [114.6, 118.0], stop: [118.0, 118.45],
   mem: [116.6, 118.4, 122.6, 124.4],
-  vis: { in: [118.9, 120.0], reach: [119.7, 121.5], lift: [122.2, 123.3], out: [122.9, 124.0] }, release: [124.2, 126.3], back: [127.6, 134.4], dim: [133.4, 136.8] };
+  vis: { in: [118.9, 120.0], reach: [119.5, 120.8], pat: [121.0, 3, .62], lift: [123.0, 123.9], out: [123.6, 124.5] }, release: [124.2, 126.3], back: [127.6, 134.4], dim: [133.4, 136.8] };
 const XSTOP = 505;
 let MAN, S, G, STRIDE, XW, DIST, ENDW;
 
@@ -77,12 +77,15 @@ function visitor(s, M) {
   const a = ss(BT.vis.in[0], BT.vis.in[1], s) * (1 - ss(BT.vis.out[0], BT.vis.out[1], s)); if (a <= 0) return null;
   const k = hugK(s);
   const V = Object.assign(K.stand(M.hip[0] - VX * S, G, S * 1.12, 1, { lean: .02 + .05 * k }), { head: 'hood', dress: 'coat', tilt: .04 + .14 * k, flex: true });
-  const fr = K.frame(M).P, tg = [fr(-17, 48), fr(-15, 40)];   // the hands, just past his back
+  const p = pat(s), fr = K.frame(M).P, tg = [fr(-15, 40), fr(-17 - 13 * p, 48 + 4 * p)];   // the hands, just past his back; the near one pats (owner #19)
   for (const i of [1, 0]) { const sh = K.shoulder(V, i), q = tg[i];
     const th1 = Math.atan2(V.f * (q[0] - sh[0]), q[1] - sh[1]), r1 = Math.hypot(q[0] - sh[0], q[1] - sh[1]) / V.s;
     K.armTo(V, i, lerp(0, th1, k), lerp(70, r1, k)); }   // the arms swing round on the arc about the shoulder
   return { F: V, a };
 }
+// 토닥토닥 (owner #19): the near hand lifts off his upper back and comes down, three times — slow up, quick down, a rest
+const pat = s => { const [t0, n, T] = BT.vis.pat, u = (s - t0) / T; if (u < 0 || u >= n) return 0; const f = u % 1;
+  return f < .55 ? eio(f / .55) : f < .75 ? 1 - ((f - .55) / .2) ** 2 : 0; };
 const hugK = s => eio((s - BT.vis.reach[0]) / (BT.vis.reach[1] - BT.vis.reach[0])) * (1 - eio((s - BT.vis.lift[0]) / (BT.vis.lift[1] - BT.vis.lift[0])));
 
 function picture(ctx, t, s) {

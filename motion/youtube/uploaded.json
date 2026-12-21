@@ -2394,7 +2394,7 @@
      "A-poster"
     ],
     "note": "「그만하고 싶은가요」 노래 영상 한 번짜리(1440p) — 2026-12-21 비공개 업로드(관리자 「영상 먼저 올리고 자막해도 되지?」), 썸네일 P-h(A/B는 처리 뒤 스튜디오)",
-    "desc_at": "2026-12-21 22:45 KST",
+    "desc_at": "2026-12-21 23:48 KST",
     "localizations": [
      "en",
      "es",
@@ -2466,50 +2466,6 @@
     }
    },
    {
-    "key": "loop60",
-    "id": "b9YaO7nBhXE",
-    "ori": "h",
-    "file": "love-song-60min.mp4",
-    "status": "private",
-    "at": "2026-12-21",
-    "ai": true,
-    "thumb_ab": [
-     "P-h-1h",
-     "L-poster-1h"
-    ],
-    "note": "「그만하고 싶은가요」 1시간 반복(18번) — 2026-12-21 비공개 업로드, 썸네일 P-h-1h(A/B는 처리 뒤 스튜디오)",
-    "desc_at": "2026-12-21 22:45 KST",
-    "localizations": [
-     "en",
-     "es",
-     "pt-BR",
-     "de",
-     "fr",
-     "it",
-     "pl",
-     "ru",
-     "tr",
-     "zh-Hans",
-     "zh-Hant",
-     "ja",
-     "ar",
-     "fa",
-     "hi",
-     "bn",
-     "ta",
-     "id",
-     "vi",
-     "th",
-     "tl",
-     "sw",
-     "uz",
-     "ne",
-     "km",
-     "mn",
-     "my"
-    ]
-   },
-   {
     "key": "vfull",
     "id": "viV9-SGk5-4",
     "ori": "v",
@@ -2519,7 +2475,7 @@
     "ai": true,
     "note": "「그만하고 싶은가요」 세로 전곡(179.5 s, 1절 후렴+간주 뺀 A안) 유튜브 쇼츠 — 2026-12-21 비공개 업로드, 표지 V-A(관리자 「V-A로 하자」)",
     "thumbnail_at": "2026-12-21 KST (V-A, yt-api thumbnail)",
-    "desc_at": "2026-12-21 22:45 KST",
+    "desc_at": "2026-12-21 23:48 KST",
     "localizations": [
      "en",
      "es",
@@ -2589,6 +2545,63 @@
       "viV9-SGk5-4"
      ]
     }
+   },
+   {
+    "key": "loop60",
+    "id": "WyFYJOJu-cc",
+    "ori": "h",
+    "file": "love-song-60min-v4.mp4",
+    "status": "private",
+    "at": "2026-12-21",
+    "ai": true,
+    "thumb_ab": [
+     "P-h-1h",
+     "L-poster-1h"
+    ],
+    "note": "「그만하고 싶은가요」 1시간 반복(18번) v4 — 이음매: 곡 끝·다음 곡 처음 2.5 s 겹쳐 잇기(관리자 #34–36, 「좋아 이대로가자」). 썸네일 P-h-1h",
+    "replaced": [
+     {
+      "id": "b9YaO7nBhXE",
+      "why": "v1 이음매 튐",
+      "deleted": "2026-12-21"
+     },
+     {
+      "id": "JKXerNLfsPU",
+      "why": "v2 끝 3 s 페이드가 마지막 음을 삼킴",
+      "deleted": "2026-12-21"
+     }
+    ],
+    "deleted_said": "관리자 「응 지워」",
+    "desc_at": "2026-12-21 23:48 KST",
+    "localizations": [
+     "en",
+     "es",
+     "pt-BR",
+     "de",
+     "fr",
+     "it",
+     "pl",
+     "ru",
+     "tr",
+     "zh-Hans",
+     "zh-Hant",
+     "ja",
+     "ar",
+     "fa",
+     "hi",
+     "bn",
+     "ta",
+     "id",
+     "vi",
+     "th",
+     "tl",
+     "sw",
+     "uz",
+     "ne",
+     "km",
+     "mn",
+     "my"
+    ]
    }
   ]
  }

@@ -381,8 +381,28 @@
    "at": "2026-12-21 23:08 KST",
    "who": "관리자",
    "said": "다른건 좋은데 1시간반복듣기가 연결 부분이 튀네. 쇼츠는 루핑해서 들어도 자연스럽게 연결되는데",
-   "status": "open",
-   "round": 0
+   "status": "applied",
+   "round": 0,
+   "applied": "build.mjs loop: 곡 끝 2.5 s와 다음 곡 처음 2.5 s를 겹쳐 잇기(화면 디졸브·소리 qsin 줄임+전주 그대로, PCM 한 번 AAC) — v4 클립 관리자 「좋아 이대로가자」",
+   "applied_at": "2026-12-21 23:47 KST"
+  },
+  {
+   "at": "2026-12-21 23:27 KST",
+   "who": "관리자",
+   "said": "3분28초 주변의 또 어색한게있는데 (1시간 반복 v2 — 첫 곡 끝)",
+   "status": "applied",
+   "round": 0,
+   "applied": "build.mjs loop: 곡 끝 2.5 s와 다음 곡 처음 2.5 s를 겹쳐 잇기(화면 디졸브·소리 qsin 줄임+전주 그대로, PCM 한 번 AAC) — v4 클립 관리자 「좋아 이대로가자」",
+   "applied_at": "2026-12-21 23:47 KST"
+  },
+  {
+   "at": "2026-12-21 23:35 KST",
+   "who": "관리자",
+   "said": "(v3 이음매 클립) 10초 12초 어색함 — 곡 끝 마지막 음 잦아듦과 무음 틈",
+   "status": "applied",
+   "round": 0,
+   "applied": "build.mjs loop: 곡 끝 2.5 s와 다음 곡 처음 2.5 s를 겹쳐 잇기(화면 디졸브·소리 qsin 줄임+전주 그대로, PCM 한 번 AAC) — v4 클립 관리자 「좋아 이대로가자」",
+   "applied_at": "2026-12-21 23:47 KST"
   }
  ],
  "process_changes": [],

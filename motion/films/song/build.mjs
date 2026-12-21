@@ -146,18 +146,27 @@ if (what === 'range') {
   const min = +(arg || C.S.loop_minutes || 60), n = Math.ceil(min * 60 / E.duration), out = join(OUT, `${C.S.work}-${min}min.mp4`);
   if (!existsSync(single)) { console.error(`먼저 한 번짜리: build.mjs ${film} single`); process.exit(1); }
   // 한 번짜리(CRF 18, 약 9 Mbps)를 그대로 이으면 60분 = 4 GB(브라우저 올리기에 무겁다) → CRF 24로 한 번 다시 인코딩한 것을 잇는다(약 1.4 GB)
-  // 이음매(관리자 2026-12-21 「love」 #34 「1시간반복듣기가 연결 부분이 튀네 — 쇼츠는 루핑해서 들어도 자연스럽게 연결되는데」):
-  // 노래 끝의 울림이 아직 -44 dB로 남은 채 잘리고 바로 다음 곡이 시작돼 툭 끊겼다. 또 AAC 조각을 그대로 이으면 이음매마다 틈(priming)이 생긴다.
-  // → 소리는 따로: 곡 끝 TAIL초를 0까지 줄이고(쇼츠처럼) 화면 길이에 맞춰 무음으로 채운 PCM을 이어 한 번에 AAC로 → 화면(소리 뺀 것)과 합친다.
-  const TAIL = 3, vd = parseFloat(spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=duration', '-of', 'csv=p=0', single], { encoding: 'utf8' }).stdout);   // 영상 줄은 「209.966667,」처럼 쉼표가 붙어 나온다
-  const lite = join(OUT, `${C.S.work}-lite.mp4`), unit = join(OUT, `${C.S.work}-loop-unit.wav`);
-  ff(['-i', single, '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-pix_fmt', 'yuv420p', '-g', '60', '-bf', '0', lite]);
-  ff(['-i', single, '-vn', '-af', `atrim=0:${vd},afade=t=out:st=${(vd - TAIL).toFixed(3)}:d=${TAIL},apad=whole_dur=${vd}`, '-ar', '48000', '-c:a', 'pcm_s16le', unit]);
-  const list = join(OUT, `${C.S.work}-loop.txt`), alist = join(OUT, `${C.S.work}-loop-a.txt`), L = f => Array(n).fill(`file '${f.replace(/\\/g, '/')}'`).join('\n');
-  writeFileSync(list, L(lite)); writeFileSync(alist, L(unit));
+  // 이음매(관리자 2026-12-21 「love」 #34 「1시간반복듣기가 연결 부분이 튀네 — 쇼츠는 루핑해서 들어도 자연스럽게 연결되는데」,
+  // #35 「3분28초 주변의 또 어색한게있는데」, #36 「10초 12초 어색함」): 끝을 잘라 붙이거나(울림이 -44 dB로 툭 끊김) 끝을 줄여 무음 뒤에
+  // 다음 곡을 붙이면(마지막 피아노 음이 삼켜지거나, 잦아든 뒤 빈 틈) 어느 쪽도 어색했다 → 겹쳐 잇는다: 곡 끝 OV초(마지막 음의 울림)가
+  // 천천히 줄어드는 동안 다음 곡 처음 OV초(1초 무음 뒤 전주)가 그대로 들어온다. 화면도 같은 OV초 디졸브. 빈 틈이 없다.
+  //   파일 = 처음[0, OV] + 이음 조각 × (n-1) + 끝 조각[OV, D].  이음 조각 = [OV, D-OV] + 겹침(끝[D-OV, D] 줄임 + 처음[0, OV])
+  // 소리는 PCM으로 이어 AAC 한 번(AAC 조각을 이으면 이음매마다 틈), 화면은 같은 설정으로 인코딩한 조각을 그대로 잇는다.
+  // 겹침 길이는 곡마다 song.json loop_overlap_s(기본 2.5 — 「love」는 마지막 음 207.5 s, 전주 첫 음 1.0 s).
+  const OV = +(C.S.loop_overlap_s ?? 2.5), vd = parseFloat(spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=duration', '-of', 'csv=p=0', single], { encoding: 'utf8' }).stdout);   // 영상 줄은 「209.966667,」처럼 쉼표가 붙어 나온다
+  if (!(OV > 0)) { console.error('loop_overlap_s는 0보다 커야 한다(0은 겹침 없이 만든 예전 1시간을 자막 시각에 적어 둔 값)'); process.exit(1); }
+  const e = vd - OV, VENC = ['-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-pix_fmt', 'yuv420p', '-g', '60', '-bf', '0', '-r', '30', '-video_track_timescale', '15360'];
+  const AENC = ['-vn', '-ar', '48000', '-ac', '2', '-c:a', 'pcm_s16le'], P = k => join(OUT, `${C.S.work}-loop-${k}`), files = [];
+  const piece = (k, vf, af) => { ff(['-i', single, '-filter_complex', vf, '-map', '[v]', ...VENC, P(k + '.mp4')]); ff(['-i', single, '-filter_complex', `[0:a]apad=whole_dur=${vd},${af}`, '-map', '[a]', ...AENC, P(k + '.wav')]); files.push(P(k + '.mp4'), P(k + '.wav')); };
+  piece('head', `[0:v]trim=0:${OV},setpts=PTS-STARTPTS[v]`, `atrim=0:${OV},asetpts=PTS-STARTPTS[a]`);
+  piece('join', `[0:v]split=3[p][q][r];[p]trim=${OV}:${e},setpts=PTS-STARTPTS[m];[q]trim=${e}:${vd},setpts=PTS-STARTPTS[t];[r]trim=0:${OV},setpts=PTS-STARTPTS[h];[t][h]xfade=transition=fade:duration=${OV}:offset=0[x];[m][x]concat=n=2:v=1:a=0[v]`,
+    `asplit=3[p][q][r];[p]atrim=${OV}:${e},asetpts=PTS-STARTPTS[m];[q]atrim=${e}:${vd},asetpts=PTS-STARTPTS,afade=t=out:st=0:d=${OV}:curve=qsin[t];[r]atrim=0:${OV},asetpts=PTS-STARTPTS[h];[t][h]amix=inputs=2:normalize=0[x];[m][x]concat=n=2:v=0:a=1[a]`);
+  piece('tail', `[0:v]trim=${OV}:${vd},setpts=PTS-STARTPTS[v]`, `atrim=${OV}:${vd},asetpts=PTS-STARTPTS,afade=t=out:st=${(vd - OV - 1.5).toFixed(3)}:d=1.5[a]`);
+  const seq = k => [P('head.' + k), ...Array(n - 1).fill(P('join.' + k)), P('tail.' + k)].map(f => `file '${f.replace(/\\/g, '/')}'`).join('\n');
+  const list = P('v.txt'), alist = P('a.txt'); writeFileSync(list, seq('mp4')); writeFileSync(alist, seq('wav')); files.push(list, alist);
   ff(['-f', 'concat', '-safe', '0', '-i', list, '-f', 'concat', '-safe', '0', '-i', alist, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out]);
-  for (const f of [list, alist, lite, unit]) rmSync(f);
-  console.log(`→ ${out} (${n}곡, ${(n * E.duration / 60).toFixed(1)}분)`);
+  for (const f of files) rmSync(f);
+  console.log(`→ ${out} (${n}곡, ${((n * (vd - OV) + OV) / 60).toFixed(1)}분, 이음 겹침 ${OV} s)`);
 } else if (what === 'short' || what === 'shorts') {
   const names = what === 'shorts' ? Object.keys(E.shorts || {}) : [arg];
   for (const name of names) { const S = E.shorts?.[name]; if (!S) { console.error(`mv-edit.json shorts.${name} 없음`); process.exit(1); }

@@ -35,8 +35,11 @@ const ts = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x
 const dur = f => +spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], { encoding: 'utf8' }).stdout.trim();
 const single = join(OUT, `${C.S.work}.mp4`), one = existsSync(single) ? dur(single) : E.duration;
 const loopN = Math.ceil((C.S.loop_minutes || 60) * 60 / E.duration);
+// 1시간 반복은 곡 끝·다음 곡 처음을 OV초 겹쳐 잇는다(build.mjs loop, 관리자 #34–36 2026-12-21) → k번째 곡은 k × (한 곡 − OV)에 시작.
+// 겹침 없이 만든 예전 1시간(「빈손」)은 song.json loop_overlap_s: 0.
+const OV = +(C.S.loop_overlap_s ?? 2.5);
 // 영상마다 [노래 시각 a, b, 영상 시각 = 노래 시각 + shift] 목록
-const videos = C.ver ? { [C.ver]: [[0, E.duration, 0]] } : { single: [[0, E.duration, 0]], loop: Array.from({ length: loopN }, (_, k) => [0, E.duration, k * one]) };
+const videos = C.ver ? { [C.ver]: [[0, E.duration, 0]] } : { single: [[0, E.duration, 0]], loop: Array.from({ length: loopN }, (_, k) => [0, E.duration, k * (one - OV)]) };
 if (!C.ver) for (const [name, S] of Object.entries(E.shorts || {})) videos['short-' + name] = [[S.a, S.b, -S.a]];
 // 다른 판도 세로 전곡이 있으면 그 창으로(<판>-vfull) — 영어로 부르는 판(2026-12-18)
 if (existsSync(join(OUT, `${C.S.work}-vfull.mp4`))) {   // build.mjs vfull과 같은 식

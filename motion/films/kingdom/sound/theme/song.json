@@ -284,5 +284,7 @@
   "lines": "L08 / L09 ask the listener (\"Are your hands empty again today?\") — keep the direct, tender question. L23 is Jesus' question from John 21:15–17 — take it from that Bible (\"do you love me?\"), without the name. Sentences run across L14→L17, L18→L20, L26→L27.",
   "terms": "Peter / Jesus·Lord / sinner / the kingdom / the King",
   "theology": "Peter's denial, Jesus' look and prayer, the threefold question, grace to an empty-handed sinner"
- }
+ },
+ "loop_overlap_s": 0,
+ "_loop_overlap_s": "이미 올린 1시간 반복(2026-12-10)은 곡을 겹치지 않고 그대로 이어 만들었다 — captions.mjs 자막 시각용. 다시 만들면 build.mjs loop 기본 2.5 s 겹침(이 값을 지우거나 바꾼다)"
 }

@@ -274,5 +274,10 @@
    "asked": "2026-12-21 관리자 「응 보내」 → 화이트리스트 티켓 #7153635 메일에 답장: 국제 채널 3건(EmdQvJfMezI 차단·hN9ncZWn3Dk·0miqETzCyps 수익 제한) 풀어 달라 + 두 채널 화이트리스트 다시 요청",
    "note": "가게 발매일(2027-01-08) 전인데 주장이 걸림 = 튠코어가 Content ID 참조 음원을 유튜브에 먼저 넘긴 것(가게 공개와 별개). 승인 메일은 아직 없음"
   }
+ },
+ "playlist_name": {
+  "ko": "노래 모아 보기",
+  "en": "Songs — Bible in One Scroll",
+  "said": "관리자 2026-12-21 「응 그렇게 바꿔줘」 — 「주제곡 모아 보기」/「Theme Songs — …」에서(「love」는 본편 없는 노래). 설명·고정 댓글 링크 문구도 바꿈(sheet api·comment-api, sung-sheet en api)"
  }
 }

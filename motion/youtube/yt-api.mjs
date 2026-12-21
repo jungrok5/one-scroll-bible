@@ -11,6 +11,7 @@
 //   node motion/youtube/yt-api.mjs category <categoryId> <videoId…> → change only the category (10 Music)
 //   node motion/youtube/yt-api.mjs playlist-new <public|unlisted|private> <title> [description] → create one, prints its id
 //   node motion/youtube/yt-api.mjs playlist-privacy <public|unlisted|private> <playlistId>  (owner's OK first)
+//   node motion/youtube/yt-api.mjs playlist-rename <playlistId> <title> [--dry]  (owner's OK first; description, privacy, localizations kept)
 //   node motion/youtube/yt-api.mjs privacy public|private|unlisted <id…>  (owner's OK first) · delete <id…> [--yes] (owner's OK, irreversible)
 //   node motion/youtube/yt-api.mjs upload <lang> film|<n…> [--publish-at ISO] [--dry] → videos.insert from the upload sheet
 //        (locked private until the API audit passes — motion/youtube/API-AUDIT.md)
@@ -146,6 +147,17 @@ if (cmd === 'whoami') {
   await api('playlists?part=snippet,status', { method: 'PUT', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ id: pl, snippet: { title, description, ...(defaultLanguage ? { defaultLanguage } : {}) }, status: { privacyStatus } }) });
   console.log(`${pl} ${cur.status.privacyStatus} → ${privacyStatus}`);
+} else if (cmd === 'playlist-rename') {
+  // playlist-rename <playlistId> <title> [--dry] (owner's OK first) — only the title changes; description, privacy and any
+  // localizations are sent back as they are (a PUT without them would drop them). 50 units.
+  const dry = rest.includes('--dry'), [pl, title] = rest.filter(a => !a.startsWith('--'));
+  if (!pl || !title) { console.log('usage: playlist-rename <playlistId> <title> [--dry]'); process.exit(1); }
+  const cur = (await api(`playlists?part=snippet,status,localizations&id=${pl}`)).items?.[0]; if (!cur) { console.log(`${pl}: not found`); process.exit(1); }
+  const { description, defaultLanguage } = cur.snippet, loc = cur.localizations;
+  if (loc && defaultLanguage && loc[defaultLanguage]) loc[defaultLanguage] = { ...loc[defaultLanguage], title };   // the default language's entry mirrors the snippet — it must change with it, or it keeps showing the old name
+  console.log(`${pl} "${cur.snippet.title}" → "${title}"${loc ? ` (localizations kept: ${Object.entries(loc).map(([k, v]) => k + "=" + JSON.stringify(v.title)).join(" ")}; defaultLanguage ${defaultLanguage || "-"})` : ''}${dry ? ' [dry]' : ''}`);
+  if (!dry) await api(`playlists?part=snippet,status${loc ? ',localizations' : ''}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id: pl, snippet: { title, description, ...(defaultLanguage ? { defaultLanguage } : {}) }, status: { privacyStatus: cur.status.privacyStatus }, ...(loc ? { localizations: loc } : {}) }) });
 } else if (cmd === 'playlist-add') {
   // playlist-add <playlistId> <videoId…>: append videos in the given order (50 units each); skips ones already in it
   const [pl, ...ids] = rest; if (!pl || !ids.length) { console.log('usage: playlist-add <playlistId> <videoId…>'); process.exit(1); }

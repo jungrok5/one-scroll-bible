@@ -26,7 +26,7 @@ const YV = { en: 59 }, yv = code => YV[code] ?? J(join(ROOT, 'i18n', `${code}.js
 const bible = code => code === 'ko' ? 'https://bible.bskorea.or.kr/bible/NKRV/LUK.5.1-11' : `https://www.bible.com/bible/${yv(code)}/LUK.5.1-11`;
 const site = (code, medium) => code === 'ko' ? `https://one-scroll-bible.com/?lang=ko&utm_source=youtube&utm_medium=${medium}&utm_campaign=song_${film}`
   : `https://one-scroll-bible.com/${code}/?utm_source=youtube&utm_medium=${medium}&utm_campaign=song_${film}`;
-const PLAY = { ko: '주제곡 모아 보기', en: 'Theme songs' };
+const PLAY = { ko: '노래 모아 보기', en: 'All songs' };   // 재생목록 이름 따라(관리자 2026-12-21 「주제곡」→「노래」 — 주제곡 아닌 노래도 들어감)
 const lyricsBlock = P => { const out = []; let prev = -1;
   C.timing.forEach((l, i) => { if (prev >= 0 && l.a - prev > 3) out.push(''); out.push(P.lines[L.sung[i]]); prev = l.b; }); return out.join('\n'); };
 const HASH = (S.hashtags || [`#${S.title.replace(/\s+/g, '')}`, '#찬양', '#CCM', '#성경']).join(' ');

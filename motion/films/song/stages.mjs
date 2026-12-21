@@ -113,7 +113,7 @@ export const GATES = {
     // AI-made music must carry YouTube's altered/synthetic label (policy 14328491; 2026-12-10 research, CRAFT.md 10절) — studio-upload.js ai:true sets it
     .concat(vids(C).filter(k => rec(C, k)?.id && rec(C, k).ai !== true).map(k => `${k}: AI 표시('변경·합성 콘텐츠' 예) 없음 — 올릴 때 studio-upload.js ai:true, 이미 올린 것은 관리자 OK 뒤 바꾸고 uploaded.json ai:true`)),
   publish: C => { const f = ['single', 'loop60'].filter(k => rec(C, k)?.status !== 'public').map(k => `${k} 공개 아님 (${rec(C, k)?.status || '없음'})`);
-    if (!C.S.playlist) f.push('재생목록 없음 — yt-api.mjs playlist-new / playlist-add (이름은 관리자가: 「주제곡 모아 보기」)'); return f; },
+    if (!C.S.playlist) f.push('재생목록 없음 — yt-api.mjs playlist-new / playlist-add (이름: 한국 「노래 모아 보기」·국제 「Songs — Bible in One Scroll」 — 관리자 2026-12-21, 주제곡 아닌 노래도 들어감)'); return f; },
   // 서로 가리키기(관리자 2026-12-17 「싹 다 그렇게 해」 — README §11 노래 링크 규칙). 허브 = 본편 가로(공개됐으면), 아니면 14분 해설판.
   // 가로 노래(원곡·1시간·기타): 설명 첫 줄·고정 댓글 첫 줄 = 허브, 최종 화면 4칸 = 허브 + 다른 판 둘 + 구독, 카드 = 허브(마지막 후렴 즈음).
   // 노래 쇼츠 조각: 관련 동영상 = 원곡. 세로 전곡 쇼츠: 관련 동영상 = 허브. 인스타: 캡션에 허브 제목(글), 스레드: 허브 링크 줄(게시 뒤면 답글).

@@ -255,8 +255,10 @@
    "at": "2026-12-21 18:12 KST",
    "who": "관리자",
    "said": "본편 만들어야 할까? → 뮤비를 본편 없이 영상으로, 끝 카드 주제곡 표시를 노래 제목+열왕기상 19장으로 「응 그렇게 바꿔줘」. 재생목록 이름도 바꿔야 하지 않을까",
-   "status": "open",
-   "round": 0
+   "status": "applied",
+   "round": 0,
+   "applied": "끝 카드 「엘리야 이야기 · 열왕기상 19장」 + 재생목록 이름 「노래 모아 보기」·「Songs — Bible in One Scroll」(yt-api playlist-rename 새로 만듦) + 「빈손」 설명·고정 댓글의 재생목록 문구",
+   "applied_at": "2026-12-21 18:24 KST"
   }
  ],
  "process_changes": [],

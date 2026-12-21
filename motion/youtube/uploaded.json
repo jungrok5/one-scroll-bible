@@ -1084,7 +1084,7 @@
   },
   "playlists_songs": {
    "en": "PLV6FjidKe2IU",
-   "_note": "Theme Songs — Bible in One Scroll (public, 2026-12-18, 관리자 「응 새로 만들어서 넣어줘」) — 영어로 부르는 노래들. 영화 목록(playlists.en)과 따로"
+   "_note": "Songs — Bible in One Scroll (2026-12-21 「Theme Songs — …」에서 이름 바꿈, 관리자 「응 그렇게 바꿔줘」 · public, 2026-12-18, 관리자 「응 새로 만들어서 넣어줘」) — 영어로 부르는 노래들. 영화 목록(playlists.en)과 따로"
   }
  },
  "silence400": {
@@ -1480,7 +1480,7 @@
     "at": "2026-12-10",
     "note": "주제곡 「빈손」 노래 영상 한 번짜리 (#216·#217, motion/films/kingdom/sound/theme/youtube.json single) — 2026-12-10 일부 공개(관리자 「일부공개로 해서 올려줘봐 썸네일은 오늘도 빈손인가요로」) · 2026-12-10 공개(관리자 「공개가주아!!」)",
     "key": "single",
-    "desc_at": "2026-12-18 12:53 KST",
+    "desc_at": "2026-12-21 18:23 KST",
     "localizations": [
      "en",
      "es",
@@ -1579,7 +1579,7 @@
     "at": "2026-12-10",
     "note": "「빈손」 1시간 반복 듣기 (18번, 60.9분, CRF 24로 다시 인코딩해 이음 1.39 GB; youtube.json loop60) — 2026-12-10 일부 공개(관리자 「일부공개로 해서 올려줘봐 썸네일은 오늘도 빈손인가요로」) · 2026-12-10 공개(관리자 「공개가주아!!」)",
     "key": "loop60",
-    "desc_at": "2026-12-18 12:53 KST",
+    "desc_at": "2026-12-21 18:23 KST",
     "localizations": [
      "en",
      "es",
@@ -1937,7 +1937,7 @@
     "published": "2026-12-17 08:55 KST (관리자 OK: 응 봤어 공개해줘)",
     "playlist": "PLDmQG6JQXMdo",
     "pinned_comment": "2026-12-17 (comments.json guitar: 📺 본편 줄 + 판끼리 링크)",
-    "desc_at": "2026-12-18 12:53 KST",
+    "desc_at": "2026-12-21 18:23 KST",
     "localizations": [
      "en",
      "es",
@@ -2039,7 +2039,7 @@
     "related": "hub",
     "related_id": "o1cm71qC7Cg",
     "related_at": "2026-12-17 (studio-related.js __osbRelated — 쇼츠로 잡힘)",
-    "desc_at": "2026-12-18 00:01 KST",
+    "desc_at": "2026-12-21 18:23 KST",
     "published": "2026-12-17 09:48 KST (관리자 OK: 응 봤어 공개해줘)",
     "pinned_comment": "2026-12-17 (comments.json vfull — 본편·가로 원곡·기타·1시간, 쇼츠 페이지에서 게시+고정, check pinned/text true)",
     "playlist": "넣지 않음 — 모아 보기는 가로 판들(조각 쇼츠도 뺐음)",

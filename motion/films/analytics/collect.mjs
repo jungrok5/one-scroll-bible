@@ -128,7 +128,9 @@ if (cmd === 'plan') {
   const ig = g('instagram'), ip = pg('instagram'); if (ig) R.push('', `**인스타그램(7일)**: 조회 ${fmt(ig.views)}${d(ig.views, ip?.views)} · 도달 ${fmt(ig.reached)} · 팔로워 아닌 사람 ${fmt(ig.nonFollowerShare)} · 반응 ${fmt(ig.interactions)} · 프로필 방문 ${fmt(ig.profileVisits)} · 팔로워 ${fmt(ig.followers)}${d(ig.followers, ip?.followers)}`,
     // each Reel named by its clip from the posting record (결정함 D9 2026-12-21 — no more guessing from the date); a day with no record or
     // two records says so instead of guessing
-    '  인기 릴스: ' + (RL.sync(), ig.topByViews.map(x => { const r = RL.on(x.date), lab = r.length === 1 ? ` ${r[0].clip} 「${r[0].title}」` : r.length ? ` (기록 ${r.length}개 중 하나: ${r.map(y => y.clip).join('/')})` : ' (기록 없음)';
+    // (a day Instagram lists more posts for than we recorded — e.g. a song post made by hand — cannot be told apart: say so)
+    '  인기 릴스: ' + (RL.sync(), ig.topByViews.map(x => { const r = RL.on(x.date), seen = ig.topByViews.filter(y => y.date === x.date).length;
+      const lab = seen > Math.max(1, r.length) ? ` (이날 게시 ${seen}개·기록 ${r.length}개 — 구별 못 함${r.length ? ': ' + r.map(y => y.clip).join('/') : ''})` : r.length === 1 ? ` ${r[0].clip} 「${r[0].title}」` : r.length ? ` (기록 ${r.length}개 중 하나: ${r.map(y => y.clip).join('/')})` : ' (기록 없음)';
       return `${x.date} ${fmt(x.views)}${lab}`; }).join(' · ')));
   const th = g('threads'); if (th) R.push(`**스레드**: 최근 글 조회 ${th.posts.map(x => x.views).join(' · ')}`);
   const ga = g('ga4'); if (ga) R.push('', `**사이트 GA4(${ga.period || '28일'})**: ` + Object.entries(ga.rows).map(([k, v]) => `${k} ${fmt(v.sessions)}(참여 ${fmt(v.engagementRate)}, 주요 이벤트 ${fmt(v.keyEvents)})`).join(' · '));

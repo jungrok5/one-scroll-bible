@@ -24,7 +24,13 @@ const ok = ['ko', ...(S.captions?.ok || [])].filter(c => I(c));
 const id = key => C.up.find(u => u.key === key)?.id;
 const yt = v => v ? `https://youtu.be/${v}` : '(올린 뒤 채워짐)', PL = S.playlist ? `https://www.youtube.com/playlist?list=${S.playlist}` : '';
 const YV = { en: 59 }, yv = code => YV[code] ?? J(join(ROOT, 'i18n', `${code}.json`))?.yv;
-const bible = code => code === 'ko' ? 'https://bible.bskorea.or.kr/bible/NKRV/LUK.5.1-11' : `https://www.bible.com/bible/${yv(code)}/LUK.5.1-11`;
+// 읽을 본문 = song.json bible_ref(USFM) — 없으면 「빈손」의 누가복음 5:1–11 (2026-12-21까지 여기 박혀 있었다)
+const REF = S.bible_ref || 'LUK.5.1-11';
+const bible = code => code === 'ko' ? `https://bible.bskorea.or.kr/bible/NKRV/${REF}` : `https://www.bible.com/bible/${yv(code)}/${REF}`;
+// 노래별 문구(i18n text): read_today(인스타·스레드 「오늘 읽어 볼 말씀」), full_from(세로 전곡 「어디서 온 노래」 — 본편 없는 노래는 film_title 「주제곡」 대신),
+// care(한국어만 — 마음이 힘든 사람에게 상담 전화, 「그만하고 싶은가요」처럼 삶을 그만두는 말로 들릴 수 있는 노래; 번역하지 않는다 — 나라마다 번호가 다름)
+const today = t => t.read_today || '누가복음 5장 · 22장 · 요한복음 21장';
+const care = (code, t) => code === 'ko' && t.care ? ['', t.care] : [];
 const site = (code, medium) => code === 'ko' ? `https://one-scroll-bible.com/?lang=ko&utm_source=youtube&utm_medium=${medium}&utm_campaign=song_${film}`
   : `https://one-scroll-bible.com/${code}/?utm_source=youtube&utm_medium=${medium}&utm_campaign=song_${film}`;
 const PLAY = { ko: '노래 모아 보기', en: 'All songs' };   // 재생목록 이름 따라(관리자 2026-12-21 「주제곡」→「노래」 — 주제곡 아닌 노래도 들어감)
@@ -53,22 +59,22 @@ const gtr = code => code === 'ko' && C.up.find(u => u.key === 'guitar')?.status 
 function text(code, key) {
   const P = I(code), t = P.text, single = yt(id('single')), loop = yt(id('loop60')), pl = PL ? `🎵 ${PLAY[code] || ''}${PLAY[code] ? ': ' : ''}${PL}` : '';
   const read = `${t.read_head}\n${t.read_refs}\n${t.read_link}: ${bible(code)}`;
-  if (key === 'single') return { title: t.title_single, description: [...hub(code), `🔁 ${t.loop}: ${loop}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), pl, ...sc(code), '', t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code) };
-  if (key === 'loop60') return { title: t.title_loop, description: [...hub(code), `▶ ${gtr(code) ? '원곡 듣기' : t.full}: ${single}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), pl, ...sc(code), '', t.loop_intro, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #1시간반복') };
+  if (key === 'single') return { title: t.title_single, description: [...hub(code), `🔁 ${t.loop}: ${loop}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), ...(pl ? [pl] : []), ...sc(code), '', t.blurb, t.intro, '', read, ...care(code, t), '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code) };
+  if (key === 'loop60') return { title: t.title_loop, description: [...hub(code), `▶ ${gtr(code) ? '원곡 듣기' : t.full}: ${single}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), ...(pl ? [pl] : []), ...sc(code), '', t.loop_intro, t.blurb, t.intro, '', read, ...care(code, t), '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #1시간반복') };
   if (key === 'guitar') {   // 기타 버전(가로, 관리자 2026-12-16·17). 다른 언어(2026-12-18 「한국버전에는 언어 자막 넣어주고」): 번역·원어민 검수한 text.guitar·guitar_intro·title_full로
     // 제목 = 「곡 (기타 버전) | title_full의 | 뒤」 — title_single에 (기타 버전)을 끼우면 14개 언어가 100자를 넘는다(검수 2026-12-18)
     if (code !== 'ko' && !(t.guitar && t.guitar_intro && t.title_full)) return null;
     const par = /^(zh|ja)/.test(code) ? ['（', '）'] : [' (', ')'];
     const title = code === 'ko' ? t.title_single.replace(t.song, `${t.song} (기타 버전)`) : `${t.song}${par[0]}${t.guitar}${par[1]} | ${t.title_full.split(/\s?[|｜]\s?/).slice(1).join(' | ')}`;
     if ([...title].length > 100) { console.warn(`⚠ ${code} guitar 제목 ${[...title].length}자 > 100 — 뺀다: ${title}`); return null; }
-    return { title, description: [...hub(code), `▶ ${code === 'ko' ? '원곡 듣기' : t.full}: ${single}`, `🔁 ${t.loop}: ${loop}`, pl, ...sc(code), '',
+    return { title, description: [...hub(code), `▶ ${code === 'ko' ? '원곡 듣기' : t.full}: ${single}`, `🔁 ${t.loop}: ${loop}`, ...(pl ? [pl] : []), ...sc(code), '',
       t.guitar_intro || `기타 한 대와 목소리로 다시 부른 「${t.song}」입니다.`, t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'video')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code).replace(HASH, HASH + ' #기타버전') };
   }
   if (key === 'vfull') {   // 세로 전곡(3분 안) = 유튜브 쇼츠 하나(관리자 2026-12-17 「싹 다 그렇게 해」) — 눌리는 길은 관련 동영상 하나, 그것은 허브(본편). 한국어만.
     if (code !== 'ko' && !t.title_full) return null;   // 다른 언어: 번역·검수한 text.title_full (2026-12-18)
     if (t.title_full && [...t.title_full].length > 100) { console.warn(`⚠ ${code} vfull 제목 100자 넘음`); return null; }
-    return { title: t.title_full || `${t.song} — 전곡 | 「${S.film_title}」 주제곡(OST)`, description: [...hub(code), `▶ ${code === 'ko' ? '가로 영상(가사)' : t.full}: ${single}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), `🔁 ${t.loop}: ${loop}`, pl, '',
-      t.blurb, t.intro, '', read, '', `${t.site}: ${site(code, 'shorts')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code) };
+    return { title: t.title_full || `${t.song} — 전곡 | 「${S.film_title}」 주제곡(OST)`, description: [...hub(code), `▶ ${code === 'ko' ? '가로 영상(가사)' : t.full}: ${single}`, ...(gtr(code) ? [`🎸 기타 버전: ${gtr(code)}`] : []), `🔁 ${t.loop}: ${loop}`, ...(pl ? [pl] : []), '',
+      t.blurb, t.intro, '', read, ...care(code, t), '', `${t.site}: ${site(code, 'shorts')}`, '', t.lyrics_head, lyricsBlock(P)].join('\n') + tail(code) };
   }
   const name = key.slice(6), sh = E.shorts[name], hook = P.lines[sh.hook];
   // 훅이 곡 제목과 같으면(후렴 「오늘도 빈손인가요」) 제목이 두 번 겹친다 → title_short_self
@@ -123,14 +129,14 @@ if (!cmd) {
   const hubIG = HUB.id ? (HUB.kind === 'film' ? `${HUB.ko} — 유튜브 「${t.channel}」에서\n` : `🎬 성경 전체 이야기 14분 영상 — 유튜브 「${t.channel}」에서\n`) : '';
   const hubTH = HUB.id ? `${HUB.ko} 👉 ${yt(HUB.id)}\n` : '';
   shorts.forEach((n, i) => { const sh = E.shorts[n], hook = I('ko').lines[sh.hook], base = { n: i + 1, scene: n, at: at[n], video: `motion/out/${S.work}-short-${n}.mp4`, cover: `${C.rel}/thumbs/${sh.cover}.jpg` };
-    const head = `${hook}\n\n${t.blurb}\n${t.short_from}\n\n오늘 읽어 볼 말씀: 누가복음 5장 · 22장 · 요한복음 21장\n${t.ai_note}\n`;
+    const head = `${hook}\n\n${t.blurb}\n${t.short_from}\n\n오늘 읽어 볼 말씀: ${today(t)}\n${t.ai_note}\n`;
     ig.push({ ...base, caption: `${head.replace('\n', '\n' + hubIG)}전곡과 1시간 반복 듣기는 유튜브 「${t.channel}」에서 「${t.song}」${josa(t.song, '을', '를')} 찾아 주세요. 성경 전체 이야기는 프로필 링크에서.\n\n${HASH}` });
     th.push({ ...base, hub_line: hubTH.trim(), caption: `${head}${hubTH}🎧 ${t.full} 👉 ${yt(id('single'))}\n🔁 ${t.loop} 👉 ${yt(id('loop60'))}\n\n#성경` }); });
   // 전곡 세로(3분 안) — 인스타 릴스·스레드 (관리자 2026-12-17 「세로 2분 59초 일반이랑 기타 버전은 인스타랑 스레드에 올려 줘」)
   const fulls = [['vfull', '', [].concat(S.youtube_thumbs?.vfull ?? 'VF-full')[0]],   // 세로 전곡 인스타·스레드 표지 = youtube_thumbs.vfull(없으면 VF-full — 「빈손」은 유튜브만 VF-yt-net)
    ...(VER ? [['guitar-vfull', ' (기타 버전)', 'VG-full']] : [])];
   fulls.forEach(([scene, ver, cover], i) => { const at = S.social_full?.[scene]?.at || null, base = { n: shorts.length + i + 1, scene, at, video: `motion/out/${S.work}-${scene}.mp4`, cover: `${C.rel}/thumbs/${cover}.jpg` };
-    const head = `${t.song}${ver} — 전곡\n\n${t.blurb}\n「${S.film_title}」 주제곡 「${t.song}」${ver ? ', 기타 한 대와 목소리로 다시 부른 판' : ''}.\n\n오늘 읽어 볼 말씀: 누가복음 5장 · 22장 · 요한복음 21장\n${t.ai_note}\n`;
+    const head = `${t.song}${ver} — 전곡\n\n${t.blurb}\n${t.full_from ? t.full_from.replace(/\.$/, '') : `「${S.film_title}」 주제곡 「${t.song}」`}${ver ? ', 기타 한 대와 목소리로 다시 부른 판' : ''}.\n\n오늘 읽어 볼 말씀: ${today(t)}\n${t.ai_note}\n${t.care ? t.care + '\n' : ''}`;
     ig.push({ ...base, caption: `${head.replace('\n', '\n' + hubIG)}1시간 반복 듣기는 유튜브 「${t.channel}」에서 「${t.song}」${josa(t.song, '을', '를')} 찾아 주세요. 성경 전체 이야기는 프로필 링크에서.\n\n${HASH}${ver ? ' #기타버전' : ''}` });
     th.push({ ...base, hub_line: hubTH.trim(), caption: `${head}${hubTH}${ver ? `▶ 원곡 듣기 👉 ${yt(id('single'))}${C.up.find(u => u.key === 'guitar')?.status === 'public' ? `\n🎸 기타 버전(가로) 👉 ${yt(id('guitar'))}` : ''}` : `▶ 가사와 함께(가로) 👉 ${yt(id('single'))}`}\n🔁 ${t.loop} 👉 ${yt(id('loop60'))}\n\n#성경` }); });
   const old = J(C.path('social.json')) || {};

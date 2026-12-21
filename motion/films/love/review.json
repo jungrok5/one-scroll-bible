@@ -358,6 +358,15 @@
    "round": 0,
    "applied": "song.json youtube_thumbs.vfull·youtube_vfull.thumb = V-A (쇼츠·인스타·스레드)",
    "applied_at": "2026-12-21 22:23 KST"
+  },
+  {
+   "at": "2026-12-21 22:27 KST",
+   "who": "관리자",
+   "said": "응 업로드글 만들어줘 (가사 echo → 한국어 업로드 글 → 27개 언어 번역 순서에 응)",
+   "status": "applied",
+   "round": 0,
+   "applied": "lyrics.json echo 12줄(왕상 19:4–12); i18n/ko.json 한국어 글(제목 「엘리야 이야기 · 열왕기상 19장」, 109 상담전화 줄 — 관리자 확인 대기); sheet.mjs 노래별 본문·문구(bible_ref·read_today·full_from·care), 재생목록 「노래 모아 보기」",
+   "applied_at": "2026-12-21 22:27 KST"
   }
  ],
  "process_changes": [],

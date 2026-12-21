@@ -12,7 +12,7 @@
 //   스레드 → 본문 전곡 + 1시간 · 인스타 → 링크가 안 눌리므로 「유튜브에서 '<곡> 1시간 반복 듣기'」 글
 // 번역 언어: song.json captions.ok(원어민 검수 HIGH/MED 정리 끝난 언어)만 localizations에 넣는다.
 import { join } from 'node:path';
-import { readFileSync, utimesSync } from 'node:fs';
+import { readFileSync, utimesSync, existsSync } from 'node:fs';
 import { song, J, W, ROOT, MOTION, kst, isSundayKST, hubOf } from './lib.mjs';
 import { accessToken } from '../../youtube/yt-token.mjs';
 import { targets as dlTargets, seriesIds, withList, withSub } from '../../youtube/desc-links.mjs';
@@ -111,7 +111,9 @@ if (!cmd) {
     const ko = text('ko', k), loc = {}; for (const c of ok) if (c !== 'ko') { const x = text(c, k); if (x) loc[c] = x; }
     const short = k.startsWith('short-'), n = k.slice(6);
     // 유튜브에는 1440p 사본(<file>-1440.mp4, 본편 규칙 upload-1440) — 기타 버전부터(이미 올린 것은 1080 그대로)
-    const file = short ? `${S.work}-short-${n}.mp4` : k === 'vfull' ? `${S.work}-vfull.mp4` : k === 'single' ? `${S.work}.mp4` : k === 'guitar' ? `${S.work}-guitar-1440.mp4` : `${S.work}-${S.loop_minutes || 60}min.mp4`;
+    // 원곡·세로 전곡도 1440 사본이 있으면 그것(build.mjs upload-copy — 「love」부터; 「빈손」은 이미 1080으로 올림 → id 있으면 그대로)
+    const hi = b => !id(k) && existsSync(join(MOTION, 'out', `${b}-1440.mp4`)) ? `${b}-1440.mp4` : `${b}.mp4`;
+    const file = short ? `${S.work}-short-${n}.mp4` : k === 'vfull' ? hi(`${S.work}-vfull`) : k === 'single' ? hi(S.work) : k === 'guitar' ? `${S.work}-guitar-1440.mp4` : `${S.work}-${S.loop_minutes || 60}min.mp4`;
     Y[k] = { id: id(k) || null, path: `out/${file}`, file,
       ...(short ? { publish_at: at[n], related: 'single' } : k === 'vfull' ? { publish_at: null, related: 'hub', related_id: HUB.id, ...thumb(k) } : thumb(k)),
       category: '10',   // 노래는 음악 분류(관리자 2026-12-17 「이미 올린 세 영상도 음악으로 바꿔 줘」 — 그 전엔 27 교육)

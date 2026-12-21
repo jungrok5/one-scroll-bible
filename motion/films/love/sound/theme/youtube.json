@@ -2,8 +2,8 @@
  "_about": "올릴 글 — motion/films/song/sheet.mjs가 만든다(손으로 고치지 말 것: i18n/<code>.json·song.json을 고치고 다시 돌린다)",
  "single": {
   "id": null,
-  "path": "out/love-song.mp4",
-  "file": "love-song.mp4",
+  "path": "out/love-song-1440.mp4",
+  "file": "love-song-1440.mp4",
   "thumbnail": "films/love/sound/theme/thumbs/P-h.jpg",
   "ab": [
    "films/love/sound/theme/thumbs/P-h.jpg",
@@ -60,8 +60,8 @@
  },
  "vfull": {
   "id": null,
-  "path": "out/love-song-vfull.mp4",
-  "file": "love-song-vfull.mp4",
+  "path": "out/love-song-vfull-1440.mp4",
+  "file": "love-song-vfull-1440.mp4",
   "publish_at": null,
   "related": "hub",
   "related_id": "wrEYqvOU1O8",

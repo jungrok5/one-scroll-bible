@@ -279,5 +279,10 @@
   "ko": "노래 모아 보기",
   "en": "Songs — Bible in One Scroll",
   "said": "관리자 2026-12-21 「응 그렇게 바꿔줘」 — 「주제곡 모아 보기」/「Theme Songs — …」에서(「love」는 본편 없는 노래). 설명·고정 댓글 링크 문구도 바꿈(sheet api·comment-api, sung-sheet en api)"
+ },
+ "translate_notes": {
+  "lines": "L08 / L09 ask the listener (\"Are your hands empty again today?\") — keep the direct, tender question. L23 is Jesus' question from John 21:15–17 — take it from that Bible (\"do you love me?\"), without the name. Sentences run across L14→L17, L18→L20, L26→L27.",
+  "terms": "Peter / Jesus·Lord / sinner / the kingdom / the King",
+  "theology": "Peter's denial, Jesus' look and prayer, the threefold question, grace to an empty-handed sinner"
  }
 }

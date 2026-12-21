@@ -87,5 +87,11 @@
   "한눈에 보는 성경 이야기"
  ],
  "playlist": "PLDmQG6JQXMdo",
- "_playlist": "「노래 모아 보기」(「빈손」과 같은 재생목록) — 공개 때 이 곡 영상들을 넣는다(yt-api.mjs playlist-add)"
+ "_playlist": "「노래 모아 보기」(「빈손」과 같은 재생목록) — 공개 때 이 곡 영상들을 넣는다(yt-api.mjs playlist-add)",
+ "translate_notes": {
+  "lines": "L08 「그만하고 싶은가요」 (the song title, asked 3×) and L09 ask the listener directly and tenderly — a gentle question, never a command or a judgment; do NOT make it sound like suicide (\"end it all\") nor like quitting a job — it is weariness: wanting to stop, to give up. L25 「나 혼자가 아니었네요」 is the answer to L09. Echo lines quote 1 Kings 19 in that Bible's words: L04 (19:4 \"It is enough\"), L06 (19:5 \"Arise and eat\"), L07 (19:6 the baked cake and jar of water), L14 (19:8 forty days and forty nights), L15 (19:9 the cave), L16 (19:10 \"I, even I only, am left\"), L18–L19 (19:11–12 wind, earthquake, fire, then the low whisper / still small voice — take that Bible's phrase exactly), L20 (19:9/13 God's question \"What are you doing here\" — without the name Elijah, as in the Korean). L21–L24: Jesus on the cross (Matt 27:45–46 darkness, forsaken) — 「정말 혼자 남으신 분」 = the One truly left alone/forsaken, so that I would never be alone. 「그분」 = God/He (capitalised where that language does). Sentences run across L05→L06, L10→L11, L12→L13, L14→L17, L18→L20, L21→L24, L26→L28. 로뎀나무 = that Bible's word for the broom tree (juniper in some).",
+  "terms": "God / the LORD / angel / broom tree / cave / low whisper (still small voice) / cross",
+  "theology": "God's tender care for a burnt-out servant who asked to die (1 Kgs 19:4–8: touch, food, rest before any rebuke); God's presence not in wind/earthquake/fire but in the low whisper; the cross — Jesus truly forsaken so that we are never left alone (Matt 27:46, Heb 13:5); no hint that despair is sin to be scolded, no glamorising of wanting to die",
+  "_said": "2026-12-21 — 번역 지시문에서 곡별 요점을 뺀 자리(briefs/translate.md·review.md가 읽는다)"
+ }
 }

@@ -281,13 +281,7 @@
    "what": "glass-shatter3: the panes hit the stone floor and break again: the first at once, the bulk over the next seconds",
    "ko": "유리 조각들이 돌바닥에 떨어져 깨짐",
    "sound": {
-    "new": {
-     "id": "R25",
-     "dur": 5,
-     "prompt": "Large panes of stained glass falling from a tall window and shattering on a stone church floor, one long heavy cascade of breaking glass, the first crash then many shards scattering and settling, reverberant stone nave",
-     "model": "eleven_text_to_sound_v3"
-    },
-    "off": 0.3
+    "mute": "#252 — replaced by the glass foley GF-fall (hand cue from glass-foley.mjs); v7 had no cue here"
    },
    "note": "#215 관리자 \"유리깨지는 소리가 좀 나고\" — 떨어져 깨지는 3–4초가 소리 없었음",
    "fit": 5.5
@@ -319,13 +313,7 @@
    "what": "glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame, from the sun pane outward",
    "ko": "깨진 유리가 되감기듯 창으로 돌아감",
    "sound": {
-    "new": {
-     "id": "R26",
-     "dur": 12,
-     "prompt": "A shattered glass window played in reverse: scattered shards sliding and lifting off a stone floor, gathering back together in a slow rising reverse swell of glass, ending as one whole pane with a soft bright glass chime, reverberant stone nave",
-     "model": "eleven_text_to_sound_v3"
-    },
-    "off": 0
+    "mute": "#252 — replaced by the glass foley GF-homeA (hand cue from glass-foley.mjs); v7 had no cue here"
    },
    "note": "#215 관리자 \"뒤돌릴땐 되감기느낌\" — 되감기 15초가 소리 없었음",
    "alt_B": {
@@ -561,11 +549,7 @@
    "p": "m",
    "what": "crowd-evening3d: a ripple of pointing down at the soldiers",
    "sound": {
-    "new": {
-     "id": "E01",
-     "dur": 1.6,
-     "prompt": "A seated crowd on a grassy hillside at evening stirring as some point down the slope: a ripple of low murmurs and robe rustles, quiet"
-    }
+    "mute": "#260 관리자 2026-12-13 「군대를 보고 하는 웅성거림이 아니라 카페·시장 웅성거림 같음」 — 행진 소리(R31)가 받음"
    },
    "fit": 6.1
   },
@@ -576,11 +560,7 @@
    "p": "n",
    "what": "crowd-evening3d: one man lifts his staff",
    "sound": {
-    "new": {
-     "id": "D02",
-     "dur": 1.6,
-     "prompt": "A man lifting a wooden shepherd staff high in a crowd on a hillside: a light wood knock and a sleeve rustle"
-    }
+    "mute": "#259 「4:31 딱딱 소리는 뭐지」 — 지팡이 나무 딱 소리, 화면에서 못 찾음"
    },
    "fit": 12
   },
@@ -591,11 +571,7 @@
    "p": "m",
    "what": "crowd-evening3d: a wicker basket goes from one pair of hands to the next round the seated group (hand-off 1, both hands on the rim)",
    "sound": {
-    "new": {
-     "id": "N07",
-     "dur": 1.6,
-     "prompt": "A woven wicker basket of bread passed from one pair of hands to another: a soft wicker creak and rustle, close and quiet"
-    }
+    "mute": "#262 「바구니 옮길 때 소리가 태엽 소리 같아」"
    },
    "fit": 12
   },
@@ -606,11 +582,7 @@
    "p": "n",
    "what": "crowd-evening3d: a wicker basket goes from one pair of hands to the next round the seated group (hand-off 3, both hands on the rim)",
    "sound": {
-    "new": {
-     "id": "N07",
-     "dur": 1.6,
-     "prompt": "A woven wicker basket of bread passed from one pair of hands to another: a soft wicker creak and rustle, close and quiet"
-    }
+    "mute": "#262 같은 소리 두 번째"
    },
    "fit": 12
   },
@@ -651,11 +623,7 @@
    "p": "n",
    "what": "crowd-evening3d: he reaches the top and stops",
    "sound": {
-    "new": {
-     "id": "B02",
-     "dur": 1.3,
-     "prompt": "A man reaching the top of a grassy hill and stopping: two last sandal steps on dry grass, a robe settling, evening air"
-    }
+    "mute": "#264 「4:50 걷는 소리? 어색」"
    },
    "fit": 9.8
   },
@@ -978,6 +946,19 @@
    "fit": 9.1
   },
   {
+   "t": 402.49,
+   "len": 1.15,
+   "kind": "gold",
+   "p": "m",
+   "what": "gold word 「겨자씨 한 알」 of Q7",
+   "fit": 8.1,
+   "ko": "금빛 글자 반짝임",
+   "sound": {
+    "mute": "#246 관리자 2026-12-12 금색 글자 소리 — 화면은 글자가 금빛으로 천천히 물드는 것뿐이라 반짝임 소리가 무엇인지 안 맞음(파티클이 모이는 효과가 있지 않으면 뺀다). 목소리가 그 낱말을 말하는 순간과 겹치기도 함",
+    "was": "rotate"
+   }
+  },
+  {
    "t": 402.64,
    "len": 0.3,
    "kind": "act",
@@ -1006,19 +987,6 @@
     "why": "#232 the second press had no sound"
    },
    "fit": 8
-  },
-  {
-   "t": 402.49,
-   "len": 1.15,
-   "kind": "gold",
-   "p": "m",
-   "what": "gold word 「겨자씨 한 알」 of Q7",
-   "fit": 8.1,
-   "ko": "금빛 글자 반짝임",
-   "sound": {
-    "mute": "#246 관리자 2026-12-12 금색 글자 소리 — 화면은 글자가 금빛으로 천천히 물드는 것뿐이라 반짝임 소리가 무엇인지 안 맞음(파티클이 모이는 효과가 있지 않으면 뺀다). 목소리가 그 낱말을 말하는 순간과 겹치기도 함",
-    "was": "rotate"
-   }
   },
   {
    "t": 403.7,
@@ -1087,10 +1055,10 @@
    "p": "m",
    "what": "tree3d-mustard: a small lamp on a branch catches and lights (first lamp 1 of 6)",
    "sound": {
-    "file": "motion/films/christ/sound/audio/S41.mp3",
-    "len": 0.9,
+    "file": "motion/films/kingdom/sound/audio/L01.mp3",
+    "len": 1.48,
     "soft": 1,
-    "why": "#231 the first lamps now light on screen one by one — each wick its own catch (reuse: christ S41)"
+    "why": "#266 관리자 2026-12-13 「불빛 하나씩 커지는 소리 다른 걸로, 안 어울려」 — 기름 심지 붙는 소리(christ S41) 대신 별 뜨는 유리 종소리(christ S32)를 등불마다 한 음씩 올려(0·2·4·7·9·12 반음, sound/audio/L0n.mp3)"
    },
    "ko": "등불 켜짐",
    "fit": 4
@@ -1102,10 +1070,10 @@
    "p": "m",
    "what": "tree3d-mustard: a small lamp on a branch catches and lights (first lamp 2 of 6)",
    "sound": {
-    "file": "motion/films/christ/sound/audio/S41.mp3",
-    "len": 0.9,
+    "file": "motion/films/kingdom/sound/audio/L02.mp3",
+    "len": 1.31,
     "soft": 1,
-    "why": "#231 the first lamps now light on screen one by one — each wick its own catch (reuse: christ S41)"
+    "why": "#266 관리자 2026-12-13 「불빛 하나씩 커지는 소리 다른 걸로, 안 어울려」 — 기름 심지 붙는 소리(christ S41) 대신 별 뜨는 유리 종소리(christ S32)를 등불마다 한 음씩 올려(0·2·4·7·9·12 반음, sound/audio/L0n.mp3)"
    },
    "ko": "등불 켜짐",
    "fit": 4
@@ -1117,13 +1085,13 @@
    "p": "m",
    "what": "tree3d-mustard: a small lamp on a branch catches and lights (first lamp 3 of 6)",
    "sound": {
-    "file": "motion/films/christ/sound/audio/S41.mp3",
-    "len": 0.9,
+    "file": "motion/films/kingdom/sound/audio/L03.mp3",
+    "len": 1.17,
     "soft": 1,
-    "why": "#231 the first lamps now light on screen one by one — each wick its own catch (reuse: christ S41)"
+    "why": "#266 관리자 2026-12-13 「불빛 하나씩 커지는 소리 다른 걸로, 안 어울려」 — 기름 심지 붙는 소리(christ S41) 대신 별 뜨는 유리 종소리(christ S32)를 등불마다 한 음씩 올려(0·2·4·7·9·12 반음, sound/audio/L0n.mp3)"
    },
    "ko": "등불 켜짐",
-   "fit": 4
+   "fit": 0.2
   },
   {
    "t": 414.6,
@@ -1132,13 +1100,13 @@
    "p": "m",
    "what": "tree3d-mustard: a small lamp on a branch catches and lights (first lamp 4 of 6)",
    "sound": {
-    "file": "motion/films/christ/sound/audio/S41.mp3",
-    "len": 0.9,
+    "file": "motion/films/kingdom/sound/audio/L04.mp3",
+    "len": 0.98,
     "soft": 1,
-    "why": "#231 the first lamps now light on screen one by one — each wick its own catch (reuse: christ S41)"
+    "why": "#266 관리자 2026-12-13 「불빛 하나씩 커지는 소리 다른 걸로, 안 어울려」 — 기름 심지 붙는 소리(christ S41) 대신 별 뜨는 유리 종소리(christ S32)를 등불마다 한 음씩 올려(0·2·4·7·9·12 반음, sound/audio/L0n.mp3)"
    },
    "ko": "등불 켜짐",
-   "fit": 4
+   "fit": -2.9
   },
   {
    "t": 415.2,
@@ -1147,10 +1115,10 @@
    "p": "m",
    "what": "tree3d-mustard: a small lamp on a branch catches and lights (first lamp 5 of 6)",
    "sound": {
-    "file": "motion/films/christ/sound/audio/S41.mp3",
-    "len": 0.9,
+    "file": "motion/films/kingdom/sound/audio/L05.mp3",
+    "len": 0.88,
     "soft": 1,
-    "why": "#231 the first lamps now light on screen one by one — each wick its own catch (reuse: christ S41)"
+    "why": "#266 관리자 2026-12-13 「불빛 하나씩 커지는 소리 다른 걸로, 안 어울려」 — 기름 심지 붙는 소리(christ S41) 대신 별 뜨는 유리 종소리(christ S32)를 등불마다 한 음씩 올려(0·2·4·7·9·12 반음, sound/audio/L0n.mp3)"
    },
    "ko": "등불 켜짐",
    "fit": 4
@@ -1162,13 +1130,13 @@
    "p": "m",
    "what": "tree3d-mustard: a small lamp on a branch catches and lights (first lamp 6 of 6)",
    "sound": {
-    "file": "motion/films/christ/sound/audio/S41.mp3",
-    "len": 0.9,
+    "file": "motion/films/kingdom/sound/audio/L06.mp3",
+    "len": 0.74,
     "soft": 1,
-    "why": "#231 the first lamps now light on screen one by one — each wick its own catch (reuse: christ S41)"
+    "why": "#266 관리자 2026-12-13 「불빛 하나씩 커지는 소리 다른 걸로, 안 어울려」 — 기름 심지 붙는 소리(christ S41) 대신 별 뜨는 유리 종소리(christ S32)를 등불마다 한 음씩 올려(0·2·4·7·9·12 반음, sound/audio/L0n.mp3)"
    },
    "ko": "등불 켜짐",
-   "fit": 4
+   "fit": 12
   },
   {
    "t": 416.7,
@@ -1247,12 +1215,7 @@
    "p": "m",
    "what": "pastel-children: the girl holds out her two empty hands, palms up",
    "sound": {
-    "new": {
-     "id": "H02",
-     "dur": 1.4,
-     "prompt": "Foley: two arms in light cotton sleeves stretching forward and opening, palms up, a clear soft fabric rustle that moves and then stops, outdoors on a dirt road, clearly audible",
-     "was": "A04"
-    }
+    "mute": "#269 「7:24 쓰윽 소리 뭐지」 — 작은 손 내밂의 옷 스침, 아이들 소리(R32)가 받음"
    },
    "fit": 6.1
   },
@@ -1678,9 +1641,14 @@
    "p": "m",
    "what": "JER jerusalem-weep3d: the crowd on the road toward the city cheer the King far off (#227: Luke 19:37–38 — they praised God with a loud voice; John 12:13 palm branches)",
    "sound": {
-    "file": "motion/films/kingdom/sound/audio/R30.mp3",
+    "new": {
+     "id": "R33",
+     "prompt": "A small crowd of villagers far down a country road, joyful wordless shouts and a few ululations rising and falling, heard from very far away across an open valley, thin and distant, palm branches rustling",
+     "dur": 7,
+     "model": "eleven_text_to_sound_v3"
+    },
     "len": 6.5,
-    "why": "#227 관리자 2026-12-11 「사람들이 예수님 맞이할 때 환호 같은 효과음」 — 멀리서 들리는 환호, 「우셨습니다」 앞에서 잦아듦"
+    "why": "#273 관리자 2026-12-13 「환호 소리가 축구 경기장 환호 같아」 — R30(큰 무리의 함성) 대신 먼 길의 작은 마을 사람들, 얇고 멀게"
    },
    "fit": 9.7
   },
@@ -1691,11 +1659,7 @@
    "p": "m",
    "what": "JER jerusalem-weep3d: one shadow slows over two steps and stops — his — while the others flow on (his last footfalls on the road)",
    "sound": {
-    "new": {
-     "id": "B06",
-     "dur": 2,
-     "prompt": "The last two slow footsteps of a man coming to a stop on a stone path on a hillside: sandals on stone, while other footsteps pass on"
-    }
+    "mute": "#274 「9:05 뚜벅뚜벅 갑자기 이상」"
    },
    "fit": 9.4
   },
@@ -2110,47 +2074,44 @@
    "len": 1.25,
    "kind": "act",
    "p": "n",
-   "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 1 of 6",
+   "what": "ROOST bw-rooster-p1: S5 alley: a sob (breath only — #291/#292: stuttering catches of breath, a shaky breath out, no voice; pitched 3 semitones down for an older man) — 1 of 6",
    "sound": {
-    "new": {
-     "id": "N18",
-     "dur": 1.5,
-     "prompt": "A grown man weeping into his sleeve in a dark alley: one muffled broken sob with a catch of breath, restrained, never wailing, close and quiet"
-    }
+    "file": "motion/films/kingdom/sound/takes-sfx/N18d-1-low3.mp3"
    },
-   "fit": -8
+   "fit": -8.9
   },
   {
    "t": 685.3,
    "len": 1.45,
    "kind": "act",
    "p": "m",
-   "what": "ROOST bw-rooster-p1: S5 alley: the deepest sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 3 of 6",
+   "what": "ROOST bw-rooster-p1: S5 alley: the deepest sob (breath only — #291/#292: stuttering catches of breath, a shaky breath out, no voice; pitched 3 semitones down for an older man) — 3 of 6",
    "sound": {
-    "file": "motion/films/kingdom/sound/takes-sfx/N18-b.mp3"
+    "file": "motion/films/kingdom/sound/takes-sfx/N18d-3-low3.mp3"
    },
-   "fit": 5.2
+   "fit": 5.7
   },
   {
    "t": 688.7,
    "len": 1.22,
    "kind": "act",
    "p": "n",
-   "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 4 of 6",
+   "what": "ROOST bw-rooster-p1: S5 alley: a sob (breath only — #291/#292: stuttering catches of breath, a shaky breath out, no voice; pitched 3 semitones down for an older man) — 4 of 6",
    "sound": {
-    "file": "motion/films/kingdom/sound/takes-sfx/N18-a.mp3"
+    "file": "motion/films/kingdom/sound/takes-sfx/N18d-4-low3.mp3"
    },
-   "fit": 1.8
+   "fit": 1.2
   },
   {
    "t": 692.3,
    "len": 1,
    "kind": "act",
    "p": "m",
-   "what": "ROOST bw-rooster-p1: S5 alley: a small sob (a catch of breath, then the collapse; muffled by the sleeve, never a wail) — 6 of 6",
+   "what": "ROOST bw-rooster-p1: S5 alley: a small sob (breath only — #291/#292: stuttering catches of breath, a shaky breath out, no voice; pitched 3 semitones down for an older man) — 6 of 6",
    "sound": {
-    "file": "motion/films/kingdom/sound/takes-sfx/N18-b.mp3"
-   }
+    "file": "motion/films/kingdom/sound/takes-sfx/N18d-1-low3.mp3"
+   },
+   "fit": 0.2
   },
   {
    "t": 700,
@@ -2235,11 +2196,7 @@
    "p": "m",
    "what": "rembrandt-praetorium: the governor's hand leaves his chin, his head comes back",
    "sound": {
-    "new": {
-     "id": "A10",
-     "dur": 2.2,
-     "prompt": "A Roman governor slowly moving his hand in a heavy wool toga in a silent stone hall at night: a slow rich fabric rustle of the sleeve, a brazier crackling faintly far off"
-    }
+    "mute": "#277 「11:58 스윽 소리 뭐지」 — 손 옷자락"
    },
    "fit": 9.5
   },
@@ -2325,11 +2282,7 @@
    "p": "m",
    "what": "SHORTS short-scenes: a gust of wind runs down the empty road: the dry grass on its edges bends, dust lifts off it (dry grass hiss, dust)",
    "sound": {
-    "new": {
-     "id": "N19",
-     "dur": 2.5,
-     "prompt": "A gust of dry wind running down an empty dirt road: dry grass hissing as it bends and a light swirl of dust, then easing, outdoors"
-    }
+    "mute": "#278 「쓰윽 쓰윽(바람?) 안 어울려」"
    },
    "fit": 12
   },
@@ -2340,11 +2293,7 @@
    "p": "n",
    "what": "SHORTS short-scenes: a second gust: grass bends again, dust blows across the road in sheets (wind, grass hiss)",
    "sound": {
-    "new": {
-     "id": "N19",
-     "dur": 2.5,
-     "prompt": "A gust of dry wind running down an empty dirt road: dry grass hissing as it bends and a light swirl of dust, then easing, outdoors"
-    }
+    "mute": "#278 같은 바람 두 번째"
    },
    "fit": 12
   },
@@ -2402,7 +2351,7 @@
    "fit": -0.9
   },
   {
-   "t": 801.85,
+   "t": 802.8,
    "len": 0.23,
    "kind": "line",
    "p": "m",
@@ -2411,7 +2360,8 @@
     "file": "motion/pilot/audio/opening__s8.mp3",
     "len": 0.9
    },
-   "fit": 8
+   "fit": 8,
+   "note_280": "#280: the pen draws the plan 0.27 s sooner (veil-temple beats) — the red line's scratch follows it; v7 level kept"
   },
   {
    "t": 806.54,
@@ -2433,11 +2383,7 @@
    "p": "m",
    "what": "VEIL veil-temple: a short step in through the tear",
    "sound": {
-    "new": {
-     "id": "F02",
-     "dur": 2.4,
-     "prompt": "One quiet step through a torn heavy curtain onto a stone temple floor: a sandal on stone, heavy cloth brushing aside, then a soft warm swell of light"
-    }
+    "mute": "#281 「13:53 스윽 스윽 뭐지」"
    },
    "fit": 9.2
   },
@@ -2505,11 +2451,7 @@
    "p": "m",
    "what": "SHORTS short-scenes: Peter lifts his head a little from his forearm on the wall (a breath in, cloth on stone)",
    "sound": {
-    "new": {
-     "id": "A11",
-     "dur": 1.8,
-     "prompt": "A man lifting his head a little from his forearm against a rough stone wall: a quiet breath in and a wool sleeve sliding on stone, very close"
-    }
+    "mute": "#282 「베드로 소리가 하품 같아서 빼자」"
    },
    "fit": 5.5
   },
@@ -2647,18 +2589,6 @@
    "ko": "출렁 2 — 같은 소리"
   },
   {
-   "t": 931.05,
-   "len": 0.9,
-   "kind": "act",
-   "p": "n",
-   "ko": "출렁 3 — 뱃머리 물 철썩",
-   "what": "PILOT LAKE2: surge 3, the boat lurches and spray bursts at the bow",
-   "sound": {
-    "file": "motion/films/kingdom/sound/audio/N20.mp3"
-   },
-   "fit": 8.3
-  },
-  {
    "t": 929.25,
    "len": 0.8,
    "kind": "act",
@@ -2669,6 +2599,18 @@
    },
    "ko": "겉옷 여밈 — 옷 스침",
    "fit": 3.4
+  },
+  {
+   "t": 931.05,
+   "len": 0.9,
+   "kind": "act",
+   "p": "n",
+   "ko": "출렁 3 — 뱃머리 물 철썩",
+   "what": "PILOT LAKE2: surge 3, the boat lurches and spray bursts at the bow",
+   "sound": {
+    "file": "motion/films/kingdom/sound/audio/N20.mp3"
+   },
+   "fit": 8.3
   },
   {
    "t": 931.43,
@@ -2782,7 +2724,7 @@
    }
   },
   {
-   "t": 1019.9,
+   "t": 1021.8,
    "len": 0,
    "kind": "cut",
    "p": "m",
@@ -2797,7 +2739,7 @@
    "ko": "장면 전환 휙"
   },
   {
-   "t": 1024.5,
+   "t": 1026.4,
    "len": 2.01,
    "kind": "act",
    "p": "m",
@@ -2811,7 +2753,7 @@
    }
   },
   {
-   "t": 1028.96,
+   "t": 1030.86,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -2824,7 +2766,7 @@
    }
   },
   {
-   "t": 1031.55,
+   "t": 1033.45,
    "len": 1.42,
    "kind": "act",
    "p": "n",
@@ -2838,7 +2780,7 @@
    }
   },
   {
-   "t": 1035.38,
+   "t": 1037.28,
    "len": 1.31,
    "kind": "act",
    "p": "m",
@@ -2853,7 +2795,7 @@
    "fit": 1.5
   },
   {
-   "t": 1042.05,
+   "t": 1043.95,
    "len": 0.8,
    "kind": "act",
    "p": "m",
@@ -2872,7 +2814,7 @@
    "fit": 10.2
   },
   {
-   "t": 1045,
+   "t": 1046.9,
    "len": 1.1,
    "kind": "act",
    "p": "n",
@@ -2891,7 +2833,7 @@
    "fit": 4.1
   },
   {
-   "t": 1050.91,
+   "t": 1052.81,
    "len": 2.49,
    "kind": "act",
    "p": "m",
@@ -2906,22 +2848,18 @@
    "fit": 4.1
   },
   {
-   "t": 1055.15,
+   "t": 1057.05,
    "len": 2.22,
    "kind": "line",
    "p": "m",
    "what": "olivet3d: twelve lines of light leave Jerusalem one by one (0.1 s apart) and arc out over the globe",
    "sound": {
-    "new": {
-     "id": "G06",
-     "dur": 2.6,
-     "prompt": "Twelve thin lines of light shooting out one after another a tenth of a second apart, each a soft rising glassy whoosh arcing far away, delicate and quiet"
-    }
+    "mute": "#293–#295 17:38 사운드 감독안 1 — 말씀 위의 휙 대신 해설 뒤 음악 한 마디(손 큐 M1738)"
    },
    "fit": 9.5
   },
   {
-   "t": 1056.4,
+   "t": 1058.3,
    "len": 0.7,
    "kind": "gold",
    "p": "m",
@@ -2934,82 +2872,64 @@
    }
   },
   {
-   "t": 1059.77,
+   "t": 1061.67,
    "len": 0,
    "kind": "cut",
    "p": "m",
    "what": "cut 2 (B6A.cuts)",
    "sound": {
-    "file": "motion/pilot/audio/invite__s3.mp3",
-    "lead": 0.6,
-    "len": 1.4,
-    "soft": 1
+    "mute": "#293–#295 화면이 바뀌지 않는 자리의 컷 휙(B6A.cuts c2는 자막 조각일 뿐)"
    },
    "ko": "장면 전환 휙",
    "fit": -4.8
   },
   {
-   "t": 1062.2,
+   "t": 1064.1,
    "len": 0,
    "kind": "cut",
    "p": "n",
    "what": "→ PENT cut",
    "sound": {
-    "file": "motion/pilot/audio/invite__s3.mp3",
-    "lead": 0.6,
-    "len": 1.4,
-    "soft": 1
+    "mute": "#293–#295 오순절 컷은 음악이 바뀌는 것으로 넘김(사운드 감독안 1)"
    },
    "fit": 2.8,
    "ko": "장면 전환 휙"
   },
   {
-   "t": 1063.89,
+   "t": 1065.79,
    "len": 1.1,
    "kind": "act",
    "p": "m",
    "what": "pentecost3d: small Peter, bowed, straightens up on the platform (cloth)",
    "sound": {
-    "new": {
-     "id": "F06",
-     "dur": 1.6,
-     "prompt": "A man straightening up slowly from a bow in a linen robe outdoors: a soft cloth rustle and a breath in"
-    }
+    "mute": "#284 「17:44 쓱쓱쓱 뭐지」"
    },
    "fit": 10
   },
   {
-   "t": 1066.19,
+   "t": 1068.09,
    "len": 1.8,
    "kind": "act",
    "p": "n",
    "what": "pentecost3d: his arms go slowly forward toward the people (sleeves)",
    "sound": {
-    "new": {
-     "id": "D04",
-     "dur": 2.2,
-     "prompt": "A preacher raising his arms in a linen robe in the open air above a large quiet crowd: sleeves rustling, the hush of many people far below"
-    }
+    "mute": "#284 같은 옷소리"
    },
    "fit": 4.7
   },
   {
-   "t": 1068.29,
+   "t": 1070.19,
    "len": 1.4,
    "kind": "act",
    "p": "m",
    "what": "pentecost3d: his arms rise once more, higher, as he speaks on (sleeves)",
    "sound": {
-    "new": {
-     "id": "D04",
-     "dur": 2.2,
-     "prompt": "A preacher raising his arms in a linen robe in the open air above a large quiet crowd: sleeves rustling, the hush of many people far below"
-    }
+    "mute": "#284 같은 옷소리"
    },
    "fit": 4.4
   },
   {
-   "t": 1085.3,
+   "t": 1073.1,
    "len": 0,
    "kind": "cut",
    "p": "n",
@@ -3024,7 +2944,7 @@
    "ko": "장면 전환 휙"
   },
   {
-   "t": 1089.11,
+   "t": 1091.01,
    "len": 0.99,
    "kind": "act",
    "p": "m",
@@ -3035,7 +2955,7 @@
    "fit": 8.9
   },
   {
-   "t": 1092.8,
+   "t": 1094.7,
    "len": 1.4,
    "kind": "act",
    "p": "n",
@@ -3054,26 +2974,20 @@
    "fit": 12
   },
   {
-   "t": 1095.8,
+   "t": 1097.7,
    "len": 0.5,
    "kind": "act",
    "p": "m",
    "what": "BREAD lamp-room3d: the receiver's two hands take the half loaf",
    "sound": {
-    "new": {
-     "id": "R18",
-     "dur": 1.2,
-     "prompt": "A round loaf of soft bread passed from one open hand into another, a single soft dry brush of bread against palms, close-mic",
-     "model": "eleven_text_to_sound_v3"
-    },
-    "off": 0.28
+    "mute": "#286 「18:16 옆 사람한테 주는 소리 어색」"
    },
    "ko": "빵 건넴 — 손에 빵 스침",
    "note": "#213 H03 → R18 (sfx-clap.py가 이상하다고 한 것, 관리자 확인)",
    "fit": 11.5
   },
   {
-   "t": 1100.3,
+   "t": 1102.2,
    "len": 4.9,
    "kind": "line",
    "p": "m",
@@ -3085,7 +2999,7 @@
    "fit": 5
   },
   {
-   "t": 1106.63,
+   "t": 1108.53,
    "len": 0.3,
    "kind": "flash",
    "p": "n",
@@ -3099,7 +3013,7 @@
    "ko": "장면 전환 휙"
   },
   {
-   "t": 1109.1,
+   "t": 1111,
    "len": 0.9,
    "kind": "line",
    "p": "m",
@@ -3111,7 +3025,7 @@
    "fit": 12
   },
   {
-   "t": 1114.3,
+   "t": 1118.3,
    "len": 0,
    "kind": "cut",
    "p": "m",
@@ -3126,19 +3040,7 @@
    "ko": "장면 전환 휙"
   },
   {
-   "t": 1121.1,
-   "len": 4.5,
-   "kind": "line",
-   "p": "m",
-   "what": "illum-world: gold leaf is laid along the frame round the miniature: a bright head runs round the band",
-   "sound": {
-    "file": "motion/pilot/audio/kingdom__s2.mp3",
-    "len": 3
-   },
-   "fit": 12
-  },
-  {
-   "t": 1116.65,
+   "t": 1118.55,
    "len": 2.3,
    "kind": "act",
    "p": "n",
@@ -3158,7 +3060,7 @@
    "fit": 10
   },
   {
-   "t": 1119.1,
+   "t": 1121,
    "len": 0.75,
    "kind": "act",
    "p": "m",
@@ -3177,7 +3079,18 @@
    "fit": 3.5
   },
   {
-   "t": 1121.5,
+   "t": 1123,
+   "len": 4.5,
+   "kind": "line",
+   "p": "m",
+   "what": "illum-world: gold leaf is laid along the frame round the miniature: a bright head runs round the band",
+   "sound": {
+    "mute": "not in v7 — dropped from cues.json by the #248–#250 re-cut (1496bea8) while the plan kept it; v7 never played it"
+   },
+   "fit": 12
+  },
+  {
+   "t": 1123.4,
    "len": 1.6,
    "kind": "act",
    "p": "n",
@@ -3192,7 +3105,7 @@
    "fit": 4.1
   },
   {
-   "t": 1124.5,
+   "t": 1126.4,
    "len": 0,
    "kind": "cut",
    "p": "m",
@@ -3207,7 +3120,7 @@
    "ko": "장면 전환 휙"
   },
   {
-   "t": 1128.2,
+   "t": 1130.1,
    "len": 2.4,
    "kind": "act",
    "p": "n",
@@ -3223,7 +3136,7 @@
    "fit": -6.5
   },
   {
-   "t": 1129.34,
+   "t": 1131.24,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -3236,7 +3149,7 @@
    }
   },
   {
-   "t": 1136.75,
+   "t": 1138.65,
    "len": 1.15,
    "kind": "gold",
    "p": "m",
@@ -3249,7 +3162,7 @@
    }
   },
   {
-   "t": 1139.08,
+   "t": 1140.98,
    "len": 1.61,
    "kind": "light",
    "p": "n",
@@ -3263,7 +3176,7 @@
    "fit": 12
   },
   {
-   "t": 1147.07,
+   "t": 1148.97,
    "len": 0,
    "kind": "cut",
    "p": "n",
@@ -3278,32 +3191,29 @@
    "fit": -1.8
   },
   {
-   "t": 1174.46,
+   "t": 1176.36,
    "len": 1.68,
    "kind": "light",
    "p": "m",
    "what": "gold-world3d: a far-shore village (left) lights its lamps, window after window",
    "sound": {
-    "file": "motion/films/messiah/sound/audio/E4.mp3",
-    "len": 2.2
+    "mute": "#289 「19:34 툭 소리」 — 마을 불빛에 붙은 소리(rule sfx-heard-as-what: 빛에는 소리 대신 공기·음악)"
    },
    "fit": 12
   },
   {
-   "t": 1179.48,
+   "t": 1181.38,
    "len": 1.68,
    "kind": "light",
    "p": "m",
    "what": "gold-world3d: a near village lights its lamps, window after window",
    "sound": {
-    "file": "motion/films/messiah/sound/audio/E4.mp3",
-    "off": 2,
-    "len": 2.2
+    "mute": "#289 「19:40–41 툭 소리」"
    },
    "fit": 8.4
   },
   {
-   "t": 1187.94,
+   "t": 1189.84,
    "len": 1.3,
    "kind": "light",
    "p": "m",
@@ -3314,7 +3224,7 @@
    "fit": 6.6
   },
   {
-   "t": 1213.62,
+   "t": 1215.52,
    "len": 1.1,
    "kind": "gold",
    "p": "m",
@@ -3327,7 +3237,7 @@
    }
   },
   {
-   "t": 1222.2,
+   "t": 1224.1,
    "len": 24.3,
    "kind": "end",
    "p": "n",
@@ -3335,7 +3245,7 @@
    "fit": -4
   },
   {
-   "t": 1224.6,
+   "t": 1226.5,
    "len": 1,
    "kind": "line",
    "p": "m",
@@ -6599,6 +6509,244 @@
      "suspect": false
     }
    }
+  },
+  "GFbrk": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -24,
+    "hf": -0.4,
+    "peak": -14.2,
+    "onset": 0
+   },
+   "b": {
+    "I": -17.5,
+    "hf": -1.1,
+    "peak": -0.5,
+    "onset": 0
+   }
+  },
+  "GFhome": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -45.5,
+    "hf": -1.1,
+    "peak": -22.9,
+    "onset": 0.3
+   },
+   "b": {
+    "I": -37.3,
+    "hf": -0.3,
+    "peak": -13.5,
+    "onset": 0,
+    "repeat": 5
+   }
+  },
+  "GFrel": {
+   "take": "a",
+   "why": "measured",
+   "a": {
+    "I": -24,
+    "hf": -1.4,
+    "peak": -1.1,
+    "onset": 0
+   },
+   "b": {
+    "I": -25.3,
+    "hf": -0.9,
+    "peak": -0.7,
+    "onset": 0
+   }
+  },
+  "R27": {
+   "take": "b",
+   "why": "owner",
+   "a": {
+    "I": -31.7,
+    "hf": -15.4,
+    "peak": -20.3,
+    "onset": 0.31,
+    "clap": {
+     "want": 0.244,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.045,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -31.7,
+    "hf": -14.9,
+    "peak": -19.8,
+    "onset": 0.26,
+    "clap": {
+     "want": 0.225,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.06,
+     "suspect": false
+    }
+   }
+  },
+  "R28": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -36.4,
+    "hf": -19.1,
+    "peak": -20.6,
+    "onset": 0.74
+   },
+   "b": {
+    "I": -38.7,
+    "hf": -18.2,
+    "peak": -23.3,
+    "onset": 0.44
+   }
+  },
+  "R29": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -17,
+    "hf": -27.5,
+    "peak": -1.5,
+    "onset": 0.14
+   },
+   "b": {
+    "I": -18.2,
+    "hf": -23.6,
+    "peak": -1.2,
+    "onset": 0.11
+   }
+  },
+  "R30": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -32.6,
+    "hf": -24.7,
+    "peak": -21,
+    "onset": 0.66
+   },
+   "b": {
+    "I": -32.1,
+    "hf": -24.3,
+    "peak": -19.5,
+    "onset": 0.63
+   }
+  },
+  "R31": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -34.8,
+    "hf": -9.1,
+    "peak": -17,
+    "onset": 0.18,
+    "clap": {
+     "want": 0.331,
+     "wrong": "paper rustling",
+     "wrong_s": 0.209,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -30.6,
+    "hf": -7.5,
+    "peak": -10.2,
+    "onset": 0.08,
+    "repeat": 11,
+    "clap": {
+     "want": 0.292,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.092,
+     "suspect": false
+    }
+   }
+  },
+  "R32": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -29.3,
+    "hf": -16.4,
+    "peak": -9.6,
+    "onset": 0.24,
+    "clap": {
+     "want": 0.421,
+     "wrong": "metal clanking",
+     "wrong_s": 0.078,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -28.9,
+    "hf": -20.5,
+    "peak": -8.1,
+    "onset": 0.25,
+    "clap": {
+     "want": 0.499,
+     "wrong": "a fishing reel winding",
+     "wrong_s": 0.043,
+     "suspect": false
+    }
+   }
+  },
+  "R33": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -37.3,
+    "hf": -22.8,
+    "peak": -25.6,
+    "onset": 0.35,
+    "clap": {
+     "want": 0.184,
+     "wrong": "footsteps",
+     "wrong_s": 0.137,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -32.6,
+    "hf": -26.7,
+    "peak": -22.9,
+    "onset": 0.27,
+    "clap": {
+     "want": 0.27,
+     "wrong": "footsteps",
+     "wrong_s": 0.165,
+     "suspect": false
+    }
+   }
+  },
+  "R34": {
+   "take": "b",
+   "why": "measured",
+   "a": {
+    "I": -22.7,
+    "hf": -14,
+    "peak": -0.9,
+    "onset": 0.72,
+    "clap": {
+     "want": 0.378,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.146,
+     "suspect": false
+    }
+   },
+   "b": {
+    "I": -25.6,
+    "hf": -14.9,
+    "peak": -2.9,
+    "onset": 0.65,
+    "clap": {
+     "want": 0.359,
+     "wrong": "a rattling scrape",
+     "wrong_s": 0.14,
+     "suspect": false
+    }
+   }
   }
  },
  "beds": [
@@ -6676,14 +6824,7 @@
    "p": "n",
    "what": "낙원 말씀 앞 0.8 s 완전한 쉼(K19 편집 구멍) — 음악은 0, 바닥은 낮은 공기 −45 dB(그 밑으로 꺼뜨리지 않음)",
    "sound": {
-    "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
-    "off": 6,
-    "len": 1.4,
-    "fin": 0.2,
-    "fout": 0.3,
-    "lead": 0,
-    "soft": 1,
-    "db": -21.7
+    "mute": "#279 관리자 「13:05 음악까지 갑자기 사라짐 — 뒤와 이어도 될 듯」 — K19 구멍을 메워 공기 바닥이 필요 없음"
    },
    "fit": 3
   },
@@ -6821,6 +6962,87 @@
     "soft": 1
    },
    "fit": -6
+  },
+  {
+   "id": "B10",
+   "t": 260,
+   "len": 8,
+   "kind": "bed",
+   "p": "n",
+   "what": "로마 행렬이 발맞춰 지나감 — 군화·갑옷 소리(#260 #261: 웅성거림 대신 군대의 소리)",
+   "sound": {
+    "new": {
+     "id": "R31",
+     "prompt": "A long column of Roman legionaries marching in step on a dusty road: many heavy hobnailed sandals tramping together in a steady left-right beat, metal armour plates and shield rims clinking with every step, outdoors, mid-distance",
+     "dur": 8,
+     "model": "eleven_text_to_sound_v3"
+    },
+    "len": 8,
+    "fin": 1,
+    "fout": 1.5,
+    "lead": 0
+   },
+   "fit": 5
+  },
+  {
+   "id": "B11",
+   "t": 417.5,
+   "len": 12,
+   "kind": "bed",
+   "p": "n",
+   "what": "아이들이 노는 소리 — 아이들을 데려오는 장면(#270 관리자 「아이들 소리도 있으면 어떨까」)",
+   "sound": {
+    "new": {
+     "id": "R32",
+     "prompt": "Small children playing outdoors in a sunny village on an afternoon: light giggles and happy chatter a little way off, one child laughing, birds, open air",
+     "dur": 12,
+     "model": "eleven_text_to_sound_v3"
+    },
+    "len": 12,
+    "fin": 1.5,
+    "fout": 2.5,
+    "lead": 0
+   },
+   "fit": -8
+  },
+  {
+   "id": "B12",
+   "t": 560.9,
+   "len": 4.5,
+   "kind": "bed",
+   "p": "s",
+   "what": "무너진 돌이 떨어져 쌓이는 소리 — R29 무너짐 뒤(#275 관리자 「무너진 거 떨어지는 소리까지 나면 좋을듯」)",
+   "sound": {
+    "new": {
+     "id": "R34",
+     "prompt": "Large stone blocks falling from a high city wall onto a heap of rubble: heavy deep thuds and crashes, broken stones tumbling and rolling down, then gravel trickling and settling in dust",
+     "dur": 5,
+     "model": "eleven_text_to_sound_v3"
+    },
+    "len": 4.5,
+    "fout": 1,
+    "lead": 0
+   },
+   "fit": -3.6
+  },
+  {
+   "id": "B13",
+   "t": 434.8,
+   "len": 12,
+   "what": "아이들 노는 소리 2 — 7:15–7:27 아이들 장면 끝까지(#271 관리자 「7:24 … 아이들 소리도 있으면」 — 첫 반영이 6:57–7:09에만 깔려 7:24엔 없었음)",
+   "fit": -8,
+   "sound": {
+    "new": {
+     "id": "R32",
+     "prompt": "Small children playing outdoors in a sunny village on an afternoon: light giggles and happy chatter a little way off, one child laughing, birds, open air",
+     "dur": 12,
+     "model": "eleven_text_to_sound_v3"
+    },
+    "len": 12,
+    "fin": 2,
+    "fout": 1.5,
+    "lead": 0
+   }
   }
  ],
  "bus": {

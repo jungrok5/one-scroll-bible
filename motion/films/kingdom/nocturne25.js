@@ -830,10 +830,13 @@ export async function build(W, H, B) {
     { t: T.stranger[1], p: V(-7.05, 1.57, -41.4), l: V(-1.3, 1.05, E3z - .1), f: 44 },
     { t: T.c0 + .1, p: V(-7.0, 1.56, -40.6), l: V(-1.15, 1.05, E3z + 1.2), f: 44 } ];
   // C: low behind the lamp-bearers, a slow push → (Q20) a crane up and tilt with the rising light (never above the roofs)
+  // #287 (관리자 2026-12-13 "18:47–48 카메라가 갑자기 튄다"): #152 moved N36c to 0.3 s before Q20, so the key at c0 + 3.2 came AFTER the key at
+  //   rise0 — the keys were out of time order and hermite() jumped from one segment to another at c0 + 3.2 (1127.7 s). The slow push is now
+  //   one key between the shot's start and the crane, always in order (rise0 + 2.0, or halfway when N36c comes early).
+  const kPush = Math.max(T.c0 + .8, Math.min(T.c0 + 3.2, T.rise0 + 2.0));
   const KC = [
     { t: T.c0 - .1, p: V(-4.9, 2.05, -40.2), l: V(-4.55, .95, -56), f: 50, go: true },
-    { t: T.c0 + 3.2, p: V(-4.85, 2.08, -41.0), l: V(-4.52, .98, -57), f: 50 },
-    { t: T.rise0, p: V(-4.8, 2.12, -41.7), l: V(-4.5, 1.0, -60), f: 50 },
+    { t: kPush, p: V(-4.83, 2.1, -41.3), l: V(-4.51, .99, -58.5), f: 50 },
     { t: T.rise0 + 4.4, p: V(-4.72, 2.25, -42.5), l: V(-4.5, 2.4, -66), f: 51 },
     { t: T.rise0 + 8.4, p: V(-4.66, 2.35, -43.0), l: V(-4.5, 5.0, -70), f: 52.5 },
     { t: T.end, p: V(-4.64, 2.55, -43.25), l: V(-4.5, 6.2, -71), f: 53 } ];

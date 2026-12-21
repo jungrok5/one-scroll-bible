@@ -324,6 +324,11 @@
      "at": "2026-12-03",
      "fact": "「그리스도」 짧은 쇼츠 베드로 「왜 '그리 마옵소서' 했을까」 28일 1,012회 · 평균 조회율 192.6% — 개념 질문 쇼츠(그리스도는 예수님의 성일까?) 497회의 약 2배, 채널 짧은 쇼츠 중 둘째(첫째 400년 b 1,053)",
      "source": "analytics/2026-12-03/studio-content.json"
+    },
+    {
+     "at": "2026-12-17",
+     "fact": "「빈손」 노래 쇼츠 중 눅 22:32(예수님이 베드로를 위해 기도하심) 가사 줄 「날 위해 기도하신 줄도 모르고」 28일 867회 · 평균 조회율 51.4% · 구독 +1 — 제목을 건 후렴 쇼츠 283회의 약 3배",
+     "source": "analytics/2026-12-17/studio-content.json"
     }
    ]
   },
@@ -454,6 +459,24 @@
     "passover-lamb"
    ],
    "source": "motion/films/ANALYTICS.md 2026-12-10"
+  },
+  {
+   "at": "2026-12-14",
+   "ids": [
+    "why-cross",
+    "peter",
+    "passover-lamb"
+   ],
+   "source": "motion/films/ANALYTICS.md 2026-12-14"
+  },
+  {
+   "at": "2026-12-17",
+   "ids": [
+    "peter",
+    "why-cross",
+    "passover-lamb"
+   ],
+   "source": "motion/films/ANALYTICS.md 2026-12-17"
   }
  ]
 }

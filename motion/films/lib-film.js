@@ -124,9 +124,21 @@
     return base.map((x, k) => [x[0], st[k], st[k + 1], k, n]); };
   // ?clean=1 (RENDER_QUERY=clean=1): pictures only — thumbnail frames for every film (was only in silence400's page, 2026-11-16)
   F.clean = typeof location !== 'undefined' && /[?&]clean=1/.test(location.search);
+  // landscape, a translation only: when the whole text would stand more than maxLines tall, show its '/' pieces in turn as portrait
+  // does. Korean keeps its merged even lines (unchanged). 「kingdom」 en 2026-12-17: English runs about twice the Korean length, so
+  // merged blocks of 4–6 lines climbed onto the art (Rev 21:4 six lines over the arch, N165 over the charcoal fire).
+  // Counts the lines exactly as the drawing will (re-check 2026-12-17: counting the merged text under-counted — a verse is drawn with its
+  // '/' breaks kept, and a two-piece narration too when it doesn't fit one line — so 2+2-line verses and 1+2-line narrations stayed merged).
+  F.tallH = (ctx, txt, o, size0, wFrac, maxLines, kind = 'sub') => {
+    if (P.ori === 'v' || P.lang === 'ko' || o.whole || !/\//.test(txt)) return false;
+    ctx.save(); ctx.font = F.font(o.size || size0, 600);
+    const mw = P.W * wFrac, s = String(txt), segs = s.split(/\s*\/\s*/), joined = segs.join(' ');
+    const n = kind === 'quote' ? F.wrapEven(ctx, o.join ? joined : s, mw).length
+      : segs.length <= 2 ? (ctx.measureText(joined).width <= mw ? 1 : F.wrapEven(ctx, s, mw).length) : F.wrapEven(ctx, joined, mw).length;
+    ctx.restore(); return n > maxLines; };
   F.sub = (ctx, id, t, a, b, o = {}) => { if (F.clean) return;
     const txt0 = o.text != null ? o.text : F.text(id);
-    if (P.ori === 'v' && !o.whole && o.y == null && /\//.test(txt0)) { for (const [s, a1, b1, i, n] of (o.text != null ? F.pieces(txt0, a, b) : F.timed(id, txt0, a, b))) if (t >= a1 - .1 && t <= b1 + .1)
+    if ((P.ori === 'v' || F.tallH(ctx, txt0, o, F.sz(56), F.WH, 2)) && !o.whole && o.y == null && /\//.test(txt0)) { for (const [s, a1, b1, i, n] of (o.text != null ? F.pieces(txt0, a, b) : F.timed(id, txt0, a, b))) if (t >= a1 - .1 && t <= b1 + .1)
       F.sub(ctx, id, t, a1, b1, { ...o, text: s, whole: true, fi: i ? .35 : o.fi, fo: i < n - 1 ? .35 : o.fo, still: i > 0 }); return; }
     const k = P.win(t, a, b, o.fi || .6, o.fo || .6); if (k <= 0) return;
     const size = o.size || F.sz(P.ori === 'v' ? 62 : 56); ctx.save(); ctx.font = F.font(size, 600);
@@ -143,7 +155,7 @@
     const txt0 = o.text != null ? o.text : F.text(id);
     // o.cuts: the times each later piece takes over (from the voice — a piece turns when its words are spoken), else shared by length
     const byCuts = (segs => o.cuts ? segs.map((s, i) => [s, i ? o.cuts[i - 1] : a, i < segs.length - 1 ? o.cuts[i] : b, i, segs.length]) : null)(String(txt0).split(/\s*\/\s*/).filter(Boolean));
-    if (P.ori === 'v' && o.bottom != null && !o.whole && /\//.test(txt0)) { for (const [s, a1, b1, i, n] of byCuts || (o.text != null ? F.pieces(txt0, a, b) : F.timed(id, txt0, a, b))) if (t >= a1 - .1 && t <= b1 + .1)   // portrait: piece by piece (the voice's turns, sync-<lang>.json)
+    if (((P.ori === 'v' && o.bottom != null) || F.tallH(ctx, txt0, o, F.sz(54), o.maxW ? o.maxW / P.W : F.WQ, 3, 'quote')) && !o.whole && /\//.test(txt0)) { for (const [s, a1, b1, i, n] of byCuts || (o.text != null ? F.pieces(txt0, a, b) : F.timed(id, txt0, a, b))) if (t >= a1 - .1 && t <= b1 + .1)   // portrait: piece by piece (the voice's turns, sync-<lang>.json)
       F.quote(ctx, id, t, a1, b1, { ...o, text: s, whole: true, fi: i ? .35 : o.fi, fo: i < n - 1 ? .35 : o.fo, still: i > 0 }); return; }
     const k = P.win(t, a, b, o.fi || .8, o.fo || .7); if (k <= 0) return;
     const size = o.size || F.sz(P.ori === 'v' ? 58 : 54); ctx.save(); ctx.font = F.font(size, 600);

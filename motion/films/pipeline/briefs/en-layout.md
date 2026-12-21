@@ -8,8 +8,8 @@
 ---
 Repo c:\Project\one-scroll-bible. Report only — edit nothing except the result file named below.
 The film {film} was rendered with English on-screen text (from `motion/films/{film}/i18n/en.json`; the Korean original's layout was already
-approved). Check ONLY the English text layout. Contact sheets, one frame per second with timestamps: portrait `motion/out/frames/{film}-en/`
-and landscape `motion/out/frames/{film}-en-h/` (manifest.json gives each sheet's time range). Read every sheet. If unclear at sheet size,
+approved). Check ONLY the English text layout. Contact sheets, one frame per second with timestamps: portrait `motion/out/frames/film-en-v/`
+and landscape `motion/out/frames/film-en-h/` (named after the video — the folder frame-sheets.py prints; a film that skips portrait has only this one; manifest.json gives each sheet's time range). Read every sheet. If unclear at sheet size,
 extract the frame: `ffmpeg -v error -ss <t> -i motion/out/film-en-v.mp4 -frames:v 1 {scratch}\en-<t>.png` (or film-en-h.mp4) and Read it.
 Look for: text off the frame or clipped; lines overlapping each other or a citation; more than ~3 lines for one piece; a lone short word
 on its own line or a phrase split across lines ("the Anointed / One"); text on a bright area or a face so it can't be read; the gold

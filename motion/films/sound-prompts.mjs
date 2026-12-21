@@ -8,6 +8,8 @@
 //        (~/.claude/projects/<project>/*.jsonl and their subagents/) — prompt, model, parameters, node, session ids, time
 //   node motion/films/sound-prompts.mjs names <out.json> <names.txt|json …>
 //        attach file names to the entries (lines "session_id name" / "node_id name", { id: name }, or { name: [session_id…] })
+//   node motion/films/sound-prompts.mjs speech <out.json> <flow> <voice-lines.json> <sessions.json> <lang> <model> <voice>
+//        narration entries without a session log (prompt = the voice-lines text, sessions from sessions-<lang>.json)
 //   node motion/films/sound-prompts.mjs md <prompts.json>   → the same list as a readable table (<name>.md beside it)
 //
 // Prompts that were never in a local log (the first film's scene sound was made in cloud sessions, 2026-10-17/18) are read
@@ -46,6 +48,16 @@ if (cmd === 'logs') {
   for (const f of rest) { const s = readFileSync(f, 'utf8'); if (f.endsWith('.json')) for (const [k, v] of Object.entries(JSON.parse(s))) { if (Array.isArray(v)) v.forEach(x => map[x] = k); else map[k] = v; } else for (const l of s.split(/\r?\n/)) { const [k, v] = l.trim().split(/\s+/); if (k && v) map[k] = v; } }
   let n = 0; for (const e of arch.entries) { const nm = map[e.node] || (e.sessions || []).map(s => map[s]).find(Boolean); if (nm) { e.name = nm.replace(/_b$/, ''); n++; } }
   save(out, arch); console.log('named', n, 'of', arch.entries.length);
+} else if (cmd === 'speech') {
+  // node motion/films/sound-prompts.mjs speech <out.json> <flow_id> <voice-lines-<lang>.json> <sessions-<lang>.json> <lang> <model> <voice_id>
+  // narration rebuilt without a session log: each line's prompt IS its voice-lines text (the generate call sends it verbatim), and the
+  // session ids are what sessions-<lang>.json recorded. For cloud/remote sessions whose transcript is not on this disk
+  // (2026-12-17 「kingdom」 en — `logs` found no .jsonl).
+  const [flow, vlF, sesF, lang, model, voice] = rest, arch = load(out), vl = JSON.parse(readFileSync(vlF, 'utf8')), ses = JSON.parse(readFileSync(sesF, 'utf8'));
+  const have = new Set(arch.entries.flatMap(e => e.sessions || [])); let n = 0;
+  for (const [id, list] of Object.entries(ses)) { if (list.every(s => have.has(s)) || vl[id] == null) continue;
+    arch.entries.push({ use: `speech:${flow}:${id}`, time: new Date().toISOString(), flow, tool: 'creative_generate_speech', model, label: '', prompt: vl[id], params: { voice_id: voice, generations_count: list.length }, why: '', node: '', sessions: list, name: `${lang} ${id}` }); n++; }
+  save(out, arch); console.log(`speech: +${n} entries → ${out}`);
 } else if (cmd === 'md') {
   const arch = load(out), L = [`# ElevenLabs prompts — ${arch.title || ''}`, '', arch.about || '', '', '| name | kind | model | len | prompt |', '|---|---|---|---|---|'];
   for (const e of arch.entries) L.push(`| ${e.name || e.label || e.node} | ${e.tool.replace(/^creative_(generate_)?/, '')} | ${e.model} | ${e.params?.duration_seconds ?? (e.params?.music_length_ms ? e.params.music_length_ms / 1000 : '')} | ${String(e.prompt).replace(/\|/g, '/').replace(/\n/g, ' ')} |`);

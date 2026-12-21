@@ -1,5 +1,5 @@
 {
- "dur": 1245,
+ "dur": 1246.9,
  "note": "score-cues.mjs ← motion/films/kingdom/sound/plan-score.v4.json (59 pieces, picks in plan.picks)",
  "bus": {
   "note": "#204 관리자 \"그리스도 때 피드백 빼자 … 날카롭게는 긁는 소리, 고음의 문제는 아니라\" — 「그리스도」 #50의 효과음 6.5 kHz·음악 8 kHz 로패스와 버스 −3 dB 없앰. 효과음 크기는 sfx-cues가 큐마다(spot −30·soft −34 LUFS) 맞춘 뒤 sfx-heard.mjs --fit이 음악+목소리 대비 들리게(item.fit) 고친다"
@@ -176,13 +176,14 @@
    "file": "motion/films/kingdom/sound/takes-music-v4/K07-a.mp3",
    "at": 256,
    "off": 0,
-   "len": 29.8,
+   "len": 32.1,
    "fin": 1.4,
-   "fout": 0.05,
+   "fout": 0.6,
    "db": -9.5,
    "part": 3,
    "src": "take a",
-   "intro_s": 3.3
+   "intro_s": 3.3,
+   "fix_263": "#263 관리자 2026-12-13 「술렁쯤에서 음악이 갑자기 사라지고 였습니다만 나와 절는 느낌」 — 285.8에서 끊기던 것을 해설(N12c 끝 286.2) 뒤 288.1 하드 컷까지, 마지막 0.6 s만 내림"
   },
   {
    "id": "K07b",
@@ -446,13 +447,14 @@
    "file": "motion/films/kingdom/sound/takes-music-v4/K19-a.mp3",
    "at": 759.2,
    "off": 0,
-   "len": 26.1,
+   "len": 26.9,
    "fin": 0.3,
-   "fout": 0.15,
+   "fout": 0.05,
    "db": 4.5,
    "part": 6,
    "src": "take a",
-   "fit_voice": "2.7 dB under the voice → -1.3 dB (sfx-heard --fit-music)"
+   "fit_voice": "2.7 dB under the voice → -1.3 dB (sfx-heard --fit-music)",
+   "fix_279": "#279 「13:05 배경음악까지 갑자기 사라짐 — 뒤와 이어도 될 듯」 — 낙원 말씀 앞 0.8 s 구멍(785.3–786.1)을 메움: 같은 파일 off 26.9의 K19.2와 이어 붙음"
   },
   {
    "id": "K19.2",
@@ -460,12 +462,13 @@
    "at": 786.1,
    "off": 26.9,
    "len": 5.25,
-   "fin": 0.2,
+   "fin": 0.05,
    "fout": 1.05,
-   "db": 6.3,
+   "db": 4.5,
    "part": 6,
    "src": "take a",
-   "fit_voice": "2.9 dB under the voice → -1.1 dB (sfx-heard --fit-music)"
+   "fit_voice": "2.9 dB under the voice → -1.1 dB (sfx-heard --fit-music)",
+   "fix_279": "#279 K19.1과 같은 크기로(6.3→4.5 dB) 이음매 없이"
   },
   {
    "id": "K19r",
@@ -643,28 +646,46 @@
    "len": 3,
    "fin": 0.5,
    "fout": 1,
-   "db": -4.4,
+   "db": -8.4,
    "part": 7,
    "src": "reuse K15",
-   "layer": true
+   "layer": true,
+   "fix_283": "#283 Q132(눅 22:32)를 이제 해설이 읽음 — 목소리 밑으로 -4 dB"
   },
   {
    "id": "K24r",
    "file": "motion/films/kingdom/sound/takes-music-v4/K23-a.mp3",
    "at": 1008.5,
    "off": 27,
-   "len": 11.9,
+   "len": 3.9,
    "fin": 1,
    "fout": 1,
-   "db": -4.4,
+   "db": -8.4,
    "part": 7,
    "src": "reuse K23 — K08 K09 — the ney (Peter) then the strings open as the sun floods the shore",
-   "fit_voice": "1.1 dB under the voice → -2.9 dB (sfx-heard --fit-music)"
+   "fit_voice": "1.1 dB under the voice → -2.9 dB (sfx-heard --fit-music)",
+   "split": "K24r cut at K08 (+1.9 s)",
+   "fix_283": "#283 Q132(눅 22:32)를 이제 해설이 읽음 — 목소리 밑으로 -4 dB"
+  },
+  {
+   "id": "K24r.1",
+   "file": "motion/films/kingdom/sound/takes-music-v4/K23-a.mp3",
+   "at": 1013.3,
+   "off": 29.9,
+   "len": 9,
+   "fin": 1,
+   "fout": 1,
+   "db": -7.4,
+   "part": 7,
+   "src": "reuse K23 — K08 K09 — the ney (Peter) then the strings open as the sun floods the shore",
+   "fit_voice": "1.1 dB under the voice → -2.9 dB (sfx-heard --fit-music)",
+   "split": "K24r resumes after K08",
+   "fix_283": "#283 Q132(눅 22:32)를 이제 해설이 읽음 — 목소리 밑으로 -3 dB"
   },
   {
    "id": "K25",
    "file": "motion/films/kingdom/sound/takes-music-v4/K25-a.mp3",
-   "at": 1019.4,
+   "at": 1021.3,
    "off": 0,
    "len": 43.55,
    "fin": 0.3,
@@ -678,35 +699,37 @@
   {
    "id": "K26a",
    "file": "motion/films/kingdom/sound/takes-music-v4/K26a-a.mp3",
-   "at": 1061.9,
+   "at": 1063.8,
    "off": 0,
-   "len": 10.1,
+   "len": 12.6,
    "fin": 0.7,
-   "fout": 1,
+   "fout": 3,
    "db": -8.5,
    "part": 8,
    "src": "take a",
    "split": "K26a cut at N172 (+14.1 s)",
-   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music) · then -0.5 dB: narration clarity (voice − music+sfx ≥ 4 dB, #218 wins over the median)"
+   "fit_voice": "5.5 dB under the voice → +0.5 dB (sfx-heard --fit-music) · then -0.5 dB: narration clarity (voice − music+sfx ≥ 4 dB, #218 wins over the median)",
+   "fix_285": "#285 「17:51 신나는 음악에서 갑자기 진지해져 어색」 — 1072에서 1 s에 끊던 것을 3 s에 걸쳐 K26s 밑으로 물러나게"
   },
   {
    "id": "K26s",
    "file": "motion/films/kingdom/sound/takes-music-v4/K26s-b.mp3",
-   "at": 1071,
+   "at": 1072.9,
    "off": 0,
    "len": 15,
-   "fin": 0.8,
+   "fin": 2.5,
    "fout": 1,
    "db": -3.7,
    "part": 8,
    "src": "reuse K26a — K11 Q150 K12 — new cue (관리자 #251 「응 만들어」): drone → horn → hush → swell on 「바로 그 왕이셨습니다」, opens into K26a.1 (take b: its swell at 12 s; a rose from 4 s and stayed loud under the verse)",
    "split": "K26a cut at N172 (+14.1 s)",
-   "fit_voice": "5.6 dB under the voice → +0.6 dB (sfx-heard --fit-music)"
+   "fit_voice": "5.6 dB under the voice → +0.6 dB (sfx-heard --fit-music)",
+   "fix_285": "#285 2.5 s에 걸쳐 들어옴(0.8 s 대신)"
   },
   {
    "id": "K26a.1",
    "file": "motion/films/kingdom/sound/takes-music-v4/K26a-a.mp3",
-   "at": 1085,
+   "at": 1086.9,
    "off": 9,
    "len": 16.45,
    "fin": 0.6,
@@ -720,7 +743,7 @@
   {
    "id": "K26b",
    "file": "motion/films/kingdom/sound/takes-music-v4/K26b-b.mp3",
-   "at": 1100.4,
+   "at": 1102.3,
    "off": 0,
    "len": 14.3,
    "fin": 0.3,
@@ -733,7 +756,7 @@
   {
    "id": "K27",
    "file": "motion/films/kingdom/sound/takes-music-v4/K27-a.mp3",
-   "at": 1113.7,
+   "at": 1115.6,
    "off": 0,
    "len": 2.7,
    "fin": 1,
@@ -746,7 +769,7 @@
   {
    "id": "K27.1",
    "file": "motion/films/kingdom/sound/takes-music-v4/K27-a.mp3",
-   "at": 1115.8,
+   "at": 1117.7,
    "off": 12.1,
    "len": 21.35,
    "fin": 0.6,
@@ -759,7 +782,7 @@
   {
    "id": "K28a",
    "file": "motion/films/kingdom/sound/takes-music-v4/K28a-b.mp3",
-   "at": 1136.1,
+   "at": 1138,
    "off": 0,
    "len": 16.5,
    "fin": 1,
@@ -772,7 +795,7 @@
   {
    "id": "K28g",
    "file": "motion/films/kingdom/sound/takes-music-v4/K04-a.mp3",
-   "at": 1153.4,
+   "at": 1155.3,
    "off": 32.1,
    "len": 10,
    "fin": 1,
@@ -784,7 +807,7 @@
   {
    "id": "K28v",
    "file": "motion/films/kingdom/sound/takes-music-v4/W3-a.mp3",
-   "at": 1162.4,
+   "at": 1164.3,
    "off": 0,
    "len": 5.8,
    "fin": 0.3,
@@ -797,7 +820,7 @@
   {
    "id": "K28e",
    "file": "motion/films/kingdom/sound/takes-music-v4/K27-a.mp3",
-   "at": 1167.2,
+   "at": 1169.1,
    "off": 0,
    "len": 7.2,
    "fin": 0.8,
@@ -810,7 +833,7 @@
   {
    "id": "K28b",
    "file": "motion/films/kingdom/sound/takes-music-v4/K28b-b.mp3",
-   "at": 1173.4,
+   "at": 1175.3,
    "off": 0,
    "len": 8.55,
    "fin": 0.8,
@@ -822,7 +845,7 @@
   {
    "id": "K28c",
    "file": "motion/films/kingdom/sound/takes-music-v4/K28c-a.mp3",
-   "at": 1180.9,
+   "at": 1182.8,
    "off": 0,
    "len": 13.65,
    "fin": 0.5,
@@ -835,7 +858,7 @@
   {
    "id": "K29a",
    "file": "motion/films/kingdom/sound/takes-music-v4/K29a-b.mp3",
-   "at": 1193.5,
+   "at": 1195.4,
    "off": 0,
    "len": 10.7,
    "fin": 0.7,
@@ -848,7 +871,7 @@
   {
    "id": "K29b",
    "file": "motion/films/kingdom/sound/takes-music-v4/K02c-a.mp3",
-   "at": 1203.2,
+   "at": 1205.1,
    "off": 0,
    "len": 11.15,
    "fin": 1,
@@ -861,7 +884,7 @@
   {
    "id": "K29c",
    "file": "motion/films/kingdom/sound/takes-music-v4/K29c-b.mp3",
-   "at": 1213.3,
+   "at": 1215.2,
    "off": 0,
    "len": 9.4,
    "fin": 0.4,
@@ -874,7 +897,7 @@
   {
    "id": "W5a",
    "file": "motion/films/kingdom/sound/takes-music-v4/W5a-a.mp3",
-   "at": 1221.1,
+   "at": 1223,
    "off": 0,
    "len": 23.4,
    "fin": 0.5,
@@ -887,6 +910,16 @@
  ],
  "sfx": [
   {
+   "id": "B7",
+   "file": "motion/films/kingdom/sound/audio/P01.mp3",
+   "at": 0,
+   "len": 11.2,
+   "fin": 1.2,
+   "fout": 1.5,
+   "db": -8.8,
+   "what": "첫 장면 새벽 호수의 공기 — 잔물결·배에 부딪는 물, 해설 밑(rule voice-over-bed). 첫 1분에 장소 소리가 하나도 없어 효과"
+  },
+  {
    "id": "X002",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 27.9,
@@ -896,6 +929,17 @@
    "db": -19.3,
    "what": "→ P1W cut",
    "ko": "장면 전환 휙"
+  },
+  {
+   "id": "B8",
+   "file": "motion/films/kingdom/sound/audio/P01.mp3",
+   "at": 46.5,
+   "off": 6,
+   "len": 11.6,
+   "fin": 1.5,
+   "fout": 1.2,
+   "db": -12.3,
+   "what": "호숫가 마을 골목 너머 해 뜬 호수의 공기 — 낮게, 해설 밑(#245, 빛 반짝임 대신)"
   },
   {
    "id": "X005",
@@ -919,6 +963,17 @@
    "db": 14.4,
    "what": "prayer-room: the kneeling man bows his head a little deeper in prayer",
    "ko": "고개를 더 숙임 — 옷자락"
+  },
+  {
+   "id": "P01",
+   "file": "motion/films/kingdom/sound/audio/P01.mp3",
+   "at": 85.85,
+   "len": 18.8,
+   "fin": 1.5,
+   "fout": 1,
+   "db": -14.3,
+   "what": "PILOT LAKE1 place: still lake at grey dawn",
+   "ko": "새벽 호수의 공기 — 뱃전 물결, 먼 갈매기"
   },
   {
    "id": "X007",
@@ -977,6 +1032,17 @@
    "ko": "무릎 꿇음 — 젖은 갑판에 무릎 두 번"
   },
   {
+   "id": "P05",
+   "file": "motion/films/kingdom/sound/audio/P05.mp3",
+   "at": 112.25,
+   "len": 22,
+   "fin": 2,
+   "fout": 2,
+   "db": -9,
+   "what": "PILOT LAKE1 place: the lake after sunrise",
+   "ko": "해 뜬 호수 — 밝아진 물결, 가까운 갈매기"
+  },
+  {
    "id": "X015",
    "file": "motion/films/kingdom/sound/audio/P06.mp3",
    "at": 129.35,
@@ -1010,6 +1076,18 @@
    "ko": "유리창에 금"
   },
   {
+   "id": "GF-fall",
+   "file": "motion/films/kingdom/sound/audio/GF-fall.mp3",
+   "at": 160.9,
+   "off": 0,
+   "len": 8.5,
+   "fin": 0.01,
+   "fout": 0.5,
+   "db": -4,
+   "what": "glass-shatter3: the panes hit the stone floor and break again: the first at once (again: #252 every pane released and every landing break from the simulation (glass-foley.mjs))",
+   "ko": "유리 조각들이 돌바닥에 떨어져 깨짐"
+  },
+  {
    "id": "X019",
    "file": "motion/films/kingdom/sound/audio/R20.mp3",
    "at": 165.37,
@@ -1020,6 +1098,18 @@
    "db": 2.2,
    "what": "glass-shatter3: the round sun pane relights in the empty frame",
    "ko": "해 모양 유리가 빈 틀에서 다시 빛남"
+  },
+  {
+   "id": "GF-homeA",
+   "file": "motion/films/kingdom/sound/audio/GF-homeA.mp3",
+   "at": 168,
+   "len": 18,
+   "fin": 0.01,
+   "fout": 0.5,
+   "db": 6,
+   "what": "glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame (again: #252 each pane clicking home in the rewind (N43))",
+   "ko": "깨진 유리가 되감기듯 창으로 돌아감",
+   "off": 0
   },
   {
    "id": "X021",
@@ -1139,6 +1229,28 @@
    "ko": "장면 전환 휙"
   },
   {
+   "id": "GF-homeK",
+   "file": "motion/films/kingdom/sound/audio/GF-homeK.mp3",
+   "at": 243,
+   "len": 13,
+   "fin": 0.01,
+   "fout": 0.5,
+   "db": 6,
+   "what": "glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame (again: #252 the same, under K01)",
+   "ko": "깨진 유리가 되감기듯 창으로 돌아감",
+   "off": 0
+  },
+  {
+   "id": "X021k",
+   "file": "motion/films/kingdom/sound/audio/N04.mp3",
+   "at": 251.49,
+   "len": 1.2,
+   "fin": 0.03,
+   "fout": 0.39999999999999997,
+   "db": 9.1,
+   "what": "glass-shatter3: the man in the glass turns back to the sun (lead and glass) (again: K01 — the man in the glass turns back to the sun)"
+  },
+  {
    "id": "X035",
    "file": "motion/pilot/audio/invite__s3.mp3",
    "at": 258.7,
@@ -1150,46 +1262,14 @@
    "ko": "장면 전환 휙"
   },
   {
-   "id": "X036",
-   "file": "motion/films/kingdom/sound/audio/E01.mp3",
-   "at": 268.45,
-   "len": 1.6,
-   "fin": 0.03,
-   "fout": 0.5333333333333333,
-   "db": 13.2,
-   "what": "crowd-evening3d: a ripple of pointing down at the soldiers"
-  },
-  {
-   "id": "X037",
-   "file": "motion/films/kingdom/sound/audio/D02.mp3",
-   "at": 270.95,
-   "len": 1.6,
-   "fin": 0.03,
-   "fout": 0.5333333333333333,
-   "db": -4.5,
-   "what": "crowd-evening3d: one man lifts his staff"
-  },
-  {
-   "id": "X038",
-   "file": "motion/films/kingdom/sound/audio/N07.mp3",
-   "at": 275.65,
-   "len": 1.6,
-   "fin": 0.03,
-   "fout": 0.5333333333333333,
-   "db": 4.1,
-   "lp": 6000,
-   "what": "crowd-evening3d: a wicker basket goes from one pair of hands to the next round t"
-  },
-  {
-   "id": "X039",
-   "file": "motion/films/kingdom/sound/audio/N07.mp3",
-   "at": 278.15,
-   "len": 1.6,
-   "fin": 0.03,
-   "fout": 0.5333333333333333,
-   "db": 2.1,
-   "lp": 6000,
-   "what": "crowd-evening3d: a wicker basket goes from one pair of hands to the next round t"
+   "id": "B10",
+   "file": "motion/films/kingdom/sound/audio/R31.mp3",
+   "at": 260,
+   "len": 8,
+   "fin": 1,
+   "fout": 1.5,
+   "db": -0.7,
+   "what": "로마 행렬이 발맞춰 지나감 — 군화·갑옷 소리(#260 #261: 웅성거림 대신 군대의 소리)"
   },
   {
    "id": "X040",
@@ -1212,17 +1292,6 @@
    "db": -1.2,
    "lp": 6000,
    "what": "crowd-evening3d: they press in toward him, arms up (feet on grass)"
-  },
-  {
-   "id": "X042",
-   "file": "motion/films/kingdom/sound/audio/B02.mp3",
-   "at": 290.27,
-   "len": 1.22,
-   "fin": 0.03,
-   "fout": 0.4066666666666667,
-   "db": 7.3,
-   "lp": 6000,
-   "what": "crowd-evening3d: he reaches the top and stops"
   },
   {
    "id": "X043",
@@ -1446,7 +1515,7 @@
    "what": "puppet-tent: the hand lowers to the soil"
   },
   {
-   "id": "X066",
+   "id": "X067",
    "file": "motion/films/kingdom/sound/audio/H01.mp3",
    "at": 402.59,
    "len": 0.8,
@@ -1457,7 +1526,7 @@
    "what": "puppet-tent: the fingertip presses the soil over the seed (tap 1)"
   },
   {
-   "id": "X067",
+   "id": "X068",
    "file": "motion/films/kingdom/sound/audio/H01.mp3",
    "at": 403.19,
    "len": 0.8,
@@ -1510,67 +1579,67 @@
   },
   {
    "id": "X073",
-   "file": "motion/films/christ/sound/audio/S41.mp3",
+   "file": "motion/films/kingdom/sound/audio/L01.mp3",
    "at": 412.75,
-   "len": 0.9,
+   "len": 1.48,
    "fin": 0.03,
-   "fout": 0.3,
-   "db": -16.5,
+   "fout": 0.49333333333333335,
+   "db": -14.5,
    "what": "tree3d-mustard: a small lamp on a branch catches and lights (first lamp 1 of 6)",
    "ko": "등불 켜짐"
   },
   {
    "id": "X074",
-   "file": "motion/films/christ/sound/audio/S41.mp3",
+   "file": "motion/films/kingdom/sound/audio/L02.mp3",
    "at": 413.35,
-   "len": 0.9,
+   "len": 1.31,
    "fin": 0.03,
-   "fout": 0.3,
-   "db": -16.5,
+   "fout": 0.4366666666666667,
+   "db": -14.1,
    "what": "tree3d-mustard: a small lamp on a branch catches and lights (first lamp 2 of 6)",
    "ko": "등불 켜짐"
   },
   {
    "id": "X075",
-   "file": "motion/films/christ/sound/audio/S41.mp3",
+   "file": "motion/films/kingdom/sound/audio/L03.mp3",
    "at": 413.95,
-   "len": 0.9,
+   "len": 1.17,
    "fin": 0.03,
-   "fout": 0.3,
-   "db": -16.5,
+   "fout": 0.38999999999999996,
+   "db": -17.9,
    "what": "tree3d-mustard: a small lamp on a branch catches and lights (first lamp 3 of 6)",
    "ko": "등불 켜짐"
   },
   {
    "id": "X076",
-   "file": "motion/films/christ/sound/audio/S41.mp3",
+   "file": "motion/films/kingdom/sound/audio/L04.mp3",
    "at": 414.55,
-   "len": 0.9,
+   "len": 0.98,
    "fin": 0.03,
-   "fout": 0.3,
-   "db": -16.5,
+   "fout": 0.32666666666666666,
+   "db": -20.2,
    "what": "tree3d-mustard: a small lamp on a branch catches and lights (first lamp 4 of 6)",
    "ko": "등불 켜짐"
   },
   {
    "id": "X077",
-   "file": "motion/films/christ/sound/audio/S41.mp3",
+   "file": "motion/films/kingdom/sound/audio/L05.mp3",
    "at": 415.15,
-   "len": 0.9,
+   "len": 0.88,
    "fin": 0.03,
-   "fout": 0.3,
-   "db": -16.5,
+   "fout": 0.29333333333333333,
+   "db": -13.2,
    "what": "tree3d-mustard: a small lamp on a branch catches and lights (first lamp 5 of 6)",
    "ko": "등불 켜짐"
   },
   {
    "id": "X078",
-   "file": "motion/films/christ/sound/audio/S41.mp3",
+   "file": "motion/films/kingdom/sound/audio/L06.mp3",
    "at": 415.75,
-   "len": 0.9,
+   "len": 0.74,
    "fin": 0.03,
-   "fout": 0.3,
-   "db": -16.5,
+   "fout": 0.24666666666666667,
+   "db": -6.3,
    "what": "tree3d-mustard: a small lamp on a branch catches and lights (first lamp 6 of 6)",
    "ko": "등불 켜짐"
   },
@@ -1584,6 +1653,16 @@
    "db": -15.7,
    "what": "→ PASTEL cut",
    "ko": "장면 전환 휙"
+  },
+  {
+   "id": "B11",
+   "file": "motion/films/kingdom/sound/audio/R32.mp3",
+   "at": 417.5,
+   "len": 12,
+   "fin": 1.5,
+   "fout": 2.5,
+   "db": -15.9,
+   "what": "아이들이 노는 소리 — 아이들을 데려오는 장면(#270 관리자 「아이들 소리도 있으면 어떨까」)"
   },
   {
    "id": "X080",
@@ -1606,6 +1685,16 @@
    "what": "pastel-children: he turns toward them in the road (two small steps)"
   },
   {
+   "id": "B13",
+   "file": "motion/films/kingdom/sound/audio/R32.mp3",
+   "at": 434.8,
+   "len": 12,
+   "fin": 2,
+   "fout": 1.5,
+   "db": -11.9,
+   "what": "아이들 노는 소리 2 — 7:15–7:27 아이들 장면 끝까지(#271 관리자 「7:24 … 아이들 소리도 있으면」 — 첫 반영이 6:57–7:"
+  },
+  {
    "id": "X083",
    "file": "motion/films/christ/sound/audio/S49.mp3",
    "at": 440.85,
@@ -1616,14 +1705,15 @@
    "what": "pastel-children: warm light pools round the two"
   },
   {
-   "id": "X084",
-   "file": "motion/films/kingdom/sound/audio/H02.mp3",
-   "at": 443.71,
-   "len": 1.4,
-   "fin": 0.03,
-   "fout": 0.4666666666666666,
-   "db": 11.8,
-   "what": "pastel-children: the girl holds out her two empty hands, palms up"
+   "id": "P07",
+   "file": "motion/films/kingdom/sound/audio/P07.mp3",
+   "at": 446.75,
+   "len": 17,
+   "fin": 0.8,
+   "fout": 0.4,
+   "db": -14.9,
+   "what": "PILOT ZAC place: busy town street at noon",
+   "ko": "한낮 시장 거리 — 군중, 발소리, 큰 나무 잎"
   },
   {
    "id": "X089",
@@ -1635,6 +1725,17 @@
    "db": 7.3,
    "what": "PILOT ZAC: the throng slows and comes to a halt, the murmur drops",
    "ko": "군중이 멈춰 섬 — 웅성거림 잦아듦"
+  },
+  {
+   "id": "P09",
+   "file": "motion/films/kingdom/sound/audio/P09.mp3",
+   "at": 471.15,
+   "len": 9.5,
+   "fin": 0.3,
+   "fout": 1,
+   "db": -14,
+   "what": "PILOT ZAC place: night street, the murmurers whisper",
+   "ko": "밤 거리 — 수군거림, 귀뚜라미, 먼 개 짖음"
   },
   {
    "id": "X094",
@@ -1791,23 +1892,13 @@
   },
   {
    "id": "X114",
-   "file": "motion/films/kingdom/sound/audio/R30.mp3",
+   "file": "motion/films/kingdom/sound/audio/R33.mp3",
    "at": 537.55,
    "len": 6.5,
    "fin": 0.03,
    "fout": 0.6,
-   "db": 11.8,
+   "db": 12.3,
    "what": "JER jerusalem-weep3d: the crowd on the road toward the city cheer the King far o"
-  },
-  {
-   "id": "X115",
-   "file": "motion/films/kingdom/sound/audio/B06.mp3",
-   "at": 543.55,
-   "len": 2,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": 9.9,
-   "what": "JER jerusalem-weep3d: one shadow slows over two steps and stops — his — while th"
   },
   {
    "id": "X116",
@@ -1828,6 +1919,16 @@
    "fout": 0.6,
    "db": -11.8,
    "what": "JER jerusalem-weep3d: in the same frame the city falls to ruin — the sun goes ou"
+  },
+  {
+   "id": "B12",
+   "file": "motion/films/kingdom/sound/audio/R34.mp3",
+   "at": 560.9,
+   "len": 4.5,
+   "fin": 0.03,
+   "fout": 1,
+   "db": -12.7,
+   "what": "무너진 돌이 떨어져 쌓이는 소리 — R29 무너짐 뒤(#275 관리자 「무너진 거 떨어지는 소리까지 나면 좋을듯」)"
   },
   {
    "id": "X120",
@@ -1991,6 +2092,16 @@
    "what": "ROOST bw-rooster-p1: the rooster crows — the yard cut to silence in one frame (K"
   },
   {
+   "id": "B2",
+   "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
+   "at": 657.5,
+   "len": 26.3,
+   "fin": 1.5,
+   "fout": 2,
+   "db": -29.7,
+   "what": "#197 ⑥ 가장 깊은 고요(648.2–674.5 음악 0)의 바닥 — 낮은 공기(실내 울림) −45 dB, 그 밑으로 꺼뜨리지 않음"
+  },
+  {
    "id": "X137",
    "file": "motion/films/kingdom/sound/audio/H05.mp3",
    "at": 659.65,
@@ -2054,43 +2165,43 @@
   },
   {
    "id": "X145",
-   "file": "motion/films/kingdom/sound/audio/N18.mp3",
+   "file": "motion/films/kingdom/sound/takes-sfx/N18d-1-low3.mp3",
    "at": 682.05,
-   "len": 1.5,
+   "len": 2.05,
    "fin": 0.03,
-   "fout": 0.5,
-   "db": -13.5,
-   "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muff"
+   "fout": 0.6,
+   "db": -8.1,
+   "what": "ROOST bw-rooster-p1: S5 alley: a sob (breath only — #291/#292: stuttering catche"
   },
   {
    "id": "X146",
-   "file": "motion/films/kingdom/sound/takes-sfx/N18-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-sfx/N18d-3-low3.mp3",
    "at": 685.25,
    "len": 2.25,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -5.4,
-   "what": "ROOST bw-rooster-p1: S5 alley: the deepest sob (a catch of breath, then the coll"
+   "db": 16.2,
+   "what": "ROOST bw-rooster-p1: S5 alley: the deepest sob (breath only — #291/#292: stutter"
   },
   {
    "id": "X147",
-   "file": "motion/films/kingdom/sound/takes-sfx/N18-a.mp3",
+   "file": "motion/films/kingdom/sound/takes-sfx/N18d-4-low3.mp3",
    "at": 688.65,
    "len": 2.02,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -3.7,
-   "what": "ROOST bw-rooster-p1: S5 alley: a sob (a catch of breath, then the collapse; muff"
+   "db": -5.4,
+   "what": "ROOST bw-rooster-p1: S5 alley: a sob (breath only — #291/#292: stuttering catche"
   },
   {
    "id": "X148",
-   "file": "motion/films/kingdom/sound/takes-sfx/N18-b.mp3",
+   "file": "motion/films/kingdom/sound/takes-sfx/N18d-1-low3.mp3",
    "at": 692.25,
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
-   "db": -10.6,
-   "what": "ROOST bw-rooster-p1: S5 alley: a small sob (a catch of breath, then the collapse"
+   "db": 5,
+   "what": "ROOST bw-rooster-p1: S5 alley: a small sob (breath only — #291/#292: stuttering "
   },
   {
    "id": "X149",
@@ -2133,16 +2244,6 @@
    "db": 14.3,
    "what": "rembrandt-praetorium: the brazier sinks to embers (the seat shadow fades)",
    "ko": "화로 불이 숯불로 잦아듦"
-  },
-  {
-   "id": "X154",
-   "file": "motion/films/kingdom/sound/audio/A10.mp3",
-   "at": 718.01,
-   "len": 2.2,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": 13.6,
-   "what": "rembrandt-praetorium: the governor's hand leaves his chin, his head comes back"
   },
   {
    "id": "X155",
@@ -2195,26 +2296,15 @@
    "what": "charcoal-calvary: the ghost erased top → bottom (eraser on paper)"
   },
   {
-   "id": "X161",
-   "file": "motion/films/kingdom/sound/audio/N19.mp3",
-   "at": 753.65,
-   "len": 2.5,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -5.9,
-   "lp": 6000,
-   "what": "SHORTS short-scenes: a gust of wind runs down the empty road: the dry grass on i"
-  },
-  {
-   "id": "X162",
-   "file": "motion/films/kingdom/sound/audio/N19.mp3",
-   "at": 755.85,
-   "len": 2.5,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -9.9,
-   "lp": 6000,
-   "what": "SHORTS short-scenes: a second gust: grass bends again, dust blows across the roa"
+   "id": "B4",
+   "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
+   "at": 758.2,
+   "off": 3,
+   "len": 1.4,
+   "fin": 0.4,
+   "fout": 0.5,
+   "db": -29.7,
+   "what": "빈 길 바람(X139)이 끝나고 K19(749.9)가 들어오기 전 0.35 s 완전 무음 −92 dB → 낮은 공기 −45 dB 바닥"
   },
   {
    "id": "X163",
@@ -2239,7 +2329,7 @@
   {
    "id": "X167",
    "file": "motion/pilot/audio/opening__s8.mp3",
-   "at": 801.8,
+   "at": 802.75,
    "len": 0.9,
    "fin": 0.03,
    "fout": 0.3,
@@ -2247,15 +2337,25 @@
    "what": "VEIL veil-temple: the one red line — the veil — is drawn last, heavier (red ink)"
   },
   {
-   "id": "X169",
-   "file": "motion/films/kingdom/sound/audio/F02.mp3",
-   "at": 832.35,
+   "id": "B6",
+   "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
+   "at": 805.9,
+   "off": 6,
+   "len": 2.8,
+   "fin": 0.2,
+   "fout": 0.3,
+   "db": -29.7,
+   "what": "휘장 직전 NS4 — 음악 0, 낮은 공기 −45 dB 바닥 — W3 첫 소리(792.3, fin 1 s)까지 이어 깜"
+  },
+  {
+   "id": "B1",
+   "file": "motion/films/messiah/sound/audio/E7.mp3",
+   "at": 813.9,
    "len": 2.4,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -4.3,
-   "lp": 6000,
-   "what": "VEIL veil-temple: a short step in through the tear"
+   "fin": 0.4,
+   "fout": 0.5,
+   "db": -5.8,
+   "what": "휘장 직전 노래 MR의 완전한 무음(795–796.7 −inf) 밑 낮은 공기 — 후렴 진입으로 부풀어 이어짐(rule sound-soft-wa"
   },
   {
    "id": "X170",
@@ -2288,16 +2388,6 @@
    "fout": 0.6,
    "db": -17.8,
    "what": "film.html tomb(): the door's light fills the frame"
-  },
-  {
-   "id": "X174",
-   "file": "motion/films/kingdom/sound/audio/A11.mp3",
-   "at": 891.38,
-   "len": 1.8,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -2.4,
-   "what": "SHORTS short-scenes: Peter lifts his head a little from his forearm on the wall "
   },
   {
    "id": "X176",
@@ -2389,7 +2479,7 @@
    "ko": "출렁 2 — 같은 소리"
   },
   {
-   "id": "X184",
+   "id": "X185",
    "file": "motion/films/kingdom/sound/audio/N20.mp3",
    "at": 931,
    "len": 1.7,
@@ -2435,7 +2525,7 @@
   {
    "id": "X194",
    "file": "motion/pilot/audio/invite__s3.mp3",
-   "at": 1019.3,
+   "at": 1021.2,
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
@@ -2446,7 +2536,7 @@
   {
    "id": "X195",
    "file": "motion/films/kingdom/sound/audio/A12.mp3",
-   "at": 1024.45,
+   "at": 1026.35,
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
@@ -2456,7 +2546,7 @@
   {
    "id": "X197",
    "file": "motion/films/kingdom/sound/audio/A12.mp3",
-   "at": 1031.5,
+   "at": 1033.4,
    "len": 2.2,
    "fin": 0.03,
    "fout": 0.6,
@@ -2466,7 +2556,7 @@
   {
    "id": "X198",
    "file": "motion/films/kingdom/sound/audio/A12.mp3",
-   "at": 1035.33,
+   "at": 1037.23,
    "len": 2.11,
    "fin": 0.03,
    "fout": 0.6,
@@ -2476,7 +2566,7 @@
   {
    "id": "X199",
    "file": "motion/films/kingdom/sound/audio/R23.mp3",
-   "at": 1042,
+   "at": 1043.9,
    "off": 0.43,
    "len": 1.4,
    "fin": 0.03,
@@ -2488,7 +2578,7 @@
   {
    "id": "X200",
    "file": "motion/films/kingdom/sound/audio/R23.mp3",
-   "at": 1044.95,
+   "at": 1046.85,
    "off": 0.43,
    "len": 1.4,
    "fin": 0.03,
@@ -2500,7 +2590,7 @@
   {
    "id": "X201",
    "file": "motion/films/kingdom/sound/audio/I04.mp3",
-   "at": 1050.86,
+   "at": 1052.76,
    "len": 3.29,
    "fin": 0.03,
    "fout": 0.6,
@@ -2508,71 +2598,20 @@
    "what": "olivet3d: four of the men turn to their roads and walk out, one after another (f"
   },
   {
-   "id": "X202",
-   "file": "motion/films/kingdom/sound/audio/G06.mp3",
-   "at": 1055.1,
-   "len": 2.6,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -6.3,
-   "what": "olivet3d: twelve lines of light leave Jerusalem one by one (0.1 s apart) and arc"
-  },
-  {
-   "id": "X204",
-   "file": "motion/pilot/audio/invite__s3.mp3",
-   "at": 1059.17,
-   "len": 1.4,
-   "fin": 0.03,
-   "fout": 0.4666666666666666,
-   "db": -24.1,
-   "what": "cut 2 (B6A.cuts)",
-   "ko": "장면 전환 휙"
-  },
-  {
-   "id": "X205",
-   "file": "motion/pilot/audio/invite__s3.mp3",
-   "at": 1061.6,
-   "len": 1.4,
-   "fin": 0.03,
-   "fout": 0.4666666666666666,
-   "db": -16.5,
-   "what": "→ PENT cut",
-   "ko": "장면 전환 휙"
-  },
-  {
-   "id": "X206",
-   "file": "motion/films/kingdom/sound/audio/F06.mp3",
-   "at": 1063.84,
-   "len": 1.6,
-   "fin": 0.03,
-   "fout": 0.5333333333333333,
-   "db": 13.6,
-   "what": "pentecost3d: small Peter, bowed, straightens up on the platform (cloth)"
-  },
-  {
-   "id": "X207",
-   "file": "motion/films/kingdom/sound/audio/D04.mp3",
-   "at": 1066.14,
-   "len": 2.2,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": 5.7,
-   "what": "pentecost3d: his arms go slowly forward toward the people (sleeves)"
-  },
-  {
-   "id": "X208",
-   "file": "motion/films/kingdom/sound/audio/D04.mp3",
-   "at": 1068.24,
-   "len": 2.2,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": 9.4,
-   "what": "pentecost3d: his arms rise once more, higher, as he speaks on (sleeves)"
+   "id": "M1738",
+   "file": "motion/films/kingdom/sound/takes-sfx/G06j-m2-ride.mp3",
+   "at": 1058.9,
+   "len": 5.2,
+   "fin": 0,
+   "fout": 0,
+   "db": 11.6,
+   "what": "#295 사운드 감독안 1: 첫 영상 church__m2 6.05 s부터 한 마디, 해설 뒤 빛이 땅을 덮을 때 일어섬(정점 1062.6) — 손 큐",
+   "ko": "땅 끝까지 — 첫 영상의 합창·현 한 마디"
   },
   {
    "id": "X209",
    "file": "motion/pilot/audio/invite__s3.mp3",
-   "at": 1070.6,
+   "at": 1072.5,
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
@@ -2583,7 +2622,7 @@
   {
    "id": "X210",
    "file": "motion/films/kingdom/sound/audio/K317.mp3",
-   "at": 1089.06,
+   "at": 1090.96,
    "len": 1.79,
    "fin": 0.03,
    "fout": 0.5966666666666667,
@@ -2593,7 +2632,7 @@
   {
    "id": "X211",
    "file": "motion/films/kingdom/sound/audio/R15.mp3",
-   "at": 1092.75,
+   "at": 1094.65,
    "off": 0.5,
    "len": 1.4,
    "fin": 0.03,
@@ -2604,22 +2643,9 @@
    "ko": "빵 찢음"
   },
   {
-   "id": "X212",
-   "file": "motion/films/kingdom/sound/audio/R18.mp3",
-   "at": 1095.75,
-   "off": 0.28,
-   "len": 1.2,
-   "fin": 0.03,
-   "fout": 0.39999999999999997,
-   "db": 22,
-   "lp": 6000,
-   "what": "BREAD lamp-room3d: the receiver's two hands take the half loaf",
-   "ko": "빵 건넴 — 손에 빵 스침"
-  },
-  {
    "id": "X213",
    "file": "motion/pilot/audio/kingdom__s3.mp3",
-   "at": 1100.25,
+   "at": 1102.15,
    "len": 4.9,
    "fin": 0.03,
    "fout": 0.6,
@@ -2629,7 +2655,7 @@
   {
    "id": "X214",
    "file": "motion/pilot/audio/invite__s3.mp3",
-   "at": 1106.03,
+   "at": 1107.93,
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
@@ -2640,7 +2666,7 @@
   {
    "id": "X215",
    "file": "motion/pilot/audio/kingdom__s2.mp3",
-   "at": 1109.05,
+   "at": 1110.95,
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
@@ -2650,7 +2676,7 @@
   {
    "id": "X216",
    "file": "motion/pilot/audio/invite__s3.mp3",
-   "at": 1115.8,
+   "at": 1117.7,
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
@@ -2659,9 +2685,9 @@
    "ko": "장면 전환 휙"
   },
   {
-   "id": "X218",
+   "id": "X217",
    "file": "motion/films/kingdom/sound/audio/R18.mp3",
-   "at": 1117.9,
+   "at": 1119.8,
    "off": 0.28,
    "len": 1.2,
    "fin": 0.03,
@@ -2672,9 +2698,9 @@
    "ko": "빵 건넴 — 손에 빵 스침"
   },
   {
-   "id": "X219",
+   "id": "X218",
    "file": "motion/films/kingdom/sound/audio/R13.mp3",
-   "at": 1119.05,
+   "at": 1120.95,
    "off": 0.38,
    "len": 1.2,
    "fin": 0.03,
@@ -2686,7 +2712,7 @@
   {
    "id": "X220",
    "file": "motion/films/kingdom/sound/audio/N16.mp3",
-   "at": 1121.45,
+   "at": 1123.35,
    "len": 1.8,
    "fin": 0.03,
    "fout": 0.6,
@@ -2696,7 +2722,7 @@
   {
    "id": "X221",
    "file": "motion/pilot/audio/invite__s3.mp3",
-   "at": 1123.9,
+   "at": 1125.8,
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
@@ -2707,7 +2733,7 @@
   {
    "id": "X222",
    "file": "motion/films/kingdom/sound/audio/H06.mp3",
-   "at": 1128.15,
+   "at": 1130.05,
    "len": 2.6,
    "fin": 0.03,
    "fout": 0.6,
@@ -2718,7 +2744,7 @@
   {
    "id": "X225",
    "file": "motion/pilot/audio/kingdom__s2.mp3",
-   "at": 1139.03,
+   "at": 1140.93,
    "off": 0.5,
    "len": 1.8,
    "fin": 0.03,
@@ -2729,7 +2755,7 @@
   {
    "id": "X226",
    "file": "motion/pilot/audio/invite__s3.mp3",
-   "at": 1146.47,
+   "at": 1148.37,
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
@@ -2738,178 +2764,21 @@
    "ko": "장면 전환 휙"
   },
   {
-   "id": "X227",
-   "file": "motion/films/messiah/sound/audio/E4.mp3",
-   "at": 1174.41,
-   "len": 2.2,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -0.5,
-   "what": "gold-world3d: a far-shore village (left) lights its lamps, window after window"
-  },
-  {
-   "id": "X228",
-   "file": "motion/films/messiah/sound/audio/E4.mp3",
-   "at": 1179.43,
-   "off": 2,
-   "len": 2.2,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": 0.2,
-   "what": "gold-world3d: a near village lights its lamps, window after window"
-  },
-  {
-   "id": "X229",
-   "file": "motion/films/christ/sound/audio/S41.mp3",
-   "at": 1187.89,
-   "len": 2.1,
-   "fin": 0.03,
-   "fout": 0.6,
-   "db": -9.9,
-   "what": "gold-world3d: the window we go to lights (\"사람의 삶에\")"
-  },
-  {
-   "id": "X232",
-   "file": "motion/pilot/audio/opening__s2.mp3",
-   "at": 1224.55,
-   "len": 1.1,
-   "fin": 0.03,
-   "fout": 0.3666666666666667,
-   "db": 16.6,
-   "what": "end E1: the line drawn under it"
-  },
-  {
-   "id": "B1",
-   "file": "motion/films/messiah/sound/audio/E7.mp3",
-   "at": 813.9,
-   "len": 2.4,
-   "fin": 0.4,
+   "id": "GF-homeS",
+   "file": "motion/films/kingdom/sound/audio/GF-homeS.mp3",
+   "at": 1155.9,
+   "len": 10.5,
+   "fin": 0.01,
    "fout": 0.5,
-   "db": -5.8,
-   "what": "휘장 직전 노래 MR의 완전한 무음(795–796.7 −inf) 밑 낮은 공기 — 후렴 진입으로 부풀어 이어짐(rule sound-soft-wa"
-  },
-  {
-   "id": "B2",
-   "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
-   "at": 657.5,
-   "len": 26.3,
-   "fin": 1.5,
-   "fout": 2,
-   "db": -29.7,
-   "what": "#197 ⑥ 가장 깊은 고요(648.2–674.5 음악 0)의 바닥 — 낮은 공기(실내 울림) −45 dB, 그 밑으로 꺼뜨리지 않음"
-  },
-  {
-   "id": "B4",
-   "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
-   "at": 758.2,
-   "off": 3,
-   "len": 1.4,
-   "fin": 0.4,
-   "fout": 0.5,
-   "db": -29.7,
-   "what": "빈 길 바람(X139)이 끝나고 K19(749.9)가 들어오기 전 0.35 s 완전 무음 −92 dB → 낮은 공기 −45 dB 바닥"
-  },
-  {
-   "id": "B5",
-   "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
-   "at": 783.5,
-   "off": 6,
-   "len": 1.4,
-   "fin": 0.2,
-   "fout": 0.3,
-   "db": -18.7,
-   "what": "낙원 말씀 앞 0.8 s 완전한 쉼(K19 편집 구멍) — 음악은 0, 바닥은 낮은 공기 −45 dB(그 밑으로 꺼뜨리지 않음)"
-  },
-  {
-   "id": "B6",
-   "file": "motion/films/kingdom/sound/audio/AIR648.mp3",
-   "at": 805.9,
-   "off": 6,
-   "len": 2.8,
-   "fin": 0.2,
-   "fout": 0.3,
-   "db": -29.7,
-   "what": "휘장 직전 NS4 — 음악 0, 낮은 공기 −45 dB 바닥 — W3 첫 소리(792.3, fin 1 s)까지 이어 깜"
-  },
-  {
-   "id": "P01",
-   "file": "motion/films/kingdom/sound/audio/P01.mp3",
-   "at": 85.85,
-   "len": 18.8,
-   "fin": 1.5,
-   "fout": 1,
-   "db": -14.3,
-   "what": "PILOT LAKE1 place: still lake at grey dawn",
-   "ko": "새벽 호수의 공기 — 뱃전 물결, 먼 갈매기"
-  },
-  {
-   "id": "P05",
-   "file": "motion/films/kingdom/sound/audio/P05.mp3",
-   "at": 112.25,
-   "len": 22,
-   "fin": 2,
-   "fout": 2,
-   "db": -9,
-   "what": "PILOT LAKE1 place: the lake after sunrise",
-   "ko": "해 뜬 호수 — 밝아진 물결, 가까운 갈매기"
-  },
-  {
-   "id": "P07",
-   "file": "motion/films/kingdom/sound/audio/P07.mp3",
-   "at": 446.75,
-   "len": 17,
-   "fin": 0.8,
-   "fout": 0.4,
-   "db": -14.9,
-   "what": "PILOT ZAC place: busy town street at noon",
-   "ko": "한낮 시장 거리 — 군중, 발소리, 큰 나무 잎"
-  },
-  {
-   "id": "P09",
-   "file": "motion/films/kingdom/sound/audio/P09.mp3",
-   "at": 471.15,
-   "len": 9.5,
-   "fin": 0.3,
-   "fout": 1,
-   "db": -14,
-   "what": "PILOT ZAC place: night street, the murmurers whisper",
-   "ko": "밤 거리 — 수군거림, 귀뚜라미, 먼 개 짖음"
-  },
-  {
-   "id": "B7",
-   "file": "motion/films/kingdom/sound/audio/P01.mp3",
-   "at": 0,
-   "len": 11.2,
-   "fin": 1.2,
-   "fout": 1.5,
-   "db": -8.8,
-   "what": "첫 장면 새벽 호수의 공기 — 잔물결·배에 부딪는 물, 해설 밑(rule voice-over-bed). 첫 1분에 장소 소리가 하나도 없어 효과"
-  },
-  {
-   "id": "B8",
-   "file": "motion/films/kingdom/sound/audio/P01.mp3",
-   "at": 46.5,
-   "off": 6,
-   "len": 11.6,
-   "fin": 1.5,
-   "fout": 1.2,
-   "db": -12.3,
-   "what": "호숫가 마을 골목 너머 해 뜬 호수의 공기 — 낮게, 해설 밑(#245, 빛 반짝임 대신)"
-  },
-  {
-   "id": "X021k",
-   "file": "motion/films/kingdom/sound/audio/N04.mp3",
-   "at": 251.49,
-   "len": 1.2,
-   "fin": 0.03,
-   "fout": 0.39999999999999997,
-   "db": 9.1,
-   "what": "glass-shatter3: the man in the glass turns back to the sun (lead and glass) (again: K01 — the man in the glass turns back to the sun)"
+   "db": 6,
+   "what": "glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame (again: #252 the same, under S2)",
+   "ko": "깨진 유리가 되감기듯 창으로 돌아감",
+   "off": 0
   },
   {
    "id": "X021s",
    "file": "motion/films/kingdom/sound/audio/N04.mp3",
-   "at": 1161.58,
+   "at": 1163.48,
    "len": 1.2,
    "fin": 0.03,
    "fout": 0.39999999999999997,
@@ -2919,7 +2788,7 @@
   {
    "id": "X216s",
    "file": "motion/pilot/audio/invite__s3.mp3",
-   "at": 1166.8,
+   "at": 1168.7,
    "len": 1.4,
    "fin": 0.03,
    "fout": 0.4666666666666666,
@@ -2928,52 +2797,24 @@
    "ko": "장면 전환 휙"
   },
   {
-   "id": "GF-fall",
-   "file": "motion/films/kingdom/sound/audio/GF-fall.mp3",
-   "at": 160.9,
-   "off": 0,
-   "len": 8.5,
-   "fin": 0.01,
-   "fout": 0.5,
-   "db": -4,
-   "what": "glass-shatter3: the panes hit the stone floor and break again: the first at once (again: #252 every pane released and every landing break from the simulation (glass-foley.mjs))",
-   "ko": "유리 조각들이 돌바닥에 떨어져 깨짐"
+   "id": "X229",
+   "file": "motion/films/christ/sound/audio/S41.mp3",
+   "at": 1189.79,
+   "len": 2.1,
+   "fin": 0.03,
+   "fout": 0.6,
+   "db": -9.9,
+   "what": "gold-world3d: the window we go to lights (\"사람의 삶에\")"
   },
   {
-   "id": "GF-homeA",
-   "file": "motion/films/kingdom/sound/audio/GF-homeA.mp3",
-   "at": 168,
-   "len": 18,
-   "fin": 0.01,
-   "fout": 0.5,
-   "db": 6,
-   "what": "glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame (again: #252 each pane clicking home in the rewind (N43))",
-   "ko": "깨진 유리가 되감기듯 창으로 돌아감",
-   "off": 0
-  },
-  {
-   "id": "GF-homeK",
-   "file": "motion/films/kingdom/sound/audio/GF-homeK.mp3",
-   "at": 243,
-   "len": 13,
-   "fin": 0.01,
-   "fout": 0.5,
-   "db": 6,
-   "what": "glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame (again: #252 the same, under K01)",
-   "ko": "깨진 유리가 되감기듯 창으로 돌아감",
-   "off": 0
-  },
-  {
-   "id": "GF-homeS",
-   "file": "motion/films/kingdom/sound/audio/GF-homeS.mp3",
-   "at": 1154,
-   "len": 10.5,
-   "fin": 0.01,
-   "fout": 0.5,
-   "db": 6,
-   "what": "glass-shatter3: the tape rewinds: every fallen pane flies back up into the frame (again: #252 the same, under S2)",
-   "ko": "깨진 유리가 되감기듯 창으로 돌아감",
-   "off": 0
+   "id": "X232",
+   "file": "motion/pilot/audio/opening__s2.mp3",
+   "at": 1226.45,
+   "len": 1.1,
+   "fin": 0.03,
+   "fout": 0.3666666666666667,
+   "db": 16.6,
+   "what": "end E1: the line drawn under it"
   }
  ],
  "ducks": []

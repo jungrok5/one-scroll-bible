@@ -37,9 +37,10 @@ for (const L of langs) {
   // what to (re)record: lines with no take, or whose take reads another text (takes-<lang>/said.json from fetch-takes.mjs; the take in
   // use = takes.json take[id], else the newest letter there is), and lines no longer spoken
   const SAID = join(D, 'sound', `takes-${L}`, 'said.json'), TK = join(D, 'sound', 'takes.json');
-  const said = existsSync(SAID) ? JSON.parse(readFileSync(SAID, 'utf8')) : null, use = L === 'ko' && existsSync(TK) ? JSON.parse(readFileSync(TK, 'utf8')).take || {} : {};
-  const takeOf = id => use[id] || Object.keys(said).filter(k => k.startsWith(id + '-') && k.length === id.length + 2).sort().pop()?.slice(-1);
-  const prev = said ? Object.fromEntries(Object.keys(said).map(k => k.slice(0, -2)).map(id => [id, said[`${id}-${takeOf(id)}`]])) : null;
+  const heard = existsSync(SAID) ? JSON.parse(readFileSync(SAID, 'utf8')) : null,   // not `said` — that name is the import used above (TDZ crash for non-ko, 2026-12-17)
+    use = L === 'ko' && existsSync(TK) ? JSON.parse(readFileSync(TK, 'utf8')).take || {} : {};
+  const takeOf = id => use[id] || Object.keys(heard).filter(k => k.startsWith(id + '-') && k.length === id.length + 2).sort().pop()?.slice(-1);
+  const prev = heard ? Object.fromEntries(Object.keys(heard).map(k => k.slice(0, -2)).map(id => [id, heard[`${id}-${takeOf(id)}`]])) : null;
   const redo = prev ? Object.fromEntries(Object.entries(out).filter(([id, t]) => prev[id] !== t)) : null;
   writeFileSync(F, JSON.stringify(out, null, 1) + '\n');
   for (const id in out) console.log(L, id, out[id]);
@@ -49,7 +50,7 @@ for (const L of langs) {
     const R = join(D, 'sound', `voice-redo-${L}.json`);
     writeFileSync(R, JSON.stringify(redo, null, 1) + '\n');
     console.log(`\n녹음할 줄 ${Object.keys(redo).length}개 (${[...Object.values(redo).join('')].length}자) → ${R}`);
-    for (const id in redo) { const has = Object.keys(said).find(k => k.slice(0, -2) === id && said[k] === redo[id]);
+    for (const id in redo) { const has = Object.keys(heard).find(k => k.slice(0, -2) === id && heard[k] === redo[id]);
       console.log(`  ${prev[id] === undefined ? '+' : '~'} ${id} ${redo[id]}${has ? `   ← 이미 녹음됨 ${has}: takes.json take.${id} = "${has.slice(-1)}"` : ''}`); }
     if (gone.length) console.log(`더 읽지 않는 줄 ${gone.length}개 (테이크는 두되 place.json에서 빼기): ${gone.join(' ')}`);
   }

@@ -1,4 +1,9 @@
 # 9. 공개 직후 — {film}
+세로판(v)이 올라가지 않았거나 비공개면(형식 long 기본값, `publish_plan.portrait_long` — stages.mjs skipV) 아래의 세로 일은 모두 건너뛴다. 세로판이 쇼츠(형식 short)일 때만 '쇼츠 관련 동영상'.
 고정 댓글(가로·세로, 한국어 채널 신원) → uploaded.json `h.pinned_comment`·`v.pinned_comment`. 가로판 최종 화면(14분 해설판 + 구독, 마지막 5초), 쇼츠 관련 동영상,
 재생목록, 자동 자막 지우기(`yt-api.mjs asr-off <가로> <세로> <짧은 쇼츠…>` — 우리 자막이 있는 영상의 자동 자막은 **언어와 상관없이 모두**(잘못 알아들은 다른 언어 자동 자막 포함, 관리자 2026-11-16), 유튜브가 공개 뒤에 다시 만들기도 해서 **공개 다음 날 한 번 더** → uploaded.json `{film}.asr_off = { ids, at, again }`). **공개 후 48시간 안에 14분 해설판(wrEYqvOU1O8)의 최종 화면 카드·고정 댓글·설명 첫 링크를 이 영상(가장 최근 시리즈 영상)으로 바꾼다 — 묻지 않는다**(관리자 상시 OK 2026-11-13, 규칙 `endscreen-newest`). 국제판도 같은 방식으로 영어 14분(MFH3Hj4V6KA)의 최종 화면을 가장 최근 국제판으로. 각 일을 uploaded.json 노트에 남긴다.
 주간 분석에서 `node motion/youtube/yt-api.mjs ypp`(국제 채널 `YT_AS=GLOBAL`) — 구독자, 365일 일반 동영상 시청 시간(쇼츠는 안 셈), 90일 쇼츠 조회수(rules long-form-watch-hours).
+**허브·노래 연결**(rule film-song-crosslinks): 본편 최종 화면 = 14분 + 노래 + 구독, 세로 본편 최종 화면 = 14분. 본편이 나오면 노래 한 번·1시간 설명 첫 줄에 본편(`song.mjs run {film} sheet` 뒤 api), 노래 고정 댓글에 본편 줄(comments.json에 넣고 `yt-api.mjs pin-line <노래 id> "📺" "<줄>" --dry` → 실행), 노래 한 번 최종 화면에 본편(있던 요소는 두고 하나 더).
+허브 고정 댓글은 `yt-api.mjs pin-line wrEYqvOU1O8 "▶ 새 영상:" "▶ 새 영상: <제목>\nhttps://youtu.be/<가로 id>"`(두 줄을 바꿈). 최종 화면은 스튜디오에서 직접(motion/README 3c — 세로는 요소 2개까지, 가로판에서 가져오기 안 됨). 끝나면 `node motion/youtube/crosslinks.mjs {film} --check` — 이 단계 검사가 그 결과를 읽는다(예약 중인 쇼츠만 예외).
+
+**유튜브 기능 다 쓰기**(rule yt-surfaces, 관리자 2026-12-20): 카드(14분 해설·음악판의 그 시대 장에 새 본편 · 새 본편 안에서 다른 본편을 말하는 순간 · 노래가 흐르는 시각) → 최종 화면 4칸(14분 + 재생목록 「본편 모아 보기」 + 구독 + 노래) → `node motion/youtube/desc-links.mjs`(보기) → `--apply`(본편 링크 ?list= · 구독 확인 줄) → 채널 홈 하이라이트(재방문 구독자)를 새 본편으로 → 커뮤니티 게시물 글을 관리자에게 보여 주고 올림(투표 없음, 주일이면 월요일) → uploaded.json에 cards·end_screen·community_post·_channel_ko.returning_highlight 기록 → `crosslinks.mjs {film} --check`.

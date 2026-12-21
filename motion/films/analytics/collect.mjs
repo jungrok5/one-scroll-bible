@@ -22,14 +22,30 @@ const prevDate = () => readdirSync(A).filter(d => /^\d{4}-\d\d-\d\d$/.test(d) &&
 // what to watch: the 14-min narrated film, every pipeline/film upload (h = long, v = Short), the Korean Shorts already public
 function watched() {
   const v = [{ key: 'film-narr', id: U.film?.['ko-narr']?.id, short: false }, { key: 'film-music', id: U.film?.ko?.id, short: false }];
-  for (const [k, x] of Object.entries(U)) if (x && x.h?.id && x.v?.id) v.push({ key: `${k}-h`, id: x.h.id, short: false }, { key: `${k}-v`, id: x.v.id, short: true });
+  // a long film has h only, or a private long portrait (「kingdom」 2026-12-15) — that v is neither a Short nor watched
+  for (const [k, x] of Object.entries(U)) if (x && x.h?.id && existsSync(join(ROOT, 'motion/films', k, 'review.json')) || (x && x.h?.id && x.v?.id)) {
+    v.push({ key: `${k}-h`, id: x.h.id, short: false });
+    if (x.v?.id && x.v.status !== 'private') v.push({ key: `${k}-v`, id: x.v.id, short: !(x.v.note || '').includes('쇼츠 아님') }); }
   const S = U.shorts?.ko; for (const [n, id] of Object.entries(S?.ids || {})) if ((S.dates || {})[+n] && S.dates[+n] <= today) v.push({ key: `short-${String(+n).padStart(2, '0')}`, id, short: true, n: +n });
+  // 2026-12-17 (관리자 "응 넣어줘" — 분석 보고 '「kingdom」 장면 쇼츠·「빈손」 노래 영상·1시간 반복 듣기가 수집 목록에 없다'): every film's
+  // scene Shorts (<film>.clips) and theme-song videos (<film>.theme[]) once public. The API covers them always; Studio pages only while
+  // they still move — Shorts 14 days, long videos 28 days after going public (apiOnly after that, so the page list stays short).
+  const now = Date.now(), live = (pub, days) => now - Date.parse(pub) < days * 864e5;
+  for (const [k, x] of Object.entries(U)) {
+    if (!x || typeof x !== 'object') continue;
+    for (const [c, y] of Object.entries(x.clips || {})) {
+      const pub = y?.publish_at; if (!y?.id || !pub || Date.parse(pub) > now) continue;
+      v.push({ key: `${k}-clip-${c}`, id: y.id, short: true, apiOnly: !live(pub, 14) }); }
+    for (const t of Array.isArray(x.theme) ? x.theme : []) {
+      const pub = t.publish_at || t.at; if (!t?.id || t.status === 'private' || !pub || Date.parse(pub) > now) continue;
+      const short = t.ori === 'v'; v.push({ key: `${k}-theme-${t.key || t.id}`, id: t.id, short, apiOnly: !live(pub, short ? 14 : 28) }); }
+  }
   return v.filter(x => x.id);
 }
 function pages() {
   const P = [{ name: 'studio-channel', url: `https://studio.youtube.com/channel/${KO}/analytics/tab-overview/period-default`, ex: 'studio-channel' },
     { name: 'studio-content', url: `https://studio.youtube.com/channel/${KO}/analytics/tab-content/period-default/explore?entity_type=CHANNEL&entity_id=${KO}&time_period=4_weeks&explore_type=TABLE_AND_CHART&metric=VIEWS&granularity=DAY&t_metrics=VIEWS&t_metrics=AVERAGE_WATCH_PERCENTAGE&t_metrics=SUBSCRIBERS_NET_CHANGE&dimension=VIDEO&o_column=VIEWS&o_direction=ANALYTICS_ORDER_DIRECTION_DESC`, ex: 'studio-content' }];
-  for (const w of watched().filter(w => !w.n)) for (const tab of w.short ? ['overview', 'build_audience'] : ['reach_viewers', 'interest_viewers', 'build_audience'])
+  for (const w of watched().filter(w => !w.n && !w.apiOnly)) for (const tab of w.short ? ['overview', 'build_audience'] : ['reach_viewers', 'interest_viewers', 'build_audience'])
     P.push({ name: `video-${w.key}-${tab}`, url: `https://studio.youtube.com/video/${w.id}/analytics/tab-${tab}/period-default`, ex: 'studio-video' });
   P.push({ name: 'instagram', url: 'https://www.instagram.com/accounts/insights/?timeframe=7', ex: 'instagram' },
     { name: 'threads', url: 'https://www.threads.com/insights', ex: 'threads' },
@@ -89,7 +105,7 @@ if (cmd === 'plan') {
   if (ch) R.push(`**한국어 채널(${ch.period || '28일'})**: 조회 ${fmt(ch.views28)}${d(ch.views28, cp?.views28)} · 시청 ${fmt(ch.hours28)}시간 · 구독 +${fmt(ch.subs28)} · 지금 구독자 ${fmt(ch.realtime?.subscribers)}${d(ch.realtime?.subscribers, cp?.realtime?.subscribers)} · 48시간 조회 ${fmt(ch.realtime?.views48h)}`, '');
   R.push('| 영상 | 노출 · CTR | 조회 | 평균 | 0:30 / 계속 시청 | TV | 홈 · 추천 · 최종 화면 | 자막(한국어) |', '|---|---|---|---|---|---|---|---|');
   const DG = [];   // rows for the stage-by-stage diagnosis below
-  for (const w of watched().filter(w => !w.n)) { const tabs = (w.short ? ['overview', 'build_audience'] : ['reach_viewers', 'interest_viewers', 'build_audience']).map(t => g(`video-${w.key}-${t}`) || {}), m = Object.assign({}, ...tabs.map(t => Object.fromEntries(Object.entries(t).filter(([, v]) => v != null && !(typeof v === 'object' && !Object.keys(v).length)))));
+  for (const w of watched().filter(w => !w.n && !w.apiOnly)) { const tabs = (w.short ? ['overview', 'build_audience'] : ['reach_viewers', 'interest_viewers', 'build_audience']).map(t => g(`video-${w.key}-${t}`) || {}), m = Object.assign({}, ...tabs.map(t => Object.fromEntries(Object.entries(t).filter(([, v]) => v != null && !(typeof v === 'object' && !Object.keys(v).length)))));
     const tr = m.traffic || {}, tv = (m.device || {})['TV'], ko = (m.captions || {})['한국어'];
     R.push(`| ${w.key} (${w.id}) | ${fmt(m.impressions)} · ${fmt(m.ctr)} | ${fmt(m.views)} | ${m.avgDuration || '—'}${m.avgPct != null ? ' (' + fmt(m.avgPct) + ')' : ''} | ${fmt(m.at30s)} / ${fmt(m.keptWatching)} | ${fmt(tv)} | ${fmt(tr['탐색 기능'])} · ${fmt(tr['추천 동영상'])} · ${fmt(tr['최종 화면'])} | ${fmt(ko)} |`); DG.push({ key: w.key, short: !!w.short, m: { ...m, short: !!w.short } }); }
   // where each video stopped, in the order the viewer meets it (관리자 #243 2026-12-12, 「피클 100배」 ch.6): shown on the home feed (노출)

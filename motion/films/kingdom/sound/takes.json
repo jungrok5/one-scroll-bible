@@ -2,10 +2,10 @@
  "flow": "pnEHnEcId7Oh2foqeAEu",
  "voice": "HYALOqtTLlRjxo4uBKeg",
  "model": "eleven_v4",
- "note": "한국어 해설 1차(2026-12-06, 관리자 #164 \"1-5 해도 돼\") — 줄당 한 번(take a), voice/<id>.mp3 = takes-ko/<id>-a.mp3 · 2차(2026-12-12 #250 하나님 나라 한 문장 답): 새 줄 19 a, 고친 줄 7 b — flow 같음, 줄당 한 번",
+ "note": "한국어 해설 1차(2026-12-06, 관리자 #164 \"1-5 해도 돼\") — 줄당 한 번(take a), voice/<id>.mp3 = takes-ko/<id>-a.mp3 · 2차(2026-12-12 #250 하나님 나라 한 문장 답): 새 줄 19 a, 고친 줄 7 b — flow 같음, 줄당 한 번 · 3차(2026-12-13 #258 N03 「네 권의」 c · #283 Q132 해설로 a) · review14(2026-12-14, 관리자 \"그래 추천대로 진행해\"): N106 c·K03 b — 본문과 어긋난 곳 고침",
  "take": {
   "N01": "a",
-  "N03": "b",
+  "N03": "c",
   "Q1": "a",
   "N09": "a",
   "N07": "a",
@@ -17,7 +17,7 @@
   "N103": "a",
   "N104": "a",
   "N105": "a",
-  "N106": "b",
+  "N106": "c",
   "Q101": "a",
   "N107": "a",
   "Q102": "a",
@@ -152,7 +152,7 @@
   "A02": "a",
   "K01": "a",
   "K02": "a",
-  "K03": "a",
+  "K03": "b",
   "K04": "a",
   "K05": "a",
   "K06": "a",
@@ -166,7 +166,8 @@
   "S1": "a",
   "S2": "a",
   "S3": "a",
-  "S4": "a"
+  "S4": "a",
+  "Q132": "a"
  },
  "gen": {
   "N01-a": "GgTVy3orVHbz6mVqfFzZ",
@@ -312,6 +313,10 @@
   "N29e-a": "CA1Nz7Be17NPHEVPtYBv",
   "N181-a": "vK4TFltT9HNI2Ks3oAgy",
   "N30-a": "foMsj4x6Wp2XFYpuWMBB",
-  "Q2-a": "kzhuiWZc1pX3gCyGVidb"
+  "Q2-a": "kzhuiWZc1pX3gCyGVidb",
+  "N03-c": "9otmV3XFCaBuw2mJktB2",
+  "Q132-a": "izYUEK8pwGx9SN3Kd3BC",
+  "N03-d": "BJT6WEA4nlZOKjOlw42p",
+  "Q132-b": "qbr2lkD2xklPYhPsY6ut"
  }
 }

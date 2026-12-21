@@ -5,7 +5,7 @@
 // --send: pieces of ≤ 5 min at 960×540 / 540×960 and a bitrate that keeps each under 28 MB — the chat file limit is 30 MiB
 // (the whole 20-min film at 720p was 108 MB and could not be sent).
 // Refuses when the render is not the current picture code (the stamp), so an old cut is never sent by mistake.
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
@@ -25,7 +25,9 @@ const from = arg('--from'), to = arg('--to'), dir = join(OUT, 'preview'); mkdirS
 // 「물어본 부분만 모아서 줘」 — the whole film was sent and the questions pointed at six spots in it)
 if (arg('--clips')) {
   const spec = arg('--clips').split(';').map(x => x.trim()).filter(Boolean).map(x => { const [r, ...l] = x.split('='); const [a1, b1] = r.split('-').map(Number); return { a: a1, b: b1, label: l.join('=') }; });
-  const tmp = join(dir, '_clips'); mkdirSync(tmp, { recursive: true }); const parts = [];
+  // the clips, labels and list are intermediates (the result is <film>-<o>-clips-<hash>.mp4): a folder of this run's own, removed on
+  // any exit (2026-12-17: preview/_clips was never removed, and one shared folder would mix two runs)
+  const tmp = mkdtempSync(join(dir, '_clips-')), parts = []; process.on('exit', () => rmSync(tmp, { recursive: true, force: true }));
   // each clip: the label in its own band above the picture (over it, it hid the film's own chapter label)
   spec.forEach((c, i) => { const lf = join(tmp, `l${i}.txt`); writeFileSync(lf, c.label);
     const rel = p => p.replace(/\\/g, '/').replace(/^([A-Za-z]):/, '$1\\:'), f = join(tmp, `c${i}.mp4`);

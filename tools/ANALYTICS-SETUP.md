@@ -142,6 +142,10 @@ https://one-scroll-bible.com/?utm_source=instagram&utm_medium=social&utm_campaig
 ```
 게시물·릴스 캡션의 링크는 바꾸지 않는다(인스타는 캡션 링크를 누를 수 없음).
 
+**현재 상태 (2026-12-16 확인)**: 링크 2개 — ① "유튜브 · 영상으로 보기" `www.youtube.com/@one-scroll-bible` ② "글로 읽는 성경 이야기" 사이트(+UTM).
+링크 추가·수정은 **인스타그램 앱에서만** 된다(웹 프로필 편집: "링크 수정은 모바일에서만 가능합니다"). 앱: 프로필 편집 → 링크 → 외부 링크 추가.
+새 영화의 본편 링크(`https://youtu.be/<id>`)를 맨 위에 두면 그 영화 쇼츠 릴스 캡션에 "프로필 링크"를 쓸 수 있다(`film_reels_plan.mjs --bio-has-film`).
+
 ---
 
 ## E. 검색엔진 등록 · 기준선 · 연결

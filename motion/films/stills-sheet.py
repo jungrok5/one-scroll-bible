@@ -4,7 +4,7 @@
 #   py motion/films/stills-sheet.py --video motion/out/sample-part2-v.mp4 --t0 110 --at 1,4.5,9,... --out motion/out/review/kingdom-part2-stills-r6.jpg
 #   --at   pilot seconds (u), comma-separated; or --every 4 for an even spread       --t0  film second of u = 0 (header only)
 #   --width 260 (each frame)
-import os, subprocess, sys, tempfile
+import atexit, os, shutil, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont, ImageStat
 
 sys.stdout.reconfigure(encoding='utf-8')
@@ -21,7 +21,8 @@ us = [min(u, dur - .05) for u in us]
 font = None
 for p in ['C:/Windows/Fonts/malgun.ttf', '/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc']:
     if os.path.exists(p): font = ImageFont.truetype(p, 17); break
-tmp = tempfile.mkdtemp()
+tmp = tempfile.mkdtemp(prefix='stills-')
+atexit.register(shutil.rmtree, tmp, True)  # only the extracted frames; the sheet is --out (2026-12-17: tmp* folders left in %TEMP%)
 ims = []
 for k, u in enumerate(us):
     f = os.path.join(tmp, f'{k:03d}.png')

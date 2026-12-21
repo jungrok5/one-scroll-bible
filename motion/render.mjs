@@ -14,6 +14,7 @@ import { mkdirSync, writeFileSync, rmSync, existsSync, readFileSync } from 'node
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { freemem } from 'node:os';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -24,7 +25,11 @@ const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const ori = args[0] === 'v' ? 'v' : 'h';
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i > -1 ? args[i + 1] : d; };
-const fps = +opt('fps', 30), workers = +opt('workers', 4);
+const fps = +opt('fps', 30), want = +opt('workers', 4);
+// each worker is a Chrome page drawing 1440p — with too little free memory Windows killed the whole render (「kingdom」 2026-12-17,
+// 6 workers). Cap by free memory (~1.5 GB a worker) and say so; --workers still sets the most.
+const workers = Math.max(1, Math.min(want, Math.floor(freemem() / 1.5e9)));
+if (workers < want) console.log(`메모리 여유 ${(freemem() / 1e9).toFixed(1)} GB — workers ${want} → ${workers}`);
 const cap = opt('cap', 'canvas');   // canvas: read the scene's canvas in the same task as the draw (pixel-identical to a screenshot, ~3× faster); shot: page screenshot
 // Output is the upload format itself (assemble.py joins clips as they are — no second encode): closed GOP, a keyframe every
 // 2 s, no B-frames (video sites re-encode in keyframe chunks; open GOPs made scene starts jump on some phones).
@@ -163,9 +168,13 @@ console.log(`${ori}: ${W}×${H}, ${(t1 - t0).toFixed(1)}s, ${total} frames, ${wo
 // splice there and refused, squashed frames). With whole-GOP segments every key of a full render sits on the grid.
 const GOPF = 2 * fps, per = Math.ceil(total / workers / GOPF) * GOPF;
 let done = 0;
+// the worker segments and the concat list are this run's intermediates (the result is <name>-<ori>.mp4; a re-run renders them anew) —
+// removed on any exit, a failed render too (2026-12-17: seg-film-en-h-0…5.mp4 were left in motion/out by a render that stopped)
+const segPath = w => join(out, `seg-${name}-${ori}-${w}.mp4`), list = join(out, `list-${name}-${ori}.txt`);
+process.on('exit', () => { for (const f of [...Array.from({ length: workers }, (_, w) => segPath(w)), list]) try { rmSync(f, { force: true }); } catch {} });
 const segs = await Promise.all(Array.from({ length: workers }, async (_, w) => {
   const a = w * per, b = Math.min(total, a + per); if (a >= b) return null;
-  const seg = join(out, `seg-${name}-${ori}-${w}.mp4`);
+  const seg = segPath(w);
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-',
     ...VENC, '-pix_fmt', 'yuv420p', '-r', String(fps), seg], { stdio: ['pipe', 'inherit', 'inherit'] });
   const page = await openPage(browser);
@@ -181,7 +190,6 @@ const segs = await Promise.all(Array.from({ length: workers }, async (_, w) => {
 }));
 await browser.close();
 
-const list = join(out, `list-${name}-${ori}.txt`);
 writeFileSync(list, segs.filter(Boolean).map(s => `file '${s}'`).join('\n'));
 const final = join(out, `${name}-${ori}.mp4`);
 const audioIn = existsSync(wav) ? `-i "${wav}" -map 0:v -map 1:a -c:a aac -b:a 192k -shortest` : '';

@@ -1,4 +1,5 @@
 # 10. 국제판 — 영어 글자판 + 해설 트랙 — {film}
+**세로판(v)을 건너뛰는 영화**(형식 long 기본값 · `publish_plan.portrait_long` 안 올림/비공개 — stages.mjs skipV): 아래의 세로(v) 일은 모두 빼고 가로(h)만 한다. 국제판도 긴 세로판을 만들지 않고, 쇼츠 관련 동영상은 장면 쇼츠가 있을 때만.
 README 4절 "순서와 도구" 그대로. 해설 트랙 언어 = `targets.json` intl.voice_langs, 목소리 = intl.voices(언어마다 고정 — 찾지 말고 여기서). 한국어 원고가
 확정(review 승인)된 뒤 시작한다. **자막 번역(11단계)과 동시에 돌린다** — 관리자 2026-11-15 "병렬로 할 수 있는 번역은 그렇게". 진행 상태는 review.json
 `intl_progress`에 적는다(끝난 것 · 돌고 있는 것 · 관리자 확인 대기 · 다음) — 대화에만 두지 않는다(관리자 2026-11-15 "대화에만 남아있지 않게").
@@ -20,7 +21,7 @@ README 4절 "순서와 도구" 그대로. 해설 트랙 언어 = `targets.json` 
 5. 들은 대로 읽었나: 목소리만 받아쓰기(Scribe) → `check-voice.mjs {film} <lang> <결과>` — 다른 단어만 나온다.
 6. 제목·설명: `youtube-intl.json`(검수된 문장만) + 새 문장 원어민 검수 `motion/reviews/film-{film}-yt.md`. 썸네일 `py motion/films/{film}/thumbs/make.py --lang <lang>`.
 7. 올리기(국제 채널, 비공개): `node motion/films/intl.mjs entry {film} v|h` → 스튜디오 `__osbUpload('en', { entry })` → `YT_AS=GLOBAL node motion/films/intl.mjs api {film} v|h <id>` → 오디오 트랙(세로·가로 각각): `motion/youtube/studio-audio.js` `__osbAudio([['es', 'out/{film}-es-narr.mp3'], ['pt-BR', 'out/{film}-pt-BR-narr.mp3']])` — 언어 페이지에 "오디오" 열이 없으면 채널 고급 기능이 꺼진 것(설정 → 채널 → 기능 사용 자격, 소유자 인증 — 도우미가 먼저 알려 줌). 자막은 `studio-caption.js`(할당량 없음), `intl.mjs api … --no-captions` → 기록 `uploaded.json` `global.films.{film}.h|v` = id·privacy·audio·captions.
-es·pt-BR 해설은 그 언어 원어민 검수(11단계 es-pt-fr-it-de 묶음)의 HIGH/MED가 정리된 뒤 3단계부터.
+해설은 영어만(2026-12-17 관리자 "영어만 나머지는 요청있을때" — intl.voice_langs = en). 다른 언어 해설은 관리자가 요청할 때만, 그 언어 원어민 검수의 HIGH/MED가 정리된 뒤 3단계부터.
 확인: `node motion/films/film.mjs check {film} intl`
 
 - Studio channel identity (2026-11-16): youtube.com/channel_switcher changes only YouTube, not Studio — Studio keeps its own identity and a

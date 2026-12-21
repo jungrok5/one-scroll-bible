@@ -28,9 +28,11 @@ self.addEventListener('fetch', (e) => {
   // /about/·/maps/ 의 data.json 은 배포마다 갱신되므로 cache-first 면 재방문자에게 옛 데이터(좌표 누락 등)가 남는다 → network-first 필수
   const isContent = req.mode === 'navigate' || url.pathname.startsWith('/i18n/') || url.pathname.startsWith('/about/') || url.pathname.startsWith('/maps/') || url.pathname.startsWith('/film/');
   if (isContent) {
+    // 페이지는 쿼리(?utm_·?fbclid·?lang)와 무관하게 같은 HTML → 주소마다 캐시가 쌓이지 않게 경로로만 저장(보안 리뷰 2026-12-13)
+    const key = req.mode === 'navigate' ? url.origin + url.pathname : req;
     e.respondWith(
-      fetch(req).then((res) => { if (res && res.ok) { const cp = res.clone(); caches.open(CACHE).then((c) => c.put(req, cp)); } return res; })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match('/')))
+      fetch(req).then((res) => { if (res && res.ok) { const cp = res.clone(); caches.open(CACHE).then((c) => c.put(key, cp)); } return res; })
+        .catch(() => caches.match(key).then((hit) => hit || caches.match('/')))
     );
     return;
   }

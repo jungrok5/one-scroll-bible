@@ -308,10 +308,39 @@ export async function build(W, H, Bt) {
     const std = kind === 'aquila' ? aquila() : kind === 'signum' ? signum() : vexillum(); A.add(std); bearers.push({ b, std, kind, row: +row }); }
   const colX = t => 34 - COLV * (t - T.c2);          // the head of the column (region-A local x), marching toward −x
   const rowX = row => 2.2 + row * ROWG;              // a row's place behind the head
+  // #261 (owner 2026-12-13, 4:31 "로마 군대가 너무 적음"): behind the 30 hand-posed ranks the column goes on — six more centuries
+  // (20 ranks of four each, a short gap between centuries, each led by its own signum) — so in the wide shot it is a long column
+  // reaching out of the frame, an army, not a patrol. They are the same legionary, posed once at NPH points of the stride and
+  // merged per material into instanced meshes; each frame every soldier takes the pose nearest its own step phase (they march in
+  // step, so this is the same pose the hand-posed ranks have at that moment). Out of the long-lens frame (it sees ranks 0–21).
+  const TAILR = 120, CENT = 20, CGAP = 3.2, NPH = 12;
+  const tailRowX = j => rowX(ROWS) + .6 + j * ROWG + Math.floor(j / CENT) * CGAP;
+  const tailEnd = tailRowX(TAILR);
+  const tailSets = [], tailSeed = [], tailSig = [];
+  { const tailTip = tipMat(); tailTip.emissiveIntensity = 2.4;
+    const proto = P.legionary({ h: 1.75, mat: red, skin: skinA, metal: iron, shieldM, wood: ash, tip: tailTip, crestM, bind: bindM });
+    const N = TAILR * FILES;
+    for (let k = 0; k < NPH; k++) {
+      const w = P.walk(proto, T.c2 - 3 + (k + .5) / NPH * STRIDE, T.c2 - 3, { T: STRIDE, L: STEP });
+      P.soldierPose(proto, { ...w, lean: -.04, head: [0, 0] }); proto.position.set(0, 0, 0); proto.rotation.set(0, 0, 0); proto.updateMatrixWorld(true);
+      const by = new Map(); proto.traverseVisible(o => { if (o.isMesh && !Array.isArray(o.material)) { if (!by.has(o.material)) by.set(o.material, []); by.get(o.material).push([o.geometry, o.matrixWorld.clone()]); } });
+      tailSets.push([...by].map(([m, list]) => { const im = new THREE.InstancedMesh(K.mergeGeometries(list), m, N); im.castShadow = im.receiveShadow = true; im.frustumCulled = false; im.count = 0; A.add(im); return im; })); }
+    const r = rng(2610); for (let j = 0; j < TAILR; j++) for (let f = 0; f < FILES; f++) tailSeed.push({ j, dz: (f - 1.5) * 1.05 + (r() - .5) * .1, dx: (r() - .5) * .12, ph: (r() - .5) * .03, sc: (1.7 + r() * .1) / 1.75 });
+    // a signum at the head of each century (the bearer is one of the instanced ranks' front-middle men, the standard stands over him)
+    for (let c = 0; c < TAILR / CENT; c++) { const std = signum(); A.add(std); tailSig.push({ std, j: c * CENT }); } }
+  const _tm = new THREE.Matrix4(), _tq = new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), Math.PI / 2), _tv = V(0, 0, 0), _ts = V(1, 1, 1);
+  function tailAt(t) {
+    const x0 = colX(t), cnt = new Array(NPH).fill(0);
+    for (const q of tailSeed) { const x = -6000 + x0 + tailRowX(q.j) + q.dx, z = ROADZ + q.dz, e = Math.max(0, t + q.ph - (T.c2 - 3)), ph = (e / STRIDE) % 1;
+      const k = Math.min(NPH - 1, Math.floor(ph * NPH)); _tv.set(x, hA(x, z), z); _ts.setScalar(q.sc); _tm.compose(_tv, _tq, _ts);
+      for (const im of tailSets[k]) im.setMatrixAt(cnt[k], _tm); cnt[k]++; }
+    tailSets.forEach((set, k) => { for (const im of set) { im.count = cnt[k]; im.instanceMatrix.needsUpdate = true; } });
+    const bob = .02 * Math.sin(6.2832 * ((Math.max(0, t - (T.c2 - 3)) / STRIDE) * 2));
+    for (const { std, j } of tailSig) { const x = -6000 + x0 + tailRowX(j) - .45; std.position.set(x, hA(x, ROADZ) + .03 + bob, ROADZ + .25); std.rotation.set(0, .35, 0); } }
   // dust kicked up by the feet: soft sprites born along the column at the feet, rising, spreading and drifting back, fading — each
   // particle's whole life a function of t (seeded), positions computed here every frame. Lit warm in the low sun.
-  const NDUST = 700, dustCol = { pos: new Float32Array(NDUST * 3), sz: new Float32Array(NDUST), al: new Float32Array(NDUST), seed: [] };
-  { const r = rng(4040); for (let i = 0; i < NDUST; i++) dustCol.seed.push({ off: -1.5 + r() * (rowX(ROWS) + 6), dz: (r() - .5) * 5.2, life: 2.6 + r() * 2.4, ph: r(), up: .2 + r() * .4, drift: .15 + r() * .35, wz: (r() - .5) * .5, s0: .3 + r() * .4, a: .035 + r() * .055 }); }
+  const NDUST = 2200, dustCol = { pos: new Float32Array(NDUST * 3), sz: new Float32Array(NDUST), al: new Float32Array(NDUST), seed: [] };
+  { const r = rng(4040); for (let i = 0; i < NDUST; i++) dustCol.seed.push({ off: i < 700 ? -1.5 + r() * (rowX(ROWS) + 6) : rowX(ROWS) + r() * (tailEnd - rowX(ROWS) + 6), dz: (r() - .5) * 5.2, life: 2.6 + r() * 2.4, ph: r(), up: .2 + r() * .4, drift: .15 + r() * .35, wz: (r() - .5) * .5, s0: .3 + r() * .4, a: .035 + r() * .055 }); }
   const dustColU = { uPx: { value: 1000 } };
   const dustPts = (() => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(dustCol.pos, 3)); g.setAttribute('aSz', new THREE.BufferAttribute(dustCol.sz, 1)); g.setAttribute('aA', new THREE.BufferAttribute(dustCol.al, 1));
     const m = new THREE.ShaderMaterial({ uniforms: dustColU, transparent: true, depthWrite: false,
@@ -323,7 +352,7 @@ export async function build(W, H, Bt) {
     const d = dustCol;
     d.seed.forEach((q, i) => { const L = q.life, tb = Math.floor((t + q.ph * L) / L) * L - q.ph * L, age = t - tb, k = age / L;
       const bx = colX(tb) + q.off, x = -6000 + bx + q.drift * age, z = ROADZ + q.dz + q.wz * age, y = hA(x, ROADZ) + .05 + q.up * (1 - Math.exp(-age * .8)) * 1.6;
-      const inCol = bx > colX(tb) - 1.2 && bx < colX(tb) + rowX(ROWS) + 1;   // only where feet are (plus the trail behind)
+      const inCol = bx > colX(tb) - 1.2 && bx < colX(tb) + tailEnd + 1;   // only where feet are (plus the trail behind)
       d.pos[i * 3] = x; d.pos[i * 3 + 1] = y; d.pos[i * 3 + 2] = z; d.sz[i] = q.s0 + 1.5 * k;
       d.al[i] = (inCol ? 1 : .5) * q.a * ss(0, .25, k) * (1 - ss(.45, 1, k)); });
     const g = dustPts.geometry; g.attributes.position.needsUpdate = true; g.attributes.aSz.needsUpdate = true; g.attributes.aA.needsUpdate = true;
@@ -348,7 +377,7 @@ export async function build(W, H, Bt) {
           p.setZ(i, (.05 * Math.sin(px * 7 - t * 2.6 + py * 3) + .03 * Math.sin(px * 13 + t * 3.7)) * (.3 + dn)); p.setX(i, px + .02 * dn * Math.sin(t * 1.3 + x * .1)); }
         p.needsUpdate = true; std.userData.cloth.geometry.computeVertexNormals();
         std.userData.fringe.position.z = .015 + .04 * Math.sin(-t * 2.6 + 1.2); } }
-    dustAt(t);
+    tailAt(t); dustAt(t);
   }
 
   // ---------------------------------------------------------------- S1: the crowd on the crest (region A), from behind

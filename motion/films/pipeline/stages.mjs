@@ -25,6 +25,7 @@ export function ctx(film) {
 // publish_plan.title and every youtube.json title.
 export function thumbTitleWhy(c) {
   const pp = c.review?.publish_plan, th = pp?.thumbs; if (!th) return [];
+  if (/관리자/.test(pp.thumb_title_overlap_ok || '')) return [];   // the owner chose the title's question on the thumbnail (「kingdom」 #302)
   const toks = s => (String(s).match(/[가-힣A-Za-z0-9]+/g) || []).map(w => w.replace(/(에서|으로|까지|부터|의|은|는|이|가|을|를|도|에|로|과|와|만)$/, '')).filter(w => w.length >= 2);
   const y = J(join(c.d, 'youtube.json')) || {}, yi = Array.isArray(y) ? y : (y.videos || Object.values(y).filter(v => v && typeof v === 'object'));
   const titles = [...new Set([pp.title, ...yi.map(v => v.title)].filter(Boolean))], why = [];
@@ -33,9 +34,67 @@ export function thumbTitleWhy(c) {
       const shared = [...new Set(toks(lines.join(' ')))].filter(w => !topic.has(w) && tt.has(w));
       if (shared.length >= 2) why.push(`썸네일 ${k}와 제목 「${T}」이 같은 말(${shared.join('·')}) — 썸네일은 장면, 제목은 약속을 맡긴다(#243)`); } }
   return why; }
+// one thumbnail or an A/B test is the owner's call, made BEFORE upload (「kingdom」 2026-12-15: an A/B test ran, the owner then wanted one
+// picture — and a video that has had a test refuses a plain thumbnail change, so it cost deleting the test and a Studio workaround).
+// publish_plan.ab = '없음 …' (one picture: thumbs has exactly one key) or 'A/B …' (2–3 keys); thumb_said = the owner's words.
+export function thumbPlanWhy(c) {
+  const pp = c.review?.publish_plan; if (!pp?.thumbs) return [];
+  if (!pp.ab && c.up?.h) return [];   // films uploaded before this rule (「그리스도」 and earlier) are not re-judged
+  const n = Object.keys(pp.thumbs).length, why = [];
+  if (!pp.ab) why.push("publish_plan.ab 없음 — 썸네일 하나('없음 …')로 갈지 A/B('A/B …')로 갈지 올리기 전에 관리자에게 묻고 적는다(rule thumb-one-or-ab)");
+  else if (/^없음/.test(pp.ab) && n !== 1) why.push(`publish_plan.ab가 '없음'인데 thumbs가 ${n}개 — 하나만 남긴다`);
+  else if (/^A\/B/.test(pp.ab) && n < 2) why.push('publish_plan.ab가 A/B인데 thumbs가 1개');
+  if (!/관리자/.test(pp.thumb_said || '')) why.push('publish_plan.thumb_said 없음 — 고른 썸네일에 대한 관리자 말을 적는다');
+  why.push(...portraitLongWhy(c));
+  return why; }
+// a portrait cut over 3 min is a long video, not a Short: whether it goes up at all is the maintainer's call, asked before upload
+// (2026-12-15 「kingdom」: the 20-min portrait went public by default with the landscape thumbnail — 관리자 "세로판도 올리기로 했나? … 세로는
+// 비공개로 바꿔"; rule portrait-long-ask). publish_plan.portrait_long = '올림 — 관리자 …' | '안 올림 — 관리자 …' | '비공개 — 관리자 …'
+// The long format had already decided it (targets.json formats.long, 관리자 2026-11-17 D3: "긴 세로판은 올리지 않고 장면마다 30–60초 쇼츠") —
+// but only as text, while the publish gate demanded a v id. So: format long → no long portrait unless portrait_long says '올림 — 관리자 …'.
+export const isPortraitLong = c => FMT(c).main === 'h' || (J(join(c.d, 'script.json'))?.dur || 0) > 185;
+export const skipV = c => { if (!isPortraitLong(c)) return false; const pl = c.review?.publish_plan?.portrait_long || '';
+  return /^(안 올림|비공개)/.test(pl) || (!/^올림/.test(pl) && FMT(c).main === 'h'); };
+// The final cut is the maintainer's to confirm, file by file, before anything of the film goes public or gets a public time
+// (관리자 2026-12-15 「kingdom」 #309 "이번에 내가 최종본을 컨펌도 안했는데 올렸어. 절대 그런 일 없게 해" — "오늘 끝나는 대로 공개해야지"
+// was read as a publish OK; rule final-cut-confirm). film.mjs approve <film> final stores the upload copies' size·time; any change
+// after that (a re-render, a new 1440 copy) voids it. Films public before this rule are listed in targets.json final_grandfathered.
+export const finalKeys = c => skipV(c) ? ['h'] : ['h', 'v'];
+export const finalPrint = c => Object.fromEntries(finalKeys(c).map(k => { const f = join(ROOT, 'motion/out', `${c.film}-${k}-1440.mp4`);
+  return [k, existsSync(f) ? `${statSync(f).size}:${Math.round(statSync(f).mtimeMs)}` : null]; }));
+export function finalWhy(c, o = {}) {
+  if ((T.final_grandfathered || []).includes(c.film)) return [];
+  const why = [], p = finalPrint(c);
+  for (const [k, v] of Object.entries(p)) if (!v) why.push(`${k}: 올릴 파일 motion/out/${c.film}-${k}-1440.mp4 없음 — node motion/films/upload-copy.mjs ${c.film} ${k}`);
+  const stale = finalKeys(c).filter(k => mt(join(ROOT, 'motion/out', `${c.film}-${k}-narr.mp4`)) > mt(join(ROOT, 'motion/out', `${c.film}-${k}-1440.mp4`)));
+  if (stale.length) why.push(`1440 사본이 영상보다 오래됨(${stale.join('·')}) — node motion/films/upload-copy.mjs ${c.film} ${stale.join(' ')}`);
+  const ap = (c.review.pipeline?.approvals || {}).final;
+  if (!ap) { if (o.need !== false) why.push(`최종본 컨펌 없음 — 관리자에게 올릴 파일 그대로(${finalKeys(c).map(k => `${c.film}-${k}-1440.mp4`).join(' · ')}) 보여주고, 끝까지 보고 "이걸로 올려"라고 하면 film.mjs approve ${c.film} final "관리자: …". 조건부 말("끝나는 대로", "되면")은 컨펌이 아니다`); }
+  else for (const k of finalKeys(c)) if ((ap.files || {})[k] !== p[k]) why.push(`${k}: 최종본 컨펌(${ap.at.slice(0, 10)}) 뒤에 올릴 파일이 바뀌었다 — 바뀐 것을 보여주고 다시 컨펌받는다`);
+  return why; }
+// the guard the upload tools call before anything becomes public or scheduled (yt-api privacy public · film-schedule · upload --at)
+export function finalGuard(videoId) {
+  const U = J(join(ROOT, 'motion/youtube/uploaded.json')) || {};
+  for (const [film, r] of Object.entries(U)) { if (!r || typeof r !== 'object' || !existsSync(join(FILMS, film, 'review.json'))) continue;
+    const ids = [r.h?.id, r.v?.id, ...Object.values(r.clips || {}).map(x => x?.id), ...Object.values(r.review || {}).map(x => x?.id)].filter(Boolean);
+    if (!ids.includes(videoId)) continue;
+    const c = ctx(film); if (r.v?.id === videoId && skipV(c)) return `「${film}」 ${videoId}: 세로 긴 영상은 공개·예약 안 함 — publish_plan.portrait_long "${c.review?.publish_plan?.portrait_long || '(형식 long: 긴 세로판 안 올림)'}" (rule portrait-long-ask)`;
+    const why = finalWhy(c); return why.length ? `「${film}」 ${videoId}: 공개·예약 안 함 — ${why.join(' / ')}` : null; }
+  return null; }
+// by film name (film-schedule names the film; a fresh upload is not in uploaded.json yet, so finalGuard(id) cannot see it)
+export function finalFilmGuard(film, key = '') {
+  if (!existsSync(join(FILMS, film, 'review.json'))) return null; const c = ctx(film);
+  if (key === 'v' && skipV(c)) return `「${film}」 v: 세로 긴 영상은 공개·예약 안 함 (rule portrait-long-ask)`;
+  const why = finalWhy(c); return why.length ? `「${film}」: 공개·예약 안 함 — ${why.join(' / ')}` : null; }
+export function portraitLongWhy(c) { const pp = c.review?.publish_plan || {};
+  if (!isPortraitLong(c) || (!pp.ab && c.up?.h)) return [];
+  if (!pp.portrait_long && FMT(c).main === 'h') return [];   // the long format already says: no long portrait (only scene Shorts)
+  if (!/^(올림|안 올림|비공개)/.test(pp.portrait_long || '')) return ["publish_plan.portrait_long 없음 — 세로판이 3분을 넘는 긴 영상이다. 올릴지('올림 …')/안 올릴지('안 올림 …')/비공개('비공개 …') 관리자에게 묻고 적는다. 올리면 썸네일은 가로판 것(9:16 표지 없음)이라고 함께 말한다(rule portrait-long-ask)"];
+  return /관리자/.test(pp.portrait_long) ? [] : ['publish_plan.portrait_long에 관리자 말이 없다']; }
 // the picture's code as one fingerprint (comments and whitespace dropped, so a comment edit does not demand a re-render);
 // film.mjs run <film> picture writes it next to the render: motion/out/<film>-v-narr.mp4.src.json
 import { createHash } from 'node:crypto';
+import { shortsOf } from '../lib-shorts.mjs';
 export function srcHash(c, o = {}) { const h = createHash('sha256');
   for (const f of c.src().sort()) h.update(f.split(/[\\/]/).pop() + '\n' + readFileSync(f, 'utf8').replace(/const QA_(PLANNED|HOLD) = \[[\s\S]*?\];/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`\\])\/\/[^\n]*/g, '$1').replace(/\s+/g, ' '));
   for (const f of ['script.json']) if (existsSync(join(c.d, f))) h.update(readFileSync(join(c.d, f), 'utf8'));
@@ -182,7 +241,7 @@ const G = {
     if (!M) return fail(`장면표 시트 없음 — py motion/films/shots-sheet.py ${c.film}`);
     if (stamp && M.render !== stamp.hash) why.push('장면표 시트가 지금 렌더가 아니다 — shots-sheet.py 다시');
     if (!sc || sc.render !== M.render) why.push(`시트를 보고 review.json shots_check = { render: "${M.render}", at, misses: [{id, what}] }를 적는다(그림이 screen 문장과 다른 줄)`);
-    else if ((sc.misses || []).length) why.push('장면표와 다른 화면: ' + sc.misses.map(m => `${m.id} ${m.what}`).join(' / '));
+    else { const open = (sc.misses || []).filter(m => !m.status || m.status === 'open'); if (open.length) why.push('장면표와 다른 화면: ' + open.map(m => `${m.id} ${m.what}`).join(' / ')); }   // status kept/fixed = 관리자가 보고 둠/고침 (anomaly와 같은 방식)
     return why.length ? { ok: false, why } : pass(); },
   // eyes on every 0.5 s of the render (관리자 2026-11-10 "만든 영상을 확인해서 이상유무 판단하는 스텝" → "ㅇㅇ"): frame-sheets.py → tasks/anomaly.md → review.json anomaly_check
   anomaly: c => { const why = [], stamp = J(join(OUT, `${c.film}-v-narr.mp4.src.json`)), M = J(join(OUT, 'frames', c.film, 'manifest.json')), ac = c.review.anomaly_check;
@@ -208,6 +267,7 @@ const G = {
     for (let i = 1; i < L.length; i++) if (L[i].look === L[i - 1].look && !L[i].same_reason) why.push(`${L[i - 1].scene} → ${L[i].scene}: 같은 화풍이 이어진다(same_reason 없음)`);
     // rule direction-per-scene (관리자 2026-11-18): films made with a format (from 「kingdom」 on) name a film reference, a camera line and the hand-off per scene
     if (c.review.format) for (const l of L) { const miss = ['film_ref', 'camera', 'out'].filter(k => !l[k]); if (miss.length) why.push(`${l.scene}: 연출 ${miss.join('·')} 없음(rule direction-per-scene)`); }
+    why.push(...shotGrammar(c, L));
     return why.length ? { ok: false, why } : pass(); },
   reviews: c => { const f = join(ROOT, 'motion/reviews', `film-${c.film}-script.md`); if (!existsSync(f)) return fail(`motion/reviews/film-${c.film}-script.md 없음`);
     const t = readFileSync(f, 'utf8'), why = []; if (!/관점 검수/.test(t)) why.push('리뷰 기록에 관점 검수가 없다'); if (!/성경 잘 모르는/.test(t)) why.push('리뷰 기록에 1번 대상(성경 잘 모르는 크리스천) 리뷰가 없다');
@@ -278,12 +338,22 @@ const G = {
   // loop Shorts cut from the film (clips.mjs; insight shorts-loop): enough of them, each ~40 s, starting on a word, with the reason it loops
   clips: c => { const K = T.clips, L = c.review.clips || [], why = [];
     if (L.length < K.min) why.push(`review.json clips ${L.length}개 < ${K.min} — 끝이 처음으로 이어지는 짧은 쇼츠(clips.mjs)`);
+    // every Short the owner decided, at the times of the CURRENT script (lib-shorts.mjs; 2026-12-15 「kingdom」: this stage passed with the 3
+    // loop candidates while the owner had decided 15 scene + 3 loop Shorts — #162 — written only in sound/plan-shorts-music.json)
+    { let SH = null; try { SH = shortsOf(c.film); } catch (e) { why.push('쇼츠 목록을 못 읽음: ' + e.message); }
+      if (SH) { const have = new Set(L.map(x => x.id)), miss = SH.list.filter(x => !have.has(x.id)).map(x => x.id);
+        if (miss.length) why.push(`정한 쇼츠 ${SH.list.length}편 중 ${miss.length}편이 clips에 없다(${SH.src}): ${miss.join(' ')} — node motion/films/clips.mjs ${c.film}`);
+        for (const x of SH.list) { const y = L.find(o => o.id === x.id); if (x.missing) why.push(`${x.id}: ${x.missing}`);
+          else if (y && (Math.abs(y.from - x.from) > .2 || Math.abs(y.to - x.to) > .2)) why.push(`clip ${x.id}: ${y.from}–${y.to}s는 지금 원고로 ${x.from}–${x.to}s — 시각이 움직였다, clips.mjs 다시`); } } }
     const R = J(join(OUT, `${c.film}-clips.json`)) || [], vid = join(OUT, `${c.film}-v-narr.mp4`);
     for (const x of L) { const r = R.find(o => o.id === x.id), f = join(OUT, `${c.film}-clip-${x.id}.mp4`);
       if (!r || !existsSync(f)) { why.push(`clip ${x.id}: 아직 안 만듦 — node motion/films/clips.mjs ${c.film}`); continue; }
       if (mt(f) < mt(vid)) why.push(`clip ${x.id}: 본편 렌더보다 오래됨 — clips.mjs 다시`);
-      if (r.len < K.len_min || r.len > K.len_max) why.push(`clip ${x.id}: ${r.len}s — ${K.len_min}–${K.len_max}초(목표 ${K.len_goal})`);
-      if (r.first == null || r.first > K.first_spoken_max) why.push(`clip ${x.id}: 첫 해설이 ${r.first}초 — ${K.first_spoken_max}초 안에`);
+      if (r.len < K.len_min || r.len > (x.max_s || K.len_max) + .5) why.push(`clip ${x.id}: ${r.len}s — ${K.len_min}–${x.max_s || K.len_max}초(목표 ${K.len_goal}${x.max_s ? ', 관리자가 늘림' : ''})`);
+      // the first second must say something: a spoken word, or a chapter title on screen with the voice right after (2026-12-15 S06 opens
+      // on 「예수님이 꿈꾸신 나라」 so that its music starts clean)
+      const FT = K.first_after_title_max || 3.5, titled = ['title', 'label'].includes(r.first_kind) && r.first_text <= K.first_spoken_max && r.first != null && r.first <= FT;
+      if (!titled && (r.first == null || r.first > K.first_spoken_max)) why.push(`clip ${x.id}: 첫 해설이 ${r.first}초 — ${K.first_spoken_max}초 안에(장 제목으로 열면 제목 ${K.first_spoken_max}초·해설 ${FT}초 안)`);
       if (!x.why) why.push(`clip ${x.id}: why(끝이 어떻게 처음으로 이어지는지) 없음`); if (!x.title) why.push(`clip ${x.id}: title 없음`);
       // every Short gets a hook cover (rule shorts-cover-hook, 관리자 2026-11-17)
       if (!existsSync(join(ROOT, 'motion/youtube/thumbs/shorts', `clips-${c.film}`, 'out', `${x.id}.jpg`))) why.push(`clip ${x.id}: 훅 표지 없음 — motion/youtube/thumbs/shorts/clips-${c.film}/hooks.json + src/${x.id}.jpg → py motion/youtube/thumbs/shorts/make.py clips-${c.film}`); }
@@ -352,8 +422,14 @@ const G = {
     if (existsSync(wf)) {
       const usesSync = /Film\.(hlk|timed)\(/.test(c.html || (existsSync(join(c.d, 'film.html')) ? readFileSync(join(c.d, 'film.html'), 'utf8') : ''));
       if (usesSync && !existsSync(sf)) why.push(`sound/sync-ko.json 없음 — node motion/films/word-sync.mjs ${c.film}`);
-      else if (existsSync(sf) && [wf, join(c.d, 'script.json')].some(f => mt(f) > mt(sf))) why.push(`단어 시각·원고가 바뀐 뒤 word-sync.mjs ${c.film}를 다시 돌리지 않았다`);
-      if (existsSync(sf) && existsSync(join(sd, 'actions.json')) && mt(sf) > mt(join(sd, 'actions.json'))) why.push(`sync-ko.json이 바뀐 뒤 그림을 다시 재지 않았다 — actions.mjs ${c.film}`);
+      // content, not file times (2026-12-16): sync-ko.src.json = hash of the words + script word-sync read; actions.json.sync = hash of
+      // the sync it measured. Older films without the stamps fall back to file times.
+      const H16 = f => createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 16), stamp = J(join(sd, 'sync-ko.src.json'));
+      const srcNow = existsSync(wf) && existsSync(join(c.d, 'script.json')) ? createHash('sha256').update(readFileSync(wf) + '\0' + readFileSync(join(c.d, 'script.json'))).digest('hex').slice(0, 16) : null;
+      if (usesSync && !existsSync(sf)) { /* reported above */ }
+      else if (existsSync(sf) && (stamp ? stamp.src !== srcNow : [wf, join(c.d, 'script.json')].some(f => mt(f) > mt(sf)))) why.push(`단어 시각·원고가 바뀐 뒤 word-sync.mjs ${c.film}를 다시 돌리지 않았다`);
+      const aj = J(join(sd, 'actions.json'));
+      if (existsSync(sf) && aj && (aj.sync ? aj.sync !== H16(sf) : mt(sf) > mt(join(sd, 'actions.json')))) why.push(`sync-ko.json이 바뀐 뒤 그림을 다시 재지 않았다 — actions.mjs ${c.film}`);
       const w = node([join(FILMS, 'word-sync.mjs'), c.film, 'ko', '--json']), arr = JSON.parse((w.stdout || '[]').trim() || '[]');
       // films already public before #184 are measured but not blocked (targets.json word_sync_published)
       if (!(T.sound.word_sync_published || []).includes(c.film)) for (const o of arr) { if (o.note) { if (o.hl) why.push(`${o.id} 「${o.hl}」 ${o.note}`); continue; }
@@ -372,7 +448,7 @@ const G = {
     // title/thumbnail from evidence (관리자 2026-11-10 "데이터는 없어? 공정에도 반영해") — same-topic market + our own CTR/A/B
     if (!existsSync(join(c.d, 'research', 'titles.json'))) why.push(`research/titles.json 없음 — node motion/youtube/title-research.mjs "<주제 검색어>" … --json motion/films/${c.film}/research/titles.json`);
     if (!/근거/.test(t)) why.push("upload.md에 제목·썸네일 '근거' 줄이 없다(같은 주제 시장 · 우리 CTR/A/B 중 무엇을 보고 골랐나)");
-    why.push(...thumbTitleWhy(c));
+    why.push(...thumbTitleWhy(c), ...thumbPlanWhy(c));
     const y = J(join(c.d, 'youtube.json')) || {}, items = Array.isArray(y) ? y : (y.videos || Object.values(y).filter(v => v && typeof v === 'object'));
     for (const v of items) { if (v.title && v.title.length > T.upload.title_max) why.push(`제목 ${v.title.length}자 > ${T.upload.title_max}`);
       const first = (v.description || '').split('\n')[0]; if (first && first.length > T.upload.first_line_max) why.push(`설명 첫 줄 ${first.length}자 > ${T.upload.first_line_max}(단톡방 미리보기)`);
@@ -381,18 +457,33 @@ const G = {
     // the international text too (2026-11-16 「그리스도」 — a 7-second chapter at 0:44 in both, which drops YouTube's whole chapter list)
     const yi = J(join(c.d, 'youtube-intl.json')); if (yi) for (const [L, t] of Object.entries(yi.text || {})) why.push(...chapterWhy((t.chapters || []).join('\n'), `국제판 ${L}`));
     return why.length ? { ok: false, why } : pass(); },
-  publish: c => { const u = c.up; if (!u?.h?.id || !u?.v?.id) return fail('uploaded.json에 가로·세로 id 없음');
-    const why = []; for (const k of ['h', 'v']) { const at = u[k].publish_at; if (!at) { why.push(`${k}: publish_at 없음`); continue; }
+  final: c => { const why = finalWhy(c, { need: false }); return why.length ? { ok: false, why } : pass(); },
+  publish: c => { const u = c.up;
+    // the 1440p upload copy must be newer than the film it copies (2026-12-15 「kingdom」: the copies were from before the #297 fix — rule upload-1440)
+    // and the maintainer confirmed exactly these files as the final cut (rule final-cut-confirm — stage 6.5 final)
+    const why = [...portraitLongWhy(c), ...finalWhy(c)], hv = skipV(c) ? ['h'] : ['h', 'v'];
+    if (hv.some(k => !u?.[k]?.id)) return fail(`uploaded.json에 ${hv.length > 1 ? '가로·세로' : '가로'} id 없음`);
+    for (const k of hv) { const at = u[k].publish_at; if (!at) { why.push(`${k}: publish_at 없음`); continue; }
       const kst = new Date(Date.parse(at) + 9 * 3600e3); if (T.upload.no_sunday_kst && kst.getUTCDay() === 0) why.push(`${k}: 공개가 주일(KST)`); }
     return why.length ? { ok: false, why } : pass(); },
-  social: c => c.up?.instagram && c.up?.threads ? pass() : fail('uploaded.json에 instagram·threads 기록 없음'),
-  after: c => { const u = c.up || {}, why = []; if (!u.h?.pinned_comment || !u.v?.pinned_comment) why.push('고정 댓글 id 없음');
-    if (!/end screen|최종 화면/i.test(JSON.stringify(u.h || {}))) why.push('가로판 최종 화면 기록 없음'); if (!/related/i.test(JSON.stringify(u.v || {}))) why.push('쇼츠 관련 동영상 기록 없음');
+  // a long film is far over the Reels/Threads limits: its scene Shorts go there instead (rule clips-social; 2026-12-15 「kingdom」 audit)
+  social: c => { if (FMT(c).main !== 'h') return c.up?.instagram && c.up?.threads ? pass() : fail('uploaded.json에 instagram·threads 기록 없음');
+    const cl = Object.entries(c.up?.clips || {}).filter(([, x]) => x?.id); if (!cl.length) return fail('형식 long: 장면 쇼츠가 아직 없다 — 쇼츠를 올린 날 인스타·스레드에도(uploaded.json clips.<id>.instagram·threads)');
+    const miss = cl.filter(([, x]) => !(x.instagram && x.threads)).map(([k]) => k); return miss.length ? fail(`형식 long: 인스타·스레드 기록 없는 장면 쇼츠 ${miss.length}개: ${miss.slice(0, 6).join(' ')}`) : pass(); },
+  after: c => { const u = c.up || {}, why = []; if (!u.h?.pinned_comment || (!skipV(c) && !u.v?.pinned_comment)) why.push('고정 댓글 id 없음');
+    if (!/end.?screen|최종 화면/i.test(JSON.stringify(u.h || {}))) why.push('가로판 최종 화면 기록 없음'); if (!isPortraitLong(c) && !skipV(c) && !/related/i.test(JSON.stringify(u.v || {}))) why.push('쇼츠 관련 동영상 기록 없음');   // a portrait cut over 3 min is a long video (「kingdom」 20 min), no related video
     // automatic captions off on every video of the film, twice — YouTube grows a new automatic track after publishing
     // (2026-11-16 「그리스도」: removed at upload, back on the landscape cut the same afternoon; rule asr-off-all)
     { const ids = [u.h?.id, u.v?.id, ...Object.values(u.clips || {}).map(x => x?.id)].filter(Boolean), A = u.asr_off || {};
       const miss = ids.filter(id => !(A.ids || []).includes(id)); if (miss.length) why.push(`자동 자막 안 지운 영상: ${miss.join(' ')} — yt-api.mjs asr-off ${miss.join(' ')} → uploaded.json ${c.film}.asr_off { ids, at, again }`);
       else if (!A.again) why.push(`자동 자막 두 번째 확인이 없다 — 공개 다음 날 yt-api.mjs asr-off ${ids.join(' ')} 다시, uploaded.json ${c.film}.asr_off.again = 날짜`); }
+    // the film's family points at itself: film ↔ Shorts ↔ theme song ↔ 14-min (관리자 2026-12-15 「kingdom」 "주제곡 링크도 잘 걸어줘 …
+    // 전략적으로 촘촘히"; rule film-song-crosslinks). Shorts still waiting on their daily slot are listed but do not block.
+    { const f = join(ROOT, 'motion/out', `${c.film}-crosslinks.json`), X = J(f);
+      if (!X) why.push(`링크 점검 없음 — node motion/youtube/crosslinks.mjs ${c.film} --check`);
+      else { if (Math.max(mt(join(ROOT, 'motion/youtube/uploaded.json')), mt(join(ROOT, 'motion/youtube/crosslinks.mjs'))) > Date.parse(X.at) + 6e4) why.push(`링크 점검이 uploaded.json·crosslinks.mjs보다 오래됨 — node motion/youtube/crosslinks.mjs ${c.film} --check 다시`);
+        const bad = X.rows.filter(r => r.st === '✗' || (r.st === '…' && !/^clip:/.test(r.from)) || r.st === '?');
+        for (const r of bad) why.push(`링크 ${r.st} ${r.fromLabel} ${r.where} → ${r.toLabel}${r.wait ? ' (' + r.wait + ')' : ''}`); } }
     return why.length ? { ok: false, why } : pass(); },
   // every new look of this film is packaged as a motion-skills canvas-film kit (관리자 2026-11-04: "화풍 추가되면 재사용할 수 있게 캔버스필름에 추가")
   kits: c => { const L = (c.review.looks || []).filter(x => x.style_new), why = [];
@@ -408,31 +499,54 @@ const G = {
     // the state of the translation work lives in the repo, not in a chat (관리자 2026-11-15 "대화에만 남아있지 않게", rules progress-in-repo)
     if (existsSync(join(c.d, 'i18n')) && !c.review.intl_progress) why.push('review.json intl_progress { done, running, owner, next } 없음 — 번역·검수 진행 상태를 적는다(progress-in-repo)');
     for (const [g, codes] of Object.entries(T.captions.groups || {})) if (codes.some(l => existsSync(join(c.d, 'i18n', l + '.json'))) && !existsSync(join(ROOT, 'motion/reviews', `film-${c.film}-captions-${g}.md`))) why.push(`원어민 검수 ${g} 없음 — pipeline/briefs/review-captions.md`);
-    const g = intlRec(c); if (g) for (const k of ['h', 'v']) { const hv = new Set(g[k]?.captions || []), m = T.captions.langs.filter(l => l !== 'ko' && !hv.has(l)); if (m.length) why.push(`국제판 ${k} 자막 없는 언어 ${m.length}개: ${m.join(' ')}`); }
+    const g = intlRec(c); if (g) for (const k of skipV(c) ? ['h'] : ['h', 'v']) { const hv = new Set(g[k]?.captions || []), m = T.captions.langs.filter(l => l !== 'ko' && !hv.has(l)); if (m.length) why.push(`국제판 ${k} 자막 없는 언어 ${m.length}개: ${m.join(' ')}`); }
     return why.length ? { ok: false, why } : pass(); },
   // 10. the English-text master on the international channel with the voice tracks (README 4절 순서와 도구 1–7)
   intl: c => { const why = [], sd = join(c.d, 'sound');
     for (const l of T.intl.voice_langs) { if (!existsSync(join(sd, `place-${l}.json`))) why.push(`${l}: sound/place-${l}.json 없음 — voice-lines → ElevenLabs → fetch-takes → fit-voice`);
       if (l !== 'en' && !existsSync(join(OUT, `${c.film}-${l}-narr.mp3`))) why.push(`${l}: 오디오 트랙 motion/out/${c.film}-${l}-narr.mp3 없음 — sound.mjs ${c.film} v --lang ${l}`); }
-    for (const o of ['v', 'h']) if (!existsSync(join(OUT, `${c.film}-en-${o}-narr.mp4`))) why.push(`영어판 ${o} motion/out/${c.film}-en-${o}-narr.mp4 없음 — render.mjs ${o} --lang en → sound.mjs --lang en`);
+    const hv = skipV(c) ? ['h'] : ['h', 'v'];   // a long portrait cut the maintainer kept off the Korean channel is not made for the international one either
+    for (const o of hv) if (!existsSync(join(OUT, `${c.film}-en-${o}-narr.mp4`))) why.push(`영어판 ${o} motion/out/${c.film}-en-${o}-narr.mp4 없음 — render.mjs ${o} --lang en → sound.mjs --lang en`);
     if (!existsSync(join(c.d, 'youtube-intl.json'))) why.push('youtube-intl.json(언어별 제목·설명) 없음');
     if (!existsSync(join(ROOT, 'motion/reviews', `film-${c.film}-yt.md`))) why.push(`motion/reviews/film-${c.film}-yt.md(제목·설명 원어민 검수) 없음`);
-    const g = intlRec(c); if (!g?.h?.id || !g?.v?.id) why.push(`uploaded.json global.films.${c.film} h·v id 없음 — intl.mjs entry → 스튜디오 → intl.mjs api`);
+    const g = intlRec(c); if (hv.some(k => !g?.[k]?.id)) why.push(`uploaded.json global.films.${c.film} ${hv.join('·')} id 없음 — intl.mjs entry → 스튜디오 → intl.mjs api`);
     // audio_deferred { at, by: the maintainer's words, until }: the channel has no multi-language audio access yet (it is given to *some*
     // channels with Advanced features — YouTube help 13338784), so the cut goes public with captions and the tracks follow (2026-11-16)
-    else if (!g.audio_deferred?.by) for (const k of ['h', 'v']) { const a = new Set(g[k].audio || []), m = T.intl.voice_langs.filter(l => l !== 'en' && !a.has(l)); if (m.length) why.push(`국제판 ${k} 오디오 트랙 없음: ${m.join(' ')} (스튜디오 언어 탭 — 채널에 오디오 접근이 없으면 관리자 말로 global.films.${c.film}.audio_deferred)`); }
+    else if (!g.audio_deferred?.by) for (const k of hv) { const a = new Set(g[k].audio || []), m = T.intl.voice_langs.filter(l => l !== 'en' && !a.has(l)); if (m.length) why.push(`국제판 ${k} 오디오 트랙 없음: ${m.join(' ')} (스튜디오 언어 탭 — 채널에 오디오 접근이 없으면 관리자 말로 global.films.${c.film}.audio_deferred)`); }
     return why.length ? { ok: false, why } : pass(); },
   // 12. the international cut public (maintainer OK) with its related video / end screen
   intlpub: c => { const g = intlRec(c), why = []; if (!g?.h?.id) return fail('국제판이 아직 없다');
-    for (const k of ['h', 'v']) if (g[k]?.privacy !== 'public') why.push(`국제판 ${k} privacy ${g[k]?.privacy} — 관리자 OK 뒤 yt-api privacy public`);
-    if (!g.related_video) why.push('국제판 쇼츠 관련 동영상 기록 없음'); if (!/end screen|최종 화면/i.test(JSON.stringify(g))) why.push('국제판 가로 최종 화면 기록 없음');
+    for (const k of skipV(c) ? ['h'] : ['h', 'v']) if (g[k]?.privacy !== 'public') why.push(`국제판 ${k} privacy ${g[k]?.privacy} — 관리자 OK 뒤 yt-api privacy public`);
+    if (!g.related_video && !skipV(c)) why.push('국제판 쇼츠 관련 동영상 기록 없음'); if (!/end.?screen|최종 화면/i.test(JSON.stringify(g))) why.push('국제판 가로 최종 화면 기록 없음');
     return why.length ? { ok: false, why } : pass(); },
   // 13. the site /film page (README 6절): publish.py → film/<slug>/ + films.json line
   site: c => { const F = J(join(ROOT, 'film/films.json')) || [], slug = c.review.site_slug, why = [];
     if (!slug) return fail(`review.json site_slug(사이트 주소 /film/<slug>/) 없음`);
-    if (!F.some(x => x.id === slug)) why.push(`film/films.json에 ${slug} 줄 없음`); if (!existsSync(join(ROOT, 'film', slug, 'index.html'))) why.push(`film/${slug}/index.html 없음 — py motion/films/publish.py ${c.film} ${slug}`);
+    if (!F.some(x => x.id === slug)) why.push(`film/films.json에 ${slug} 줄 없음`); if (!existsSync(join(ROOT, 'film', slug, 'index.html'))) why.push(`film/${slug}/index.html 없음 — node motion/films/site-yt.mjs ${c.film}`);
+    // nothing of this film left uncommitted (「kingdom」 2026-12-18: 원고 8회차·효과음 4개·썸네일 후보가 지난 세션부터 커밋 밖에 있었다); gitignored files don't count
+    try { const left = execFileSync('git', ['status', '--porcelain', '--', `motion/films/${c.film}`, `film/${slug}`], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
+      if (left.length) why.push(`커밋 안 된 파일 ${left.length}개 — 기록이면 커밋, 임시면 지운다: ${left.slice(0, 6).map(l => l.slice(3)).join(', ')}${left.length > 6 ? ' …' : ''}`); } catch {}
     return why.length ? { ok: false, why } : pass(); },
 };
+
+// rule shot-grammar (관리자 2026-12-18 "단조롭게 하지 말고 … 영화적 연출 카메라 구도" → "응 그래"): looks[].grammar = the shots planned per scene —
+// size · angle · viewer (where the audience stands) · device (foreground, frame, …) · beat · why; mixed across the film (briefs/shot-grammar.md)
+function shotGrammar(c, L) { const G = T.shot_grammar; if (!G || (G.exempt || []).includes(c.film)) return [];
+  const why = [], all = [];
+  for (const l of L) { const g = l.grammar; if (!Array.isArray(g) || !g.length) { why.push(`${l.scene}: 숏 계획(grammar) 없음 — briefs/shot-grammar.md`); continue; }
+    g.forEach((s, i) => { const at = `${l.scene} 숏 ${i + 1}`, bad = [];
+      if (!G.sizes.includes(s.size)) bad.push('size'); if (!G.angles.includes(s.angle)) bad.push('angle'); if (!G.devices.includes(s.device || 'none')) bad.push('device');
+      if (!s.viewer) bad.push('viewer(관객 자리)'); if (!s.why) bad.push('why');
+      if (bad.length) why.push(`${at}: ${bad.join('·')} 없음/틀림`);
+      if (s.beat === 'peak' && !G.peak_sizes.includes(s.size)) why.push(`${at}: 정점(peak)인데 ${s.size} — ${G.peak_sizes.join('/')}로 가까이`);
+      all.push({ ...s, at }); }); }
+  let run = 1; for (let i = 1; i < all.length; i++) { run = all[i].size === all[i - 1].size && !all[i].motif ? run + 1 : 1;
+    if (run === G.run_max + 1) why.push(`같은 숏 크기 ${all[i].size}가 ${run}번 이어짐(${all[i - G.run_max].at} → ${all[i].at}) — 크기·각도를 바꾼다`); }
+  const n = k => new Set(all.map(s => s[k]).filter(v => v && v !== 'none')).size;
+  if (all.length) { if (n('size') < G.sizes_min) why.push(`숏 크기 ${n('size')}가지 — 적어도 ${G.sizes_min}가지`);
+    if (n('angle') < G.angles_min) why.push(`앵글 ${n('angle')}가지 — 적어도 ${G.angles_min}가지`);
+    if (n('device') < G.devices_min) why.push(`구도 장치 ${n('device')}가지 — 적어도 ${G.devices_min}가지(앞에 걸기·틀 안의 틀·실루엣 …)`); }
+  return why; }
 
 // ---------------------------------------------------------------------------------------------------- stages
 export const STAGES = [
@@ -442,8 +556,9 @@ export const STAGES = [
   { id: 'picture', n: 4, name: '그리기·렌더', task: 'picture', run: [['node', 'motion/films/shot-sync.mjs', '{film}'], ['node', 'motion/render.mjs', 'v', '--page', 'films/{film}/film.html', '--workers', '6'], ['node', 'motion/films/sound.mjs', '{film}', 'v'], ['node', 'motion/render.mjs', 'h', '--page', 'films/{film}/film.html', '--workers', '6'], ['node', 'motion/films/sound.mjs', '{film}', 'h'], ['py', 'motion/films/shots-sheet.py', '{film}'], ['py', 'motion/films/frame-sheets.py', '{film}'], ['py', 'motion/films/frame-sheets.py', '{film}', '--ori', 'h']], gates: ['picture', 'shotsheet', 'anomaly', 'drift', 'record'], approve: '관리자·가족이 시안 확인', optional: ['lookreview'] }   /* 관리자 2026-11-05: "점수 뽑는 리뷰는 빼자, 내가 요청할 때 해" — the look review runs only on request (film.mjs check <film> picture --review) */,
   { id: 'kits', n: 4.5, name: '새 화풍을 canvas-film 키트로', task: 'kits', gates: ['kits'] },
   { id: 'sound', n: 5, name: '해설·음악·효과음·섞기', task: 'sound', run: [['node', 'motion/films/sound.mjs', '{film}', 'v'], ['node', 'motion/films/sound-prompts.mjs', 'md', 'motion/films/{film}/sound/prompts.json'], ['node', 'motion/films/actions.mjs', '{film}']], gates: ['sound', 'pace', 'tone', 'actions'] },
-  { id: 'clips', n: 5.5, name: '반복용 짧은 쇼츠(끝이 처음으로)', task: 'clips', run: [['node', 'motion/films/clips.mjs', '{film}']], gates: ['clips'] },
+  { id: 'clips', n: 5.5, name: '쇼츠(장면·반복 — 형식에 따라)', task: 'clips', run: [['node', 'motion/films/clips.mjs', '{film}']], gates: ['clips'] },
   { id: 'sheet', n: 6, name: '올릴 글·썸네일', task: 'sheet', gates: ['sheet'] },
+  { id: 'final', n: 6.5, name: '최종본 컨펌(올릴 파일 그대로)', task: 'final', gates: ['final'], approve: '관리자가 올릴 파일을 끝까지 보고 "이걸로 올려" — 조건부 말은 컨펌 아님' },
   { id: 'publish', n: 7, name: '한국어 채널 올리기·예약', task: 'publish', gates: ['publish'], approve: '관리자가 공개 시각 OK' },
   { id: 'social', n: 8, name: '인스타·스레드', task: 'social', gates: ['social'] },
   { id: 'after', n: 9, name: '공개 직후(고정 댓글·최종 화면·관련 동영상)', task: 'after', gates: ['after'] },
@@ -471,6 +586,14 @@ export function insightGate(c, stageId) {
 }
 export function stageStatus(c, st) {
   const results = st.gates.map(g => [g, G[g](c)]), ig = insightGate(c, st.id); if (ig) results.push(['insights', ig]);
-  const ok = results.every(([, r]) => r.ok), ap = st.approve ? approved(c, st.id) : true;
+  // waivers: a failing reason the maintainer heard/saw and chose to keep — review.json waivers [{ gate, match (regex on the reason),
+  // said: "관리자: …", at, why }] (「kingdom」 2026-12-14 "좋아 진행해": music 5.7 dB · K07 overlap · Q132 pace · effect cover, accepted by ear
+  // after v8.1). A waived reason stays visible as info; a waiver without the maintainer's words does nothing. Fix first; waive only what
+  // the maintainer decided to keep.
+  const W = (c.review.waivers || []).filter(w => w.gate && w.match && /관리자/.test(w.said || ''));
+  if (W.length) for (const r of results) { const [g, x] = r, keep = [], waived = [];
+    for (const w of x.why || []) (W.some(v => v.gate === g && new RegExp(v.match).test(w)) ? waived : keep).push(w);
+    if (waived.length) r[1] = { ...x, ok: keep.length === 0, why: keep, info: { ...(x.info || {}), waived: waived.map(w => '관리자 판단으로 둠: ' + w) } }; }
+  const ok =results.every(([, r]) => r.ok), ap = st.approve ? approved(c, st.id) : true;
   return { ok, approved: !!ap, done: ok && !!ap, results };
 }

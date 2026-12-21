@@ -17,7 +17,7 @@
    deleted (disk) is taken from its cached upload encode, so keep out/upcache/.
    Sound: each scene's motion/pilot/<scene>.wav, loudness-normalised to −16 LUFS and cut/padded to exactly its picture's
    length, so sound and picture stay in step scene by scene."""
-import os, subprocess, sys
+import atexit, os, shutil, subprocess, sys, tempfile
 
 ORDER = ['opening', 'creation', 'fall', 'patriarch', 'exodus', 'wilderness', 'judges', 'kingdom', 'exile', 'return',
          'silence', 'advent', 'cross', 'rise', 'church', 'renewal', 'mirror', 'gospel', 'evidence', 'ship', 'invite']
@@ -32,8 +32,11 @@ only = opt('--only')   # testing: --only opening,creation
 pos = [a for i, a in enumerate(argv) if not a.startswith('--') and (i == 0 or not argv[i - 1] in ('--lang', '--only'))]
 ori = pos[0] if pos else 'h'
 tag = '' if lang == 'ko' else f'-{lang}'
-OUT = os.path.join(HERE, 'out'); TMP = os.path.join(OUT, 'assemble-tmp'); UPC = os.path.join(OUT, 'upcache')
-os.makedirs(TMP, exist_ok=True); os.makedirs(UPC, exist_ok=True)
+OUT = os.path.join(HERE, 'out'); UPC = os.path.join(OUT, 'upcache')
+os.makedirs(OUT, exist_ok=True); os.makedirs(UPC, exist_ok=True)
+# per-scene sound, the joined sound and the concat lists are this run's intermediates (out/upcache is the cache, kept): a folder of the
+# run's own, removed on any exit (2026-12-17: out/assemble-tmp was never removed, and one shared folder mixed an h and a v run's files)
+TMP = tempfile.mkdtemp(prefix='assemble-tmp-', dir=OUT); atexit.register(shutil.rmtree, TMP, True)
 
 def run(args): subprocess.run(['ffmpeg', '-y', '-loglevel', 'error'] + args, check=True)
 def frames(path):

@@ -25,6 +25,7 @@ import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { dropCredit } from './credit.mjs';
 import { accessToken } from './yt-token.mjs';
+import { finalGuard, finalFilmGuard } from '../films/pipeline/stages.mjs';   // no film goes public/scheduled before its final cut is confirmed (rule final-cut-confirm)
 
 const HERE = dirname(fileURLToPath(import.meta.url)), M = join(HERE, '..');
 // an API error (quota, permission) is one readable line, not a stack trace
@@ -226,6 +227,12 @@ if (cmd === 'whoami') {
       console.log(`  thumbnail set from ${it.thumbnail}`);
     }
   }
+} else if (cmd === 'thumb') {
+  // thumb <videoId> <file.jpg>: thumbnails.set (50 units). 403 on any video that has had a Studio A/B thumbnail test —
+  // even after it is stopped (2026-12-15). Then use studio-publish.js __osbThumb + __osbThumbKeep instead.
+  const [id, file] = rest; if (!id || !file || !existsSync(file)) { console.log('usage: thumb <videoId> <file.jpg>'); process.exit(1); }
+  const j = await api(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${id}`, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: readFileSync(file) });
+  console.log(`${id}: thumbnail set from ${file} → ${j.items?.[0]?.maxres?.url || j.items?.[0]?.default?.url || 'ok'}`);
 } else if (cmd === 'caption-file') {
   // caption-file <videoId> <file.srt|.vtt> [lang=ko]: one caption track from any file (a film's sound/ko.vtt); replaces nothing —
   // skips when the video already has a non-automatic track in that language (400 units)
@@ -322,6 +329,7 @@ if (cmd === 'whoami') {
   // privacy public|private|unlisted <videoId…>: change a video's visibility now (keeps the rest of its status; clears a schedule).
   // Making a video public is an owner decision — run only after the owner's OK. 50 units each (+1 to read)
   const [to, ...ids] = rest; if (!['public', 'private', 'unlisted'].includes(to) || !ids.length) { console.log('usage: privacy public|private|unlisted <id…>'); process.exit(1); }
+  if (to === 'public') { const no = ids.map(finalGuard).filter(Boolean); if (no.length) { console.log(no.join('\n')); process.exit(1); } }
   const j = await api('videos?part=status&id=' + ids.join(','));
   for (const v of j.items || []) {
     const s = { ...v.status, privacyStatus: to }; for (const k of ['publishAt', 'uploadStatus', 'failureReason', 'rejectionReason']) delete s[k];
@@ -350,6 +358,27 @@ if (cmd === 'whoami') {
   const snippet = { title: s.title, description: s.description, categoryId: s.categoryId, tags, defaultLanguage: s.defaultLanguage, defaultAudioLanguage: s.defaultAudioLanguage };
   await api('videos?part=snippet', { method: 'PUT', body: JSON.stringify({ id, snippet }) });
   console.log(`${id}: tags ${old.length} → ${tags.length} (+ ${tags.slice(old.length).join(', ')})`);
+} else if (cmd === 'pin-line') {
+  // pin-line <videoId> <tag> "<line>" [--last] [--dry]: put one line into the channel's OWN top-level comment on a video (the pinned one
+  // when there are several): the line that starts with <tag> is replaced, otherwise the line goes first (--last: at the end).
+  // comments.update keeps the pin. For the 14-min hub's "▶ 새 영상:" line (rule endscreen-newest) and a song's "📺 이 노래가 나온 영상"
+  // line (rule film-song-crosslinks). ~51 units. Prints before/after; --dry changes nothing.
+  const dry = rest.includes('--dry'), last = rest.includes('--last'), [id, tag, line] = rest.filter(a => !a.startsWith('--'));
+  if (!id || !tag || !line || !line.startsWith(tag)) { console.log('usage: pin-line <videoId> <tag> "<line starting with tag>" [--last] [--dry]'); process.exit(1); }
+  const me = (await api('channels?part=id&mine=true')).items[0].id;
+  const th = (await api(`commentThreads?part=snippet&videoId=${id}&maxResults=100&textFormat=plainText`)).items || [];
+  const own = th.map(t => t.snippet.topLevelComment).filter(c => c.snippet.authorChannelId?.value === me);
+  if (!own.length) { console.log(`${id}: no comment by the channel — post + pin it first (studio-comment.js)`); process.exit(1); }
+  const c = own.length > 1 ? own.sort((a, b) => b.snippet.textOriginal.length - a.snippet.textOriginal.length)[0] : own[0];   // several: the long (pinned) one
+  // "<line>" may hold several lines ("\n" written literally works too): that many lines are replaced from the tagged one on
+  // (the hub's "▶ 새 영상: <title>" + the URL on the next line)
+  const add = line.replace(/\\n/g, '\n').split('\n');
+  const old = c.snippet.textOriginal, L = old.split('\n'), i = L.findIndex(l => l.startsWith(tag));
+  if (i >= 0) L.splice(i, add.length, ...add); else last ? L.push(...add) : L.unshift(...add);
+  const now = L.join('\n');
+  if (now === old) { console.log(`${id}: unchanged`); process.exit(0); }
+  console.log(`${id} comment ${c.id}${own.length > 1 ? ` (${own.length} own comments — chose the longest)` : ''}\n--- before\n${old}\n--- after\n${now}`);
+  if (!dry) { await api('comments?part=snippet', { method: 'PUT', body: JSON.stringify({ id: c.id, snippet: { textOriginal: now } }) }); console.log('updated'); }
 } else if (cmd === 'comments') {
   // comments [--since ISO|--hours N] [--max N]: viewers' top-level comments on this channel's videos, newest first (the channel's own
   // are left out) — for the daily triage in motion/README.md "댓글 관리". Read-only, ~2–4 units. Default: the last 26 hours.
@@ -372,7 +401,7 @@ if (cmd === 'whoami') {
   // tags, category Education, Korean, and scheduled public at <ISO> (private until then). 50 units.
   const [film, o, id, at] = rest.filter(a => !a.startsWith('--')), f = JSON.parse(readFileSync(join(M, 'films', film, 'youtube.json'), 'utf8'))[o];
   if (!f || !id || !at || !(Date.parse(at) > Date.now() + 15 * 60e3)) { console.log('usage: film-schedule <film> <v|h> <videoId> <ISO at least 15 min ahead>'); process.exit(1); }
-  const when = new Date(at).toISOString();
+  const when = new Date(at).toISOString(); { const no = finalGuard(id) || finalFilmGuard(film, o); if (no) { console.log(no); process.exit(1); } }
   console.log(`${film} ${o} ${id} → public at ${when} | ${f.title}`); if (rest.includes('--dry')) process.exit(0);
   await api('videos?part=snippet,status', { method: 'PUT', body: JSON.stringify({ id, snippet: { title: f.title, description: f.description, tags: f.tags, categoryId: '27', defaultLanguage: 'ko', defaultAudioLanguage: 'ko' },
     status: { privacyStatus: 'private', publishAt: when, selfDeclaredMadeForKids: false, containsSyntheticMedia: false } }) });

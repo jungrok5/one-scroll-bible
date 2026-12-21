@@ -1,6 +1,3 @@
-/* kit-puppet.js — vendored copy of motion-skills canvas-film/kits/puppet/kit.js (C:/Project/motion-skills, unmodified below this
-   header; never edit the source). Used by 「kingdom」 4부 「겨자씨와 보화」 (puppet-tent.js): the backlit cloth, the lamp field,
-   leather pieces (carve/place/press/liftOff), the jointed hand (buildHand/drawHand), rivets, rods, bloom, stage, post. */
 /* kit-puppet.js — 그림자극 (shadow puppetry) house style for word-log.  Global: window.Puppet
    First film: 문틈 D (sermons/2026-10-18-1cor5/film/scenes/door-d.html). Card + pitfalls: styles/puppet/STYLE.md.
 

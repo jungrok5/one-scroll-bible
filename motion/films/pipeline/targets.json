@@ -59,6 +59,18 @@
   "scene_min": 6,
   "mean_min": 6.7
  },
+ "shot_grammar": {
+  "_source": "관리자 2026-12-18 \"영상 만들때 단조롭게하지 말고 여러 영화적 연출 카메라 구도 … 고려해서\" → \"응 그래\" — briefs/shot-grammar.md",
+  "exempt": ["silence400", "messiah", "christ", "kingdom"],
+  "sizes": ["ELS", "LS", "MS", "MCU", "CU", "ECU"],
+  "angles": ["eye", "high", "low", "top", "pov", "dutch"],
+  "devices": ["none", "foreground", "over-shoulder", "frame", "silhouette", "reflection", "shadow", "depth"],
+  "peak_sizes": ["MCU", "CU", "ECU"],
+  "run_max": 3,
+  "sizes_min": 4,
+  "angles_min": 3,
+  "devices_min": 3
+ },
  "looks": {
   "_source": "관리자 2026-11-03: 장면마다 맞는 화풍, 한 영상을 한 화풍으로 고정하지 않음, 영상마다 새 화풍 1–2개 / 2026-11-04: \"화풍 많은 건 나쁜 게 아님, 3개 화풍 좋아\" — 상한 없음. 새 화풍은 motion-skills canvas-film 키트로 넣어 재사용",
   "new_min": 1,
@@ -134,10 +146,9 @@
  "intl": {
   "_source": "README 4절 — 해설 트랙은 반응이 확인된 언어부터(ANALYTICS: 국제 채널 스페인어 쇼츠 · 한국어 채널 포르투갈어 쇼츠 868회), 2026-11-01",
   "voice_langs": [
-   "en",
-   "es",
-   "pt-BR"
+   "en"
   ],
+  "_voice_langs_source": "2026-12-17 「kingdom」 관리자 \"응 영어만 나머지는 요청있을때\" — 새 영상의 해설은 영어만. 다른 언어 해설은 관리자가 요청할 때만(그때 intl.voices의 목소리를 씀). 그 전: en·es·pt-BR(2026-11-01).",
   "voices": {
    "ko": "HYALOqtTLlRjxo4uBKeg",
    "en": "wfDOIda26ysF4KJAAUlG",
@@ -219,6 +230,8 @@
   },
   "_groups_source": "「그리스도」 2026-11-15: 묶음마다 번역 에이전트 하나(briefs/translate.md)를 동시에, 끝나는 대로 같은 묶음에 원어민 검수 하나(briefs/review-captions.md) — 26개 언어가 약 40분. 묶음 = 문자·성경 판본 관례가 비슷한 언어끼리(우즈베크·러시아 = 시편 70인역 번호)"
  },
+ "final_grandfathered": ["christ", "messiah", "silence400"],
+ "_final_grandfathered_source": "rule final-cut-confirm(관리자 2026-12-15 「kingdom」 #309) 전에 이미 공개된 영화 — 최종본 컨펌 검사를 하지 않는다. 「kingdom」은 넣지 않음(아직 컨펌 안 받음 — 장면 쇼츠도 컨펌 뒤에).",
  "formats": {
   "_source": "관리자 2026-11-17 결정함 D3 \"8~10분 가로 + 장면 쇼츠\"(FORMAT-NEXT.md 제안). review.json \"format\"이 고른다 — 없으면 short(지금까지의 3분 가로·세로).",
   "short": {

@@ -861,11 +861,15 @@ export async function build(W, H) {
   // drawing away from the lens (1.3 m/s against its 1.03); the crowd (crowdNear + the square) and the sun are in the frame from the start.
   // Then the lens speeds up the street (≤ 2.6 m/s), rises 3.3 → 5.4 m over the crowd (never above Peter's head: he stays against the sky)
   // and narrows 46° → 35°, so small Peter grows to 4–6 % of the frame's height while he opens his arms. P1's light eases into P3's.
-  const OPV = u => 1.03 + 1.6 * ss(2.8, 6.2, u), OPN = 400, OPH = 9.6 / OPN, OPZ = [15.5];
+  // #285 (관리자 2026-12-13 17:51 "카메라도 거의 멈추고 … 갑작스런 느낌"): the table ended at u = 9.6 — the lens running at 2.6 m/s up the
+  //   street stopped dead in one frame (1071.8 s) and the rest of the shot (to 「그날」, u ≈ 23) stood still under the Acts 2 verse. Now it
+  //   brakes over 8.6 → 13.5 s to a slow push (0.4 m/s) that runs on to the cut (≈ 9 m more over 50 m to Peter; he grows ≈ 20 %), and the
+  //   lens narrows a little more (fov −3° from u 7.5 to the cut) — the shot keeps breathing through the verse instead of freezing.
+  const OPV = u => 1.03 + 1.6 * ss(2.8, 6.2, u) - (2.63 - .4) * ss(8.6, 13.5, u), OPU = 30, OPN = 1500, OPH = OPU / OPN, OPZ = [15.5];
   for (let i = 1; i <= OPN; i++) OPZ.push(OPZ[i - 1] - OPH * OPV((i - .5) * OPH));   // z(u) = 15.5 − ∫ v (a fixed table: a pure function of t)
-  const opZ = u => { const f = clamp(u, 0, 9.6) / OPH, i = Math.min(OPN - 1, Math.floor(f)); return lerp(OPZ[i], OPZ[i + 1], f - i); };
+  const opZ = u => { const f = clamp(u, 0, OPU) / OPH, i = Math.min(OPN - 1, Math.floor(f)); return lerp(OPZ[i], OPZ[i + 1], f - i); };
   const OPL1 = V(-3.2, gY(-40) + 1.2, -40), OPL3 = V(PETER.x + .5, PLAT - .9, PETER.z);
-  const opCam = (t, T) => { const u = t - T.t0, c = V(lerp(1.2, .9, clamp(u / 9)), 3.3 + .045 * u + 1.7 * ss(2.6, 8.8, u), opZ(u)), fov = 46 - 11 * eio(u / 7.5);
+  const opCam = (t, T) => { const u = t - T.t0, c = V(lerp(1.2, .9, clamp(u / 9)), 3.3 + .045 * u + 1.7 * ss(2.6, 8.8, u), opZ(u)), fov = 46 - 11 * eio(u / 7.5) - 3 * ss(7.5, Math.max(8.5, T.cut - T.t0), u);
     const l = OPL1.clone().lerp(OPL3, ss(2.2, 7.6, u)); return { c, l, fov }; };
   let SUNOP = null; const SUNOPL = V();
   function op(t, T) { const u = t - T.t0; FAR.visible = false; G.street.visible = true; G.pool.visible = false; sky.mesh.visible = true; LU.uGold.value = 0; houseShadows(true); crowdLayer(0);

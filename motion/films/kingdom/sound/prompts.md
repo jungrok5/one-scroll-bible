@@ -397,7 +397,207 @@
 | v4 W5a-a | add_flow_node:music | eleven_music_v2_5 | 27 | Finale under the end titles by a living oil lamp, a warm, full hymn that gathers the colours of the whole film: ney, oud and frame drum, a viola da gamba and lute, harp and celesta, horns and a wordless mixed choir, all on one broad, hopeful melody, D major, 66 BPM. It rises from medium to full warmth at about 8 to 10 seconds, then sustains, glowing and unfading, ringing to the very end and stopping on the full sustained chord at about 23 seconds. |
 | R29 | add_flow_node:sfx | eleven_text_to_sound_v3 | 6 | A great ancient stone city falling to ruin seen from a hill: massive stone walls cracking and crashing down, huge temple blocks tumbling and smashing, a long deep rolling rumble with debris raining down, then fire crackling in the dust as it settles, powerful but heard from a distance, no music |
 | R30 | add_flow_node:sfx | eleven_text_to_sound_v3 | 7 | A large joyful crowd far away across a desert valley welcoming a king: distant cheering and wordless jubilant shouts rising and falling, ululation, clapping, branches rustling as they are waved, heard from far off in open air, no clear words, gradually fading away at the end |
+| foljQL13Tj8yMrVy1sZ2 | speech | eleven_v4 |  | 네 복음서에 여든 번 넘게 나오는 한 낱말이 있습니다. |
+| TtQoiGVF9HGpJkXeSZB4 | speech | eleven_v4 |  | 하나님 나라는, 하나님이 왕으로 다스리시는 곳입니다. |
+| JfzQKOjzwmL6K0CyBM7n | speech | eleven_v4 |  | 왕이 다스리시는 그 나라는, 어떤 모습일까요? |
+| C9xSxBMEEFhgPFWlfQAm | speech | eleven_v4 |  | 이 영상이 끝날 때, 그 답을 한 문장으로 모아 보겠습니다. |
+| IgBuM0ultezR15Mcla0M | speech | eleven_v4 |  | 그런데 베드로는 고기에는 눈길도 주지 않고, 그분의 무릎 아래 엎드렸습니다. |
+| coMrhiVdhRR8QMn9MXnu | speech | eleven_v4 |  | '하나님 나라가 가까이 왔다'는 소식이 왜 기쁜 소식이었는지 알려면, 맨 처음으로 돌아가야 합니다. 세상의 왕은 처음부터 하나님이십니다. |
+| LgGgu33wAsYyKpAxWwTR | speech | eleven_v4 |  | 왕이 오신 곳에서는, 쓰러진 사람이 일어나고, 죄인이 용서받고, 밀려난 사람이 왕의 식탁에 앉았습니다. |
+| 7MbeIGBfNnVFBeNXu8HO | speech | eleven_v4 |  | 이것이, 하나님 나라입니다. |
+| 0Qfxwd8ffNtbUwS2mZUk | speech | eleven_v4 |  | 손가락질받던 사람이, 왕을 집에 모시고 한 식탁에 앉았습니다. |
+| UknAi1S2ZiDeFdD9Et9n | speech | eleven_v4 |  | 이것이, 하나님 나라입니다. |
+| FSzmHDGX52xdx8RcexdY | speech | eleven_v4 |  | 그래도 그분은, 그 성으로 들어가셨습니다. |
+| b3Ic2ynV7s6P4ZrpUkVq | speech | eleven_v4 |  | 칼로 세우려던 베드로의 나라는, 그 밤에 무너졌습니다. |
+| dv56NZ8LrCGSbi7s5a9s | speech | eleven_v4 |  | 마지막 숨 앞에서, 죄인이 용서받았습니다. |
+| kP8CwFkf43hjSfEjzt5q | speech | eleven_v4 |  | 이것이, 하나님 나라입니다. |
+| rt9CcvY0SfLswpBcPx2j | speech | eleven_v4 |  | 부인하기 전 그 밤, 예수님은 이미 이렇게 말씀해 두셨습니다. |
+| MvkdwsEuaFfBbjW5J3bK | speech | eleven_v4 |  | 쓰러진 사람이, 다시 일어섰습니다. |
+| FMFAIfPe2hXGU12G2lnc | speech | eleven_v4 |  | 이것이, 하나님 나라입니다. |
+| 3oosxWyaeWUJXdZNGLyV | speech | eleven_v4 |  | 칼로 세우는 나라를 기다리던 그가, 이렇게 외쳤습니다. |
+| t4wDSS0MSvKgcWrXqEDd | speech | eleven_v4 |  | 너희가 십자가에 못 박은 이 예수를 하나님이 주와 그리스도가 되게 하셨느니라 |
+| tgQRO5GVjyrXSx1ztByU | speech | eleven_v4 |  | 십자가에 달리신 그분이, 바로 그 왕이셨습니다. |
+| TvkBLTuwjifkIxSotFv1 | speech | eleven_v4 |  | 예수님이 다시 오시는 그날, 왕은 그 나라 사람들에게 이렇게 말씀하실 것입니다. |
+| dJh07mSTkJPU250o1r8b | speech | eleven_v4 |  | 그러니까 하나님 나라는, 왕이신 예수님이 다스리시는 곳이면 어디든, 바로 거기입니다. |
+| KztqroCc7T8FhhTF8Fpq | speech | eleven_v4 |  | 쓰러진 사람이 일어나고, 죄인이 용서받고, 밀려난 사람이 왕의 식탁에 앉는 곳. |
+| aibG4hcMlAkdwSylMsOo | speech | eleven_v4 |  | 왕은 그 나라를, 칼이 아니라 십자가로 여셨습니다. |
+| Ggyawrdu4oBHBEpObAfW | speech | eleven_v4 |  | 그 나라는 지금 겨자씨처럼 자라고, 왕이 다시 오시는 날 다 이루어집니다. |
+| 5fg3aL703Sr4i0PckXD7 | speech | eleven_v4 |  | 그 부르심 앞에서 예수님을 내 왕으로 믿고 따를 때, 그 나라는 지금 내 삶에 임합니다. |
 | v5 K26s | add_flow_node:music | eleven_music_v2_5 | 18 | A fisherman stands before a vast festival crowd and proclaims; the festival drums have fallen silent. Quiet film score under a speaking voice: a low sustained string drone and a soft frame-drum heartbeat, D major, 60 BPM, solemn and steady. At about 3 seconds a solo French horn holds one long, noble note. At about 6.5 seconds the strings rise into a warm, full major chord — the crucified one named Lord and King. At about 9.5 seconds it hushes back to the drone, tender. At about 11.5 seconds horns and low strings swell slowly, broad and certain, and at about 14 seconds they open upward as if a choir and timpani are about to rise, held to the end. No synths, no melody over the voice, no percussion hits. |
 | GF release — pane cracks loose | add_flow_node:sfx | eleven_text_to_sound_v2 | 1 | One small piece of stained glass cracking loose from its lead frame in a quiet stone church: a single short, bright glass crack, close and dry |
 | GF break — shard shatters on stone | add_flow_node:sfx | eleven_text_to_sound_v2 | 1.2 | One piece of stained glass hitting a stone church floor and shattering: a single short glass crash with a few small tinkling fragments, in a large quiet hall |
 | GF home — pane clicks back | add_flow_node:sfx | eleven_text_to_sound_v2 | 1 | One small piece of stained glass clicking softly back into its lead window frame: a single gentle glassy tick with a faint clear ring, warm and quiet |
+| N03 (#258 네 권의) | add_flow_node:tts | eleven_v4 |  | 네 권의 복음서에 여든 번 넘게 나오는 한 낱말이 있습니다. |
+| Q132 (#283 눅 22:32) | add_flow_node:tts | eleven_v4 |  | 내가 너를 위하여 네 믿음이 떨어지지 않기를 기도하였노니 너는 돌이킨 후에 네 형제를 굳게 하라 |
+| R31 Roman march (#260 #261) | add_flow_node:sfx | eleven_text_to_sound_v3 | 8 | A long column of Roman legionaries marching in step on a dusty road: many heavy hobnailed sandals tramping together in a steady left-right beat, metal armour plates and shield rims clinking with every step, outdoors, mid-distance |
+| R32 children (#270) | add_flow_node:sfx | eleven_text_to_sound_v3 | 12 | Small children playing outdoors in a sunny village on an afternoon: light giggles and happy chatter a little way off, one child laughing, birds, open air |
+| R33 distant villagers' joy (#273) | add_flow_node:sfx | eleven_text_to_sound_v3 | 7 | A small crowd of villagers far down a country road, joyful wordless shouts and a few ululations rising and falling, heard from very far away across an open valley, thin and distant, palm branches rustling |
+| R34 falling rubble (#275) | add_flow_node:sfx | eleven_text_to_sound_v3 | 5 | Large stone blocks falling from a high city wall onto a heap of rubble: heavy deep thuds and crashes, broken stones tumbling and rolling down, then gravel trickling and settling in dust |
+| N18c breath-only sob | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.8 | Foley, a grown man crying silently with his face pressed into a wool sleeve: one sharp shaky inhale that catches twice, then a trembling breath out through the nose, a small wet sniff. Breath and air only, unvoiced, no voice, no humming, no moan, no vowel. Close-mic, very quiet stone alley at night |
+| N18d stifled breath | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.8 | Stifled weeping, breath only: a stuttering inhale in three small catches, then a long shaky exhale muffled by heavy cloth. Whispered air, no voiced sound, no groan, no wail. Intimate and restrained, close-mic, silence around it |
+| N18e older man breath sob | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.8 | A heavy-set weathered fisherman in his fifties weeping silently, face buried in a rough wool sleeve: a deep stuttering inhale through the chest in three catches, then a long low rasping breath out through the nose, heavy and broken. Deep chest, rough throat air, breath only, unvoiced, no voice tone, no moan, no vowel. Close-mic, quiet night |
+| N18f older man stifled | add_flow_node:sfx | eleven_text_to_sound_v3 | 1.8 | Stifled weeping of a big middle-aged man, breath only: two or three heavy broken catches of breath deep in a broad chest, then a slow shuddering exhale muffled by thick cloth, a low rough nasal sniff. Mature, heavy, worn; unvoiced air, no voice, no groan, no wail |
+| G06b lamps catching across the earth | add_flow_node:sfx | eleven_text_to_sound_v3 | 6.5 | Dozens, then hundreds of small oil lamps catching flame one after another, spreading far away into the distance: soft quick flame puffs multiplying into a warm shimmering rush that swells for four seconds and then settles into a gentle glow. Quiet, reverent, no music, no whoosh |
+| G06c golden shimmer spreading | add_flow_node:sfx | eleven_text_to_sound_v3 | 6.5 | A warm golden shimmer spreading across a vast dark space: countless tiny bright glints igniting and multiplying, a soft airy rising swell that peaks at four seconds and then gently fades. Delicate and warm, like light itself, no synth, no music, no impact |
+| G06d threads of light with embers | add_flow_node:sfx | eleven_text_to_sound_v3 | 6.5 | Fine threads of light racing outward over a great distance: a few soft airy streaks at first, then many overlapping into a wide warm rush with a faint crackle of embers, swelling for four seconds and settling quietly. Delicate, warm, no music, no sci-fi |
+| G06e one thin line of light | add_flow_node:sfx | eleven_text_to_sound_v3 | 0.8 | One single thin line of warm light shooting out and arcing far away into the distance: one short soft airy streak with a faint glassy shimmer at its tip, rising slightly and fading out. Delicate and quiet, one event only, no impact, no music |
+| G06f bowed crystal swell D | add_flow_node:sfx | eleven_text_to_sound_v3 | 6 | A single bowed crystal glass tone on the note D, pure and warm, slowly swelling from silence to full and then fading, one continuous smooth sustained tone with soft overtones, like a wet finger circling a wine glass rim. No attack, no clicks, no sparkle, no crackle, no whoosh, no music |
+| G06g warm air bloom | add_flow_node:sfx | eleven_text_to_sound_v3 | 6 | A vast soft warm breath of air rising from very far away and filling a wide open space, like dawn breaking over the whole earth: one smooth continuous swell of gentle wind and room tone that grows full and then settles. Smooth and seamless, no particles, no crackle, no sparkle, no whoosh, no impact, no music |
+| G06h bloom D major (sound director 17:38) | add_flow_node:music | eleven_music_v2_5 | 12 | Reverent cinematic orchestral score in D major, slow 72 BPM, warm and wide. It begins very softly on one held D major chord in sustained strings and warm woodwinds. At about 3 seconds a single slow swell begins: the strings open wider and wider in broad voicing with a soft wordless choir underneath, reaching its fullest, warmest point at about 6 seconds, glowing and spacious but never loud or brassy, while a solo bamboo flute holds one long high note above. From about 7 seconds it gently exhales onto a long sustained D major chord and fades almost to silence by 11 seconds. No drums, no percussion, no piano, no synths, no bells. |
+| G06i arrival strings+horn D major (sound director 17:38) | add_flow_node:music | eleven_music_v2_5 | 12 | Tender cinematic string orchestra in D major, slow 72 BPM, hopeful and calm. It begins almost silent on a sustained D major chord in high strings. At about 3 seconds the low strings and a soft French horn enter and the chord rises step by step in one long unbroken crescendo, arriving at about 6 seconds on a full, radiant D major chord across the whole orchestra, warm like sunrise, never brassy or loud. From about 7 seconds the chord is held and slowly dims, the horn falls silent, and only soft high strings remain, fading to silence by 11 seconds. No drums, no percussion, no piano, no synths, no choir, no bells. |
+| en N01 | speech | eleven_v4 |  | What did Jesus talk about more than anything else? |
+| en N03 | speech | eleven_v4 |  | In the four Gospels, one phrase appears more than eighty times. |
+| en Q1 | speech | eleven_v4 |  | The time is fulfilled, and the kingdom of God is at hand; repent and believe in the gospel. |
+| en N09 | speech | eleven_v4 |  | The news Jesus proclaimed most of all: the kingdom of God. |
+| en N07 | speech | eleven_v4 |  | “The kingdom of heaven” and “the kingdom of God” mean the same thing. |
+| en N09c | speech | eleven_v4 |  | When we hear “heaven,” it is easy to think only of where we go when we die. |
+| en N09d | speech | eleven_v4 |  | The kingdom of God is where God reigns as King. |
+| en N100 | speech | eleven_v4 |  | It is the very kingdom we ask for whenever we pray, “Your kingdom come.” |
+| en A01 | speech | eleven_v4 |  | The kingdom where the King reigns, what does it look like? |
+| en A02 | speech | eleven_v4 |  | By the end of this film, we will gather the answer into one sentence. |
+| en N101 | speech | eleven_v4 |  | Yet even the man who heard these words most closely for three years misunderstood them, all the way to the cross. |
+| en N102 | speech | eleven_v4 |  | A fisherman of Galilee, Peter. |
+| en N103 | speech | eleven_v4 |  | Once, Peter let down his nets all night and caught nothing. |
+| en N104 | speech | eleven_v4 |  | Jesus told him to put out into the deep and let down the nets. |
+| en N105 | speech | eleven_v4 |  | So many fish came up that the nets were breaking. |
+| en N106 | speech | eleven_v4 |  | Stunned by the catch, Peter fell down at Jesus’ knees. |
+| en Q101 | speech | eleven_v4 |  | Depart from me, for I am a sinful man, O Lord. |
+| en N107 | speech | eleven_v4 |  | Jesus did not leave him. |
+| en Q102 | speech | eleven_v4 |  | Do not be afraid; from now on you will be catching men. |
+| en N108 | speech | eleven_v4 |  | Peter left everything and followed him. |
+| en N40 | speech | eleven_v4 |  | To see why “the kingdom of God is at hand” was good news, we must go back to the very beginning. From the start, the King of the world is God. |
+| en N41 | speech | eleven_v4 |  | But the first man, wanting to be like God, rebelled against the King’s word. |
+| en N42 | speech | eleven_v4 |  | From that day, the world fell sick. Disease and death, hatred and tears. |
+| en N43 | speech | eleven_v4 |  | So “the kingdom of God is at hand” meant this: the King whom people had pushed away had come himself to reign again. |
+| en N43b | speech | eleven_v4 |  | Jesus, the Son of God, came as that very King. |
+| en N44 | speech | eleven_v4 |  | Where the King came, what happened? |
+| en N111 | speech | eleven_v4 |  | In Peter’s house, his mother-in-law, sick with a fever, got up and served Jesus and those with him. |
+| en Q41 | speech | eleven_v4 |  | The blind receive their sight, the lame walk, lepers are cleansed, and the deaf hear, the dead are raised up, the poor have good news preached to them. |
+| en N45 | speech | eleven_v4 |  | Four men lowered a paralyzed man through a roof they had opened. Before healing him, Jesus said this: |
+| en Q42 | speech | eleven_v4 |  | Son, your sins are forgiven. |
+| en N46 | speech | eleven_v4 |  | People who had been pushed aside sat down at the table with him. |
+| en Q43 | speech | eleven_v4 |  | This man receives sinners and eats with them. |
+| en N46b | speech | eleven_v4 |  | Words meant as an insult showed best what kind of kingdom it was. |
+| en K01 | speech | eleven_v4 |  | Where the King came, the fallen rose, sinners were forgiven, and the outcast sat at the King’s table. |
+| en K02 | speech | eleven_v4 |  | This is the kingdom of God. |
+| en N10 | speech | eleven_v4 |  | At the news that the King had come, Peter’s heart raced too. |
+| en N11 | speech | eleven_v4 |  | In a time when Roman soldiers held the land, what many people waited for was a king who would drive Rome out. |
+| en N12 | speech | eleven_v4 |  | The day five barley loaves and two fish fed five thousand people, |
+| en N12c | speech | eleven_v4 |  | The crowd stirred, saying the one they had waited for had come. |
+| en N119 | speech | eleven_v4 |  | When they tried to make him king by force, Jesus withdrew to the mountain by himself. |
+| en N120 | speech | eleven_v4 |  | One day Jesus asked his disciples, “But who do you say that I am?” |
+| en N121 | speech | eleven_v4 |  | Peter answered. |
+| en Q105 | speech | eleven_v4 |  | You are the Christ, the Son of the living God. |
+| en N121b | speech | eleven_v4 |  | “Christ” means “the Anointed One,” the King whom God had promised to send. |
+| en N122 | speech | eleven_v4 |  | It was the right confession. But when Jesus said he must suffer in Jerusalem, be killed, and rise again, |
+| en N123 | speech | eleven_v4 |  | Peter took hold of him and protested. |
+| en Q106 | speech | eleven_v4 |  | Far be it from you, Lord! This shall never happen to you. |
+| en N124 | speech | eleven_v4 |  | The king Peter waited for was not a king who dies. |
+| en N126 | speech | eleven_v4 |  | James and John, who had left their nets with Peter, asked to sit in glory, at his right and at his left. |
+| en N22d | speech | eleven_v4 |  | Calling himself the Son of Man, Jesus told them why he had come. |
+| en Q11 | speech | eleven_v4 |  | For even the Son of Man came not to be served but to serve, and to give his life as a ransom for many. |
+| en N22e | speech | eleven_v4 |  | A ransom, the price that pays for the sins of many in their place. |
+| en N130 | speech | eleven_v4 |  | Then what kind of kingdom did Jesus have in mind? |
+| en Q7 | speech | eleven_v4 |  | The kingdom of heaven is like a grain of mustard seed that a man took and sowed in his field. |
+| en N131 | speech | eleven_v4 |  | As the smallest seed grows into a tree where birds nest, that kingdom began with Jesus and a few fishermen of Galilee. |
+| en N20 | speech | eleven_v4 |  | Then who will enter that kingdom? When people brought children to him, the disciples rebuked them. |
+| en N20b | speech | eleven_v4 |  | When Jesus saw it, he was indignant. |
+| en Q10 | speech | eleven_v4 |  | Whoever does not receive the kingdom of God like a child shall not enter it. |
+| en N21 | speech | eleven_v4 |  | Not a kingdom taken by force, but a kingdom received with empty hands. |
+| en N132 | speech | eleven_v4 |  | In Jericho, he went looking for a man everyone pointed their fingers at. |
+| en N32 | speech | eleven_v4 |  | Zacchaeus, a chief tax collector. A rich man who collected taxes for Rome, and people called him a sinner. |
+| en Q18 | speech | eleven_v4 |  | Zacchaeus, hurry and come down, for I must stay at your house today. |
+| en N33 | speech | eleven_v4 |  | People grumbled that he had gone into a sinner’s house, but Zacchaeus joyfully welcomed the King in. |
+| en N33b | speech | eleven_v4 |  | Then Zacchaeus stood and said, |
+| en Q19 | speech | eleven_v4 |  | Behold, Lord, the half of my goods I give to the poor. And if I have defrauded anyone of anything, I restore it fourfold. |
+| en N33c | speech | eleven_v4 |  | Jesus said, |
+| en Q19b | speech | eleven_v4 |  | Today salvation has come to this house |
+| en Q19c | speech | eleven_v4 |  | For the Son of Man came to seek and to save the lost. |
+| en N34 | speech | eleven_v4 |  | No one told him to. He did not meet the King by becoming good; he changed because he met the King. |
+| en N35 | speech | eleven_v4 |  | Because the King came to him first and welcomed him, now he, too, would go out to others. |
+| en K03 | speech | eleven_v4 |  | A man everyone pointed at welcomed the King into his home. |
+| en K04 | speech | eleven_v4 |  | This is the kingdom of God. |
+| en N133 | speech | eleven_v4 |  | And at last, the road where Jerusalem comes into view. As people cheered that the King was coming, |
+| en N134 | speech | eleven_v4 |  | Jesus, looking at the city, wept. |
+| en Q108 | speech | eleven_v4 |  | Would that you, even you, had known on this day the things that make for peace! But now they are hidden from your eyes. |
+| en N135b | speech | eleven_v4 |  | The King who came himself to bring peace, the city did not recognize. |
+| en N137 | speech | eleven_v4 |  | Even so, he went into that city. |
+| en N140 | speech | eleven_v4 |  | On the last night, Peter made Jesus a promise. |
+| en Q109 | speech | eleven_v4 |  | Lord, I am ready to go with you both to prison and to death. |
+| en N141 | speech | eleven_v4 |  | Jesus told him that before the rooster crowed that day, he would deny him three times. |
+| en N142 | speech | eleven_v4 |  | That night, a crowd with swords and clubs came to arrest Jesus. |
+| en N143 | speech | eleven_v4 |  | Peter drew his sword and cut off the ear of the high priest’s servant. |
+| en N144 | speech | eleven_v4 |  | He was still thinking of a kingdom built by the sword. |
+| en N145 | speech | eleven_v4 |  | Jesus told him to put his sword away, touched the ear and healed it, and was led away. |
+| en N146 | speech | eleven_v4 |  | Peter followed at a distance and warmed himself at a charcoal fire in the high priest’s courtyard. |
+| en N147 | speech | eleven_v4 |  | When a servant girl recognized him, Peter said, “I do not know him.” |
+| en N148 | speech | eleven_v4 |  | Twice, and then three times. |
+| en N149 | speech | eleven_v4 |  | Before he had finished the third time, the rooster crowed. |
+| en Q114 | speech | eleven_v4 |  | And the Lord turned and looked at Peter. |
+| en Q115 | speech | eleven_v4 |  | And he went out and wept bitterly. |
+| en K05 | speech | eleven_v4 |  | The kingdom Peter meant to build by the sword fell apart that night. |
+| en N14 | speech | eleven_v4 |  | When day came, Jesus stood before the governor, Pilate. |
+| en Q5 | speech | eleven_v4 |  | My kingdom is not of this world. |
+| en N14b | speech | eleven_v4 |  | The sword Peter had drawn a few hours before could never build this kingdom. |
+| en N23c | speech | eleven_v4 |  | The King who came to serve was crucified. |
+| en N151 | speech | eleven_v4 |  | On the sign above the cross was written “The King of the Jews.” |
+| en N24 | speech | eleven_v4 |  | The charge they nailed up against him was in fact the truth. |
+| en Q131 | speech | eleven_v4 |  | And with him they crucified two robbers, one on his right and one on his left. |
+| en N24c | speech | eleven_v4 |  | The right and the left the disciples had asked for: there, crosses stood. |
+| en N150 | speech | eleven_v4 |  | Peter, who had vowed to die with him, was not at his side. |
+| en N25 | speech | eleven_v4 |  | At first both robbers reviled Jesus. But then one of them changed. |
+| en N25d | speech | eleven_v4 |  | He rebuked the other robber and owned his own guilt. |
+| en N25b | speech | eleven_v4 |  | He had no time left to do good, and nothing to offer in return. |
+| en Q13 | speech | eleven_v4 |  | Jesus, remember me when you come into your kingdom. |
+| en Q14 | speech | eleven_v4 |  | Today you will be with me in paradise. |
+| en N25c | speech | eleven_v4 |  | With empty hands, he entered that kingdom. |
+| en K06 | speech | eleven_v4 |  | At his last breath, a sinner was forgiven. |
+| en K07 | speech | eleven_v4 |  | This is the kingdom of God. |
+| en Q14a | speech | eleven_v4 |  | And the curtain of the temple was torn in two, from top to bottom. |
+| en N25f | speech | eleven_v4 |  | Inside the temple was the Most Holy Place, where only the high priest went, once a year. Its curtain stood between God and people. |
+| en N26 | speech | eleven_v4 |  | The door of that kingdom, shut by our sin, the King opened with his own life. |
+| en N26b | speech | eleven_v4 |  | He paid the price of our sin in our place, so that we who pushed God away could come back to the King. |
+| en N27 | speech | eleven_v4 |  | On the third day after he died on the cross, the King conquered death and rose again. |
+| en Q130 | speech | eleven_v4 |  | But go, tell his disciples and Peter that he is going before you to Galilee. There you will see him, just as he told you. |
+| en N159 | speech | eleven_v4 |  | His disciples, and Peter. The man who denied him three times was singled out by name. |
+| en N160 | speech | eleven_v4 |  | After seeing the risen Jesus, as he had said, Peter went back to Galilee and took up his nets again. |
+| en N161 | speech | eleven_v4 |  | That night, too, they caught nothing. |
+| en N162 | speech | eleven_v4 |  | Just as day was breaking, someone standing on the shore told them to cast the net on the right side of the boat. |
+| en N163 | speech | eleven_v4 |  | So many fish came up they could not haul it in. Just like the day he was first called. |
+| en N164 | speech | eleven_v4 |  | Hearing “It is the Lord!”, Peter put on his outer garment and threw himself into the sea. |
+| en Q117 | speech | eleven_v4 |  | When they got out on land, they saw a charcoal fire in place, with fish laid out on it, and bread. |
+| en N165 | speech | eleven_v4 |  | “Charcoal fire”: in the original Greek, this word appears only twice in the New Testament. The fire of the night Peter denied Jesus, and this morning. |
+| en N166 | speech | eleven_v4 |  | To the man who had denied him three times, Jesus, calling him by his old name, Simon, asked three times. |
+| en Q118 | speech | eleven_v4 |  | Simon, son of John, do you love me? |
+| en Q119 | speech | eleven_v4 |  | Lord, you know everything; you know that I love you. |
+| en Q120 | speech | eleven_v4 |  | Feed my sheep. |
+| en N168 | speech | eleven_v4 |  | He did not rebuke him. He gave that work back to him. |
+| en K13 | speech | eleven_v4 |  | That night, before Peter denied him, Jesus had already told him this. |
+| en Q132 | speech | eleven_v4 |  | But I have prayed for you that your faith may not fail. And when you have turned again, strengthen your brothers. |
+| en K08 | speech | eleven_v4 |  | The fallen man stood up again. |
+| en K09 | speech | eleven_v4 |  | This is the kingdom of God. |
+| en N15c | speech | eleven_v4 |  | But just before he was taken up to heaven, the disciples asked him. |
+| en Q6 | speech | eleven_v4 |  | Lord, will you at this time restore the kingdom to Israel? |
+| en N15d | speech | eleven_v4 |  | Even then, they were waiting for a kingdom of Israel to rise again before their eyes. |
+| en N28c | speech | eleven_v4 |  | Instead of telling them the time, Jesus promised the Holy Spirit and gave them work to do. |
+| en Q6a | speech | eleven_v4 |  | But you will receive power when the Holy Spirit has come upon you, and you will be my witnesses in Jerusalem and in all Judea and Samaria, and to the end of the earth. |
+| en N170 | speech | eleven_v4 |  | When the promised Spirit came, Peter, who had trembled before a servant girl, stood up and proclaimed Jesus. |
+| en K11 | speech | eleven_v4 |  | The man who had waited for a kingdom built by the sword cried out: |
+| en Q150 | speech | eleven_v4 |  | God has made him both Lord and Christ, this Jesus whom you crucified. |
+| en K12 | speech | eleven_v4 |  | The one who was crucified was that very King. |
+| en N172 | speech | eleven_v4 |  | That day, three thousand were baptized, just as he had said: “You will be catching men.” |
+| en N173 | speech | eleven_v4 |  | Without being told, the believers shared what they had with anyone in need. |
+| en N174 | speech | eleven_v4 |  | The fisherman who heard “Feed my sheep” by the charcoal fire later wrote in a letter: |
+| en Q140 | speech | eleven_v4 |  | Shepherd the flock of God that is among you |
+| en N36 | speech | eleven_v4 |  | On the day Jesus comes again, the King will say this to the people of his kingdom. |
+| en Q20 | speech | eleven_v4 |  | Truly, I say to you, as you did it to one of the least of these my brothers, you did it to me. |
+| en Q21 | speech | eleven_v4 |  | He will wipe away every tear from their eyes, and death shall be no more, neither shall there be mourning, nor crying, nor pain anymore |
+| en S1 | speech | eleven_v4 |  | So the kingdom of God is wherever Jesus, the King, reigns. |
+| en S2 | speech | eleven_v4 |  | Where the fallen rise, sinners are forgiven, and the outcast sits at the King’s table. |
+| en S3 | speech | eleven_v4 |  | The King opened that kingdom not with a sword, but with a cross. |
+| en S4 | speech | eleven_v4 |  | Now that kingdom grows like a mustard seed, and on the day the King returns, it will be complete. |
+| en N180 | speech | eleven_v4 |  | Until that day, when we misunderstand, fall, and weep like Peter, the King seeks us out again and calls us back. |
+| en N29d | speech | eleven_v4 |  | When we answer that call and trust and follow Jesus as our King, that kingdom comes into our lives, now. |
+| en N29e | speech | eleven_v4 |  | Because the King came to us first, we too go to one of the least beside us. |
+| en N30 | speech | eleven_v4 |  | “Your kingdom come” in the Lord’s Prayer is a prayer that says, “God, reign as King over the whole world and over my life.” |
+| en Q2 | speech | eleven_v4 |  | Your kingdom come, your will be done, on earth as it is in heaven. |

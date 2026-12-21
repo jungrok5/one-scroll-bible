@@ -650,7 +650,7 @@ export async function build(W, H) {
     const eR = sine((k - .25) / .6) * ZB.distanceTo(ZST), feet = [{ u: .2 * s - eR, lift: 0, x: -.02 * s }, { u: .14 * s - eR, lift: 0, x: .02 * s }];
     const bob = lerp(sit.bob, -.03 * s, kh) + .03 * s * ku, lean = -.06 - .46 * kf * (1 - ku) + .02 * ku;
     const push = toL(g, V(-.06, TY + .02, -2.38)), pw = sine(k / .25) * (1 - sine((k - .62) / .25));
-    let P2 = { ...id, feet, bob, lean, side: 0, twist: 0, breath: P.breath(t, .62), head: [lerp(-.25, .05, ku), 0], hands: [null, push], handsW: [0, pw] };
+    let P2 = { ...id, feet, bob, lean, seated: 1 - kh, side: 0, twist: 0, breath: P.breath(t, .62), head: [lerp(-.25, .05, ku), 0], hands: [null, push], handsW: [0, pw] };
     if (shot === 'b3' || shot === 'b4') { const h = handsAt(t), ph = pushLean(t);
       P2 = { ...id, feet: [{ u: .12 * s, lift: 0 }, { u: -.1 * s, lift: 0 }], bob: -.02 * s * ph, lean: -.12 - .5 * ph, side: 0, twist: 0, head: [-.3 * ph + .06 * (1 - ph), 0], breath: P.breath(t, .62),
         hands: h.on ? [toL(g, h.pts[0]), toL(g, h.pts[1])] : [null, null], handsW: h.on ? [h.w, h.w] : [0, 0] };
@@ -667,7 +667,8 @@ export async function build(W, H) {
     // #253: the robe from the knees to the floor over both shins (in g's frame, where the shins are)
     { const [L0, L1] = g.userData.legs, a = L0.shin.position.clone().add(L1.shin.position).multiplyScalar(.5), dir = V(0, 1, 0).applyQuaternion(L0.shin.quaternion).add(V(0, 1, 0).applyQuaternion(L1.shin.quaternion)).normalize().negate();   // (boneTo points the shin knee → ankle: up = −that)
       const top = a.clone().addScaledVector(dir, g.userData.ls / 2 + .075 * s), bot = a.clone().addScaledVector(dir, -g.userData.ls / 2); bot.y = .01;   // closed top just over the knees (an open one read as a bucket), the hem on the floor
-      GDRAPE.position.copy(top).add(bot).multiplyScalar(.5); GDRAPE.quaternion.setFromUnitVectors(V(0, 1, 0), top.clone().sub(bot).normalize()); GDRAPE.scale.set(s, top.distanceTo(bot), s * .8); GDRAPE.visible = true; }
+      GDRAPE.position.copy(top).add(bot).multiplyScalar(.5); GDRAPE.quaternion.setFromUnitVectors(V(0, 1, 0), top.clone().sub(bot).normalize()); GDRAPE.scale.set(s, top.distanceTo(bot), s * .8);
+      GDRAPE.visible = false; }   // #271 (owner 2026-12-13): the tube over the shins read as a knee and shin through the cloth — the robe itself now sits (people3d pose() P.seated, from rockSit)
   }
   // the purses, the coins and the hands in time — every purse slides on the table top under a hand
   const A1 = .2, A2 = .24;   // how far (m, toward the guest: +z) the first push moves the three purses, the second the big one

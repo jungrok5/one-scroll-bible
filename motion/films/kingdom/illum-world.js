@@ -40,6 +40,13 @@ export function buildIllum(W, H, paint, B) {
     dev: [B.Q16 + 1.0, B.Q16 + 3.6], open: [B.Q16 + 3.0, B.Q16 + 7.4], push: [B.N29, B.Q16 + 1.0] };
   // develop coordinates D: at zoom 1 a D point lands on the screen at (x, y − DY) — the miniature then sits exactly on the 3D frame
   const DY = 80, C0 = [540, 900];
+  // #288 (관리자 2026-12-13 19:01 "책이 3D로 바뀔 때 위치가 어긋나 있어"): landscape shows the page at scale SD = .82, centred (#153/#154),
+  // but the miniature still took the 3D paint pixel P at D = P + (0, DY) — the portrait mapping — so the painted world sat .82× and
+  // shifted against the 3D frame it dissolves into. Now the paint goes into D through the inverse of the develop-time xf(): D = C0 +
+  // (P − A0D) / SD, whatever the frame (portrait: SD 1, A0D (540, 820) → exactly the old P + (0, DY)).
+  const LANDD = W > H, SD = LANDD ? .82 : 1, A0D = LANDD ? [W / 2, H / 2 - 37 * SD] : [540, C0[1] - DY];
+  const pDy = y => C0[1] + (y - A0D[1]) / SD;
+  const paintD = (g, img) => { g.save(); g.translate(C0[0] - A0D[0] / SD, C0[1] - A0D[1] / SD); g.scale(1 / SD, 1 / SD); g.drawImage(img, 0, 0); g.restore(); };   // paint px → D
   const ARCH = { x: 0, y: 300, w: 1080, h: 1200, r: .66 };
   const FR = 46, PAGE = { x: -176, y: 104, w: 1432, h: 1666 };
   function archP(o = ARCH, inset = 0) { const x0 = o.x + inset, w = o.w - 2 * inset, y0 = o.y + inset, h = o.h - inset, p = new Path2D(), half = w / 2, r = w * o.r, al = Math.acos((r - half) / r), base = y0 + r * Math.sin(al);
@@ -136,20 +143,20 @@ export function buildIllum(W, H, paint, B) {
     mg.save(); mg.clip(ab);
     // the gold-leaf sky with punched rosettes (the whole arch first; the land covers its lower part)
     mg.fillStyle = '#b8862e'; mg.fillRect(ARCH.x, ARCH.y, ARCH.w, ARCH.h);
-    I.gold(mg, I.rectP(ARCH.x, ARCH.y, ARCH.w, ARCH.h), { lw: 0, punch: [ARCH.x, ARCH.y, ARCH.x + ARCH.w, ARCH.y + paint.horizonY + DY + 40, 44] });
+    I.gold(mg, I.rectP(ARCH.x, ARCH.y, ARCH.w, ARCH.h), { lw: 0, punch: [ARCH.x, ARCH.y, ARCH.x + ARCH.w, ARCH.y + pDy(paint.horizonY) + 40, 44] });
     // the world
-    mg.drawImage(paint.color, 0, DY);
+    paintD(mg, paint.color);
     // water: rows of small pale wave strokes (the illuminator's water), only on the lake
     { const wc = canvas(W, H), wx = wc.getContext('2d'), rr = rng(21); wx.lineCap = 'round';
       for (let y = paint.horizonY; y < H; y += 9) { const s = clamp((y - paint.horizonY) / 700, .3, 1.2); for (let x = (y * 13) % 31; x < W; x += 46 * s + rr() * 40 * s) {
           wx.strokeStyle = rr() < .5 ? 'rgba(240,244,250,.75)' : 'rgba(150,180,230,.7)'; wx.lineWidth = 1.2 + .8 * s; wx.beginPath(); wx.moveTo(x, y); wx.quadraticCurveTo(x + 5 * s, y - 3.5 * s, x + 10 * s, y); wx.quadraticCurveTo(x + 15 * s, y + 3 * s, x + 20 * s, y); wx.stroke(); } }
-      wx.globalCompositeOperation = 'destination-in'; wx.drawImage(paint.water, 0, 0); mg.drawImage(wc, 0, DY); }
+      wx.globalCompositeOperation = 'destination-in'; wx.drawImage(paint.water, 0, 0); paintD(mg, wc); }
     // paint texture (a little mottling in the flat colour, as tempera) and the ink
     mg.globalCompositeOperation = 'multiply'; mg.globalAlpha = .55; mg.fillStyle = mg.createPattern(vel, 'repeat'); mg.fillRect(ARCH.x, ARCH.y, ARCH.w, ARCH.h); mg.globalAlpha = 1; mg.globalCompositeOperation = 'source-over';
-    mg.drawImage(paint.ink, 0, DY);
+    paintD(mg, paint.ink);
     mg.restore();
     // where the gold shows in the miniature (the sky) — for the glint
-    sm.save(); sm.clip(ab); sm.fillStyle = '#fff'; sm.fillRect(ARCH.x, ARCH.y, ARCH.w, ARCH.h); sm.globalCompositeOperation = 'destination-out'; sm.drawImage(paint.color, 0, DY); sm.restore();
+    sm.save(); sm.clip(ab); sm.fillStyle = '#fff'; sm.fillRect(ARCH.x, ARCH.y, ARCH.w, ARCH.h); sm.globalCompositeOperation = 'destination-out'; paintD(sm, paint.color); sm.restore();
   }
   // ---------------------------------------------------------------- the desk (walnut in candlelight)
   const desk = (() => { const c = canvas(W, H), x = c.getContext('2d'), d = x.createImageData(W >> 1, H >> 1), r = rng(8), w2 = W >> 1, h2 = H >> 1;
@@ -206,7 +213,7 @@ export function buildIllum(W, H, paint, B) {
   // page was framed for 1080×1920 — centred at x 540 its top was cut, and scaled by H/1920 it was small. Now it is at the portrait's own
   // scale and centred — at the start it fills the frame's height (the desk round it in candlelight), the push ends at .82, where the
   // whole arch still fits under the top edge, and the frame then opens until the arch passes the 16:9 edges (FOPEN). Portrait unchanged.
-  const LAND = W > H, SL1 = .82, FOPEN = 2.3 * W / (ARCH.w * SL1);
+  const LAND = W > H, SL1 = SD, FOPEN = 2.3 * W / (ARCH.w * SL1);
   const sOfL = t => { if (!LAND) return sOf(t); if (t < T.open[0]) { const e = Math.log(zoomAt(t) / .64) / Math.log(1 / .64); return .64 * Math.pow(SL1 / .64, e); }
     return SL1 * Math.pow(FOPEN, eio(clamp((t - T.open[0]) / (T.open[1] - T.open[0])))); };
   // #159 the opening on the whole book: held while the candle comes up, then the push goes from the book to the page (the page's own

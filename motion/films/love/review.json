@@ -349,6 +349,15 @@
    "round": 0,
    "applied": "V-A(포스터 세로 P-v 배경 + A안 글, thumbs.json vhook) 세로 표지 시안 — P-v와 둘; 1시간 띠 두 장 모두 빨간 「1시간 반복 듣기」; sheet.mjs 세로 전곡 인스타·스레드 표지도 youtube_thumbs.vfull 따름",
    "applied_at": "2026-12-21 21:53 KST"
+  },
+  {
+   "at": "2026-12-21 22:23 KST",
+   "who": "관리자",
+   "said": "V-A로 하자 (세로 표지)",
+   "status": "applied",
+   "round": 0,
+   "applied": "song.json youtube_thumbs.vfull·youtube_vfull.thumb = V-A (쇼츠·인스타·스레드)",
+   "applied_at": "2026-12-21 22:23 KST"
   }
  ],
  "process_changes": [],

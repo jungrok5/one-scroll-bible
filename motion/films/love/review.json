@@ -304,6 +304,15 @@
    "round": 0,
    "applied": "공정에서 조각 쇼츠 기본값 뺌: 8단계 관문(쇼츠 2–3개 요구) 삭제, tasks/edit.md·shorts.md, 16단계 = 세로 전곡 하나를 유튜브·인스타·스레드에(관문도 vfull 기준)",
    "applied_at": "2026-12-21 19:21 KST"
+  },
+  {
+   "at": "2026-12-21 19:39 KST",
+   "who": "관리자",
+   "said": "응 세로 전곡만 올리자 (조각 쇼츠 없이)",
+   "status": "applied",
+   "round": 0,
+   "applied": "mv-edit.json shorts {} 유지, song.json youtube_vfull 기록 — 세로는 전곡(A안 2:59.5) 하나만 유튜브 쇼츠·인스타·스레드",
+   "applied_at": "2026-12-21 19:39 KST"
   }
  ],
  "process_changes": [],

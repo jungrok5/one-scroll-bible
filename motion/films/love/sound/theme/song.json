@@ -40,5 +40,9 @@
   "answer_with_title": "「그만하고 싶은 날」을 삶을 그만두고 싶다로 읽을 수도 있어(엘리야 19:4) 대답을 함께 둔다 — 썸네일 글 또는 설명란 첫 줄. 썸네일 글은 제목을 되풀이하지 않으므로(CRAFT 9 #244) 썸네일 = 대답이 맞다. 예: 「나 혼자가 아니었네요」 · 「로뎀나무 아래, 당신을 깨우는 손」",
   "shorts": "마지막 후렴 쇼츠 제목 후보 「나 혼자가 아니었네요」(제안 — 쇼츠 때 확정)"
  },
- "audio_original": "motion/films/love/sound/theme/audio/love-song.mp3"
+ "audio_original": "motion/films/love/sound/theme/audio/love-song.mp3",
+ "standalone": {
+  "said": "관리자 2026-12-21 (본편 만들까? → 「응 그렇게 바꿔줘」): 본편 없음 — 이 뮤비가 곧 영상(12-18 「뮤비를 영상으로 한 첫 번째 형태」). 노래·뮤비는 엘리야(왕상 19), 처음 본편 주제(호세아→탕자)는 다음 주제 후보로 남김",
+  "todo": "올리기 전: sheet.mjs·page.mjs·comments가 film_title로 「「…」 주제곡(OST)」·「이 노래가 나온 영상」을 쓰므로, standalone이면 그 줄 대신 「엘리야 이야기 · 열왕기상 19장」+개역개정 링크를 쓰게 도구를 고친다"
+ }
 }

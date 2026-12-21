@@ -88,7 +88,7 @@ export const GATES = {
     const ids = new Set(C.lyrics?.lines.map(l => l.id));
     for (const [n, s] of Object.entries(E.shorts || {})) { const len = s.b - s.a;
       if (len < 15 || len > 60) f.push(`쇼츠 ${n} 길이 ${len.toFixed(1)}초 (15–60)`); if (!ids.has(s.hook)) f.push(`쇼츠 ${n} hook ${s.hook} 가사 줄 id 아님`); if (!s.cover) f.push(`쇼츠 ${n} cover 없음`); }
-    if (!Object.keys(E.shorts || {}).length) f.push('쇼츠가 하나도 없다 — 후렴·이야기 대목 2–3개(관리자 2026-12-10 「숏츠 한두 개 더」)');
+    // 쇼츠 조각은 기본으로 만들지 않는다 — 세로는 전곡 하나(관리자 2026-12-21). 따로 만들 때만 아래 길이·hook·cover를 본다.
     return f; },
   render: C => { const f = []; for (const o of ['h', 'v']) for (const [n] of C.edit.renders) if (!existsSync(join(C.work, `${o}-${n}.mp4`))) f.push(`${o}-${n}.mp4 없음 — song/render.mjs {film} ${o} ${n}`); return f; },
   build: C => { const f = [], F = files(C), src = Math.max(mt(C.path('mv-edit.json')), mt(C.path('mv-lyrics.json')));
@@ -136,7 +136,9 @@ export const GATES = {
       for (const x of arr) if (x.published && !x.archived && !x.hide && !x.caption_edited && !x.replied && !x.hub_posted)
         f.push(`${pl} ${x.scene}: 허브 줄 없음 — ${pl === 'threads' ? '답글로 social.json hub_line(→ replied)' : '캡션 수정(→ caption_edited)'}`);
     return f; },
-  shorts: C => { const f = [], So = J(C.path('social.json')) || {};
+  shorts: C => { const f = [], So = J(C.path('social.json')) || {};   // 세로 전곡 하나가 세 곳에(관리자 2026-12-21 — 조각 쇼츠는 만들지 않음)
+    if (!rec(C, 'vfull')?.id) f.push('세로 전곡: 유튜브 안 올림(uploaded.json key vfull)');
+    for (const p of ['instagram', 'threads']) if (!(So[p] || []).find(x => x.scene === 'vfull')?.published) f.push(`세로 전곡: ${p} 게시 기록 없음(social.json scene vfull)`);
     for (const n of Object.keys(C.edit.shorts || {})) { const r = rec(C, 'short-' + n), at = r?.publish_at;
       if (!r?.id) { f.push(`쇼츠 ${n}: 유튜브 안 올림/예약 안 함`); continue; }
       if (at && isSundayKST(at)) f.push(`쇼츠 ${n}: 주일(KST) 공개 ${at}`);
@@ -193,15 +195,15 @@ export const STAGES = [
   { id: 'pick', n: 5, name: '두 분이 듣고 1·2위와 이유' },
   { id: 'master', n: 6, name: '고른 곡 받기·구간·제목(= 후렴 첫 줄)', approve: '관리자가 다운로드 OK' },
   { id: 'lyrics', n: 7, name: '가사 시각·줄 id', run: [['node', 'motion/films/song/lyrics.mjs', '{film}']] },
-  { id: 'edit', n: 8, name: '장면 편집표·쇼츠 고르기', approve: null },
+  { id: 'edit', n: 8, name: '장면 편집표', approve: null },
   { id: 'render', n: 9, name: '글자 없는 화면(가로·세로)', run: [['node', 'motion/films/song/render.mjs', '{film}', 'h'], ['node', 'motion/films/song/render.mjs', '{film}', 'v']] },
-  { id: 'build', n: 10, name: '한 번·1시간·쇼츠·전곡 세로 만들기 + 유튜브 1440p 사본', run: [['node', 'motion/films/song/build.mjs', '{film}', 'single'], ['node', 'motion/films/song/build.mjs', '{film}', 'loop'], ['node', 'motion/films/song/build.mjs', '{film}', 'shorts'], ['node', 'motion/films/song/build.mjs', '{film}', 'vfull'], ['node', 'motion/films/song/build.mjs', '{film}', 'upload-copy']] },
+  { id: 'build', n: 10, name: '한 번·1시간·전곡 세로 만들기 + 유튜브 1440p 사본', run: [['node', 'motion/films/song/build.mjs', '{film}', 'single'], ['node', 'motion/films/song/build.mjs', '{film}', 'loop'], ['node', 'motion/films/song/build.mjs', '{film}', 'shorts'], ['node', 'motion/films/song/build.mjs', '{film}', 'vfull'], ['node', 'motion/films/song/build.mjs', '{film}', 'upload-copy']] },
   { id: 'thumbs', n: 11, name: '썸네일·세로 표지', run: [['py', 'motion/films/song/thumbs.py', '{film}']] },
   { id: 'sheet', n: 12, name: '올릴 글(서로 가리키는 링크)', run: [['node', 'motion/films/song/sheet.mjs', '{film}']] },
   { id: 'upload', n: 13, name: '비공개 올리기(AI 표시) → 일부 공개로 관리자 확인', approve: '관리자가 일부 공개로 보고 OK' },
   { id: 'publish', n: 14, name: '공개 + 재생목록', approve: '관리자가 공개 OK (주일 KST 아님)' },
   { id: 'links', n: 15, name: '서로 가리키기(설명·고정 댓글·최종 화면·관련 동영상)' },
-  { id: 'shorts', n: 16, name: '쇼츠 하루 하나 예약(유튜브·인스타·스레드)' },
+  { id: 'shorts', n: 16, name: '세로 전곡 올리기(유튜브 쇼츠·인스타·스레드)' },
   { id: 'captions', n: 17, name: '27개 언어 가사 자막 + 번역 제목·설명', run: [['node', 'motion/films/song/captions.mjs', '{film}'], ['node', 'motion/films/song/sheet.mjs', '{film}']] },
   { id: 'score', n: 18, name: '악보(멜로디·코드 PDF · 기타 코드 PDF) — 7. 가사 시각 뒤 언제든', run: [['node', 'motion/films/song/score/make.mjs', '{film}']], approve: '반주자(사람)가 check.mp3를 들으며 확인' },
   { id: 'guitar', n: 19, name: '기타 버전(노래·연주곡) — 6. 전곡 뒤 언제든', approve: '관리자가 비용 OK (Suno 크레딧 약 20)' },

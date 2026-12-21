@@ -137,7 +137,9 @@
    "why": "12/18 개념 질문 쇼츠를 올린 날의 릴스가 1,377회로 인스타 1위인데, 같은 클립이 유튜브에선 4편 중 꼴찌(445회). 날짜로 맞춘 추측이라 확정 못 함 (analytics/2026-12-21/instagram.json)",
    "blocks": "",
    "proceed": false,
-   "status": "open"
+   "status": "answered",
+   "answer": "관리자: ㄱㄱ (2026-12-21, D9·D11 추천대로)",
+   "answered": "2026-12-21"
   },
   {
    "id": "D10",
@@ -168,7 +170,9 @@
    "why": "같은 곡·같은 그림: 반복 듣기 노출 1,900 · CTR 4.4% / 가사 영상 노출 779 · CTR 2.3%, 들어온 사람은 30초 55%·평균 41%로 잘 들음 (인사이트 song-loop-entry, analytics/2026-12-21)",
    "blocks": "",
    "proceed": false,
-   "status": "open"
+   "status": "answered",
+   "answer": "관리자: ㄱㄱ (2026-12-21, D9·D11 추천대로)",
+   "answered": "2026-12-21"
   }
  ]
 }

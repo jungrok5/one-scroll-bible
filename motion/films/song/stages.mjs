@@ -28,6 +28,8 @@ export const GATES = {
     if (!existsSync(C.path('brief.md'))) return ['brief.md 없음 — song.mjs new가 틀을 만든다, 채우는 법은 song.mjs task {film} brief'];
     const t = readFileSync(C.path('brief.md'), 'utf8');
     for (const h of BRIEF_HEADS) if (!t.includes(h)) f.push(`brief.md에 「${h}」 절 없음`);
+    // 설계서 2판(2026-12-22, 관리자 「두번째 노래인데 … 다음엔 반영하자」): 인물 한 사람 · 내보내기 계획 — 그 전에 만든 곡(brief_v 없음)은 묻지 않는다
+    if (m.brief_v >= 2) for (const h of ['## 인물', '## 내보내기']) if (!t.includes(h)) f.push(`brief.md에 「${h}」 절 없음 (CRAFT 12절)`);
     if (/\(채우기\)/.test(t)) f.push('brief.md에 아직 (채우기)가 남음');
     if (!m.reference?.song) f.push('make.json reference 없음 — 기준곡(기본: 머무르 「꿈꾸던 어른이 되었나요?」, CRAFT 2절)');
     return f; },
@@ -54,6 +56,8 @@ export const GATES = {
     const calls = files.flatMap(x => J(C.path(x))?.calls || []);
     if (!calls.length) f.push(`${files.join(' ')}: calls 없음`);
     for (const c of calls) { if (!c.idempotency_key) f.push(`호출 「${c.title || '?'}」 idempotency_key 없음`); if (!(c.clips || []).every(x => x.id)) f.push(`호출 「${c.title || '?'}」 clip id 없음`); }
+    // 가사 확정 전 시안은 한 차례만(2026-12-22): 「love」는 버려진 가사 위에 시안 여섯 차례(약 20크레딧씩) — 고른 소리가 가사와 함께 버려졌다
+    if (m.brief_v >= 2 && files.length > 1 && !m.lyrics_locked?.said) f.push(`시안 ${files.length}차 — 둘째 차례부터는 가사 확정 뒤(make.json lyrics_locked = { said, at, file }). 가사는 읽어서 고르고, 소리만 바꿔 보는 차례도 확정 뒤에`);
     if (new Set(calls.map(c => c.style)).size < 2) f.push('스타일이 하나뿐 — 검증된 A·C 두 스타일(CRAFT 6절)');
     // 관리자가 가사로 한 안을 골랐으면(make.json one_draft = { said, at }) 한 안 × 스타일 2개로 충분 — kingdom:2 2안(2026-12-13 「가사만 보면 2안이 맘에 들어」)
     if (new Set(calls.map(c => c.lyrics)).size < 2 && !m.one_draft?.said) f.push('가사안이 하나뿐 — 2–3안(CRAFT 7절), 관리자가 한 안을 골랐으면 make.json one_draft = { said, at }');

@@ -43,7 +43,7 @@ if (cmd === 'new') {
     title: null, film_title: title, clip: null, audio: null, duration: null, work: R.slug ? `${R.film}-song-${R.slug}` : `${R.film}-song`, loop_minutes: 60, approvals: {},
     authorship: { lyrics: '관리자가 주제를 정하고 그 주제로 영상을 만들었고, 가사는 그 영상의 이야기에서 쓴다(AI 초안 → 관리자가 고름·다듬음; 초안 lyrics-v*.md 보관)', music: 'Suno v6 Pro' } });
   W(join(dir, 'make.json'), { _about: '곡 만들기 기록(1–6단계) — 기준과 이유는 motion/films/song/CRAFT.md', reference: { song: '꿈꾸던 어른이 되었나요?', artist: '머무르', analysis: 'motion/films/song/CRAFT.md 2절', why: '기본 기준곡(관리자 2026-12-06 #173)' },
-    drafts: [], reviews: [], for_sketch: null, quotes: {}, styles: [], sketches: [], pick: null, master: null });
+    brief_v: 2, drafts: [], reviews: [], for_sketch: null, quotes: {}, styles: [], sketches: [], pick: null, master: null });
   writeFileSync(join(dir, 'brief.md'), readFileSync(join(import.meta.dirname, 'templates/brief.md'), 'utf8').replaceAll('{film}', film).replaceAll('{film_title}', title)
     .replaceAll('{others}', others.length ? others.join(' · ') : '(없음 — 이 영상의 첫 곡)'));
   console.log(`만듦: ${dir}/song.json · make.json · brief.md\n다음: node motion/films/song/song.mjs task ${film} brief`); process.exit(0);

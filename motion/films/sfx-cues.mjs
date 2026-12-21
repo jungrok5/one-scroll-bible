@@ -15,7 +15,7 @@
 //   when the item has no sound of its own. Level: db = target − the LUFS of the part of the file used (soft → target.soft), but never
 //   so loud that its sample peak passes target.peak (−12 dBFS; soft −16). beds: [{ id, t, len, what, sound }] — sounds no action asks
 //   for (low air under a dead-silent hole in the music before a big entry, rule sound-soft-warm); select keeps them.
-import { readFileSync, writeFileSync, existsSync, readdirSync, copyFileSync, mkdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, copyFileSync, mkdirSync, statSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -82,7 +82,7 @@ if (cmd === 'pick') {
     for (const id of ids) { const pr = [...P.items, ...(P.beds || [])].find(x => x.sound?.new?.id === id)?.sound.new.prompt; if (!pr) continue;
       for (const t of 'ab') { const k = keyOf(id, t); if (k && !clap[k]) need.push({ id: k, file: join(T, `${id}-${t}.mp3`), want: pr }); } }
     if (need.length) { const lf = join(T, '.clap-in.json'); writeFileSync(lf, JSON.stringify(need));
-      const r = spawnSync(CPY, [join(HERE, 'sfx-clap.py'), lf, '--json'], { encoding: 'utf8', maxBuffer: 1 << 26, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+      const r = spawnSync(CPY, [join(HERE, 'sfx-clap.py'), lf, '--json'], { encoding: 'utf8', maxBuffer: 1 << 26, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } }); rmSync(lf, { force: true });   // temp input — gone once read (2026-12-18)
       try { for (const x of JSON.parse(r.stdout.trim().split('\n').pop())) clap[x.id] = { want: x.want, wrong: x.wrong, wrong_s: x.wrong_s, suspect: x.suspect };
         writeFileSync(CF, JSON.stringify(clap, null, 1) + '\n'); } catch { console.log('  sfx-clap.py 실패 — ' + (r.stderr || '').slice(-200)); } } }
   const score = (x, id) => (x.I < -45 ? 100 : 0) + (fault(x, id) ? 200 : 0) + (x.clap?.suspect ? 150 : 0) - (x.clap ? (x.clap.want - x.clap.wrong_s) * 20 : 0)

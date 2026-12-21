@@ -11,6 +11,7 @@ on:
     paths:
       - 'i18n/**.json'
       - 'index.html'
+      - 'film/**/i18n/**.json'
 
 permissions:
   contents: read
@@ -36,10 +37,17 @@ jobs:
         run: |
           base='${{ github.event.pull_request.base.sha }}'
           codes=$(git diff --name-only "$base" HEAD -- 'i18n/*.json' \
-            | sed -E 's#^i18n/(.+)\.json$#\1#' | sort -u | tr '\n' ' ')
+            | sed -E 's#^i18n/(.+)\.json$#\1#' | grep -E '^[A-Za-z0-9-]+$' | sort -u | tr '\n' ' ')   # code-shaped names only (used in shell below)
           echo "codes=$codes" >> "$GITHUB_OUTPUT"
           echo "## 번역 검증 / Translation validation" >> "$GITHUB_STEP_SUMMARY"
           echo "변경된 언어 / Changed languages: \`${codes:-(none)}\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 영상 번역 HTML 허용 목록 (html-check — 게이트 / gate)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only -z --diff-filter=d "$BASE" HEAD -- 'film/**/i18n/*.json' 'film/*/i18n/*.json' > film-changed
+          if [ -s film-changed ]; then xargs -0 node .claude/skills/add-language/lib/html-check.mjs < film-changed; else echo 'no film translation changes'; fi
 
       - name: 구조 검증 (validate — 게이트 / gate)
         if: steps.changed.outputs.codes != ''

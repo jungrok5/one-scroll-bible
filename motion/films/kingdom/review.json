@@ -4,7 +4,7 @@
  "_about": "A film's state and decisions — every field a gate reads (film.mjs new copies this). Fill by stage: topic → logline·topic_*; script → story_spine·ending·parts·looks·message_check; review → artifact_url; picture → shots_check; clips → clips; site → site_slug. Feedback and rounds only through film.mjs feedback/applied/round.",
  "stage": "picture",
  "round": 9,
- "status": "4묶음 제작 중(10-4 가이사랴·삭개오·마 25)",
+ "status": "완료 — 한국어판·국제판 공개, 자막 27개 언어, 사이트 /film/kingdom/ (2026-12-18)",
  "logline": "예수님이 가장 많이 하신 말은 하나님 나라 — 하나님이 왕으로 다스리시는 것이다. 그 말을 삼 년 동안 곁에서 들은 베드로도 끝까지 잘못 알아들어 칼을 뽑고 세 번 부인하고 통곡했지만, 왕은 십자가로 문을 여시고 숯불 앞에서 그를 다시 부르셨으며, 그는 땅 끝까지 그 나라를 들고 나갔다. 이제 그 차례는 우리다.",
  "topic_id": "kingdom",
  "topic_evidence": [
@@ -519,11 +519,16 @@
    "status": "1안 다듬는 중(그분 쪽에서 본 컷·횃불·통곡 끝 자세·밝기) → 이상 확인 → 확정",
    "lake": "관리자 2026-11-24: 호수는 B + 물속만 A의 그물(소용돌이 뺌) — 1부 A 물속 77.7–80.55 → B 밧줄 끊어짐, 7부 A 물속 824.2–831.4 → B 밧줄 버팀",
    "rooster": "관리자 2026-11-24: 5부는 B. 칼 구간 떨림 제거, 돌아보심을 베드로 시점으로, 통곡을 도망·쓰러짐·흐느낌으로(rounds/r10-pilot/rooster-b2.md). 돌아보심 약 12초·통곡 약 20초로 늘림 — 합칠 때 script at에 반영 · 2026-11-24 관리자: 끌려가심(2)은 괜찮음, 통곡(1)은 서 있는 부분 빼기 + 영화감독을 불러 베드로의 감정이 전달될 연출을 처음부터(rounds/r10-pilot/director-brief.md → director-plan.md) · 2026-11-24 관리자: 감독안 1안 「뜰 건너 한 시선」으로 결정(bw-rooster-p1.js)"
+  },
+  {
+   "at": "2026-12-17",
+   "what": "Korean render stamps re-stamped e2e23c13d1c64c9d → cc3d349d40c31d93 without re-rendering",
+   "why": "only lib-film.js changed (F.tallH for translated landscape renders; it returns false for Korean). Verified: srcHash with the pre-change lib-film.js equals the stamped hash."
   }
  ],
  "artifact_url": "https://claude.ai/artifact/EMqkzm6bSeJubrJ89kiA12",
  "shots_check": {
-  "render": "e2e23c13d1c64c9d",
+  "render": "cc3d349d40c31d93",
   "at": "2026-12-13",
   "misses": [
    {
@@ -541,7 +546,8 @@
   ],
   "note": "#255 글자 크기만 바뀜 — 그림·screen 문장 그대로라 이전 확인을 이어받음 · #256 줄바꿈·2:46 전환만 구간 렌더(스틸·밝기로 확인), render d5a5cf88c6c11edf",
   "render_prev": "d5a5cf88c6c11edf",
-  "carried": "나머지 구간은 render-diff로 v8.2(d5a5cf88, 2026-12-13 검수)와 그림이 같음을 확인(motion/out/kingdom-{h,v}-diff-v82.json) — 그 검수 결과를 이어 씀"
+  "carried": "나머지 구간은 render-diff로 v8.2(d5a5cf88, 2026-12-13 검수)와 그림이 같음을 확인(motion/out/kingdom-{h,v}-diff-v82.json) — 그 검수 결과를 이어 씀",
+  "restamped": "2026-12-17 same video, fingerprint re-stamped (only lib-film.js changed, Korean-neutral) — check carried over from e2e23c13d1c64c9d"
  },
  "clips": [
   {
@@ -5132,6 +5138,15 @@
    "round": 9,
    "applied": "site-yt.mjs(새 도구) · rules site-youtube-player · tasks/site.md 기본으로 · vercel.json CSP frame-src youtube-nocookie · film/kingdom/ + films.json · page-shot.mjs가 http URL도 받게",
    "applied_at": "2026-12-17 10:44 KST"
+  },
+  {
+   "at": "2026-12-17 23:46 KST",
+   "who": "관리자",
+   "said": "응 둘다해 (사이트 배포 + 그리스도 국제판 연결)",
+   "status": "applied",
+   "round": 9,
+   "applied": "그리스도 연결: xlinks gl-series christ h·v + ko-series christ v ko(4/4·3/3). 배포: origin/main(보안 점검 1a05454f) 합친 뒤 ff로 main — 사이트 변경은 /film/kingdom/·films.json·vercel.json CSP frame-src youtube-nocookie(+문서)",
+   "applied_at": "2026-12-17 23:49 KST"
   }
  ],
  "process_changes": [
@@ -5208,6 +5223,10 @@
    "picture": {
     "at": "2026-12-16T11:09:52.229Z",
     "note": "관리자: 승인기록해 (2026-12-16, 본편 공개 뒤 소급 기록 — 그림은 공개본으로 확인)"
+   },
+   "intlpub": {
+    "at": "2026-12-17T06:58:34.115Z",
+    "note": "관리자: 공개해"
    }
   }
  },
@@ -8975,7 +8994,7 @@
   }
  ],
  "anomaly_check": {
-  "render": "e2e23c13d1c64c9d",
+  "render": "cc3d349d40c31d93",
   "at": "2026-12-13",
   "by": "에이전트(그린 사람 아님) — 시트 199장 전부 + 이음매 5곳·전환 프레임 단위",
   "issues": [
@@ -9798,7 +9817,8 @@
    "motion/out/frames/kingdom-r14fix-h-103",
    "motion/out/frames/kingdom-r14fix-h-524",
    "motion/out/frames/kingdom-r14fix-h-1220"
-  ]
+  ],
+  "restamped": "2026-12-17 same video, fingerprint re-stamped (only lib-film.js changed, Korean-neutral) — check carried over from e2e23c13d1c64c9d"
  },
  "confirmed_shots": {
   "CAES": "#145 \"가이사랴는 이걸로 하자\" (5c83f445)",
@@ -9812,7 +9832,7 @@
  },
  "_confirmed_shots_note": "관리자가 확정한 장면(편집표 블록 → 그 말). anomaly-triage.mjs가 이 안의 이상(샷 가장자리 0.3초 밖)을 다시 묻지 않는다(#190). SHORTS 블록은 방·빈 길·골목이 섞여 있어 넣지 않음.",
  "anomaly_check_h": {
-  "render": "e2e23c13d1c64c9d",
+  "render": "cc3d349d40c31d93",
   "at": "2026-12-13",
   "issues": [
    {
@@ -10040,7 +10060,8 @@
      "kept": "관리자 2026-12-15 \"최종버전을 유튜브에 올려줘 일부공개로 컨펌 다 했잖아\" — v8.2 전체를 보고 넘긴 그림을 이 렌더(e2e23c13)로 확정"
     }
    ]
-  }
+  },
+  "restamped": "2026-12-17 same video, fingerprint re-stamped (only lib-film.js changed, Korean-neutral) — check carried over from e2e23c13d1c64c9d"
  },
  "waivers": [
   {
@@ -10135,7 +10156,7 @@
   "portrait_long": "비공개 — 관리자 2026-12-15 #308 \"세로는 비공개로 바꿔\" (공개 18:34 → 같은 날 비공개, FQiYaXRCOiw)"
  },
  "intl_progress": {
-  "at": "2026-12-17",
+  "at": "2026-12-18",
   "done": [
    "한국어 본편 가로·세로 공개(2026-12-15) · 한국어 자막 · 자동 자막 1차 삭제",
    "1~9단계 끝(2026-12-16)",
@@ -10151,17 +10172,18 @@
    "영어판 가로 재렌더(F.tallH) · 78ed6ef9 cherry-pick",
    "영어판 확정: kingdom-en-h-narr.mp4 (글자 배치 4차 MAJOR 0)",
    "국제판 제목·설명 검수 반영(#320) · 썸네일 A-peter-en/es/pt-BR",
-   "13단계 대화 피드백 정리 105건(#321)"
+   "13단계 대화 피드백 정리 105건(#321)",
+   "국제판 비공개 업로드 VsErViajopM(1440p, 2026-12-17) · es·pt-BR 제목·설명 · 자막 국제판 27/한국어판 27 · 10·11단계 통과",
+   "사이트 /film/kingdom/ (site-yt.mjs, 국제판 링크 포함) — 배포 전",
+   "12 국제판 공개(관리자: 공개해, 2026-12-17) · 언어 재생목록 19 + 시리즈 재생목록 · 홈 탭 추천 영상 · xlinks · 최종 화면(14분 영어 + 구독, 끝 5초) · 자동 자막 en 지움",
+   "「그리스도」 국제판·한국어 세로 연결(관리자 \"응 둘다해\")",
+   "사이트 main 배포(관리자 \"응 둘다해\") — /film/kingdom/",
+   "1~13단계 모두 통과(2026-12-18) · 9단계 링크 점검 다시 35/35",
+   "정리(관리자 \"디스크지우는건 영상끝나면\"): 이전 세션 scratchpad 7a7b3a4e-… 16G · motion/out/seg-film-en-h-4·5.mp4 지움"
   ],
   "running": [],
   "owner": [],
-  "next": [
-   "사이트 /film/kingdom/ — 가벼운 유튜브 플레이어(관리자 2026-12-17), CSP frame-src youtube-nocookie · main 배포는 관리자 허락 뒤",
-   "국제 채널 비공개 업로드(Studio) → intl.mjs api --no-captions → 자막 26개(studio-caption.js) → asr-off",
-   "한국어판 가로 자막 27개(ko-timing) → asr-off",
-   "12 국제판 공개 — 관리자가 업로드본을 보고 OK한 뒤",
-   "영상 끝: 7a7b3a4e scratchpad 16G + seg-film-en-h-4·5.mp4 지우기"
-  ]
+  "next": []
  },
  "feedback_sweep": {
   "at": "2026-12-17",

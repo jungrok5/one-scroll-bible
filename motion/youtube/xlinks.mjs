@@ -2,7 +2,7 @@
 // Rules + lines live in xlinks.json; video ids come from uploaded.json — never from here.
 //   node motion/youtube/xlinks.mjs audit                    → every video's description checked for its links (≈1 unit per 50 videos)
 //   node motion/youtube/xlinks.mjs apply [--kind k] [--dry] [--max N] → insert the missing lines (50 units per video;
-//        --dry writes motion/out/xlinks/<id>.txt). Kinds: ko-film ko-shorts ko-silence400 gl-film gl-silence400
+//        --dry writes motion/out/xlinks/<id>.txt). Kinds: ko-film ko-shorts ko-silence400 gl-film gl-silence400 ko-series gl-series
 //   node motion/youtube/xlinks.mjs comment <videoId> <key>  → post xlinks.json[<key>] as a top-level comment on the
 //        international channel (50 units). Pin it in Studio afterwards (the API cannot pin).
 // Credentials: YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN (Korean) / YT_REFRESH_TOKEN_GLOBAL — never printed.
@@ -46,6 +46,17 @@ function targets() {
     for (const [L, t] of Object.entries(X.silence400)) need[L === 'en' ? 'default' : L] = [[yt(G.film[L].id), line(t.film14, yt(G.film[L].id))],
       ['/@bibleinonescroll/playlists', line(t.langs, url('intl_playlists'))], [url('ko_silence400'), line(t.korean, url('ko_silence400'))]];
     T.push({ kind: 'gl-silence400', ch: 'gl', id, label: `400 ${k}`, need }); }
+  // every other series film (intl-layout.json series_order; 2026-12-17 「kingdom」): the international video links its language's
+  // 14-min film, the playlists and its Korean original; the Korean video links the international channel. Lines reuse xlinks.json
+  // silence400 (reviewed; "Korean original" is film-neutral).
+  const L0 = JSON.parse(readFileSync(join(HERE, 'intl-layout.json'), 'utf8')).series_order || [];
+  for (const f of L0.filter(f => f !== 'silence400')) for (const k of ['h', 'v']) {
+    const gid = G.films?.[f]?.[k]?.id, kid = U[f]?.[k]?.id;
+    if (kid) T.push({ kind: 'ko-series', ch: 'ko', id: kid, label: `${f} ${k} ko`, need: { default: ko } });
+    if (!gid) continue; const need = {};
+    for (const [L, t] of Object.entries(X.silence400)) need[L === 'en' ? 'default' : L] = [[yt(G.film[L].id), line(t.film14, yt(G.film[L].id))],
+      ['/@bibleinonescroll/playlists', line(t.langs, url('intl_playlists'))], ...(kid ? [[yt(kid), line(t.korean, yt(kid))]] : [])];
+    T.push({ kind: 'gl-series', ch: 'gl', id: gid, label: `${f} ${k}`, need }); }
   return T;
 }
 // insert after the last line with the site address, else after the last ▶ line, else before the hashtags / at the end
@@ -66,7 +77,7 @@ const missing = (t, v) => [...forbidden(t, v).map(s => ['default', `(must not li
 
 const [cmd, ...rest] = process.argv.slice(2), flag = n => { const i = rest.indexOf(n); return i < 0 ? null : rest[i + 1]; };
 if (cmd === 'audit' || cmd === 'apply') {
-  let T = targets(); const kind = flag('--kind'); if (kind) T = T.filter(t => t.kind === kind);
+  let T = targets(); const kind = flag('--kind'); if (kind) T = T.filter(t => t.kind === kind); const only = flag('--id'); if (only) T = T.filter(t => t.id === only);   // --id <videoId>: one video only (2026-12-17)
   const got = await fetchAll(T), dry = rest.includes('--dry'), max = +(flag('--max') || 1e9); let done = 0;
   const byKind = {}; for (const t of T) { const v = got[t.id], m = v ? missing(t, v) : [['default', '(video not found)', null]]; (byKind[t.kind] ||= []).push({ t, v, m }); }
   for (const [k, list] of Object.entries(byKind)) { const bad = list.filter(x => x.m.length);

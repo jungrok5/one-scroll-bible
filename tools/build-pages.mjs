@@ -183,7 +183,10 @@ const FONT_SUB = {
 };
 const DEFAULT_TITLE='Noto Serif, serif', DEFAULT_SUB='Noto Sans, sans-serif';
 
-const xml = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+// xml() also escapes " — it fills attribute values (meta content="…") as well as text (security review 2026-12-13)
+const xml = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// JSON placed inside <script>: \u003c keeps a '</script>' in pack text from closing the element (still valid JSON/JS)
+const jsonScript = x => JSON.stringify(x).replace(/</g, '\\u003c');
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
 // ---- 원본 읽기 + 인라인 데이터(EPOCHS/CORE/EN_PACK) 추출 ----
@@ -328,7 +331,7 @@ function ldBlock({ name, desc, url, code, s, modified }){
   const graph = faq && faq.mainEntity.length
     ? [site, org, article, { ...faq, name: `${name} — FAQ`, url, inLanguage: code, isPartOf: { '@id': site['@id'] } }]
     : [site, org, article];
-  return '<script type="application/ld+json">\n' + JSON.stringify({ '@context':'https://schema.org', '@graph': graph }) + '\n</script>';
+  return '<script type="application/ld+json">\n' + jsonScript({ '@context':'https://schema.org', '@graph': graph }) + '\n</script>';
 }
 
 // ---- OG 이미지 생성 (단일 공용·언어 중립: 십자가 도형 + 도메인만) ----
@@ -390,7 +393,7 @@ const HREF = hreflangBlock();
 // Which langs the cross-linked surfaces have (for the relink() helper on every main page).
 // main = every language; about/maps = only langs with a pack in i18n/<slug>/.
 // about/maps language availability for the relink() helper — reuse build-subpages' langsFor (single impl).
-const XLANGS_SCRIPT = `<script>window.__XLANGS__=${JSON.stringify({ about: subLangsFor('about'), maps: subLangsFor('maps') })};</script>`;
+const XLANGS_SCRIPT = `<script>window.__XLANGS__=${jsonScript({ about: subLangsFor('about'), maps: subLangsFor('maps') })};</script>`;
 
 function makePage(m){
   const url = `${ORIGIN}/${m.code}/`;
@@ -571,7 +574,7 @@ ${iconLinks}
 <meta name="twitter:title" content="${xml(title)}" />
 <meta name="twitter:description" content="${xml(desc)}" />
 <meta name="twitter:image" content="${OG_URL}" />
-<script type="application/ld+json">${JSON.stringify({ '@context':'https://schema.org', '@type':'CollectionPage', name: title, url: `${ORIGIN}/languages/`, description: desc, inLanguage: 'en', isPartOf: { '@type':'WebSite', name: EN.brand, url: `${ORIGIN}/` }, numberOfItems: LANGS.length })}</script>
+<script type="application/ld+json">${jsonScript({ '@context':'https://schema.org', '@type':'CollectionPage', name: title, url: `${ORIGIN}/languages/`, description: desc, inLanguage: 'en', isPartOf: { '@type':'WebSite', name: EN.brand, url: `${ORIGIN}/` }, numberOfItems: LANGS.length })}</script>
 <style>
   :root{--bg:#0e1118;--ink:#f4efe6;--muted:#9aa3b2;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.045);--accent:#e9b949;color-scheme:dark}
   :root.sepia{--bg:#efe6d3;--ink:#2b2519;--muted:#7a6f5a;--line:rgba(0,0,0,.14);--card:rgba(0,0,0,.035);--accent:#b07d23;color-scheme:light}

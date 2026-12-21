@@ -1,5 +1,5 @@
 # 4. 그리기 · 렌더 — {film}
-참고로 읽기: canvas-film `SCENE-RULES.md`·`BODY-CHECK.md`(인물이 움직이면)·`LESSONS.md`, review.json `looks`(이 표대로 장면마다 그 화풍).
+참고로 읽기: canvas-film `SCENE-RULES.md`·`BODY-CHECK.md`(인물이 움직이면)·`LESSONS.md`, review.json `looks`(이 표대로 장면마다 그 화풍 · `grammar` 숏 계획대로 크기·앵글·관객 자리·구도 장치 — `pipeline/briefs/shot-grammar.md`의 그리는 법·넘지 않는 선).
 그리기: 장면 하나 = 화풍 하나의 모듈(`films/{film}/<화풍>-<장면>.js`), 새 화풍 엔진은 `look-*.js`(영상이 끝나면 motion-skills 키트로).
 글자·동작 시각은 목소리에서 온다(`sound/sync-ko.json`, `Film.hlk`·`Film.timed`) — 시각을 손으로 적지 않는다. 그리는 동안은 부분 렌더(`render.mjs --from/--to`). 통째 렌더 뒤 그림·목소리가 바뀌면 그 구간만 `rerender.mjs {film} <h|v> <from-to,…>`(렌더 지문 v2가 공용 코드·목소리 시각까지 보고, 구간 밖 프레임을 다시 그려 비교해 바뀌었으면 멈춘다, #187).
 샷은 말에 묶는다(rules shots-follow-lines, 관리자 #189): 편집표(CLIPS)를 쓰면 영상 쪽 시각은 모두 `A('<줄>', ±초)`(0과 끝만 숫자), 샷마다 그 줄 끝 주석에 보여 주는 줄 id(`// N01 N03: …`). `node motion/films/shot-sync.mjs {film}` — 고정 시각·샷 밖·빈 곳이 0이어야 렌더한다(`film.mjs run {film} picture`의 첫 단계).

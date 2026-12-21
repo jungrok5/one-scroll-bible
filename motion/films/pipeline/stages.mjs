@@ -267,6 +267,7 @@ const G = {
     for (let i = 1; i < L.length; i++) if (L[i].look === L[i - 1].look && !L[i].same_reason) why.push(`${L[i - 1].scene} → ${L[i].scene}: 같은 화풍이 이어진다(same_reason 없음)`);
     // rule direction-per-scene (관리자 2026-11-18): films made with a format (from 「kingdom」 on) name a film reference, a camera line and the hand-off per scene
     if (c.review.format) for (const l of L) { const miss = ['film_ref', 'camera', 'out'].filter(k => !l[k]); if (miss.length) why.push(`${l.scene}: 연출 ${miss.join('·')} 없음(rule direction-per-scene)`); }
+    why.push(...shotGrammar(c, L));
     return why.length ? { ok: false, why } : pass(); },
   reviews: c => { const f = join(ROOT, 'motion/reviews', `film-${c.film}-script.md`); if (!existsSync(f)) return fail(`motion/reviews/film-${c.film}-script.md 없음`);
     const t = readFileSync(f, 'utf8'), why = []; if (!/관점 검수/.test(t)) why.push('리뷰 기록에 관점 검수가 없다'); if (!/성경 잘 모르는/.test(t)) why.push('리뷰 기록에 1번 대상(성경 잘 모르는 크리스천) 리뷰가 없다');
@@ -470,7 +471,7 @@ const G = {
     const cl = Object.entries(c.up?.clips || {}).filter(([, x]) => x?.id); if (!cl.length) return fail('형식 long: 장면 쇼츠가 아직 없다 — 쇼츠를 올린 날 인스타·스레드에도(uploaded.json clips.<id>.instagram·threads)');
     const miss = cl.filter(([, x]) => !(x.instagram && x.threads)).map(([k]) => k); return miss.length ? fail(`형식 long: 인스타·스레드 기록 없는 장면 쇼츠 ${miss.length}개: ${miss.slice(0, 6).join(' ')}`) : pass(); },
   after: c => { const u = c.up || {}, why = []; if (!u.h?.pinned_comment || (!skipV(c) && !u.v?.pinned_comment)) why.push('고정 댓글 id 없음');
-    if (!/end screen|최종 화면/i.test(JSON.stringify(u.h || {}))) why.push('가로판 최종 화면 기록 없음'); if (!isPortraitLong(c) && !skipV(c) && !/related/i.test(JSON.stringify(u.v || {}))) why.push('쇼츠 관련 동영상 기록 없음');   // a portrait cut over 3 min is a long video (「kingdom」 20 min), no related video
+    if (!/end.?screen|최종 화면/i.test(JSON.stringify(u.h || {}))) why.push('가로판 최종 화면 기록 없음'); if (!isPortraitLong(c) && !skipV(c) && !/related/i.test(JSON.stringify(u.v || {}))) why.push('쇼츠 관련 동영상 기록 없음');   // a portrait cut over 3 min is a long video (「kingdom」 20 min), no related video
     // automatic captions off on every video of the film, twice — YouTube grows a new automatic track after publishing
     // (2026-11-16 「그리스도」: removed at upload, back on the landscape cut the same afternoon; rule asr-off-all)
     { const ids = [u.h?.id, u.v?.id, ...Object.values(u.clips || {}).map(x => x?.id)].filter(Boolean), A = u.asr_off || {};
@@ -480,7 +481,7 @@ const G = {
     // 전략적으로 촘촘히"; rule film-song-crosslinks). Shorts still waiting on their daily slot are listed but do not block.
     { const f = join(ROOT, 'motion/out', `${c.film}-crosslinks.json`), X = J(f);
       if (!X) why.push(`링크 점검 없음 — node motion/youtube/crosslinks.mjs ${c.film} --check`);
-      else { if (Math.max(mt(join(ROOT, 'motion/youtube/uploaded.json')), mt(join(ROOT, 'motion/youtube/crosslinks.mjs'))) > Date.parse(X.at) + 6e4) why.push(`링크 점검이 uploaded.json·crosslinks.mjs보다 오래됨 — crosslinks.mjs ${c.film} --check 다시`);
+      else { if (Math.max(mt(join(ROOT, 'motion/youtube/uploaded.json')), mt(join(ROOT, 'motion/youtube/crosslinks.mjs'))) > Date.parse(X.at) + 6e4) why.push(`링크 점검이 uploaded.json·crosslinks.mjs보다 오래됨 — node motion/youtube/crosslinks.mjs ${c.film} --check 다시`);
         const bad = X.rows.filter(r => r.st === '✗' || (r.st === '…' && !/^clip:/.test(r.from)) || r.st === '?');
         for (const r of bad) why.push(`링크 ${r.st} ${r.fromLabel} ${r.where} → ${r.toLabel}${r.wait ? ' (' + r.wait + ')' : ''}`); } }
     return why.length ? { ok: false, why } : pass(); },
@@ -516,14 +517,36 @@ const G = {
   // 12. the international cut public (maintainer OK) with its related video / end screen
   intlpub: c => { const g = intlRec(c), why = []; if (!g?.h?.id) return fail('국제판이 아직 없다');
     for (const k of skipV(c) ? ['h'] : ['h', 'v']) if (g[k]?.privacy !== 'public') why.push(`국제판 ${k} privacy ${g[k]?.privacy} — 관리자 OK 뒤 yt-api privacy public`);
-    if (!g.related_video && !skipV(c)) why.push('국제판 쇼츠 관련 동영상 기록 없음'); if (!/end screen|최종 화면/i.test(JSON.stringify(g))) why.push('국제판 가로 최종 화면 기록 없음');
+    if (!g.related_video && !skipV(c)) why.push('국제판 쇼츠 관련 동영상 기록 없음'); if (!/end.?screen|최종 화면/i.test(JSON.stringify(g))) why.push('국제판 가로 최종 화면 기록 없음');
     return why.length ? { ok: false, why } : pass(); },
   // 13. the site /film page (README 6절): publish.py → film/<slug>/ + films.json line
   site: c => { const F = J(join(ROOT, 'film/films.json')) || [], slug = c.review.site_slug, why = [];
     if (!slug) return fail(`review.json site_slug(사이트 주소 /film/<slug>/) 없음`);
-    if (!F.some(x => x.id === slug)) why.push(`film/films.json에 ${slug} 줄 없음`); if (!existsSync(join(ROOT, 'film', slug, 'index.html'))) why.push(`film/${slug}/index.html 없음 — py motion/films/publish.py ${c.film} ${slug}`);
+    if (!F.some(x => x.id === slug)) why.push(`film/films.json에 ${slug} 줄 없음`); if (!existsSync(join(ROOT, 'film', slug, 'index.html'))) why.push(`film/${slug}/index.html 없음 — node motion/films/site-yt.mjs ${c.film}`);
+    // nothing of this film left uncommitted (「kingdom」 2026-12-18: 원고 8회차·효과음 4개·썸네일 후보가 지난 세션부터 커밋 밖에 있었다); gitignored files don't count
+    try { const left = execFileSync('git', ['status', '--porcelain', '--', `motion/films/${c.film}`, `film/${slug}`], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean);
+      if (left.length) why.push(`커밋 안 된 파일 ${left.length}개 — 기록이면 커밋, 임시면 지운다: ${left.slice(0, 6).map(l => l.slice(3)).join(', ')}${left.length > 6 ? ' …' : ''}`); } catch {}
     return why.length ? { ok: false, why } : pass(); },
 };
+
+// rule shot-grammar (관리자 2026-12-18 "단조롭게 하지 말고 … 영화적 연출 카메라 구도" → "응 그래"): looks[].grammar = the shots planned per scene —
+// size · angle · viewer (where the audience stands) · device (foreground, frame, …) · beat · why; mixed across the film (briefs/shot-grammar.md)
+function shotGrammar(c, L) { const G = T.shot_grammar; if (!G || (G.exempt || []).includes(c.film)) return [];
+  const why = [], all = [];
+  for (const l of L) { const g = l.grammar; if (!Array.isArray(g) || !g.length) { why.push(`${l.scene}: 숏 계획(grammar) 없음 — briefs/shot-grammar.md`); continue; }
+    g.forEach((s, i) => { const at = `${l.scene} 숏 ${i + 1}`, bad = [];
+      if (!G.sizes.includes(s.size)) bad.push('size'); if (!G.angles.includes(s.angle)) bad.push('angle'); if (!G.devices.includes(s.device || 'none')) bad.push('device');
+      if (!s.viewer) bad.push('viewer(관객 자리)'); if (!s.why) bad.push('why');
+      if (bad.length) why.push(`${at}: ${bad.join('·')} 없음/틀림`);
+      if (s.beat === 'peak' && !G.peak_sizes.includes(s.size)) why.push(`${at}: 정점(peak)인데 ${s.size} — ${G.peak_sizes.join('/')}로 가까이`);
+      all.push({ ...s, at }); }); }
+  let run = 1; for (let i = 1; i < all.length; i++) { run = all[i].size === all[i - 1].size && !all[i].motif ? run + 1 : 1;
+    if (run === G.run_max + 1) why.push(`같은 숏 크기 ${all[i].size}가 ${run}번 이어짐(${all[i - G.run_max].at} → ${all[i].at}) — 크기·각도를 바꾼다`); }
+  const n = k => new Set(all.map(s => s[k]).filter(v => v && v !== 'none')).size;
+  if (all.length) { if (n('size') < G.sizes_min) why.push(`숏 크기 ${n('size')}가지 — 적어도 ${G.sizes_min}가지`);
+    if (n('angle') < G.angles_min) why.push(`앵글 ${n('angle')}가지 — 적어도 ${G.angles_min}가지`);
+    if (n('device') < G.devices_min) why.push(`구도 장치 ${n('device')}가지 — 적어도 ${G.devices_min}가지(앞에 걸기·틀 안의 틀·실루엣 …)`); }
+  return why; }
 
 // ---------------------------------------------------------------------------------------------------- stages
 export const STAGES = [

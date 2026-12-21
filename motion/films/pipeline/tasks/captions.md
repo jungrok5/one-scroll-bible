@@ -8,7 +8,8 @@ README 4절 8·9: 번역 → 원문 대조 → 원어민 검수 → MED 고치�
    scratchpad\tr-<묶음>\ — 같은 이름의 임시 파일로 다른 묶음을 덮어쓴 일이 있었다). 결과 `i18n/<code>.json` + `backtr-<code>.md`, check-quotes 15/15.
 3. 원어민 검수: 번역 묶음이 끝나는 대로 같은 묶음에 하나 — `pipeline/briefs/review-captions.md` → `motion/reviews/film-{film}-captions-<묶음>.md`.
    HIGH/MED는 review.json `intl_progress.owner`에 모아 관리자 확인 뒤 고치고(confirm-agent-fixes), 고친 줄만 새 검수 에이전트로 다시 본다.
+   고칠 글은 검수 파일에서 **스크립트로 그대로 복사**한다 — 그 나라 글자를 손으로 다시 치지 않는다(「kingdom」 my N170에 벵골 글자가 섞였다, 2026-12-17). 고친 뒤 줄마다 검수 파일과 글자 단위로 대조.
    LOW·원문 그대로인 구절 범위 조정은 재검수 없이.
 4. 자막 파일: `captions-on-ko.mjs {film} <lang…>`(한국어판 = 한국어 해설 시각) / `--timing en`(국제판 = 영어 해설 시각) → .vtt를 언어마다 눈으로(특히 1번 줄).
 5. 올리기: 한국어판·국제판의 **세로·가로 모두(4편)**에 화면 위쪽 .vtt — 스튜디오 `motion/youtube/studio-caption.js`(할당량 없음), 그 뒤 우리 자막이 있는 언어의
-   자동 자막 지우기(`yt-api.mjs asr-off` — 우리 자막이 있는 영상의 자동 자막은 언어 상관없이 모두, 공개 다음 날 한 번 더; 국제 채널은 `YT_AS=GLOBAL`). 기록: 한국어판 uploaded.json `{film}.captions`, 국제판 `global.films.{film}.h|v.captions`.
+   자동 자막 지우기(`yt-api.mjs asr-off` — 우리 자막이 있는 영상의 자동 자막은 언어 상관없이 모두, 공개 다음 날 한 번 더; 국제 채널은 `YT_AS=GLOBAL`). 기록: 한국어판 uploaded.json `{film}.captions`, 국제판 `global.films.{film}.h|v.captions` — 언어 코드만(`["en","es",…]`, "(api)" 같은 덧붙임 없이 — 붙이면 게이트가 그 언어를 못 찾는다; 어떻게 올렸는지는 `captions_note`에).

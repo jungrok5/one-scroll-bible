@@ -14,6 +14,7 @@ import { mkdirSync, writeFileSync, rmSync, existsSync, readFileSync } from 'node
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { freemem } from 'node:os';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -24,7 +25,11 @@ const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const ori = args[0] === 'v' ? 'v' : 'h';
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i > -1 ? args[i + 1] : d; };
-const fps = +opt('fps', 30), workers = +opt('workers', 4);
+const fps = +opt('fps', 30), want = +opt('workers', 4);
+// each worker is a Chrome page drawing 1440p — with too little free memory Windows killed the whole render (「kingdom」 2026-12-17,
+// 6 workers). Cap by free memory (~1.5 GB a worker) and say so; --workers still sets the most.
+const workers = Math.max(1, Math.min(want, Math.floor(freemem() / 1.5e9)));
+if (workers < want) console.log(`메모리 여유 ${(freemem() / 1e9).toFixed(1)} GB — workers ${want} → ${workers}`);
 const cap = opt('cap', 'canvas');   // canvas: read the scene's canvas in the same task as the draw (pixel-identical to a screenshot, ~3× faster); shot: page screenshot
 // Output is the upload format itself (assemble.py joins clips as they are — no second encode): closed GOP, a keyframe every
 // 2 s, no B-frames (video sites re-encode in keyframe chunks; open GOPs made scene starts jump on some phones).

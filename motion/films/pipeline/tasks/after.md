@@ -5,3 +5,5 @@
 주간 분석에서 `node motion/youtube/yt-api.mjs ypp`(국제 채널 `YT_AS=GLOBAL`) — 구독자, 365일 일반 동영상 시청 시간(쇼츠는 안 셈), 90일 쇼츠 조회수(rules long-form-watch-hours).
 **허브·노래 연결**(rule film-song-crosslinks): 본편 최종 화면 = 14분 + 노래 + 구독, 세로 본편 최종 화면 = 14분. 본편이 나오면 노래 한 번·1시간 설명 첫 줄에 본편(`song.mjs run {film} sheet` 뒤 api), 노래 고정 댓글에 본편 줄(comments.json에 넣고 `yt-api.mjs pin-line <노래 id> "📺" "<줄>" --dry` → 실행), 노래 한 번 최종 화면에 본편(있던 요소는 두고 하나 더).
 허브 고정 댓글은 `yt-api.mjs pin-line wrEYqvOU1O8 "▶ 새 영상:" "▶ 새 영상: <제목>\nhttps://youtu.be/<가로 id>"`(두 줄을 바꿈). 최종 화면은 스튜디오에서 직접(motion/README 3c — 세로는 요소 2개까지, 가로판에서 가져오기 안 됨). 끝나면 `node motion/youtube/crosslinks.mjs {film} --check` — 이 단계 검사가 그 결과를 읽는다(예약 중인 쇼츠만 예외).
+
+**유튜브 기능 다 쓰기**(rule yt-surfaces, 관리자 2026-12-20): 카드(14분 해설·음악판의 그 시대 장에 새 본편 · 새 본편 안에서 다른 본편을 말하는 순간 · 노래가 흐르는 시각) → 최종 화면 4칸(14분 + 재생목록 「본편 모아 보기」 + 구독 + 노래) → `node motion/youtube/desc-links.mjs`(보기) → `--apply`(본편 링크 ?list= · 구독 확인 줄) → 채널 홈 하이라이트(재방문 구독자)를 새 본편으로 → 커뮤니티 게시물 글을 관리자에게 보여 주고 올림(투표 없음, 주일이면 월요일) → uploaded.json에 cards·end_screen·community_post·_channel_ko.returning_highlight 기록 → `crosslinks.mjs {film} --check`.

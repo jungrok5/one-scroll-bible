@@ -174,11 +174,12 @@
           cut(.72 * o.mem, 3, Math.max(0, cx - 300), 0, 900, G + 10); }
         // S4: the visitor's whole shadow standing behind his, its hand coming to rest on his shadow's shoulder (o.vis = { F, a }:
         // a pose in his world coords, cast with his transform). Owner #13: a lone arm reaching down from above read as a long
-        // stick — a person, with an arm of the right length, reads as the touch from S2.
+        // stick — a person, with an arm of the right length, reads as the touch from S2. Fainter than his own shadow (a memory),
+        // so where the two overlap his darker shape shows through the embrace (owner #17).
         if (o.vis && o.vis.a > 0) {
           sx.clearRect(0, 0, FW, FH); sx.setTransform(m, 0, 0, m, tx, ty); K.body(sx, o.vis.F, '#000', '#000'); sx.setTransform(1, 0, 0, 1, 0, 0);
           const vx = m * o.vis.F.hip[0] + tx;
-          cut(.86 * o.vis.a, 2.5, Math.max(0, Math.min(cx, vx) - 300), Math.max(0, G - 470), Math.abs(vx - cx) + 600, 480);
+          cut(.6 * o.vis.a, 2.5, Math.max(0, Math.min(cx, vx) - 300), Math.max(0, G - 470), Math.abs(vx - cx) + 600, 480);
         }
       }
       lc.restore(); K.lightEnd(ctx, 0);

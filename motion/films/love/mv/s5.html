@@ -13,8 +13,8 @@
 <script>
 /* S5 — bridge, song 136.8–164.4 s (L21–L24). No words in the picture. All beats below are in SONG seconds.
    136.8–143.3  L21 「십자가 그 어둠 속에」 — out of the near-black gate (S4 hands over dark) a dark night sky comes up and a
-                far hill rises from below the stage like a flat, three crosses on it, small against the sky. All three bear
-                a figure (Mk 15:27); faceless silhouettes merged into the wood, nothing graphic. Dark cloud strips drift.
+                far hill rises from below the stage like a flat, three crosses on it, small against the sky. The crosses stand
+                EMPTY — no figure on them (owner #16: the cross alone, as the church shows it; the lyric says who). Dark cloud strips drift.
    143.7–150.3  L22 「정말 혼자 남으신 분」 — the few small onlookers at the foot of the hill turn (the puppeteer's flip) one by
                 one and walk away out of the picture, left and right (Mk 14:50); the sky goes darker still (Mk 15:33).
    150.6–156.8  L23 「날 혼자 두지 않으려」 — stillness: a slow push-in inside the gate toward the centre cross; the side
@@ -36,6 +36,7 @@ const BT = {
   push: [150.3, 157.3], drift: [157.3, 164.4],         // the push-in, then a slower creep
   light: [157.5, 162.6], dawn: [162.4, 164.4],
 };
+const FIGURES = false;                                 // owner #16 (2026-12-21): the crosses alone, no body on them (crossPaths still builds one)
 const ON_SPEED = 130;                                  // px/s, they hurry away
 let HILLP, RIDGE, GROUND, CROSSES = [], ONLOOK = [], CLOUDS = [];
 
@@ -141,10 +142,10 @@ function picture(ctx, t, s) {
     const haze = side ? .62 * dk * (1 - .6 * lk) : 0, ink = haze > 0 ? rgb(mix(hex(C.ink), mix(pal.low, [3, 2, 8], .55), haze)) : C.ink;
     if (rim > 0) {   // a thin backlit rim: the wood and the figure lit from behind
       ctx.save(); ctx.filter = `blur(${2.2 * c.u}px)`; ctx.fillStyle = `rgba(255,214,150,${.75 * rim})`;
-      ctx.translate(0, -1.5); ctx.fill(c.wood); ctx.fill(c.body); ctx.restore();
+      ctx.translate(0, -1.5); ctx.fill(c.wood); if (FIGURES) ctx.fill(c.body); ctx.restore();
     }
     K.layer(ctx, c.wood, ink, { liftA: side ? .08 : .18, lift: [3, 4] });
-    ctx.fillStyle = ink; ctx.fill(c.body);
+    if (FIGURES) { ctx.fillStyle = ink; ctx.fill(c.body); }
   }
   ctx.restore();
   // the onlookers at the foot of the hill

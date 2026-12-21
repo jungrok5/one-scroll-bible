@@ -265,6 +265,12 @@
    "스포티파이·애플 아티스트 ID 받기 → 영어판 초안(튠코어 1234655434, 입력 끝·제출 전)의 가수 칸에 넣고, 영어판 Content ID 켤지 결정 → 관리자 OK 뒤 제출",
    "발매 7일 전까지 Spotify for Artists 프로필 받고 편집 추천 신청(01-01 전)",
    "01-08 뒤: release.status live + 가게 링크, 유튜브 OAC, Musixmatch 가사"
-  ]
+  ],
+  "claims": {
+   "checked": "2026-12-21 Studio(읽기만) — 관리자 「저작권 때문에 차단 안내 메일 옴」(메일은 채널 계정으로 와서 Gmail 커넥터엔 없음)",
+   "korean_channel": "UCtCcbrM2mCgfhSryo4SWxzg — 소유권 주장 0건(동영상·Shorts)",
+   "intl_channel": "UCOI5LbYpQGgHkcbMEStvnlw — TuneCore 주장 3건(저작권-오디오, 0:00 전체, 우리 한국어 발매가 영어 커버의 같은 반주를 잡음): 영어 기타판 세로 전곡 Shorts(3:00) = 전 세계 차단·수익 불가 / 영어 가사 영상(3:27)·영어 기타 가사 영상(3:18) = 수익 창출 제한(시청은 됨)",
+   "lesson": "튠코어 안내의 「막지 않음」은 긴 동영상 얘기 — 1분 넘는 Shorts에 Content ID 주장이 붙으면 유튜브가 전 세계 차단한다. 국제 채널을 화이트리스트에서 뺀 결정(12-19)은 이걸 모르고 한 것"
+  }
  }
 }

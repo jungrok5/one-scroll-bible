@@ -277,6 +277,15 @@
    "round": 0,
    "applied": "썸네일 style hook: 주인공 크게(crop)·빛 대비·큰 명조 2줄(흰+붉은 한 줄)·가사 물음, 휴대폰 크기 함께 — thumbs.py make_h_hook, tasks/thumbs.md 공식",
    "applied_at": "2026-12-21 18:46 KST"
+  },
+  {
+   "at": "2026-12-21 19:16 KST",
+   "who": "관리자",
+   "said": "썸네일 A: 「그만하고 싶은가요」 물음표 빼고, 아래 줄은 로뎀나무 엘리야 이야기로 — 물음표까지 있으니 공격적인 느낌",
+   "status": "applied",
+   "round": 0,
+   "applied": "A 썸네일·1시간판: 물음표 뺌, 아래 줄 「로뎀나무 아래 · 엘리야 이야기」 — tasks/thumbs.md에 물음표 안 붙이기",
+   "applied_at": "2026-12-21 19:16 KST"
   }
  ],
  "process_changes": [],

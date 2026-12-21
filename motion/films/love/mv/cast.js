@@ -6,6 +6,8 @@
    moves (no on2), jointed limbs with fixed bone lengths, planted feet (walk phase = distance ÷ stride, stop with closeStep,
    never blend a walk into a stand), a turn is the puppeteer's flip (the cut-out narrows to its edge and comes back mirrored).
    Light only ever from a source; the ONE saturated colour in the whole MV is the coals' ember red Cast.EMBER (#d8533a).
+   A raised gesture swings on the arc about the shoulder: blend K.armTo's angle and reach, never the hand's x/y (a straight
+   line from the shin up passes in front of the knees — the arm looks cut off and the elbow flips; owner #11).
    Ink on ink vanishes: keep figures' bodies against the sky / far layers, two figures ~1/3 body width apart, heads apart.
 
    const K = ShadowStage, man = Cast.Man({ G, s }), vis = Cast.Visitor({ G, s }) — G = the ground line (picture y), s = scale

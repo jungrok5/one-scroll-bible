@@ -169,6 +169,15 @@
    "round": 0,
    "applied": "마스터 v7 확정(make.json master final) — 영상 피드백 기다림",
    "applied_at": "2026-12-21 09:13 KST"
+  },
+  {
+   "at": "2026-12-21 09:20 KST",
+   "who": "관리자",
+   "said": "1분30초부터 하소연할때 팔 관절이 분리됐다가 꺾였다가 그래",
+   "status": "applied",
+   "round": 0,
+   "applied": "S3 하소연 손짓: 손 위치를 직선으로 옮기던 것을 어깨 중심 호(K.armTo 각도·길이)로 — 팔이 무릎 앞을 지나며 끊겨 보이고 팔꿈치가 뒤집히던 것 없앰; 두 번째 손짓 2.05/64(이마 가리는 모양 피함). cast.js 규칙 한 줄",
+   "applied_at": "2026-12-21 09:29 KST"
   }
  ],
  "process_changes": [],
@@ -178,7 +187,7 @@
  "mv_direction_url": "https://claude.ai/artifact/ETfhmSVuE7bRJTLquHmt8g",
  "mv_plan": {
   "look": "shadowstage — 무대는 고정, 그림이 바뀜. 빛은 늘 광원에서. 강조색 하나 = 숯불 붉은색 #d8533a",
-  "status": "곡 전체 v7 보냄(2026-12-21) — #9 노래 2:48 「나 혼자」 튐 수정(마스터 v7), 관리자 확인 전",
+  "status": "곡 전체 v8 보냄(2026-12-21) — #11 하소연 팔 수정, 1:53 겉옷 장면(천으로 보이게/빼기) 관리자 답 기다림",
   "at": "2026-12-20",
   "sections": [
    {

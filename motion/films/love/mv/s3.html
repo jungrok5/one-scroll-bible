@@ -131,8 +131,12 @@ function manIn(s) {
   const sp = ss(BT.speak[0], BT.speak[0] + .4, s) * (1 - ss(BT.speak[1] - .4, BT.speak[1], s));
   F.tilt += sp * .05 * Math.sin(s * 6.3) * Math.sin(s * 2.1);
   const shin = F.hands[1];
-  const gest = (a, b, th, r) => { const k = eio((s - a) / .55) * (1 - eio((s - b + .55) / .55)); if (k <= 0) return null; const T = K.armTo({ ...F, hands: F.hands.slice() }, 1, th, r).hands[1]; return [k, T]; };
-  for (const g of [gest(BT.g1[0], BT.g1[1], 1.75, 58), gest(BT.g2[0], BT.g2[1], 2.15, 52)]) if (g) F.hands[1] = [lerp(shin[0], g[1][0], g[0]), lerp(shin[1], g[1][1], g[0])];
+  // the hand swings on the arc about the shoulder (the kit's armTo: blend the ANGLE and the reach, never the hand's x/y —
+  // owner #11: a straight line from the shin to the raised hand passed in front of the knees, so the arm looked cut off
+  // and the elbow flipped)
+  const sh = K.shoulder(F, 1), th0 = Math.atan2(F.f * (shin[0] - sh[0]), shin[1] - sh[1]), r0 = Math.hypot(shin[0] - sh[0], shin[1] - sh[1]) / S;
+  const gest = (a, b, th, r) => { const k = eio((s - a) / .55) * (1 - eio((s - b + .55) / .55)); return k > 0 ? [k, th, r] : null; };
+  for (const g of [gest(BT.g1[0], BT.g1[1], 1.75, 58), gest(BT.g2[0], BT.g2[1], 2.05, 64)]) if (g) F.hands[1] = K.armTo({ ...F, hands: F.hands.slice() }, 1, lerp(th0, g[1], g[0]), lerp(r0, g[2], g[0])).hands[1];
   F.sway = 5 * e.wind * Math.sin(s * 19);
   return F;
 }

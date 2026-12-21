@@ -30,7 +30,9 @@ def text(b, xy, s, f, fill, st):
     b.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14))); ImageDraw.Draw(b).text(xy, s, font=f, fill=fill, stroke_width=st, stroke_fill=INK)
 
 def fit(s, size, maxw, st):   # the biggest size up to `size` whose width fits maxw
-    while size > 60 and ImageDraw.Draw(Image.new('RGB', (8, 8))).textbbox((0, 0), s, font=font(size), stroke_width=st)[2] > maxw: size -= 6
+    # floor: half the start size, at most 60 (a long English top line ran off both edges at the old fixed 60 — 「kingdom」 국제판 2026-12-21)
+    floor = min(60, size // 2)
+    while size > floor and ImageDraw.Draw(Image.new('RGB', (8, 8))).textbbox((0, 0), s, font=font(size), stroke_width=st)[2] > maxw: size -= 6
     return font(size)
 
 def centred(b, y, s, f, fill, st):

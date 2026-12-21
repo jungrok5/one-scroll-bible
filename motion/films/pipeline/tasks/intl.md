@@ -27,3 +27,5 @@ README 4절 "순서와 도구" 그대로. 해설 트랙 언어 = `targets.json` 
 - Studio channel identity (2026-11-16): youtube.com/channel_switcher changes only YouTube, not Studio — Studio keeps its own identity and a
   studio.youtube.com/channel/<other id>/… link just shows "오류가 발생했습니다". Switch Studio with its own menu: avatar → 계정 전환 → the channel.
   Video pages use studio.youtube.com/video/<id>/translations (no /channel/ part). Switch both back to the Korean channel when done.
+
+**장면 쇼츠도 국제판으로**(rule intl-scene-shorts, 관리자 2026-12-21): 한국어판 장면 쇼츠와 같은 구간을 영어 세로판에서 —  →  →  →  → (영어 제목·훅) 원어민 검수 → 표지  → 비공개 업로드. 공개는 관리자가 본 뒤.

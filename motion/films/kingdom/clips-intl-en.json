@@ -1,0 +1,171 @@
+{
+ "_about": "「kingdom」 international scene Shorts (English text + English narration, cut from motion/out/kingdom-en-v-narr.mp4 by clips.mjs --lang en). Owner 2026-12-21 \"1-6 까지 쭉해\". Same spans as the Korean 18 (hooks.json clips-kingdom). title/hook are new English sentences → native review motion/reviews/film-kingdom-clips-en.md; description = reviewed intro/legal lines from youtube-intl.json + the 'related' line + the verse reference. Scripture words in hooks/titles are ESV wording.",
+ "related_line": "▶ The whole story (the kingdom of God): tap the related video to keep watching.",
+ "intro": "What did Jesus talk about more than anything else? The news Jesus proclaimed most of all: the kingdom of God.",
+ "hashtags": "#Bible #KingdomOfGod #Peter #shorts",
+ "items": {
+  "C1": {
+   "title": "Why Did Peter Say “Depart from Me”?",
+   "hook": [
+    "Nets full of fish",
+    "why did Peter",
+    "fall at his knees?"
+   ],
+   "ref": "Luke 5:1–11"
+  },
+  "C2": {
+   "title": "The Lord Turned and Looked at Peter",
+   "hook": [
+    "The moment the rooster crowed",
+    "“turned and looked”",
+    "why did Peter weep bitterly?"
+   ],
+   "ref": "Luke 22:54–62"
+  },
+  "C3": {
+   "title": "The Fire Peter Faced Again",
+   "hook": [
+    "Only twice in the New Testament",
+    "a charcoal fire",
+    "why does it come back?"
+   ],
+   "ref": "John 18:18 → 21:9"
+  },
+  "S01": {
+   "title": "The First Thing Jesus Proclaimed: The Kingdom of God",
+   "hook": [
+    "What did Jesus",
+    "talk about most?",
+    "over 80 times in the Gospels"
+   ],
+   "ref": "Mark 1:15"
+  },
+  "S02": {
+   "title": "“The Kingdom of God Is at Hand” — Why Is That Good News?",
+   "hook": [
+    "“The kingdom of God is at hand”",
+    "why was that",
+    "good news?"
+   ],
+   "ref": "Mark 1:14–15"
+  },
+  "S03": {
+   "title": "What Happened Where the King Came",
+   "hook": [
+    "Where the King came",
+    "what happened",
+    "to the sick and to sinners?"
+   ],
+   "ref": "Luke 4:38–39 → Mark 2:1–12"
+  },
+  "S04": {
+   "title": "After the Right Confession: “This Shall Never Happen to You”",
+   "hook": [
+    "Peter got the answer right",
+    "“Far be it from you”",
+    "why did he stop Jesus?"
+   ],
+   "ref": "Matthew 16:13–23"
+  },
+  "S05": {
+   "title": "The King Who Came to Serve",
+   "hook": [
+    "Disciples who asked for glory",
+    "a King who serves",
+    "his life as a ransom"
+   ],
+   "ref": "Mark 10:35–45"
+  },
+  "S06": {
+   "title": "A Kingdom Like a Mustard Seed — Who Will Enter It?",
+   "hook": [
+    "The kingdom Jesus had in mind",
+    "a mustard seed",
+    "who will enter it?"
+   ],
+   "ref": "Matthew 13:31–32 → Mark 10:15"
+  },
+  "S07": {
+   "title": "Salvation Came to Zacchaeus’ House",
+   "hook": [
+    "The tax collector everyone despised",
+    "“at your house today”",
+    "why did Jesus go to him?"
+   ],
+   "ref": "Luke 19:1–10"
+  },
+  "S08": {
+   "title": "Jesus Wept as the Crowds Cheered",
+   "hook": [
+    "The day they cheered the King",
+    "Jesus wept",
+    "what did he see?"
+   ],
+   "ref": "Luke 19:41–44"
+  },
+  "S09": {
+   "title": "Peter Drew His Sword",
+   "hook": [
+    "Ready to go with him to death",
+    "he drew a sword",
+    "what kingdom did he have in mind?"
+   ],
+   "ref": "Luke 22:33 → John 18:10"
+  },
+  "S10": {
+   "title": "“Today” — What the Thief on the Cross Heard",
+   "hook": [
+    "A thief with no time for good deeds",
+    "“with me in paradise”",
+    "how did he get in?"
+   ],
+   "ref": "Luke 23:39–43"
+  },
+  "S11": {
+   "title": "The Curtain Torn from Top to Bottom",
+   "hook": [
+    "The moment Jesus died",
+    "the curtain was torn",
+    "from top to bottom. Why?"
+   ],
+   "ref": "Mark 15:38"
+  },
+  "S12": {
+   "title": "“His Disciples and Peter”",
+   "hook": [
+    "The message on resurrection morning",
+    "“and Peter”",
+    "why name the man who denied him?"
+   ],
+   "ref": "Mark 16:7"
+  },
+  "S13": {
+   "title": "A Full Net Again — Who Stood on the Shore?",
+   "hook": [
+    "Another night of nothing",
+    "a full net",
+    "who stood on the shore?"
+   ],
+   "ref": "John 21:1–7"
+  },
+  "S14": {
+   "title": "The Fisherman Who Trembled Now Stands Before Thousands",
+   "hook": [
+    "Afraid before a servant girl",
+    "now before thousands",
+    "what changed him?"
+   ],
+   "ref": "Acts 2:14–41"
+  },
+  "S15": {
+   "title": "What “Your Kingdom Come” Means",
+   "hook": [
+    "The Lord’s Prayer we pray every day",
+    "“Your kingdom come”",
+    "what does it mean?"
+   ],
+   "ref": "Matthew 6:9–10"
+  }
+ },
+ "review": "motion/reviews/film-kingdom-clips-en.md — HIGH 1 · MED 5 · LOW 14 모두 반영(2026-12-21, 관리자 \"1-6 까지 쭉해\" — 공개 전 관리자가 표지·영상을 봄)"
+}

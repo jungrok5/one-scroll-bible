@@ -1299,6 +1299,16 @@
    "source": "관리자 2026-12-20 \"우리 지금 최대한 있는 기능 다 써서 영상들을 잘 연결하고 구독 늘리고 우리 채널영상 보게 하고 있는지\" → 제안 6가지 → \"다 하자 투표는 넣지말고\""
   },
   {
+   "id": "intl-scene-shorts",
+   "stages": [
+    "intl",
+    "intlpub"
+   ],
+   "rule": "국제판도 한국어판과 같은 장면 쇼츠를 만든다 — 국제 채널에서 보이는 것은 쇼츠이고 긴 영상은 쇼츠에서 넘어온다(「kingdom」 국제판: 가로판만 올려 사흘 조회수 0). 같은 구간(lib-shorts)을 영어 세로판에서: render.mjs v --page films/<film>/film.html --lang en → sound.mjs <film> v --lang en → clips.mjs <film> --lang en(영어 해설이 구간 끝을 넘으면 ⚠) → clip-vtt.mjs <film> --lang en(27개 언어 자막) → 영어 제목·훅 표지(motion/films/<film>/clips-intl-en.json, 원어민 검수 motion/reviews/film-<film>-clips-en.md, 표지 thumbs/shorts/clips-<film>-en, 그림은 한국어 세트의 글자 없는 정지 화면 그대로) → 국제 채널 비공개 업로드(studio-upload.js entry) → 관련 동영상 = 국제판 가로 → 관리자가 본 뒤 하루 한 편 예약.",
+   "gate": "manual",
+   "source": "관리자 2026-12-21 \"국제판 장면 쇼츠가 없어?\" → \"응\" → \"1-6 까지 쭉해\""
+  },
+  {
    "id": "depth-reveal-2d3d",
    "stages": [
     "picture",

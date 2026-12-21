@@ -93,5 +93,45 @@
   "terms": "God / the LORD / angel / broom tree / cave / low whisper (still small voice) / cross",
   "theology": "God's tender care for a burnt-out servant who asked to die (1 Kgs 19:4–8: touch, food, rest before any rebuke); God's presence not in wind/earthquake/fire but in the low whisper; the cross — Jesus truly forsaken so that we are never left alone (Matt 27:46, Heb 13:5); no hint that despair is sin to be scolded, no glamorising of wanting to die",
   "_said": "2026-12-21 — 번역 지시문에서 곡별 요점을 뺀 자리(briefs/translate.md·review.md가 읽는다)"
+ },
+ "captions": {
+  "ok": [
+   "en",
+   "es",
+   "pt-BR",
+   "de",
+   "fr",
+   "it",
+   "pl",
+   "ru",
+   "tr",
+   "zh-Hans",
+   "zh-Hant",
+   "ja",
+   "ar",
+   "fa",
+   "hi",
+   "bn",
+   "ta",
+   "id",
+   "vi",
+   "th",
+   "tl",
+   "sw",
+   "uz",
+   "ne",
+   "km",
+   "mn",
+   "my"
+  ],
+  "_said": "원어민 검수 5묶음(motion/reviews/song-love-*.md) HIGH 0 · MED 11건(ja·th·uz·fa·hi·ta·ne 곡명, pt-BR 설명 첫 줄, tl L05) 모두 고침 2026-12-21",
+  "blocked": {},
+  "reviews": {
+   "es pt-BR fr it de": "motion/reviews/song-love-es-pt-fr-it-de.md — HIGH 0, MED 1 (pt-BR 설명 첫 줄) 고침, LOW 중 fr read_head·de L12 반영",
+   "pl ru tr uz id": "motion/reviews/song-love-pl-ru-tr-uz-id.md — HIGH 0, MED 1 (uz 곡명 → Charchab, toʻxtagingiz keladimi?) 고침",
+   "zh-Hans zh-Hant ja vi th": "motion/reviews/song-love-zh-ja-vi-th.md — HIGH 0, MED 2 (ja·th 곡명) 고침",
+   "ar fa hi bn ta ne": "motion/reviews/song-love-ar-fa-hi-bn-ta-ne.md — HIGH 0, MED 4 (fa·hi·ta·ne 곡명) 고침",
+   "tl sw km mn my": "motion/reviews/song-love-tl-sw-km-mn-my.md — HIGH 0, MED 1 (tl L05 marahang) 고침"
+  }
  }
 }

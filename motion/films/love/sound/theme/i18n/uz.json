@@ -9,7 +9,7 @@
   "L05": "Kimdir menga ohista tegib,",
   "L06": "“Tur, taom yeb ol”, — dedi.",
   "L07": "Bosh tomonimda pishgan non va koʻzada suv.",
-  "L08": "Taslim boʻlgingiz keladimi?",
+  "L08": "Charchab, toʻxtagingiz keladimi?",
   "L09": "Oʻzingizni yolgʻiz his qilyapsizmi?",
   "L10": "Yulgʻun ostida",
   "L11": "meni uygʻotgan bir qoʻl bor edi.",
@@ -32,14 +32,14 @@
   "L28": "bugun ham meni yana turgʻizadi."
  },
  "text": {
-  "song": "Taslim boʻlgingiz keladimi?",
+  "song": "Charchab, toʻxtagingiz keladimi?",
   "film": "Ilyosning hikoyasi",
   "channel": "Bir qarashda Muqaddas Kitob",
-  "title_single": "Taslim boʻlgingiz keladimi? | Ilyosning hikoyasi · 3 Shohlar 19 · Soʻzlari",
-  "title_loop": "Taslim boʻlgingiz keladimi? — 1 soat takror | Ilyosning hikoyasi · 3 Shohlar 19 · Soʻzlari",
-  "title_full": "Taslim boʻlgingiz keladimi? — toʻliq qoʻshiq | Ilyosning hikoyasi · 3 Shohlar 19",
-  "blurb": "Taslim boʻlgingiz kelgan, oʻzingizni yolgʻiz his qilgan kunlarda ham siz yolgʻiz emassiz. Choʻlda, yulgʻun daraxti ostida Ilyos holdan toyib: “Yetar!” — dedi. Xudo farishta yubordi; farishta unga tegib, uni uygʻotdi. Xudo uni non va suv bilan toʻydirdi va mayin shabada tovushida u bilan yana gaplashdi.",
-  "intro": "“Taslim boʻlgingiz keladimi?” — “Bir qarashda Muqaddas Kitob” kanalining Ilyos hikoyasi (3 Shohlar 19) asosida yaratilgan qoʻshigʻi. Iso xochning zulmatida yolgʻiz qolgani uchun biz hech qachon yolgʻiz emasmiz.",
+  "title_single": "Charchab, toʻxtagingiz keladimi? | Ilyosning hikoyasi · 3 Shohlar 19 · Soʻzlari",
+  "title_loop": "Charchab, toʻxtagingiz keladimi? — 1 soat takror | Ilyosning hikoyasi · 3 Shohlar 19 · Soʻzlari",
+  "title_full": "Charchab, toʻxtagingiz keladimi? — toʻliq qoʻshiq | Ilyosning hikoyasi · 3 Shohlar 19",
+  "blurb": "Charchab, toʻxtagingiz kelgan, oʻzingizni yolgʻiz his qilgan kunlarda ham siz yolgʻiz emassiz. Choʻlda, yulgʻun daraxti ostida Ilyos holdan toyib: “Yetar!” — dedi. Xudo farishta yubordi; farishta unga tegib, uni uygʻotdi. Xudo uni non va suv bilan toʻydirdi va mayin shabada tovushida u bilan yana gaplashdi.",
+  "intro": "“Charchab, toʻxtagingiz keladimi?” — “Bir qarashda Muqaddas Kitob” kanalining Ilyos hikoyasi (3 Shohlar 19) asosida yaratilgan qoʻshigʻi. Iso xochning zulmatida yolgʻiz qolgani uchun biz hech qachon yolgʻiz emasmiz.",
   "read_head": "📖 Qoʻshiqdagi voqeani Muqaddas Kitobdan oʻzingiz oʻqing",
   "read_refs": "3 Shohlar 19:1–8 (yulgʻun ostida; “Tur, taom yeb ol”) → 3 Shohlar 19:9–18 (Sinay togʻidagi gʻor; mayin shabada tovushi; yetti ming kishi) → Matto 27:45–46 (xoch ustidagi zulmat)",
   "read_link": "Muqaddas Kitobda (OʻzbMK) oʻqing",
@@ -47,11 +47,11 @@
   "site": "Muqaddas Kitobning butun hikoyasi bir joyda",
   "full": "Qoʻshiqni toʻliq tinglang",
   "loop": "1 soat takror",
-  "loop_intro": "“Taslim boʻlgingiz keladimi?” bir soat davomida — ketma-ket 18 marta, soʻzlari bilan.",
-  "full_from": "Ilyos hikoyasi, 3 Shohlar 19 asosidagi qoʻshiq: “Taslim boʻlgingiz keladimi?”",
+  "loop_intro": "“Charchab, toʻxtagingiz keladimi?” bir soat davomida — ketma-ket 18 marta, soʻzlari bilan.",
+  "full_from": "Ilyos hikoyasi, 3 Shohlar 19 asosidagi qoʻshiq: “Charchab, toʻxtagingiz keladimi?”",
   "lyrics_head": "[Qoʻshiq soʻzlari — oʻzbekcha tarjima]",
   "ai_note": "Qoʻshiq sunʼiy intellekt yordamida yaratilgan.",
   "guitar": "Gitara versiyasi",
-  "guitar_intro": "“Taslim boʻlgingiz keladimi?” qoʻshigʻi faqat bitta gitara va bitta ovoz bilan qayta kuylandi."
+  "guitar_intro": "“Charchab, toʻxtagingiz keladimi?” qoʻshigʻi faqat bitta gitara va bitta ovoz bilan qayta kuylandi."
  }
 }

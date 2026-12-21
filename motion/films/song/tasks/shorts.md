@@ -7,6 +7,7 @@
 - 게시/예약하면 social.json 그 항목에 published(시각·url)를 적는다.
 - **인스타·스레드에는 전곡 세로(vfull, 3분 안)도** 올린다 — 쇼츠 조각만으로 끝내지 않는다(관리자 2026-12-17). 같은 파일 하나를 릴스·스레드에, 1080 그대로.
   기타 버전 등 다른 판도 같은 방식(<work>-<판>-vfull.mp4). 일요일 공개 금지·관리자가 올릴 그 파일을 보고 OK한 뒤.
+  - **인스타·스레드는 Browser 1에 로그인돼 있다**(2026-12-22 — 유튜브 채널 크롬 Browser 2는 둘 다 로그아웃). select_browser로 Browser 1을 고른 뒤 새 탭에서. 파일은 relay(threads-reels.js의 OSB RELAY 버튼을 실제 클릭) → __putR('out/…', input).
   - **인스타 전곡은 instagram.com 웹에서**: Business Suite 릴스 작성기는 90초까지만 받는다("trim to less than 90 seconds"). 만들기 → 게시물 →
     relay로 mp4 넣기 → 자르기 '원본' → 편집에서 커버 '컴퓨터에서 선택'(input accept=image/jpeg,image/png에 relay) → 캡션 → **AI 레이블 추가 켬** → 공유.
   - 캡션은 실제 키 입력으로 넣고 **끝에 빈칸 하나**를 붙인다 — 안 붙이면 해시태그 자동완성이 마지막 태그를 바꾼다(2026-12-17 #성경 → #성경구절).

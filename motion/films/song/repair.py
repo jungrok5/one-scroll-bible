@@ -99,6 +99,15 @@ def comp(x, sr, t0, t1):
     w = np.ones(n)
     ramp = 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, xf))
     w[:xf], w[-xf:] = ramp, ramp[::-1]
+    # 경계는 「두」 목소리 모두 쉬는 곳이어야 한다 — love #9(영상): v6 끝 168.74는 이 후렴엔 쉼이었지만 후렴 2 쪽은 이미 다음
+    # 「나」를 부르고 있어(그쪽이 0.07 s 일찍 들어옴), 겹침 동안 「나」 첫소리가 둘 겹치고 끊겨 「나-나」로 튀었다
+    for edge in (t0, t1):
+        for name, src in (('여기', v), ('가져올 후렴', None)):
+            s0 = int((edge - xfs) * sr) - (d if src is None else 0)
+            seg = v[s0:s0 + max(2 * int(xfs * sr), 1)]
+            lvl = 20 * np.log10(np.sqrt(np.mean(seg ** 2)) + 1e-9)
+            if lvl > -30:
+                print(f'경고: 경계 {edge:.2f} s에서 {name} 목소리가 {lvl:.0f} dB - 둘 다 쉬는 곳(-30 dB 아래)으로 옮길 것', file=sys.stderr)
     out = x.copy()
     out[a:b] = x[a:b] + w[:, None] * (g * there - here)
     return out, f'목소리를 {lag:+.3f} s 앞 후렴에서 가져옴(크기 ×{g:.2f}, 겹침 {xfs * 1000:.0f} ms)'

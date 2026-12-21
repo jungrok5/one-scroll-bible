@@ -313,6 +313,15 @@
    "round": 0,
    "applied": "mv-edit.json shorts {} 유지, song.json youtube_vfull 기록 — 세로는 전곡(A안 2:59.5) 하나만 유튜브 쇼츠·인스타·스레드",
    "applied_at": "2026-12-21 19:39 KST"
+  },
+  {
+   "at": "2026-12-21 20:11 KST",
+   "who": "관리자(아내 시안)",
+   "said": "아내가 챗GPT로 만든 썸네일(가로·세로·정사각: 밤 장면 + 가운데 명조 제목·가는 선·별·「엘리아의 이야기」) — 이런 형태로 해줘봐",
+   "status": "applied",
+   "round": 0,
+   "applied": "thumbs.py style poster(우리 영상 6초 장면, 하늘 넓히기·양끝 거울 잇기, BinsonSerif 제목·선·별·부제) → P-h·P-v·P-sq·P-h-1h, 부제는 개역개정 표기 「엘리야 이야기」",
+   "applied_at": "2026-12-21 20:11 KST"
   }
  ],
  "process_changes": [],

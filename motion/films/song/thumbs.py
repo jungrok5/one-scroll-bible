@@ -142,6 +142,54 @@ def make_h_hook(c, badge=None):
         stext(im, x0 + 29, 42, b, fb2, (255, 255, 255), 2, 4)
     return im
 
+# 포스터 결(style "poster", 관리자 2026-12-21 아내 시안 「이런 형태로 해줘봐」 — 「love」): 넓은 밤 장면(달·로뎀나무·불 켜진 마을·걷는 사람) 위
+# 하늘 가운데 명조 제목(가사 글꼴 BinsonSerif), 가는 선 + 가운데 반짝이 별, 아래 작은 부제. 사람은 작게, 하늘을 넓게.
+# 가로 렌더 무대(1920×1080 안 x 240–1680, 땅 선 ground)를 폭에 맞춰 놓고, 모자라는 위쪽 하늘은 무대 맨 윗줄 색에서 위로 어두워지는 그라데이션 + 종이 결로,
+# 땅 아래는 땅 색으로 채운다 → 가로·세로·정사각 한 장면에서. poster: [{name, size [W,H], x [x0, w], ground(땅 선 높이 비율), title_y, sub, badge}]
+def make_poster(c):
+    import random
+    PW, PH = c['size']; src = Image.open(grab(c, 'h')).convert('RGB'); x0, w = c.get('x', [240, 1440]); pad = c.get('pad', 0)
+    if pad:   # 장면을 더 작게(하늘을 넓게) — 무대 양 끝의 빈 띠(strip px, 사람·나무 없는 곳)를 거울로 번갈아 비춰 pad px까지 이어 붙인다
+        st = src.crop((x0, 0, x0 + w, src.height)); k = c.get('strip', 150); wide = Image.new('RGB', (w + 2 * pad, src.height)); wide.paste(st, (pad, 0))
+        L, R = st.crop((0, 0, k, src.height)), st.crop((w - k, 0, w, src.height)); i = 0
+        while i * k < pad:
+            fl = i % 2 == 0; a = L.transpose(Image.FLIP_LEFT_RIGHT) if fl else L; b = R.transpose(Image.FLIP_LEFT_RIGHT) if fl else R
+            wide.paste(a, (pad - (i + 1) * k, 0)); wide.paste(b, (pad + w + i * k, 0)); i += 1
+        src, x0, w = wide, 0, w + 2 * pad
+    G = c.get('ground_px', 765); Y0 = c.get('y0', 70)   # 무대 맨 위 그늘(커튼 그림자)은 뺀다
+    s = PW / w; band = src.crop((x0, Y0, x0 + w, min(src.height, G + 160))).resize((PW, int((min(src.height, G + 160) - Y0) * s)), Image.LANCZOS)
+    band = ImageEnhance.Brightness(band).enhance(c.get('bright', 1.0))
+    top = int(PH * c.get('ground', .82) - (G - Y0) * s); im = Image.new('RGB', (PW, PH))
+    row = band.crop((0, 20, PW, 90)).resize((1, 1), Image.LANCZOS).getpixel((0, 0)); dark = tuple(int(v * .62) for v in row)
+    gnd = band.crop((0, band.height - 40, PW, band.height - 4)).resize((1, 1), Image.LANCZOS).getpixel((0, 0))
+    d = ImageDraw.Draw(im)
+    for y in range(PH): d.line([(0, y), (PW, y)], fill=gnd)
+    if top > 0:
+        for y in range(top + 200):
+            u = (y / max(1, top + 200)) ** .8; d.line([(0, y), (PW, y)], fill=tuple(int(dark[i] + (row[i] - dark[i]) * u) for i in range(3)))
+        mask = Image.new('L', band.size, 255); md = ImageDraw.Draw(mask)
+        for y in range(200): md.line([(0, y), (PW, y)], fill=int(255 * (y / 200) ** 1.5))
+        im.paste(band, (0, top), mask)
+    else: im.paste(band, (0, top))
+    g = Image.effect_noise((PW, PH), 10).convert('RGB'); im = Image.blend(im, Image.composite(im, g, Image.new('L', (PW, PH), 238)), .5)
+    im = im.convert('RGBA'); F = os.path.join(FONTS, 'BinsonSerif-600.ttf')
+    title = c.get('title', SONG['title']); size = int(PW * c.get('title_size', .075))
+    while ImageDraw.Draw(im).textlength(title, font=ImageFont.truetype(F, size)) > PW * c.get('title_w', .66): size -= 2
+    ft = ImageFont.truetype(F, size); tw = ImageDraw.Draw(im).textlength(title, font=ft); ty = int(PH * c.get('title_y', .4))
+    stext(im, int((PW - tw) / 2), ty - size // 2, title, ft, CREAM, 0, 14)
+    ly = ty + int(size * .95); half = PW * c.get('line_w', .2); gap = size * .22; st = size * .13
+    dl = ImageDraw.Draw(im)
+    for sgn in (-1, 1): dl.line([(PW / 2 + sgn * gap, ly), (PW / 2 + sgn * (gap + half), ly)], fill=CREAM + (170,), width=max(1, PW // 900))
+    dl.polygon([(PW / 2, ly - st), (PW / 2 + st * .28, ly - st * .28), (PW / 2 + st, ly), (PW / 2 + st * .28, ly + st * .28), (PW / 2, ly + st), (PW / 2 - st * .28, ly + st * .28), (PW / 2 - st, ly), (PW / 2 - st * .28, ly - st * .28)], fill=CREAM + (235,))
+    if c.get('sub'):
+        fs = ImageFont.truetype(F, int(size * .42)); sw = ImageDraw.Draw(im).textlength(c['sub'], font=fs)
+        stext(im, int((PW - sw) / 2), ly + int(size * .42), c['sub'], fs, CREAM, 0, 8, 235)
+    if c.get('badge'):
+        b = c['badge']; fb2 = sfont(int(PW * .03), 'Bold'); bw2, _ = tracked(b, fb2, 2); m = int(PW * .027)
+        ImageDraw.Draw(im).rounded_rectangle((PW - bw2 - 2 * m - 30, m, PW - m, m + int(PW * .055)), 8, outline=CREAM + (220,), width=2)
+        stext(im, PW - bw2 - m - 30 - m // 2 + 15, m + int(PW * .008), b, fb2, CREAM, 2, 4)
+    return im
+
 def make_v(c):
     VW, VH = 1080, 1920
     im = Image.open(grab(c, 'v')).convert('RGB').resize((VW, VH), Image.LANCZOS)
@@ -183,6 +231,7 @@ if CFG.get('loop'):
     L = CFG['loop']; base = {**next(c for c in CFG['h'] if c['name'] == L['from']), 'note': L.get('note', False)}; hs.append(save(MH(base, L['badge']), L['name']))
 vs = [save(make_v(c), c['name']) for c in CFG.get('v', [])]
 for c in CFG.get('sq', []): save(make_sq(c), c['name'])
+ps = [save(make_poster(c), c['name']) for c in CFG.get('poster', [])]
 sheet = Image.new('RGB', (len(hs) * 350 + len(vs) * 118 + 10, 211), (24, 24, 24)); x = 10
 for im in hs: sheet.paste(im.convert('RGB').resize((340, 191), Image.LANCZOS), (x, 10)); x += 350
 for im in vs: sheet.paste(im.convert('RGB').resize((108, 191), Image.LANCZOS), (x, 10)); x += 118

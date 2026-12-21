@@ -367,6 +367,15 @@
    "round": 0,
    "applied": "lyrics.json echo 12줄(왕상 19:4–12); i18n/ko.json 한국어 글(제목 「엘리야 이야기 · 열왕기상 19장」, 109 상담전화 줄 — 관리자 확인 대기); sheet.mjs 노래별 본문·문구(bible_ref·read_today·full_from·care), 재생목록 「노래 모아 보기」",
    "applied_at": "2026-12-21 22:27 KST"
+  },
+  {
+   "at": "2026-12-21 22:30 KST",
+   "who": "관리자",
+   "said": "109상담 전화는 빼자",
+   "status": "applied",
+   "round": 0,
+   "applied": "i18n/ko.json text.care 지움 → 설명·인스타·스레드에서 109 줄 빠짐(도구의 care 기능은 남김 — 쓰지 않음)",
+   "applied_at": "2026-12-21 22:30 KST"
   }
  ],
  "process_changes": [],

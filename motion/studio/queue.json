@@ -27,6 +27,15 @@
    "ch": "ko",
    "after": "2026-12-13",
    "added": "2026-12-10"
+  },
+  {
+   "n": 6,
+   "cmd": "node motion/youtube/yt-api.mjs asr-off r5D9K9Osi1c WyFYJOJu-cc viV9-SGk5-4",
+   "units": 150,
+   "why": "「love」 공개 다음 날 자동 자막 두 번째 지우기(rules asr-off-all) → uploaded.json asr_off.again",
+   "ch": "ko",
+   "after": "2026-12-23",
+   "added": "2026-12-22"
   }
  ],
  "done": [

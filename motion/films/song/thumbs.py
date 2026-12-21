@@ -67,6 +67,81 @@ def make_h(c, badge=None):
     if badge: make_badge(im, badge, c.get('badge_color', (196, 30, 30)), W - 34, 34)
     return im
 
+# 차분한 결(style "serif", 관리자 2026-12-21 「좀 더 세련되게 — 노란색 금색 글씨 말고」, 「love」 그림자 극장):
+# 명조(Noto Serif KR), 크림색 글에 획 없이 부드러운 그림자, 자간을 조금 벌림, 강조는 영상의 단 하나 붉은색(숯불 #d8533a) 가는 선 하나.
+# 그림은 무대 안쪽만(crop [x, y, w, h] — 가로 렌더 1920×1080의 4:3 무대 x 240–1680). place: top | bottom | left · align: center | left.
+CREAM = (243, 235, 219); EMBER = (216, 83, 58)
+def sfont(size, var='SemiBold'):
+    f = ImageFont.truetype(os.path.join(FONTS, 'NotoSerifKR.ttf'), size)
+    try: f.set_variation_by_name(var)
+    except Exception: pass
+    return f
+def tracked(s, f, track):   # (너비, 글자별 x)
+    d = ImageDraw.Draw(Image.new('RGB', (8, 8))); xs, x = [], 0
+    for ch in s: xs.append(x); x += d.textlength(ch, font=f) + track
+    return x - track, xs
+def stext(base, x, y, s, f, fill, track=0, glow=16, alpha=255):
+    w, xs = tracked(s, f, track); sh = Image.new('RGBA', base.size, (0, 0, 0, 0)); d = ImageDraw.Draw(sh)
+    for ch, cx in zip(s, xs): d.text((x + cx + 2, y + 4), ch, font=f, fill=(0, 0, 0, 190))
+    base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(glow)))
+    tx = Image.new('RGBA', base.size, (0, 0, 0, 0)); d = ImageDraw.Draw(tx)
+    for ch, cx in zip(s, xs): d.text((x + cx, y), ch, font=f, fill=fill + (alpha,))
+    base.alpha_composite(tx); return w
+def stage(c, ori, size):
+    im = Image.open(grab(c, ori)).convert('RGB'); x, y, w, h = c.get('crop', [240, 40, 1440, 810] if ori == 'h' else [0, 0, im.width, im.height])
+    im = im.crop((x, y, x + w, y + h)).resize(size, Image.LANCZOS)
+    return ImageEnhance.Brightness(im).enhance(c.get('bright', 1.0)).convert('RGBA')
+def make_h_serif(c, badge=None):
+    im = stage(c, 'h', (W, H)); place = c.get('place', 'top'); align = c.get('align', 'center')
+    shade = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(shade); k = c.get('shade', .75)
+    for yy in range(H):   # 글 쪽만 살짝 어둡게(위 또는 아래에서 45 %까지)
+        u = yy / H if place == 'top' else 1 - yy / H
+        d.line([(0, yy), (W, yy)], fill=(4, 3, 8, int(200 * k * max(0, 1 - u / .5) ** 1.6)))
+    im.alpha_composite(shade)
+    big = c['big']; size = c.get('size', 104)
+    while size > 56 and tracked(big, sfont(size), size * .06)[0] > W * .82: size -= 4
+    fb = sfont(size); bw, _ = tracked(big, fb, size * .06)
+    fs = sfont(c.get('sub_size', 36), 'Regular'); sub = c.get('sub', ''); sw, _ = tracked(sub, fs, 6)
+    y0 = c.get('y', 92 if place == 'top' else H - 92 - size - 90)
+    X = (lambda w: (W - w) // 2) if align == 'center' else (lambda w: 72)
+    if c.get('top'): ft = sfont(c.get('top_size', 40), 'Medium'); stext(im, X(tracked(c['top'], ft, 8)[0]), y0 - 60, c['top'], ft, CREAM, 8, 10, 230)
+    stext(im, X(bw), y0, big, fb, CREAM, size * .06)
+    ly = y0 + int(size * 1.5); lx = X(120) if align == 'center' else 74
+    ImageDraw.Draw(im).line([(lx, ly), (lx + 120, ly)], fill=EMBER + (255,), width=3)
+    if sub: stext(im, X(sw), ly + 22, sub, fs, CREAM, 6, 8, 225)
+    if badge or c.get('badge'):   # 1시간 등: 붉은 띠 대신 가는 테두리 글(오른쪽 위)
+        b = badge or c['badge']; fb2 = sfont(34, 'Medium'); bw2, _ = tracked(b, fb2, 4)
+        ImageDraw.Draw(im).rounded_rectangle((W - bw2 - 86, 34, W - 34, 34 + 64), 6, outline=CREAM + (220,), width=2)
+        stext(im, W - bw2 - 60, 42, b, fb2, CREAM, 4, 6)
+    return im
+
+# 눈길 끄는 결(style "hook", 관리자 2026-12-21 「단순 세련만 보면 안 되고 유튜브 썸네일 공식 같은 거 — 사람들 시선을 끄는」):
+# (1) 주인공 하나를 크게(화면의 40–60 %, crop으로 당겨서) (2) 따뜻한 빛 ↔ 차가운 밤 대비 (3) 큰 글 2줄·4–6낱말, 휴대폰 피드(폭 170 px)에서 읽힘
+# (4) 글은 제목을 되풀이하지 않고 마음을 건드리는 가사 한 줄(물음이면 ?) (5) 금색·노랑 대신 흰 글 + 한 줄만 숯불 붉은빛(accent).
+# 글꼴은 명조 Black(세련됨은 글꼴로, 크기는 공식대로). lines: 큰 글 줄들, accent: 붉은 줄 번호, sub: 작은 한 줄, side: left|right.
+HOT = (255, 128, 92)
+def make_h_hook(c, badge=None):
+    im = stage(c, 'h', (W, H)); side = c.get('side', 'left')
+    shade = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(shade); k = c.get('shade', 1.0)
+    for x in range(W):
+        u = x / W if side == 'left' else 1 - x / W
+        d.line([(x, 0), (x, H)], fill=(3, 2, 6, int(225 * k * max(0, 1 - u / .55) ** 1.3)))
+    im.alpha_composite(shade)
+    lines = c['lines']; size = c.get('size', 150); maxw = W * c.get('maxw', .52)
+    while size > 70 and max(tracked(s, sfont(size, 'Black'), -2)[0] for s in lines) > maxw: size -= 4
+    f = sfont(size, 'Black'); y = c.get('y', (H - len(lines) * size * 1.18) / 2 - 20)
+    for i, s in enumerate(lines):
+        w, _ = tracked(s, f, -2); x = 64 if side == 'left' else W - 64 - w
+        stext(im, x, int(y), s, f, HOT if i == c.get('accent') else (255, 255, 255), -2, 18); y += size * 1.18
+    if c.get('sub'):
+        fs = sfont(40, 'Bold'); w, _ = tracked(c['sub'], fs, 2); x = 68 if side == 'left' else W - 68 - w
+        stext(im, x, int(y + 14), c['sub'], fs, CREAM, 2, 10, 235)
+    if badge or c.get('badge'):
+        b = badge or c['badge']; fb2 = sfont(40, 'Bold'); bw2, _ = tracked(b, fb2, 2); x0 = W - bw2 - 92 if side == 'left' else 34
+        ImageDraw.Draw(im).rounded_rectangle((x0, 34, x0 + bw2 + 58, 34 + 72), 8, fill=(150, 34, 24, 255))
+        stext(im, x0 + 29, 42, b, fb2, (255, 255, 255), 2, 4)
+    return im
+
 def make_v(c):
     VW, VH = 1080, 1920
     im = Image.open(grab(c, 'v')).convert('RGB').resize((VW, VH), Image.LANCZOS)
@@ -102,9 +177,10 @@ def make_sq(c):   # 음원 표지(정사각 3000 — 튠코어·스포티파이)
     left(y + 900, c['artist'], font(130, 'Bold'), WHITE, 10)
     return im
 
-hs = [save(make_h(c), c['name']) for c in CFG.get('h', [])]
+MH = lambda c, b=None: {'serif': make_h_serif, 'hook': make_h_hook}.get(c.get('style', CFG.get('style')), make_h)(c, b)
+hs = [save(MH(c), c['name']) for c in CFG.get('h', [])]
 if CFG.get('loop'):
-    L = CFG['loop']; base = {**next(c for c in CFG['h'] if c['name'] == L['from']), 'note': L.get('note', False)}; hs.append(save(make_h(base, L['badge']), L['name']))
+    L = CFG['loop']; base = {**next(c for c in CFG['h'] if c['name'] == L['from']), 'note': L.get('note', False)}; hs.append(save(MH(base, L['badge']), L['name']))
 vs = [save(make_v(c), c['name']) for c in CFG.get('v', [])]
 for c in CFG.get('sq', []): save(make_sq(c), c['name'])
 sheet = Image.new('RGB', (len(hs) * 350 + len(vs) * 118 + 10, 211), (24, 24, 24)); x = 10

@@ -259,6 +259,24 @@
    "round": 0,
    "applied": "끝 카드 「엘리야 이야기 · 열왕기상 19장」 + 재생목록 이름 「노래 모아 보기」·「Songs — Bible in One Scroll」(yt-api playlist-rename 새로 만듦) + 「빈손」 설명·고정 댓글의 재생목록 문구",
    "applied_at": "2026-12-21 18:24 KST"
+  },
+  {
+   "at": "2026-12-21 18:39 KST",
+   "who": "관리자",
+   "said": "썸네일: 좀 더 세련되게 — 노란색 금색 글씨 말고 / 인스타·스레드 3분 안 세로판: A안(1절 후렴+간주 0:41–1:09 빼기)이 좋겠다",
+   "status": "applied",
+   "round": 0,
+   "applied": "세로판 A안: mv-edit.json vfull.cut(40.5–67.946, 8마디) + build.mjs가 구간을 빼고 박에 맞춰 이음 → 179.5 s. 썸네일 금색 글 뺌",
+   "applied_at": "2026-12-21 18:46 KST"
+  },
+  {
+   "at": "2026-12-21 18:41 KST",
+   "who": "관리자",
+   "said": "썸네일: 단순 세련만 보면 안 되고 유튜브 썸네일 공식 같은 거 — 사람들 시선을 끄는",
+   "status": "applied",
+   "round": 0,
+   "applied": "썸네일 style hook: 주인공 크게(crop)·빛 대비·큰 명조 2줄(흰+붉은 한 줄)·가사 물음, 휴대폰 크기 함께 — thumbs.py make_h_hook, tasks/thumbs.md 공식",
+   "applied_at": "2026-12-21 18:46 KST"
   }
  ],
  "process_changes": [],

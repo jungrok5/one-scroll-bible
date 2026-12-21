@@ -159,10 +159,13 @@ if (what === 'range') {
   // 전곡 세로 (인스타 릴스·스레드·유튜브 쇼츠 — 관리자 2026-12-17 「세로로도 만들고 인스타랑 스레드에도… 최대한 시간 다 써서 다 들어가게」):
   // 릴스는 3분 이하만 팔로워 밖으로 추천된다(스레드 5분·쇼츠 3분) → 가사는 다 넣고 전주·후주만 줄여 MAX(기본 179.5 s) 안에.
   // 남는 시간은 전주 40 % · 후주 60 %. 처음엔 제목(가운데), 끝엔 끝 글자.
-  const MAX = +(arg || 179.5), first = LY[0], last = LY.at(-1), lo = first.a - 1.2, hi = last.b + .6, spare = MAX - (hi - lo);
+  // 곡이 길어 가사만으로도 3분을 넘으면 mv-edit.json vfull.cut = {from, to, xf}: [from, to] 구간(되풀이 후렴 등)을 마디에 맞춰 빼고 xf초 겹쳐 잇는다
+  // (관리자 2026-12-21 「love」 3:30 → A안 「1절 후렴+간주 빼기」. from·to는 같은 박 자리 — 둘 다 가사가 없는 틈, to - from = 마디의 배수).
+  const cut = E.vfull?.cut, gone = cut ? cut.to - cut.from : 0, LYK = cut ? LY.filter(l => !(l.a >= cut.from && l.b <= cut.to)) : LY;
+  const MAX = +(arg || 179.5) + gone, first = LY[0], last = LY.at(-1), lo = Math.max(0, first.a - 1.2), hi = last.b + .6, spare = MAX - (hi - lo);
   if (spare < 3) { console.error(`가사만 ${(hi - lo).toFixed(1)} s — ${MAX} s 안에 못 넣는다`); process.exit(1); }
   const pre = Math.min(lo, spare * .4), post = Math.min(E.duration - hi, spare - pre), a = +(lo - pre).toFixed(2), b = +(hi + post).toFixed(2);
-  portrait({ a, b, label: `${(E.title || E.end).main} · ${(E.title || E.end).sub}`, full: true }, join(OUT, `${C.S.work}-vfull.mp4`));
+  portrait({ a, b, label: `${(E.title || E.end).main} · ${(E.title || E.end).sub}`, full: true, cut, lyrics: LYK }, join(OUT, `${C.S.work}-vfull.mp4`));
 } else if (what === 'upload-copy') {
   // 유튜브에 올릴 1440p 사본 — 본편과 같은 규칙(rules.json upload-1440: 1080p는 유튜브가 낮은 비트레이트로만 다시 압축). 인스타·스레드는 1080 그대로
   const fs = [single, join(OUT, `${C.S.work}-vfull.mp4`)].filter(existsSync);
@@ -179,7 +182,7 @@ function portrait(S, out) {
     'Style: Tag,Binson Serif,50,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.6,0,5,60,60,0,1',
     'Style: Title,Binson Serif,124,&H00E0ECF3,&H00E0ECF3,&H60000000,&H00000000,0,0,0,0,100,100,14,0,1,3.4,0,5,60,60,0,1',
     'Style: Sub,Binson Serif,54,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.6,0,5,60,60,0,1']);
-  for (const c of slots(LY)) { if (c.mb <= S.a + .2 || c.show >= S.b) continue;
+  for (const c of slots(S.lyrics || LY)) { if (c.mb <= S.a + .2 || c.show >= S.b) continue;
     ass.push(lyricLine({ ...c, show: Math.max(c.show, S.a), mb: Math.min(c.mb, S.b) }, 540, c.slot ? yb : yt, EV, MAXV, S.a)); }
   ass.push(`Dialogue: 1,${t(.3)},${t(len)},Tag,,0,0,0,,{\\fad(900,900)\\blur5\\pos(540,${S.tag_y || 250})}${fit(S.label || E.shorts_label, 50 / K, 960, 4)}`);
   if (S.full) { const ta = LY[0].a - 1.2 - S.a;   // 첫 가사가 흐리게 뜨기 전까지 제목
@@ -196,7 +199,14 @@ function portrait(S, out) {
   const ai = segs.length, si = segs.length + 1;
   parts.push(`[${last}]setsar=1[b];[b][${si}:v]overlay=0:0,format=yuv420p,subtitles=short.ass:fontsdir=.,fade=t=in:st=0:d=${S.full ? 1.2 : .5},fade=t=out:st=${(len - (S.full ? 2.5 : 1.5)).toFixed(2)}:d=${S.full ? 2.5 : 1.5}[v]`,
     `[${ai}:a]afade=t=in:st=0:d=${S.full ? 1.5 : .6},afade=t=out:st=${(len - (S.full ? 3.5 : 2)).toFixed(2)}:d=${S.full ? 3.5 : 2}[a]`);
-  ff([...inputs, '-ss', String(S.a), '-t', len.toFixed(3), '-i', AUDIO, '-i', 'short-shade.png', '-filter_complex', parts.join(';'), '-map', '[v]', '-map', '[a]', '-t', len.toFixed(3), ...ENC, out]);
+  const whole = S.cut ? join(WK, 'vfull-whole.mp4') : out;
+  ff([...inputs, '-ss', String(S.a), '-t', len.toFixed(3), '-i', AUDIO, '-i', 'short-shade.png', '-filter_complex', parts.join(';'), '-map', '[v]', '-map', '[a]', '-t', len.toFixed(3), ...ENC, whole]);
+  if (S.cut) {   // [from, to] 빼고 잇기 — 그림은 xf초 디졸브, 소리는 같은 길이 크로스페이드(박 자리가 같아 박자가 이어진다)
+    const { from, to, xf = .2 } = S.cut, F = (from + xf - S.a).toFixed(3), T = (to - S.a).toFixed(3), O = (from - S.a).toFixed(3);
+    ff(['-i', whole, '-filter_complex', [`[0:v]trim=0:${F},setpts=PTS-STARTPTS[v1]`, `[0:v]trim=start=${T},setpts=PTS-STARTPTS[v2]`, `[v1][v2]xfade=transition=fade:duration=${xf}:offset=${O}[v]`,
+      `[0:a]atrim=0:${F},asetpts=PTS-STARTPTS[a1]`, `[0:a]atrim=start=${T},asetpts=PTS-STARTPTS[a2]`, `[a1][a2]acrossfade=d=${xf}:c1=qsin:c2=qsin[a]`].join(';'),
+      '-map', '[v]', '-map', '[a]', ...ENC, out]); rmSync(whole);
+    console.log(`  뺀 구간 ${from}–${to} (${(to - from).toFixed(2)} s) → ${(len - (to - from)).toFixed(1)}초`); }
   console.log(`→ ${out} (${len.toFixed(1)}초, ${S.a}–${S.b}, 장면 ${segs.length}개)`);
 }
 

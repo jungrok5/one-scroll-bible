@@ -112,7 +112,7 @@ if (!cmd) {
     const short = k.startsWith('short-'), n = k.slice(6);
     // 유튜브에는 1440p 사본(<file>-1440.mp4, 본편 규칙 upload-1440) — 기타 버전부터(이미 올린 것은 1080 그대로)
     // 원곡·세로 전곡도 1440 사본이 있으면 그것(build.mjs upload-copy — 「love」부터; 「빈손」은 이미 1080으로 올림 → id 있으면 그대로)
-    const hi = b => !id(k) && existsSync(join(MOTION, 'out', `${b}-1440.mp4`)) ? `${b}-1440.mp4` : `${b}.mp4`;
+    const upf = C.up.find(u => u.key === k)?.file, hi = b => (/^[\w.-]+\.mp4$/.test(upf || '') && upf) || (id(k) ? `${b}.mp4` : null) || (existsSync(join(MOTION, 'out', `${b}-1440.mp4`)) ? `${b}-1440.mp4` : `${b}.mp4`);   // 올린 뒤엔 올린 파일(uploaded.json file)
     const file = short ? `${S.work}-short-${n}.mp4` : k === 'vfull' ? hi(`${S.work}-vfull`) : k === 'single' ? hi(S.work) : k === 'guitar' ? `${S.work}-guitar-1440.mp4` : `${S.work}-${S.loop_minutes || 60}min.mp4`;
     Y[k] = { id: id(k) || null, path: `out/${file}`, file,
       ...(short ? { publish_at: at[n], related: 'single' } : k === 'vfull' ? { publish_at: null, related: 'hub', related_id: HUB.id, ...thumb(k) } : thumb(k)),

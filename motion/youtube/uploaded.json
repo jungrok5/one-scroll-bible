@@ -2378,5 +2378,54 @@
    ],
    "cards_at": "2026-12-17 KST"
   }
+ },
+ "love": {
+  "theme": [
+   {
+    "key": "single",
+    "id": "r5D9K9Osi1c",
+    "ori": "h",
+    "file": "love-song-1440.mp4",
+    "status": "private",
+    "at": "2026-12-21",
+    "ai": true,
+    "thumb_ab": [
+     "P-h",
+     "A-poster"
+    ],
+    "note": "「그만하고 싶은가요」 노래 영상 한 번짜리(1440p) — 2026-12-21 비공개 업로드(관리자 「영상 먼저 올리고 자막해도 되지?」), 썸네일 P-h(A/B는 처리 뒤 스튜디오)",
+    "desc_at": "2026-12-21 22:37 KST",
+    "localizations": []
+   },
+   {
+    "key": "loop60",
+    "id": "b9YaO7nBhXE",
+    "ori": "h",
+    "file": "love-song-60min.mp4",
+    "status": "private",
+    "at": "2026-12-21",
+    "ai": true,
+    "thumb_ab": [
+     "P-h-1h",
+     "L-poster-1h"
+    ],
+    "note": "「그만하고 싶은가요」 1시간 반복(18번) — 2026-12-21 비공개 업로드, 썸네일 P-h-1h(A/B는 처리 뒤 스튜디오)",
+    "desc_at": "2026-12-21 22:37 KST",
+    "localizations": []
+   },
+   {
+    "key": "vfull",
+    "id": "viV9-SGk5-4",
+    "ori": "v",
+    "file": "love-song-vfull-1440.mp4",
+    "status": "private",
+    "at": "2026-12-21",
+    "ai": true,
+    "note": "「그만하고 싶은가요」 세로 전곡(179.5 s, 1절 후렴+간주 뺀 A안) 유튜브 쇼츠 — 2026-12-21 비공개 업로드, 표지 V-A(관리자 「V-A로 하자」)",
+    "thumbnail_at": "2026-12-21 KST (V-A, yt-api thumbnail)",
+    "desc_at": "2026-12-21 22:37 KST",
+    "localizations": []
+   }
+  ]
  }
 }

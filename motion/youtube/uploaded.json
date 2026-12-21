@@ -2386,7 +2386,7 @@
     "id": "r5D9K9Osi1c",
     "ori": "h",
     "file": "love-song-1440.mp4",
-    "status": "private",
+    "status": "public",
     "at": "2026-12-21",
     "ai": true,
     "thumb_ab": [
@@ -2463,14 +2463,38 @@
      "ids": [
       "r5D9K9Osi1c"
      ]
-    }
+    },
+    "public_at": "2026-12-22 KST",
+    "public_said": "관리자 「지금해줘」",
+    "playlist": "PLDmQG6JQXMdo",
+    "thumb_ab_started": "2026-12-22 (스튜디오 A/B, 2주 뒤 결과)",
+    "hub": "wrEYqvOU1O8",
+    "pinned_comment": "2026-12-22 KST (comments.json single — 14분 · 판끼리 링크, check pinned/text true)",
+    "end_screen": {
+     "at": "2026-12-22 KST",
+     "items": [
+      "14분 wrEYqvOU1O8",
+      "1시간 WyFYJOJu-cc",
+      "구독"
+     ],
+     "how": "스튜디오 + 요소(특정 동영상 · 다른 채널 검색 칸에 주소) — 다른 판(기타) 없음"
+    },
+    "cards": [
+     {
+      "at": "2:44",
+      "to": "wrEYqvOU1O8",
+      "msg": "성경 전체 이야기, 14분 영상",
+      "teaser": "성경 전체 이야기 보기",
+      "why": "마지막 후렴(164.4 s)"
+     }
+    ]
    },
    {
     "key": "vfull",
     "id": "viV9-SGk5-4",
     "ori": "v",
     "file": "love-song-vfull-1440.mp4",
-    "status": "private",
+    "status": "public",
     "at": "2026-12-21",
     "ai": true,
     "note": "「그만하고 싶은가요」 세로 전곡(179.5 s, 1절 후렴+간주 뺀 A안) 유튜브 쇼츠 — 2026-12-21 비공개 업로드, 표지 V-A(관리자 「V-A로 하자」)",
@@ -2544,14 +2568,21 @@
      "ids": [
       "viV9-SGk5-4"
      ]
-    }
+    },
+    "public_at": "2026-12-22 KST",
+    "public_said": "관리자 「지금해줘」",
+    "playlist": "넣지 않음 — 모아 보기는 가로 판들(「빈손」과 같이)",
+    "hub": "wrEYqvOU1O8",
+    "pinned_comment": "2026-12-22 KST (comments.json vfull — 14분 · 판끼리 링크, check pinned/text true)",
+    "related_id": "wrEYqvOU1O8",
+    "related": "hub"
    },
    {
     "key": "loop60",
     "id": "WyFYJOJu-cc",
     "ori": "h",
     "file": "love-song-60min-v4.mp4",
-    "status": "private",
+    "status": "public",
     "at": "2026-12-21",
     "ai": true,
     "thumb_ab": [
@@ -2638,7 +2669,37 @@
      "ids": [
       "WyFYJOJu-cc"
      ]
-    }
+    },
+    "public_at": "2026-12-22 KST",
+    "public_said": "관리자 「지금해줘」",
+    "playlist": "PLDmQG6JQXMdo",
+    "thumb_ab_started": "2026-12-22 (스튜디오 A/B, 2주 뒤 결과)",
+    "hub": "wrEYqvOU1O8",
+    "pinned_comment": "2026-12-22 KST (comments.json loop60 — 14분 · 판끼리 링크, check pinned/text true)",
+    "end_screen": {
+     "at": "2026-12-22 KST",
+     "items": [
+      "14분 wrEYqvOU1O8",
+      "원곡 r5D9K9Osi1c",
+      "구독"
+     ],
+     "how": "스튜디오 + 요소"
+    },
+    "cards": [
+     {
+      "at": "3:30",
+      "to": "wrEYqvOU1O8",
+      "msg": "성경 전체 이야기, 14분 영상",
+      "teaser": "성경 전체 이야기 보기"
+     },
+     {
+      "at": "30:00",
+      "to": "r5D9K9Osi1c",
+      "msg": "가사와 함께 한 번 듣기",
+      "teaser": "원곡 영상으로 듣기",
+      "why": "다른 판 없음 → 원곡"
+     }
+    ]
    }
   ]
  }

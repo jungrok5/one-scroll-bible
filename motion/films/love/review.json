@@ -403,6 +403,13 @@
    "round": 0,
    "applied": "build.mjs loop: 곡 끝 2.5 s와 다음 곡 처음 2.5 s를 겹쳐 잇기(화면 디졸브·소리 qsin 줄임+전주 그대로, PCM 한 번 AAC) — v4 클립 관리자 「좋아 이대로가자」",
    "applied_at": "2026-12-21 23:47 KST"
+  },
+  {
+   "at": "2026-12-22 00:11 KST",
+   "who": "관리자",
+   "said": "지금해줘 (세 편 공개)",
+   "status": "open",
+   "round": 0
   }
  ],
  "process_changes": [],

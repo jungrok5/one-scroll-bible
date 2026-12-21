@@ -15,6 +15,7 @@ import { join } from 'node:path';
 import { readFileSync, utimesSync } from 'node:fs';
 import { song, J, W, ROOT, MOTION, kst, isSundayKST, hubOf } from './lib.mjs';
 import { accessToken } from '../../youtube/yt-token.mjs';
+import { targets as dlTargets, seriesIds, withList, withSub } from '../../youtube/desc-links.mjs';
 
 const argv = process.argv.slice(2), dry = argv.includes('--dry'), thumbs = argv.includes('--thumbs'), [film, cmd, ...keys] = argv.filter(a => !a.startsWith('--'));
 const C = song(film), E = C.edit, S = C.S, L = C.lyrics;
@@ -106,8 +107,12 @@ if (!cmd) {
       category: '10',   // 노래는 음악 분류(관리자 2026-12-17 「이미 올린 세 영상도 음악으로 바꿔 줘」 — 그 전엔 27 교육)
       title: ko.title, description: ko.description, tags: S.tags || [], localizations: loc };
   }
+  // 유튜브 기능(rule yt-surfaces, desc-links.mjs): 본편 링크에 ?list=「본편 모아 보기」 + 긴 영상 설명에 구독 줄 — 여기서도 같이 써야
+  // api·comment-api가 덮어써서 지우지 않는다(2026-12-21 재생목록 문구를 고치다 한 번 지웠다). 한국어 기본 설명·댓글만(desc-links와 같게).
+  const DL = new Set(dlTargets().map(x => x[1])), linkL = (s, vid) => withList(s, seriesIds().filter(x => x !== vid));
+  for (const k of KEYS) { const vid = id(k); if (vid && DL.has(vid) && Y[k]?.description) Y[k].description = withSub(linkL(Y[k].description, vid)); }
   W(C.path('youtube.json'), Y);
-  W(C.path('comments.json'), Object.fromEntries(KEYS.map(k => [k, { id: id(k) || null, ko: comment('ko', k) }])));
+  W(C.path('comments.json'), Object.fromEntries(KEYS.map(k => { const vid = id(k), c = comment('ko', k); return [k, { id: vid || null, ko: vid && DL.has(vid) && c ? linkL(c, vid) : c }]; })));
   const ig = [], th = []; const t = I('ko').text;
   // 허브(본편, 없으면 14분)가 먼저(관리자 2026-12-17): 인스타는 캡션 링크가 안 눌려 제목만 글로(첫 줄 = 노래 제목 다음 줄), 스레드는 첫 링크 줄.
   // 이미 게시한 스레드 글은 고칠 수 없어(게시 15분 뒤) 같은 줄을 답글로 단다 → social.json replied.

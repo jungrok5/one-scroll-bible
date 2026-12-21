@@ -146,10 +146,17 @@ if (what === 'range') {
   const min = +(arg || C.S.loop_minutes || 60), n = Math.ceil(min * 60 / E.duration), out = join(OUT, `${C.S.work}-${min}min.mp4`);
   if (!existsSync(single)) { console.error(`먼저 한 번짜리: build.mjs ${film} single`); process.exit(1); }
   // 한 번짜리(CRF 18, 약 9 Mbps)를 그대로 이으면 60분 = 4 GB(브라우저 올리기에 무겁다) → CRF 24로 한 번 다시 인코딩한 것을 잇는다(약 1.4 GB)
-  const lite = join(OUT, `${C.S.work}-lite.mp4`);
-  ff(['-i', single, '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-pix_fmt', 'yuv420p', '-g', '60', '-bf', '0', '-c:a', 'copy', lite]);
-  const list = join(OUT, `${C.S.work}-loop.txt`); writeFileSync(list, Array(n).fill(`file '${lite.replace(/\\/g, '/')}'`).join('\n'));
-  ff(['-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', out]); rmSync(list); rmSync(lite);
+  // 이음매(관리자 2026-12-21 「love」 #34 「1시간반복듣기가 연결 부분이 튀네 — 쇼츠는 루핑해서 들어도 자연스럽게 연결되는데」):
+  // 노래 끝의 울림이 아직 -44 dB로 남은 채 잘리고 바로 다음 곡이 시작돼 툭 끊겼다. 또 AAC 조각을 그대로 이으면 이음매마다 틈(priming)이 생긴다.
+  // → 소리는 따로: 곡 끝 TAIL초를 0까지 줄이고(쇼츠처럼) 화면 길이에 맞춰 무음으로 채운 PCM을 이어 한 번에 AAC로 → 화면(소리 뺀 것)과 합친다.
+  const TAIL = 3, vd = parseFloat(spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=duration', '-of', 'csv=p=0', single], { encoding: 'utf8' }).stdout);   // 영상 줄은 「209.966667,」처럼 쉼표가 붙어 나온다
+  const lite = join(OUT, `${C.S.work}-lite.mp4`), unit = join(OUT, `${C.S.work}-loop-unit.wav`);
+  ff(['-i', single, '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-pix_fmt', 'yuv420p', '-g', '60', '-bf', '0', lite]);
+  ff(['-i', single, '-vn', '-af', `atrim=0:${vd},afade=t=out:st=${(vd - TAIL).toFixed(3)}:d=${TAIL},apad=whole_dur=${vd}`, '-ar', '48000', '-c:a', 'pcm_s16le', unit]);
+  const list = join(OUT, `${C.S.work}-loop.txt`), alist = join(OUT, `${C.S.work}-loop-a.txt`), L = f => Array(n).fill(`file '${f.replace(/\\/g, '/')}'`).join('\n');
+  writeFileSync(list, L(lite)); writeFileSync(alist, L(unit));
+  ff(['-f', 'concat', '-safe', '0', '-i', list, '-f', 'concat', '-safe', '0', '-i', alist, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out]);
+  for (const f of [list, alist, lite, unit]) rmSync(f);
   console.log(`→ ${out} (${n}곡, ${(n * E.duration / 60).toFixed(1)}분)`);
 } else if (what === 'short' || what === 'shorts') {
   const names = what === 'shorts' ? Object.keys(E.shorts || {}) : [arg];

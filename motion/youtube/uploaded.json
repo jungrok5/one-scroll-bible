@@ -2423,7 +2423,47 @@
      "km",
      "mn",
      "my"
-    ]
+    ],
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-21 23:14 KST",
+    "auto_tracks": [
+     "ko"
+    ],
+    "asr_off": {
+     "at": "2026-12-21",
+     "ids": [
+      "r5D9K9Osi1c"
+     ]
+    }
    },
    {
     "key": "loop60",
@@ -2508,7 +2548,47 @@
      "km",
      "mn",
      "my"
-    ]
+    ],
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-21 23:14 KST",
+    "auto_tracks": [
+     "ko"
+    ],
+    "asr_off": {
+     "at": "2026-12-21",
+     "ids": [
+      "viV9-SGk5-4"
+     ]
+    }
    }
   ]
  }

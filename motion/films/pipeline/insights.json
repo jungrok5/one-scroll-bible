@@ -1,5 +1,5 @@
 {
- "_about": "What the numbers taught, as rules for the next film (관리자 2026-11-04: \"인사이트는 계속해서 다음 영상 제작 시 참고하고 반영될 수 있게 구조 잡고\"). Every periodic analysis adds, sharpens or retires entries here — with its evidence and date — instead of leaving the lesson only in ANALYTICS.md. `film.mjs task <film> <stage>` prints the active rules for that stage under the fixed brief; rules with a `check` are also gates (stages.mjs insight checks), so a film cannot pass the stage while breaking them. status: active | watch (a hunch, not yet a rule — printed, never gated) | retired (kept for history).",
+ "_about": "What the numbers taught, as rules for the next film (관리자 2026-11-04: \"인사이트는 계속해서 다음 영상 제작 시 참고하고 반영될 수 있게 구조 잡고\"). Every periodic analysis adds, sharpens or retires entries here — with its evidence and date — instead of leaving the lesson only in ANALYTICS.md. `film.mjs task <film> <stage>` prints the active rules for that stage under the fixed brief; rules with a `check` are also gates (stages.mjs insight checks), so a film cannot pass the stage while breaking them. Song stages are tagged \"song:<단계>\" (song.mjs task prints them; plain \"song\" = every song stage) — the film stage ids and song stage ids overlap (publish, captions, sheet), so a song lesson never uses a bare id. status: active | watch (a hunch, not yet a rule — printed, never gated) | retired (kept for history).",
  "insights": [
   {
    "id": "engine-narrated-long",
@@ -159,7 +159,7 @@
    "stages": [
     "script",
     "clips",
-    "upload"
+    "song:edit"
    ]
   },
   {
@@ -195,7 +195,8 @@
    "rule": "장면 쇼츠의 첫 프레임은 본편 컷 그대로 쓰지 않는다: 0초에 사람이 움직이고 있고, 그 쇼츠의 한 줄 질문(위쪽 자막)이 이미 떠 있게. 노래 쇼츠는 0초에 그 가사 줄이 불리고 있게(전주·풍경으로 시작하지 않게).",
    "stages": [
     "clips",
-    "upload"
+    "song:edit",
+    "song:build"
    ]
   },
   {
@@ -207,7 +208,21 @@
    "rule": "장면 쇼츠는 인스타 릴스에도 같은 날 꼭 올리고, 릴스별 조회를 클립 키와 함께 기록한다(날짜 추측 대신). 한 플랫폼 결과로 다른 플랫폼 제목·표지를 정하지 않는다.",
    "stages": [
     "clips",
-    "social"
+    "social",
+    "song:shorts"
+   ]
+  },
+  {
+   "id": "song-loop-entry",
+   "since": "2026-12-21",
+   "status": "watch",
+   "evidence": "「빈손」 같은 곡·같은 그림(배)·같은 제목(\"1시간 반복 듣기\"만 다름), 12/10 같은 날 공개, 11일째: 1시간 반복 듣기 노출 1,900 · CTR 4.4% · 301회 · 평균 12:29–13:50(순 시청자 41) · 유입 탐색 75.4% · 검색어 \"빈손\" 40% · 옆자리 창작 트로트·CCM 가사 영상, 「kingdom」 가로 본편 옆자리에도 뜸 / 한 번짜리 가사 영상 노출 779 · CTR 2.3% · 104회 · 30초 54.6% · 평균 41% · 좋아요 8 · 댓글 2 (analytics/2026-12-21 video-kingdom-theme-loop60-reach_viewers, video-kingdom-theme-single-reach_viewers·interest_viewers, video-kingdom-h-reach_viewers). 곡 하나의 결과라 관찰 단계",
+   "finding": "주제곡이 새 사람에게 닿는 입구는 한 번짜리 가사 영상이 아니라 1시간 반복 듣기다 — 그림·제목이 같은데 노출 2.4배·클릭 1.9배. 노래를 틀어 두는 사람들의 동선(가사 영상·CCM 옆)에 들어가고, 거기서 본편으로 넘어간다. 가사 영상은 들어온 사람은 잘 듣지만(30초 55%) 유튜브가 잘 띄우지 않는다.",
+   "rule": "새 주제곡은 1시간 반복 듣기를 가사 영상과 같은 날 올리고, 본편으로 보내는 길(설명 첫 줄·고정 댓글·최종 화면)을 반복 듣기에 먼저 단다. 가사 영상의 썸네일은 반복 듣기와 다른 장면으로 만들어 두고 A/B(테스트 및 비교)로 고른다.",
+   "stages": [
+    "song:build",
+    "song:thumbs",
+    "song:links"
    ]
   }
  ]

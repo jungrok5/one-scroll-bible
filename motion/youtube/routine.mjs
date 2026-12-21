@@ -33,6 +33,12 @@ if (which === 'daily') {
   console.log('\n--- 한국어↔해외 연결 점검 (xlinks.mjs audit) ---\n' + run(['motion/youtube/xlinks.mjs', 'audit']).trim());
   console.log('\n--- 국제 채널 정리 점검 (intl-layout.mjs plan) ---\n' + run(['motion/youtube/intl-layout.mjs', 'plan']).trim());
   console.log('\n--- 14분 언어별 상태 (film14.mjs status) ---\n' + run(['motion/youtube/film14.mjs', 'status']).trim());
+  // an insight tagged with a stage that does not exist is printed nowhere (2026-12-21: "upload" sat on two rules for weeks) — list them
+  const { STAGES: FS } = await import('../films/pipeline/stages.mjs'), { STAGES: SS } = await import('../films/song/stages.mjs');
+  const known = new Set([...FS.map(s => s.id), ...SS.map(s => 'song:' + s.id), 'song']), { readFileSync } = await import('node:fs');
+  const bad = JSON.parse(readFileSync('motion/films/pipeline/insights.json', 'utf8')).insights.flatMap(x => (x.stages || []).filter(t => !known.has(t)).map(t => `${x.id} → "${t}"`));
+  console.log('\n--- 인사이트 단계 이름 점검 ---\n' + (bad.length ? `없는 단계에 걸린 것(어디에도 안 뜸 — 고칠 것): ${bad.join(' · ')}` : '모두 실제 단계에 걸려 있다'));
+  console.log('\n--- 결정함에 열린 것 (decide.mjs list) ---\n' + run(['motion/studio/decide.mjs', 'list']).trim());
   console.log(`
 === 그다음 (이 순서로) ===
 A. \`node motion/films/analytics/collect.mjs recv\`를 백그라운드로 켜고, 위 페이지를 하나씩 열어 \`collect.mjs script <추출기> <이름>\`(영상 페이지는 \`script studio-video auto\`)
@@ -46,8 +52,15 @@ D. "읽은 것": ANALYTICS.md "요소 분석" 8항목(이탈 구간↔장면, �
 D2. 배운 것을 규칙으로: motion/films/pipeline/insights.json을 갱신한다 — 새 발견은 항목으로 추가(id·since·evidence(숫자+원자료 파일)·finding·rule·stages, 처음엔 status "watch"),
    두 번 이상 같은 방향으로 확인되면 "active"로 올리고, 반대 근거가 나오면 evidence를 고치거나 "retired". 검사로 만들 수 있으면 check를 붙이자고 제안한다.
    (이 파일은 film.mjs task가 단계마다 작업 지시 아래에 찍어 주고, check가 있는 규칙은 단계 검사가 된다 — 다음 영상에 저절로 들어간다.)
+   stages에는 실제 단계 이름만 쓴다: 영상 = ${FS.map(s => s.id).join(' ')},
+   주제곡 = "song:<단계>"(${SS.map(s => s.id).join(' ')} — song.mjs task가 찍어 준다).
+   노래 영상(가사 영상·1시간 반복·노래 쇼츠)에서 배운 것은 반드시 song: 단계에 건다 — 영상 단계에만 걸면 다음 주제곡 만들 때 아무도 못 본다.
+E2. 결정함: 보고의 "관리자가 정할 것"과 "이미 올린 영상에 고칠 것"(제목·썸네일·설명·고정 댓글·A/B 결과 적용 등)은 하나씩 결정함에 넣는다.
+   위 "결정함에 열린 것"에 같은 것이 있으면 새로 넣지 않고 그 D번호를 쓴다. 없으면:
+   node motion/studio/decide.mjs add analysis "<질문>" --rec "<추천>" --why "<숫자·원자료 파일>" [--opt "<다른 길>"] [--blocks "<기다리는 일>"]
+   (관리자가 스튜디오에서 직접 봐야 하는 일은 --kind owner-action). 다 넣으면 node motion/studio/decide.mjs page. 고치는 것은 답을 받은 뒤.
 E. 다음 추천 제작 주제 2~3개 — 도구로(README 10절): node motion/films/topic.mjs evidence 로 숫자를 보고, 근거마다 topic.mjs cite <id> "<숫자가 든 사실>" --source <원자료 파일>
    (새 주제는 topic.mjs add), 그다음 topic.mjs recommend <id> <id> [<id>] (근거 2개 미만이면 거절) — 출력된 글을 ANALYTICS.md 날짜 절과 보고에 쓴다. 후보 목록은 motion/films/pipeline/topics.json 하나다.
-F. 커밋·푸시(작업 브랜치). 한국어로 짧게 보고(위 연결·채널 정리·14분 점검에 빠진 것이 있으면 그것도 — 고치는 것은 관리자 OK 뒤 xlinks.mjs apply / intl-layout.mjs apply): 바뀐 숫자 핵심, 그림·소리·형식에서 읽은 것과 다음 영상에 바꿀 것, insights.json에 더하거나 바꾼 규칙, targets 변경 제안, 추천 주제, 사용자가 정할 것.
+F. 커밋·푸시(작업 브랜치). 한국어로 짧게 보고(위 연결·채널 정리·14분 점검에 빠진 것이 있으면 그것도 — 고치는 것은 관리자 OK 뒤 xlinks.mjs apply / intl-layout.mjs apply): 바뀐 숫자 핵심, 그림·소리·형식에서 읽은 것과 다음 영상에 바꿀 것, insights.json에 더하거나 바꾼 규칙, targets 변경 제안, 추천 주제, 사용자가 정할 것(결정함 D번호와 함께).
 공개·삭제·영상 수정·게시는 하지 않는다. 다른 게시·삭제·수정은 하지 말 것.`);
 } else { console.log('usage: node motion/youtube/routine.mjs daily | analysis'); process.exit(1); }

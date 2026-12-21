@@ -110,6 +110,65 @@
    "proceed": true,
    "status": "answered",
    "applied": "YV51(루터 1912)는 9,6이 '우리에게 한 아기가'(9,5는 갑옷 구절) → i18n/de.json epochs[6].christ 'Jesaja 9,6'로, NOTES.md·AGENTS.md의 '루터=9:5' 정정 — main 배포 대기"
+  },
+  {
+   "id": "D8",
+   "at": "2026-12-21",
+   "desk": "analysis",
+   "kind": "owner-action",
+   "q": "「kingdom」 가로 본편 썸네일 A/B 테스트가 '완료됨' — 어느 썸네일이 이겼나",
+   "rec": "스튜디오 → 「kingdom」 → 테스트 및 비교에서 승자를 보시고 알려 주세요. 유튜브가 승자를 자동 적용하지만 수집기가 결과를 못 읽어, 다음 분석이 어느 썸네일의 숫자인지 모릅니다.",
+   "options": [],
+   "why": "정기 분석 2026-12-21: abTest 상태 완료, 승자 칸 비어 있음 (analytics/2026-12-21/video-kingdom-h-*)",
+   "blocks": "",
+   "proceed": false,
+   "status": "open"
+  },
+  {
+   "id": "D9",
+   "at": "2026-12-21",
+   "desk": "analysis",
+   "kind": "decision",
+   "q": "인스타 릴스마다 어떤 장면 클립인지 기록할까",
+   "rec": "기록한다 — 릴스를 올릴 때 클립 키(S01·C1 …)를 함께 남겨, 유튜브 쇼츠와 같은 클립끼리 비교 (인사이트 ig-reels-reach)",
+   "options": [
+    "지금처럼 날짜로만 맞춘다"
+   ],
+   "why": "12/18 개념 질문 쇼츠를 올린 날의 릴스가 1,377회로 인스타 1위인데, 같은 클립이 유튜브에선 4편 중 꼴찌(445회). 날짜로 맞춘 추측이라 확정 못 함 (analytics/2026-12-21/instagram.json)",
+   "blocks": "",
+   "proceed": false,
+   "status": "open"
+  },
+  {
+   "id": "D10",
+   "at": "2026-12-21",
+   "desk": "analysis",
+   "kind": "decision",
+   "q": "다음 영상 일정 — 「kingdom」 장면 쇼츠 예약이 끝나면 새로 공개할 것이 없음",
+   "rec": "다음 영상 형식(pipeline/FORMAT-NEXT.md)을 다시 보고 주제를 정해 시작한다. 추천 주제 1순위: 베드로 — '그리 마옵소서'에서 '주님을 사랑합니다'까지",
+   "options": [
+    "왜 십자가에 달리셔야 했나",
+    "유월절 어린 양 → 하나님의 어린 양"
+   ],
+   "why": "채널 28일 조회 1.2만 → 8,200, 48시간 조회는 거의 다 새 장면 쇼츠에서 — 새 공개가 있을 때만 움직임 (정기 분석 2026-12-21)",
+   "blocks": "장면 쇼츠 예약 뒤의 공백",
+   "proceed": false,
+   "status": "open"
+  },
+  {
+   "id": "D11",
+   "at": "2026-12-21",
+   "desk": "analysis",
+   "kind": "decision",
+   "q": "「빈손」 가사 영상 썸네일을 다른 장면으로 A/B 테스트할까",
+   "rec": "건다 — 이미 만들어 둔 다른 장면(B 불 · C 바닷가)으로 유튜브 '테스트 및 비교'. 지금 가사 영상과 1시간 반복 듣기가 같은 배 그림이라 둘이 구별되지 않음",
+   "options": [
+    "그대로 둔다(반복 듣기가 입구 역할을 하고 있음)"
+   ],
+   "why": "같은 곡·같은 그림: 반복 듣기 노출 1,900 · CTR 4.4% / 가사 영상 노출 779 · CTR 2.3%, 들어온 사람은 30초 55%·평균 41%로 잘 들음 (인사이트 song-loop-entry, analytics/2026-12-21)",
+   "blocks": "",
+   "proceed": false,
+   "status": "open"
   }
  ]
 }

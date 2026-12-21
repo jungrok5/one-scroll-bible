@@ -44,6 +44,10 @@ const gate = s => { try { return GATES[s.id]?.(C) || []; } catch (e) { return [`
 const fails = s => gate(s).map(x => x.replaceAll('{film}', film)).concat(s.approve && !C.S.approvals?.[s.id] ? [`승인 없음 — ${s.approve} (song.mjs approve ${film} ${s.id} "관리자: …")`] : []);
 const brief = id => { const f = join(import.meta.dirname, 'tasks', `${id}.md`); return existsSync(f) ? readFileSync(f, 'utf8').replaceAll('{film}', film) : '(지시문 없음)'; };
 const RULES = () => (J(join(MOTION, 'films/pipeline/rules.json'))?.rules || []).filter(r => (r.stages || []).includes('song'));
+// what the numbers taught (pipeline/insights.json — the Mon/Thu analysis keeps it): entries tagged "song:<단계>" (or plain "song" = every
+// song stage) are printed under that stage's brief, like film.mjs does for films. Before 2026-12-21 the song line never read this file,
+// so song lessons (line-Shorts beat chorus-Shorts, the 1-hour loop is the way in) reached nobody (관리자 2026-12-21 "응 고쳐줘").
+const INSIGHTS = id => (J(join(MOTION, 'films/pipeline/insights.json'))?.insights || []).filter(x => x.status !== 'retired' && (x.stages || []).some(t => t === 'song' || t === 'song:' + id));
 const FB = () => C.path('feedback.json'), fbAll = J(FB()) || { _about: '곡에 대한 관리자·아내의 말 — song.mjs feedback/applied (song.json과 나눈 것은 sheet 관문이 song.json 시각을 보기 때문)', items: [] };
 const fb = () => fbAll.items, saveFb = () => W(FB(), fbAll);
 
@@ -56,6 +60,8 @@ if (cmd === 'status') {
   if (s.run) console.log('  만들기: node motion/films/song/song.mjs run ' + film + ' ' + s.id);
 } else if (cmd === 'task') { const s = st(stage); console.log(brief(s.id));
   const rs = RULES(); if (rs.length) { console.log('\n## 규칙 (pipeline/rules.json, stages "song")'); for (const r of rs) console.log(`- [${r.id}] ${r.rule}`); }
+  const ins = INSIGHTS(s.id); if (ins.length) { console.log(`\n## 분석에서 배운 것 — 이 단계에 반영 (pipeline/insights.json, "song:${s.id}")`);
+    for (const x of ins) console.log(`- ${x.status === 'watch' ? '(관찰 중) ' : ''}**${x.rule}** [${x.id}]\n  근거: ${x.evidence}`); }
   const f = fails(s); console.log(`\n## 관문 — ${f.length ? f.length + '개 남음' : '✓'}`); for (const x of f) console.log('- ' + x);
 } else if (cmd === 'check') { const s = st(stage), f = fails(s); console.log(`${s.n}. ${s.name}: ${f.length ? '✗' : '✓'}`); for (const x of f) console.log('  - ' + x); process.exit(f.length ? 1 : 0);
 } else if (cmd === 'run') { const s = st(stage);

@@ -322,6 +322,15 @@
    "round": 0,
    "applied": "thumbs.py style poster(우리 영상 6초 장면, 하늘 넓히기·양끝 거울 잇기, BinsonSerif 제목·선·별·부제) → P-h·P-v·P-sq·P-h-1h, 부제는 개역개정 표기 「엘리야 이야기」",
    "applied_at": "2026-12-21 20:11 KST"
+  },
+  {
+   "at": "2026-12-21 21:44 KST",
+   "who": "관리자",
+   "said": "A랑 같이 테스트하자 (썸네일: 아내 시안 결 포스터 vs A안)",
+   "status": "applied",
+   "round": 0,
+   "applied": "song.json youtube_thumbs: single [P-h, A-ember]·loop60 [P-h-1h, L-ember-1h] 스튜디오 A/B, 세로 전곡 표지 P-v; sheet.mjs 썸네일 이름을 노래별 설정으로(「빈손」 이름 하드코딩 제거), studio-publish.js 2장 A/B 지원",
+   "applied_at": "2026-12-21 21:44 KST"
   }
  ],
  "process_changes": [],

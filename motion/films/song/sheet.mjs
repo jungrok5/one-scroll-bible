@@ -95,6 +95,10 @@ function schedule() {
 
 const VER = J(C.path('versions/guitar/version.json'));   // 기타 버전이 있으면 가로 한 편(유튜브) + 전곡 세로(인스타·스레드)
 const KEYS = ['single', 'loop60', ...shorts.map(n => 'short-' + n), ...(VER ? ['guitar'] : []), ...(S.youtube_vfull ? ['vfull'] : [])];
+// 썸네일: song.json youtube_thumbs.<키> = 이름 하나 또는 [기본, 시험…](스튜디오 A/B — 가로만, 2–3장; 관리자 2026-12-21 「love」 「A랑 같이 테스트하자」).
+// 없으면 「빈손」 때 이름(A-boat·G-dusk·L-boat-1h·VF-full) — 2026-12-21까지 이름이 여기 박혀 있어 다른 노래가 남의 그림을 가리켰다.
+const thumb = k => { const v = S.youtube_thumbs?.[k] ?? (k === 'vfull' ? S.youtube_vfull?.thumb : null) ?? { single: 'A-boat', guitar: 'G-dusk', loop60: 'L-boat-1h', vfull: 'VF-full' }[k];
+  const L = [].concat(v).map(n => `${C.rel.slice(7)}/thumbs/${n}.jpg`); return { thumbnail: L[0], ...(L.length > 1 ? { ab: L } : {}) }; };
 if (!cmd) {
   const at = schedule(), Y = { _about: '올릴 글 — motion/films/song/sheet.mjs가 만든다(손으로 고치지 말 것: i18n/<code>.json·song.json을 고치고 다시 돌린다)' };
   for (const k of KEYS) {
@@ -103,7 +107,7 @@ if (!cmd) {
     // 유튜브에는 1440p 사본(<file>-1440.mp4, 본편 규칙 upload-1440) — 기타 버전부터(이미 올린 것은 1080 그대로)
     const file = short ? `${S.work}-short-${n}.mp4` : k === 'vfull' ? `${S.work}-vfull.mp4` : k === 'single' ? `${S.work}.mp4` : k === 'guitar' ? `${S.work}-guitar-1440.mp4` : `${S.work}-${S.loop_minutes || 60}min.mp4`;
     Y[k] = { id: id(k) || null, path: `out/${file}`, file,
-      ...(short ? { publish_at: at[n], related: 'single' } : k === 'vfull' ? { publish_at: null, related: 'hub', related_id: HUB.id, thumbnail: `${C.rel.slice(7)}/thumbs/${S.youtube_vfull?.thumb || 'VF-full'}.jpg` } : { thumbnail: `${C.rel.slice(7)}/thumbs/${k === 'single' ? 'A-boat' : k === 'guitar' ? 'G-dusk' : 'L-boat-1h'}.jpg` }),
+      ...(short ? { publish_at: at[n], related: 'single' } : k === 'vfull' ? { publish_at: null, related: 'hub', related_id: HUB.id, ...thumb(k) } : thumb(k)),
       category: '10',   // 노래는 음악 분류(관리자 2026-12-17 「이미 올린 세 영상도 음악으로 바꿔 줘」 — 그 전엔 27 교육)
       title: ko.title, description: ko.description, tags: S.tags || [], localizations: loc };
   }

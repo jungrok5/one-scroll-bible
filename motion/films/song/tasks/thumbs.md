@@ -5,6 +5,7 @@
   (5) 금색·노랑 글은 쓰지 않는다(관리자 「노란색 금색 글씨 말고」) — 흰 글 + 한 줄만 강조색. thumbs.json `style: "hook"`(명조 Black, crop [x,y,w,h], lines, accent, sub, side).
   시안은 큰 그림 + 휴대폰 피드 크기 그림을 같이 보낸다.
 - `py motion/films/song/thumbs.py {film}` → theme/thumbs/<이름>.jpg. 가로 시안은 관리자가 고른다(「빈손」: 「오늘도 빈손인가요」).
+- 고른 것은 song.json `youtube_thumbs` {single, loop60, guitar: 이름 또는 [기본, 시험…](A/B), vfull: 이름} — sheet.mjs가 youtube.json thumbnail·ab로 옮긴다(「love」: 포스터 P-h vs A-ember A/B).
 - **포스터 결**(style poster, 관리자 2026-12-21 「love」 아내 시안 「이런 형태로 해줘봐」): 넓은 밤 장면 + 하늘 가운데 명조 제목(가사 글꼴)·가는 선과 별·작은 부제.
   thumbs.json `poster: [{name, size, frame, x, pad, strip, ground, title_y, sub, badge}]` — 가로·세로·정사각을 한 장면에서(하늘은 위로 늘리고, 장면이 넓어야 하면 무대 양 끝 빈 띠를 거울로 잇는다).
   공식 결(hook)과 함께 휴대폰 크기로 나란히 보이고 관리자가 고른다. 다른 사람이 만든 시안의 글은 성경 표기(개역개정)로 바로잡는다(「엘리아」 → 「엘리야」).

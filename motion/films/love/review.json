@@ -291,8 +291,10 @@
    "at": "2026-12-21 19:19 KST",
    "who": "관리자",
    "said": "썸네일: 배경 이미지는 다른 걸로 3가지 시안",
-   "status": "open",
-   "round": 0
+   "status": "applied",
+   "round": 0,
+   "applied": "배경 시안 D 동굴 빛(115초)·E 새벽(168초)·F 문 앞 포옹(185초), 글은 A 그대로",
+   "applied_at": "2026-12-21 19:19 KST"
   }
  ],
  "process_changes": [],

@@ -17,7 +17,7 @@
    Cave.jit(s, layer)              earthquake jolt [dx, dy] of a layer: 'sky' | 'far' | 'rock' | 'floor'
    Cave.env(s)                     { wind, quake, fire, light, R, pulse } at song time s
    Cave.back(ctx, s, o)            everything behind the man: outside, chamber wall + its light (o.man → his shadow on the
-                                   wall, o.mem → the broom-tree shadow memory, o.hand → the hand on his shadow's shoulder),
+                                   wall, o.mem → the broom-tree shadow memory, o.vis → the visitor's shadow, its hand on his shadow's shoulder),
                                    rock, floor, pebbles
    Cave.front(ctx, s)              in front: the fire's paper flames, wind streaks and dust, the small light
    Cave.rim(s)                     the rim light for MAN.draw at song time s (fire, then the small light) */
@@ -172,14 +172,13 @@
         // the memory (S4): the broom shrub behind his shadow, and a hand resting on his shadow's shoulder
         if ((o.mem || 0) > 0) { sx.clearRect(0, 0, FW, FH); sx.save(); sx.translate(cx + 170, G + 4); sx.fillStyle = '#000'; sx.fill(R.memShrub.p); sx.fill(R.memShrub.fleck); sx.restore();
           cut(.72 * o.mem, 3, Math.max(0, cx - 300), 0, 900, G + 10); }
-        if ((o.hand || 0) > 0) {
-          sx.clearRect(0, 0, FW, FH);
-          const sh = K.shoulder(F, 1), Q = [m * sh[0] + tx, m * sh[1] + ty], back = 1 - eo(Math.min(1, o.hand * 1.4));
-          const dir = [-.6, -.8], len = 120 * S * m, off = len * .6 * back, H = [Q[0] + dir[0] * off - 3 * S, Q[1] + dir[1] * off - 3 * S], Ab = [H[0] + dir[0] * len, H[1] + dir[1] * len];
-          sx.fillStyle = '#000'; const w0 = 7 * S * m, w1 = 5 * S * m, dx = H[0] - Ab[0], dy = H[1] - Ab[1], d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d;
-          sx.beginPath(); sx.moveTo(Ab[0] + nx * w0, Ab[1] + ny * w0); sx.lineTo(H[0] + nx * w1, H[1] + ny * w1); sx.lineTo(H[0] - nx * w1, H[1] - ny * w1); sx.lineTo(Ab[0] - nx * w0, Ab[1] - ny * w0); sx.fill();
-          sx.beginPath(); sx.ellipse(H[0] + 3 * S * m, H[1] - 1 * S * m, 9 * S * m, 6 * S * m, -.5, 0, TAU); sx.fill();   // the hand, cupped over the shoulder
-          cut(.85 * Math.min(1, o.hand * 1.2), 2.5, Math.max(0, Q[0] - 360), Math.max(0, Q[1] - 160), 420, 420);
+        // S4: the visitor's whole shadow standing behind his, its hand coming to rest on his shadow's shoulder (o.vis = { F, a }:
+        // a pose in his world coords, cast with his transform). Owner #13: a lone arm reaching down from above read as a long
+        // stick — a person, with an arm of the right length, reads as the touch from S2.
+        if (o.vis && o.vis.a > 0) {
+          sx.clearRect(0, 0, FW, FH); sx.setTransform(m, 0, 0, m, tx, ty); K.body(sx, o.vis.F, '#000', '#000'); sx.setTransform(1, 0, 0, 1, 0, 0);
+          const vx = m * o.vis.F.hip[0] + tx;
+          cut(.86 * o.vis.a, 2.5, Math.max(0, Math.min(cx, vx) - 300), Math.max(0, G - 470), Math.abs(vx - cx) + 600, 480);
         }
       }
       lc.restore(); K.lightEnd(ctx, 0);

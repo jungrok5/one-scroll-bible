@@ -547,8 +547,12 @@
     const arm = (i, cc) => {
       const sh = K.shoulder(F, i); let T = F.hands[i];
       if (!T) T = [sh[0] - f * 4 * s, sh[1] + 70 * s];
-      const up = T[1] < sh[1] - 6 * s;
-      const [el, hd] = ik(sh, T, B.UARM * s, B.FARM * s, up ? ((a, b) => a[1] > b[1] ? a : b) : ((a, b) => f * a[0] < f * b[0] ? a : b));
+      const up = T[1] < sh[1] - 6 * s, dx = T[0] - sh[0], dy = T[1] - sh[1];
+      // F.flex: the elbow on the side a real arm bends — behind when hanging, below when held forward, in front when raised —
+      // one continuous rule (the side of the shoulder→hand line), so it never flips as the hand passes shoulder height
+      // (love MV owner #11/#13: the old up/behind switch put the elbow over the head mid-gesture)
+      const flex = (a, b) => f * (dx * (a[1] - sh[1]) - dy * (a[0] - sh[0])) > f * (dx * (b[1] - sh[1]) - dy * (b[0] - sh[0])) ? a : b;
+      const [el, hd] = ik(sh, T, B.UARM * s, B.FARM * s, F.flex ? flex : up ? ((a, b) => a[1] > b[1] ? a : b) : ((a, b) => f * a[0] < f * b[0] ? a : b));
       c.fillStyle = cc; capsule(c, sh, el, 6 * s, 5 * s); capsule(c, el, hd, 5 * s, 3.8 * s);
       const an = Math.atan2(hd[1] - el[1], hd[0] - el[0]);
       c.beginPath(); c.ellipse(hd[0] + Math.cos(an) * 4 * s, hd[1] + Math.sin(an) * 4 * s, 6.5 * s, 4.6 * s, an, 0, TAU); c.fill();

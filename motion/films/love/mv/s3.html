@@ -137,6 +137,7 @@ function manIn(s) {
   const sh = K.shoulder(F, 1), th0 = Math.atan2(F.f * (shin[0] - sh[0]), shin[1] - sh[1]), r0 = Math.hypot(shin[0] - sh[0], shin[1] - sh[1]) / S;
   const gest = (a, b, th, r) => { const k = eio((s - a) / .55) * (1 - eio((s - b + .55) / .55)); return k > 0 ? [k, th, r] : null; };
   for (const g of [gest(BT.g1[0], BT.g1[1], 1.75, 58), gest(BT.g2[0], BT.g2[1], 2.05, 64)]) if (g) F.hands[1] = K.armTo({ ...F, hands: F.hands.slice() }, 1, lerp(th0, g[1], g[0]), lerp(r0, g[2], g[0])).hands[1];
+  if (sp > 0) F.flex = true;   // the anatomical elbow (owner #13: at 1:32 the old rule flipped the elbow over his head)
   F.sway = 5 * e.wind * Math.sin(s * 19);
   return F;
 }

@@ -156,3 +156,71 @@ lifts me up again today
 
 [Outro – solo piano, soft]
 I was never on my own
+
+## 세 검토 (2026-12-22, 보고만 — 고정 지시문을 영어 청중에 맞춰 씀)
+- **관점**(ESV fetch-verse 59로 대조): 인용은 두 안 모두 ESV 그대로. **A open 0 · B open 2** — B L12 「Though I never said a word」(엘리야는 말했다, 19:4·10 — 「빈손」 영어 L20과 같은 종류) · B L14–15(「걷다」가 빠져 굴에서 40일 숨은 것으로 들림, 19:8–9). MINOR: A L06 「softly」(부드러움은 19:12 세미한 소리 몫) · L20 이름(「나」 목소리가 깨짐 — 이름 없는 모양 권함) · L22 B 「all alone」은 요 16:32와 더 부딪힘(「truly」가 낫다). 깨우는 손은 과한 주장 아님(18:46 「the hand of the LORD」).
+- **작사가**(정렬 파일로 음표 확인): A 6.5 · B 6. A를 뼈대로 B의 훅 · L09 · L15. 훅 「Have you had enough today?」 — 「-nough」가 1.2초 긴 음, 1절 「It is enough」를 듣는 사람에게 되묻는다. A 「give it all up」은 닫힌 모음 + 찬양에서 「다 내려놓다(헌신)」로 들림. 긴 음에 약한 음절이 걸린 줄 열 곳 고침(L03·04·07·10·15·17·18·19·22·27). L20 이름 빼고 19:13 조각 「There came a voice」로 음 채움. B 「Forty days and forty nights」는 사순절 찬송 제목.
+- **듣는 사람**(테네시 61세, 남편 간병): **A 「아마도」 · B 「다시 듣겠다」**. 「Have you had enough today?」 — 「화요일 오후 4시의 나」. 「Though I could not say it all / He already knew it all」을 간병하는 친구에게 보내겠다. 「give it all up」은 「주께 내려놓으라」로 읽힘. 걸리는 곳: 「I, even I only, am left」(킹제임스 같아 부르기 어려움) · 바람·지진·불(그림 없으면 날씨 보도) · 「broom tree」를 빗자루로 그림 → 영상이 받쳐 준다.
+
+## 가사안 C (최종 후보) — 작사가 C + 관점 MAJOR·MINOR 반영
+- 작사가 C 그대로에 관점 MINOR 하나: L06 「softly spoke to me」 → 「spoke these words to me」(10음).
+- 두 MAJOR(B L12 · L14–15)는 작사가 C가 이미 A 줄로 피함. L20은 두 검토가 이름 없는 쪽 → 「There came a voice:」(19:13 「there came a voice to him」 조각, 따옴표 밖) + 「"What are you doing here?"」.
+- 그대로 둔 것: L16 「I, even I only, am left」(ESV 그대로 원칙, 듣는 사람만 걸림 — 시안을 귀로 듣고 거슬리면 관리자와 정함) · L18 나열(영상 그림이 받침).
+- 제목 「Have You Had Enough Today?」 — 같은 제목 곡 검색(2026-12-22): 정확히 같은 제목 없음(비슷한 「Had Enough」류만). 자막판 제목 「Do you want to give up?」과 다르다 → 국제 채널 노래판 제목은 이 줄(「빈손」도 「Are Your Hands Still Empty Today?」로 따로).
+
+[Intro – solo piano]
+
+[Verse 1]
+When I had poured out all my strength,
+I looked around: a wilderness
+Under a broom tree, in the shade
+I said, "It is enough," and I cried
+
+[Pre-Chorus]
+Then someone touched me as I slept
+and spoke these words to me, "Arise and eat"
+Right by my head: bread and a jar of water
+
+[Chorus]
+Have you had enough today?
+Do you feel you're all alone?
+Under the broom tree
+a gentle hand was there to wake me
+Though I could not say it all,
+He already knew it all
+
+[Verse 2]
+I walked for forty days and nights
+and hid away inside a cave
+"I, even I only, am left,"
+I poured out my heart to Him
+
+[Pre-Chorus 2]
+The wind, the earthquake, and the fire passed by
+and then, the sound of a low whisper
+There came a voice: "What are you doing here?"
+
+[Chorus]
+Have you had enough today?
+Do you feel you're all alone?
+Under the broom tree
+a gentle hand was there to wake me
+Though I could not say it all,
+He already knew it all
+
+[Bridge – stripped down, soft]
+Then in the darkness of the cross
+there was One, truly left alone
+so I would never be alone
+He walked that road to the very end
+
+[Final Chorus – fullest]
+Have you had enough today?
+Now I know I was never alone
+Under the broom tree
+the very hand that woke me
+the One who knows all of my heart
+still lifts me up again today
+
+[Outro – solo piano, soft]
+Now I know I was never alone

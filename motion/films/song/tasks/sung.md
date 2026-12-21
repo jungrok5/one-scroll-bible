@@ -15,7 +15,7 @@
 2. **Suno 커버**(관리자 비용 OK — 이번엔 「B로 가자」가 그 OK): `audio-covers-create` id = 원곡 master clip, lyrics = C(섹션 태그 원곡과 같게), style = 원곡 tags_heard + 「<언어> lyrics, clear <언어> diction」,
    audio_influence 0.85와 0.6 두 번(각 2곡) — 둘 다 원곡 박자·조를 따른다(「빈손」 4곡 모두 70 bpm · B major). idempotency_key `{film}-<work>-<code>-cover-C-ai85-<날짜>`.
    기록 versions/<code>/sketches.json.
-3. **먼저 거르기**: audio-listen(무료)으로 빠진 줄·흐린 줄·훅·목소리. **질문에 「accent」 같은 낱말을 쓰면 내용 검열로 거절된다**(2026-12-18 네 번 다) — 평이하게 묻는다. 「artifact」「glitch」를 넣은 질문도 「could not answer」로 끝났다(영어 기타판 두 곡 다) — 「어떤 악기·목소리가 들리나, 낱말이 끝까지 잘 들리나, 안 들리는 시각」만 묻는다.
+3. **먼저 거르기**: audio-listen(무료)으로 빠진 줄·흐린 줄·훅·목소리. **질문에 「accent」 같은 낱말을 쓰면 내용 검열로 거절된다**(2026-12-18 네 번 다) — 평이하게 묻는다. 「artifact」「glitch」를 넣은 질문도 「could not answer」로 끝났다(영어 기타판 두 곡 다) — 「어떤 악기·목소리가 들리나, 낱말이 끝까지 잘 들리나, 안 들리는 시각」만 묻는다. **성별은 믿지 않는다**: 「love」 원곡(남성)도 「female-sounding」이라 답했다(2026-12-22) — 목소리는 귀로.
 4. 두 분이 suno.com 링크로 듣고 고름 → sketches.json pick {n, said}. 고른 곡만 공식 다운로드(관리자 OK — 고르는 질문에 번호로 답하면 그것이 다운로드 OK, 다운로드 크레딧 1) → audio/sung-<code>-<n>.wav(git 밖) + .mp3.
    **기타판(그 언어의 판이 기타로 정해졌거나 영어 시험)**: 한국어 기타판 G-1 clip(theme-song.json guitar.vocal.clips)을 같은 가사로 커버, style = guitar.vocal.style + 「<언어> lyrics, clear <언어> diction」, negative_style 같게, audio_influence 0.85.
    가사의 [Final Chorus – full band, key up] 같은 편곡 태그는 [Final Chorus]로. G-1이 66.4bpm이라 결과도 66bpm대 → 고르면 tempo.mjs로 70bpm(한국어 기타판과 같게, guitar.md). 기록 sketches.json guitar.

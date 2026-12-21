@@ -13,7 +13,8 @@
     "url": "https://www.instagram.com/one.scroll.bible/reel/DhNx35rBd0c/",
     "how": "instagram.com 웹(Browser 1), 자르기 원본, 표지 V-A, AI 레이블 켬, 페이스북 공유 끔"
    },
-   "hub_posted": true
+   "hub_posted": true,
+   "ai_label": "공유 때 켬 — 「AI 콘텐츠」 표시 확인"
   }
  ],
  "threads": [
@@ -30,7 +31,8 @@
     "url": "https://www.threads.com/@one.scroll.bible/post/DhNyBbuEjXi",
     "how": "threads.com 웹(Browser 1)"
    },
-   "hub_posted": true
+   "hub_posted": true,
+   "ai_label": "게시 뒤 15분 안 수정 창 ⋯ → AI 레이블 추가 — 「AI 콘텐츠」 표시 확인"
   }
  ]
 }

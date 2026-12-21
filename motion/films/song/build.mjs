@@ -40,7 +40,7 @@ const fontReady = () => { rmSync(join(WK, 'NotoSerifKR.ttf'), { force: true }); 
 // 가사 크기 = 본편 내레이션 글자와 같게: 가로 56 px × 1.15 · 세로 62 px × 1.10 (lib-film.js F.sz · film.html Film.TS, 「kingdom」 #255).
 // libass는 글꼴을 (winAscent+winDescent)/em 배(BinsonSerif 1.437)만큼 작게 그리므로 ASS 크기 = em × K — 이걸 빠뜨려 첫 판들이 본편의 0.7배였다
 // (관리자 2026-12-17 「가사 폰트 크기 너무 작은 거 아니야?」). song.json mv.lyric_scale {h, v}로 배율을 바꾼다.
-const K = 1.437, LS = { h: 1.15, v: 1.10, ...(C.S.mv?.lyric_scale || {}) }, EH = 56 * LS.h, EV = 62 * LS.v, LH = Math.round(EH * K), LV = Math.round(EV * K);
+const K = 1.437, LS = { h: 1.15, v: 1.10, ...(C.S.mv?.lyric_scale || {}), ...(E.lyric_scale || {}) }, EH = 56 * LS.h, EV = 62 * LS.v, LH = Math.round(EH * K), LV = Math.round(EV * K);
 const MAXH = 1920 * .84, MAXV = 1080 * .88;   // 본편 글줄 폭(Film.WH · Film.WV)
 // 줄이 화면 폭(여백 뺀)보다 길면 접는다 — 한글 한 자 ≈ 0.95em, 그 밖 ≈ 0.55em, 띄어쓰기 ≈ 0.3em
 // sp = 자간(스타일 Spacing, 글자마다 더해지는 px) — 제목·꼬리표
@@ -79,9 +79,11 @@ const slots = L => { const Q = cues(L), out = []; let k = 0, at = 0;
   return out; };
 // 한 줄 → ASS 대사 (흐림 → 밝음은 \t로 제자리에서)
 const DIM = '&H9A&';
-const lyricLine = (c, x, y, em, maxW, off = 0) => { const d = Math.round((c.ma - c.show) * 1000), txt = fit(c.text, em, maxW);
+// box = 글줄이 넘지 말아야 할 폭(love: 무대 문 안쪽 — 편집표 lyric_box_h) — 넘는 줄만 글자를 줄인다. 라틴 글자는 어림보다 6 % 넓게 그려진다(2026-12-22 잰 값)
+const lyricLine = (c, x, y, em, maxW, off = 0, box = 0) => { const d = Math.round((c.ma - c.show) * 1000), txt = fit(c.text, em, maxW);
+  const wd = 1.06 * Math.max(...txt.split('\\N').map(p => width(p, em))), k = box && wd > box ? Math.floor(box / wd * 100) : 100;
   if (txt.includes('\\N')) console.warn(`! 두 줄로 접힘: ${c.text}`);
-  return `Dialogue: 0,${t(c.show - off)},${t(c.mb - off)},Lyric,,0,0,0,,{\\an2\\pos(${x},${Math.round(y)})\\fad(300,350)\\blur6${d > 40 ? `\\alpha${DIM}\\t(${d},${d + 220},\\alpha&H00&)` : ''}}${txt}`; };
+  return `Dialogue: 0,${t(c.show - off)},${t(c.mb - off)},Lyric,,0,0,0,,{\\an2\\pos(${x},${Math.round(y)})\\fad(300,350)\\blur6${k < 100 ? `\\fscx${k}\\fscy${k}` : ''}${d > 40 ? `\\alpha${DIM}\\t(${d},${d + 220},\\alpha&H00&)` : ''}}${txt}`; };
 const STYLES = ['Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding'];
 const assHead = (w, h, styles) => ['[Script Info]', 'ScriptType: v4.00+', `PlayResX: ${w}`, `PlayResY: ${h}`, 'WrapStyle: 2', '', '[V4+ Styles]', ...STYLES, ...styles, '', '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text'];
 const writeAss = (name, lines) => writeFileSync(join(WK, name), '﻿' + lines.join('\r\n') + '\r\n');
@@ -133,7 +135,7 @@ if (what === 'range') {
     'Style: Title,Binson Serif,140,&H00E0ECF3,&H00E0ECF3,&H60000000,&H00000000,0,0,0,0,100,100,14,0,1,3,0,5,80,80,0,1',
     'Style: Sub,Binson Serif,46,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.4,0,5,80,80,0,1']);
   const yb = 1080 - 56, yt = yb - EH * 1.62 * (wraps(EH, MAXH) ? 2 : 1);   // 아래 자리 = 화면 아래에서 56 px, 위 자리 = 그 위 한 줄(본편 줄 간격 ≈ 1.6)
-  for (const c of slots(LY)) ass.push(lyricLine(c, 960, c.slot ? yb : yt, EH, MAXH));
+  for (const c of slots(LY)) ass.push(lyricLine(c, 960, c.slot ? yb : yt, EH, MAXH, 0, E.lyric_box_h));
   for (const c of [E.title, E.end]) { if (!c) continue; const y = c.y || 500, T = titleFit(c.main, 140, 14, MAXH);   // title: null = 처음 제목 없음(노래가 바로 시작하는 곡 — love)
     ass.push(`Dialogue: 1,${t(c.a)},${t(c.b)},Title,,0,0,0,,{\\fad(1200,1200)\\blur6\\pos(960,${y - T.dy})}${T.s}`);
     const U = titleFit(c.sub, 46, 4, MAXH, true);
@@ -177,7 +179,9 @@ if (what === 'range') {
   // 남는 시간은 전주 40 % · 후주 60 %. 처음엔 제목(가운데), 끝엔 끝 글자.
   // 곡이 길어 가사만으로도 3분을 넘으면 mv-edit.json vfull.cut = {from, to, xf}: [from, to] 구간(되풀이 후렴 등)을 마디에 맞춰 빼고 xf초 겹쳐 잇는다
   // (관리자 2026-12-21 「love」 3:30 → A안 「1절 후렴+간주 빼기」. from·to는 같은 박 자리 — 둘 다 가사가 없는 틈, to - from = 마디의 배수).
-  const cut = E.vfull?.cut, gone = cut ? cut.to - cut.from : 0, LYK = cut ? LY.filter(l => !(l.a >= cut.from && l.b <= cut.to)) : LY;
+  const cut = E.vfull?.cut, gone = cut ? cut.to - cut.from : 0, // 가사는 뺀 뒤의 시각으로 옮겨 새긴다 — 빼기 전에 새기면 자리(위·아래)가 앞뒤 따로 매겨져 이음매에서 두 줄이 겹친다(「love」 영어 세로, 2026-12-22)
+    sung = l => l.s ?? l.a + .3, mv = (l, d) => ({ ...l, a: +(l.a - d).toFixed(2), b: +(l.b - d).toFixed(2), ...(l.s != null ? { s: l.s - d, e: l.e - d } : {}) }),
+    LYK = cut ? LY.filter(l => !(sung(l) >= cut.from && sung(l) < cut.to)).map(l => sung(l) >= cut.to ? mv(l, gone) : { ...l, b: Math.min(l.b, cut.from + .4) }) : LY;
   const MAX = +(arg || 179.5) + gone, first = LY[0], last = LY.at(-1), lo = Math.max(0, first.a - 1.2), hi = last.b + .6, spare = MAX - (hi - lo);
   if (spare < 3) { console.error(`가사만 ${(hi - lo).toFixed(1)} s — ${MAX} s 안에 못 넣는다`); process.exit(1); }
   const pre = Math.min(lo, spare * .4), post = Math.min(E.duration - hi, spare - pre), a = +(lo - pre).toFixed(2), b = +(hi + post).toFixed(2);
@@ -198,29 +202,31 @@ function portrait(S, out) {
     'Style: Tag,Binson Serif,50,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.6,0,5,60,60,0,1',
     'Style: Title,Binson Serif,124,&H00E0ECF3,&H00E0ECF3,&H60000000,&H00000000,0,0,0,0,100,100,14,0,1,3.4,0,5,60,60,0,1',
     'Style: Sub,Binson Serif,54,&H00DCE6EE,&H00DCE6EE,&H60000000,&H00000000,0,0,0,0,100,100,4,0,1,2.6,0,5,60,60,0,1']);
-  for (const c of slots(S.lyrics || LY)) { if (c.mb <= S.a + .2 || c.show >= S.b) continue;
-    ass.push(lyricLine({ ...c, show: Math.max(c.show, S.a), mb: Math.min(c.mb, S.b) }, 540, c.slot ? yb : yt, EV, MAXV, S.a)); }
-  ass.push(`Dialogue: 1,${t(.3)},${t(len)},Tag,,0,0,0,,{\\fad(900,900)\\blur5\\pos(540,${S.tag_y || 250})}${fit(S.label || E.shorts_label, 50 / K, 960, 4)}`);
+  const gap = S.cut ? S.cut.to - S.cut.from : 0, vlen = len - gap, LL = S.lyrics || LY;   // vlen = 뺀 뒤 길이(글·페이드는 이 시각으로)
+  for (const c of slots(LL)) { if (c.mb <= S.a + .2 || c.show >= S.b - gap) continue;
+    ass.push(lyricLine({ ...c, show: Math.max(c.show, S.a), mb: Math.min(c.mb, S.b - gap) }, 540, c.slot ? yb : yt, EV, MAXV, S.a)); }
+  ass.push(`Dialogue: 1,${t(.3)},${t(vlen)},Tag,,0,0,0,,{\\fad(900,900)\\blur5\\pos(540,${S.tag_y || 250})}${fit(S.label || E.shorts_label, 50 / K, 960, 4)}`);
   if (S.full) { const ta = LY[0].a - 1.2 - S.a;   // 첫 가사가 흐리게 뜨기 전까지 제목
-    const TT = titleFit(E.title?.main || '', 124, 14, 960), TE = titleFit(E.end.main, 124, 14, 960);
+    const TT = titleFit(E.title?.main || '', 124, 14, 960), TE = titleFit(E.end.main, 124, 14, E.end.max_v || 960);
     if (E.title && ta > 2.5) { ass.push(`Dialogue: 1,${t(.4)},${t(ta)},Title,,0,0,0,,{\\fad(900,700)\\blur6\\pos(540,${820 - TT.dy})}${TT.s}`);
       const U = titleFit(E.title.sub, 54, 4, 960, true); ass.push(`Dialogue: 1,${t(.9)},${t(ta)},Sub,,0,0,0,,{\\fad(900,700)\\blur5\\pos(540,${935 - U.dy})}${U.s}`); }
-    const ea = Math.max(LY.at(-1).b - S.a + .3, len - 9);
-    if (len - ea > 3) { ass.push(`Dialogue: 1,${t(ea)},${t(len)},Title,,0,0,0,,{\\fad(1200,900)\\blur6\\pos(540,${820 - TE.dy})}${TE.s}`);
-      const U = titleFit(E.end.sub, 54, 4, 960, true); ass.push(`Dialogue: 1,${t(ea + .6)},${t(len)},Sub,,0,0,0,,{\\fad(1200,900)\\blur5\\pos(540,${935 - U.dy})}${U.s}`); } }
+    const ea = Math.max(LL.at(-1).b - S.a + .3, vlen - 9);
+    if (vlen - ea > 3) { ass.push(`Dialogue: 1,${t(ea)},${t(vlen)},Title,,0,0,0,,{\\fad(1200,900)\\blur6\\pos(540,${820 - TE.dy})}${TE.s}`);
+      const U = titleFit(E.end.sub, 54, 4, 960, true); ass.push(`Dialogue: 1,${t(ea + .6)},${t(vlen)},Sub,,0,0,0,,{\\fad(1200,900)\\blur5\\pos(540,${935 - U.dy})}${U.s}`); } }
   writeAss('short.ass', ass);
   const SHADE = ['import sys', 'from PIL import Image', 'y0 = int(sys.argv[2]); im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0)); px = im.load()',
     'for y in range(1920):', '    d = abs(y - y0) / 300; a = int(115 * max(0, 1 - d * d))', '    for x in range(1080): px[x, y] = (0, 0, 0, a)', 'im.save(sys.argv[1])'].join('\n');
   spawnSync('py', ['-c', SHADE, join(WK, 'short-shade.png'), String(Math.round((yt + yb) / 2 - EV * .4))]);
   const ai = segs.length, si = segs.length + 1;
-  parts.push(`[${last}]setsar=1[b];[b][${si}:v]overlay=0:0,format=yuv420p,subtitles=short.ass:fontsdir=.,fade=t=in:st=0:d=${S.full ? 1.2 : .5},fade=t=out:st=${(len - (S.full ? 2.5 : 1.5)).toFixed(2)}:d=${S.full ? 2.5 : 1.5}[v]`,
-    `[${ai}:a]afade=t=in:st=0:d=${S.full ? 1.5 : .6},afade=t=out:st=${(len - (S.full ? 3.5 : 2)).toFixed(2)}:d=${S.full ? 3.5 : 2}[a]`);
-  const whole = S.cut ? join(WK, 'vfull-whole.mp4') : out;
-  ff([...inputs, '-ss', String(S.a), '-t', len.toFixed(3), '-i', AUDIO, '-i', 'short-shade.png', '-filter_complex', parts.join(';'), '-map', '[v]', '-map', '[a]', '-t', len.toFixed(3), ...ENC, whole]);
+  const VF = `subtitles=short.ass:fontsdir=.,fade=t=in:st=0:d=${S.full ? 1.2 : .5},fade=t=out:st=${(vlen - (S.full ? 2.5 : 1.5)).toFixed(2)}:d=${S.full ? 2.5 : 1.5}`;
+  const AF = `afade=t=in:st=0:d=${S.full ? 1.5 : .6},afade=t=out:st=${(vlen - (S.full ? 3.5 : 2)).toFixed(2)}:d=${S.full ? 3.5 : 2}`;
+  parts.push(`[${last}]setsar=1[b];[b][${si}:v]overlay=0:0,format=yuv420p${S.cut ? '' : ',' + VF}[v]`, `[${ai}:a]${S.cut ? 'anull' : AF}[a]`);   // 뺄 구간이 있으면 글과 페이드는 이은 뒤에
+  const whole = S.cut ? join(WK, 'vfull-whole.mkv') : out;
+  ff([...inputs, '-ss', String(S.a), '-t', len.toFixed(3), '-i', AUDIO, '-i', 'short-shade.png', '-filter_complex', parts.join(';'), '-map', '[v]', '-map', '[a]', '-t', len.toFixed(3), ...(S.cut ? ['-c:v', 'libx264', '-preset', 'fast', '-crf', '10', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'pcm_s16le', '-ar', '48000'] : ENC), whole]);
   if (S.cut) {   // [from, to] 빼고 잇기 — 그림은 xf초 디졸브, 소리는 같은 길이 크로스페이드(박 자리가 같아 박자가 이어진다)
     const { from, to, xf = .2 } = S.cut, F = (from + xf - S.a).toFixed(3), T = (to - S.a).toFixed(3), O = (from - S.a).toFixed(3);
-    ff(['-i', whole, '-filter_complex', [`[0:v]trim=0:${F},setpts=PTS-STARTPTS[v1]`, `[0:v]trim=start=${T},setpts=PTS-STARTPTS[v2]`, `[v1][v2]xfade=transition=fade:duration=${xf}:offset=${O}[v]`,
-      `[0:a]atrim=0:${F},asetpts=PTS-STARTPTS[a1]`, `[0:a]atrim=start=${T},asetpts=PTS-STARTPTS[a2]`, `[a1][a2]acrossfade=d=${xf}:c1=qsin:c2=qsin[a]`].join(';'),
+    ff(['-i', whole, '-filter_complex', [`[0:v]trim=0:${F},setpts=PTS-STARTPTS[v1]`, `[0:v]trim=start=${T},setpts=PTS-STARTPTS[v2]`, `[v1][v2]xfade=transition=fade:duration=${xf}:offset=${O},${VF}[v]`,
+      `[0:a]atrim=0:${F},asetpts=PTS-STARTPTS[a1]`, `[0:a]atrim=start=${T},asetpts=PTS-STARTPTS[a2]`, `[a1][a2]acrossfade=d=${xf}:c1=qsin:c2=qsin,${AF}[a]`].join(';'),
       '-map', '[v]', '-map', '[a]', ...ENC, out]); rmSync(whole);
     console.log(`  뺀 구간 ${from}–${to} (${(to - from).toFixed(2)} s) → ${(len - (to - from)).toFixed(1)}초`); }
   console.log(`→ ${out} (${len.toFixed(1)}초, ${S.a}–${S.b}, 장면 ${segs.length}개)`);

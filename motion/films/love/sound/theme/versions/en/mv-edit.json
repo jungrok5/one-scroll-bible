@@ -1,0 +1,45 @@
+{
+ "_about": "「그만하고 싶은가요」 en 판 — 원곡 편집표(theme/mv-edit.json)를 이 판 시각으로 옮긴 것. song/version.mjs가 만든다, 손대지 말 것(원곡 편집표를 고치고 다시 돌린다).",
+ "duration": 225,
+ "xfade": 0.8,
+ "renders": [
+  [
+   "r01-en",
+   0,
+   225
+  ]
+ ],
+ "shots": [
+  [
+   0,
+   225,
+   0,
+   "en 판 시계로 다시 렌더한 그림 전체(clock.json)"
+  ]
+ ],
+ "title": null,
+ "end": {
+  "a": 219.2,
+  "b": 225,
+  "main": "Have You Had Enough Today?",
+  "sub": "The Story of Elijah · 1 Kings 19",
+  "y": 520,
+  "max_v": 850
+ },
+ "shorts": {},
+ "shorts_label": "Have You Had Enough Today? · The Story of Elijah (1 Kings 19)",
+ "lyric_y_v": 1510,
+ "lyric_scale": {
+  "v": 0.93
+ },
+ "lyric_box_h": 1400,
+ "_lyric": "세로: 영어는 두 줄로 접혀 네 줄이 되면 불·떡을 덮는다 → 글자 15 % 줄이고 조금 내림. 가로: 무대 문(1440 px) 밖으로 나가는 줄만 줄임",
+ "vfull": {
+  "cut": {
+   "from": 42.15,
+   "to": 118.517,
+   "xf": 0.2,
+   "said": "제안(관리자 확인 전) — 세로 3분 안: 1절 후렴부터 2절 끝까지(76.4 s = 22마디) 빼고 둘째 후렴으로 잇는다. 두 후렴의 박 자리를 상관으로 맞춤(76.367 s)"
+  }
+ }
+}

@@ -25,6 +25,9 @@
      판 이름: 원곡풍 = <code>, 기타 = <code>-guitar. --lang이면 줄 순서로 짝짓는다(원곡과 줄 수가 같아야 함 — 「빈손」 36 = 36).
      영어 문구: 부제 「Theme Song of “The Kingdom of God”」(기타는 「… · Guitar Version」), 끝 「Bible in One Scroll · Theme Song of “The Kingdom of God”」.
    - **함정 — 그 판이 원곡보다 길면 마지막 장면이 렌더를 넘는다**(영어 207.2 s vs 원곡 203.2 s, notes에 「! 렌더로도 모자람」): 꼬리가 이미 무음이면(ffmpeg volumedetect, 206 s부터 -75 dB) --end로 자른다(영어 206.6).
+   - **새로 그리는 뮤비(「love」 그림자 극장)는 장면을 잘라 옮기지 않고 그 판 시계로 다시 그린다**(2026-12-22): versions/<판>/clock.json {pts:[[원곡 초, 이 판 초]…], work, duration, end, vfull_cut} → `version.mjs` → `node motion/films/love/mv/render.mjs h|v --ver <판>`(출력 <h|v>-r01-<판>.mp4) → build.mjs.
+     줄 시작마다 못을 박으면 길게 끄는 줄에서 그림이 1/3로 느려진다 → 긴 줄은 중간 값, 빠르기 0.5배 아래로 내려가지 않게. 끝 글자 자리가 모자라면 마스터 끝에 무음을 붙인다.
+   - 세로 3분을 넘으면 clock.json vfull_cut — 두 후렴을 소리 상관으로 맞춰 앞 후렴에서 뒤 후렴으로 건너뛴다(같은 가사라 이음매가 안 들린다).
    - `build.mjs <곡>@<판> vfull · single · upload-copy`. **함정 — 영어 한 줄은 한국어보다 길어 세로에서 대부분 두 줄로 접힌다**: 접히는 줄이 하나라도 있으면 build.mjs가 위·아래 자리 간격을 두 줄 높이로 벌린다.
      제목은 자간까지 넣어 재고 넘치면 글자를 줄이고(\fscx), 부제·끝 글자 아랫줄은 접히면 반 줄 내린다, 「A · B」는 가운데 점에서 접는다(2026-12-18 첫 렌더: 제목이 화면 끝에 닿고 끝 글자 부제가 제목과 겹쳤다).
      렌더 뒤 제목 화면 · 가사 두세 곳 · 끝 글자를 눈으로 본다.

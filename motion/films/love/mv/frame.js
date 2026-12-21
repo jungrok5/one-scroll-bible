@@ -98,12 +98,16 @@
   // a part's Pilot.run. picture(fc, t, song) draws the 1440×1080 picture; omit it for an empty black gate.
   F.run = function (o) {
     let film = null, fc = null;
-    Pilot.run({ W: Pilot.W, H: Pilot.H, dur: o.dur, fonts: [], init: async () => {
+    // another sung version (render.mjs --ver): window.MV_CLOCK = { pts, t0, dur } — this part's place on that version's clock; the
+    // picture itself stays on the original song's clock, so no scene code changes
+    const VC = window.MV_CLOCK, clk = VC && SongClock(VC.pts), T0 = o.T0 || 0;
+    const loc = clk ? t => Math.max(0, Math.min(o.dur - 1e-3, clk.toOrig(VC.t0 + t) - T0)) : t => t;
+    Pilot.run({ W: Pilot.W, H: Pilot.H, dur: VC ? VC.dur : o.dur, fonts: [], init: async () => {
       F.init();
       if (window.ShadowStage) ShadowStage.init({ W: F.FW, H: F.FH, gather: 0, accent: '#d8533a', seed: 7, ...(o.kit || {}) });
       if (o.picture) { film = Pilot.canvas(F.FW, F.FH); fc = film.getContext('2d'); }
       if (o.init) await o.init();
-    }, draw: (ctx, t) => {
+    }, draw: (ctx, t1) => { const t = loc(t1);
       if (fc) { fc.setTransform(1, 0, 0, 1, 0, 0); fc.globalAlpha = 1; fc.globalCompositeOperation = 'source-over'; fc.filter = 'none'; fc.fillStyle = '#000'; fc.fillRect(0, 0, F.FW, F.FH);
         fc.save(); o.picture(fc, t, (o.T0 || 0) + t); fc.restore(); }
       F.compose(ctx, film, o.lit ? clamp(o.lit(t)) : .5);

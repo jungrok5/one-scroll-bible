@@ -6,12 +6,14 @@
 //   그다음 build.mjs <곡>@<판> single | loop | shorts — 렌더(화면 재료)는 원곡 것을 그대로 쓰고 나오는 파일만 <work>-<판>.mp4
 // 시각 옮기기: 두 판의 가사 줄 시작·끝을 짝지어 조각별 직선으로 잇는다(줄 사이 장면 경계·쇼츠 구간도 같이). 전주·후주는 길이 비율대로.
 //   끝 글자는 곡 끝에서 원곡과 같은 거리에. 장면이 길어져 렌더를 넘으면 그 장면의 본편 시작을 앞당긴다(알려 줌).
+// 새로 그리는 뮤비(love/mv): versions/<판>/clock.json이 있으면 장면을 옮겨 붙이지 않고, 그 시계로 다시 렌더한 그림 한 덩어리(work)를 쓴다 — 편집표는 장면 하나, 끝 글자·세로 뺄 구간은 clock.json end·vfull_cut.
 // 다른 언어로 부르는 판(tasks/sung.md): --lang=<code> --title="…" [--end-sub="…"] [--label="…"] — 가사 글자가 달라 줄 순서(index)로 짝짓는다(줄 수가 같아야 한다).
 //   title = 화면 제목·끝 글자(원곡은 song.json title), end-sub = 끝 글자 아랫줄, label = 쇼츠 위 꼬리표. version.json에 남아 build.mjs가 쓴다.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { song, J, W, ROOT, alignLines, lineTimes } from './lib.mjs';
+import '../love/mv/clock.js';
 
 const FL = Object.fromEntries(process.argv.slice(2).filter(a => a.startsWith('--')).map(a => { const [k, ...v] = a.slice(2).split('='); return [k, v.join('=')]; }));
 const [ref, ver, audio, alignFile, ratioArg = '1', sub] = process.argv.slice(2).filter(a => !a.startsWith('--'));
@@ -40,21 +42,23 @@ const warp = t => { if (t <= P[0][0]) return t * P[0][1] / P[0][0];   // 전주:
   const k = P.findIndex(p => p[0] >= t), [a0, a1] = P[k - 1], [b0, b1] = P[k]; return b0 === a0 ? a1 : a1 + (t - a0) * (b1 - a1) / (b0 - a0); };
 const r2 = x => +x.toFixed(2);
 
+const CK = J(join(vd, 'clock.json')), ckAt = CK && SongClock(CK.pts).toNew;
 const timing = lineTimes(mine, LEAD);
+if (FL.lang) for (const l of timing) l.text = l.text.replace(/"([^"]*)"/g, '“$1”');   // 화면 글자는 둥근 따옴표
 W(join(vd, 'mv-lyrics.json'), timing);
 const notes = [];
-const shots = E.shots.map(([s0, s1, src, memo], i) => { const a = i ? warp(s0) : 0, b = i === E.shots.length - 1 ? dur : warp(s1);
+const shots = CK ? [[0, r2(dur), 0, `${ver} 판 시계로 다시 렌더한 그림 전체(clock.json)`]] : E.shots.map(([s0, s1, src, memo], i) => { const a = i ? warp(s0) : 0, b = i === E.shots.length - 1 ? dur : warp(s1);
   let s = src; const len = b - a + (i < E.shots.length - 1 ? E.xfade : 0), r = E.renders.find(([, f, to]) => src >= f - .01 && src < to);
   if (r && s + len > r[2] + .05) { s = Math.max(r[1], r[2] - len); notes.push(`장면 ${i} (${memo.split(' — ')[0]}) 길어져 본편 시작 ${src} → ${r2(s)}`);
     if (s + len > r[2] + .05) notes.push(`! 장면 ${i} 렌더 ${r[0]}로도 모자람 (${r2(len)} s 필요, ${r2(r[2] - r[1])} s 있음)`); }
   return [r2(a), r2(b), r2(s), memo]; });
 const endOff = E.duration - E.end.a;
 const edit = { _about: `「${C.S.title}」 ${ver} 판 — 원곡 편집표(theme/mv-edit.json)를 이 판 시각으로 옮긴 것. song/version.mjs가 만든다, 손대지 말 것(원곡 편집표를 고치고 다시 돌린다).`,
-  duration: r2(dur), xfade: E.xfade, renders: E.renders, shots,
-  title: { ...E.title, a: r2(warp(E.title.a)), b: r2(warp(E.title.b)), sub: sub || E.title.sub, ...(FL.title ? { main: FL.title } : {}) },
-  end: { ...E.end, a: r2(dur - endOff), b: r2(dur), ...(FL.title ? { main: FL.title } : {}), ...(FL['end-sub'] ? { sub: FL['end-sub'] } : {}) },
+  duration: r2(dur), xfade: E.xfade, renders: CK ? [[CK.work, 0, r2(dur)]] : E.renders, shots,
+  title: E.title && { ...E.title, a: r2(warp(E.title.a)), b: r2(warp(E.title.b)), sub: sub || E.title.sub, ...(FL.title ? { main: FL.title } : {}) },   // null = 처음 제목 없음(love)
+  end: { ...E.end, _said: undefined, a: r2(CK ? ckAt(E.end.a) : dur - endOff), b: r2(dur), ...(FL.title ? { main: FL.title } : {}), ...(FL['end-sub'] ? { sub: FL['end-sub'] } : {}), ...(CK?.end?.max_v ? { max_v: CK.end.max_v } : {}) },
   shorts: Object.fromEntries(Object.entries(E.shorts || {}).map(([k, s]) => [k, { ...s, a: r2(warp(s.a)), b: r2(Math.min(dur, warp(s.b))) }])),
-  shorts_label: FL.label || E.shorts_label };
+  shorts_label: FL.label || E.shorts_label, ...(E.lyric_y_v ? { lyric_y_v: E.lyric_y_v } : {}), ...(CK?.lyric || {}), ...(CK?.vfull_cut ? { vfull: { cut: CK.vfull_cut } } : {}) };
 W(join(vd, 'mv-edit.json'), edit);
-W(join(vd, 'version.json'), { name: ver, audio: AUD.replace(ROOT + '\\', '').replace(ROOT + '/', '').replace(/\\/g, '/'), align: alignFile, ratio, duration: r2(dur), ...(FL.end ? { end_cut: +FL.end } : {}), sub: edit.title.sub, ...(FL.lang ? { lang: FL.lang, title: FL.title, end_sub: edit.end.sub, label: edit.shorts_label } : {}), made: new Date().toISOString().slice(0, 10) });
-console.log(JSON.stringify({ version: ver, duration: r2(dur), lines: timing.length, shots: shots.length, title: [edit.title.a, edit.title.b], end: [edit.end.a, edit.end.b], notes }, null, 1));
+W(join(vd, 'version.json'), { name: ver, audio: AUD.replace(ROOT + '\\', '').replace(ROOT + '/', '').replace(/\\/g, '/'), align: alignFile, ratio, duration: r2(dur), ...(FL.end ? { end_cut: +FL.end } : {}), sub: edit.title?.sub || edit.end.sub, ...(FL.lang ? { lang: FL.lang, title: FL.title, end_sub: edit.end.sub, label: edit.shorts_label } : {}), made: new Date().toISOString().slice(0, 10) });
+console.log(JSON.stringify({ version: ver, duration: r2(dur), lines: timing.length, shots: shots.length, title: edit.title && [edit.title.a, edit.title.b], end: [edit.end.a, edit.end.b], notes }, null, 1));

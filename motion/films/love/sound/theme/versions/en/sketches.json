@@ -79,5 +79,25 @@
    }
   }
  ],
- "pick": null
+ "pick": {
+  "n": 1,
+  "id": "1e294fc8-b715-4867-bc0b-308e7a27b6ad",
+  "said": "관리자 2026-12-22 「1번 노래로하자」",
+  "downloaded": "2026-12-22 Suno 정식 WAV(다운로드 크레딧 1) → audio/sung-en-1.wav(git 밖) · audio/sung-en-1.mp3",
+  "sec": 221.56,
+  "master": "audio/sung-en-1-master.wav(git 밖) · .mp3 — 전체 +2.4 dB(-17.7 → -15.3 LUFS, 원곡 마스터 -15.2와 같게, 봉우리 -1 dB에서 막음) · 끝에 3.4초 무음(끝 글자 읽을 시간). 구간 크기는 손대지 않음",
+  "alignment": "versions/en/en-1-lyrics-alignment.json — 낱말 전부 success",
+  "sections_lufs_raw": {
+   "verse1": -18.6,
+   "pre1": -15.7,
+   "chorus1": -16.3,
+   "verse2": -24.2,
+   "pre2": -21.8,
+   "chorus2": -18.7,
+   "bridge": -17.6,
+   "final_chorus": -15.5,
+   "outro": -17.7
+  },
+  "note": "2절이 후렴보다 약 8 dB 작다(원곡은 -15.9로 비슷) — 관리자가 들은 그대로 둠, 작게 들린다고 하시면 올린다"
+ }
 }

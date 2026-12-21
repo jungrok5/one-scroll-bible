@@ -124,6 +124,7 @@ def make_h_serif(c, badge=None):
 # 글꼴은 명조 Black(세련됨은 글꼴로, 크기는 공식대로). lines: 큰 글 줄들, accent: 붉은 줄 번호, sub: 작은 한 줄, side: left|right.
 HOT = (255, 128, 92)
 def make_h_hook(c, badge=None):
+    W, H = c.get('wh', (globals()['W'], globals()['H']))   # wh [1080, 1920] = 세로 표지(vhook — 쇼츠·릴스·스레드, 관리자 2026-12-21 「세로 썸네일도」)
     im = stage(c, 'h', (W, H)); side = c.get('side', 'left')   # side center = 가운데 정렬(넓은 장면 위 하늘에 — 아내 시안 그림)
     shade = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(shade); k = c.get('shade', 1.0)
     if side == 'center':
@@ -194,8 +195,9 @@ def make_poster(c):
         stext(im, int((PW - sw) / 2), ly + int(size * .42), c['sub'], fs, CREAM, 0, 8, 235)
     if c.get('badge'):
         b = c['badge']; fb2 = sfont(int(PW * .03), 'Bold'); bw2, _ = tracked(b, fb2, 2); m = int(PW * .027)
-        ImageDraw.Draw(im).rounded_rectangle((PW - bw2 - 2 * m - 30, m, PW - m, m + int(PW * .055)), 8, outline=CREAM + (220,), width=2)
-        stext(im, PW - bw2 - m - 30 - m // 2 + 15, m + int(PW * .008), b, fb2, CREAM, 2, 4)
+        # 빨간 띠 + 흰 글 — hook 1시간 띠와 같게(A/B 두 장이 띠는 같고 글만 다르게; 관리자 2026-12-21 「1시간 반복 듣기로 해 줘 빨간색」)
+        ImageDraw.Draw(im).rounded_rectangle((PW - bw2 - 2 * m - 30, m, PW - m, m + int(PW * .055)), 8, fill=(150, 34, 24, 255))
+        stext(im, PW - bw2 - m - 30 - m // 2 + 15, m + int(PW * .008), b, fb2, (255, 255, 255), 2, 4)
     return im
 
 def make_v(c):
@@ -240,6 +242,7 @@ if CFG.get('loop'):
 vs = [save(make_v(c), c['name']) for c in CFG.get('v', [])]
 for c in CFG.get('sq', []): save(make_sq(c), c['name'])
 ps = [save(make_poster(c), c['name']) for c in CFG.get('poster', [])]
+vh = [save(make_h_hook({**c, 'wh': c.get('wh', [1080, 1920])}), c['name']) for c in CFG.get('vhook', [])]   # A안 글 세로판
 sheet = Image.new('RGB', (len(hs) * 350 + len(vs) * 118 + 10, 211), (24, 24, 24)); x = 10
 for im in hs: sheet.paste(im.convert('RGB').resize((340, 191), Image.LANCZOS), (x, 10)); x += 350
 for im in vs: sheet.paste(im.convert('RGB').resize((108, 191), Image.LANCZOS), (x, 10)); x += 118

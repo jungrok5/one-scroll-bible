@@ -340,6 +340,15 @@
    "round": 0,
    "applied": "A-poster: 배경 = 포스터 P-h(글 없이, thumbs.py bg_poster), 글 = A안 그대로(오른쪽 — 왼쪽은 달을 가림); 1시간 L-poster-1h; song.json youtube_thumbs single [P-h, A-poster]·loop60 [P-h-1h, L-poster-1h]",
    "applied_at": "2026-12-21 21:48 KST"
+  },
+  {
+   "at": "2026-12-21 21:53 KST",
+   "who": "관리자",
+   "said": "세로 썸네일도 만들어야지 숏츠 인스타 스레드용 / 1시간이 아니라 1시간 반복듣기로 해줘 빨간색",
+   "status": "applied",
+   "round": 0,
+   "applied": "V-A(포스터 세로 P-v 배경 + A안 글, thumbs.json vhook) 세로 표지 시안 — P-v와 둘; 1시간 띠 두 장 모두 빨간 「1시간 반복 듣기」; sheet.mjs 세로 전곡 인스타·스레드 표지도 youtube_thumbs.vfull 따름",
+   "applied_at": "2026-12-21 21:53 KST"
   }
  ],
  "process_changes": [],

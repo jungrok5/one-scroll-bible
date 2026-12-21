@@ -127,7 +127,8 @@ if (!cmd) {
     ig.push({ ...base, caption: `${head.replace('\n', '\n' + hubIG)}전곡과 1시간 반복 듣기는 유튜브 「${t.channel}」에서 「${t.song}」${josa(t.song, '을', '를')} 찾아 주세요. 성경 전체 이야기는 프로필 링크에서.\n\n${HASH}` });
     th.push({ ...base, hub_line: hubTH.trim(), caption: `${head}${hubTH}🎧 ${t.full} 👉 ${yt(id('single'))}\n🔁 ${t.loop} 👉 ${yt(id('loop60'))}\n\n#성경` }); });
   // 전곡 세로(3분 안) — 인스타 릴스·스레드 (관리자 2026-12-17 「세로 2분 59초 일반이랑 기타 버전은 인스타랑 스레드에 올려 줘」)
-  const fulls = [['vfull', '', 'VF-full'], ...(VER ? [['guitar-vfull', ' (기타 버전)', 'VG-full']] : [])];
+  const fulls = [['vfull', '', [].concat(S.youtube_thumbs?.vfull ?? S.youtube_vfull?.thumb ?? 'VF-full')[0]],   // 세로 전곡 표지 = 유튜브 쇼츠와 같은 그림(「love」 전엔 VF-full이 박혀 있었다)
+   ...(VER ? [['guitar-vfull', ' (기타 버전)', 'VG-full']] : [])];
   fulls.forEach(([scene, ver, cover], i) => { const at = S.social_full?.[scene]?.at || null, base = { n: shorts.length + i + 1, scene, at, video: `motion/out/${S.work}-${scene}.mp4`, cover: `${C.rel}/thumbs/${cover}.jpg` };
     const head = `${t.song}${ver} — 전곡\n\n${t.blurb}\n「${S.film_title}」 주제곡 「${t.song}」${ver ? ', 기타 한 대와 목소리로 다시 부른 판' : ''}.\n\n오늘 읽어 볼 말씀: 누가복음 5장 · 22장 · 요한복음 21장\n${t.ai_note}\n`;
     ig.push({ ...base, caption: `${head.replace('\n', '\n' + hubIG)}1시간 반복 듣기는 유튜브 「${t.channel}」에서 「${t.song}」${josa(t.song, '을', '를')} 찾아 주세요. 성경 전체 이야기는 프로필 링크에서.\n\n${HASH}${ver ? ' #기타버전' : ''}` });

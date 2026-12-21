@@ -88,6 +88,9 @@ def stext(base, x, y, s, f, fill, track=0, glow=16, alpha=255):
     for ch, cx in zip(s, xs): d.text((x + cx, y), ch, font=f, fill=fill + (alpha,))
     base.alpha_composite(tx); return w
 def stage(c, ori, size):
+    if c.get('bg_poster'):   # 포스터 시안의 배경(글 없이)을 그대로 — 글만 다른 A/B(관리자 2026-12-21 「love」 「배경은 같고 문구만 바꾸는 AB 테스트」)
+        P = {**next(p for p in CFG['poster'] if p['name'] == c['bg_poster']), **c.get('bg_over', {}), 'bare': True}
+        return make_poster(P).convert('RGB').resize(size, Image.LANCZOS).convert('RGBA')
     im = Image.open(grab(c, ori)).convert('RGB'); x, y, w, h = c.get('crop', [240, 40, 1440, 810] if ori == 'h' else [0, 0, im.width, im.height])
     im = im.crop((x, y, x + w, y + h)).resize(size, Image.LANCZOS)
     return ImageEnhance.Brightness(im).enhance(c.get('bright', 1.0)).convert('RGBA')
@@ -121,23 +124,27 @@ def make_h_serif(c, badge=None):
 # 글꼴은 명조 Black(세련됨은 글꼴로, 크기는 공식대로). lines: 큰 글 줄들, accent: 붉은 줄 번호, sub: 작은 한 줄, side: left|right.
 HOT = (255, 128, 92)
 def make_h_hook(c, badge=None):
-    im = stage(c, 'h', (W, H)); side = c.get('side', 'left')
+    im = stage(c, 'h', (W, H)); side = c.get('side', 'left')   # side center = 가운데 정렬(넓은 장면 위 하늘에 — 아내 시안 그림)
     shade = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(shade); k = c.get('shade', 1.0)
-    for x in range(W):
-        u = x / W if side == 'left' else 1 - x / W
-        d.line([(x, 0), (x, H)], fill=(3, 2, 6, int(225 * k * max(0, 1 - u / .55) ** 1.3)))
+    if side == 'center':
+        for yy in range(H): d.line([(0, yy), (W, yy)], fill=(3, 2, 6, int(150 * k * max(0, 1 - yy / (H * .62)) ** 1.2)))
+    else:
+        for x in range(W):
+            u = x / W if side == 'left' else 1 - x / W
+            d.line([(x, 0), (x, H)], fill=(3, 2, 6, int(225 * k * max(0, 1 - u / .55) ** 1.3)))
     im.alpha_composite(shade)
+    X = lambda w, pad: pad if side == 'left' else W - pad - w if side == 'right' else (W - w) // 2
     lines = c['lines']; size = c.get('size', 150); maxw = W * c.get('maxw', .52)
     while size > 70 and max(tracked(s, sfont(size, 'Black'), -2)[0] for s in lines) > maxw: size -= 4
     f = sfont(size, 'Black'); y = c.get('y', (H - len(lines) * size * 1.18) / 2 - 20)
     for i, s in enumerate(lines):
-        w, _ = tracked(s, f, -2); x = 64 if side == 'left' else W - 64 - w
+        w, _ = tracked(s, f, -2); x = X(w, 64)
         stext(im, x, int(y), s, f, HOT if i == c.get('accent') else (255, 255, 255), -2, 18); y += size * 1.18
     if c.get('sub'):
-        fs = sfont(40, 'Bold'); w, _ = tracked(c['sub'], fs, 2); x = 68 if side == 'left' else W - 68 - w
+        fs = sfont(c.get('sub_size', 40), 'Bold'); w, _ = tracked(c['sub'], fs, 2); x = X(w, 68)
         stext(im, x, int(y + 14), c['sub'], fs, CREAM, 2, 10, 235)
     if badge or c.get('badge'):
-        b = badge or c['badge']; fb2 = sfont(40, 'Bold'); bw2, _ = tracked(b, fb2, 2); x0 = W - bw2 - 92 if side == 'left' else 34
+        b = badge or c['badge']; fb2 = sfont(40, 'Bold'); bw2, _ = tracked(b, fb2, 2); x0 = 34 if side == 'right' else W - bw2 - 92
         ImageDraw.Draw(im).rounded_rectangle((x0, 34, x0 + bw2 + 58, 34 + 72), 8, fill=(150, 34, 24, 255))
         stext(im, x0 + 29, 42, b, fb2, (255, 255, 255), 2, 4)
     return im
@@ -172,6 +179,7 @@ def make_poster(c):
         im.paste(band, (0, top), mask)
     else: im.paste(band, (0, top))
     g = Image.effect_noise((PW, PH), 10).convert('RGB'); im = Image.blend(im, Image.composite(im, g, Image.new('L', (PW, PH), 238)), .5)
+    if c.get('bare'): return im.convert('RGBA')   # 배경만(hook 글을 얹을 때)
     im = im.convert('RGBA'); F = os.path.join(FONTS, 'BinsonSerif-600.ttf')
     title = c.get('title', SONG['title']); size = int(PW * c.get('title_size', .075))
     while ImageDraw.Draw(im).textlength(title, font=ImageFont.truetype(F, size)) > PW * c.get('title_w', .66): size -= 2

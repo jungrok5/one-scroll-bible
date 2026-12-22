@@ -81,5 +81,10 @@ window.__osbCaption = async (L, path, { publish = true, force = false } = {}) =>
 };
 // several in a row: await __osbCaptions([['fr', 'films/…/fr.ko-timing.vtt'], …]) → one result per language (stops at none; errors are reported)
 // progress is readable while it runs: window.__osbCapProgress (the javascript tool times out after 45 s)
-window.__osbCaptions = async list => { const out = []; window.__osbCapProgress = out; for (const [L, p, o] of list) { try { out.push(await window.__osbCaption(L, p, o || {})); } catch (e) { out.push({ L, error: String(e) }); }
+// Chrome slows a hidden tab's timers to once a minute after ~5 min (2026-12-22: 4 of 27 languages in 7 minutes with two tabs). A
+// MessageChannel clock is not slowed: the 100 ms–4 s waits go through it while the list runs, so two videos can be done in two tabs.
+window.__osbFastTimers = () => { if (window.__osbSlowTimeout) return; const slow = window.__osbSlowTimeout = window.setTimeout.bind(window), q = [], ch = new MessageChannel(); let run = false;
+  ch.port1.onmessage = () => { const n = performance.now(); for (let i = q.length - 1; i >= 0; i--) if (q[i].t <= n) { const j = q.splice(i, 1)[0]; try { j.f(...j.a); } catch (e) { console.error(e); } } if (q.length) ch.port2.postMessage(0); else run = false; };
+  window.setTimeout = (f, ms = 0, ...a) => { if (typeof f !== 'function' || ms < 100 || ms > 4000) return slow(f, ms, ...a); q.push({ f, t: performance.now() + ms, a }); if (!run) { run = true; ch.port2.postMessage(0); } return 0; }; };
+window.__osbCaptions = async list => { window.__osbFastTimers(); const out = []; window.__osbCapProgress = out; for (const [L, p, o] of list) { try { out.push(await window.__osbCaption(L, p, o || {})); } catch (e) { out.push({ L, error: String(e) }); }
   await new Promise(r => setTimeout(r, 1500)); } return out; };

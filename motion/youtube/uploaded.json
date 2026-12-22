@@ -2714,7 +2714,44 @@
     "lang": "en",
     "uploaded": "2026-12-22 KST (국제 채널 스튜디오, 1440p, 비공개)",
     "said": "관리자 2026-12-22 「응 좋네 올려」 — 비공개 업로드 OK. 공개는 올린 그 영상을 보고 OK 뒤(final-cut-confirm)",
-    "hub": "MFH3Hj4V6KA"
+    "hub": "MFH3Hj4V6KA",
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-22 11:43 KST",
+    "asr_off": {
+     "at": "2026-12-22",
+     "ids": [
+      "1naeDLPiZuY"
+     ]
+    }
    },
    {
     "key": "sung-en-h",
@@ -2729,7 +2766,44 @@
     "lang": "en",
     "uploaded": "2026-12-22 KST (국제 채널 스튜디오, 1440p, 비공개)",
     "said": "관리자 2026-12-22 「응 좋네 올려」 — 비공개 업로드 OK. 공개는 올린 그 영상을 보고 OK 뒤(final-cut-confirm)",
-    "hub": "MFH3Hj4V6KA"
+    "hub": "MFH3Hj4V6KA",
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-22 11:43 KST",
+    "asr_off": {
+     "at": "2026-12-22",
+     "ids": [
+      "2iVVVy5NqkA"
+     ]
+    }
    }
   ]
  }

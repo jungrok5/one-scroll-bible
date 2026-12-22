@@ -81,3 +81,4 @@
 - Content ID 켜기
 - 관리자 대신 가입·결제·약관 동의
 - TuneCore Publishing 같은 작곡 저작권료 대행 추가
+- **Core 요금제는 가수 이름이 하나뿐**(2026-12-22): 초안만 저장해도 그 이름이 자리를 차지한다. 나중에 가수 칸을 바꾸면 「Add new main artist to your account? Releasing under a new artist name will require a plan upgrade at checkout」이 뜬다 → **첫 초안을 넣기 전에 가수명을 확정**한다.

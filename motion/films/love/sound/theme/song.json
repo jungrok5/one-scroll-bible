@@ -154,7 +154,7 @@
   "content_id": true,
   "said": "관리자 2026-12-22 「새 노래들 발매는 어떻게할까」 → 자료 미리 만들기 「아 그러자 원스크롤바이블로 가입해야겠다」(새 계정 이메일)",
   "cover": "SQ-poster",
-  "date": "2027-02-26",
+  "date": "2027-01-29",
   "date_plan": "「빈손」 한·영 다음, 2주 간격 금요일. 튠코어 계정 문제(kingdom release.blocked)와 채널 화이트리스트가 풀린 뒤에 정한다 — 세로 두 편(viV9-SGk5-4 · 1naeDLPiZuY)이 3분이라 화이트리스트 없이 내면 차단될 수 있다",
   "songwriter": null,
   "songwriter_note": "「빈손」과 같은 이름·역할(kingdom release.tunecore.songwriter_said) — 입력은 튠코어에서",
@@ -184,12 +184,12 @@
      "from": "## 가사안 C"
     },
     "cover": "SQ-en-poster",
-    "date": "2027-03-12",
+    "date": "2027-02-26",
     "tiktok_start": "0:42",
     "status": "prepared"
    }
   },
-  "date_said": "관리자 2026-12-22 「로그인했어 그 날짜로 넣어줘」 — 빈손 한 01-29 · 빈손 영 02-12 · 그만하고 한 02-26 · 영 03-12 (2주 간격 금요일)",
+  "date_said": "관리자 2026-12-22 「한글 러브 먼저 그 다음 빈손한글 그리고 영어순서로 하자」 — 그만하고 01-29 · 빈손 02-12 · Have You Had 02-26 · Are Your Hands 03-12 (정한 날짜 넷을 새 순서로)",
   "artist_said": "관리자 2026-12-22 「가수명 바꿔도됨? 영어로 원 스크롤 바이블」 → One Scroll Bible (전에는 원스크롤바이블 — 나간 발매가 없어 가수 페이지 영향 없음)"
  }
 }

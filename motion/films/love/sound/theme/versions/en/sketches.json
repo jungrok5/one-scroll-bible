@@ -80,6 +80,15 @@
   }
  ],
  "pick": {
+  "n": 3,
+  "id": "24ceca28-9d99-41fc-aeda-ab72b5736437",
+  "said": "관리자 2026-12-22 「https://suno.com/s/KkQT68M3LuH2tn78 이걸로하자 3번인가」",
+  "downloaded": "2026-12-22 Suno 정식 WAV(다운로드 크레딧 1) → audio/sung-en-3.wav(git 밖) · .mp3",
+  "sec": 229.8,
+  "master": "audio/sung-en-3-master — 350 Hz 아래 -1.5 dB · 1.7 kHz +3 · 3.4 kHz +3(「빈손」보다 어둡다, 관리자 「소리가 좀 작은것 같아」) · 전체 +1.75 dB → -14 LUFS, 봉우리 -1.2 dB",
+  "alignment": "versions/en/en-3-lyrics-alignment.json — sung-check: 가사 자리 원곡과 같음, 둘째 후렴 뒤 간주만 4마디 김"
+ },
+ "dropped_pick": {
   "n": 1,
   "id": "1e294fc8-b715-4867-bc0b-308e7a27b6ad",
   "said": "관리자 2026-12-22 「1번 노래로하자」",

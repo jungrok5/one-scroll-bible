@@ -1,264 +1,264 @@
 {
- "audio_id": "1e294fc8-b715-4867-bc0b-308e7a27b6ad",
+ "audio_id": "24ceca28-9d99-41fc-aeda-ab72b5736437",
  "status": "complete",
  "_note": "Suno audio-lyrics-alignment(2026-12-22, 낱말 전부 success)을 줄 단위로 줄인 것 — 줄 첫 낱말 시작 · 끝 낱말 끝. version.mjs는 줄 시각만 쓴다",
  "words": [
   {
    "word": "When I had poured out all my strength,",
-   "start_s": 0.976,
-   "end_s": 5.513,
+   "start_s": 1.023,
+   "end_s": 5.406,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nI looked around: a wilderness",
-   "start_s": 7.886,
-   "end_s": 12.355,
+   "start_s": 7.642,
+   "end_s": 12.19,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nUnder a broom tree, in the shade",
-   "start_s": 14.715,
-   "end_s": 19.077,
+   "start_s": 14.549,
+   "end_s": 19.543,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nI said, \"It is enough,\" and I cried",
-   "start_s": 21.006,
-   "end_s": 25.971,
+   "start_s": 20.679,
+   "end_s": 25.584,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nThen someone touched me as I slept",
-   "start_s": 28.351,
-   "end_s": 31.324,
+   "start_s": 27.967,
+   "end_s": 30.928,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nand spoke these words to me, \"Arise and eat\"",
-   "start_s": 31.779,
-   "end_s": 34.891,
+   "start_s": 31.391,
+   "end_s": 34.52,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nRight by my head: bread and a jar of water",
-   "start_s": 35.184,
-   "end_s": 40.425,
+   "start_s": 34.845,
+   "end_s": 39.957,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nHave you had enough today?",
-   "start_s": 42.42,
-   "end_s": 45.246,
+   "start_s": 42.005,
+   "end_s": 44.775,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nDo you feel you're all alone?",
-   "start_s": 45.921,
-   "end_s": 48.665,
+   "start_s": 45.528,
+   "end_s": 48.244,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nUnder the broom tree",
-   "start_s": 49.388,
-   "end_s": 54.109,
+   "start_s": 48.94,
+   "end_s": 50.906,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\na gentle hand was there to wake me",
-   "start_s": 56.749,
-   "end_s": 59.584,
+   "start_s": 51.405,
+   "end_s": 55.05,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nThough I could not say it all,",
-   "start_s": 60.174,
-   "end_s": 63.979,
+   "start_s": 56.31,
+   "end_s": 59.163,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nHe already knew it all",
-   "start_s": 67.379,
-   "end_s": 71.186,
+   "start_s": 59.797,
+   "end_s": 63.568,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nI walked for forty days and nights",
-   "start_s": 77.085,
-   "end_s": 81.483,
+   "start_s": 69.474,
+   "end_s": 74.045,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nand hid away inside a cave",
-   "start_s": 84.032,
-   "end_s": 88.49,
+   "start_s": 76.431,
+   "end_s": 81.093,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\n\"I, even I only, am left,\"",
-   "start_s": 90.829,
-   "end_s": 95.562,
+   "start_s": 83.316,
+   "end_s": 88.375,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nI poured out my heart to Him",
-   "start_s": 97.732,
-   "end_s": 102.164,
+   "start_s": 90.214,
+   "end_s": 94.678,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nThe wind, the earthquake, and the fire passed by",
-   "start_s": 104.692,
-   "end_s": 108.135,
+   "start_s": 97.161,
+   "end_s": 100.177,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nand then, the sound of a low whisper",
-   "start_s": 108.589,
-   "end_s": 111.359,
+   "start_s": 100.602,
+   "end_s": 103.464,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nThere came a voice: \"What are you doing here?\"",
-   "start_s": 111.863,
-   "end_s": 116.305,
+   "start_s": 104.047,
+   "end_s": 108.454,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nHave you had enough today?",
-   "start_s": 118.814,
-   "end_s": 121.577,
+   "start_s": 111.201,
+   "end_s": 113.977,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nDo you feel you're all alone?",
-   "start_s": 122.272,
-   "end_s": 125.049,
+   "start_s": 114.722,
+   "end_s": 117.426,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nUnder the broom tree",
-   "start_s": 125.739,
-   "end_s": 130.443,
+   "start_s": 118.142,
+   "end_s": 120.097,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\na gentle hand was there to wake me",
-   "start_s": 133.153,
-   "end_s": 135.997,
+   "start_s": 120.61,
+   "end_s": 124.275,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nThough I could not say it all,",
-   "start_s": 136.593,
-   "end_s": 140.398,
+   "start_s": 125.53,
+   "end_s": 128.378,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nHe already knew it all",
-   "start_s": 143.789,
-   "end_s": 147.577,
+   "start_s": 129.003,
+   "end_s": 132.826,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nThen in the darkness of the cross",
-   "start_s": 149.962,
-   "end_s": 154.656,
+   "start_s": 152.687,
+   "end_s": 157.32,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nthere was One, truly left alone",
-   "start_s": 157.067,
-   "end_s": 161.743,
+   "start_s": 159.853,
+   "end_s": 164.109,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nso I would never be alone",
-   "start_s": 163.704,
-   "end_s": 168.294,
+   "start_s": 166.506,
+   "end_s": 171.264,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nHe walked that road to the very end",
-   "start_s": 170.778,
-   "end_s": 175.346,
+   "start_s": 173.571,
+   "end_s": 178.294,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nHave you had enough today?",
-   "start_s": 177.95,
-   "end_s": 180.766,
+   "start_s": 180.825,
+   "end_s": 183.651,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nNow I know I was never alone",
-   "start_s": 181.309,
-   "end_s": 184.191,
+   "start_s": 183.957,
+   "end_s": 187.24,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nUnder the broom tree",
-   "start_s": 185.011,
-   "end_s": 189.687,
+   "start_s": 187.911,
+   "end_s": 189.862,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nthe very hand that woke me",
-   "start_s": 192.427,
-   "end_s": 195.021,
+   "start_s": 190.428,
+   "end_s": 193.289,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nthe One who knows all of my heart",
-   "start_s": 195.291,
-   "end_s": 198.602,
+   "start_s": 195.161,
+   "end_s": 198.001,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nstill lifts me up again today",
-   "start_s": 201.015,
-   "end_s": 205.343,
+   "start_s": 198.549,
+   "end_s": 202.975,
    "success": true,
    "p_align": 1
   },
   {
    "word": "\nNow I know I was never alone",
-   "start_s": 211.307,
-   "end_s": 217.381,
+   "start_s": 208.996,
+   "end_s": 214.202,
    "success": true,
    "p_align": 1
   }

@@ -56,7 +56,7 @@ const endOff = E.duration - E.end.a;
 const edit = { _about: `「${C.S.title}」 ${ver} 판 — 원곡 편집표(theme/mv-edit.json)를 이 판 시각으로 옮긴 것. song/version.mjs가 만든다, 손대지 말 것(원곡 편집표를 고치고 다시 돌린다).`,
   duration: r2(dur), xfade: E.xfade, renders: CK ? [[CK.work, 0, r2(dur)]] : E.renders, shots,
   title: E.title && { ...E.title, a: r2(warp(E.title.a)), b: r2(warp(E.title.b)), sub: sub || E.title.sub, ...(FL.title ? { main: FL.title } : {}) },   // null = 처음 제목 없음(love)
-  end: { ...E.end, _said: undefined, a: r2(CK ? ckAt(E.end.a) : dur - endOff), b: r2(dur), ...(FL.title ? { main: FL.title } : {}), ...(FL['end-sub'] ? { sub: FL['end-sub'] } : {}), ...(CK?.end?.max_v ? { max_v: CK.end.max_v } : {}) },
+  end: { ...E.end, _said: undefined, a: r2(CK ? ckAt(E.end.a) : dur - endOff), b: r2(dur), ...(FL.title ? { main: FL.title } : {}), ...(FL['end-sub'] ? { sub: FL['end-sub'] } : {}), ...(CK?.end?.max_v ? { max_v: CK.end.max_v } : {}), ...(CK?.end?.on_card ? { on_card: true } : {}) },
   shorts: Object.fromEntries(Object.entries(E.shorts || {}).map(([k, s]) => [k, { ...s, a: r2(warp(s.a)), b: r2(Math.min(dur, warp(s.b))) }])),
   shorts_label: FL.label || E.shorts_label, ...(E.lyric_y_v ? { lyric_y_v: E.lyric_y_v } : {}), ...(CK?.lyric || {}), ...(CK?.vfull_cut ? { vfull: { cut: CK.vfull_cut } } : {}) };
 W(join(vd, 'mv-edit.json'), edit);

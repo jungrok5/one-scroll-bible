@@ -111,6 +111,20 @@
    "side": "right",
    "y": 8,
    "_said": "관리자 2026-12-21 「배경은 같고 문구만 바꾸는 AB 테스트」 — 배경 = 포스터 시안 P-h(글 없이), 글 = A안 그대로(글꼴·크기·문구). P-h와 짝 · 글은 오른쪽(왼쪽이면 달을 가림)"
+  },
+  {
+   "lines": [
+    "Have You Had",
+    "Enough Today?"
+   ],
+   "accent": 1,
+   "sub": "The Story of Elijah",
+   "maxw": 0.5,
+   "name": "EN-A-poster",
+   "bg_poster": "P-h",
+   "side": "right",
+   "y": 8,
+   "_said": "영어로 부르는 판(국제 채널) — 한국어 표지와 같은 그림에 영어 제목(sung.md 6) · EN-P-h와 A/B 짝"
   }
  ],
  "loop": {
@@ -212,6 +226,31 @@
    "title_w": 0.56,
    "pad": 300,
    "strip": 130
+  },
+  {
+   "name": "EN-P-h",
+   "size": [
+    1280,
+    720
+   ],
+   "x": [
+    300,
+    1340
+   ],
+   "ground": 0.86,
+   "title_y": 0.25,
+   "src": "r01-6.jpg",
+   "frame": [
+    "r01",
+    6
+   ],
+   "sub": "The Story of Elijah · 1 Kings 19",
+   "title_w": 0.7,
+   "pad": 300,
+   "strip": 130,
+   "title": "Have You Had Enough Today?",
+   "title_size": 0.066,
+   "_said": "영어로 부르는 판(국제 채널) — 한국어 표지와 같은 그림에 영어 제목(sung.md 6)"
   }
  ],
  "_said_poster": "관리자 2026-12-21 아내가 챗GPT로 만든 시안(가로·세로·정사각) 「이런 형태로 해줘봐」 — 우리 영상 6초 장면으로, 부제 「엘리아의 이야기」는 개역개정 표기 「엘리야 이야기」로",
@@ -231,6 +270,23 @@
    "sub_size": 54,
    "y": 430,
    "_said": "관리자 2026-12-21 「세로 썸네일도 만들어야지 숏츠 인스타 스레드용」 — 포스터 세로 P-v 배경 + A안 글(가운데)"
+  },
+  {
+   "name": "EN-V-A",
+   "bg_poster": "P-v",
+   "side": "center",
+   "lines": [
+    "Have You Had",
+    "Enough",
+    "Today?"
+   ],
+   "accent": 2,
+   "sub": "The Story of Elijah · 1 Kings 19",
+   "size": 190,
+   "maxw": 0.86,
+   "sub_size": 50,
+   "y": 400,
+   "_said": "영어로 부르는 판(국제 채널) — 한국어 표지와 같은 그림에 영어 제목(sung.md 6)"
   }
  ]
 }

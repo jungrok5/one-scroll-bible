@@ -63,6 +63,20 @@ export function alignLines(A) {
 // 줄 → 화면 시각: 한 박(lead) 먼저 나타나 다음 줄까지(멀면 끝 + 1.4 s). s·e = 실제 부르기 시작·끝
 export const lineTimes = (L, lead) => L.map((l, i) => { const nx = L[i + 1]; const a = +(l.start - lead).toFixed(2);
   const b = +(nx && nx.start - l.end <= 2.5 ? nx.start - lead : l.end + 1.4).toFixed(2); return { text: l.text, a, b, s: +l.start.toFixed(2), e: +l.end.toFixed(2) }; });
+// 세로 전곡(vfull)의 창과 가사 — 영상(build.mjs)과 자막(captions.mjs)이 같은 계산을 쓴다. 따로 두었을 때 captions가 vfull.cut(뺀 구간)을 몰라
+// 「love」 한국어 세로 자막이 한 줄(약 7초) 앞서 공개됐다(2026-12-22에 찾음).
+//   → { a, b, cut, gone, lines: [가사 줄 + i(원래 줄 번호), 시각 = 뺀 뒤의 노래 시각] }. 영상 시각 = l.a - a.
+export function vfullPlan(E, LY, max = 179.5) {
+  const cut = E.vfull?.cut && [E.vfull.cut].flat(), gone = cut ? cut.reduce((s, c) => s + c.to - c.from, 0) : 0, L = LY.map((l, i) => ({ ...l, i }));
+  const sung = l => l.s ?? l.a + .3, mv = (l, d) => ({ ...l, a: +(l.a - d).toFixed(2), b: +(l.b - d).toFixed(2), ...(l.s != null ? { s: l.s - d, e: l.e - d } : {}) });
+  // 가사는 뺀 뒤의 시각으로 옮긴다 — 빼기 전에 새기면 자리(위·아래)가 앞뒤 따로 매겨져 이음매에서 두 줄이 겹친다(2026-12-22)
+  const lines = cut ? L.filter(l => !cut.some(c => sung(l) >= c.from && sung(l) < c.to)).map(l => { const nx = cut.find(c => c.from > sung(l));   // 빼는 자리 앞 줄은 이음매에서 끝낸다
+    return mv({ ...l, b: nx ? Math.min(l.b, nx.from + .4) : l.b }, cut.filter(c => c.to <= sung(l)).reduce((s, c) => s + c.to - c.from, 0)); }) : L;
+  const MAX = max + gone, lo = Math.max(0, LY[0].a - 1.2), hi = LY.at(-1).b + .6, spare = MAX - (hi - lo);
+  if (spare < 3) { console.error(`가사만 ${(hi - lo).toFixed(1)} s — ${MAX} s 안에 못 넣는다`); process.exit(1); }
+  const pre = Math.min(lo, spare * .4), post = Math.min(E.duration - hi, spare - pre);
+  return { a: +(lo - pre).toFixed(2), b: +(hi + post).toFixed(2), cut, gone, lines };
+}
 // 가사 덩이 — theme-song.json sections로 나누고(악기만인 구간은 뺌), 앞뒤 같은 이름(1절+프리)은 한 덩이. page.mjs·release.mjs가 같이 쓴다
 export const sectionLabel = n => /^verse(\d)/.test(n) ? `${n.match(/\d/)[0]}절` : /^pre(\d)/.test(n) ? `${n.match(/\d/)[0]}절` : n === 'final_chorus' ? '마지막 후렴' : /^chorus/.test(n) ? '후렴' : n === 'bridge' ? '브리지' : null;
 export function lyricBlocks(C, T) {

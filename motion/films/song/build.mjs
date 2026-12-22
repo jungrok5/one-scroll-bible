@@ -14,7 +14,7 @@
 import { readFileSync, writeFileSync, existsSync, copyFileSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
-import { song, OUT, ROOT } from './lib.mjs';
+import { song, OUT, ROOT, vfullPlan } from './lib.mjs';
 
 const [film, what = 'single', arg] = process.argv.slice(2);
 const C = song(film), E = C.edit, LY = C.timing, X = E.xfade, WK = C.work, AUDIO = join(ROOT, C.S.audio || E.song);
@@ -179,14 +179,8 @@ if (what === 'range') {
   // 남는 시간은 전주 40 % · 후주 60 %. 처음엔 제목(가운데), 끝엔 끝 글자.
   // 곡이 길어 가사만으로도 3분을 넘으면 mv-edit.json vfull.cut = {from, to, xf}: [from, to] 구간(되풀이 후렴 등)을 마디에 맞춰 빼고 xf초 겹쳐 잇는다
   // (관리자 2026-12-21 「love」 3:30 → A안 「1절 후렴+간주 빼기」. from·to는 같은 박 자리 — 둘 다 가사가 없는 틈, to - from = 마디의 배수).
-  // cut은 여러 개여도 된다([{from, to, xf}, …], 시각 순 — 「love」 영어판: 후렴+간주 8마디 · 긴 간주 4마디)
-  const cut = E.vfull?.cut && [E.vfull.cut].flat(), gone = cut ? cut.reduce((s, c) => s + c.to - c.from, 0) : 0, // 가사는 뺀 뒤의 시각으로 옮겨 새긴다 — 빼기 전에 새기면 자리(위·아래)가 앞뒤 따로 매겨져 이음매에서 두 줄이 겹친다(「love」 영어 세로, 2026-12-22)
-    sung = l => l.s ?? l.a + .3, mv = (l, d) => ({ ...l, a: +(l.a - d).toFixed(2), b: +(l.b - d).toFixed(2), ...(l.s != null ? { s: l.s - d, e: l.e - d } : {}) }),
-    LYK = cut ? LY.filter(l => !cut.some(c => sung(l) >= c.from && sung(l) < c.to)).map(l => { const nx = cut.find(c => c.from > sung(l));   // 빼는 자리 앞 줄은 이음매에서 끝낸다
-      return mv({ ...l, b: nx ? Math.min(l.b, nx.from + .4) : l.b }, cut.filter(c => c.to <= sung(l)).reduce((s, c) => s + c.to - c.from, 0)); }) : LY;
-  const MAX = +(arg || 179.5) + gone, first = LY[0], last = LY.at(-1), lo = Math.max(0, first.a - 1.2), hi = last.b + .6, spare = MAX - (hi - lo);
-  if (spare < 3) { console.error(`가사만 ${(hi - lo).toFixed(1)} s — ${MAX} s 안에 못 넣는다`); process.exit(1); }
-  const pre = Math.min(lo, spare * .4), post = Math.min(E.duration - hi, spare - pre), a = +(lo - pre).toFixed(2), b = +(hi + post).toFixed(2);
+  // cut은 여러 개여도 된다([{from, to, xf}, …], 시각 순 — 「love」 영어판: 후렴+간주 8마디 · 긴 간주 4마디). 창·가사 시각 계산은 lib.mjs vfullPlan(자막도 같은 것)
+  const { a, b, cut, lines: LYK } = vfullPlan(E, LY, +(arg || 179.5));
   portrait({ a, b, label: `${(E.title || E.end).main} · ${(E.title || E.end).sub}`, full: true, cut, lyrics: LYK }, join(OUT, `${C.S.work}-vfull.mp4`));
 } else if (what === 'upload-copy') {
   // 유튜브에 올릴 1440p 사본 — 본편과 같은 규칙(rules.json upload-1440: 1080p는 유튜브가 낮은 비트레이트로만 다시 압축). 인스타·스레드는 1080 그대로

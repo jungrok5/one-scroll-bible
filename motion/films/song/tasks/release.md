@@ -82,4 +82,4 @@
 - 관리자 대신 가입·결제·약관 동의
 - TuneCore Publishing 같은 작곡 저작권료 대행 추가
 - **Core 요금제는 가수 이름이 하나뿐**(2026-12-22): 초안만 저장해도 그 이름이 자리를 차지한다. 나중에 가수 칸을 바꾸면 「Add new main artist to your account? Releasing under a new artist name will require a plan upgrade at checkout」이 뜬다 → **첫 초안을 넣기 전에 가수명을 확정**한다. 초안을 모두 지워도 이름은 계정에 남는다(같은 날 확인) — 고객지원에 바꿔 달라고 해야 한다.
-- **채널 연결 칸이 LOADING에서 안 넘어가는 까닭**(2026-12-22 찾음, 발매 제출과 상관없다): 페이지가 열리자마자 구글 로그인 창을 스스로 띄우는데(gapi.auth.authorize, 클릭 없이) 크롬이 팝업으로 막는다. → 그 페이지에서 `jQuery('.step').hide(); jQuery('.step.auth').show()`로 숨은 「SIGN IN WITH YOUTUBE」 단추를 꺼내고 `#youtube_whitelist_true`(No … whitelist)를 골라 둔 뒤, **단추는 관리자가 누른다**(구글 로그인·권한 허락). 채널은 계정당 하나 — 나머지 채널은 티켓으로.
+- **채널 연결 칸이 LOADING에서 안 넘어가는 까닭**(2026-12-22 찾음, 발매 제출과 상관없다): 페이지가 열리자마자 구글 로그인 창을 스스로 띄우는데(gapi.auth.authorize, 클릭 없이) 크롬이 팝업으로 막는다. → 그 페이지에서 `jQuery('.step').hide(); jQuery('.step.auth').show()`로 숨은 「SIGN IN WITH YOUTUBE」 단추를 꺼내고 `#youtube_whitelist_true`(No … whitelist)를 골라 둔 뒤, **단추는 관리자가 누른다**(구글 로그인·권한 허락). 채널은 계정당 하나 — 나머지 채널은 티켓으로. 연결이 되고 채널이 바르게 떠도 저장에서 「We couldn't confirm that you own this YouTube channel」로 막힐 수 있다(두 계정에서 세 번) — 화면으로 되풀이하지 말고 티켓으로 손 화이트리스트를 받는다.

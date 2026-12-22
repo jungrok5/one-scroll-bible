@@ -4,6 +4,7 @@
 //   ① /releases/new?type=Album : await TC.details({ title, artist, language: 'English' })  → 날짜는 MUI 칸이라 진짜 키로(칸 클릭 · ctrl+a · MM/DD/YYYY) → TC.save()
 //   ② /releases/<id>/tracks   : await TC.upload(['binson-en/binson-en-master.wav'])  (한 곡씩, 올라간 뒤 다음)
 //   ③ 곡마다 Track Info를 열고 : await TC.track({ title, version, writer, lyrics: 'binson-en/binson-en-lyrics.txt' }) → 틱톡 시작은 진짜 키로 → CONTINUE
+//      싱글(/releases/new?type=Single)은 ②③이 한 페이지: upload 뒤 그 자리에서 track({ writer, lyrics }) → SAVE
 //   ④ /albums/<id>/artwork    : await TC.art('binson-en/binson-en-cover.jpg')
 // 처음 씀 2026-12-22(새 계정 onescrollbible). 가수 「기존 음악 있나」는 아니요로 넣고, 첫 발매가 나가 가수 ID가 생기면 다음 발매들은 제출 전에 「예」+ID로 고친다.
 window.TC = (() => {
@@ -27,9 +28,10 @@ window.TC = (() => {
   const save = () => { const live = document.body.innerText.match(/Your release will go live on [^.]*/)?.[0]; setTimeout(() => btn(/^SAVE$/)[0].click(), 200); return live; };
   const upload = async names => { const i = document.querySelector('input[type=file]'); i.files = await files(names, 'audio/wav'); i.dispatchEvent(new Event('change', { bubbles: true })); return [...i.files].map(f => f.name + ' ' + f.size); };
   const dlg = () => [...document.querySelectorAll('[role=dialog], .MuiDialog-root, .MuiModal-root')].find(e => /Track Title/.test(e.innerText));
+  // 싱글은 창 없이 /tracks 한 페이지에 바로 뜬다(제목 칸 없음)
   const track = async ({ title, version, writer, lyrics }) => {
-    const R = await wait(dlg); if (!R) return 'no dialog'; const q = (n, v) => R.querySelector(`input[name=${n}][value=${v}]`);
-    await put(R.querySelector('input[name=name]'), title);
+    const R = (await wait(dlg, 5000)) || (document.getElementById('songwriters.0') && document.body); if (!R) return 'no form'; const q = (n, v) => R.querySelector(`input[name=${n}][value=${v}]`);
+    if (R.querySelector('input[name=name]')) await put(R.querySelector('input[name=name]'), title);
     if (version) { btn(/Add Version Info/, R)[0]?.click() ?? [...R.querySelectorAll('*')].find(e => e.children.length === 0 && e.textContent.trim() === 'Add Version Info')?.click(); await sl(900);
       const vi = [...R.querySelectorAll('input[type=text]')].find(i => /Version Name/.test(i.closest('.MuiFormControl-root')?.innerText || '')); await put(vi, version); await sl(700);
       [...document.querySelectorAll('[role=option]')].find(e => /^Add /.test(e.innerText.trim()))?.click(); await sl(800); }
@@ -37,10 +39,10 @@ window.TC = (() => {
     let o = await open(document.getElementById('mui-component-select-songwriters.0.role')); o.find(e => /^Composer and Lyricist$/.test(e.innerText.trim())).click(); await sl(800);
     const cb = () => [...R.querySelectorAll('[role=combobox]')].filter(e => e.tagName === 'DIV' && !/songwriters|creatives|lyricLanguage/.test(e.id));
     for (const [k, re] of [[0, /^programming$/i], [1, /^producer$/i]]) { o = await open(cb()[k]); o.find(e => re.test(e.innerText.trim())).click(); await sl(500); await esc(); }
-    for (const [n, v] of [['previouslyReleased', 'false'], ['coverSong', 'false'], ['instrumental', 'false'], ['explicit', 'false'], ['cleanVersion', 'false']]) { q(n, v).click(); await sl(700); }
+    for (const [n, v] of [['previouslyReleased', 'false'], ['coverSong', 'false'], ['instrumental', 'false'], ['explicit', 'false'], ['cleanVersion', 'false']]) { (await wait(() => q(n, v), 3000)).click(); await sl(700); }
     const t = (await (await fetch(S + lyrics, { cache: 'no-store' })).text()).trim(); await put(R.querySelector('textarea[name=lyrics]'), t);
-    const time = [...R.querySelectorAll('input[type=text]')].at(-1); time.scrollIntoView({ block: 'center' }); await sl(400); const r = time.getBoundingClientRect();
-    return { head: R.innerText.match(/Release Title Preview:.*/)?.[0] || R.querySelector('input[name=name]').value, writer: document.getElementById('songwriters.0').value, combos: [...R.querySelectorAll('[role=combobox]')].map(e => e.innerText.trim()).filter(Boolean),
+    const time = [...R.querySelectorAll('input[type=text]')].filter(i => vis(i) && !/vendor/.test(i.id + i.name)).at(-1); time.scrollIntoView({ block: 'center' }); await sl(400); const r = time.getBoundingClientRect();
+    return { head: R.innerText.match(/Release Title Preview:.*/)?.[0] || R.querySelector('input[name=name]')?.value || '(싱글: 제목은 발매 제목)', writer: document.getElementById('songwriters.0').value, combos: [...R.querySelectorAll('[role=combobox]')].map(e => e.innerText.trim()).filter(Boolean),
       radios: [...R.querySelectorAll('input[type=radio]:checked')].map(e => e.name + '=' + e.value), lyrics: [t.length, R.querySelector('textarea[name=lyrics]').value.length], tiktokAt: [Math.round(r.x + 60), Math.round(r.y + r.height / 2)] };
   };
   const art = async n => { const i = document.querySelector('input[type=file][accept*=jpeg]'); i.files = await files([n], 'image/jpeg'); i.dispatchEvent(new Event('change', { bubbles: true })); return i.files[0].size; };

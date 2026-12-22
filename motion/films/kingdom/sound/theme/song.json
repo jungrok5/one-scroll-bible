@@ -159,7 +159,7 @@
   "cover": "SQ-serif",
   "date": "2027-02-12",
   "songwriter": null,
-  "status": "artist_name_ok_enter_drafts",
+  "status": "drafts_ready_wait_whitelist",
   "cover_said": "관리자 2026-12-17 「기타 버전의 배에 있는 장면」 → 2026-12-22 「이왕 할꺼 빈손도 이번에만든것처럼 세련되게 (앨범커버이미지)」 — 같은 장면, 글만 명조·선·별",
   "tracks": [
    {
@@ -236,10 +236,16 @@
   "p_year": 2026,
   "p_year_note": "℗ 연도 = 녹음이 처음 공개된 해(유튜브 2026-12). 발매일(2027)이 아니다 — 영어판도 2026-12 공개라 같음",
   "tunecore": {
-   "state": "2026-12-22 23시: 새 계정 초안 둘(1234672186 · 1234672218) 지움(관리자 「응 다시 넣어줘」). 새 이름으로 넣으려 했더니 초안을 지워도 계정에 「원스크롤바이블」이 남아(가수 칸 자동 입력) 같은 「Add new main artist? … plan upgrade at checkout」 → 취소, 아무것도 저장 안 함",
-   "next": "관리자 OK 뒤 새 이름 추가 창을 누르고 네 발매를 초안으로 넣는다(그만하고 01-29 · 빈손 02-12 · Have You Had 02-26 · Are Your Hands 03-12). 장바구니 $0 확인, 요금이 보이면 멈춘다 → 티켓에 화이트리스트 다시 요청 → 확인 뒤 제출",
+   "state": "2026-12-23 0시: 관리자 「응 초안으로 넣어줘」 → 가수명 One Scroll Bible 추가(「YES, ADD ARTIST」), 네 초안 모두 4/4 「Ready to Submit」. 제출·장바구니 담기 안 함(장바구니 비어 있음). 저장 뒤 다시 열어 가사·작사가·틱톡 시작 확인",
+   "next": "① 티켓 7152706에 초안 번호로 화이트리스트 다시 요청(관리자 OK 뒤) ② 옛 「빈손」 내림·국제 채널 주장 3건 풀림 확인(12-26) ③ 화이트리스트 확인 ④ 장바구니 $0 확인하고 관리자 OK 뒤 제출. DISTRIBUTE 단추는 누르지 않는다",
    "asked": "2026-12-22 관리자 「응 보내」 → 티켓 7152706에 답장(메일 1a29e13db319e7c7): ① 새 계정 가수명 원스크롤바이블 → One Scroll Bible(요금제 올림 없이) ② 제출 전에 두 채널 Content ID 화이트리스트. 답 기다림",
-   "answer": "2026-12-22 23:16 KST Rohan F.(메일 1a29e1c12c008bd8): ① 「원스크롤바이블」로 나간 발매가 없으니 One Scroll Bible로 올려도 된다, Additional Main Artist 요금 없음 ② 화이트리스트는 발매를 올린(upload) 뒤 다시 연락하면 도와준다 — 초안만으로 되는지 제출이 필요한지는 안 적힘"
+   "answer": "2026-12-22 23:16 KST Rohan F.(메일 1a29e1c12c008bd8): ① 「원스크롤바이블」로 나간 발매가 없으니 One Scroll Bible로 올려도 된다, Additional Main Artist 요금 없음 ② 화이트리스트는 발매를 올린(upload) 뒤 다시 연락하면 도와준다 — 초안만으로 되는지 제출이 필요한지는 안 적힘",
+   "drafts": {
+    "elijah": "1234673469 (Single, 2027-01-29)",
+    "binson": "1234673488 (Album 2곡, 2027-02-12)",
+    "elijah-en": "1234673507 (Single, 2027-02-26)",
+    "binson-en": "1234673520 (Album 2곡, 2027-03-12)"
+   }
   },
   "social": {
    "youtube_music": true,

@@ -150,7 +150,7 @@
   "_about": "음원 유통 — motion/films/song/release.mjs가 올릴 묶음을 만든다(tasks/release.md)",
   "slug": "elijah",
   "distributor": "TuneCore",
-  "artist": "원스크롤바이블",
+  "artist": "One Scroll Bible",
   "content_id": true,
   "said": "관리자 2026-12-22 「새 노래들 발매는 어떻게할까」 → 자료 미리 만들기 「아 그러자 원스크롤바이블로 가입해야겠다」(새 계정 이메일)",
   "cover": "SQ-poster",
@@ -189,6 +189,7 @@
     "status": "prepared"
    }
   },
-  "date_said": "관리자 2026-12-22 「로그인했어 그 날짜로 넣어줘」 — 빈손 한 01-29 · 빈손 영 02-12 · 그만하고 한 02-26 · 영 03-12 (2주 간격 금요일)"
+  "date_said": "관리자 2026-12-22 「로그인했어 그 날짜로 넣어줘」 — 빈손 한 01-29 · 빈손 영 02-12 · 그만하고 한 02-26 · 영 03-12 (2주 간격 금요일)",
+  "artist_said": "관리자 2026-12-22 「가수명 바꿔도됨? 영어로 원 스크롤 바이블」 → One Scroll Bible (전에는 원스크롤바이블 — 나간 발매가 없어 가수 페이지 영향 없음)"
  }
 }

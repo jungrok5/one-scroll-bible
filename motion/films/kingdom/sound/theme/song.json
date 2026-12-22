@@ -152,7 +152,7 @@
  "release": {
   "_about": "음원 유통(스포티파이·애플뮤직 등) — motion/films/song/release.mjs가 올릴 묶음을 만든다(tasks/release.md)",
   "distributor": "TuneCore",
-  "artist": "원스크롤바이블",
+  "artist": "One Scroll Bible",
   "content_id": true,
   "said": "관리자 2026-12-17: 「우리가 먼저 등록하자 튠코어?」 → 「응 튠코어로 하고 Content ID는 꺼. 원스크롤바이블로 해야지 가수명은」",
   "why": "남이 먼저 자기 곡으로 올리기 전에 날짜 찍힌 공식 발매 기록을 남긴다. Content ID는 끈다 — 켜면 교회 예배·커버 영상에 클레임이 걸려 「부르기·틀기·커버 자유」와 부딪힌다",
@@ -302,7 +302,8 @@
    "songwriter_said": "관리자 2026-12-19 「응 그렇게 넣어」 — JEONGROK OH, Composer and Lyricist",
    "ai_question": "양식 어디에도 AI 사용 질문이 없었다(발매·곡·소셜·장바구니) — 제출 전 확인 필요"
   },
-  "cover_old": "SQ-dusk"
+  "cover_old": "SQ-dusk",
+  "artist_said": "관리자 2026-12-22 「가수명 바꿔도됨? 영어로 원 스크롤 바이블」 → One Scroll Bible (전에는 원스크롤바이블 — 나간 발매가 없어 가수 페이지 영향 없음)"
  },
  "playlist_name": {
   "ko": "노래 모아 보기",

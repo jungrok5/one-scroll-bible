@@ -83,3 +83,16 @@ window.__osbCaption = async (L, path, { publish = true, force = false } = {}) =>
 // progress is readable while it runs: window.__osbCapProgress (the javascript tool times out after 45 s)
 window.__osbCaptions = async list => { const out = []; window.__osbCapProgress = out; for (const [L, p, o] of list) { try { out.push(await window.__osbCaption(L, p, o || {})); } catch (e) { out.push({ L, error: String(e) }); }
   await new Promise(r => setTimeout(r, 1500)); } return out; };
+// Several videos in one go (a set of scene Shorts, 2026-12-22): __osbCaptionsVideos([[videoId, [['es', 'out/….es.vtt'], …]], …]) — start on any
+// studio.youtube.com/video/<id>/translations page, do not await; read window.__osbCapAll ({ id, L, published|skipped|error }, last item 'END').
+// Moves between videos through the SPA router and uploads only when the page's own thumbnail/link shows the wanted id.
+window.__osbCaptionsVideos = async list => { const sleep = ms => new Promise(r => setTimeout(r, ms)); const all = window.__osbCapAll = [];
+  const go = u => { history.pushState({}, '', u); dispatchEvent(new PopStateEvent('popstate', { state: {} })); };
+  const on = id => location.pathname.includes(id) && [...document.querySelectorAll('ytgn-video-translations-section, ytcp-navigation-drawer, ytcp-app')].some(e => (e.innerHTML || '').includes(id)) && [...document.querySelectorAll('ytcp-button, button')].some(b => b.offsetParent && (b.innerText || '').trim() === '언어 추가');
+  for (const [id, caps] of list) {
+    if (!location.pathname.includes(id)) { go('/video/' + id + '/edit'); await sleep(5000); go('/video/' + id + '/translations'); await sleep(5000); }
+    for (let t = 0; t < 20000 && !on(id); t += 500) await sleep(500);
+    if (!on(id)) { all.push({ id, error: 'translations page did not load' }); continue; }
+    for (const [L, p] of caps) { if (!location.pathname.includes(id)) { all.push({ id, L, error: 'page moved' }); break; }
+      let r; try { r = await window.__osbCaption(L, p); } catch (e) { r = { L, error: String(e) }; } all.push({ id, ...r }); await sleep(1200); }
+  } all.push('END'); };

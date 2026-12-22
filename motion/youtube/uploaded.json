@@ -2575,7 +2575,8 @@
     "hub": "wrEYqvOU1O8",
     "pinned_comment": "2026-12-22 KST (comments.json vfull — 14분 · 판끼리 링크, check pinned/text true)",
     "related_id": "wrEYqvOU1O8",
-    "related": "hub"
+    "related": "hub",
+    "captions_problem": "2026-12-22 발견: 자막 28개가 한 줄(약 7초) 앞서 있고 뺀 후렴까지 들어 있음(옛 captions.mjs가 vfull.cut을 모름). 바른 파일은 motion/out/love-song/captions/vfull/ — 소리 보정판으로 다시 올릴지(관리자 결정)에 따라 새 영상에 바르게 넣거나 이 영상 트랙을 바꾼다"
    },
    {
     "key": "loop60",
@@ -2700,6 +2701,35 @@
       "why": "다른 판 없음 → 원곡"
      }
     ]
+   },
+   {
+    "key": "sung-en",
+    "id": "1naeDLPiZuY",
+    "ori": "v",
+    "file": "love-song-en-vfull-1440.mp4",
+    "channel": "global",
+    "status": "private",
+    "ai": true,
+    "category": "10",
+    "lang": "en",
+    "uploaded": "2026-12-22 KST (국제 채널 스튜디오, 1440p, 비공개)",
+    "said": "관리자 2026-12-22 「응 좋네 올려」 — 비공개 업로드 OK. 공개는 올린 그 영상을 보고 OK 뒤(final-cut-confirm)",
+    "hub": "MFH3Hj4V6KA"
+   },
+   {
+    "key": "sung-en-h",
+    "id": "2iVVVy5NqkA",
+    "ori": "h",
+    "file": "love-song-en-1440.mp4",
+    "thumbnail": "EN-A-poster (A/B 짝 EN-P-h는 공개 때)",
+    "channel": "global",
+    "status": "private",
+    "ai": true,
+    "category": "10",
+    "lang": "en",
+    "uploaded": "2026-12-22 KST (국제 채널 스튜디오, 1440p, 비공개)",
+    "said": "관리자 2026-12-22 「응 좋네 올려」 — 비공개 업로드 OK. 공개는 올린 그 영상을 보고 OK 뒤(final-cut-confirm)",
+    "hub": "MFH3Hj4V6KA"
    }
   ]
  }

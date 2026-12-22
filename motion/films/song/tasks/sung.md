@@ -42,6 +42,7 @@
    - 그다음 `sung-sheet.mjs <film> <code>` 다시(판끼리 링크가 들어감) → `… <code> api`(국제 채널 토큰: 제목·설명·태그·언어 + 세로판 표지).
    - 첫 줄 링크(hub) = 국제 채널의 **그 언어 본편**(영어: VsErViajopM) — 14분 영화가 아니다(한국어판 규칙 hubOf와 같게).
    - 자막: 그 언어 트랙은 `YT_AS=GLOBAL yt-api.mjs caption-file <id> <판>/<code>.vtt <code>`(영상 자체 언어 줄은 스튜디오에 없다), 나머지 27개는 스튜디오 `video/<id>/translations` → studio-caption.js `__osbCaption`(언어당 ~15초). 끝나면 `captions.mjs <film> record` · 자동 자막은 `asr-off`.
+   - 2026-12-22 「love」 영어판: 두 영상의 자막을 탭 두 개에서 동시에 돌려 시간을 반으로 줄였다. 파일 서버가 보내는 본 체크아웃에는 out/에만 복사 — 표지는 out/<곡>-thumbs/, 올리기 표는 out/<곡>-en-youtube.json(thumbnail 경로만 바꿈). 세로는 thumbnail: null로 올리고 api가 표지를 넣는다.
    - 미리보기 → 관리자가 올린 그 영상 보고 OK → 공개(국제 채널은 일요일 규칙 밖).
    - 공개 뒤 링크(links.md 규칙): 채널 댓글 `sung-sheet.mjs <film> <code> comment`(API) · 가로 두 편 최종 화면(본편 · 다른 판 · 구독, 끝 화면 제목을 가리지 않게 아래 줄) · 세로 두 편 관련 동영상 = 본편.
      **함정(2026-12-18)**: ① watch 페이지에서 댓글을 달면 **브라우저의 활성 채널**(한국 채널)로 달린다 — API로 달거나 youtube.com/channel_switcher로 바꾸고 꼭 되돌린다.

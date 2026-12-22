@@ -162,10 +162,12 @@
   "p_year": 2026,
   "tracks": [
    {
-    "label": ""
+    "label": "",
+    "audio": "motion/out/love/theme/love-master.wav",
+    "album_eq": "110:-2.5:0.7,1700:7:0.7,3300:7:0.7"
    }
   ],
-  "audio_note": "motion/out/love/theme/song.wav = 유튜브 마스터에 「보정 약하게」(260 Hz -1.5 · 1.7 kHz +3 · 3.4 kHz +3 dB, -14 LUFS). 유튜브 영상은 보정 전 그대로(관리자 「소리는 그냥 두고」). 2:45 자리는 후렴 2 목소리로 메운 판 — 반려되면 튠코어 AI 기준(tasks/release.md) 확인",
+  "audio_note": "앨범용은 유튜브 마스터(love-master.wav)에서 바로 만든다(album_eq, album_master.py). motion/out/love/theme/song.wav = 12-22 「보정 약하게」 판, 이제 안 쓴다. 유튜브 영상은 보정 전 그대로. 2:45 자리는 후렴 2 목소리로 메운 판",
   "tiktok_start": "0:41",
   "also": {
    "en": {
@@ -176,7 +178,8 @@
      {
       "version": "en",
       "label": "",
-      "audio": "motion/films/love/sound/theme/audio/sung-en-3-master.wav"
+      "audio": "motion/films/love/sound/theme/audio/sung-en-3-master.wav",
+      "album_eq": "110:-1.5:0.7,2300:1.5:0.6"
      }
     ],
     "lyrics": {
@@ -190,6 +193,11 @@
    }
   },
   "date_said": "관리자 2026-12-22 「한글 러브 먼저 그 다음 빈손한글 그리고 영어순서로 하자」 — 그만하고 01-29 · 빈손 02-12 · Have You Had 02-26 · Are Your Hands 03-12 (정한 날짜 넷을 새 순서로)",
-  "artist_said": "관리자 2026-12-22 「가수명 바꿔도됨? 영어로 원 스크롤 바이블」 → One Scroll Bible (전에는 원스크롤바이블 — 나간 발매가 없어 가수 페이지 영향 없음)"
+  "artist_said": "관리자 2026-12-22 「가수명 바꿔도됨? 영어로 원 스크롤 바이블」 → One Scroll Bible (전에는 원스크롤바이블 — 나간 발매가 없어 가수 페이지 영향 없음)",
+  "master": {
+   "lufs": -12,
+   "tp": -2,
+   "said": "관리자 2026-12-23 「빈손듣다가 라브들으면 진짜 목소리 너무 작아 … 앨범은 크기 일반적인 너래들이랑 비슷하게 맞춰야할듯」 — 여섯 곡 같은 기준. v1은 motion/out/release/_album-v1(들어 보는 중, 튠코어 초안의 음원은 아직 예전 것)"
+  }
  }
 }

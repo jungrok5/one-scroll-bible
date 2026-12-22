@@ -7,3 +7,5 @@
 4. `song.json`: `clip` = 고른 곡 id, `audio`, `duration`, `title` = **후렴 첫 줄**(CRAFT 9절 — 올린 뒤 바꾸면 영상에 구운 글자는 못 바꾼다). 다르게 가면 `title_reason`.
    `authorship`(사람이 정한 주제 · 영상에서 쓴 가사 · 초안→수정 이력 위치)을 확인한다 — 저작권 판단 근거.
 5. 다음은 7단계(가사 시각) — 내보내기 공정(README 11절).
+
+**앞 곡과 크기 비교(2026-12-23)**: `python -I motion/films/song/album_master.py --measure <앞 곡.wav> <이 곡.wav>` — voice가 -8보다 낮으면(목소리가 먹먹) 영상 만들기 전에 EQ로 맞추고 앞 곡과 이어 붙여 들어 본다.

@@ -27,8 +27,8 @@ const ori = args[0] === 'v' ? 'v' : 'h';
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i > -1 ? args[i + 1] : d; };
 const fps = +opt('fps', 30), want = +opt('workers', 4);
 // each worker is a Chrome page drawing 1440p — with too little free memory Windows killed the whole render (「kingdom」 2026-12-17,
-// 6 workers). Cap by free memory (~1.5 GB a worker) and say so; --workers still sets the most.
-const workers = Math.max(1, Math.min(want, Math.floor(freemem() / 1.5e9)));
+// 6 workers). Cap by free memory (~3 GB a worker) and say so; --workers still sets the most.
+const workers = Math.max(1, Math.min(want, Math.floor(freemem() / 3e9)));
 if (workers < want) console.log(`메모리 여유 ${(freemem() / 1e9).toFixed(1)} GB — workers ${want} → ${workers}`);
 const cap = opt('cap', 'canvas');   // canvas: read the scene's canvas in the same task as the draw (pixel-identical to a screenshot, ~3× faster); shot: page screenshot
 // Output is the upload format itself (assemble.py joins clips as they are — no second encode): closed GOP, a keyframe every
@@ -88,7 +88,8 @@ async function openPage(browser) {
 
 // WebGL scenes (creation's cosmos, cinematic-3d shots): ANGLE on Direct3D 11 = the GPU on Windows (without it headless Chromium
 // draws WebGL on the CPU in SwiftShader — 「메시아」 partRise 9 s took 8 min); elsewhere the flag is ignored and SwiftShader is the fallback
-const browser = await chromium.launch({ args: ['--font-render-hinting=none', '--disable-lcd-text', '--allow-file-access-from-files', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--enable-gpu-rasterization', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : [])] });
+const launch = () => chromium.launch({ args: ['--font-render-hinting=none', '--disable-lcd-text', '--allow-file-access-from-files', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--enable-gpu-rasterization', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : [])] });
+const browser = await launch();
 const probe = await openPage(browser);
 const DUR = await probe.evaluate(() => window.DURATION);
 if (glAble) {
@@ -166,14 +167,18 @@ console.log(`${ori}: ${W}×${H}, ${(t1 - t0).toFixed(1)}s, ${total} frames, ${wo
 // worker segments start on the 2-second keyframe grid (whole GOPs of 2 × fps frames): each segment's keyframes count from its own
 // first frame, so a boundary off the grid put every later key off it (「kingdom」 2026-12-11: keys at 337.667 … — rerender.mjs could not
 // splice there and refused, squashed frames). With whole-GOP segments every key of a full render sits on the grid.
-const GOPF = 2 * fps, per = Math.ceil(total / workers / GOPF) * GOPF;
+// Chromium's GPU process keeps the textures of every scene it has drawn: one browser for the whole 21-min 「kingdom」 grew 3.5 → 14 GB
+// with 2 workers (2026-12-22; 4 and 6 workers were stopped for low memory). So the film is cut into short segments (--chunk frames,
+// default 3000), `workers` at a time, each in its own browser that closes when the segment is done.
+const GOPF = 2 * fps, per = Math.ceil(Math.min(total / workers, +opt('chunk', 3000)) / GOPF) * GOPF, nseg = Math.ceil(total / per);
+await browser.close();   // the probe's
 let done = 0;
 // the worker segments and the concat list are this run's intermediates (the result is <name>-<ori>.mp4; a re-run renders them anew) —
 // removed on any exit, a failed render too (2026-12-17: seg-film-en-h-0…5.mp4 were left in motion/out by a render that stopped)
 const segPath = w => join(out, `seg-${name}-${ori}-${w}.mp4`), list = join(out, `list-${name}-${ori}.txt`);
-process.on('exit', () => { for (const f of [...Array.from({ length: workers }, (_, w) => segPath(w)), list]) try { rmSync(f, { force: true }); } catch {} });
-const segs = await Promise.all(Array.from({ length: workers }, async (_, w) => {
-  const a = w * per, b = Math.min(total, a + per); if (a >= b) return null;
+process.on('exit', () => { for (const f of [...Array.from({ length: nseg }, (_, w) => segPath(w)), list]) try { rmSync(f, { force: true }); } catch {} });
+const renderSeg = async w => {
+  const a = w * per, b = Math.min(total, a + per), browser = await launch();
   const seg = segPath(w);
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-',
     ...VENC, '-pix_fmt', 'yuv420p', '-r', String(fps), seg], { stdio: ['pipe', 'inherit', 'inherit'] });
@@ -185,10 +190,11 @@ const segs = await Promise.all(Array.from({ length: workers }, async (_, w) => {
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (++done % 300 === 0) console.log(`  ${done}/${total}`);
   }
-  ff.stdin.end(); await new Promise(r => ff.on('close', r)); await page.close();
+  ff.stdin.end(); await new Promise(r => ff.on('close', r)); await browser.close();
   return seg;
-}));
-await browser.close();
+};
+const segs = []; let next = 0;
+await Promise.all(Array.from({ length: Math.min(workers, nseg) }, async () => { while (next < nseg) { const w = next++; segs[w] = await renderSeg(w); } }));
 
 writeFileSync(list, segs.filter(Boolean).map(s => `file '${s}'`).join('\n'));
 const final = join(out, `${name}-${ori}.mp4`);

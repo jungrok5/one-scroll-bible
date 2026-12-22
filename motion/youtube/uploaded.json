@@ -2576,7 +2576,8 @@
     "pinned_comment": "2026-12-22 KST (comments.json vfull — 14분 · 판끼리 링크, check pinned/text true)",
     "related_id": "wrEYqvOU1O8",
     "related": "hub",
-    "captions_problem": "2026-12-22 발견: 자막 28개가 한 줄(약 7초) 앞서 있고 뺀 후렴까지 들어 있음(옛 captions.mjs가 vfull.cut을 모름). 바른 파일은 motion/out/love-song/captions/vfull/ — 소리 보정판으로 다시 올릴지(관리자 결정)에 따라 새 영상에 바르게 넣거나 이 영상 트랙을 바꾼다"
+    "captions_problem": "자막 28개가 약 7초 앞서 있던 것(옛 captions.mjs가 vfull.cut을 모름) — 2026-12-22 15:00 KST 27개 언어 바른 파일로 바꿈(재생기로 영어 9곳 확인). 한국어는 API 할당량(17:00 풀림) 뒤에 넣는다",
+    "sound_said": "관리자 2026-12-22 「아니 소리랑 그냥 두고 자막만」 — 한국어판 소리 보정·재업로드 안 함"
    },
    {
     "key": "loop60",

@@ -325,6 +325,15 @@ if (cmd === 'whoami') {
       catch (e) { console.log(`${id}: could not remove automatic ${c.snippet.language} — ${e.message}`); }
     }
   }
+} else if (cmd === 'caption-delete') {
+  // caption-delete <videoId> <lang…> [--yes]: remove our own (non-automatic) tracks — only to put corrected files in their place, with the
+  // owner's OK. 50 + 50 units per track; the new files then go in through Studio (studio-caption.js, no quota) or caption-file, so 28
+  // corrected tracks cost ~1,900 units instead of 12,600 with caption-file --replace (2026-12-22 「love」 세로).
+  const yes = rest.includes('--yes'), [id, ...langs] = rest.filter(a => a !== '--yes'); if (!id || !langs.length) { console.log('usage: caption-delete <videoId> <lang…> [--yes]'); process.exit(1); }
+  const have = ((await api(`captions?part=snippet&videoId=${id}`)).items || []).filter(c => c.snippet.trackKind !== 'asr'), T = l => l === 'tl' ? ['tl', 'fil'] : [l];
+  for (const l of langs) { const c = have.find(x => T(l).includes(x.snippet.language)); if (!c) { console.log(`${id}: no ${l} track`); continue; }
+    if (!yes) { console.log(`${id}: would remove ${l}`); continue; }
+    await api(`captions?id=${c.id}`, { method: 'DELETE' }); console.log(`${id}: removed ${l}`); }
 } else if (cmd === 'privacy') {
   // privacy public|private|unlisted <videoId…>: change a video's visibility now (keeps the rest of its status; clears a schedule).
   // Making a video public is an owner decision — run only after the owner's OK. 50 units each (+1 to read)

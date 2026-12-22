@@ -2709,7 +2709,7 @@
     "ori": "v",
     "file": "love-song-en-vfull-1440.mp4",
     "channel": "global",
-    "status": "private",
+    "status": "public",
     "ai": true,
     "category": "10",
     "lang": "en",
@@ -2752,16 +2752,19 @@
      "ids": [
       "1naeDLPiZuY"
      ]
-    }
+    },
+    "public_at": "2026-12-22 15:27 KST (스튜디오 — API 할당량 소진 중)",
+    "public_said": "관리자 「공개해」(비공개 링크를 드린 뒤)",
+    "related": "못 함 — 국제 채널 일회성 인증(휴대전화) 필요, 관리자 몫"
    },
    {
     "key": "sung-en-h",
     "id": "2iVVVy5NqkA",
     "ori": "h",
     "file": "love-song-en-1440.mp4",
-    "thumbnail": "EN-A-poster (A/B 짝 EN-P-h는 공개 때)",
+    "thumbnail": "EN-A-poster (A/B 테스트는 국제 채널 스튜디오에 버튼이 안 보여 안 함)",
     "channel": "global",
-    "status": "private",
+    "status": "public",
     "ai": true,
     "category": "10",
     "lang": "en",
@@ -2804,7 +2807,27 @@
      "ids": [
       "2iVVVy5NqkA"
      ]
-    }
+    },
+    "public_at": "2026-12-22 15:27 KST (스튜디오 — API 할당량 소진 중)",
+    "public_said": "관리자 「공개해」(비공개 링크를 드린 뒤)",
+    "end_screen": {
+     "at": "2026-12-22 KST",
+     "items": [
+      "14분 MFH3Hj4V6KA",
+      "노래 재생목록 PLV6FjidKe2IU",
+      "구독"
+     ],
+     "how": "3:36–끝, 아래 줄 — 마지막 가사(3:35)가 사라지고 끝 카드가 뜬 뒤에 시작(가사 줄을 덮지 않게)"
+    },
+    "cards": [
+     {
+      "at": "3:01",
+      "to": "MFH3Hj4V6KA",
+      "msg": "The whole Bible in 14 minutes",
+      "teaser": "See the whole Bible story",
+      "why": "마지막 후렴"
+     }
+    ]
    }
   ]
  }

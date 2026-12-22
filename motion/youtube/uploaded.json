@@ -2559,10 +2559,7 @@
      "zh-Hans",
      "zh-Hant"
     ],
-    "captions_checked": "2026-12-21 23:14 KST",
-    "auto_tracks": [
-     "ko"
-    ],
+    "captions_checked": "2026-12-22 17:14 KST",
     "asr_off": {
      "at": "2026-12-21",
      "ids": [
@@ -2576,8 +2573,8 @@
     "pinned_comment": "2026-12-22 KST (comments.json vfull — 14분 · 판끼리 링크, check pinned/text true)",
     "related_id": "wrEYqvOU1O8",
     "related": "hub",
-    "captions_problem": "자막 28개가 약 7초 앞서 있던 것(옛 captions.mjs가 vfull.cut을 모름) — 2026-12-22 15:00 KST 27개 언어 바른 파일로 바꿈(재생기로 영어 9곳 확인). 한국어는 API 할당량(17:00 풀림) 뒤에 넣는다",
-    "sound_said": "관리자 2026-12-22 「아니 소리랑 그냥 두고 자막만」 — 한국어판 소리 보정·재업로드 안 함"
+    "sound_said": "관리자 2026-12-22 「아니 소리랑 그냥 두고 자막만」 — 한국어판 소리 보정·재업로드 안 함",
+    "captions_fixed": "2026-12-22 KST: 자막 28개가 약 7초 앞서 있던 것(옛 captions.mjs가 vfull.cut을 모름)을 모두 바른 파일로 바꿈 — 27개 언어 15:00(스튜디오), 한국어 17:14(API, 「네가 어찌하여」)"
    },
    {
     "key": "loop60",

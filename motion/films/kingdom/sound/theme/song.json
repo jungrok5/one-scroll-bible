@@ -237,7 +237,8 @@
   "p_year_note": "℗ 연도 = 녹음이 처음 공개된 해(유튜브 2026-12). 발매일(2027)이 아니다 — 영어판도 2026-12 공개라 같음",
   "tunecore": {
    "state": "2026-12-22 23시: 새 계정 초안 둘(1234672186 · 1234672218) 지움(관리자 「응 다시 넣어줘」). 새 이름으로 넣으려 했더니 초안을 지워도 계정에 「원스크롤바이블」이 남아(가수 칸 자동 입력) 같은 「Add new main artist? … plan upgrade at checkout」 → 취소, 아무것도 저장 안 함",
-   "next": "튠코어에 물어 이름을 바꾼 뒤(메일은 관리자 OK 뒤) tunecore-fill.js로 네 발매를 넣는다: 그만하고 01-29 · 빈손 02-12 · Have You Had 02-26 · Are Your Hands 03-12"
+   "next": "튠코어에 물어 이름을 바꾼 뒤(메일은 관리자 OK 뒤) tunecore-fill.js로 네 발매를 넣는다: 그만하고 01-29 · 빈손 02-12 · Have You Had 02-26 · Are Your Hands 03-12",
+   "asked": "2026-12-22 관리자 「응 보내」 → 티켓 7152706에 답장(메일 1a29e13db319e7c7): ① 새 계정 가수명 원스크롤바이블 → One Scroll Bible(요금제 올림 없이) ② 제출 전에 두 채널 Content ID 화이트리스트. 답 기다림"
   },
   "social": {
    "youtube_music": true,

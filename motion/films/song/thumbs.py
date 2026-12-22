@@ -150,6 +150,23 @@ def make_h_hook(c, badge=None):
         stext(im, x0 + 29, 42, b, fb2, (255, 255, 255), 2, 4)
     return im
 
+# 포스터 글: 가운데 명조 제목(두 줄까지) + 가는 선·별 + 작은 부제 — make_poster와 음원 표지(make_sq serif)가 같이 쓴다
+def poster_text(im, c):
+    PW, PH = im.size
+    im = im.convert('RGBA'); F = os.path.join(FONTS, 'BinsonSerif-600.ttf')
+    rows = c.get('title', SONG['title']).split('\n'); size = int(PW * c.get('title_size', .075)); W0 = lambda s, f: ImageDraw.Draw(im).textlength(s, font=f)   # 제목은 \n으로 두 줄까지(음원 표지 영어)
+    while max(W0(r, ImageFont.truetype(F, size)) for r in rows) > PW * c.get('title_w', .66): size -= 2
+    ft = ImageFont.truetype(F, size); ty = int(PH * c.get('title_y', .4)); lh = int(size * 1.22)
+    for i, r in enumerate(rows): stext(im, int((PW - W0(r, ft)) / 2), ty - size // 2 + i * lh, r, ft, CREAM, 0, max(14, PW // 90))   # 번짐도 크기에 맞게(음원 표지 3000)
+    ty += (len(rows) - 1) * lh + int(size * c.get('drop', 0))   # drop: 라틴 글자의 아래 꼬리(y·g)가 선에 닿지 않게
+    ly = ty + int(size * .95); half = PW * c.get('line_w', .2); gap = size * .22; st = size * .13
+    dl = ImageDraw.Draw(im)
+    for sgn in (-1, 1): dl.line([(PW / 2 + sgn * gap, ly), (PW / 2 + sgn * (gap + half), ly)], fill=CREAM + (170,), width=max(1, PW // 900))
+    dl.polygon([(PW / 2, ly - st), (PW / 2 + st * .28, ly - st * .28), (PW / 2 + st, ly), (PW / 2 + st * .28, ly + st * .28), (PW / 2, ly + st), (PW / 2 - st * .28, ly + st * .28), (PW / 2 - st, ly), (PW / 2 - st * .28, ly - st * .28)], fill=CREAM + (235,))
+    if c.get('sub'):
+        fs = ImageFont.truetype(F, int(size * c.get('sub_size', .42))); sw = ImageDraw.Draw(im).textlength(c['sub'], font=fs)
+        stext(im, int((PW - sw) / 2), ly + int(size * .42), c['sub'], fs, CREAM, 0, max(8, PW // 160), 235)
+    return im
 # 포스터 결(style "poster", 관리자 2026-12-21 아내 시안 「이런 형태로 해줘봐」 — 「love」): 넓은 밤 장면(달·로뎀나무·불 켜진 마을·걷는 사람) 위
 # 하늘 가운데 명조 제목(가사 글꼴 BinsonSerif), 가는 선 + 가운데 반짝이 별, 아래 작은 부제. 사람은 작게, 하늘을 넓게.
 # 가로 렌더 무대(1920×1080 안 x 240–1680, 땅 선 ground)를 폭에 맞춰 놓고, 모자라는 위쪽 하늘은 무대 맨 윗줄 색에서 위로 어두워지는 그라데이션 + 종이 결로,
@@ -181,19 +198,7 @@ def make_poster(c):
     else: im.paste(band, (0, top))
     g = Image.effect_noise((PW, PH), 10).convert('RGB'); im = Image.blend(im, Image.composite(im, g, Image.new('L', (PW, PH), 238)), .5)
     if c.get('bare'): return im.convert('RGBA')   # 배경만(hook 글을 얹을 때)
-    im = im.convert('RGBA'); F = os.path.join(FONTS, 'BinsonSerif-600.ttf')
-    rows = c.get('title', SONG['title']).split('\n'); size = int(PW * c.get('title_size', .075)); W0 = lambda s, f: ImageDraw.Draw(im).textlength(s, font=f)   # 제목은 \n으로 두 줄까지(음원 표지 영어)
-    while max(W0(r, ImageFont.truetype(F, size)) for r in rows) > PW * c.get('title_w', .66): size -= 2
-    ft = ImageFont.truetype(F, size); ty = int(PH * c.get('title_y', .4)); lh = int(size * 1.22)
-    for i, r in enumerate(rows): stext(im, int((PW - W0(r, ft)) / 2), ty - size // 2 + i * lh, r, ft, CREAM, 0, max(14, PW // 90))   # 번짐도 크기에 맞게(음원 표지 3000)
-    ty += (len(rows) - 1) * lh + int(size * c.get('drop', 0))   # drop: 라틴 글자의 아래 꼬리(y·g)가 선에 닿지 않게
-    ly = ty + int(size * .95); half = PW * c.get('line_w', .2); gap = size * .22; st = size * .13
-    dl = ImageDraw.Draw(im)
-    for sgn in (-1, 1): dl.line([(PW / 2 + sgn * gap, ly), (PW / 2 + sgn * (gap + half), ly)], fill=CREAM + (170,), width=max(1, PW // 900))
-    dl.polygon([(PW / 2, ly - st), (PW / 2 + st * .28, ly - st * .28), (PW / 2 + st, ly), (PW / 2 + st * .28, ly + st * .28), (PW / 2, ly + st), (PW / 2 - st * .28, ly + st * .28), (PW / 2 - st, ly), (PW / 2 - st * .28, ly - st * .28)], fill=CREAM + (235,))
-    if c.get('sub'):
-        fs = ImageFont.truetype(F, int(size * c.get('sub_size', .42))); sw = ImageDraw.Draw(im).textlength(c['sub'], font=fs)
-        stext(im, int((PW - sw) / 2), ly + int(size * .42), c['sub'], fs, CREAM, 0, max(8, PW // 160), 235)
+    im = poster_text(im, c)
     if c.get('badge'):
         b = c['badge']; fb2 = sfont(int(PW * .03), 'Bold'); bw2, _ = tracked(b, fb2, 2); m = int(PW * .027)
         # 빨간 띠 + 흰 글 — hook 1시간 띠와 같게(A/B 두 장이 띠는 같고 글만 다르게; 관리자 2026-12-21 「1시간 반복 듣기로 해 줘 빨간색」)
@@ -220,6 +225,13 @@ def make_v(c):
     return im
 
 def make_sq(c):   # 음원 표지(정사각 3000 — 튠코어·스포티파이). 글은 곡 제목과 가수명만(가게 규칙: 주소·SNS·가격 글 금지, 글은 등록 정보와 똑같이) — release.mjs
+    if c.get('serif'):   # 그림자 극장 표지와 같은 결(관리자 2026-12-22 「빈손도 이번에 만든 것처럼 세련되게」): 가로 렌더를 넓게(wide px) 쓰고 하늘(0–sky px)을 늘려 정사각으로, 글은 poster_text
+        w, sky = c.get('wide', 1300), c.get('sky', 340); src = Image.open(grab(c, 'h')).convert('RGB'); x0 = int(min(max(c.get('cx', 960) - w / 2, 0), src.width - w)); s = 3000 / w
+        src = src.crop((x0, 0, x0 + w, src.height)); low = src.crop((0, sky, w, src.height)).resize((3000, int((src.height - sky) * s)), Image.LANCZOS)
+        im = Image.new('RGB', (3000, 3000)); im.paste(src.crop((0, 0, w, sky)).resize((3000, 3000 - low.height), Image.BICUBIC), (0, 0)); im.paste(low, (0, 3000 - low.height))
+        im = ImageEnhance.Brightness(im).enhance(c.get('bright', 1.0)).convert('RGBA'); shade = Image.new('RGBA', im.size); d = ImageDraw.Draw(shade)
+        for y in range(3000): d.line([(0, y), (3000, y)], fill=(10, 6, 24, int(150 * c.get('shade', 1.0) * max(0, 1 - y / 1500) ** .9)))
+        im.alpha_composite(shade); return poster_text(im, c)
     Q = 3000; im = Image.open(grab(c, c.get('ori', 'h'))).convert('RGB'); z = c.get('zoom', 1.0)
     s = int(min(im.size) / z); f = c.get('focus', .5)
     x0 = int(min(max(f * im.width - s / 2, 0), im.width - s)) if im.width > im.height else (im.width - s) // 2

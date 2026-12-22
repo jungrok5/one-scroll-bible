@@ -330,6 +330,50 @@
    "big": "빈손인가요",
    "artist": "원스크롤바이블",
    "for": "음원 표지 시안(안 고름) — 바닷가 아침"
+  },
+  {
+   "name": "SQ-serif",
+   "src": "r01-7.jpg",
+   "frame": [
+    "r01",
+    71
+   ],
+   "serif": true,
+   "wide": 1300,
+   "cx": 1010,
+   "sky": 340,
+   "bright": 1.06,
+   "sub": "원스크롤바이블",
+   "line_w": 0.17,
+   "title": "오늘도 빈손인가요",
+   "title_w": 0.78,
+   "title_size": 0.1,
+   "title_y": 0.17,
+   "sub_size": 0.46,
+   "for": "관리자 2026-12-22 「이왕 할꺼 빈손도 이번에만든것처럼 세련되게」(앨범커버) — 고른 배 장면(SQ-dusk) 그대로, 글은 「그만하고 싶은가요」 표지와 같은 명조·선·별",
+   "drop": 0.08
+  },
+  {
+   "name": "SQ-en-serif",
+   "src": "r01-7.jpg",
+   "frame": [
+    "r01",
+    71
+   ],
+   "serif": true,
+   "wide": 1300,
+   "cx": 1010,
+   "sky": 340,
+   "bright": 1.06,
+   "sub": "원스크롤바이블",
+   "line_w": 0.17,
+   "title": "Are Your Hands\nStill Empty Today?",
+   "title_w": 0.82,
+   "title_size": 0.105,
+   "title_y": 0.12,
+   "drop": 0.2,
+   "sub_size": 0.42,
+   "for": "관리자 2026-12-22 「이왕 할꺼 빈손도 이번에만든것처럼 세련되게」(앨범커버) — 고른 배 장면(SQ-dusk) 그대로, 글은 「그만하고 싶은가요」 표지와 같은 명조·선·별 · 영어 제목"
   }
  ]
 }

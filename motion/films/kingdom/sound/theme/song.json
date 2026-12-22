@@ -156,11 +156,11 @@
   "content_id": true,
   "said": "관리자 2026-12-17: 「우리가 먼저 등록하자 튠코어?」 → 「응 튠코어로 하고 Content ID는 꺼. 원스크롤바이블로 해야지 가수명은」",
   "why": "남이 먼저 자기 곡으로 올리기 전에 날짜 찍힌 공식 발매 기록을 남긴다. Content ID는 끈다 — 켜면 교회 예배·커버 영상에 클레임이 걸려 「부르기·틀기·커버 자유」와 부딪힌다",
-  "cover": "SQ-dusk",
-  "date": null,
+  "cover": "SQ-serif",
+  "date": "2027-01-29",
   "songwriter": null,
-  "status": "taken_down",
-  "cover_said": "관리자 2026-12-17: 「기타 버전의 배에 있는 장면」",
+  "status": "draft",
+  "cover_said": "관리자 2026-12-17 「기타 버전의 배에 있는 장면」 → 2026-12-22 「이왕 할꺼 빈손도 이번에만든것처럼 세련되게 (앨범커버이미지)」 — 같은 장면, 글만 명조·선·별",
   "tracks": [
    {
     "label": ""
@@ -211,8 +211,8 @@
      "file": "versions/en/lyrics-en.md",
      "from": "## 가사안 C"
     },
-    "cover": "SQ-en-dusk",
-    "date": null,
+    "cover": "SQ-en-serif",
+    "date": "2027-02-12",
     "date_note": "영어 영상(국제 채널)을 공개한 뒤의 금요일. 한국어 발매와 따로",
     "tunecore": {
      "release_id": "1234655434",
@@ -229,16 +229,13 @@
     "date_old": "2027-01-22"
    }
   },
-  "date_said": "관리자 2026-12-19 「응 1월 8일로 해」 → 조사(새 가수 첫 발매 둘을 같은 날 내면 가수 페이지 갈라짐) 뒤 「응 그렇게 나눠서 해」: 한국어 2027-01-08, 영어 2027-01-22 — 영어는 한국어 발매로 생긴 스포티파이·애플 가수 ID를 골라 낸다",
+  "date_said": "관리자 2026-12-22 「로그인했어 그 날짜로 넣어줘」 — 빈손 한 01-29 · 빈손 영 02-12 · 그만하고 한 02-26 · 영 03-12 (2주 간격 금요일)",
   "p_year": 2026,
   "p_year_note": "℗ 연도 = 녹음이 처음 공개된 해(유튜브 2026-12). 발매일(2027)이 아니다 — 영어판도 2026-12 공개라 같음",
   "tunecore": {
-   "release_id": "1234654862",
-   "url": "https://web.tunecore.com/releases/1234654862",
-   "state": "2026-12-19 제출됨(주문 24258175) — 검토 대기",
-   "filled": "발매: 제목·가수 원스크롤바이블(스포티파이·애플 새 프로필)·Korean·Christian/Gospel+Pop·2027-01-08·이전 발매 아니요 · 소셜: 5곳 모두(YouTube Music·Content ID/Shorts·TikTok·Facebook/Instagram·CapCut — 2026-12-19 관리자 「켜자」) · 곡: 작사·작곡 JEONGROK OH(Composer and Lyricist)·가수 역할 programming+producer·커버 아님·가사 한국어·성인 아님·틱톡 시작 0:46(1번, 첫 후렴) · 2번 판 이름 「기타 버전」 · 표지 SQ-dusk",
-   "songwriter_said": "관리자 2026-12-19 「응 그렇게 넣어」 — JEONGROK OH, Composer and Lyricist",
-   "ai_question": "양식 어디에도 AI 사용 질문이 없었다(발매·곡·소셜·장바구니) — 제출 전 확인 필요"
+   "release_id": "1234672186",
+   "url": "https://web.tunecore.com/releases/1234672186",
+   "state": "2026-12-22 새 계정(onescrollbible, Core) 초안 2/4 — 발매 정보·가게 27곳·소셜 5곳. 남은 것: 곡 2개 · 표지. 제출은 옛 발매 내림(12-26쯤) 확인 뒤 관리자 OK"
   },
   "social": {
    "youtube_music": true,
@@ -289,11 +286,22 @@
    ],
    "asked": "2026-12-22 관리자 「응 보내」 → 티켓 7152706에 답장(메일 1a29cb3e75dec78c): 제출한 1234654862가 01-08에 나가는지, 아니면 취소·Content ID 삭제·주장 해제하고 확인해 달라",
    "new_account": "관리자 2026-12-22 「원스크롤바이블로 가입해야겠다」 — 새 튠코어 계정은 채널 소유자(원스크롤바이블) 구글 이메일로, 가입·결제는 관리자가 직접, 티켓 7152706 답(옛 제출 취소 확인) 뒤에 · 2026-12-22 관리자 「결제했어 one scroll boble로」 — 가입·결제 끝났다고 함(화면 확인은 아직: 두 크롬 다 로그아웃 상태). 새 계정 메일은 원스크롤바이블 메일함으로 가서 Gmail 커넥터(개인 메일)로는 안 보인다 → 관리자가 전달(자동 전달)해 줘야 점검 가능",
-   "answer": "2026-12-22 17:24 KST 티켓 7152706 답(Rohan F.) + Takedown Confirmation 메일(17:23): 「오늘도 빈손인가요」(UPC 859760332469) 모든 가게에서 내림 처리 — Content ID와 우리 영상 주장도 함께 풀린다고 함. 3–4일 안에 끝나면 새 계정으로 다시 올려도 된다(메일에는 가게가 내리는 데 최대 1주)"
+   "answer": "2026-12-22 17:24 KST 티켓 7152706 답(Rohan F.) + Takedown Confirmation 메일(17:23): 「오늘도 빈손인가요」(UPC 859760332469) 모든 가게에서 내림 처리 — Content ID와 우리 영상 주장도 함께 풀린다고 함. 3–4일 안에 끝나면 새 계정으로 다시 올려도 된다(메일에는 가게가 내리는 데 최대 1주)",
+   "resolved": "2026-12-22 새 계정 Core 확인. 채널 화이트리스트(youtube_preferences) ①칸은 발매가 없는 계정에서는 LOADING에서 멈춤(옛 계정과 같음)"
   },
   "upc_old": "859760332469",
   "date_old": "2027-01-08",
-  "date_note": "2027-01-08 발매는 취소됨(계정 문제). 새 날짜는 새 계정 제출 때"
+  "date_note": "2027-01-08 발매는 취소됨(계정 문제). 새 날짜는 새 계정 제출 때",
+  "date_said_old": "관리자 2026-12-19 「응 1월 8일로 해」 → 조사(새 가수 첫 발매 둘을 같은 날 내면 가수 페이지 갈라짐) 뒤 「응 그렇게 나눠서 해」: 한국어 2027-01-08, 영어 2027-01-22 — 영어는 한국어 발매로 생긴 스포티파이·애플 가수 ID를 골라 낸다",
+  "tunecore_old": {
+   "release_id": "1234654862",
+   "url": "https://web.tunecore.com/releases/1234654862",
+   "state": "2026-12-19 제출됨(주문 24258175) — 검토 대기",
+   "filled": "발매: 제목·가수 원스크롤바이블(스포티파이·애플 새 프로필)·Korean·Christian/Gospel+Pop·2027-01-08·이전 발매 아니요 · 소셜: 5곳 모두(YouTube Music·Content ID/Shorts·TikTok·Facebook/Instagram·CapCut — 2026-12-19 관리자 「켜자」) · 곡: 작사·작곡 JEONGROK OH(Composer and Lyricist)·가수 역할 programming+producer·커버 아님·가사 한국어·성인 아님·틱톡 시작 0:46(1번, 첫 후렴) · 2번 판 이름 「기타 버전」 · 표지 SQ-dusk",
+   "songwriter_said": "관리자 2026-12-19 「응 그렇게 넣어」 — JEONGROK OH, Composer and Lyricist",
+   "ai_question": "양식 어디에도 AI 사용 질문이 없었다(발매·곡·소셜·장바구니) — 제출 전 확인 필요"
+  },
+  "cover_old": "SQ-dusk"
  },
  "playlist_name": {
   "ko": "노래 모아 보기",

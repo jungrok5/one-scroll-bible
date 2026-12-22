@@ -235,7 +235,8 @@
   "tunecore": {
    "release_id": "1234672186",
    "url": "https://web.tunecore.com/releases/1234672186",
-   "state": "2026-12-22 새 계정(onescrollbible, Core) 초안 2/4 — 발매 정보·가게 27곳·소셜 5곳. 남은 것: 곡 2개 · 표지. 제출은 옛 발매 내림(12-26쯤) 확인 뒤 관리자 OK"
+   "state": "2026-12-22 새 계정 초안 4/4 「Ready to Submit」 — 제출 안 함(옛 발매 내림 확인 · 관리자 OK 뒤)",
+   "filled": "제목·가수 원스크롤바이블(새 프로필)·Korean·Christian/Gospel+Pop·2027-01-29·가게 27·소셜 5 · 곡1 3:24(틱톡 0:46) / 곡2 판 「기타 버전」 3:14 · 작사·작곡은 옛 발매와 같음 · 표지 SQ-serif"
   },
   "social": {
    "youtube_music": true,

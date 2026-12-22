@@ -16,7 +16,7 @@ const C = song(process.argv[2]), S = C.S, R0 = S.release,
   R = AS ? { ...R0, tracks: undefined, cover: undefined, date: undefined, status: undefined, title: undefined, ...(R0?.also?.[AS] || {}) } : R0, T = J(C.path('theme-song.json')) || {}, SH = J(C.path('score/sheet.json')) || {};
 if (!R) { console.error('song.json release 없음 — tasks/release.md'); process.exit(1); }
 if (AS && !R0?.also?.[AS]) { console.error(`song.json release.also.${AS} 없음 — tasks/sung.md 7`); process.exit(1); }
-const slug = (S.page?.slug || C.key) + (AS ? '-' + AS : ''), DIR = join(OUT, 'release', slug); mkdirSync(DIR, { recursive: true });
+const slug = (R0?.slug || S.page?.slug || C.key) + (AS ? '-' + AS : ''), DIR = join(OUT, 'release', slug); mkdirSync(DIR, { recursive: true });
 const problems = [];
 
 // 음원 WAV — 원곡은 motion/out/<film>/<곡>/song.wav, 다른 판은 version.json audio(저장소 기준 경로, git 밖 WAV).
@@ -78,6 +78,7 @@ const md = `# ${title} — ${R.distributor} 등록 정보 (release.mjs가 만듦
 | 표지 | ${R.cover ? `${slug}-cover.jpg` : '(고르기)'} — 3000×3000 |
 | 작사·작곡 | ${R.songwriter || '(관리자가 정해 직접 입력)'} |
 | ℗ / © | ${year} ${R.artist} |
+| 틱톡 시작 | ${R.tiktok_start || '(첫 후렴 시각)'} |
 | ISRC·UPC | 비워 두면 유통사가 무료로 붙여 준다 |
 | AI 사용 | 예 — 곡·노래는 Suno v6(Pro, 상업 이용 플랜)로 생성, 가사는 사람이 주제를 정하고 다듬음 |
 | **YouTube Content ID / Shorts** | ${R.content_id ? '**켬** — 쇼츠 음악 목록에 들어감. 우리 채널은 화이트리스트(youtube_preferences)' : '**끔**'} |

@@ -182,17 +182,18 @@ def make_poster(c):
     g = Image.effect_noise((PW, PH), 10).convert('RGB'); im = Image.blend(im, Image.composite(im, g, Image.new('L', (PW, PH), 238)), .5)
     if c.get('bare'): return im.convert('RGBA')   # 배경만(hook 글을 얹을 때)
     im = im.convert('RGBA'); F = os.path.join(FONTS, 'BinsonSerif-600.ttf')
-    title = c.get('title', SONG['title']); size = int(PW * c.get('title_size', .075))
-    while ImageDraw.Draw(im).textlength(title, font=ImageFont.truetype(F, size)) > PW * c.get('title_w', .66): size -= 2
-    ft = ImageFont.truetype(F, size); tw = ImageDraw.Draw(im).textlength(title, font=ft); ty = int(PH * c.get('title_y', .4))
-    stext(im, int((PW - tw) / 2), ty - size // 2, title, ft, CREAM, 0, 14)
+    rows = c.get('title', SONG['title']).split('\n'); size = int(PW * c.get('title_size', .075)); W0 = lambda s, f: ImageDraw.Draw(im).textlength(s, font=f)   # 제목은 \n으로 두 줄까지(음원 표지 영어)
+    while max(W0(r, ImageFont.truetype(F, size)) for r in rows) > PW * c.get('title_w', .66): size -= 2
+    ft = ImageFont.truetype(F, size); ty = int(PH * c.get('title_y', .4)); lh = int(size * 1.22)
+    for i, r in enumerate(rows): stext(im, int((PW - W0(r, ft)) / 2), ty - size // 2 + i * lh, r, ft, CREAM, 0, max(14, PW // 90))   # 번짐도 크기에 맞게(음원 표지 3000)
+    ty += (len(rows) - 1) * lh + int(size * c.get('drop', 0))   # drop: 라틴 글자의 아래 꼬리(y·g)가 선에 닿지 않게
     ly = ty + int(size * .95); half = PW * c.get('line_w', .2); gap = size * .22; st = size * .13
     dl = ImageDraw.Draw(im)
     for sgn in (-1, 1): dl.line([(PW / 2 + sgn * gap, ly), (PW / 2 + sgn * (gap + half), ly)], fill=CREAM + (170,), width=max(1, PW // 900))
     dl.polygon([(PW / 2, ly - st), (PW / 2 + st * .28, ly - st * .28), (PW / 2 + st, ly), (PW / 2 + st * .28, ly + st * .28), (PW / 2, ly + st), (PW / 2 - st * .28, ly + st * .28), (PW / 2 - st, ly), (PW / 2 - st * .28, ly - st * .28)], fill=CREAM + (235,))
     if c.get('sub'):
-        fs = ImageFont.truetype(F, int(size * .42)); sw = ImageDraw.Draw(im).textlength(c['sub'], font=fs)
-        stext(im, int((PW - sw) / 2), ly + int(size * .42), c['sub'], fs, CREAM, 0, 8, 235)
+        fs = ImageFont.truetype(F, int(size * c.get('sub_size', .42))); sw = ImageDraw.Draw(im).textlength(c['sub'], font=fs)
+        stext(im, int((PW - sw) / 2), ly + int(size * .42), c['sub'], fs, CREAM, 0, max(8, PW // 160), 235)
     if c.get('badge'):
         b = c['badge']; fb2 = sfont(int(PW * .03), 'Bold'); bw2, _ = tracked(b, fb2, 2); m = int(PW * .027)
         # 빨간 띠 + 흰 글 — hook 1시간 띠와 같게(A/B 두 장이 띠는 같고 글만 다르게; 관리자 2026-12-21 「1시간 반복 듣기로 해 줘 빨간색」)

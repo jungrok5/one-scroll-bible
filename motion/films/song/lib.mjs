@@ -78,7 +78,7 @@ export function vfullPlan(E, LY, max = 179.5) {
   return { a: +(lo - pre).toFixed(2), b: +(hi + post).toFixed(2), cut, gone, lines };
 }
 // 가사 덩이 — theme-song.json sections로 나누고(악기만인 구간은 뺌), 앞뒤 같은 이름(1절+프리)은 한 덩이. page.mjs·release.mjs가 같이 쓴다
-export const sectionLabel = n => /^verse(\d)/.test(n) ? `${n.match(/\d/)[0]}절` : /^pre(\d)/.test(n) ? `${n.match(/\d/)[0]}절` : n === 'final_chorus' ? '마지막 후렴' : /^chorus/.test(n) ? '후렴' : n === 'bridge' ? '브리지' : null;
+export const sectionLabel = n => /^verse(\d)/.test(n) ? `${n.match(/\d/)[0]}절` : /^pre(\d)/.test(n) ? `${n.match(/\d/)[0]}절` : n === 'final_chorus' ? '마지막 후렴' : /^chorus/.test(n) ? '후렴' : n === 'bridge' ? '브리지' : n === 'outro' ? '끝' : null;   // outro는 부르는 줄이 있을 때만 덩이가 된다(「love」 끝 줄이 발매 가사에서 빠졌다, 2026-12-22)
 export function lyricBlocks(C, T) {
   const blocks = [], at = l => l.s ?? l.a + 0.4;   // a = 한 박 먼저 뜨는 화면 시각, s = 실제로 부르기 시작
   for (const s of T?.sections || []) {

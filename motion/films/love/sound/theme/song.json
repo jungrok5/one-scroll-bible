@@ -145,5 +145,49 @@
    "ar fa hi bn ta ne": "motion/reviews/song-love-ar-fa-hi-bn-ta-ne.md — HIGH 0, MED 4 (fa·hi·ta·ne 곡명) 고침",
    "tl sw km mn my": "motion/reviews/song-love-tl-sw-km-mn-my.md — HIGH 0, MED 1 (tl L05 marahang) 고침"
   }
+ },
+ "release": {
+  "_about": "음원 유통 — motion/films/song/release.mjs가 올릴 묶음을 만든다(tasks/release.md)",
+  "slug": "elijah",
+  "distributor": "TuneCore",
+  "artist": "원스크롤바이블",
+  "content_id": true,
+  "said": "관리자 2026-12-22 「새 노래들 발매는 어떻게할까」 → 자료 미리 만들기 「아 그러자 원스크롤바이블로 가입해야겠다」(새 계정 이메일)",
+  "cover": "SQ-poster",
+  "date": null,
+  "date_plan": "「빈손」 한·영 다음, 2주 간격 금요일. 튠코어 계정 문제(kingdom release.blocked)와 채널 화이트리스트가 풀린 뒤에 정한다 — 세로 두 편(viV9-SGk5-4 · 1naeDLPiZuY)이 3분이라 화이트리스트 없이 내면 차단될 수 있다",
+  "songwriter": null,
+  "songwriter_note": "「빈손」과 같은 이름·역할(kingdom release.tunecore.songwriter_said) — 입력은 튠코어에서",
+  "status": "prepared",
+  "p_year": 2026,
+  "tracks": [
+   {
+    "label": ""
+   }
+  ],
+  "audio_note": "motion/out/love/theme/song.wav = 유튜브 마스터에 「보정 약하게」(260 Hz -1.5 · 1.7 kHz +3 · 3.4 kHz +3 dB, -14 LUFS). 유튜브 영상은 보정 전 그대로(관리자 「소리는 그냥 두고」). 2:45 자리는 후렴 2 목소리로 메운 판 — 반려되면 튠코어 AI 기준(tasks/release.md) 확인",
+  "tiktok_start": "0:41",
+  "also": {
+   "en": {
+    "_about": "영어로 부르는 판의 따로 낸 발매 — release.mjs --as=en",
+    "title": "Have You Had Enough Today?",
+    "language": "영어",
+    "tracks": [
+     {
+      "version": "en",
+      "label": "",
+      "audio": "motion/films/love/sound/theme/audio/sung-en-3-master.wav"
+     }
+    ],
+    "lyrics": {
+     "file": "versions/en/lyrics-en.md",
+     "from": "## 가사안 C"
+    },
+    "cover": "SQ-en-poster",
+    "date": null,
+    "tiktok_start": "0:42",
+    "status": "prepared"
+   }
+  }
  }
 }

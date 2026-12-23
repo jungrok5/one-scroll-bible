@@ -25,7 +25,7 @@ let ns = args.filter(a => /^\d+$/.test(a)).map(Number);
 if (args.includes('today')) { const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), hit = Object.entries(ko.dates || {}).find(([, d]) => d === today);
   if (hit) ns.push(+hit[0]);
   else if (!Object.keys(ko.dates || {}).length) ns.push(Math.floor((Date.now() + 9 * 3600e3) / 864e5) - Math.floor(Date.parse(ko.first_day + 'T00:00:00Z') / 864e5) + 1);
-  else { console.log(`${today}: no Korean Short goes public today (Lord's Day or series over)`); process.exit(0); } }
+  else { console.log(`${today}: no Short of the 21-part series today (series over 2026-11-16, or the Lord's Day) — other films' Shorts are not this tool's`); process.exit(0); } }
 if (!ns.length) { console.log('usage: ko-next-comment.mjs <n…>|today [--dry]'); process.exit(1); }
 
 const e = process.env;

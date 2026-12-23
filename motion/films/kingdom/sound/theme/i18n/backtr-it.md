@@ -47,3 +47,11 @@
 | lyrics_head | [Testo — traduzione italiana] | [가사 — 이탈리아어 번역] |  |
 | short_from | Da «Mani vuote», la canzone del film «Il regno di Dio». | 「하나님의 나라」의 노래 「빈손」에서. |  |
 | ai_note | La canzone è stata realizzata con l'IA. | 노래는 AI로 만들었습니다. |  |
+
+## 2026-12-17 guitar / title_full
+
+| key | text | 한국어 역번역 |
+|---|---|---|
+| guitar | Versione chitarra | 기타 버전 |
+| guitar_intro | Ecco «Anche oggi hai le mani vuote?», cantata di nuovo con una sola chitarra e una voce. | 기타 한 대와 목소리로 다시 부른 「오늘도 빈손인가요」입니다. |
+| title_full | Anche oggi hai le mani vuote? — Versione completa \| Canzone del film «Il regno di Dio» (OST) | 오늘도 빈손인가요 — 전체 버전 \| 영화 「하나님 나라」의 노래(OST) (92자) |

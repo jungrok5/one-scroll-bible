@@ -6,10 +6,10 @@ async function chapter(book, chap) {
   const k = book + chap; if (cache[k]) return cache[k];
   const r = await fetch(`https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book=${book}&chap=${chap}`, { headers: { 'User-Agent': 'Mozilla/5.0' } });
   let t = new TextDecoder('utf-8').decode(await r.arrayBuffer());
-  t = t.replace(/<div[^>]*class=D2[\s\S]*?<\/div>/g, '').replace(/<font[^>]*class=smallTitle[\s\S]*?<\/font>/g, '');
+  t = t.replace(/<div[^>]*class=D2[\s\S]*?<\/div>/g, '').replace(/<font[^>]*class=["']?smallTitle["']?[^>]*>[\s\S]*?<\/font>/g, '');
   const body = t.replace(/<span class="number">\s*(\d+)(&nbsp;)*\s*<\/span>/g, '\n@@$1@@').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
   const v = {}; for (const m of body.matchAll(/@@(\d+)@@([^@]*)/g)) v[m[1]] = m[2].split('성경 단어 검색')[0].replace(/[0-9ㄱ-ㅎ]+\)/g, '').replace(/\s+/g, ' ').trim();
-  // the last verse of a section can carry the next section's heading (e.g. "… 떠나가시니라 창으로 옆구리를 찌르다") — check by eye
+  // section headings come as <font class="smallTitle"> (quoted or not) — stripped above; they used to stick to the section's last verse (deu.31.8 「… 일곱 해마다 율법을 낭독하여 주라」)
   return (cache[k] = v);
 }
 for (const ref of process.argv.slice(2)) {

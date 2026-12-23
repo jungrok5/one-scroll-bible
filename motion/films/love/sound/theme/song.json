@@ -1,0 +1,206 @@
+{
+ "_about": "주제곡 한 곡의 정보 — motion/films/song/ 공정이 읽는다 (node motion/films/song/song.mjs status love)",
+ "title": "그만하고 싶은가요",
+ "film_title": "끝까지 놓지 않으신 사랑",
+ "clip": "3988fb3d-bfff-461e-bb6e-2bc2f6c826bd",
+ "audio": "motion/films/love/sound/theme/audio/love-master.mp3",
+ "duration": 209.96,
+ "work": "love-song",
+ "loop_minutes": 60,
+ "approvals": {
+  "brief": {
+   "said": "관리자: 응 1번으로 가사 써줘 (훅 「아직 날 놓지 않으셨나요」)",
+   "at": "2026-12-18 15:27 KST"
+  },
+  "sketch": {
+   "said": "관리자: 응 만들어줘 (v17 「그만하고 싶은가요」 — 9I 인디팝 커버 + 같은 풍 새 곡, 약 20크레딧)",
+   "at": "2026-12-20 20:26 KST",
+   "prev": [
+    {
+     "said": "관리자: 응 만들어줘. 장르는 저거말고도 어울릴만한거 네가 골라줘봐 (제안 약 50크레딧 + 고른 장르 2개 → 7번 호출 · 14곡 · 약 70크레딧)",
+     "at": "2026-12-18 17:29 KST"
+    }
+   ]
+  },
+  "title": {
+   "said": "관리자: 그럼 제목은 그만하고 싶은가요로 가자 썸네일이나 설명란 첫줄에 대답을 함께 두면 좋겠네",
+   "at": "2026-12-20 KST"
+  },
+  "master": {
+   "said": "관리자: 응 받아줘 (H-1 공식 다운로드, 이번 달 남은 16곡 중 1곡)",
+   "at": "2026-12-20 21:28 KST"
+  },
+  "upload": {
+   "said": "관리자: 「다른건 좋은데 1시간반복듣기가 연결 부분이 튀네」 → 이음매 v4 클립 「좋아 이대로가자 응 지워」 (2026-12-21)",
+   "at": "2026-12-21 23:54 KST"
+  },
+  "publish": {
+   "said": "관리자: 「지금해줘」 (2026-12-22 화 0시 KST — 주일 아님, 세 편 보고 1시간은 v4 클립 「좋아 이대로가자」)",
+   "at": "2026-12-22 00:00 KST"
+  },
+  "sung": {
+   "said": "관리자: 공개해",
+   "at": "2026-12-22 16:10 KST"
+  }
+ },
+ "authorship": {
+  "lyrics": "관리자가 주제와 마음을 직접 말함(2026-12-18 「계속 죄짓고 하나님 은혜 까먹고 놓치고 해도 끊임없는 하나님의 사랑 … 어릴 때 하나님이 나를 키우셨고 지키셨고 사랑하는 아들 딸 하시고」) — 노래를 먼저, 영상은 그 뒤(뮤직비디오 = 영상 장면). 가사: AI 초안 → 관리자가 고름·다듬음; 초안 lyrics-v*.md 보관",
+  "music": "Suno v6.1 Pro (CRAFT 6-2)"
+ },
+ "title_plan": {
+  "why": "질문 훅 = 후렴 첫 줄, 곡에서 3번(CRAFT 9). 「나 혼자가 아니었네요」는 답이라 제목으로 쓰면 결말을 먼저 말함.",
+  "answer_with_title": "「그만하고 싶은 날」을 삶을 그만두고 싶다로 읽을 수도 있어(엘리야 19:4) 대답을 함께 둔다 — 썸네일 글 또는 설명란 첫 줄. 썸네일 글은 제목을 되풀이하지 않으므로(CRAFT 9 #244) 썸네일 = 대답이 맞다. 예: 「나 혼자가 아니었네요」 · 「로뎀나무 아래, 당신을 깨우는 손」",
+  "shorts": "마지막 후렴 쇼츠 제목 후보 「나 혼자가 아니었네요」(제안 — 쇼츠 때 확정)"
+ },
+ "audio_original": "motion/films/love/sound/theme/audio/love-song.mp3",
+ "standalone": {
+  "said": "관리자 2026-12-21 (본편 만들까? → 「응 그렇게 바꿔줘」): 본편 없음 — 이 뮤비가 곧 영상(12-18 「뮤비를 영상으로 한 첫 번째 형태」). 노래·뮤비는 엘리야(왕상 19), 처음 본편 주제(호세아→탕자)는 다음 주제 후보로 남김",
+  "todo": "sheet.mjs는 됨(2026-12-21: bible_ref·read_today·full_from — 「주제곡」 대신 「엘리야 이야기 · 열왕기상 19장」). 남은 것: page.mjs(노래 페이지)가 film_title을 쓰는지 페이지 만들 때 확인"
+ },
+ "youtube_vfull": {
+  "said": "관리자 2026-12-21 「응 세로 전곡만 올리자」 — 조각 쇼츠 없이, 세로 전곡(vfull, A안 1절 후렴+간주 뺀 179.5 s) 하나를 유튜브 쇼츠·인스타 릴스·스레드에",
+  "thumb": "V-A"
+ },
+ "youtube_thumbs": {
+  "_said": "관리자 2026-12-21 「A랑 같이 테스트하자」 → 「배경은 같고 문구만 바꾸는 AB 테스트」 — 둘 다 포스터 시안 배경(P-h), 글만 다름: 포스터 명조 가운데(P-h) vs A안 글 그대로(A-poster). 첫 이름 = 기본(테스트 끝나면 이긴 쪽). 1시간도 같은 짝. 세로 전곡 표지 = P-v(쇼츠는 A/B 없음) → 세로 표지 V-A(관리자 2026-12-21 「V-A로 하자」 — 유튜브 쇼츠·인스타·스레드 같은 그림)",
+  "single": [
+   "P-h",
+   "A-poster"
+  ],
+  "loop60": [
+   "P-h-1h",
+   "L-poster-1h"
+  ],
+  "vfull": "V-A"
+ },
+ "bible_ref": "1KI.19.1-18",
+ "hashtags": [
+  "#그만하고싶은가요",
+  "#엘리야",
+  "#로뎀나무",
+  "#찬양",
+  "#CCM",
+  "#위로",
+  "#성경"
+ ],
+ "tags": [
+  "그만하고 싶은가요",
+  "그만하고 싶은 날",
+  "엘리야",
+  "로뎀나무",
+  "열왕기상 19장",
+  "세미한 소리",
+  "위로 찬양",
+  "CCM",
+  "찬양",
+  "찬양 가사",
+  "성경",
+  "성경이야기",
+  "한눈에 보는 성경 이야기"
+ ],
+ "playlist": "PLDmQG6JQXMdo",
+ "_playlist": "「노래 모아 보기」(「빈손」과 같은 재생목록) — 공개 때 이 곡 영상들을 넣는다(yt-api.mjs playlist-add)",
+ "translate_notes": {
+  "lines": "L08 「그만하고 싶은가요」 (the song title, asked 3×) and L09 ask the listener directly and tenderly — a gentle question, never a command or a judgment; do NOT make it sound like suicide (\"end it all\") nor like quitting a job — it is weariness: wanting to stop, to give up. L25 「나 혼자가 아니었네요」 is the answer to L09. Echo lines quote 1 Kings 19 in that Bible's words: L04 (19:4 \"It is enough\"), L06 (19:5 \"Arise and eat\"), L07 (19:6 the baked cake and jar of water), L14 (19:8 forty days and forty nights), L15 (19:9 the cave), L16 (19:10 \"I, even I only, am left\"), L18–L19 (19:11–12 wind, earthquake, fire, then the low whisper / still small voice — take that Bible's phrase exactly), L20 (19:9/13 God's question \"What are you doing here\" — without the name Elijah, as in the Korean). L21–L24: Jesus on the cross (Matt 27:45–46 darkness, forsaken) — 「정말 혼자 남으신 분」 = the One truly left alone/forsaken, so that I would never be alone. 「그분」 = God/He (capitalised where that language does). Sentences run across L05→L06, L10→L11, L12→L13, L14→L17, L18→L20, L21→L24, L26→L28. 로뎀나무 = that Bible's word for the broom tree (juniper in some).",
+  "terms": "God / the LORD / angel / broom tree / cave / low whisper (still small voice) / cross",
+  "theology": "God's tender care for a burnt-out servant who asked to die (1 Kgs 19:4–8: touch, food, rest before any rebuke); God's presence not in wind/earthquake/fire but in the low whisper; the cross — Jesus truly forsaken so that we are never left alone (Matt 27:46, Heb 13:5); no hint that despair is sin to be scolded, no glamorising of wanting to die",
+  "_said": "2026-12-21 — 번역 지시문에서 곡별 요점을 뺀 자리(briefs/translate.md·review.md가 읽는다)"
+ },
+ "captions": {
+  "ok": [
+   "en",
+   "es",
+   "pt-BR",
+   "de",
+   "fr",
+   "it",
+   "pl",
+   "ru",
+   "tr",
+   "zh-Hans",
+   "zh-Hant",
+   "ja",
+   "ar",
+   "fa",
+   "hi",
+   "bn",
+   "ta",
+   "id",
+   "vi",
+   "th",
+   "tl",
+   "sw",
+   "uz",
+   "ne",
+   "km",
+   "mn",
+   "my"
+  ],
+  "_said": "원어민 검수 5묶음(motion/reviews/song-love-*.md) HIGH 0 · MED 11건(ja·th·uz·fa·hi·ta·ne 곡명, pt-BR 설명 첫 줄, tl L05) 모두 고침 2026-12-21",
+  "blocked": {},
+  "reviews": {
+   "es pt-BR fr it de": "motion/reviews/song-love-es-pt-fr-it-de.md — HIGH 0, MED 1 (pt-BR 설명 첫 줄) 고침, LOW 중 fr read_head·de L12 반영",
+   "pl ru tr uz id": "motion/reviews/song-love-pl-ru-tr-uz-id.md — HIGH 0, MED 1 (uz 곡명 → Charchab, toʻxtagingiz keladimi?) 고침",
+   "zh-Hans zh-Hant ja vi th": "motion/reviews/song-love-zh-ja-vi-th.md — HIGH 0, MED 2 (ja·th 곡명) 고침",
+   "ar fa hi bn ta ne": "motion/reviews/song-love-ar-fa-hi-bn-ta-ne.md — HIGH 0, MED 4 (fa·hi·ta·ne 곡명) 고침",
+   "tl sw km mn my": "motion/reviews/song-love-tl-sw-km-mn-my.md — HIGH 0, MED 1 (tl L05 marahang) 고침"
+  }
+ },
+ "release": {
+  "_about": "음원 유통 — motion/films/song/release.mjs가 올릴 묶음을 만든다(tasks/release.md)",
+  "slug": "elijah",
+  "distributor": "TuneCore",
+  "artist": "One Scroll Bible",
+  "content_id": true,
+  "said": "관리자 2026-12-22 「새 노래들 발매는 어떻게할까」 → 자료 미리 만들기 「아 그러자 원스크롤바이블로 가입해야겠다」(새 계정 이메일)",
+  "cover": "SQ-poster",
+  "date": "2027-01-29",
+  "date_plan": "「빈손」 한·영 다음, 2주 간격 금요일. 튠코어 계정 문제(kingdom release.blocked)와 채널 화이트리스트가 풀린 뒤에 정한다 — 세로 두 편(viV9-SGk5-4 · 1naeDLPiZuY)이 3분이라 화이트리스트 없이 내면 차단될 수 있다",
+  "songwriter": null,
+  "songwriter_note": "「빈손」과 같은 이름·역할(kingdom release.tunecore.songwriter_said) — 입력은 튠코어에서",
+  "status": "prepared",
+  "p_year": 2026,
+  "tracks": [
+   {
+    "label": "",
+    "audio": "motion/out/love/theme/love-master.wav",
+    "album_eq": "",
+    "album_eq_note": "v1(1.7·3.3 kHz +7씩, 겹쳐서 최대 +11 dB)은 목소리가 변형돼 버림 — 관리자 2026-12-23. v2 = A 볼륨만(EQ 없음) / B 2400:3:0.5, _album-v2 → 관리자 2026-12-23 「A로하자」",
+    "album_tail": 2.5,
+    "album_tail_note": "관리자 2026-12-23 「마지막 초에 쌱? 하는 소리가 맨끝에남」 — Suno 원본 마지막 0.1초의 고음 잡음을 지우고 앞 2.5초를 서서히 줄임"
+   }
+  ],
+  "audio_note": "앨범용은 유튜브 마스터(love-master.wav)에서 바로 만든다(album_eq, album_master.py). motion/out/love/theme/song.wav = 12-22 「보정 약하게」 판, 이제 안 쓴다. 유튜브 영상은 보정 전 그대로. 2:45 자리는 후렴 2 목소리로 메운 판",
+  "tiktok_start": "0:41",
+  "also": {
+   "en": {
+    "_about": "영어로 부르는 판의 따로 낸 발매 — release.mjs --as=en",
+    "title": "Have You Had Enough Today?",
+    "language": "영어",
+    "tracks": [
+     {
+      "version": "en",
+      "label": "",
+      "audio": "motion/films/love/sound/theme/audio/sung-en-3-master.wav",
+      "album_eq": "110:-1.5:0.7,2300:1.5:0.6"
+     }
+    ],
+    "lyrics": {
+     "file": "versions/en/lyrics-en.md",
+     "from": "## 가사안 C"
+    },
+    "cover": "SQ-en-poster",
+    "date": "2027-02-26",
+    "tiktok_start": "0:42",
+    "status": "prepared"
+   }
+  },
+  "date_said": "관리자 2026-12-22 「한글 러브 먼저 그 다음 빈손한글 그리고 영어순서로 하자」 — 그만하고 01-29 · 빈손 02-12 · Have You Had 02-26 · Are Your Hands 03-12 (정한 날짜 넷을 새 순서로)",
+  "artist_said": "관리자 2026-12-22 「가수명 바꿔도됨? 영어로 원 스크롤 바이블」 → One Scroll Bible (전에는 원스크롤바이블 — 나간 발매가 없어 가수 페이지 영향 없음)",
+  "master": {
+   "lufs": -12,
+   "tp": -2,
+   "said": "관리자 2026-12-23 「빈손듣다가 라브들으면 진짜 목소리 너무 작아 … 앨범은 크기 일반적인 너래들이랑 비슷하게 맞춰야할듯」 — 여섯 곡 같은 기준. 2026-12-23 튠코어 초안 넷의 음원을 앨범판으로 바꿈(파일 이름 …album-v1 / 그만하고 한국어만 elijah-album-v2A = 볼륨만, 관리자 「A로하자」). 제출 안 함. 여섯 곡을 관리자가 듣고 「음색은 괜찮고 1,3번 마지막초에 쌱? … 빈손 기타버전들이 소리가 좀더 큰느낌」 → 세 곡 고쳐 「들어보니 괜찮네 1,3,6번 새 파일로 바꿔줘」 → 같은 날 초안 교체: 1234673469 = elijah-album-v3 · 1234673488 2번 곡 = binson-guitar-album-v2 · 1234673520 2번 곡 = binson-en-guitar-album-v2(나머지 세 곡은 album-v1 그대로). 다시 열어 확인, 4/4 Ready, 제출 안 함"
+  }
+ }
+}

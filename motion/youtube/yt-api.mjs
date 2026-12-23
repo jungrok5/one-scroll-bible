@@ -7,8 +7,11 @@
 //   node motion/youtube/yt-api.mjs status [<lang…>]           → public / scheduled / private + views per language (film, Shorts)
 //   node motion/youtube/yt-api.mjs stats [<lang…>] [--from D] [--each]  → YouTube Analytics per language: views, minutes, avg % viewed (--each: per video)
 //   node motion/youtube/yt-api.mjs playlist-add <playlistId> <videoId…> → append (playlist ids in uploaded.json "playlists")
+//   node motion/youtube/yt-api.mjs playlist-remove <playlistId> <videoId…> → take out of the playlist (videos untouched)
+//   node motion/youtube/yt-api.mjs category <categoryId> <videoId…> → change only the category (10 Music)
 //   node motion/youtube/yt-api.mjs playlist-new <public|unlisted|private> <title> [description] → create one, prints its id
 //   node motion/youtube/yt-api.mjs playlist-privacy <public|unlisted|private> <playlistId>  (owner's OK first)
+//   node motion/youtube/yt-api.mjs playlist-rename <playlistId> <title> [--dry]  (owner's OK first; description, privacy, localizations kept)
 //   node motion/youtube/yt-api.mjs privacy public|private|unlisted <id…>  (owner's OK first) · delete <id…> [--yes] (owner's OK, irreversible)
 //   node motion/youtube/yt-api.mjs upload <lang> film|<n…> [--publish-at ISO] [--dry] → videos.insert from the upload sheet
 //        (locked private until the API audit passes — motion/youtube/API-AUDIT.md)
@@ -145,6 +148,17 @@ if (cmd === 'whoami') {
   await api('playlists?part=snippet,status', { method: 'PUT', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ id: pl, snippet: { title, description, ...(defaultLanguage ? { defaultLanguage } : {}) }, status: { privacyStatus } }) });
   console.log(`${pl} ${cur.status.privacyStatus} → ${privacyStatus}`);
+} else if (cmd === 'playlist-rename') {
+  // playlist-rename <playlistId> <title> [--dry] (owner's OK first) — only the title changes; description, privacy and any
+  // localizations are sent back as they are (a PUT without them would drop them). 50 units.
+  const dry = rest.includes('--dry'), [pl, title] = rest.filter(a => !a.startsWith('--'));
+  if (!pl || !title) { console.log('usage: playlist-rename <playlistId> <title> [--dry]'); process.exit(1); }
+  const cur = (await api(`playlists?part=snippet,status,localizations&id=${pl}`)).items?.[0]; if (!cur) { console.log(`${pl}: not found`); process.exit(1); }
+  const { description, defaultLanguage } = cur.snippet, loc = cur.localizations;
+  if (loc && defaultLanguage && loc[defaultLanguage]) loc[defaultLanguage] = { ...loc[defaultLanguage], title };   // the default language's entry mirrors the snippet — it must change with it, or it keeps showing the old name
+  console.log(`${pl} "${cur.snippet.title}" → "${title}"${loc ? ` (localizations kept: ${Object.entries(loc).map(([k, v]) => k + "=" + JSON.stringify(v.title)).join(" ")}; defaultLanguage ${defaultLanguage || "-"})` : ''}${dry ? ' [dry]' : ''}`);
+  if (!dry) await api(`playlists?part=snippet,status${loc ? ',localizations' : ''}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id: pl, snippet: { title, description, ...(defaultLanguage ? { defaultLanguage } : {}) }, status: { privacyStatus: cur.status.privacyStatus }, ...(loc ? { localizations: loc } : {}) }) });
 } else if (cmd === 'playlist-add') {
   // playlist-add <playlistId> <videoId…>: append videos in the given order (50 units each); skips ones already in it
   const [pl, ...ids] = rest; if (!pl || !ids.length) { console.log('usage: playlist-add <playlistId> <videoId…>'); process.exit(1); }
@@ -157,6 +171,31 @@ if (cmd === 'whoami') {
       body: JSON.stringify({ snippet: { playlistId: pl, resourceId: { kind: 'youtube#video', videoId: id } } }) });
     console.log(`${id}: added to ${pl}`);
   }
+} else if (cmd === 'category') {
+  // category <categoryId> <videoId…>: change only the category (10 = Music, 27 = Education) — title·description·tags·languages kept as they are
+  // (관리자 2026-12-17 「이미 올린 세 영상도 음악으로 바꿔 줘」 — 노래는 음악 분류여야 유튜브·구글이 노래로 알아본다)
+  const [cat, ...ids] = rest; if (!/^\d+$/.test(cat || '') || !ids.length) { console.log('usage: category <categoryId> <videoId…>'); process.exit(1); }
+  for (const id of ids) { const v = (await api(`videos?part=snippet&id=${id}`)).items?.[0]; if (!v) { console.log(`${id}: not found`); continue; }
+    const sn = v.snippet; if (sn.categoryId === cat) { console.log(`${id}: already ${cat}`); continue; }
+    const keep = ['title', 'description', 'tags', 'defaultLanguage', 'defaultAudioLanguage'].reduce((o, k) => (sn[k] !== undefined ? { ...o, [k]: sn[k] } : o), {});
+    await api('videos?part=snippet', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, snippet: { ...keep, categoryId: cat } }) });
+    console.log(`${id}: ${sn.categoryId} → ${cat}  ${sn.title.slice(0, 40)}`); }
+} else if (cmd === 'thumbnail') {
+  // thumbnail <videoId> <file.jpg>: replace only the thumbnail (50 units)
+  const [id, file] = rest; if (!id || !file) { console.log('usage: thumbnail <videoId> <file.jpg>'); process.exit(1); }
+  await api(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${id}`, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: readFileSync(file) });
+  console.log(`${id}: thumbnail ← ${file}`);
+} else if (cmd === 'playlist-remove') {
+  // playlist-remove <playlistId> <videoId…>: take videos out of a playlist (50 units each) — the videos themselves stay as they are
+  // (관리자 2026-12-17 「주제곡 모아보기의 쇼츠 잘린 3개는 숨겨 줘」 — 전곡 세로판이 생겨 조각 쇼츠는 모아 보기에서만 뺌)
+  const [pl, ...ids] = rest; if (!pl || !ids.length) { console.log('usage: playlist-remove <playlistId> <videoId…>'); process.exit(1); }
+  const items = []; let tokn = '';
+  do { const j = await api(`playlistItems?part=contentDetails&maxResults=50&playlistId=${pl}${tokn ? '&pageToken=' + tokn : ''}`);
+    items.push(...(j.items || [])); tokn = j.nextPageToken || ''; } while (tokn);
+  for (const id of ids) { const it = items.filter(x => x.contentDetails.videoId === id);
+    if (!it.length) { console.log(`${id}: not in ${pl}`); continue; }
+    for (const x of it) await api(`playlistItems?id=${x.id}`, { method: 'DELETE' });
+    console.log(`${id}: removed from ${pl}`); }
 } else if (cmd === 'upload') {
   // upload <lang> film|<n…> [--publish-at <ISO>] [--dry]: videos.insert (resumable) from the upload sheet (manifest.json):
   // title, description, tags, category Education (27), the language, made-for-kids no; private, or scheduled with
@@ -293,6 +332,15 @@ if (cmd === 'whoami') {
       catch (e) { console.log(`${id}: could not remove automatic ${c.snippet.language} — ${e.message}`); }
     }
   }
+} else if (cmd === 'caption-delete') {
+  // caption-delete <videoId> <lang…> [--yes]: remove our own (non-automatic) tracks — only to put corrected files in their place, with the
+  // owner's OK. 50 + 50 units per track; the new files then go in through Studio (studio-caption.js, no quota) or caption-file, so 28
+  // corrected tracks cost ~1,900 units instead of 12,600 with caption-file --replace (2026-12-22 「love」 세로).
+  const yes = rest.includes('--yes'), [id, ...langs] = rest.filter(a => a !== '--yes'); if (!id || !langs.length) { console.log('usage: caption-delete <videoId> <lang…> [--yes]'); process.exit(1); }
+  const have = ((await api(`captions?part=snippet&videoId=${id}`)).items || []).filter(c => c.snippet.trackKind !== 'asr'), T = l => l === 'tl' ? ['tl', 'fil'] : [l];
+  for (const l of langs) { const c = have.find(x => T(l).includes(x.snippet.language)); if (!c) { console.log(`${id}: no ${l} track`); continue; }
+    if (!yes) { console.log(`${id}: would remove ${l}`); continue; }
+    await api(`captions?id=${c.id}`, { method: 'DELETE' }); console.log(`${id}: removed ${l}`); }
 } else if (cmd === 'privacy') {
   // privacy public|private|unlisted <videoId…>: change a video's visibility now (keeps the rest of its status; clears a schedule).
   // Making a video public is an owner decision — run only after the owner's OK. 50 units each (+1 to read)

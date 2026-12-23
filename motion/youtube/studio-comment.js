@@ -27,10 +27,11 @@ const pinned = async (L, text) => {
   if (!p?.text || !/^https:\/\/one-scroll-bible\.com\/\S*#faq$/.test(p.link || '')) throw new Error('manifest has no pinned text/link — run node motion/youtube/manifest.mjs');
   return { ...p, lines: [p.text, p.link], want: p.text + '\n' + p.link };
 };
+// mine(): the international channel's author is @bibleinonescroll (2026-12-18 English theme song)
 // YouTube draws emoji as <img>, so innerText drops them — compare without emoji/whitespace
 const flat = x => (x || '').replace(/[\s\p{Extended_Pictographic}\uFE0F\u200D]/gu, '');
 const same = (a, b) => flat(a) === flat(b);
-const mine = () => [...document.querySelectorAll('ytd-comment-thread-renderer')].find(t => /one-scroll-bible/.test(t.querySelector('#author-text')?.innerText || ''));
+const mine = () => [...document.querySelectorAll('ytd-comment-thread-renderer')].find(t => /one-scroll-bible|bibleinonescroll/i.test(t.querySelector('#author-text')?.innerText || ''));
 const typeInto = (ed, p) => { ed.focus(); document.execCommand('selectAll'); p.lines.forEach((l, i) => { if (i) document.execCommand('insertLineBreak'); if (l) document.execCommand('insertText', false, l); }); ed.dispatchEvent(new Event('input', { bubbles: true })); };
 
 window.__osbCommentPrep = async (L, text) => {

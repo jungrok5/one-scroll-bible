@@ -1,0 +1,346 @@
+{
+ "_about": "썸네일 설정 — motion/films/song/thumbs.py가 읽는다. 「love」: style hook(관리자 2026-12-21 「좀 더 세련되게, 노란색 금색 글씨 말고」 → 「단순 세련만 보면 안 되고 유튜브 썸네일 공식 같은 거, 시선을 끄는」): 주인공 크게 · 따뜻한 빛 ↔ 밤 대비 · 큰 명조 2줄(흰 + 숯불 붉은 한 줄) · 가사에서 마음 건드리는 한 줄. 그림은 가로 렌더 r01(frame [렌더, 곡 초]), crop = 1920×1080 안 [x, y, w, h].",
+ "style": "hook",
+ "tag": "그만하고 싶은가요 · 엘리야 이야기",
+ "h": [
+  {
+   "name": "A-ember",
+   "src": "r01-38.jpg",
+   "frame": [
+    "r01",
+    38
+   ],
+   "crop": [
+    240,
+    190,
+    1060,
+    596
+   ],
+   "bright": 1.12,
+   "lines": [
+    "그만하고",
+    "싶은가요"
+   ],
+   "accent": 1,
+   "sub": "로뎀나무 아래 · 엘리야 이야기",
+   "maxw": 0.44,
+   "picked": "관리자 2026-12-21 A안 — 물음표 빼고(「물음표까지 있으니까 공격적」), 아래 줄 로뎀나무 엘리야 이야기"
+  },
+  {
+   "name": "D-cave",
+   "src": "r01-115.jpg",
+   "frame": [
+    "r01",
+    115
+   ],
+   "crop": [
+    240,
+    220,
+    1300,
+    731
+   ],
+   "bright": 1.05,
+   "lines": [
+    "그만하고",
+    "싶은가요"
+   ],
+   "accent": 1,
+   "sub": "로뎀나무 아래 · 엘리야 이야기",
+   "maxw": 0.42,
+   "for": "동굴 빛 속 큰 그림자 — 걸어 나오는 엘리야"
+  },
+  {
+   "name": "E-dawn",
+   "src": "r01-168.jpg",
+   "frame": [
+    "r01",
+    168
+   ],
+   "crop": [
+    240,
+    185,
+    1100,
+    619
+   ],
+   "bright": 1.08,
+   "side": "right",
+   "y": 40,
+   "lines": [
+    "그만하고",
+    "싶은가요"
+   ],
+   "accent": 1,
+   "sub": "로뎀나무 아래 · 엘리야 이야기",
+   "maxw": 0.46,
+   "for": "로뎀나무 아래 새벽 — 동트는 빛"
+  },
+  {
+   "name": "F-door",
+   "src": "r01-185.jpg",
+   "frame": [
+    "r01",
+    185
+   ],
+   "crop": [
+    680,
+    300,
+    1000,
+    563
+   ],
+   "bright": 1,
+   "y": 6,
+   "lines": [
+    "그만하고",
+    "싶은가요"
+   ],
+   "accent": 1,
+   "sub": "로뎀나무 아래 · 엘리야 이야기",
+   "maxw": 0.38,
+   "for": "집 문 앞 포옹 — 따뜻한 저녁"
+  },
+  {
+   "lines": [
+    "그만하고",
+    "싶은가요"
+   ],
+   "accent": 1,
+   "sub": "로뎀나무 아래 · 엘리야 이야기",
+   "maxw": 0.44,
+   "name": "A-poster",
+   "bg_poster": "P-h",
+   "side": "right",
+   "y": 8,
+   "_said": "관리자 2026-12-21 「배경은 같고 문구만 바꾸는 AB 테스트」 — 배경 = 포스터 시안 P-h(글 없이), 글 = A안 그대로(글꼴·크기·문구). P-h와 짝 · 글은 오른쪽(왼쪽이면 달을 가림)"
+  },
+  {
+   "lines": [
+    "Have You Had",
+    "Enough Today?"
+   ],
+   "accent": 1,
+   "sub": "The Story of Elijah",
+   "maxw": 0.5,
+   "name": "EN-A-poster",
+   "bg_poster": "P-h",
+   "side": "right",
+   "y": 8,
+   "_said": "영어로 부르는 판(국제 채널) — 한국어 표지와 같은 그림에 영어 제목(sung.md 6) · EN-P-h와 A/B 짝"
+  }
+ ],
+ "loop": {
+  "name": "L-poster-1h",
+  "from": "A-poster",
+  "badge": "1시간 반복 듣기",
+  "_said": "관리자 2026-12-21 「1시간이 아니라 1시간 반복 듣기로 해 줘 빨간색」"
+ },
+ "_said_bg": "관리자 2026-12-21 「배경 이미지는 다른 걸로 3가지 시안」 — 글은 A 그대로",
+ "poster": [
+  {
+   "name": "P-h",
+   "size": [
+    1280,
+    720
+   ],
+   "x": [
+    300,
+    1340
+   ],
+   "ground": 0.86,
+   "title_y": 0.25,
+   "src": "r01-6.jpg",
+   "frame": [
+    "r01",
+    6
+   ],
+   "sub": "엘리야 이야기",
+   "title_w": 0.56,
+   "pad": 300,
+   "strip": 130
+  },
+  {
+   "name": "P-v",
+   "size": [
+    1080,
+    1920
+   ],
+   "x": [
+    300,
+    1340
+   ],
+   "ground": 0.8,
+   "title_y": 0.4,
+   "title_w": 0.8,
+   "title_size": 0.1,
+   "line_w": 0.28,
+   "src": "r01-6.jpg",
+   "frame": [
+    "r01",
+    6
+   ],
+   "sub": "엘리야 이야기",
+   "pad": 80,
+   "strip": 80
+  },
+  {
+   "name": "P-sq",
+   "size": [
+    1080,
+    1080
+   ],
+   "x": [
+    300,
+    1340
+   ],
+   "ground": 0.86,
+   "title_y": 0.25,
+   "title_w": 0.62,
+   "line_w": 0.17,
+   "src": "r01-6.jpg",
+   "frame": [
+    "r01",
+    6
+   ],
+   "sub": "엘리야 이야기",
+   "pad": 130,
+   "strip": 130
+  },
+  {
+   "name": "P-h-1h",
+   "size": [
+    1280,
+    720
+   ],
+   "x": [
+    300,
+    1340
+   ],
+   "ground": 0.86,
+   "title_y": 0.25,
+   "badge": "1시간 반복 듣기",
+   "src": "r01-6.jpg",
+   "frame": [
+    "r01",
+    6
+   ],
+   "sub": "엘리야 이야기",
+   "title_w": 0.56,
+   "pad": 300,
+   "strip": 130
+  },
+  {
+   "name": "EN-P-h",
+   "size": [
+    1280,
+    720
+   ],
+   "x": [
+    300,
+    1340
+   ],
+   "ground": 0.86,
+   "title_y": 0.25,
+   "src": "r01-6.jpg",
+   "frame": [
+    "r01",
+    6
+   ],
+   "sub": "The Story of Elijah · 1 Kings 19",
+   "title_w": 0.7,
+   "pad": 300,
+   "strip": 130,
+   "title": "Have You Had Enough Today?",
+   "title_size": 0.066,
+   "_said": "영어로 부르는 판(국제 채널) — 한국어 표지와 같은 그림에 영어 제목(sung.md 6)"
+  },
+  {
+   "name": "SQ-poster",
+   "size": [
+    3000,
+    3000
+   ],
+   "x": [
+    300,
+    1340
+   ],
+   "ground": 0.86,
+   "title_y": 0.24,
+   "title_w": 0.74,
+   "line_w": 0.17,
+   "src": "r01-6.jpg",
+   "frame": [
+    "r01",
+    6
+   ],
+   "sub": "One Scroll Bible",
+   "pad": 130,
+   "strip": 130,
+   "sub_size": 0.5,
+   "title_size": 0.095,
+   "_said": "음원 표지(3000) — 유튜브 정사각 시안 P-sq와 같은 그림, 글은 제목과 가수명만(가게 규칙)"
+  },
+  {
+   "name": "SQ-en-poster",
+   "size": [
+    3000,
+    3000
+   ],
+   "x": [
+    300,
+    1340
+   ],
+   "ground": 0.86,
+   "title_y": 0.18,
+   "title_w": 0.8,
+   "line_w": 0.17,
+   "src": "r01-6.jpg",
+   "frame": [
+    "r01",
+    6
+   ],
+   "sub": "One Scroll Bible",
+   "pad": 130,
+   "strip": 130,
+   "sub_size": 0.42,
+   "title": "Have You Had\nEnough Today?",
+   "title_size": 0.115,
+   "_said": "음원 표지(3000) — 유튜브 정사각 시안 P-sq와 같은 그림, 글은 제목과 가수명만(가게 규칙) · 영어 제목",
+   "drop": 0.1
+  }
+ ],
+ "_said_poster": "관리자 2026-12-21 아내가 챗GPT로 만든 시안(가로·세로·정사각) 「이런 형태로 해줘봐」 — 우리 영상 6초 장면으로, 부제 「엘리아의 이야기」는 개역개정 표기 「엘리야 이야기」로",
+ "vhook": [
+  {
+   "name": "V-A",
+   "bg_poster": "P-v",
+   "side": "center",
+   "lines": [
+    "그만하고",
+    "싶은가요"
+   ],
+   "accent": 1,
+   "sub": "로뎀나무 아래 · 엘리야 이야기",
+   "size": 230,
+   "maxw": 0.82,
+   "sub_size": 54,
+   "y": 430,
+   "_said": "관리자 2026-12-21 「세로 썸네일도 만들어야지 숏츠 인스타 스레드용」 — 포스터 세로 P-v 배경 + A안 글(가운데)"
+  },
+  {
+   "name": "EN-V-A",
+   "bg_poster": "P-v",
+   "side": "center",
+   "lines": [
+    "Have You Had",
+    "Enough",
+    "Today?"
+   ],
+   "accent": 2,
+   "sub": "The Story of Elijah · 1 Kings 19",
+   "size": 190,
+   "maxw": 0.86,
+   "sub_size": 50,
+   "y": 400,
+   "_said": "영어로 부르는 판(국제 채널) — 한국어 표지와 같은 그림에 영어 제목(sung.md 6)"
+  }
+ ]
+}

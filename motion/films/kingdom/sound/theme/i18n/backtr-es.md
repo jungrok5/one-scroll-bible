@@ -47,3 +47,11 @@
 | lyrics_head | [Letra — traducción al español] | [가사 — 스페인어 번역] |  |
 | short_from | De «Manos vacías», la canción tema de «El reino de Dios». | 「하나님의 나라」 주제곡 「빈손」에서. |  |
 | ai_note | La canción fue creada con IA. | 노래는 AI로 만들었습니다. |  |
+
+## 2026-12-17 guitar / title_full
+
+| key | text | 한국어 역번역 |
+|---|---|---|
+| guitar | Versión en guitarra | 기타 버전 |
+| guitar_intro | Esta es «¿Hoy también tienes las manos vacías?», cantada de nuevo solo con una guitarra y una voz. | 기타 한 대와 목소리만으로 다시 부른 「오늘도 빈손인가요」입니다. |
+| title_full | ¿Hoy también tienes las manos vacías? — Canción completa \| «El reino de Dios» (OST) | 오늘도 빈손인가요 — 전곡 \| 「하나님 나라」(OST) (83자) |

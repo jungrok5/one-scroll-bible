@@ -1,0 +1,406 @@
+{
+ "other": "GF-2",
+ "audio": "guitar-vocal-GF-2.wav",
+ "key_shift_semitones": 0,
+ "syllables_matched": 306,
+ "syllables_total": 306,
+ "pitch_heard": 117,
+ "pitch_agree": 92,
+ "score_suspect": [
+  {
+   "pos": "7.2",
+   "syl": "물",
+   "line": 1,
+   "score": 51,
+   "orig": 50.17507964104368,
+   "other": 50.386820576352434,
+   "guess": null,
+   "d_other": -1,
+   "d_orig": -1
+  },
+  {
+   "pos": "9.2.25",
+   "syl": "셨",
+   "line": 3,
+   "score": 48,
+   "orig": 47.37507964104368,
+   "other": 47.386820576352434,
+   "guess": null,
+   "d_other": -1,
+   "d_orig": -1
+  },
+  {
+   "pos": "23.2",
+   "syl": "데",
+   "line": 13,
+   "score": 49,
+   "orig": 50.87507964104368,
+   "other": 50.98682057635243,
+   "guess": null,
+   "d_other": 2,
+   "d_orig": 2
+  }
+ ],
+ "cover_differs": [
+  {
+   "pos": "6.3",
+   "syl": "데",
+   "line": 0,
+   "score": 51,
+   "orig": 51.075079641043686,
+   "other": 43.98682057635243,
+   "guess": null,
+   "d_other": 5,
+   "d_orig": 0
+  },
+  {
+   "pos": "9.1.25",
+   "syl": "에",
+   "line": 3,
+   "score": 49,
+   "orig": 48.975079641043685,
+   "other": 49.78682057635243,
+   "guess": null,
+   "d_other": 1,
+   "d_orig": 0
+  },
+  {
+   "pos": "9.2",
+   "syl": "르",
+   "line": 3,
+   "score": 51,
+   "orig": 50.87507964104368,
+   "other": 49.08682057635244,
+   "guess": null,
+   "d_other": -2,
+   "d_orig": 0
+  },
+  {
+   "pos": "12.2",
+   "syl": "인",
+   "line": 6,
+   "score": 63,
+   "orig": 63.07507964104368,
+   "other": 43.98682057635243,
+   "guess": null,
+   "d_other": 5,
+   "d_orig": 0
+  },
+  {
+   "pos": "14.4",
+   "syl": "인",
+   "line": 7,
+   "score": 64,
+   "orig": 51.975079641043685,
+   "other": 62.98682057635243,
+   "guess": null,
+   "d_other": -1,
+   "d_orig": 0
+  },
+  {
+   "pos": "18.2.25",
+   "syl": "에",
+   "line": 9,
+   "score": 61,
+   "orig": 61.075079641043686,
+   "other": 41.98682057635243,
+   "guess": null,
+   "d_other": 5,
+   "d_orig": 0
+  },
+  {
+   "pos": "18.3.5",
+   "syl": "앉",
+   "line": 10,
+   "score": 61,
+   "orig": 61.075079641043686,
+   "other": 41.98682057635243,
+   "guess": null,
+   "d_other": 5,
+   "d_orig": 0
+  },
+  {
+   "pos": "28.2.5",
+   "syl": "죠",
+   "line": 18,
+   "score": 61,
+   "orig": 61.17507964104368,
+   "other": 41.98682057635243,
+   "guess": null,
+   "d_other": 5,
+   "d_orig": 0
+  },
+  {
+   "pos": "29.2.25",
+   "syl": "기",
+   "line": 19,
+   "score": 61,
+   "orig": 61.075079641043686,
+   "other": 41.98682057635243,
+   "guess": null,
+   "d_other": 5,
+   "d_orig": 0
+  },
+  {
+   "pos": "29.3.5",
+   "syl": "줄",
+   "line": 19,
+   "score": 61,
+   "orig": 61.075079641043686,
+   "other": 41.98682057635243,
+   "guess": null,
+   "d_other": 5,
+   "d_orig": 0
+  },
+  {
+   "pos": "30.1",
+   "syl": "고",
+   "line": 19,
+   "score": 68,
+   "orig": 67.97507964104368,
+   "other": 41.98682057635243,
+   "guess": null,
+   "d_other": -2,
+   "d_orig": 0
+  },
+  {
+   "pos": "39.3.75",
+   "syl": "가",
+   "line": 26,
+   "score": 63,
+   "orig": 63.07507964104368,
+   "other": 65.88682057635243,
+   "guess": null,
+   "d_other": 3,
+   "d_orig": 0
+  },
+  {
+   "pos": "42.3.75",
+   "syl": "르",
+   "line": 29,
+   "score": 70,
+   "orig": 69.97507964104368,
+   "other": 42.18682057635243,
+   "guess": null,
+   "d_other": -4,
+   "d_orig": 0
+  },
+  {
+   "pos": "42.4.25",
+   "syl": "셨",
+   "line": 29,
+   "score": 70,
+   "orig": 69.97507964104368,
+   "other": 42.18682057635243,
+   "guess": null,
+   "d_other": -4,
+   "d_orig": 0
+  },
+  {
+   "pos": "44.1",
+   "syl": "빈",
+   "line": 30,
+   "score": 63,
+   "orig": 63.27507964104368,
+   "other": 63.88682057635243,
+   "guess": null,
+   "d_other": 1,
+   "d_orig": 0
+  },
+  {
+   "pos": "45.4",
+   "syl": "빈",
+   "line": 31,
+   "score": 56,
+   "orig": 56.27507964104368,
+   "other": 52.08682057635244,
+   "guess": null,
+   "d_other": -4,
+   "d_orig": 0
+  }
+ ],
+ "unclear": [
+  {
+   "pos": "5.4",
+   "syl": "밤",
+   "line": 0,
+   "score": 49,
+   "orig": 49.92507964104368,
+   "other": 50.98682057635243,
+   "guess": null,
+   "d_other": 2,
+   "d_orig": 1
+  },
+  {
+   "pos": "6.4.25",
+   "syl": "은",
+   "line": 1,
+   "score": 54,
+   "orig": 53.27507964104368,
+   "other": 52.18682057635243,
+   "guess": null,
+   "d_other": -2,
+   "d_orig": -1
+  },
+  {
+   "pos": "7.3.25",
+   "syl": "나",
+   "line": 1,
+   "score": 49,
+   "orig": null,
+   "other": 51.08682057635243,
+   "guess": true,
+   "d_other": 2,
+   "d_orig": null
+  },
+  {
+   "pos": "14.3",
+   "syl": "빈",
+   "line": 7,
+   "score": 63,
+   "orig": null,
+   "other": 63.98682057635243,
+   "guess": null,
+   "d_other": 1,
+   "d_orig": null
+  },
+  {
+   "pos": "29.1.25",
+   "syl": "해",
+   "line": 19,
+   "score": 65,
+   "orig": null,
+   "other": 41.98682057635243,
+   "guess": "borrowed",
+   "d_other": 1,
+   "d_orig": null
+  },
+  {
+   "pos": "48.2.75",
+   "syl": "셨",
+   "line": 33,
+   "score": 68,
+   "orig": null,
+   "other": 53.98682057635243,
+   "guess": true,
+   "d_other": -2,
+   "d_orig": null
+  }
+ ],
+ "chords_checked": 58,
+ "chords_agree": 44,
+ "chords_differ": [
+  {
+   "bar": 3,
+   "beat": 1,
+   "score": "D#m",
+   "other": "E",
+   "other_in_key": "E",
+   "ok": false
+  },
+  {
+   "bar": 3,
+   "beat": 3,
+   "score": "F#",
+   "other": "B",
+   "other_in_key": "B",
+   "ok": false
+  },
+  {
+   "bar": 5,
+   "beat": 1,
+   "score": "C#m",
+   "other": "F#",
+   "other_in_key": "F#",
+   "ok": false
+  },
+  {
+   "bar": 14,
+   "beat": 3,
+   "score": "E",
+   "other": "C#m",
+   "other_in_key": "C#m",
+   "ok": false
+  },
+  {
+   "bar": 26,
+   "beat": 3,
+   "score": "F#",
+   "other": "G#m",
+   "other_in_key": "G#m",
+   "ok": false
+  },
+  {
+   "bar": 30,
+   "beat": 3,
+   "score": "E",
+   "other": "C#m",
+   "other_in_key": "C#m",
+   "ok": false
+  },
+  {
+   "bar": 37,
+   "beat": 1,
+   "score": "B",
+   "other": "E",
+   "other_in_key": "E",
+   "ok": false
+  },
+  {
+   "bar": 38,
+   "beat": 1,
+   "score": "F#",
+   "other": "B",
+   "other_in_key": "B",
+   "ok": false
+  },
+  {
+   "bar": 39,
+   "beat": 1,
+   "score": "G#m",
+   "other": "D#m",
+   "other_in_key": "D#m",
+   "ok": false
+  },
+  {
+   "bar": 40,
+   "beat": 1,
+   "score": "E",
+   "other": "C#m",
+   "other_in_key": "C#m",
+   "ok": false
+  },
+  {
+   "bar": 44,
+   "beat": 3,
+   "score": "E",
+   "other": "G#m",
+   "other_in_key": "G#m",
+   "ok": false
+  },
+  {
+   "bar": 45,
+   "beat": 1,
+   "score": "G#m",
+   "other": "B",
+   "other_in_key": "B",
+   "ok": false
+  },
+  {
+   "bar": 53,
+   "beat": 3,
+   "score": "E",
+   "other": "B",
+   "other_in_key": "B",
+   "ok": false
+  },
+  {
+   "bar": 57,
+   "beat": 1,
+   "score": "B",
+   "other": "G#",
+   "other_in_key": "G#",
+   "ok": false
+  }
+ ]
+}

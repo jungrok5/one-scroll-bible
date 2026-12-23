@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>그만하고 싶은가요 MV · S4 — 2절 후렴 (109.5–136.8)</title>
+</head>
+<body>
+<script src="lib.js"></script>
+<script src="kit-shadowstage.js"></script>
+<script src="frame.js"></script>
+<script src="cast.js"></script>
+<script src="s3-props.js"></script>
+<script>
+/* S4 — chorus 2, song 109.5–136.8 s (L08–L13 again). No words in the picture. All beats in SONG seconds.
+   Continues S3's last frame exactly (the cave set in s3-props.js, camera Z 1.42, he sits facing the small light).
+   L08 「그만하고 싶은가요」 109.5–113.0   he gets up (sit → crouch → stand), facing the light.
+   L09 「나 혼자라 느끼나요」 113.0–116.3   he bows his head low before the light (reverence — 19:13's face-covering mantle was
+                                           tried twice and dropped, owner #8/#12: in silhouette a cloth over the head reads as a
+                                           swollen head / a helmet, and hands at the face as choking), then walks slowly, head
+                                           bowed, to the mouth.
+   L10 「로뎀나무 아래」 116.3–118.7       he stops at the mouth in the light. On the wall behind him, in the light, his shadow;
+                                           beside it the shadow of the broom shrub comes up, a memory.
+   L11 「날 깨우는 손이 있었죠」 118.7–123.6 the visitor's shadow (S2's waking touch) comes to his shadow from the front and holds it, pats his back three times,
+                                           his bowed head on its shoulder; lets go; shrub and visitor fade (owner #13/#14/#17). (The real him is untouched: only the light remembers.)
+   L12 「다 말하지 않아도」 123.6–127.0    the release: his hands open a little at his sides; his head comes up level,
+                                           shoulders ease. Gentle, not a triumph.
+   L13 「그분은 다 아셨죠」 127.0–136.8    the light widens around him; the camera eases back to the whole dark mountain with a
+                                           small figure standing in the light at its mouth; the lamp dims to a near-black
+                                           gate by 136.8 (S5 starts from black). */
+const { clamp, lerp, ss, eo, eio, rng, mix, rgb, hex } = Pilot;
+const K = ShadowStage, C = K.C;
+const T0 = 109.5, DUR = 27.3;
+const FW = Frame.FW, FH = Frame.FH;
+const BT = { rise1: [110.0, 110.8], rise2: [110.8, 111.8], wrap: [112.3, 113.9], step: [114.2, 114.6], walk: [114.6, 118.0], stop: [118.0, 118.45],
+  mem: [116.6, 118.4, 122.6, 124.4],
+  vis: { in: [118.9, 120.0], reach: [119.5, 120.8], pat: [121.0, 3, .62], lift: [123.0, 123.9], out: [123.6, 124.5] }, release: [124.2, 126.3], back: [127.6, 134.4], dim: [133.4, 136.8] };
+const XSTOP = 505;
+let MAN, S, G, STRIDE, XW, DIST, ENDW;
+
+function man(s) {
+  const XM = Cave.XM, FEET = Cave.FEET, br = .015 * Math.sin(2 * Math.PI * s / 3.6);
+  const SEAT = MAN.seated(XM, FEET, .3 + br, -.12), CR = MAN.crouch(XM, FEET), ST = { ...Cave.STAND, hands: [null, null], tilt: 0 };
+  let F, bw = eio((s - BT.wrap[0]) / (BT.wrap[1] - BT.wrap[0]));   // the bow before the light (f = −1: − tilt bows)
+  const BOW = -.2 - .22 * bw;
+  if (s < BT.rise1[0]) return SEAT;
+  if (s < BT.rise1[1]) { const C2 = { ...CR, sit: true }; F = K.mix(SEAT, C2, eio((s - BT.rise1[0]) / (BT.rise1[1] - BT.rise1[0]))); F.sit = true; F.hands = SEAT.hands; return F; }
+  if (s < BT.rise2[1]) { F = K.mix(CR, ST, eio((s - BT.rise2[0]) / (BT.rise2[1] - BT.rise2[0]))); F.sit = false; return F; }
+  // standing; then the walk (a first half-step from the stand into the walk's both-feet-down phase), then the close-step
+  if (s < BT.step[0]) F = { ...ST, tilt: lerp(0, BOW, ss(0, .3, bw) + .7 * bw) };
+  else if (s < BT.step[1]) {
+    const k = eio((s - BT.step[0]) / (BT.step[1] - BT.step[0])), W0 = Object.assign(K.walk(XW, G, S, -1, .5, STRIDE, { lift: 8, lean: .13 }), MAN.DRESS);
+    F = K.mix(ST, W0, k); F.feet = F.feet.slice(); F.feet[1] = [F.feet[1][0], G - 9 * S * Math.sin(Math.PI * k)]; F.tilt = BOW;
+  } else if (s < BT.walk[1]) {
+    const w = K.walkAlong(s, BT.walk[0], BT.walk[1], XW, XSTOP, STRIDE, .35);
+    F = Object.assign(K.walk(w.x, G, S, -1, .5 + w.ph, STRIDE, { lift: 8, lean: .13 }), MAN.DRESS); F.tilt = BOW; F.bob = Math.sin(4 * Math.PI * (.5 + w.ph));
+  } else { F = Object.assign(K.closeStep(ENDW, (s - BT.stop[0]) / (BT.stop[1] - BT.stop[0])), MAN.DRESS); F.ang = -.05; F.tilt = BOW; }
+  // the release: head comes up level, shoulders ease back a little
+  const rl = eio((s - BT.release[0]) / (BT.release[1] - BT.release[0]));
+  F.tilt = lerp(F.tilt, .06 + .02 * Math.sin(s * .9), rl); F.ang = lerp(F.ang, .0, rl);
+  if (s > BT.stop[1]) F.ang += .008 * Math.sin(2 * Math.PI * s / 4);   // breathing
+  // hands: hanging (the walk's own swing while walking), opening a little at the release
+  const hang = [0, 1].map(i => { const sh = K.shoulder(F, i); return [sh[0] - F.f * 4 * S, sh[1] + 70 * S]; });
+  const open = [0, 1].map(i => K.armTo({ ...F, hands: [null, null] }, i, .32 + .06 * i, 70).hands[i]);
+  F.hands = [0, 1].map(i => { const h = F.hands && F.hands[i] ? F.hands[i] : hang[i]; return rl > 0 ? [lerp(h[0], open[i][0], rl), lerp(h[1], open[i][1], rl)] : h; });
+  F.hold = MAN.bag(F);
+  return F;
+}
+
+// L11: the visitor of S2 — only as a shadow on the wall — comes to his shadow from the front (from the light's side) and
+// holds it: chest to chest, both arms round his back (the hands just past his back, so the hold reads in silhouette), the
+// hooded head bowed over his shoulder; his bowed head rests on the visitor's shoulder (owner #13 a whole person, not a lone
+// arm; #14 an embrace, not a hand on the shoulder; #17 from the front — a back-hug read as a couple's, and merged into one
+// shape). The same embrace as at the door in S6: the memory here, the real thing there.
+const VX = 36;   // the visitor's hip, in front of his (s units); taller, head held over his so the two heads never merge
+function visitor(s, M) {
+  const a = ss(BT.vis.in[0], BT.vis.in[1], s) * (1 - ss(BT.vis.out[0], BT.vis.out[1], s)); if (a <= 0) return null;
+  const k = hugK(s);
+  const V = Object.assign(K.stand(M.hip[0] - VX * S, G, S * 1.12, 1, { lean: .02 + .05 * k }), { head: 'hood', dress: 'coat', tilt: .04 + .14 * k, flex: true });
+  const p = pat(s), fr = K.frame(M).P, tg = [fr(-15, 40), fr(-17 - 13 * p, 48 + 4 * p)];   // the hands, just past his back; the near one pats (owner #19)
+  for (const i of [1, 0]) { const sh = K.shoulder(V, i), q = tg[i];
+    const th1 = Math.atan2(V.f * (q[0] - sh[0]), q[1] - sh[1]), r1 = Math.hypot(q[0] - sh[0], q[1] - sh[1]) / V.s;
+    K.armTo(V, i, lerp(0, th1, k), lerp(70, r1, k)); }   // the arms swing round on the arc about the shoulder
+  return { F: V, a };
+}
+// 토닥토닥 (owner #19): the near hand lifts off his upper back and comes down, three times — slow up, quick down, a rest
+const pat = s => { const [t0, n, T] = BT.vis.pat, u = (s - t0) / T; if (u < 0 || u >= n) return 0; const f = u % 1;
+  return f < .55 ? eio(f / .55) : f < .75 ? 1 - ((f - .55) / .2) ** 2 : 0; };
+const hugK = s => eio((s - BT.vis.reach[0]) / (BT.vis.reach[1] - BT.vis.reach[0])) * (1 - eio((s - BT.vis.lift[0]) / (BT.vis.lift[1] - BT.vis.lift[0])));
+
+function picture(ctx, t, s) {
+  const Z = 1.42 - .42 * eio((s - BT.back[0]) / (BT.back[1] - BT.back[0]));
+  const F = man(s), mem = ss(BT.mem[0], BT.mem[1], s) * (1 - ss(BT.mem[2], BT.mem[3], s));
+  ctx.save(); Cave.portrait(ctx); Cave.cam(ctx, Z);
+  Cave.back(ctx, s, { man: F, mem, vis: visitor(s, F) });
+  MAN.draw(ctx, F, { rim: Cave.rim(s) });
+  Cave.front(ctx, s);
+  ctx.restore();
+  K.post(ctx);
+  const dark = .94 * eio((s - BT.dim[0]) / (BT.dim[1] - BT.dim[0]));
+  if (dark > 0) { ctx.fillStyle = `rgba(0,0,0,${dark})`; ctx.fillRect(0, 0, FW, FH); }
+}
+
+function init() {
+  Cave.init(); MAN = Cave.MAN; S = Cave.S; G = Cave.G;
+  // the walk to the mouth starts in its both-feet-down phase .5 with the back (right) foot where it stands: XW = back foot − .2·stride
+  const back = Math.max(Cave.FEET[0][0], Cave.FEET[1][0]); STRIDE = 84 * S;
+  for (let i = 0; i < 4; i++) { XW = back - .2 * STRIDE; DIST = XW - XSTOP; STRIDE = K.stopStride(DIST, 84 * S); }
+  XW = back - .2 * STRIDE; DIST = XW - XSTOP;
+  ENDW = K.walk(XSTOP, G, S, -1, .5 + DIST / STRIDE, STRIDE, { lift: 8, lean: .13 });
+  window.__dbg = { XW, DIST, STRIDE, XT: Cave.XT, XM: Cave.XM, FEET: Cave.FEET };
+}
+
+Frame.run({ T0, dur: DUR, init, picture,
+  lit: t => { const s = T0 + t, e = Cave.env(s); return (.25 + .2 * e.light * Math.min(1.4, e.R)) * (1 - .9 * eio((s - BT.dim[0]) / (BT.dim[1] - BT.dim[0]))); } });
+</script>
+</body>
+</html>

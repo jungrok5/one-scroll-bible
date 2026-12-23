@@ -9,6 +9,7 @@ import { readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { join, resolve, basename } from 'node:path';
+import { songRef } from './lib.mjs';
 
 const ROOT = resolve(import.meta.dirname, '../../..');
 export const hashOf = t => createHash('sha1').update(t.replace(/\r\n/g, '\n')).digest('hex').slice(0, 12);
@@ -39,7 +40,8 @@ export function parseDrafts(text, file = '') {
 const kindOf = t => /pre/i.test(t) ? 'pre' : /chorus/i.test(t) ? 'chorus' : /verse/i.test(t) ? 'verse' : /bridge/i.test(t) ? 'bridge' : /intro|outro/i.test(t) ? 'edge' : 'other';
 const syl = l => (l.match(HANGUL) || []).length;
 const lastSyl = l => { const m = l.replace(/["“”'‘’「」,.!?…\s)]+$/g, '').match(/[가-힣]$/); return m ? m[0] : '?'; };
-const isQ = l => /\?|(까요|나요|가요|는지|을까|ㄹ까|느냐|니까요)["”」]?$/.test(l.trim());
+// 반말 물음(「-니」「-냐」「-까」)도 — 하나님이 부르는 노래 「내가 널 잊을 줄 알았니」(love v4, 2026-12-18)가 0으로 나왔다
+const isQ = l => /\?|(까요|나요|가요|는지|을까|ㄹ까|느냐|니까요|니|냐|까)["”」]?$/.test(l.trim());
 const quotes = l => [...l.matchAll(/["“]([^"”]+)["”]/g)].map(m => m[1]);
 const med = a => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : 0; };
 
@@ -54,7 +56,9 @@ export function stats(d) {
   const q = d.sections.flatMap(s => s.lines.flatMap(l => quotes(l).map(t => ({ t, where: s.tag }))));
   return { lines: sung.length, map: d.sections.map(s => `${abbr(s)} ${s.lines.length}`).join(' · '), choruses: ch.length, same, hook, hookN,
     endTop, chEnds: [...chEnds], syl: { min: Math.min(...sy), med: med(sy), max: Math.max(...sy), in811, of: sy.length },
-    questions: sung.filter(isQ).length, quotes: q, long: sung.filter((l, i) => sy[i] > 13), short: sung.filter((l, i) => sy[i] < 6) };
+    questions: sung.filter(isQ).length, quotes: q,
+    // 외울 말 — 아내 2026-12-18 「가사가 너무 긴데 반복이 적은가? 빈손은 많이 반복됐던 것 같은데」: 서로 다른 줄과 그 음절, 부른 줄 중 되풀이
+    uniq: (() => { const u = [...new Set(sung)]; return { lines: u.length, syl: u.map(syl).reduce((x, y) => x + y, 0), rep: Math.round((sung.length - u.length) / sung.length * 100) }; })(), long: sung.filter((l, i) => sy[i] > 13), short: sung.filter((l, i) => sy[i] < 6) };
 }
 const abbr = s => ({ verse: 'V', pre: 'P', chorus: /final/i.test(s.tag) ? 'C끝' : 'C', bridge: 'B', edge: s.tag.split(/\s/)[0].slice(0, 5) }[s.kind] || s.tag.slice(0, 6));
 
@@ -83,11 +87,12 @@ export function checkQuotes(text) {
 if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) {
   const [film, ...args] = process.argv.slice(2), wantQ = args.includes('--quotes'), names = args.filter(a => !a.startsWith('--'));
   if (!film) { console.log(readFileSync(import.meta.filename, 'utf8').split('\n').filter(l => l.startsWith('//')).join('\n')); process.exit(1); }
-  const dir = join(ROOT, 'motion/films', film, 'sound/theme');
+  const dir = songRef(film).dir; // <film> 또는 <film>:<곡> (lib.mjs songRef)
   const files = names.length ? names : (existsSync(dir) ? readdirSync(dir).filter(f => /^lyrics-.*\.md$/.test(f)).sort() : []);
   if (!files.length) { console.error(`${dir}에 lyrics-*.md 없음`); process.exit(1); }
   console.log('기준 — 「꿈꾸던 어른이 되었나요?」 24줄 · 같은 후렴 2번 · 줄 끝 모두 -요 | 「빈손」(두 분이 고름) 36줄 · 같은 후렴 2번+바뀐 끝 · 끝소리 섞임 · 8–11음절');
-  console.log('방향(막지 않음): 24–40줄 · 같은 후렴 2번 이상 · 후렴 첫 줄 = 질문 훅, 곡에서 3번 이상 · 후렴 끝소리 열린 소리 · 8–11음절 · 인용 1–2줄(브리지)\n');
+  console.log('방향(막지 않음): 24–40줄 · 같은 후렴 2번 이상 · 후렴 첫 줄 = 질문 훅, 곡에서 3번 이상 · 후렴 끝소리 열린 소리 · 8–11음절 · 인용 1–2줄(브리지)');
+  console.log('재지 못하는 것: 물건(절마다 하나) · 두 줄 한 짝 · 대비 하나 · 혼잣말 · 답은 끝에만 — CRAFT 2-2 점검표로 직접 본다\n');
   for (const f of files) { const p = existsSync(f) ? f : join(dir, f), text = readFileSync(p, 'utf8');
     for (const d of parseDrafts(text, basename(p))) { const s = stats(d);
       console.log(`■ ${basename(p)} — 안 ${d.id} 「${d.title}」`);
@@ -95,6 +100,7 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename
       console.log(`  후렴 ${s.choruses}번 중 첫 후렴과 글자까지 같은 것 ${s.same}번 | 훅 「${s.hook}」 ${s.hookN}번 | 질문 줄 ${s.questions}`);
       console.log(`  줄 끝: ${s.endTop.slice(0, 5).map(([e, n]) => `-${e} ${n}`).join(' · ')} (가장 많은 끝 ${Math.round(s.endTop[0][1] / s.lines * 100)}%) | 후렴 끝소리: ${s.chEnds.map(e => '-' + e).join(' ')}`);
       console.log(`  음절: ${s.syl.min}–${s.syl.max}(가운데 ${s.syl.med}) · 8–11음절 ${s.syl.in811}/${s.syl.of}줄${s.long.length ? ` · 14음절 이상:${s.long.map(l => `「${l}」`).join(' ')}` : ''}${s.short.length ? ` · 5음절 이하: ${s.short.length}줄` : ''}`);
+      console.log(`  외울 말: 서로 다른 줄 ${s.uniq.lines} · 그 음절 ${s.uniq.syl} · 부른 줄 중 되풀이 ${s.uniq.rep}% (「빈손」 실제 녹음 27줄 · 240음절 · 25%)`);
       console.log(`  인용 ${s.quotes.length}개${s.quotes.length ? ': ' + s.quotes.map(q => `「${q.t}」(${q.where})`).join(' ') : ''}\n`); }
     if (wantQ) { const r = checkQuotes(text);
       console.log(`  개역개정 대조 — 장절 ${r.refs.length}개 받음${r.err ? ' (krv 오류: ' + r.err.trim().slice(0, 120) + ')' : ''}`);

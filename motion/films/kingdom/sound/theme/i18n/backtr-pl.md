@@ -52,3 +52,11 @@
 | lyrics_head | [Tekst — tłumaczenie polskie] | [가사 — 폴란드어 번역] | |
 | short_from | Fragment piosenki „Puste ręce” z filmu „Królestwo Boże”. | 「하나님 나라」 영화의 노래 「빈손」 중에서. | |
 | ai_note | Piosenka powstała przy użyciu AI. | 노래는 AI를 사용해 만들었습니다. | |
+
+## 2026-12-17 guitar / title_full
+
+| key | text | 한국어 역번역 |
+|---|---|---|
+| guitar | Wersja gitarowa | 기타 버전 |
+| guitar_intro | Oto piosenka „Czy i dziś masz puste ręce?” zaśpiewana na nowo – tylko z jedną gitarą i głosem. | 다시 부른 노래 「오늘도 빈손인가요」입니다 — 기타 한 대와 목소리만으로. |
+| title_full | Czy i dziś masz puste ręce? — pełna wersja \| Piosenka przewodnia filmu „Królestwo Boże” (OST) | 오늘도 빈손인가요 — 전체 버전 \| 영화 「하나님 나라」 주제곡(OST) (93자) |

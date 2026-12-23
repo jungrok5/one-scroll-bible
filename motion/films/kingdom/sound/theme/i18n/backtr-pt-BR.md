@@ -47,3 +47,11 @@
 | lyrics_head | [Letra — tradução em português] | [가사 — 포르투갈어 번역] |  |
 | short_from | De “Mãos Vazias”, a música-tema de “O Reino de Deus”. | 「하나님의 나라」 주제곡 「빈손」에서. |  |
 | ai_note | A música foi feita com IA. | 노래는 AI로 만들었습니다. |  |
+
+## 2026-12-17 guitar / title_full
+
+| key | text | 한국어 역번역 |
+|---|---|---|
+| guitar | Versão no violão | 어쿠스틱 기타(비올랑) 버전 |
+| guitar_intro | Esta é “Hoje, de novo, suas mãos estão vazias?”, cantada de novo só com um violão e uma voz. | 어쿠스틱 기타 한 대와 목소리만으로 다시 부른 「오늘도 빈손인가요」입니다. |
+| title_full | Hoje, de novo, suas mãos estão vazias? — Música completa \| “O Reino de Deus” (OST) | 오늘도 빈손인가요 — 전곡 \| 「하나님 나라」(OST) (82자) |

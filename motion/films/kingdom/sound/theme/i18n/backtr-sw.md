@@ -56,3 +56,11 @@ Bible: SRUV · verses fetched with fetch-verse.mjs (YouVersion). Draft by AI; ne
 | lyrics_head | [Maneno ya wimbo — tafsiri ya Kiswahili] | [가사 — 스와힐리어 번역] |  |
 | short_from | Kutoka “Mikono Mitupu,” wimbo mkuu wa “Ufalme wa Mungu.” | 「하나님 나라」 주제곡 「빈손」 중에서. |  |
 | ai_note | Wimbo huu umetengenezwa kwa AI. | 이 노래는 AI로 만들었습니다. |  |
+
+## 2026-12-17 guitar / title_full
+
+| key | text | 한국어 역번역 |
+|---|---|---|
+| guitar | Toleo la Gitaa | 기타 버전 |
+| guitar_intro | “Je, leo pia mikono yako ni mitupu?” imeimbwa upya kwa gitaa moja na sauti moja tu. | 「오늘도 빈손인가요」를 기타 한 대와 목소리 하나만으로 새로 불렀습니다. |
+| title_full | Je, leo pia mikono yako ni mitupu? — Wimbo Kamili \| Wimbo Rasmi wa “Ufalme wa Mungu” (OST) | 오늘도 빈손인가요 — 전곡 \| 「하나님 나라」 공식 노래(OST) (90자) |

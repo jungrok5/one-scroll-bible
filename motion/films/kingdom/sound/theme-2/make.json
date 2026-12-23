@@ -1,0 +1,200 @@
+{
+ "_about": "곡 만들기 기록(1–6단계) — 기준과 이유는 motion/films/song/CRAFT.md",
+ "reference": {
+  "song": "꿈꾸던 어른이 되었나요?",
+  "artist": "머무르",
+  "analysis": "motion/films/song/CRAFT.md 2절",
+  "why": "기본 기준곡(관리자 2026-12-06 #173)"
+ },
+ "drafts": [
+  {
+   "round": "v1",
+   "file": "lyrics-v1.md",
+   "ids": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "관리자 2026-12-13 「응 1번으로 가사 써줘」 — 바란 대로 안 되는 삶, 세 안은 기도가 어긋난 하루 · 바랐던 자리 · 이 길이 맞나"
+  },
+  {
+   "round": "v2",
+   "file": "lyrics-v2.md",
+   "ids": [
+    "1",
+    "2",
+    "3"
+   ],
+   "note": "v1 세 검토 반영 — 3안은 훅 「어디서부터 어긋났나요」로 새로 씀"
+  },
+  {
+   "round": "v3",
+   "file": "lyrics-v3.md",
+   "ids": [
+    "2"
+   ],
+   "note": "관리자 「가사만 보면 2안이 맘에 들어」 — 2안을 CRAFT 2-2 점검표대로(물건 · 두 줄 한 짝 · 줄 끝 -요)"
+  },
+  {
+   "round": "v4",
+   "file": "lyrics-v4.md",
+   "ids": [
+    "2"
+   ],
+   "note": "v3 세 검토 반영"
+  }
+ ],
+ "reviews": [
+  {
+   "round": "v1",
+   "file": "lyrics-v1.md",
+   "applied_in": "lyrics-v2.md",
+   "at": "2026-12-13 KST",
+   "theology": {
+    "blocker": 0,
+    "major": {
+     "1": 0,
+     "2": 1,
+     "3": 2
+    },
+    "open": 0,
+    "strongest": "1",
+    "note": "공통: 죄의 이름이 약함(마 16:23 사람의 일 · 막 10:37 높은 자리)"
+   },
+   "lyricist": {
+    "scores": {
+     "1": 6.5,
+     "2": 7.5,
+     "3": 7
+    },
+    "strongest": "2",
+    "alt_hooks": [
+     "이게 내가 바란 삶인가요",
+     "어디서부터 어긋났나요",
+     "왜 내 뜻대로 안 됐을까요"
+    ]
+   },
+   "listener": {
+    "pick": "1",
+    "verdict": {
+     "1": "다시 듣겠다",
+     "2": "안 듣겠다",
+     "3": "다시 듣겠다"
+    },
+    "remembered": "새벽기도 · 문자 한 통 · 불 꺼진 식탁(1안 1절)",
+    "stumbled": "인자 · 오른편 왼편 · 그 나라가 오게 하소서 · 정답 같은 결론"
+   }
+  },
+  {
+   "round": "v2",
+   "file": "lyrics-v2.md",
+   "applied_in": "lyrics-v2.md",
+   "at": "2026-12-13 KST",
+   "theology": {
+    "blocker": 0,
+    "major": {
+     "1": 0,
+     "2": 1,
+     "3": 0
+    },
+    "open": 0,
+    "strongest": "1",
+    "next": "3"
+   }
+  },
+  {
+   "round": "v3",
+   "file": "lyrics-v3.md",
+   "applied_in": "lyrics-v4.md",
+   "at": "2026-12-13 KST",
+   "checklist": "CRAFT 2-2 처음 적용",
+   "theology": {
+    "blocker": 0,
+    "major": {
+     "2": 0
+    },
+    "open": 0
+   },
+   "lyricist": {
+    "scores": {
+     "2": 8
+    },
+    "checklist_diff": [
+     "#4 △ 순서",
+     "#5 자리↔자리",
+     "#6 브리지 물건은 양옆 자리·강도"
+    ]
+   },
+   "listener": {
+    "verdict": {
+     "2": "다시 듣겠다"
+    },
+    "remembered": "왜 내 뜻대로 안 되나요 · 주님, 여기 계셨네요 · 집에 와서 몰래 울었어요",
+    "stumbled": "브리지 · 왕 · 내려놔요 뒤의 훅"
+   }
+  }
+ ],
+ "for_sketch": "lyrics-v4.md",
+ "quotes": {
+  "lyrics-v2.md": {
+   "ok": true,
+   "bad": [],
+   "refs": 10,
+   "hash": "8aa435b0ffd7",
+   "at": "2026-12-13 23:34 KST"
+  },
+  "lyrics-v4.md": {
+   "ok": true,
+   "bad": [],
+   "refs": 7,
+   "hash": "e6b2f770baa3",
+   "at": "2026-12-13 23:55 KST"
+  }
+ },
+ "styles": [
+  {
+   "id": "A",
+   "name": "드라마 OST 발라드",
+   "style": "modern korean drama OST ballad, warm breathy male vocal, intimate close-mic, soft piano and airy synth pad, subtle electronic beat enters at the chorus, wide cinematic strings lift the final chorus, 72 bpm, polished contemporary production, emotional build",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal"
+  },
+  {
+   "id": "C",
+   "name": "시네마틱 얼터너티브 팝",
+   "style": "cinematic alternative pop, deep warm male vocal, minimal piano, pulsing sub bass, atmospheric synth textures, light modern hi-hats in the chorus, anthemic final chorus with soaring strings, 70 bpm, dark and hopeful, film trailer feel",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop"
+  },
+  {
+   "id": "G",
+   "name": "어쿠스틱 기타 팝",
+   "style": "korean acoustic guitar pop, strummed steel-string acoustic guitar leads, cajon and hand claps, light upright bass, clear honest male tenor vocal, conversational verses, singalong chorus, 92 bpm, bright yet wistful, warm natural indie production, no piano",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, piano ballad, orchestral strings, cinematic",
+   "why": "의견 #3 — A·C가 너무 비슷"
+  },
+  {
+   "id": "H",
+   "name": "밴드 팝록",
+   "style": "korean band pop rock, driving live drums, chiming electric guitars, melodic bass, bright energetic male vocal that soars in the chorus, explosive anthemic chorus, 116 bpm, youthful and cathartic, modern k-band sound, tight punchy mix",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, piano ballad, orchestral strings, heavy metal, screaming",
+   "why": "의견 #3 — A·C가 너무 비슷"
+  },
+  {
+   "id": "I",
+   "name": "R&B 그루브",
+   "style": "korean R&B city pop groove, rhodes electric piano, funky slap-free groovy bass, crisp laid-back drums with swing, smooth soulful male vocal with light falsetto, 88 bpm, urban night drive mood, warm retro-modern production",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, piano ballad, orchestral strings, cinematic, EDM drop",
+   "why": "의견 #3 — A·C가 너무 비슷"
+  }
+ ],
+ "sketches": [
+  "suno-songs-v1.json",
+  "suno-songs-v2.json"
+ ],
+ "pick": null,
+ "master": null,
+ "for_sketch_note": "관리자가 2안을 고름(feedback #2). 1·3안을 같이 만들지는 sketch 비용 OK 때 묻는다 — lyrics-v2.md 1·3안",
+ "one_draft": {
+  "said": "관리자: 가사만 보면 2안이 맘에 들어 (2026-12-13, feedback #2) → 「ㄱㄱ」 2안 × A·C (2026-12-14)",
+  "at": "2026-12-14 KST"
+ }
+}

@@ -56,3 +56,11 @@ Bible: MBB · verses fetched with fetch-verse.mjs (YouVersion). Draft by AI; nee
 | lyrics_head | [Liriko — salin sa Tagalog] | [가사 — 타갈로그어 번역] |  |
 | short_from | Mula sa “Walang Dala,” ang theme song ng “Ang Kaharian ng Diyos.” | 「하나님 나라」 주제곡 「빈손」 중에서. |  |
 | ai_note | Ang awit ay ginawa gamit ang AI. | 노래는 AI로 만들었습니다. |  |
+
+## 2026-12-17 guitar / title_full
+
+| key | text | 한국어 역번역 |
+|---|---|---|
+| guitar | Guitar Version | 기타 버전 (영어 그대로) |
+| guitar_intro | Muling inawit ang “Ngayon ba’y wala ka na namang dala?” gamit lamang ang isang gitara at isang tinig. | 「오늘도 빈손인가요」를 기타 한 대와 목소리 하나만으로 다시 불렀습니다. |
+| title_full | Ngayon ba’y wala ka na namang dala? — Buong Awit \| Theme Song ng “Ang Kaharian ng Diyos” (OST) | 오늘도 빈손인가요 — 전곡 \| 「하나님 나라」 주제곡(OST) (94자) |

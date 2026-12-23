@@ -52,3 +52,11 @@
 | lyrics_head | [Qoʻshiq soʻzlari — oʻzbekcha tarjima] | [가사 — 우즈베크어 번역] | |
 | short_from | “Xudoning Shohligi” filmining asosiy qoʻshigʻi “Boʻsh qoʻllar”dan. | 「하나님 나라」 영화 주제곡 「빈손」에서. | |
 | ai_note | Qoʻshiq sunʼiy intellekt yordamida yaratilgan. | 노래는 인공지능의 도움으로 만들었습니다. | |
+
+## 2026-12-17 guitar / title_full
+
+| key | text | 한국어 역번역 |
+|---|---|---|
+| guitar | Gitara versiyasi | 기타 버전 |
+| guitar_intro | “Bugun ham qoʻllaringiz boʻshmi?” qoʻshigʻi faqat bitta gitara va bitta ovoz bilan qayta kuylandi. | 노래 「오늘도 빈손인가요」를 기타 한 대와 목소리 하나만으로 다시 불렀습니다. |
+| title_full | Bugun ham qoʻllaringiz boʻshmi? — toʻliq qoʻshiq \| “Xudoning Shohligi” filmi qoʻshigʻi (OST) | 오늘도 빈손인가요 — 전곡 \| 영화 「하나님 나라」 노래(OST) (92자) |

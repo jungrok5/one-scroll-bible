@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>그만하고 싶은가요 MV · S6 — 마지막 후렴 + 아웃트로 (164.4–209.96)</title>
+</head>
+<body>
+<script src="lib.js"></script>
+<script src="kit-shadowstage.js"></script>
+<script src="frame.js"></script>
+<script src="cast.js"></script>
+<script>
+/* S6 — final chorus + outro, song 164.4–209.96 s (L08 L25 L10 L26 L27 L28, then L25 again). No words in the picture.
+   All beats below are in SONG seconds.
+   164.4  S5's light carries on: night sky, a warm glow low on the horizon (the sun still below it). The same man (Cast.Man)
+          sits under the broom shrub, head on his knees — the first chorus's image again.
+   165.3–166.6  L08 「그만하고 싶은가요」 — he lifts his head toward the light.
+   166.9–168.4  he gets up; 168.4 he walks (right, toward the dawn). The stage scrolls with him (flats move, the gate never).
+   168.8–172.4  L25 「나 혼자가 아니었네요」 — a woman comes in from the left and falls in behind him, then a younger man
+          (Elisha, 19:19–21); far off on the ridge a line of small figures walks the same way (19:18). His head comes up.
+   172.5–174.5  L10 「로뎀나무 아래」 — they walk on; stars gone, the sky violet → rose.
+   174.6–177.3  L26 「날 깨우던 그 손이」 — the sun clears the far hills; its light rims all three.
+   178.7–182.5  L27 「내 마음 다 아시는 분이」 — the set returns to the town of today at dawn: the bare hills sink, the town
+          flat rises, a house comes in on the right.
+   181.9–186.8  L28 「오늘도 날 일으켜요」 — the house door opens; a warm wedge of light falls on him; someone of the household
+          stands in the doorway and beckons; as each arrives she holds them (him, then the two who walked with him, one by
+          one — owner #15) and they go in.
+   191.9–193.0  the door closes; one window lights; smoke from the chimney.
+   190.9–197.1  L25 again — the warm town at dawn holds: the lit window, chimney smoke, birds, the sun still climbing.
+   200.0–202.4  the picture fades into the EMPTY judges card (Frame.card); build.mjs writes the title on it. Card to 209.96.
+   Landscape lyrics cover screen y ≈ 820–1040: the ground line is 780 and every figure, the door light and the window
+   stay above 800. Feet stay planted: every walker's phase = world distance ÷ stride, poses are built at screen x
+   (world x − camera) so the ground moves under planted feet; stops use closeStep with a both-feet-down stride. */
+const { clamp, lerp, ss, eo, eio, rng, mix, rgb, hex, fbm } = Pilot;
+const K = ShadowStage, C = K.C, TAU = Math.PI * 2;
+const T0 = 164.4, DUR = 45.56;
+const FW = Frame.FW, FH = Frame.FH;
+const G = 780, S = 1.1, GM = G - 74;                  // near ground, man's scale, the far ridge path (the small walkers)
+const DOORX = 1660, CAMEND = 700, CAM = [168.6, 184.6];
+const PAR = { far: .25, mid: .55 };
+const BT = {
+  lift: [165.2, 166.6], up1: [166.9, 167.7], up2: [167.7, 168.4],
+  sunUp: [171, 193], townSwap: [178.6, 181.4], houseUp: [178.9, 181.5], doorOpen: [181.9, 183.0], beckon: [182.4, 183.3], welcomerBack: [191.0, 191.9],
+  doorClose: [191.9, 193.0], window: 193.15, smoke: 192.9, birds: 193.6, card: [200.0, 202.4],
+  // owner #15: the one in the doorway holds each of them as they arrive, one by one, before they go in
+  hug: { man: [184.6, 186.05], c1: [187.6, 189.0], c2: [189.4, 190.85] },
+  enter: { man: 186.05, c1: 189.0, c2: 190.85 },
+};
+// walkers: monotone keyframes [song s, world x] (PCHIP), start/end speeds; they stop at the door one by one
+const WK = {
+  man: { keys: [[168.4, 330], [170, 418], [172, 585], [176, 965], [180, 1355], [182.6, 1560], [184.3, DOORX]], v0: 0, s: S, head: 'short', dress: 'coat' },
+  c1: { keys: [[168.9, -90], [170.5, 165], [172, 420], [176, 805], [180, 1200], [182.6, 1410], [184.4, 1480], [186.2, 1565], [187.3, DOORX]], v0: 170, s: 1.05, head: 'bun', dress: 'skirt' },
+  c2: { keys: [[170.3, -95], [172, 205], [176, 640], [180, 1035], [182.6, 1250], [184.4, 1330], [186.2, 1405], [188.0, 1520], [189.2, DOORX]], v0: 175, s: 1.0, head: 'cap', dress: 'jacket' },
+};
+let MAN, LAND, TOWN, SHRUB, HOUSE, PROC = [], BIRDS = [], CLOUDS = [], TUFTS;
+
+// ---------------- monotone cubic (Fritsch–Carlson) through [t, x] keys, end slopes v0 → 0 ----------------
+function pchip(keys, v0, v1 = 0) {
+  const n = keys.length, T = keys.map(k => k[0]), X = keys.map(k => k[1]), h = [], d = [], m = new Array(n);
+  for (let i = 0; i < n - 1; i++) { h[i] = T[i + 1] - T[i]; d[i] = (X[i + 1] - X[i]) / h[i]; }
+  m[0] = Math.min(v0, 3 * d[0]); m[n - 1] = v1;
+  for (let i = 1; i < n - 1; i++) { if (d[i - 1] * d[i] <= 0) m[i] = 0; else { const w1 = 2 * h[i] + h[i - 1], w2 = h[i] + 2 * h[i - 1]; m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]); } }
+  return t => {
+    if (t <= T[0]) return X[0] + m[0] * (t - T[0]);
+    if (t >= T[n - 1]) return X[n - 1];
+    let i = 0; while (t > T[i + 1]) i++;
+    const u = (t - T[i]) / h[i], u2 = u * u, u3 = u2 * u;
+    return (2 * u3 - 3 * u2 + 1) * X[i] + (u3 - 2 * u2 + u) * h[i] * m[i] + (-2 * u3 + 3 * u2) * X[i + 1] + (u3 - u2) * h[i] * m[i + 1];
+  };
+}
+const cam = s => CAMEND * ss(CAM[0], CAM[1], s);
+
+// ---------------- poses (built at SCREEN x; phase from WORLD distance) ----------------
+const DRESS = { head: 'short', dress: 'coat' };
+function walkerPose(W, s, cx) {   // a walking / stopped companion or the man (generic walk), facing right
+  const x = W.x(s), t1 = W.keys[W.keys.length - 1][0], x0 = W.keys[0][1];
+  const sx = x - cx;
+  if (s < t1) { const F = K.walk(sx, G, W.s, 1, (x - x0) / W.stride, W.stride, { lean: W.lean ? W.lean(s) : .06, lift: 10 }); return Object.assign(F, { head: W.head, dress: W.dress }); }
+  const E = K.walk(W.keys[W.keys.length - 1][1] - cx, G, W.s, 1, (W.keys[W.keys.length - 1][1] - x0) / W.stride, W.stride, { lean: .06, lift: 10 });
+  return Object.assign(K.closeStep(E, (s - t1) / .45), { head: W.head, dress: W.dress });
+}
+// the man: seated (facing right) → lifts his head → gets up → tired walk whose head comes up as the others join
+function seatedR(xHip, feet, lean, nod, hipUp = 17) {
+  const F = MAN.seated(xHip, feet, lean, nod, hipUp); F.f = 1; F.ang = lean; F.tilt = nod; F.hem = -F.hem;
+  return MAN.handsOnShins(F);
+}
+function manPose(s, cx) {
+  const W = WK.man, x0 = W.keys[0][1], t0 = W.keys[0][0];
+  const tired = 1 - .7 * eio((s - 169.4) / 4.2);
+  const walkAt = (x, ph) => { const F = Object.assign(K.walk(x, G, S, 1, ph, W.stride, { lift: 8, lean: .04 + .09 * tired }), DRESS);
+    const sw = (5.5 + 6 * (1 - tired)) * Math.sin(TAU * ph) * S, shN = K.shoulder(F, 1), shF = K.shoulder(F, 0);
+    F.hands = [[shF[0] + 3 * S + sw, shF[1] + 71 * S], [shN[0] + 2 * S - sw, shN[1] + 71 * S]];
+    F.tilt = .38 * tired; F.bob = Math.sin(2 * TAU * ph); return F; };
+  const sx0 = x0 - cx, ST = walkAt(sx0, 0), STAND = Object.assign(K.fromWalk(ST), DRESS, { tilt: .3, ang: .05 });
+  const xh = sx0 - 36 * S, SF = [[xh + 42 * S, G], [xh + 34 * S, G]];   // seated: knees up, feet close in front (as in S2)
+  const feetAt = k => ST.feet.map((q, i) => [lerp(SF[i][0], q[0], eio(k)), G - 7 * S * Math.sin(Math.PI * clamp(k)) * (i ? 1 : .4)]);   // drawn in to standing feet before he rises
+  if (s < BT.up1[0]) {   // seated; the head lifts in two moves (back first, then the head)
+    const u = (s - BT.lift[0]) / (BT.lift[1] - BT.lift[0]);
+    return seatedR(xh, SF, lerp(Cast.SLUMP.lean, .3, eio(u / .7)), lerp(Cast.SLUMP.nod, -.12, eio((u - .35) / .65)));
+  }
+  if (s < BT.up1[1]) { const k = (s - BT.up1[0]) / (BT.up1[1] - BT.up1[0]), fk = feetAt(k), A = seatedR(xh, fk, .3, -.12), B = seatedR(xh, fk, .62, .2, 48); B.sit = false;
+    const F = K.mix(A, B, eio(k)); F.sit = true; F.hem = lerp(A.hem, B.hem, eio(k)); F.feet = fk; return F; }
+  if (s < t0) { const B = seatedR(xh, ST.feet, .62, .2, 48); B.sit = false; const k = eio((s - BT.up2[0]) / (BT.up2[1] - BT.up2[0]));
+    const F = K.mix(B, STAND, k); F.sit = false; F.hem = lerp(B.hem, STAND.ang * .3, k); return F; }
+  const tEnd = W.keys[W.keys.length - 1][0], x = W.x(s);
+  if (s < tEnd) return walkAt(x - cx, (x - x0) / W.stride);
+  const E = walkAt(DOORX - cx, (DOORX - x0) / W.stride);
+  return Object.assign(K.closeStep(E, (s - tEnd) / .45), DRESS, { ang: .04, tilt: .1 });
+}
+// the one in the doorway: stands in the right half of the opening facing left, beckons, holds each one who arrives
+// (owner #15), then, after the last, steps back into the house. Stands far enough right that two heads and the arms show,
+// and is drawn warm brown like the household in the window, so in an embrace the two never merge into one shape (#18). Whoever lives there: one of the household of today.
+function welcomer(d) {
+  const F = Object.assign(K.stand(d.x + d.w * .74, d.y + d.h, 1.05, -1, { spread: 9 }), { head: 'bob', dress: 'apron' });
+  return F;
+}
+// the embrace: both lean in, heads bowed to each other's shoulder, each one's arms round the other's back
+// (the hands just past the other's back, so the hold reads in silhouette). k 0..1.
+function hugK(s) { for (const [key, [a, b]] of Object.entries(BT.hug)) { const k = eio((s - a) / .5) * (1 - eio((s - b + .5) / .5)); if (k > 0) return [key, k]; } return [null, 0]; }
+function embrace(Wf, F, k) {
+  const wrap = (A, B, tg) => { A.flex = true; for (const i of [1, 0]) { const sh = K.shoulder(A, i), q = tg[i];
+    K.armTo(A, i, lerp(0, Math.atan2(A.f * (q[0] - sh[0]), q[1] - sh[1]), k), lerp(70, Math.hypot(q[0] - sh[0], q[1] - sh[1]) / A.s, k)); } };
+  const pw = K.frame(Wf).P, pf = K.frame(F).P;
+  wrap(F, Wf, [pw(-21, 52), pw(-18, 42)]); wrap(Wf, F, [pf(-22, 48), pf(-19, 38)]);
+  F.ang += F.f * .06 * k; F.tilt = lerp(F.tilt || 0, F.f * .3, k);   // the guest's head bows onto the other's shoulder (lower)
+  Wf.ang += Wf.f * .05 * k; Wf.tilt = lerp(Wf.tilt || 0, -Wf.f * .04, k);   // the welcomer's head stays up, over it — two heads, not one
+}
+
+function init() {
+  MAN = Cast.Man({ G, s: S });
+  for (const k in WK) { const W = WK[k]; W.x = pchip(W.keys, W.v0);
+    const D = W.keys[W.keys.length - 1][1] - W.keys[0][1]; W.stride = K.stopStride(D, (k === 'man' ? 86 : 96) * W.s); }
+  // flats wider than the picture: they scroll (far × .25, mid × .55, near × 1)
+  const W0 = K.W; K.W = FW + CAMEND * PAR.far + 160;
+  TOWN = Cast.town({ y: G - 70, seed: 9, scale: 1.12 });
+  K.W = W0;
+  LAND = {
+    bare: K.hillPath({ y: G - 150, amp: 62, freq: .0024, seed: 14, x0: -60, x1: FW + CAMEND * PAR.far + 120, bottom: FH + 300 }),
+    mid: K.flatGround({ y: GM, x0: -60, x1: FW + CAMEND * PAR.mid + 120, bottom: FH + 8, seed: 19 }),
+    midHills: K.hillPath({ y: GM - 14, amp: 12, freq: .006, seed: 23, x0: -60, x1: FW + CAMEND * PAR.mid + 120, bottom: FH + 8 }),
+    ground: K.flatGround({ y: G, x0: -80, x1: FW + CAMEND + 120, bottom: FH + 8, seed: 8 }),
+  };
+  TUFTS = new Path2D(); { const r = rng(5); for (let x = -60; x < FW + CAMEND + 100; x += 40 + r() * 120) { if (x > 1500 && x < 2020) continue;
+    const n = 2 + Math.floor(r() * 3), pts = [[x, G + 2]]; for (let i = 0; i < n; i++) { const bx = x + 3 + i * 5, bh = 8 + r() * 16; pts.push([bx + (r() - .5) * 7, G - bh], [bx + 3, G - 1]); }
+    pts.push([x + n * 5 + 6, G + 2]); K.addPoly(TUFTS, pts); } }
+  SHRUB = Cast.broom(230, G, S, 17);
+  HOUSE = { x: DOORX - 105, gy: G, w: 420, wallH: 318, roofH: 188, seed: 33, chimney: { x: 320, top: 468 },
+    door: { x: 30, w: 176, h: 262 }, windows: [{ x: 238, y: 236, w: 120, h: 104 }] };
+  // the far procession (1 Kgs 19:18): small figures on the far ridge, walking right
+  const r = rng(91), heads = ['short', 'bun', 'cap', 'bob', 'short', 'hat', 'bun'], dress = ['coat', 'skirt', 'jacket', 'skirt', 'coat', 'coat', 'apron'];
+  for (let i = 0; i < 6; i++) PROC.push({ x0: 700 + i * 105 + r() * 30, s: .34 + r() * .04, v: 44 + r() * 8, at: 169.3 + i * .42 + r() * .25, head: heads[i], dress: dress[i] });
+  PROC.forEach(p => p.stride = 120 * p.s);
+  for (let i = 0; i < 3; i++) BIRDS.push({ t0: BT.birds + i * .55 + r() * .3, y: 190 + i * 34 + r() * 20, v: 110 + r() * 30, ph: r() * 6, sc: .9 + r() * .3 });
+  CLOUDS = [{ x: 120, y: 150, w: 380, v: 6, seed: 4 }, { x: 860, y: 250, w: 300, v: 9, seed: 7 }, { x: 520, y: 90, w: 260, v: 4, seed: 11 }];
+  window.__dbg = { strides: Object.fromEntries(Object.entries(WK).map(([k, W]) => [k, W.stride])) };
+}
+
+// a figure drawn inside the open doorway: stepping in (k1) then going deeper into the house (k2)
+function inDoor(ctx, F, k1, k2, col = C.ink) {
+  if (k2 >= 1) return;
+  const sc = 1 - .1 * eio(k1) - .14 * eio(k2), x = F.hip[0];
+  ctx.save(); ctx.translate(x, G - 9 * eio(k1) - 10 * eio(k2)); ctx.scale(sc, sc); ctx.translate(-x, -G);
+  const al = 1 - eio(k2);
+  if (al >= 1) { K.person(ctx, F, { col }); ctx.restore(); return; }
+  // fading: draw the whole figure opaque on a scratch canvas first, then lay it down at alpha — with globalAlpha on the
+  // figure itself every overlapping limb capsule showed through as a darker joint (seen at the welcomer's exit, #15)
+  const cv = ctx.canvas; if (!FADE || FADE.width !== cv.width || FADE.height !== cv.height) { FADE = document.createElement('canvas'); FADE.width = cv.width; FADE.height = cv.height; }
+  const fx = FADE.getContext('2d'); fx.setTransform(1, 0, 0, 1, 0, 0); fx.clearRect(0, 0, FADE.width, FADE.height); fx.setTransform(ctx.getTransform());
+  K.person(fx, F, { col }); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = al; ctx.drawImage(FADE, 0, 0); ctx.restore();
+}
+let FADE = null;
+const WCOL = () => toHex(mix(hex(C.ink), hex(C.prop), .45));   // the welcomer: a warmer dark than the guests, still dark against the door's light (#18)
+
+function picture(ctx, t, s) {
+  const cx = cam(s);
+  const k = K.skyTrack(s, [[164.4, 3], [171.5, 2.15], [178.5, 1.25], [187, .5], [200, .2]]);
+  const pal = K.sky(ctx, k, { y1: G, below: 120 });
+  // the night's dark at the top lifting (S5 ended dark above the light)
+  const nd = .5 * (1 - eio((s - 164.4) / 6));
+  if (nd > 0) { const g = ctx.createLinearGradient(0, 0, 0, G); g.addColorStop(0, `rgba(3,2,8,${nd + .1})`); g.addColorStop(1, `rgba(3,2,8,${nd * .2})`); ctx.fillStyle = g; ctx.fillRect(0, 0, FW, G + 120); }
+  // the sun: a glow below the horizon first (S5's light), then the disc clears the far hills at L26
+  const sunX = 720, sunY = 860 - 290 * eo((s - BT.sunUp[0]) / (BT.sunUp[1] - BT.sunUp[0])) - 1.1 * Math.max(0, s - BT.sunUp[1]);
+  { const gk = 1 - .55 * ss(166, 176, s), R = 760 - 220 * ss(164.4, 176, s), gy = Math.min(sunY, G - 60);   // S5's light, carried on as the coming sun
+    ctx.save(); ctx.translate(sunX, gy); ctx.scale(1.25, .8); const lg = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+    lg.addColorStop(0, `rgba(255,236,190,${.95 * gk})`); lg.addColorStop(.16, `rgba(255,208,136,${.82 * gk})`); lg.addColorStop(.42, `rgba(236,160,92,${.42 * gk})`); lg.addColorStop(.72, `rgba(150,92,96,${.16 * gk})`); lg.addColorStop(1, 'rgba(120,80,110,0)');
+    ctx.fillStyle = lg; ctx.fillRect(-R, -R, 2 * R, 2 * R); ctx.restore(); }
+  K.halo(ctx, sunX, Math.min(sunY, G - 70), 560, [255, 200, 130], .45 * ss(170, 178, s));
+  K.halo(ctx, sunX, Math.min(sunY, G - 70), 260, [255, 226, 170], .55);
+  K.sun(ctx, sunX, sunY, 42, pal, 1);
+  for (const c of CLOUDS) { const x = ((c.x + c.v * (s - T0)) % (FW + 500)) - 250;
+    K.cloud(ctx, x, c.y, c.w, mix(mix(pal.mid, pal.top, .3), [255, 190, 150], .18 * (1 - k / 3)), c.seed); }
+  // birds (outro)
+  for (const b of BIRDS) { const u = s - b.t0; if (u < 0) continue; const x = -40 + b.v * u, y = b.y - 8 * Math.sin(u * .9 + b.ph); if (x > FW + 40) continue;
+    const fl = Math.sin(u * 17 + b.ph), w = 13 * b.sc;
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 2.6 * b.sc; ctx.lineCap = 'round'; ctx.beginPath();
+    ctx.moveTo(x - w, y - 5 * fl * b.sc); ctx.quadraticCurveTo(x - w * .45, y - 7 * b.sc - 3 * fl, x, y); ctx.quadraticCurveTo(x + w * .45, y - 7 * b.sc - 3 * fl, x + w, y - 5 * fl * b.sc); ctx.stroke(); }
+
+  // far: bare hills sink, the town rises (L27)
+  const sw = eio((s - BT.townSwap[0]) / (BT.townSwap[1] - BT.townSwap[0]));
+  ctx.save(); ctx.translate(-cx * PAR.far, 240 * sw); K.layer(ctx, LAND.bare, mix(pal.far, pal.mid2, .25), { liftA: .1 }); ctx.restore();
+  if (sw > 0) { ctx.save(); ctx.translate(-cx * PAR.far, 0); Cast.drawTown(ctx, TOWN, pal, () => 0, 260 * (1 - eio((s - BT.townSwap[0] - .3) / (BT.townSwap[1] - BT.townSwap[0])))); ctx.restore(); }
+  // mid: the far ridge path with the small walkers (they come out of the haze at L25, go back into it as the town rises)
+  ctx.save(); ctx.translate(-cx * PAR.mid, 0);
+  K.layer(ctx, LAND.midHills, mix(pal.mid2, pal.far, .35), { liftA: .12 });
+  ctx.restore();
+  for (const p of PROC) { const ap = ss(p.at, p.at + 1.4, s) * (1 - ss(174.4 + (p.at - 169.3) * .5, 176.2 + (p.at - 169.3) * .5, s)); if (ap <= 0) continue;
+    const xl = p.x0 + p.v * (s - 169.4), sx = xl - cx * PAR.mid; if (sx < -60 || sx > FW + 60) continue;
+    const F = Object.assign(K.walk(sx, GM, p.s, 1, (xl - p.x0) / p.stride, p.stride, { lean: .06 }), { head: p.head, dress: p.dress });
+    K.person(ctx, F, { col: toHex(mix(mix(pal.mid2, pal.far, .35), mix(pal.mid2, hex(C.ink), .55), ap)) }); }
+  ctx.save(); ctx.translate(-cx * PAR.mid, 0); K.layer(ctx, LAND.mid, mix(pal.mid2, hex(C.ground), .35), { liftA: .14 }); ctx.restore();
+
+  // near: shrub, house, ground (world → screen by −cam)
+  ctx.save(); ctx.translate(-cx, 0);
+  Cast.drawBroom(ctx, SHRUB);
+  const hUp = 430 * (1 - eio((s - BT.houseUp[0]) / (BT.houseUp[1] - BT.houseUp[0])));
+  ctx.save(); ctx.translate(0, hUp);
+  const open = eio((s - BT.doorOpen[0]) / (BT.doorOpen[1] - BT.doorOpen[0])) * (1 - eio((s - BT.doorClose[0]) / (BT.doorClose[1] - BT.doorClose[0])));
+  const winK = K.lightOn(s, BT.window, .6);
+  const M = manPose(s, cx), A = walkerPose(WK.c1, s, cx), B = walkerPose(WK.c2, s, cx);
+  const hk = hugK(s);
+  const enterK = (t0) => [clamp((s - t0) / .75), clamp((s - t0 - .75) / .7)];
+  const geo = K.house(ctx, HOUSE, { win: [winK], door: open, doorLight: open > 0 ? 1 : 0 }, {
+    window: (c, i, w, kk) => {   // the people inside, warm brown (C.prop), heads and shoulders
+      c.save(); c.translate(cx, 0);
+      [[w.x + w.w * .3 - cx, 1.02, 1, .06], [w.x + w.w * .72 - cx, .95, -1, -.04]].forEach(([x, sc, f, tl], j) => {
+        const P = K.stand(x, w.y + w.h + 95 * sc, sc * .62, f); P.tilt = tl + .05 * Math.sin(s * 1.3 + j * 2) * ss(BT.window + 1, BT.window + 2, s); P.head = j ? 'bun' : 'short'; P.dress = 'coat';
+        K.person(c, P, { col: C.prop }); });
+      c.restore();
+    },
+    door: (c, d, op) => {
+      const lw = d.w * Math.cos(op * Math.PI * .46);
+      c.save(); c.beginPath(); c.rect(d.x + lw, d.y - 20, d.w, d.h + 40); c.clip(); c.translate(cx, 0);
+      const Wf = welcomer({ x: d.x - cx, y: d.y, w: d.w, h: d.h });
+      const bk = eio((s - BT.beckon[0]) / (BT.beckon[1] - BT.beckon[0])) * (1 - eio((s - BT.hug.man[0] + .7) / .6))   /* the beckoning hand comes down before the first embrace */;
+      K.beckon(Wf, 1, bk); K.lookAt(Wf, [d.x - cx - 200, G - 200], .3);
+      if (hk[1] > 0) embrace(Wf, { man: M, c1: A, c2: B }[hk[0]], hk[1]);
+      inDoor(c, Wf, 0, clamp((s - BT.welcomerBack[0]) / .9), WCOL());   // warm brown like the household in the window: the two in an embrace stay two (#18)
+      for (const [F, t0] of [[M, BT.enter.man], [A, BT.enter.c1], [B, BT.enter.c2]]) { const [k1, k2] = enterK(t0); if (k1 > 0) inDoor(c, F, k1, k2); }
+      c.restore();
+    },
+  });
+  ctx.restore();
+  if (s > BT.smoke) K.smoke(ctx, ...geo.chimney.mouth, s, { start: BT.smoke, every: 1.3, life: 5.5, rise: 30, drift: 7, col: 'rgba(40,28,34,.6)', w: 3.6 });
+  K.layer(ctx, LAND.ground, C.ground, { liftA: 0 });
+  ctx.fillStyle = C.ground; ctx.fill(TUFTS);
+  ctx.restore();
+
+  // light on the ground from the open door (screen space) and the shadows cut out of it
+  const d = { x: geo.door.x - cx, y: geo.door.y, w: geo.door.w, h: geo.door.h };
+  let L = null;
+  const outside = [[M, BT.enter.man], [A, BT.enter.c1], [B, BT.enter.c2]].filter(([F, t0]) => s < t0 && (F.hip[0] > -80 && F.hip[0] < FW + 80));
+  if (open > 0) {
+    const lc = K.lightBegin(); L = K.doorLight(lc, d, open, { len: 34, spread: .9, pool: [260, 26], ly: 150 });
+    for (const [F] of outside) if (Math.abs(F.hip[0] - L.x) < 420) K.castShadow(lc, F, L, { len: .12, a: .8 });
+    K.lightEnd(ctx, G);
+  }
+  // the walkers, back to front; rim from the door light when it's open and near, else from the low sun
+  const sunA = .55 * ss(173.5, 177, s);
+  const rimFor = F => { if (L && open > .05) { const dl = Math.abs(F.hip[0] - L.x); if (dl < 420) return { x: L.x, y: G - 150, a: open * (1 - dl / 420) * 1.1, reach: 520 }; }
+    return sunA > 0 ? { x: sunX, y: Math.min(sunY, G - 60), a: sunA, reach: 1100 } : null; };
+  for (const [F, t0, key] of [[B, BT.enter.c2, 'c2'], [A, BT.enter.c1, 'c1']]) { if (s >= t0) continue; if (s < WK[key].keys[0][0] - .4) continue; K.person(ctx, F, { rim: rimFor(F) }); }
+  if (s < BT.enter.man) MAN.draw(ctx, M, { rim: rimFor(M) });
+
+  K.post(ctx);
+  // the end card (empty — build.mjs writes the title on it)
+  const ck = eio((s - BT.card[0]) / (BT.card[1] - BT.card[0]));
+  if (ck > 0) { ctx.save(); ctx.globalAlpha = eio(ck / .65); Frame.card(ctx, ss(.4, 1, ck)); ctx.restore(); }
+}
+const toHex = Cast.toHex;
+
+Frame.run({ T0, dur: DUR, init, picture,
+  lit: t => { const s = T0 + t; return (.32 + .4 * ss(164.4, 186, s)) * (1 - .75 * eio((s - BT.card[0]) / (BT.card[1] - BT.card[0]))); } });
+</script>
+</body>
+</html>

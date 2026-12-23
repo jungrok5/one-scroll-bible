@@ -18,7 +18,8 @@ window.__osbPublish = async (L, id, { thumbs = null, publish = true } = {}) => {
   const dlg=await wait(abOpen);
   [...dlg.querySelectorAll('*')].find(e=>e.children.length===0 && e.textContent.trim()==='썸네일만').click(); await sleep(1000);
   const ins=[...dlg.querySelectorAll('input#file-loader')]; const files=thumbs || ['A-exodus','B-cross','D-earth'].map(n=>`youtube/thumbs/${L}/${n}.jpg`);
-  for(let k=0;k<3;k++){ const b=await (await fetch(`http://127.0.0.1:8765/${files[k]}`)).blob(); const dt=new DataTransfer(); dt.items.add(new File([b],`${L}-${files[k].split('/').pop()}`,{type:'image/jpeg'})); ins[k].files=dt.files; ins[k].dispatchEvent(new Event('change',{bubbles:true})); await sleep(1500); }
+  for(let k=0;k<Math.min(files.length,3);k++){   // 2–3장(A/B는 두 장도 됨 — 「love」 2026-12-21)
+   const b=await (await fetch(`http://127.0.0.1:8765/${files[k]}`)).blob(); const dt=new DataTransfer(); dt.items.add(new File([b],`${L}-${files[k].split('/').pop()}`,{type:'image/jpeg'})); ins[k].files=dt.files; ins[k].dispatchEvent(new Event('change',{bubbles:true})); await sleep(1500); }
   await wait(()=>dlg.innerText.includes('준비 완료'),15000); r.abReady=dlg.innerText.includes('준비 완료');
   for(let k=0;k<4 && abOpen();k++){ [...dlg.querySelectorAll('ytcp-button, button')].find(b=>b.innerText.trim()==='테스트 설정')?.click(); await sleep(1500); }
   r.abClosed=!abOpen();

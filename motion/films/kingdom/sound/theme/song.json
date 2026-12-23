@@ -96,6 +96,22 @@
   "publish": {
    "said": "관리자: 공개가주아!! (2026-12-09)",
    "at": "2026-12-10 07:54 KST"
+  },
+  "guitar": {
+   "said": "관리자: 응 해줘 (기타 버전 만들기, 2026-12-15)",
+   "at": "2026-12-15 22:52 KST"
+  },
+  "guitar-upload": {
+   "said": "관리자: 응 봤어 공개해줘 (기타 버전 ub_yBNyk0HE — 올라간 영상을 보고)",
+   "at": "2026-12-17 08:55 KST"
+  },
+  "vfull-upload": {
+   "said": "관리자: 응 봤어 공개해줘 (세로 전곡 쇼츠 wubcL_Cq5hU — 올라간 영상을 보고)",
+   "at": "2026-12-17 09:48 KST"
+  },
+  "sung": {
+   "said": "관리자: 그래 해외 채널은 B로 가자 (2026-12-17) — 영어 커버 시안 비용까지. 고르기·다운로드는 따로",
+   "at": "2026-12-18 00:12 KST"
   }
  },
  "title_was": "빈손",
@@ -112,5 +128,221 @@
   "lyrics": "관리자가 주제를 정하고 그 주제로 영상(「하나님 나라」)을 만들었고, 가사는 그 영상의 이야기에서 썼다(AI 초안 → 관리자가 고름·다듬음; 초안 lyrics-v1~v3.md 보관)",
   "music": "Suno v6 Pro로 생성 (theme-song.json)",
   "note": "관리자 2026-12-10 「주제를 주고 영상 만들고 그걸로 가사 쓴 거잖아」 — 저작권 등록·음저협 판단에 쓰는 기록. 초안→수정 이력은 git에 남아 있다"
- }
+ },
+ "youtube_vfull": {
+  "said": "관리자 2026-12-17: 싹다 마음에 들어 그렇게 해 (세로 전곡도 유튜브 쇼츠로, 관련 동영상 = 본편)",
+  "file": "binson-mv-vfull.mp4 (179.5 s)",
+  "thumb": "VF-yt-net",
+  "thumb_said": "관리자 2026-12-17: 응 1번 그물로 바꿔줘"
+ },
+ "links_review": {
+  "at": "2026-12-31",
+  "why": "최종 화면 3편·카드 5개(2026-12-17) 요소별 클릭률"
+ },
+ "page": {
+  "slug": "binson",
+  "status": "public",
+  "said": "관리자 2026-12-17 #37 「악보 페이지: 교회 배포보다 알아서 쓰라는 것 — AI 악보라 틀릴 수 있다고 안내, 이용 문구는 저작권만 밝히고 어디서든 자유롭게, PPT 필요 없음, 연주 자료·따라 부를 악보·MR」 · 「악보 사이트 페이지 초안 만들어줘」",
+  "lead": "밤새 헛수고한 베드로의 빈 배에 예수님이 오르시고, 세 번 모른다 한 그를 숯불 피운 바닷가에서 다시 부르시기까지 — 누가복음 5장·22장과 요한복음 21장을 따라가는 노래입니다.",
+  "licence_said": "관리자 2026-12-17: 「노래쓰는것 자체는 자유로하고」「어디서 틀거나 하는건 자유」「너무 타이트해 문구 장황하고 커버는 자유롭게해 적당히 표기만해줘」 → 문구는 score/sheet.json licence 하나(page.mjs가 읽음) · 2026-12-17 「아래 문구는 빼자 — 다만 자기 작품으로 저작권 등록은 하지 말아 주세요.」 · 2026-12-17 성경 표기 「「네가 나를 사랑하느냐」 개역개정(요 21:16–17) © 대한성서공회」도 뺌 — 「맨위에 있잖아 빼자」(소개 글에 누가복음 5·22장·요한복음 21장이 있다. 다섯 어절 한 구절이고 옛 개역한글에도 같은 말이라 저작권 표시가 필요 없다)",
+  "published_said": "관리자 2026-12-18 「그리고 공개해」(악보 「틀릴 수 있다」 안내 고친 뒤)",
+  "published": "2026-12-18 12:4x KST — https://one-scroll-bible.com/songs/binson/ (main 50f58abf: origin/main 위에 songs/binson + .gitignore !/songs/ 만 얹어 ff, 가지 전체는 안 합침). 유튜브 「🎼 악보·MR 받기」 줄: 2026-12-18 원곡·1시간·기타 설명(sheet api)·고정 댓글(sheet comment-api, 고정 유지 확인) — 관리자 「응 넣어줘」. 남음: sitemap에 /songs/ 넣기",
+  "licence_updated": "2026-12-19 새 이용 문구 배포(관리자 「응 배포해」): main a5910139 — origin/main 위에 songs/binson 4파일만 얹음. 사이트 페이지·PDF 2개 새 크기 확인(253933·133692)"
+ },
+ "release": {
+  "_about": "음원 유통(스포티파이·애플뮤직 등) — motion/films/song/release.mjs가 올릴 묶음을 만든다(tasks/release.md)",
+  "distributor": "TuneCore",
+  "artist": "One Scroll Bible",
+  "content_id": true,
+  "said": "관리자 2026-12-17: 「우리가 먼저 등록하자 튠코어?」 → 「응 튠코어로 하고 Content ID는 꺼. 원스크롤바이블로 해야지 가수명은」",
+  "why": "남이 먼저 자기 곡으로 올리기 전에 날짜 찍힌 공식 발매 기록을 남긴다. Content ID는 끈다 — 켜면 교회 예배·커버 영상에 클레임이 걸려 「부르기·틀기·커버 자유」와 부딪힌다",
+  "cover": "SQ-serif",
+  "date": "2027-02-12",
+  "songwriter": null,
+  "status": "drafts_ready_wait_whitelist",
+  "cover_said": "관리자 2026-12-17 「기타 버전의 배에 있는 장면」 → 2026-12-22 「이왕 할꺼 빈손도 이번에만든것처럼 세련되게 (앨범커버이미지)」 — 같은 장면, 글만 명조·선·별",
+  "tracks": [
+   {
+    "label": ""
+   },
+   {
+    "version": "guitar",
+    "label": "기타 버전",
+    "how": "Suno v6 Pro 커버(원곡 기반) G-1을 정식 다운로드해 70bpm으로 맞춘 판 — 유튜브 기타 버전과 같은 음원",
+    "album_eq": "110:-1:0.7,2500:2:0.6",
+    "album_tail": 2.5,
+    "album_tail_note": "관리자 2026-12-23 「마지막 초에 쌱? 하는 소리가 맨끝에남」 — Suno 원본 마지막 0.1초의 고음 잡음을 지우고 앞 2.5초를 서서히 줄임",
+    "album_lufs": -13.5,
+    "album_lufs_note": "관리자 2026-12-23 「빈손 기타버전들이 소리가 좀더 큰느낌」 — 숫자(-12)는 같아도 조용한 대목이 1~2 dB 크고 목소리·기타 대역이 1.5 dB 많다 → 1.5 dB 낮춤"
+   }
+  ],
+  "tracks_said": "관리자 2026-12-17: 「곡수 제한없으면 기타 버전도 올리자」",
+  "account": {
+   "plan": "CORE $22.99/년",
+   "history": [
+    "2026-12-17 PayPal로 결제(주문 24246683) → 관리자 「결제 취소하고 카드를 바꿔야 할듯」 → 같은 날 환불 요청 티켓 7149847(Core 답장 3영업일, 환불 기한 12-31)",
+    "2026-12-17 20:43 EST(KST 12-18 10:43) 티켓 7149847 답(Paulo): 같은 계정에서 다시 청구할 방법은 없다 — 플랜은 2027-12-17까지 활성으로 남는다. 다시 사려면 새 TuneCore 계정을 만들어 원하는 결제 수단으로 사라 (이 답을 기록에 못 남겨 12-19에 같은 질문으로 새 티켓을 또 냄)",
+    "2026-12-18 환불 완료: $22.99 → 카드(TuneCore 메일, 지원팀 Leo 「processed your refund」). 카드 명세에는 5–7영업일",
+    "2026-12-18 확인(읽기만): 환불됐는데 Subscriptions에 Core 활성·갱신일 2027-12-17, Payment Preferences에 예전 PayPal(12-17 추가)이 그대로. 관리자는 PayPal 쪽에서 예전 계정을 끊고 카드를 뺐다고 함 → 돈 안 낸 플랜이라 이대로 발매하지 않는다. 지원팀에 새 결제 수단으로 결제할 방법을 묻고(관리자가 보냄), 결제 뒤 발매 정보 입력",
+    "2026-12-19 관리자 정정: PayPal은 같은 계정이고 그 안의 카드만 바꿨다 → 등록된 PayPal 그대로 다시 결제해도 됨(「결제 수단이 끊겼다」는 걱정은 틀림). 남은 일 = 환불된 Core를 다시 결제하는 방법",
+    "2026-12-19 확인(Browser 1, 읽기만): Subscriptions Core 활성·갱신 2027-12-17 그대로, Order History는 24246683(환불 영수증 붙음)뿐, Payment Preferences는 12-17 PayPal. 관리자: 기존 티켓 7149847 메일에 답장했으나 답이 없음",
+    "2026-12-19 관리자 「네가 직접 보내」 → 지원 채팅(Frankie 봇)은 사람 상담원 연결이 안 되고(Core에는 실시간 상담 없음 · 「Pro 우선 지원 1영업일」) 티켓 양식으로 보냄 → Music Distribution 티켓 접수(종류 My Account, 제목 「Core plan refunded (ticket 7149847) - how do I pay for it again?」, 같은 PayPal로 다시 결제하려면 장바구니에 다시 담나 그쪽이 청구하나). 답장은 계정 메일로 옴",
+    "2026-12-19 관리자 결정: 새 계정 안 만듦 — 튠코어가 활성으로 둔 지금 계정(Core, ~2027-12-17)으로 발매하고, 끝날 때(2027-12-17 갱신) 다시 결제한다. 갱신이 실패하면 발매곡이 내려가므로 그 전에 PayPal 결제 수단이 살아 있는지 확인",
+    "2026-12-22 16:09 KST 티켓 7152706 답(Rohan F.): 환불로 이 계정은 이미 다운그레이드 처리 대상 — 「2027-12-18까지 이 계정으로는 음원을 유통할 수 없다」, 유통하려면 튠코어에 쓴 적 없는 새 이메일로 새 계정을 만들고 플랜을 사라. → 12-17 Paulo의 답(플랜은 2027-12-17까지 활성)과 어긋나고, 12-19에 이미 제출(주문 24258175)·Content ID 전달까지 된 상태라 그 발매가 나가는지는 답에 없음",
+    "2026-12-23 17:00 KST 새 계정(원스크롤바이블) 메일 — Core $22.99 영수증(주문 24282523, 12-22 결제, 상태 Settled = 결제 완료). 관리자가 화면으로 보여 줌. 할 일 없음, 다음 갱신은 2027-12-22쯤"
+   ],
+   "renewal_check": "2027-12-10까지: Payment Preferences의 PayPal 유효 확인 → 12-17 자동 갱신 결제 확인(Order History에 새 주문)"
+  },
+  "also": {
+   "en": {
+    "_about": "영어로 부르는 판의 따로 낸 발매 — release.mjs --as=en",
+    "said": "관리자 2026-12-18 「그래 영어는 따로 등록해줘」 (제안: 한국어 발매에 끼우지 않음 — 발매마다 제목·언어 표시가 하나라 영어권 검색·추천에 잡히게)",
+    "title": "Are Your Hands Still Empty Today?",
+    "language": "영어",
+    "tracks": [
+     {
+      "version": "en",
+      "label": "",
+      "audio": "motion/films/kingdom/sound/theme/audio/sung-en-2.wav",
+      "how": "원곡 master를 Suno v6.1 커버(audio_influence 0.85)로 영어 가사 C를 부르게 한 판 2번 — 정식 다운로드(versions/en/sketches.json)"
+     },
+     {
+      "version": "en-guitar",
+      "label": "Guitar Version",
+      "audio": "motion/films/kingdom/sound/theme/audio/sung-en-guitar-EG-1-70bpm.wav",
+      "how": "한국어 기타판 G-1을 같은 영어 가사로 커버한 EG-1을 정식 다운로드해 70bpm으로 맞춘 판(versions/en/sketches.json guitar)",
+      "album_eq": "110:-1:0.7,2500:1.5:0.6",
+      "album_lufs": -13.5,
+      "album_lufs_note": "관리자 2026-12-23 「빈손 기타버전들이 소리가 좀더 큰느낌」 — 숫자(-12)는 같아도 조용한 대목이 1~2 dB 크고 목소리·기타 대역이 1.5 dB 많다 → 1.5 dB 낮춤"
+     }
+    ],
+    "lyrics": {
+     "file": "versions/en/lyrics-en.md",
+     "from": "## 가사안 C"
+    },
+    "cover": "SQ-en-serif",
+    "date": "2027-03-12",
+    "date_note": "영어 영상(국제 채널)을 공개한 뒤의 금요일. 한국어 발매와 따로",
+    "tunecore": {
+     "state": "초안 지움 — 이름 바꾼 뒤 다시"
+    },
+    "status": "옛 계정 초안(1234655434) 못 씀 — 새 계정에 다시 입력",
+    "date_old": "2027-01-22",
+    "tunecore_old": {
+     "release_id": "1234655434",
+     "url": "https://web.tunecore.com/releases/1234655434",
+     "state": "2026-12-19 초안 입력 끝(4/4 Ready to Submit) — 제출 안 함. 관리자 「응 초안 넣어둬」. 튠코어도 「첫 발매가 승인되기 전엔 준비만 되고 제출 불가」라고 막아 둠",
+     "filled": "발매: 제목·가수 원스크롤바이블·English·Christian/Gospel+Pop(Dance 밑 Pop 아닌 단독 Pop)·2027-01-22·이전 발매 아니요 · 가게 27곳 자동·소셜 5곳(release.content_id 물려받음) · 곡1 「Are Your Hands Still Empty Today?」 3:28 / 곡2 같은 제목 + 판 「Guitar Version」 3:18 · 작사·작곡 JEONGROK OH(Composer and Lyricist, 한국어 발매와 같음)·역할 programming+producer·커버 아님·가사 영어(binson-en-lyrics.txt)·성인 아님·틱톡 시작 0:43(1번, 첫 후렴 en-2 정렬 43.4초) · 표지 binson-en-cover.jpg",
+     "before_submit": [
+      "가수 칸: 「스포티파이에 음악 있나」가 아니요(새 프로필)로 들어가 있음 → 한국어판이 스포티파이에 들어가면 「예」+ 그 아티스트 ID로 바꾼다(발매 정보와 곡 둘 다). 애플은 발매 칸에 「예」가 미리 찍혀 있었다(ID 칸 없이) — 제출 전 확인",
+      "소셜 5곳 켬은 한국어판을 물려받은 기본값 — 영어판 Content ID 결정(국제 채널 영어 노래 영상 4개 화이트리스트)과 함께 확인",
+      "제출(장바구니 Release Music)은 관리자 OK"
+     ]
+    }
+   }
+  },
+  "date_said": "관리자 2026-12-22 「한글 러브 먼저 그 다음 빈손한글 그리고 영어순서로 하자」 — 그만하고 01-29 · 빈손 02-12 · Have You Had 02-26 · Are Your Hands 03-12 (정한 날짜 넷을 새 순서로)",
+  "p_year": 2026,
+  "p_year_note": "℗ 연도 = 녹음이 처음 공개된 해(유튜브 2026-12). 발매일(2027)이 아니다 — 영어판도 2026-12 공개라 같음",
+  "tunecore": {
+   "state": "2026-12-23 0시: 관리자 「응 초안으로 넣어줘」 → 가수명 One Scroll Bible 추가(「YES, ADD ARTIST」), 네 초안 모두 4/4 「Ready to Submit」. 제출·장바구니 담기 안 함(장바구니 비어 있음). 저장 뒤 다시 열어 가사·작사가·틱톡 시작 확인",
+   "next": "① 티켓 7152706에 초안 번호로 화이트리스트 다시 요청(관리자 OK 뒤) ② 옛 「빈손」 내림·국제 채널 주장 3건 풀림 확인(12-26) ③ 화이트리스트 확인 ④ 장바구니 $0 확인하고 관리자 OK 뒤 제출. DISTRIBUTE 단추는 누르지 않는다",
+   "asked": "2026-12-22 관리자 「응 보내」 → 티켓 7152706에 답장(메일 1a29e13db319e7c7): ① 새 계정 가수명 원스크롤바이블 → One Scroll Bible(요금제 올림 없이) ② 제출 전에 두 채널 Content ID 화이트리스트. 답 기다림",
+   "answer": "2026-12-22 23:16 KST Rohan F.(메일 1a29e1c12c008bd8): ① 「원스크롤바이블」로 나간 발매가 없으니 One Scroll Bible로 올려도 된다, Additional Main Artist 요금 없음 ② 화이트리스트는 발매를 올린(upload) 뒤 다시 연락하면 도와준다 — 초안만으로 되는지 제출이 필요한지는 안 적힘",
+   "drafts": {
+    "elijah": "1234673469 (Single, 2027-01-29)",
+    "binson": "1234673488 (Album 2곡, 2027-02-12)",
+    "elijah-en": "1234673507 (Single, 2027-02-26)",
+    "binson-en": "1234673520 (Album 2곡, 2027-03-12)"
+   },
+   "asked_whitelist": "2026-12-23 관리자 「응 보내」 → 티켓 7152706 답장(메일 1a29e44397a61c47): 초안 네 번호, 제출 전 두 채널 화이트리스트. 답 기다림",
+   "answer_whitelist": "2026-12-23 03:32 KST Maria R.(메일 1a29f06e47c87a57): 담당 부서로 넘김, 영업일 3–4일 안에 답 준다고 함(성탄절을 빼면 12-29~30쯤). 화이트리스트가 된 것은 아님 — 답 오기 전 제출 안 함"
+  },
+  "social": {
+   "youtube_music": true,
+   "content_id_shorts": true,
+   "facebook_instagram": true,
+   "tiktok": true,
+   "capcut": true
+  },
+  "content_id_said": "관리자 2026-12-19 「쇼츠릴스에서 음악이 안나오는건 아쉬운데」 → 머무르 「꿈꾸던 어른이 되었나요?」 쇼츠 사운드: 공식 음악 6.8만 Shorts vs 원본 사운드 509 → 「거기 문구를 바꿔 그리고 켜자」 — Content ID/Shorts·Facebook/Instagram 켬(튠코어 저장 확인), 이용 문구에서 「틀기 자유」 뺌",
+  "content_id_facts": "튠코어 안내(2026-12-19 읽음): 녹음(소리)만 찾는다 — 정확히 같은 음원만, 라이브·커버는 못 잡는다 → 부르기·커버는 자유 그대로. 원곡 음원을 쓴 남의 영상엔 광고+「TuneCore가 녹음 주장」 알림(막지 않음·경고 아님), 광고 수익 80%가 우리 몫. 우리 채널도 화이트리스트(Channel Preferences, web.tunecore.com/youtube_preferences — 유튜브 채널 연결 필요)를 안 하면 걸린다. 자격: 독점 권리·「제3자에게 이미 사용 허락한 곡」 아님(페북 글엔 「독점」 단서 없음) — 공개 이용 문구가 걸릴 수 있어 문구를 바꿈. 위반하면 계정 영구 차단 가능",
+  "whitelist": {
+   "state": "requested — 2026-12-19 12:45 KST 튠코어 Video Rights 티켓(Whitelisting/Channel Preference) 제출: 두 채널(UCtCcbrM2mCgfhSryo4SWxzg·UCOI5LbYpQGgHkcbMEStvnlw) 손 화이트리스트 요청(관리자 「응 보내」). 답은 계정 메일로 — 증명 요구가 오면 채널 정보란에 문구 잠시 넣기",
+   "how": "web.tunecore.com/youtube_preferences ① 유튜브 채널 연결(구글 로그인·권한 허락 = 관리자) ② 「No. … whitelist (exclude) my channel」 → 저장. 채널이 둘(한국·국제)이라 둘째 채널을 받는지 튠코어에 물어야 함. 발매(2027-01-08) 전에 끝낸다",
+   "channels": "한국 채널만 화이트리스트. 국제 채널은 관리자 2026-12-19 「두번째 채널은 냅두거나 해외에서 빼지뭐」 — 한국어 발매의 Content ID는 국제 채널 영어 영상(따로 만든 녹음)과 상관없다. 영어 발매(01-22) 입력 때 Content ID를 켤지(국제 채널 영어 노래 영상 4개에 우리 광고·주장이 붙음, 막히진 않음) 끌지 정한다",
+   "tried": "2026-12-19 열어 봄: ① 채널 연결 칸이 계속 LOADING(채널 요청 자체가 안 나감 — 제출 전이라 Content ID 대시보드가 비어 있는 탓으로 보임) → 「Release Music」 제출·승인 뒤 다시 열고, 그래도 안 되면 튠코어 문의. 발매일(01-08) 전에 끝낼 것 · 같은 날 관리자가 직접: 구글 팝업으로 「한눈에 보는 성경 이야기」(UCtCcbrM2mCgfhSryo4SWxzg) 연결은 되지만 No+저장 → 「We couldn't confirm that you own this YouTube channel」(두 번, 새로 고침 없이도). 브랜드 계정 소유 확인 실패로 보임 → 유튜브 스튜디오 권한에서 역할(소유자?) 확인, 아니면 튠코어 문의로 손 화이트리스트",
+   "cause": "관리자 확인(스튜디오 권한): 채널 소유자는 채널 전용 구글 계정, 개인 계정은 「관리자」 → 튠코어 소유 확인 실패. 구글 팝업에서 채널 전용(소유자) 계정으로 로그인해야 한다(소유권 이전은 하지 않는다) · 그런데 소유자(채널 전용) 계정으로 로그인해도 같은 「couldn't confirm」(관리자 2026-12-19) → 화면으로는 안 됨, 튠코어 고객센터에 채널 ID 두 개로 손 화이트리스트 요청",
+   "new_account": "2026-12-22 23:15 새 계정: 관리자가 구글로 연결 → 한국 채널(UCtCcbrM2mCgfhSryo4SWxzg)이 바르게 뜸 → No(whitelist) + 저장 → 또 「We couldn't confirm that you own this YouTube channel」, 저장 안 됨. 옛 계정·새 계정·관리자·소유자 계정 모두 같음 → 튠코어 쪽 확인 기능 문제로 보고 티켓(7152706·7153635)의 손 화이트리스트를 기다린다",
+   "asked_again": "2026-12-22 밤 관리자 「추가 메일도 보내」 → 티켓 7152706에 덧붙임: 새 계정에서도 소유 확인 오류, 두 채널 손 화이트리스트 요청. 답 기다림 · (이 메일은 23:16 답을 못 보고 23:32에 보낸 것)",
+   "why_korean_ok": "2026-12-19 결정은 한국 채널만 예외(관리자 「두번째 채널은 냅두거나 해외에서 빼지뭐」). 옛 계정에 한국 채널은 연결까지 됨(저장은 오류), 국제 채널은 연결 안 함 → 국제만 걸림. 한국이 정말 화이트리스트됐는지 확인받은 적은 없음"
+  },
+  "mr_note": "사이트 MR(binson-mr·binson-guitar-mr)은 발매곡이 아니지만 발매 녹음의 반주라 MR을 깐 영상도 Content ID에 걸릴 수 있다 — 이용 문구가 그걸 밝힘. 무료 MR = 비독점 허락이라 Content ID 자격(「독점」 허락만 제외)엔 문제없고, 메타 글엔 「독점」 단서가 없어 남는 위험은 같다. 영화 「kingdom」 음악은 horn 커버(따로 만든 녹음)만 써서 걸리지 않음",
+  "submitted": "2026-12-19 12:5x KST 「Release Music」 누름(관리자 「아니야 날짜 바꾸지 말자 제출해」 — 약관 동의 포함, $0) · 주문 24258175 · 발매일 2027-01-08 · 27개 가게 + 소셜 5곳. 다음: 튠코어 검토(영업일 2일쯤) → 승인 메일 → UPC·ISRC 기록 → 스포티파이·애플 아티스트 ID 받기(영어판 01-22용)",
+  "accelerator": "제출 화면: 「TuneCore Accelerator — You're opted in!」(자동 가입: Spotify Discovery Mode·YouTube Creator Music·Artist Pitches 등). Discovery Mode는 추천 노출 대신 그 재생분 로열티를 깎는다 — 관리자 2026-12-19 「그대로 둬」 → 유지(해제하려면 대시보드 Accelerate Your Career)",
+  "date_debate": "관리자 2026-12-19 「발매일을 25일로 하면 안되나?」 → 연말 가게 휴무(12/24–1/2)·스포티파이 추천 7일 전·한국 가게 2–3주 설명 → 「날짜 바꾸지 말자」",
+  "mail": "2026-12-19 관리자 「구글 지메일 연결해뒀으니 네가 메일 확인」 → 튠코어 메일(제출 확인 #24258175·Music Submitted·화이트리스트 티켓 자동 접수)은 Gmail 커넥터로 직접 본다",
+  "todo": [
+   "★ 계정 막힘(release.blocked) 먼저 — 관리자 결정",
+   "튠코어 승인 메일 → UPC·ISRC를 release에 기록",
+   "채널 화이트리스트 티켓 답(Gmail) — 증명 요구 시 채널 정보란 문구",
+   "스포티파이·애플 아티스트 ID 받기 → 영어판 초안(튠코어 1234655434, 입력 끝·제출 전)의 가수 칸에 넣고, 영어판 Content ID 켤지 결정 → 관리자 OK 뒤 제출",
+   "발매 7일 전까지 Spotify for Artists 프로필 받고 편집 추천 신청(01-01 전)",
+   "01-08 뒤: release.status live + 가게 링크, 유튜브 OAC, Musixmatch 가사"
+  ],
+  "claims": {
+   "checked": "2026-12-21 Studio(읽기만) — 관리자 「저작권 때문에 차단 안내 메일 옴」(메일은 채널 계정으로 와서 Gmail 커넥터엔 없음)",
+   "korean_channel": "UCtCcbrM2mCgfhSryo4SWxzg — 소유권 주장 0건(동영상·Shorts)",
+   "intl_channel": "UCOI5LbYpQGgHkcbMEStvnlw — TuneCore 주장 3건(저작권-오디오, 0:00 전체, 우리 한국어 발매가 영어 커버의 같은 반주를 잡음): 영어 기타판 세로 전곡 Shorts(3:00) = 전 세계 차단·수익 불가 / 영어 가사 영상(3:27)·영어 기타 가사 영상(3:18) = 수익 창출 제한(시청은 됨)",
+   "lesson": "튠코어 안내의 「막지 않음」은 긴 동영상 얘기 — 1분 넘는 Shorts에 Content ID 주장이 붙으면 유튜브가 전 세계 차단한다. 국제 채널을 화이트리스트에서 뺀 결정(12-19)은 이걸 모르고 한 것",
+   "asked": "2026-12-21 관리자 「응 보내」 → 화이트리스트 티켓 #7153635 메일에 답장: 국제 채널 3건(EmdQvJfMezI 차단·hN9ncZWn3Dk·0miqETzCyps 수익 제한) 풀어 달라 + 두 채널 화이트리스트 다시 요청",
+   "note": "가게 발매일(2027-01-08) 전인데 주장이 걸림 = 튠코어가 Content ID 참조 음원을 유튜브에 먼저 넘긴 것(가게 공개와 별개). 승인 메일은 아직 없음"
+  },
+  "blocked": {
+   "at": "2026-12-22",
+   "why": "튠코어 지원팀: 이 계정으로는 2027-12-18까지 유통 불가(티켓 7152706)",
+   "affects": "「빈손」 한국어(01-08, 제출됨) · 영어 초안(01-22) · 「그만하고 싶은가요」 한·영 발매 계획",
+   "next": [
+    "12-26쯤 스튜디오에서 국제 채널 주장 3건이 풀렸는지 확인(읽기만)",
+    "관리자: 새 계정 가입·Core 결제(원스크롤바이블 이메일, 튠코어에 쓴 적 없는 이메일이어야 함 · 환불하지 않기)",
+    "새 계정에서 제출 전에 채널 화이트리스트부터(채널 소유자 구글 로그인)",
+    "그다음 「빈손」 한국어부터 다시 입력·제출 — 발매일은 관리자와 다시 정한다"
+   ],
+   "asked": "2026-12-22 관리자 「응 보내」 → 티켓 7152706에 답장(메일 1a29cb3e75dec78c): 제출한 1234654862가 01-08에 나가는지, 아니면 취소·Content ID 삭제·주장 해제하고 확인해 달라",
+   "new_account": "관리자 2026-12-22 「원스크롤바이블로 가입해야겠다」 — 새 튠코어 계정은 채널 소유자(원스크롤바이블) 구글 이메일로, 가입·결제는 관리자가 직접, 티켓 7152706 답(옛 제출 취소 확인) 뒤에 · 2026-12-22 관리자 「결제했어 one scroll boble로」 — 가입·결제 끝났다고 함(화면 확인은 아직: 두 크롬 다 로그아웃 상태). 새 계정 메일은 원스크롤바이블 메일함으로 가서 Gmail 커넥터(개인 메일)로는 안 보인다 → 관리자가 전달(자동 전달)해 줘야 점검 가능",
+   "answer": "2026-12-22 17:24 KST 티켓 7152706 답(Rohan F.) + Takedown Confirmation 메일(17:23): 「오늘도 빈손인가요」(UPC 859760332469) 모든 가게에서 내림 처리 — Content ID와 우리 영상 주장도 함께 풀린다고 함. 3–4일 안에 끝나면 새 계정으로 다시 올려도 된다(메일에는 가게가 내리는 데 최대 1주)",
+   "resolved": "2026-12-22 새 계정 Core 확인. 채널 화이트리스트(youtube_preferences) ①칸은 발매가 없는 계정에서는 LOADING에서 멈춤(옛 계정과 같음)"
+  },
+  "upc_old": "859760332469",
+  "date_old": "2027-01-08",
+  "date_note": "2027-01-08 발매는 취소됨(계정 문제). 새 날짜는 새 계정 제출 때",
+  "date_said_old": "관리자 2026-12-19 「응 1월 8일로 해」 → 조사(새 가수 첫 발매 둘을 같은 날 내면 가수 페이지 갈라짐) 뒤 「응 그렇게 나눠서 해」: 한국어 2027-01-08, 영어 2027-01-22 — 영어는 한국어 발매로 생긴 스포티파이·애플 가수 ID를 골라 낸다",
+  "tunecore_old": {
+   "release_id": "1234654862",
+   "url": "https://web.tunecore.com/releases/1234654862",
+   "state": "2026-12-19 제출됨(주문 24258175) — 검토 대기",
+   "filled": "발매: 제목·가수 원스크롤바이블(스포티파이·애플 새 프로필)·Korean·Christian/Gospel+Pop·2027-01-08·이전 발매 아니요 · 소셜: 5곳 모두(YouTube Music·Content ID/Shorts·TikTok·Facebook/Instagram·CapCut — 2026-12-19 관리자 「켜자」) · 곡: 작사·작곡 JEONGROK OH(Composer and Lyricist)·가수 역할 programming+producer·커버 아님·가사 한국어·성인 아님·틱톡 시작 0:46(1번, 첫 후렴) · 2번 판 이름 「기타 버전」 · 표지 SQ-dusk",
+   "songwriter_said": "관리자 2026-12-19 「응 그렇게 넣어」 — JEONGROK OH, Composer and Lyricist",
+   "ai_question": "양식 어디에도 AI 사용 질문이 없었다(발매·곡·소셜·장바구니) — 제출 전 확인 필요"
+  },
+  "cover_old": "SQ-dusk",
+  "artist_said": "관리자 2026-12-22 「가수명 바꿔도됨? 영어로 원 스크롤 바이블」 → One Scroll Bible (전에는 원스크롤바이블 — 나간 발매가 없어 가수 페이지 영향 없음)",
+  "master": {
+   "lufs": -12,
+   "tp": -2,
+   "said": "관리자 2026-12-23 「빈손듣다가 라브들으면 진짜 목소리 너무 작아 … 앨범은 크기 일반적인 너래들이랑 비슷하게 맞춰야할듯」 — 여섯 곡 같은 기준. 2026-12-23 튠코어 초안 넷의 음원을 앨범판으로 바꿈(파일 이름 …album-v1 / 그만하고 한국어만 elijah-album-v2A = 볼륨만, 관리자 「A로하자」). 제출 안 함. 여섯 곡을 관리자가 듣고 「음색은 괜찮고 1,3번 마지막초에 쌱? … 빈손 기타버전들이 소리가 좀더 큰느낌」 → 세 곡 고쳐 「들어보니 괜찮네 1,3,6번 새 파일로 바꿔줘」 → 같은 날 초안 교체: 1234673469 = elijah-album-v3 · 1234673488 2번 곡 = binson-guitar-album-v2 · 1234673520 2번 곡 = binson-en-guitar-album-v2(나머지 세 곡은 album-v1 그대로). 다시 열어 확인, 4/4 Ready, 제출 안 함"
+  }
+ },
+ "playlist_name": {
+  "ko": "노래 모아 보기",
+  "en": "Songs — Bible in One Scroll",
+  "said": "관리자 2026-12-21 「응 그렇게 바꿔줘」 — 「주제곡 모아 보기」/「Theme Songs — …」에서(「love」는 본편 없는 노래). 설명·고정 댓글 링크 문구도 바꿈(sheet api·comment-api, sung-sheet en api)"
+ },
+ "translate_notes": {
+  "lines": "L08 / L09 ask the listener (\"Are your hands empty again today?\") — keep the direct, tender question. L23 is Jesus' question from John 21:15–17 — take it from that Bible (\"do you love me?\"), without the name. Sentences run across L14→L17, L18→L20, L26→L27.",
+  "terms": "Peter / Jesus·Lord / sinner / the kingdom / the King",
+  "theology": "Peter's denial, Jesus' look and prayer, the threefold question, grace to an empty-handed sinner"
+ },
+ "loop_overlap_s": 0,
+ "_loop_overlap_s": "이미 올린 1시간 반복(2026-12-10)은 곡을 겹치지 않고 그대로 이어 만들었다 — captions.mjs 자막 시각용. 다시 만들면 build.mjs loop 기본 2.5 s 겹침(이 값을 지우거나 바꾼다)"
 }

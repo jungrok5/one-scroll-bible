@@ -1,0 +1,54 @@
+{
+ "_about": "「그만하고 싶은가요」 en 판 — 원곡 편집표(theme/mv-edit.json)를 이 판 시각으로 옮긴 것. song/version.mjs가 만든다, 손대지 말 것(원곡 편집표를 고치고 다시 돌린다).",
+ "duration": 229.8,
+ "xfade": 0.8,
+ "renders": [
+  [
+   "r01-en",
+   0,
+   229.8
+  ]
+ ],
+ "shots": [
+  [
+   0,
+   229.8,
+   0,
+   "en 판 시계로 다시 렌더한 그림 전체(clock.json)"
+  ]
+ ],
+ "title": null,
+ "end": {
+  "a": 215.5,
+  "b": 229.8,
+  "main": "Have You Had Enough Today?",
+  "sub": "The Story of Elijah · 1 Kings 19",
+  "y": 520,
+  "max_v": 850,
+  "on_card": true
+ },
+ "shorts": {},
+ "shorts_label": "Have You Had Enough Today? · The Story of Elijah (1 Kings 19)",
+ "lyric_y_v": 1510,
+ "lyric_scale": {
+  "v": 0.93
+ },
+ "lyric_box_h": 1400,
+ "_lyric": "세로: 영어는 두 줄로 접혀 네 줄이 되면 불·떡을 덮는다 → 글자 15 % 줄이고 조금 내림. 가로: 무대 문(1440 px) 밖으로 나가는 줄만 줄임",
+ "vfull": {
+  "cut": [
+   {
+    "from": 41.25,
+    "to": 68.97,
+    "xf": 0.2,
+    "said": "한국어 세로판과 같은 자리(관리자 2026-12-21 「A안이 좋겠다」): 1절 후렴+간주 8마디 27.72 s"
+   },
+   {
+    "from": 135.95,
+    "to": 149.845,
+    "xf": 0.3,
+    "said": "둘째 후렴 뒤 간주의 되풀이 4마디 13.895 s(박 상관 0.93) — 3분 안에 넣으려고"
+   }
+  ]
+ }
+}

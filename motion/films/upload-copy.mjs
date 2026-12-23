@@ -6,6 +6,8 @@
 // a keyframe every 2 s, no B-frames, yuv420p; BT.709 tagged; sound copied as it is; faststart.
 //   node motion/films/upload-copy.mjs <film> [h|v …]      (default: h v) → motion/out/<film>-<ori>-1440.mp4
 //   --res 2160   for a 4K copy instead (not needed so far)
+//   node motion/films/upload-copy.mjs <파일.mp4> …          → 그 옆에 <파일>-1440.mp4 (주제곡 영상 등 — 가로/세로는 파일 크기로; 관리자 2026-12-17
+//   「본편은 1440P로 올리고 있지 않나」 — 주제곡 영상도 유튜브엔 1440p)
 import { existsSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
@@ -16,9 +18,10 @@ const [film, ...oris] = args; if (!film) { console.error('usage: upload-copy.mjs
 // YouTube's recommended SDR 30 fps bitrates: 1440p 16 Mbps, 2160p 35–45 Mbps — CRF 18 under a cap a little above them
 const CAP = RES >= 2160 ? '45M' : '20M';
 // default: the cuts that go up — a long film's long portrait cut is not uploaded unless the owner said so (stages.mjs finalKeys/skipV)
-const keys = oris.length ? oris : await import('./pipeline/stages.mjs').then(S => S.finalKeys(S.ctx(film))).catch(() => ['h', 'v']);
-for (const o of keys) {
-  const src = join(OUT, `${film}-${o}-narr.mp4`), dst = join(OUT, `${film}-${o}-${RES}.mp4`);
+const files = film.endsWith('.mp4') ? [film, ...oris].map(f => { const p = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'json', f], { encoding: 'utf8' })).streams[0];
+  return { o: p.width > p.height ? 'h' : 'v', src: f, dst: f.replace(/\.mp4$/, `-${RES}.mp4`) }; })
+  : (oris.length ? oris : await import('./pipeline/stages.mjs').then(S => S.finalKeys(S.ctx(film))).catch(() => ['h', 'v'])).map(o => ({ o, src: join(OUT, `${film}-${o}-narr.mp4`), dst: join(OUT, `${film}-${o}-${RES}.mp4`) }));
+for (const { o, src, dst } of files) {
   if (!existsSync(src)) { console.error(`${src} 없음 — film.mjs run ${film} picture`); process.exitCode = 1; continue; }
   if (existsSync(dst) && statSync(dst).mtimeMs > statSync(src).mtimeMs) { console.log('up to date', dst); continue; }
   const [W, H] = o === 'h' ? [Math.round(RES * 16 / 9), RES] : [RES, Math.round(RES * 16 / 9)];

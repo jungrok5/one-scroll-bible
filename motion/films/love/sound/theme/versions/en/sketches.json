@@ -1,0 +1,113 @@
+{
+ "_about": "「그만하고 싶은가요」 영어로 부르는 판(국제 채널) — 관리자 2026-12-22 「일단 영어판 만들자」. 원곡(17H-1)을 Suno v6.1 커버(같은 선율·편곡)로 영어 가사 C를 부르게 함. 고르기 = 두 분이 suno.com 링크로 듣고, 내려받기는 고른 곡만 관리자 OK 뒤(tasks/sung.md 4).",
+ "lyrics": "versions/en/lyrics-en.md 가사안 C",
+ "source": "3988fb3d-bfff-461e-bb6e-2bc2f6c826bd",
+ "model": "v6.1",
+ "made": "2026-12-22 07:44 KST",
+ "style": "modern indie pop ballad, English lyrics, clear English diction, natural warm male vocal in chest voice, close-mic dry vocal with only a short plate reverb, audible natural breaths between phrases, slight rasp, conversational phrasing, steady pitch with gentle natural vibrato only on long notes, felt upright piano, real acoustic instruments, light fingerpicked acoustic guitar, warm upright bass, soft brushed live drums, minimal arrangement, warm analog recording, final chorus fuller with live band and soft strings",
+ "style_note": "원곡을 만든 v7 스타일(6-3 AI 티 줄이는 말)에서 korean → English lyrics·diction, 「72 bpm」·「drums enter at the second chorus」 뺌. negative_style은 원곡과 같게 + Korean lyrics",
+ "negative_style": "autotune, vocoder, robotic vocal, breathy whisper vocal, shimmer reverb, heavy reverb, glassy synth pad, key change, modulation, melisma, vibrato belting, 2000s ballad, string orchestra swell, hymn, church choir, gospel, organ, trot, female vocal, EDM drop, rap, Korean lyrics",
+ "cost": "커버 2번(4곡) — 남은 크레딧 1845에서",
+ "listen_note": "audio-listen(무료) 넷 다 69 bpm · D#(=E♭) major(원곡과 같음) · 이상한 순간 없음. 「jar of water」 줄이 넷 다 흐림. 목소리를 「female-sounding」이라 한 답이 셋 — 원곡(남성, 관리자가 고른 곡)도 같은 질문에 female이라 답함 → 이 도구의 성별 판단은 믿지 않는다(귀로 확인).",
+ "length_note": "넷 다 원곡(209.96 s)보다 김 — version.mjs 때 꼬리 무음 확인 후 --end(sung.md 5 함정)",
+ "sketches": [
+  {
+   "n": 1,
+   "id": "1e294fc8-b715-4867-bc0b-308e7a27b6ad",
+   "audio_influence": 0.85,
+   "key": "love-song-en-cover-C-ai85-20261222",
+   "sec": 221.56,
+   "url": "https://suno.com/song/1e294fc8-b715-4867-bc0b-308e7a27b6ad",
+   "listen": {
+    "odd": [],
+    "unclear": [
+     "0:08 wilderness",
+     "0:35 jar of water",
+     "1:00 · 2:17 say it all(약간 묻힘)",
+     "3:05 broom tree"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "id": "c3340e78-65c6-4f98-949e-0063f32997ac",
+   "audio_influence": 0.85,
+   "key": "love-song-en-cover-C-ai85-20261222",
+   "sec": 215,
+   "url": "https://suno.com/song/c3340e78-65c6-4f98-949e-0063f32997ac",
+   "listen": {
+    "odd": [],
+    "unclear": [
+     "0:08",
+     "0:36 jar of water",
+     "1:10 forty days",
+     "1:37 earthquake"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "id": "24ceca28-9d99-41fc-aeda-ab72b5736437",
+   "audio_influence": 0.6,
+   "key": "love-song-en-cover-C-ai60-20261222",
+   "sec": 229.8,
+   "url": "https://suno.com/song/24ceca28-9d99-41fc-aeda-ab72b5736437",
+   "listen": {
+    "odd": [],
+    "unclear": [
+     "0:08",
+     "0:35 jar of water",
+     "0:49–0:55 broom tree / gentle hand",
+     "1:44 There came a voice"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "id": "1952fcad-d3ae-4732-bb29-8a15105fcc98",
+   "audio_influence": 0.6,
+   "key": "love-song-en-cover-C-ai60-20261222",
+   "sec": 214.92,
+   "url": "https://suno.com/song/1952fcad-d3ae-4732-bb29-8a15105fcc98",
+   "listen": {
+    "odd": [],
+    "unclear": [
+     "0:35 jar of water",
+     "1:45 There came a voice",
+     "2:57 the very hand"
+    ]
+   }
+  }
+ ],
+ "pick": {
+  "n": 3,
+  "id": "24ceca28-9d99-41fc-aeda-ab72b5736437",
+  "said": "관리자 2026-12-22 「https://suno.com/s/KkQT68M3LuH2tn78 이걸로하자 3번인가」",
+  "downloaded": "2026-12-22 Suno 정식 WAV(다운로드 크레딧 1) → audio/sung-en-3.wav(git 밖) · .mp3",
+  "sec": 229.8,
+  "master": "audio/sung-en-3-master — 350 Hz 아래 -1.5 dB · 1.7 kHz +3 · 3.4 kHz +3(「빈손」보다 어둡다, 관리자 「소리가 좀 작은것 같아」) · 전체 +1.75 dB → -14 LUFS, 봉우리 -1.2 dB",
+  "alignment": "versions/en/en-3-lyrics-alignment.json — sung-check: 가사 자리 원곡과 같음, 둘째 후렴 뒤 간주만 4마디 김"
+ },
+ "dropped_pick": {
+  "n": 1,
+  "id": "1e294fc8-b715-4867-bc0b-308e7a27b6ad",
+  "said": "관리자 2026-12-22 「1번 노래로하자」",
+  "downloaded": "2026-12-22 Suno 정식 WAV(다운로드 크레딧 1) → audio/sung-en-1.wav(git 밖) · audio/sung-en-1.mp3",
+  "sec": 221.56,
+  "master": "audio/sung-en-1-master.wav(git 밖) · .mp3 — 전체 +2.4 dB(-17.7 → -15.3 LUFS, 원곡 마스터 -15.2와 같게, 봉우리 -1 dB에서 막음) · 끝에 3.4초 무음(끝 글자 읽을 시간). 구간 크기는 손대지 않음",
+  "alignment": "versions/en/en-1-lyrics-alignment.json — 낱말 전부 success",
+  "sections_lufs_raw": {
+   "verse1": -18.6,
+   "pre1": -15.7,
+   "chorus1": -16.3,
+   "verse2": -24.2,
+   "pre2": -21.8,
+   "chorus2": -18.7,
+   "bridge": -17.6,
+   "final_chorus": -15.5,
+   "outro": -17.7
+  },
+  "note": "2절이 후렴보다 약 8 dB 작다(원곡은 -15.9로 비슷) — 관리자가 들은 그대로 둠, 작게 들린다고 하시면 올린다",
+  "problem": "관리자 2026-12-22 「영어판은 수노들어봐야겠어 후렴부분 이상해」 — 원인: 1번만 「Under the broom tree」를 4.7초 끌어 후렴 줄이 한 줄씩 밀림(세 후렴 다, sung-check.mjs ✗ 9줄). 2·4번은 원곡과 같은 자리(✓), 3번 후렴도 같음 → 2번이나 4번으로 바꾸기를 권함(관리자 결정 대기)"
+ }
+}

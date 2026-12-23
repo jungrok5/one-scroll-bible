@@ -1,0 +1,77 @@
+{
+ "_about": "「love」 시안 4차 — 두 분이 가장 좋아한 5W-2(2차)를 Suno 구간 편집(reference_audio_ids + description = Replace Section)으로 B안: 브리지 「너는 내게로 돌아오라 / 내 아들을 내어 주었단다」 → 마지막 후렴 빼고 → 「내 사랑하는 아이야」 둘.",
+ "at": "2026-12-18 23:55 KST",
+ "service": "Suno Pro",
+ "source": {
+  "label": "5W-2",
+  "id": "b26b5f0c-19ce-495c-8207-ef73f2e84e07",
+  "share": "https://suno.com/s/6WMOPzVHyXTkf99W"
+ },
+ "approval": "관리자: B로 하자 (아내 「이 부분 삭제 어떰」 #5 → A 그대로 / B 십자가 한 줄 남김 중 B)",
+ "lyrics": "lyrics-v7.md",
+ "calls": [
+  {
+   "idempotency_key": "love-5W2-edit-B-20261218",
+   "lyrics": "lyrics-v7.md",
+   "title": "내가 널 잊을 줄 알았니 (5W-2 편집 B)",
+   "kind": "edit (Replace Section) of 5W-2",
+   "clips": [
+    {
+     "label": "7E-1",
+     "id": "e9d85a47-ac94-434b-866e-faf1482ed706",
+     "url": "https://suno.com/song/e9d85a47-ac94-434b-866e-faf1482ed706",
+     "sec": 267.1,
+     "heard": {
+      "lines": "너는 내게로 돌아오라 2:58 · 내 아들을 내어 주었단다 3:05 · (악기만 27초) · 내 사랑하는 아이야 3:36 · 내 사랑하는 아(…) 3:43",
+      "last_vocal_end": 225.4,
+      "tail": "피아노·패드·가벼운 타악 41.7초, 페이드",
+      "transition": "smooth",
+      "ending": "natural",
+      "verdict": "쓸 만함 — 가사는 B 그대로, 길이는 줄지 않음(악기만 27초 + 끝 42초). 마스터에서 다듬을 것"
+     }
+    },
+    {
+     "label": "7E-2",
+     "id": "39b33e6e-9fb1-4f39-8bfd-0c423f2e82c2",
+     "url": "https://suno.com/song/39b33e6e-9fb1-4f39-8bfd-0c423f2e82c2",
+     "sec": 218.8,
+     "heard": {
+      "lines": "내 아들을 내어 주었단다 2:57 · 「내 사랑은 … 아야」 되풀이",
+      "verdict": "못 씀 — 「너는 내게로 돌아오라」(사 44:22 인용) 빠짐, 「아이야」가 「아야」로 뭉개짐"
+     }
+    }
+   ]
+  },
+  {
+   "idempotency_key": "love-5W2-edit-B-retry-20261218",
+   "lyrics": "lyrics-v7.md",
+   "title": "내가 널 잊을 줄 알았니 (5W-2 편집 B 다시)",
+   "kind": "edit (Replace Section) of 5W-2 — 「악기 쉼 없이 · 3분 30초 안팎」을 더 적음",
+   "clips": [
+    {
+     "label": "7E-3",
+     "id": "544b75c6-e499-4bb3-ad8d-b76d3a1fdb4c",
+     "url": "https://suno.com/song/544b75c6-e499-4bb3-ad8d-b76d3a1fdb4c",
+     "sec": 278,
+     "heard": {
+      "verdict": "못 씀 — Suno 가사 기록상 4줄 브리지·한 줄 브리지·마지막 후렴이 다 남음(덧붙이기만 함)"
+     }
+    },
+    {
+     "label": "7E-4",
+     "id": "1c99859f-4294-44d4-bbb3-8d3387630056",
+     "url": "https://suno.com/song/1c99859f-4294-44d4-bbb3-8d3387630056",
+     "sec": 23.9,
+     "heard": {
+      "verdict": "못 씀 — 23.9초 조각"
+     }
+    }
+   ]
+  }
+ ],
+ "findings": [
+  "구간 편집(description)으로 「한 구간 빼기」는 4곡 중 1곡만 맞음. 맞은 곡도 뺀 자리를 악기로 채워 길이가 그대로(267초).",
+  "「악기 쉼 없이 · 몇 분에 끝내라」를 더 적은 두 번째 시도가 더 나빴다(덧붙이기만 · 24초 조각). 길이·쉼은 편집 지시로 잡지 말고, 받은 뒤 마스터에서 자른다."
+ ],
+ "downloaded": false
+}

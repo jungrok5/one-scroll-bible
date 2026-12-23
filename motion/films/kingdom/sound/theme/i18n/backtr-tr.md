@@ -52,3 +52,11 @@
 | lyrics_head | [Sözler — Türkçe çeviri] | [가사 — 터키어 번역] | |
 | short_from | “Tanrı'nın Egemenliği” filminin tema şarkısı “Boş Eller”den. | 「하나님 나라」 영화 주제곡 「빈손」에서. | |
 | ai_note | Bu şarkı yapay zekâ ile yapıldı. | 이 노래는 인공지능으로 만들었습니다. | |
+
+## 2026-12-17 guitar / title_full
+
+| key | text | 한국어 역번역 |
+|---|---|---|
+| guitar | Gitar Versiyonu | 기타 버전 |
+| guitar_intro | “Bugün de ellerin boş mu?”, bu kez yalnızca bir gitar ve bir sesle yeniden söylendi. | 「오늘도 빈손인가요」를 이번에는 기타 한 대와 목소리 하나로만 다시 불렀습니다. |
+| title_full | Bugün de ellerin boş mu? — Şarkının Tamamı \| “Tanrı'nın Egemenliği” Filminin Tema Şarkısı (OST) | 오늘도 빈손인가요 — 노래 전체 \| 영화 「하나님 나라」 주제곡(OST) (95자) |

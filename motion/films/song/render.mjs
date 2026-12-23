@@ -9,13 +9,13 @@ import { song, MOTION, OUT } from './lib.mjs';
 
 const [film, ori, ...only] = process.argv.slice(2).filter(a => a !== '--force'), force = process.argv.includes('--force');
 if (!['h', 'v'].includes(ori)) { console.error('usage: render.mjs <film> h|v [rNN…]'); process.exit(1); }
-const C = song(film), page = join(MOTION, 'films', film, 'mvclean.html'); mkdirSync(C.work, { recursive: true });
-copyFileSync(join(MOTION, 'films', film, 'film.html'), page);
+const C = song(film), page = join(MOTION, 'films', C.film, 'mvclean.html'); mkdirSync(C.work, { recursive: true });
+copyFileSync(join(MOTION, 'films', C.film, 'film.html'), page);
 try {
   for (const [name, from, to] of C.edit.renders) {
     if (only.length && !only.includes(name)) continue;
     const dst = join(C.work, `${ori}-${name}.mp4`); if (existsSync(dst) && !force) { console.log(`${name}: 있음`); continue; }
-    const r = spawnSync('node', ['motion/render.mjs', ori, '--page', `films/${film}/mvclean.html`, '--from', String(from), '--to', String(to), '--workers', '6'],
+    const r = spawnSync('node', ['motion/render.mjs', ori, '--page', `films/${C.film}/mvclean.html`, '--from', String(from), '--to', String(to), '--workers', '6'],
       { cwd: join(MOTION, '..'), env: { ...process.env, RENDER_QUERY: 'clean=1' }, stdio: ['ignore', 'ignore', 'inherit'] });
     if (r.status) { console.error(`${name}: 렌더 실패`); process.exit(1); }
     renameSync(join(OUT, `mvclean-${ori}.mp4`), dst); console.log(`${name}: ${from}–${to} → ${dst}`);

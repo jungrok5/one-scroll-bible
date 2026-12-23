@@ -305,10 +305,29 @@ if (cmd === 'whoami') {
   const r = await fetch(`https://www.googleapis.com/youtube/v3/captions/${t.id}?tfmt=srt`, { headers: { Authorization: 'Bearer ' + await token() } });
   if (!r.ok) { console.error('download failed', r.status, (await r.text()).slice(0, 200)); process.exit(1); }
   process.stdout.write(await r.text());
-} else if (cmd === 'category') {
-  // category <categoryId> <lang> <videoId…>: set the category and the title/description language, keeping title, description and tags
+} else if (cmd === 'publish-plan') {
+  // publish-plan <spec.json> [--dry] [--only k1,k2]: schedule a set of private uploads (scene Shorts). spec = { film, ok: "<the owner's words>",
+  // at: { <clip key>: "<ISO>" } } — ids come from uploaded.json global.films.<film>.clips, and publish_at is recorded there. Only the status
+  // changes (title, description, tags stay). Skips one already set to that time; refuses a time in the past. 1 + 50 units per Short
+  const F = rest.find(a => !a.startsWith('--')), dry = rest.includes('--dry'), only = rest.includes('--only') ? rest[rest.indexOf('--only') + 1].split(',') : null;
+  const s = JSON.parse(readFileSync(F, 'utf8')); if (!s.ok || !s.at) { console.log('spec needs ok (the owner said publish) and at'); process.exit(1); }
+  const UF = join(M, 'youtube', 'uploaded.json'), clips = u => u.global.films[s.film].clips; let bad = 0;
+  for (const [k, at] of Object.entries(s.at)) { if (only && !only.includes(k)) continue;
+    const id = clips(JSON.parse(readFileSync(UF, 'utf8')))[k]?.id, when = new Date(at).toISOString(); if (!id) { console.log(k, 'no id'); bad++; continue; }
+    const no = finalGuard(id); if (no) { console.log(no); bad++; continue; }
+    if (dry) { console.log(k, id, when, '(dry)'); continue; }
+    const cur = (await api('videos?part=status&id=' + id)).items?.[0]?.status;
+    if (cur?.privacyStatus === 'public') { console.log(k, id, 'already public'); continue; }
+    if (cur?.publishAt && Date.parse(cur.publishAt) === Date.parse(when)) { console.log(k, id, 'already', when); }
+    else { if (Date.parse(when) < Date.now() + 15 * 60e3) { console.log(k, id, when, 'is past — give it a new time'); bad++; continue; }
+      const r = await api('videos?part=status', { method: 'PUT', body: JSON.stringify({ id, status: { privacyStatus: 'private', publishAt: when, selfDeclaredMadeForKids: false, containsSyntheticMedia: false, embeddable: cur?.embeddable ?? true, license: cur?.license || 'youtube', publicStatsViewable: cur?.publicStatsViewable ?? true } }) });
+      console.log(k, id, '→', r.status.publishAt); }
+    const u = JSON.parse(readFileSync(UF, 'utf8')); Object.assign(clips(u)[k], { publish_at: when, privacy: 'private (scheduled)' }); writeFileSync(UF, JSON.stringify(u, null, 1)); }
+  process.exit(bad ? 1 : 0);
+} else if (cmd === 'category-lang') {
+  // category-lang <categoryId> <lang> <videoId…>: set the category and the title/description language, keeping title, description and tags
   // (Studio's default had turned to music 10 on the international Shorts, 2026-12-23 → 27, en). 1 unit + 50 per id
-  const [cat, lang, ...ids] = rest; if (!/^\d+$/.test(cat || '') || !lang || !ids.length) { console.log('usage: category <categoryId> <lang> <videoId…>'); process.exit(1); }
+  const [cat, lang, ...ids] = rest; if (!/^\d+$/.test(cat || '') || !lang || !ids.length) { console.log('usage: category-lang <categoryId> <lang> <videoId…>'); process.exit(1); }
   for (const x of (await api(`videos?part=snippet&id=${ids.join(',')}`)).items || []) { const { title, description, tags, defaultAudioLanguage } = x.snippet;
     const j = await api('videos?part=snippet', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: x.id, snippet: { title, description, tags, defaultAudioLanguage, categoryId: cat, defaultLanguage: lang } }) });
     console.log(`${x.id}: category ${j.snippet.categoryId}, language ${j.snippet.defaultLanguage}, tags ${(j.snippet.tags || []).length}/${(tags || []).length}`); }

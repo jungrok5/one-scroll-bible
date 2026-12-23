@@ -66,7 +66,7 @@ function Test-OsbAuthError([string]$Text) { return $Text -match 'Not logged in|P
 # a run that could not reach the channel Chrome did nothing useful — make it a failure (exit 3) instead of "성공"
 function Test-OsbNoChrome([string]$Text) { return $Text -match '채널 크롬 연결 없음' }
 
-function Invoke-ClaudeJob([string]$Name, [string]$Prompt, [string[]]$Tools, [string]$Script, [int]$Attempt = 0) {
+function Invoke-ClaudeJob([string]$Name, [string]$Prompt, [string[]]$Tools, [string]$Script, [int]$Attempt = 0, [string[]]$Deny = @('PowerShell')) {
   Enter-OsbLive
   # YT_* for the YouTube tools
   foreach ($k in [Environment]::GetEnvironmentVariables('User').Keys) { if ($k -like 'YT_*') { Set-Item "env:$k" ([Environment]::GetEnvironmentVariable($k, 'User')) } }
@@ -76,11 +76,11 @@ function Invoke-ClaudeJob([string]$Name, [string]$Prompt, [string[]]$Tools, [str
   "=== $(Get-Date -Format s) start$(if ($Attempt) { " (retry $Attempt)" })" | Out-File $log -Append -Encoding utf8
   Start-OsbChrome $log
   # 2026-11-16: claude prints UTF-8; PowerShell 5.1 read it as CP949. The prompt is one line without quotes (5.1 breaks native args at quotes).
-  & (Get-OsbClaude) -p $Prompt --chrome --output-format text --allowedTools @Tools 2>&1 | Out-File $log -Append -Encoding utf8
+  & (Get-OsbClaude) -p $Prompt --chrome --output-format text --allowedTools @Tools --disallowedTools @Deny 2>&1 | Out-File $log -Append -Encoding utf8
   $code = $LASTEXITCODE
   if ($code -ne 0 -and (Test-OsbAuthError (Get-OsbLogPart $log $from)) -and (Use-OsbToken)) {
     '--- CLI sign-in expired: once more with the setup-token (no Chrome tools) — open claude once to sign in again' | Out-File $log -Append -Encoding utf8
-    & (Get-OsbClaude) -p $Prompt --chrome --output-format text --allowedTools @Tools 2>&1 | Out-File $log -Append -Encoding utf8
+    & (Get-OsbClaude) -p $Prompt --chrome --output-format text --allowedTools @Tools --disallowedTools @Deny 2>&1 | Out-File $log -Append -Encoding utf8
     $code = $LASTEXITCODE; Hide-OsbToken
   }
   if ($code -eq 0 -and (Test-OsbNoChrome (Get-OsbLogPart $log $from))) { $code = 3 }

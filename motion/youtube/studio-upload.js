@@ -55,6 +55,9 @@ window.__osbUpload = async (L, { save = true, key = 'film', entry = null, ai = f
   checks.private = D.querySelector('tp-yt-paper-radio-button[name="PRIVATE"]').getAttribute('aria-checked');
   await wait(() => /업로드 완료|처리/.test(D.querySelector('ytcp-video-upload-progress')?.innerText || ''), 600000);
   checks.url = [...D.querySelectorAll('a')].map(a => a.href).find(h => /youtu\.be\//.test(h));
+  // the day's upload limit (2026-12-22, after 8 scene Shorts) shows only as a red line in the footer, with no video link — the video is
+  // NOT saved, though this check used to say saved. Stop there; more needs the owner's own '인증하기' or 24 h.
+  if (/업로드 한도/.test(D.innerText)) { checks.error = '일일 업로드 한도 도달 — 저장 안 됨'; checks.done = true; window.__osbResult = checks; return checks; }
   if (save && checks.private === 'true' && (L === 'ko' || checks.notify !== 'true') && checks.ai === 'true' && labels.includes(checks.language)) {
     D.querySelector('#done-button').click(); await sleep(3000);
     [...document.querySelectorAll('ytcp-button, button')].find(b => b.innerText?.trim() === '닫기' && b.offsetParent)?.click();
@@ -73,4 +76,21 @@ window.__osbChain = async langs => { const sleep = ms => new Promise(r => setTim
     }
     let r; try { r = await window.__osbUpload(L); } catch (e) { r = { L, error: e.message }; }
     window.__osbLog.push(r); if (!r.saved) break; await sleep(2500);
+  } window.__osbLog.push('END'); };
+// Several ready entries in a row (a set of scene Shorts): __osbEntries('en', await (await fetch(S + 'films/<film>/clips-intl-en-upload.json')).json(), ['C1', …])
+// — without awaiting; read window.__osbLog ({ k, saved, … }, last item 'END'). Stops at the first one not saved. 2026-12-22: the "동영상 처리 중"
+// dialog left after a save kept the next upload dialog from opening — it is closed first and the dialog is opened by the 만들기 menu if the route fails.
+window.__osbEntries = async (L, E, keys = Object.keys(E), opt = {}) => { const sleep = ms => new Promise(r => setTimeout(r, ms)); window.__osbLog = [];
+  const open = () => document.querySelector('ytcp-uploads-dialog input[type=file]'), base = location.pathname.match(/\/channel\/[\w-]+/)[0];
+  const go = u => { history.pushState({}, '', u); dispatchEvent(new PopStateEvent('popstate', { state: {} })); };
+  const vis = (sel, t) => [...document.querySelectorAll(sel)].find(b => b.offsetParent && (b.innerText || '').trim() === t);
+  for (const k of keys) {
+    for (let a = 0; a < 4 && !open(); a++) {
+      vis('ytcp-button, button', '닫기')?.click(); await sleep(1200);
+      if (a % 2 === 0) { go(base + '/videos/short'); await sleep(2500); go(base + '/videos/upload?d=ud'); }
+      else { vis('ytcp-button, button', '만들기')?.click(); await sleep(1000); vis('tp-yt-paper-item, [role=menuitem]', '동영상 업로드')?.click(); }
+      for (let t = 0; t < 8000 && !open(); t += 250) await sleep(250);
+    }
+    let r; try { r = await window.__osbUpload(L, { ...opt, entry: E[k] }); } catch (e) { r = { error: e.message }; }
+    window.__osbLog.push({ k, ...r }); if (!r.saved) break; await sleep(2500);
   } window.__osbLog.push('END'); };

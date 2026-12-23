@@ -14,7 +14,9 @@
     0.5,
     0.56
    ],
-   "zoom": 1.5
+   "zoom": 1.5,
+   "id": "_q-kPutc1SQ",
+   "applied": "2026-12-22"
   },
   "C2": {
    "t": 662,
@@ -23,7 +25,9 @@
     "“turned and looked”",
     "why did Peter weep bitterly?"
    ],
-   "payoff": "(en) Q114 「주께서 돌이켜 베드로를 보시니」 → Q115 「밖에 나가서 심히 통곡하니라」(눅 22:61–62)"
+   "payoff": "(en) Q114 「주께서 돌이켜 베드로를 보시니」 → Q115 「밖에 나가서 심히 통곡하니라」(눅 22:61–62)",
+   "id": "0NSlPFVLqw0",
+   "applied": "2026-12-22"
   },
   "C3": {
    "t": 947,
@@ -37,7 +41,9 @@
     0.45,
     0.56
    ],
-   "zoom": 1.6
+   "zoom": 1.6,
+   "id": "ua7e3tFxl7I",
+   "applied": "2026-12-22"
   },
   "S01": {
    "t": 28,
@@ -46,7 +52,9 @@
     "talk about most?",
     "over 80 times in the Gospels"
    ],
-   "payoff": "(en) N09 「예수님이 가장 많이 전하신 소식, 하나님 나라입니다」"
+   "payoff": "(en) N09 「예수님이 가장 많이 전하신 소식, 하나님 나라입니다」",
+   "id": "pS-5g6AogIw",
+   "applied": "2026-12-22"
   },
   "S02": {
    "t": 162,
@@ -55,7 +63,9 @@
     "why was that",
     "good news?"
    ],
-   "payoff": "(en) N43 사람이 밀어낸 그 왕이 다시 다스리시려고 친히 오셨다는 소식"
+   "payoff": "(en) N43 사람이 밀어낸 그 왕이 다시 다스리시려고 친히 오셨다는 소식",
+   "id": "oOlwFMgpwVI",
+   "applied": "2026-12-22"
   },
   "S03": {
    "t": 200,
@@ -64,7 +74,9 @@
     "what happened",
     "to the sick and to sinners?"
    ],
-   "payoff": "(en) Q41(눅 7:22) 맹인이 보며 … 가난한 자에게 복음이 전파된다 · Q42 「네 죄 사함을 받았느니라」"
+   "payoff": "(en) Q41(눅 7:22) 맹인이 보며 … 가난한 자에게 복음이 전파된다 · Q42 「네 죄 사함을 받았느니라」",
+   "id": "DpQBDgP7h-c",
+   "applied": "2026-12-22"
   },
   "S04": {
    "t": 309,
@@ -73,7 +85,9 @@
     "“Far be it from you”",
     "why did he stop Jesus?"
    ],
-   "payoff": "(en) N124 「베드로가 기다린 왕은, 죽는 왕이 아니었습니다」"
+   "payoff": "(en) N124 「베드로가 기다린 왕은, 죽는 왕이 아니었습니다」",
+   "id": "oc1XxJaMVxk",
+   "applied": "2026-12-22"
   },
   "S05": {
    "t": 370,
@@ -82,7 +96,9 @@
     "a King who serves",
     "his life as a ransom"
    ],
-   "payoff": "(en) Q11(막 10:45) 「인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고 …」"
+   "payoff": "(en) Q11(막 10:45) 「인자가 온 것은 섬김을 받으려 함이 아니라 도리어 섬기려 하고 …」",
+   "id": "cPgE_lQZ48M",
+   "applied": "2026-12-22"
   },
   "S06": {
    "t": 410,

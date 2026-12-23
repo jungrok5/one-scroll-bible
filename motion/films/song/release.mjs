@@ -31,8 +31,8 @@ const tracks = (R.tracks?.length ? R.tracks : [{}]).map((t, i) => {
   const vs = t.version && t.version !== AS ? '-' + (AS ? t.version.replace(AS + '-', '') : t.version) : '';
   const file = `${slug}${vs}-master.wav`, out = join(DIR, file);
   if (!src) problems.push(`${t.label || '원곡'} WAV 없음 — Suno 공식 다운로드로(관리자 OK 후)`);
-  // release.master(곡 묶음의 기준: lufs · tp) + tracks[].album_eq → 앨범용 마스터(album_master.py, tasks/release.md 「소리」). 없으면 그대로 옮긴다
-  else if (R0.master) console.log(execFileSync(process.env.OSB_PY || 'C:/Users/jungrok5/.venvs/osb-aicheck/Scripts/python.exe', ['-I', join(ROOT, 'motion/films/song/album_master.py'), src, out, '--lufs', String(R0.master.lufs), '--tp', String(R0.master.tp), ...(t.album_eq ? ['--eq', t.album_eq] : [])], { encoding: 'utf8' }).trim());
+  // release.master(곡 묶음의 기준: lufs · tp) + tracks[].album_eq · album_lufs(기타판처럼 조용한 편곡은 낮게) · album_tail(끝 잡음 지우고 서서히) → 앨범용 마스터(album_master.py, tasks/release.md 「소리」). 없으면 그대로 옮긴다
+  else if (R0.master) console.log(execFileSync(process.env.OSB_PY || 'C:/Users/jungrok5/.venvs/osb-aicheck/Scripts/python.exe', ['-I', join(ROOT, 'motion/films/song/album_master.py'), src, out, '--lufs', String(t.album_lufs ?? R0.master.lufs), '--tp', String(R0.master.tp), ...(t.album_eq ? ['--eq', t.album_eq] : []), ...(t.album_tail ? ['--tail', String(t.album_tail)] : [])], { encoding: 'utf8' }).trim());
   else execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-af', 'aresample=44100:resampler=soxr:dither_method=triangular', '-c:a', 'pcm_s16le', out]);
   const sec = src ? +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out]).toString() : 0;
   return { n: i + 1, file, ok: !!src, sec, title: t.title, label: t.label || '', how: t.version ? (t.how || '') : '' };

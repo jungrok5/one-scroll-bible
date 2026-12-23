@@ -25,6 +25,8 @@ window.TC = (() => {
     return { title: document.getElementById('name').value, artist: document.getElementById('creatives.0.name').value, spotify: document.getElementById('spotify_0_no').checked, apple: document.getElementById('apple_0_no').checked,
       lang: document.getElementById('language_code').innerText, g1: document.getElementById('primary_genre_id').innerText, g2: document.getElementById('secondary_genre_id').innerText, dateAt: [Math.round(r.x + 45), Math.round(r.y + r.height / 2)] };
   };
+  // 이미 올린 곡의 음원 바꾸기: k = 파일 칸 순서(앨범: 0 = 새 곡 추가, 1 = 1번 곡, 2 = 2번 곡 · 싱글: 0), as = 새 파일 이름(바뀐 걸 화면에서 알아보게)
+  const replace = async (name, k, as) => { const i = document.querySelectorAll('input[type=file]')[k], d = new DataTransfer(); d.items.add(new File([await (await fetch(S + name, { cache: 'no-store' })).blob()], as, { type: 'audio/wav' })); const z = d.files[0].size; i.files = d.files; i.dispatchEvent(new Event('change', { bubbles: true })); return as + ' ' + z; /* 앨범 칸은 change 뒤 비워진다 — 크기는 먼저 */ };
   const save = () => { const live = document.body.innerText.match(/Your release will go live on [^.]*/)?.[0]; setTimeout(() => btn(/^SAVE$/)[0].click(), 200); return live; };
   const upload = async names => { const i = document.querySelector('input[type=file]'); i.files = await files(names, 'audio/wav'); i.dispatchEvent(new Event('change', { bubbles: true })); return [...i.files].map(f => f.name + ' ' + f.size); };
   const dlg = () => [...document.querySelectorAll('[role=dialog], .MuiDialog-root, .MuiModal-root')].find(e => /Track Title/.test(e.innerText));
@@ -46,5 +48,5 @@ window.TC = (() => {
       radios: [...R.querySelectorAll('input[type=radio]:checked')].map(e => e.name + '=' + e.value), lyrics: [t.length, R.querySelector('textarea[name=lyrics]').value.length], tiktokAt: [Math.round(r.x + 60), Math.round(r.y + r.height / 2)] };
   };
   const art = async n => { const i = document.querySelector('input[type=file][accept*=jpeg]'); i.files = await files([n], 'image/jpeg'); i.dispatchEvent(new Event('change', { bubbles: true })); return i.files[0].size; };
-  return { details, save, upload, track, art };
+  return { details, save, upload, replace, track, art };
 })();

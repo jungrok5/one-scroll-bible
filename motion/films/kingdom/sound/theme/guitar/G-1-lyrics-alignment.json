@@ -1,0 +1,1952 @@
+{
+ "audio_id": "67859b75-f4c2-43e1-863b-b9367daf3735",
+ "status": "complete",
+ "words": [
+  {
+   "word": "밤",
+   "start_s": 14.806,
+   "end_s": 14.886,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "새",
+   "start_s": 15.197,
+   "end_s": 15.423,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 붙",
+   "start_s": 15.666,
+   "end_s": 15.746,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "들",
+   "start_s": 15.941,
+   "end_s": 16.289,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "고",
+   "start_s": 16.289,
+   "end_s": 16.4,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 버",
+   "start_s": 16.626,
+   "end_s": 16.706,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "텼",
+   "start_s": 16.866,
+   "end_s": 16.96,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "는",
+   "start_s": 16.964,
+   "end_s": 17.151,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "데",
+   "start_s": 17.406,
+   "end_s": 17.619,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n남",
+   "start_s": 18.14,
+   "end_s": 18.22,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "은",
+   "start_s": 18.612,
+   "end_s": 18.692,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 건",
+   "start_s": 18.96,
+   "end_s": 19,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 젖",
+   "start_s": 19,
+   "end_s": 19.44,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "은",
+   "start_s": 19.456,
+   "end_s": 19.536,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 그",
+   "start_s": 19.916,
+   "end_s": 19.996,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "물",
+   "start_s": 20.2,
+   "end_s": 20.555,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 하나",
+   "start_s": 20.555,
+   "end_s": 20.98,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n다",
+   "start_s": 22.141,
+   "end_s": 22.221,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 접",
+   "start_s": 22.351,
+   "end_s": 22.431,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "고",
+   "start_s": 22.545,
+   "end_s": 22.64,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 돌아",
+   "start_s": 22.843,
+   "end_s": 23.235,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "가",
+   "start_s": 23.235,
+   "end_s": 23.44,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "려",
+   "start_s": 23.462,
+   "end_s": 23.68,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "던",
+   "start_s": 23.723,
+   "end_s": 23.803,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 새벽",
+   "start_s": 24.107,
+   "end_s": 24.64,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n그",
+   "start_s": 25.233,
+   "end_s": 25.313,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "분",
+   "start_s": 25.484,
+   "end_s": 25.564,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "이",
+   "start_s": 25.724,
+   "end_s": 25.893,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 내",
+   "start_s": 25.936,
+   "end_s": 26.067,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 배",
+   "start_s": 26.162,
+   "end_s": 26.534,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "에",
+   "start_s": 26.542,
+   "end_s": 26.737,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 오",
+   "start_s": 27.068,
+   "end_s": 27.148,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "르",
+   "start_s": 27.244,
+   "end_s": 27.436,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "셨",
+   "start_s": 27.436,
+   "end_s": 27.813,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "죠",
+   "start_s": 27.813,
+   "end_s": 27.893,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n\n말",
+   "start_s": 29.234,
+   "end_s": 29.314,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "씀",
+   "start_s": 29.425,
+   "end_s": 29.653,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "에",
+   "start_s": 29.7,
+   "end_s": 29.78,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 의",
+   "start_s": 29.967,
+   "end_s": 30.08,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "지",
+   "start_s": 30.08,
+   "end_s": 30.373,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "하",
+   "start_s": 30.383,
+   "end_s": 30.534,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "여",
+   "start_s": 30.544,
+   "end_s": 30.692,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 그",
+   "start_s": 30.918,
+   "end_s": 31.174,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "물",
+   "start_s": 31.22,
+   "end_s": 31.413,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "을",
+   "start_s": 31.462,
+   "end_s": 31.631,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 내",
+   "start_s": 31.763,
+   "end_s": 31.973,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "렸",
+   "start_s": 31.977,
+   "end_s": 32.251,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "죠",
+   "start_s": 32.287,
+   "end_s": 32.373,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n가득",
+   "start_s": 32.831,
+   "end_s": 33.253,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 찬",
+   "start_s": 33.255,
+   "end_s": 33.435,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 그",
+   "start_s": 33.548,
+   "end_s": 33.733,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "물",
+   "start_s": 33.77,
+   "end_s": 34.084,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 앞에",
+   "start_s": 34.084,
+   "end_s": 34.291,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 무",
+   "start_s": 34.411,
+   "end_s": 34.533,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "릎",
+   "start_s": 34.541,
+   "end_s": 34.693,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 꿇고",
+   "start_s": 34.735,
+   "end_s": 34.819,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n나는",
+   "start_s": 34.819,
+   "end_s": 34.902,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 죄인이라",
+   "start_s": 34.902,
+   "end_s": 35.222,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 고",
+   "start_s": 35.237,
+   "end_s": 35.39,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "백했",
+   "start_s": 36.401,
+   "end_s": 36.853,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "죠",
+   "start_s": 36.934,
+   "end_s": 37.006,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n나는",
+   "start_s": 37.006,
+   "end_s": 37.03,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 죄",
+   "start_s": 37.03,
+   "end_s": 37.346,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "인",
+   "start_s": 37.922,
+   "end_s": 38.002,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "이라",
+   "start_s": 38.836,
+   "end_s": 39.018,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 고",
+   "start_s": 39.516,
+   "end_s": 39.724,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "백",
+   "start_s": 39.724,
+   "end_s": 40.128,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "했",
+   "start_s": 40.128,
+   "end_s": 40.886,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "죠",
+   "start_s": 40.925,
+   "end_s": 41.014,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n\n오늘도",
+   "start_s": 45.364,
+   "end_s": 45.949,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 빈",
+   "start_s": 46.111,
+   "end_s": 46.191,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "손",
+   "start_s": 46.538,
+   "end_s": 47.013,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "인",
+   "start_s": 47.029,
+   "end_s": 47.355,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "가",
+   "start_s": 47.355,
+   "end_s": 47.677,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "요",
+   "start_s": 47.755,
+   "end_s": 47.922,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n애",
+   "start_s": 52.362,
+   "end_s": 52.453,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "써",
+   "start_s": 52.588,
+   "end_s": 52.694,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "도",
+   "start_s": 52.912,
+   "end_s": 52.992,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 늘",
+   "start_s": 53.142,
+   "end_s": 53.283,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 모",
+   "start_s": 53.365,
+   "end_s": 53.733,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "자",
+   "start_s": 53.749,
+   "end_s": 54.213,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "란",
+   "start_s": 54.256,
+   "end_s": 54.586,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "가",
+   "start_s": 54.586,
+   "end_s": 54.794,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "요",
+   "start_s": 54.949,
+   "end_s": 55.112,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n텅",
+   "start_s": 57.782,
+   "end_s": 57.862,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 빈",
+   "start_s": 58.266,
+   "end_s": 58.346,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 배",
+   "start_s": 59.135,
+   "end_s": 59.215,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 위에",
+   "start_s": 59.534,
+   "end_s": 59.97,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n그",
+   "start_s": 60.279,
+   "end_s": 60.454,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "분",
+   "start_s": 60.527,
+   "end_s": 60.694,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "이",
+   "start_s": 60.749,
+   "end_s": 60.88,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 앉",
+   "start_s": 60.957,
+   "end_s": 61.166,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "아",
+   "start_s": 61.166,
+   "end_s": 61.405,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 계",
+   "start_s": 61.405,
+   "end_s": 61.598,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "셨",
+   "start_s": 61.598,
+   "end_s": 61.928,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "죠",
+   "start_s": 62.053,
+   "end_s": 62.133,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n모든",
+   "start_s": 63.85,
+   "end_s": 64.01,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 걸",
+   "start_s": 64.326,
+   "end_s": 64.406,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 버",
+   "start_s": 64.616,
+   "end_s": 64.696,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "려",
+   "start_s": 64.754,
+   "end_s": 64.899,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "두",
+   "start_s": 65.449,
+   "end_s": 65.529,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "고",
+   "start_s": 65.887,
+   "end_s": 66.061,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n그",
+   "start_s": 67.485,
+   "end_s": 67.733,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "분",
+   "start_s": 67.784,
+   "end_s": 67.894,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "을",
+   "start_s": 67.911,
+   "end_s": 68.075,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 따라",
+   "start_s": 68.225,
+   "end_s": 69.028,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "가",
+   "start_s": 69.028,
+   "end_s": 69.308,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "요",
+   "start_s": 69.495,
+   "end_s": 69.669,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n\n죽",
+   "start_s": 76.71,
+   "end_s": 76.79,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "는",
+   "start_s": 77.182,
+   "end_s": 77.46,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 데",
+   "start_s": 77.597,
+   "end_s": 78.065,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "라도",
+   "start_s": 78.152,
+   "end_s": 78.312,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 간",
+   "start_s": 78.388,
+   "end_s": 78.468,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "다",
+   "start_s": 78.732,
+   "end_s": 78.812,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "더",
+   "start_s": 79.071,
+   "end_s": 79.151,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "니",
+   "start_s": 79.488,
+   "end_s": 79.568,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n닭",
+   "start_s": 79.944,
+   "end_s": 80.024,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "이",
+   "start_s": 80.179,
+   "end_s": 80.259,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 울",
+   "start_s": 80.441,
+   "end_s": 80.521,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "기",
+   "start_s": 80.788,
+   "end_s": 81.174,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 전",
+   "start_s": 81.193,
+   "end_s": 81.474,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 세",
+   "start_s": 81.897,
+   "end_s": 82.225,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 번",
+   "start_s": 82.336,
+   "end_s": 82.416,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "이",
+   "start_s": 82.65,
+   "end_s": 82.933,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "나",
+   "start_s": 82.971,
+   "end_s": 83.175,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n불",
+   "start_s": 83.478,
+   "end_s": 83.558,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 곁",
+   "start_s": 83.863,
+   "end_s": 84.62,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "에",
+   "start_s": 84.824,
+   "end_s": 84.904,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 몸",
+   "start_s": 85.188,
+   "end_s": 85.334,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "을",
+   "start_s": 85.4,
+   "end_s": 85.417,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 녹",
+   "start_s": 85.417,
+   "end_s": 85.497,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "이",
+   "start_s": 85.864,
+   "end_s": 86.053,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "며",
+   "start_s": 86.061,
+   "end_s": 86.206,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n그",
+   "start_s": 86.758,
+   "end_s": 86.933,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "분",
+   "start_s": 86.996,
+   "end_s": 87.076,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "을",
+   "start_s": 87.169,
+   "end_s": 87.368,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 모",
+   "start_s": 87.509,
+   "end_s": 87.589,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "른",
+   "start_s": 87.829,
+   "end_s": 88.145,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "다",
+   "start_s": 88.204,
+   "end_s": 88.527,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 했",
+   "start_s": 88.788,
+   "end_s": 89.093,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "죠",
+   "start_s": 89.094,
+   "end_s": 89.174,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n\n돌",
+   "start_s": 90.376,
+   "end_s": 90.456,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "이",
+   "start_s": 90.565,
+   "end_s": 90.645,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "켜",
+   "start_s": 90.667,
+   "end_s": 90.9,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 보",
+   "start_s": 91.03,
+   "end_s": 91.11,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "시",
+   "start_s": 91.173,
+   "end_s": 91.413,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "던",
+   "start_s": 91.446,
+   "end_s": 91.577,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 그",
+   "start_s": 91.709,
+   "end_s": 92.21,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 눈",
+   "start_s": 92.21,
+   "end_s": 92.453,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "빛",
+   "start_s": 92.495,
+   "end_s": 92.575,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "에",
+   "start_s": 93.094,
+   "end_s": 93.159,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n밖",
+   "start_s": 93.159,
+   "end_s": 93.239,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "에",
+   "start_s": 93.373,
+   "end_s": 93.6,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 나",
+   "start_s": 93.673,
+   "end_s": 93.883,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "가",
+   "start_s": 93.883,
+   "end_s": 94.053,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 한",
+   "start_s": 94.106,
+   "end_s": 94.454,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "참",
+   "start_s": 94.467,
+   "end_s": 94.934,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "을",
+   "start_s": 94.999,
+   "end_s": 95.079,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 울",
+   "start_s": 95.394,
+   "end_s": 95.474,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "었",
+   "start_s": 95.635,
+   "end_s": 95.954,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "죠",
+   "start_s": 95.954,
+   "end_s": 96.053,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n날",
+   "start_s": 96.985,
+   "end_s": 97.334,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 위해",
+   "start_s": 97.377,
+   "end_s": 97.759,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 기",
+   "start_s": 99.158,
+   "end_s": 99.238,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "도",
+   "start_s": 99.343,
+   "end_s": 99.526,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "하",
+   "start_s": 99.696,
+   "end_s": 99.813,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "신",
+   "start_s": 99.813,
+   "end_s": 100.124,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 줄",
+   "start_s": 100.239,
+   "end_s": 100.453,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "도",
+   "start_s": 100.526,
+   "end_s": 100.606,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 모르",
+   "start_s": 100.781,
+   "end_s": 101.528,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "고",
+   "start_s": 101.528,
+   "end_s": 101.846,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n\n오늘도",
+   "start_s": 102.75,
+   "end_s": 103.331,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 빈",
+   "start_s": 103.468,
+   "end_s": 103.548,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "손",
+   "start_s": 103.887,
+   "end_s": 104.294,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "인",
+   "start_s": 104.315,
+   "end_s": 104.72,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "가",
+   "start_s": 104.72,
+   "end_s": 105.013,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "요",
+   "start_s": 105.034,
+   "end_s": 105.28,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n애",
+   "start_s": 109.739,
+   "end_s": 109.819,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "써",
+   "start_s": 109.927,
+   "end_s": 110.205,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "도",
+   "start_s": 110.338,
+   "end_s": 110.453,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 늘",
+   "start_s": 110.506,
+   "end_s": 110.773,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 모",
+   "start_s": 110.805,
+   "end_s": 111.093,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "자",
+   "start_s": 111.119,
+   "end_s": 111.574,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "란",
+   "start_s": 111.608,
+   "end_s": 111.964,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "가",
+   "start_s": 111.964,
+   "end_s": 112.293,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "요",
+   "start_s": 112.304,
+   "end_s": 112.574,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n텅",
+   "start_s": 115.174,
+   "end_s": 115.207,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 빈",
+   "start_s": 115.207,
+   "end_s": 115.654,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 배",
+   "start_s": 115.694,
+   "end_s": 116.151,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 위",
+   "start_s": 116.585,
+   "end_s": 116.934,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "에",
+   "start_s": 116.972,
+   "end_s": 117.441,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n그",
+   "start_s": 117.725,
+   "end_s": 117.893,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "분",
+   "start_s": 117.966,
+   "end_s": 118.133,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "이",
+   "start_s": 118.185,
+   "end_s": 118.327,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 앉",
+   "start_s": 118.396,
+   "end_s": 118.534,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "아",
+   "start_s": 118.541,
+   "end_s": 118.847,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 계",
+   "start_s": 118.847,
+   "end_s": 119.025,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "셨",
+   "start_s": 119.025,
+   "end_s": 119.402,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "죠",
+   "start_s": 119.475,
+   "end_s": 119.573,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n모든",
+   "start_s": 121.288,
+   "end_s": 121.665,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 걸",
+   "start_s": 121.769,
+   "end_s": 121.849,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 버",
+   "start_s": 122.051,
+   "end_s": 122.131,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "려",
+   "start_s": 122.192,
+   "end_s": 122.407,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "두",
+   "start_s": 122.876,
+   "end_s": 123.322,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "고",
+   "start_s": 123.322,
+   "end_s": 123.557,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n그",
+   "start_s": 124.915,
+   "end_s": 125.093,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "분",
+   "start_s": 125.151,
+   "end_s": 125.327,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "을",
+   "start_s": 125.327,
+   "end_s": 125.506,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 따",
+   "start_s": 125.583,
+   "end_s": 126.387,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "라",
+   "start_s": 126.387,
+   "end_s": 126.666,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "가",
+   "start_s": 134.053,
+   "end_s": 134.058,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "요",
+   "start_s": 134.058,
+   "end_s": 134.422,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n\n숯불",
+   "start_s": 134.581,
+   "end_s": 134.741,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 피",
+   "start_s": 135.042,
+   "end_s": 135.333,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "운",
+   "start_s": 135.35,
+   "end_s": 135.677,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 바",
+   "start_s": 135.956,
+   "end_s": 136.036,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "닷",
+   "start_s": 136.228,
+   "end_s": 136.614,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "가",
+   "start_s": 136.63,
+   "end_s": 136.946,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n아침",
+   "start_s": 137.643,
+   "end_s": 138.133,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "을",
+   "start_s": 138.177,
+   "end_s": 138.424,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 차",
+   "start_s": 138.581,
+   "end_s": 138.923,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "려",
+   "start_s": 138.923,
+   "end_s": 139.13,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 놓",
+   "start_s": 139.327,
+   "end_s": 139.413,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "고",
+   "start_s": 139.702,
+   "end_s": 139.909,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n네가",
+   "start_s": 140.465,
+   "end_s": 140.625,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 나를",
+   "start_s": 140.911,
+   "end_s": 141.269,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 사랑",
+   "start_s": 141.404,
+   "end_s": 142.263,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "하",
+   "start_s": 142.263,
+   "end_s": 142.694,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "느",
+   "start_s": 142.704,
+   "end_s": 142.926,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "냐",
+   "start_s": 142.926,
+   "end_s": 143.163,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n세",
+   "start_s": 144.001,
+   "end_s": 144.244,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 번",
+   "start_s": 144.36,
+   "end_s": 144.44,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 내",
+   "start_s": 144.536,
+   "end_s": 144.774,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 이름을",
+   "start_s": 144.819,
+   "end_s": 145.752,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 부르",
+   "start_s": 146.778,
+   "end_s": 146.938,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "셨",
+   "start_s": 147.993,
+   "end_s": 148.834,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "죠",
+   "start_s": 148.834,
+   "end_s": 148.934,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n\n오늘도",
+   "start_s": 152.348,
+   "end_s": 152.588,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 빈",
+   "start_s": 153.142,
+   "end_s": 153.222,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "손",
+   "start_s": 153.584,
+   "end_s": 153.974,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "인",
+   "start_s": 153.985,
+   "end_s": 154.394,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "가",
+   "start_s": 154.394,
+   "end_s": 154.638,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "요",
+   "start_s": 154.715,
+   "end_s": 154.9,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n빈",
+   "start_s": 159.401,
+   "end_s": 159.481,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "손",
+   "start_s": 159.673,
+   "end_s": 159.974,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 그대로",
+   "start_s": 159.994,
+   "end_s": 160.695,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 나",
+   "start_s": 160.893,
+   "end_s": 161.254,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "아",
+   "start_s": 161.281,
+   "end_s": 161.602,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "가",
+   "start_s": 161.614,
+   "end_s": 161.877,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "요",
+   "start_s": 161.964,
+   "end_s": 162.168,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n빈",
+   "start_s": 164.442,
+   "end_s": 164.522,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "손",
+   "start_s": 164.863,
+   "end_s": 165.333,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "인",
+   "start_s": 165.36,
+   "end_s": 165.674,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 죄",
+   "start_s": 166.205,
+   "end_s": 166.515,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "인",
+   "start_s": 166.717,
+   "end_s": 166.934,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "을",
+   "start_s": 166.966,
+   "end_s": 167.212,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n그",
+   "start_s": 167.397,
+   "end_s": 167.653,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 나",
+   "start_s": 167.662,
+   "end_s": 167.814,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "라",
+   "start_s": 167.842,
+   "end_s": 168.054,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "의",
+   "start_s": 168.075,
+   "end_s": 168.214,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 왕",
+   "start_s": 168.293,
+   "end_s": 168.304,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "이",
+   "start_s": 168.304,
+   "end_s": 168.534,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 부",
+   "start_s": 168.593,
+   "end_s": 168.691,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "르",
+   "start_s": 168.84,
+   "end_s": 168.92,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "셨",
+   "start_s": 169.117,
+   "end_s": 169.412,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "죠",
+   "start_s": 169.412,
+   "end_s": 169.494,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n모든",
+   "start_s": 171.037,
+   "end_s": 171.418,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 걸",
+   "start_s": 171.528,
+   "end_s": 171.608,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 버",
+   "start_s": 171.81,
+   "end_s": 171.89,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "려",
+   "start_s": 171.945,
+   "end_s": 172.131,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "두",
+   "start_s": 172.64,
+   "end_s": 173.079,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "고",
+   "start_s": 173.079,
+   "end_s": 173.308,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n그",
+   "start_s": 174.767,
+   "end_s": 174.934,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "분",
+   "start_s": 174.993,
+   "end_s": 175.147,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "을",
+   "start_s": 175.147,
+   "end_s": 175.413,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": " 따라",
+   "start_s": 175.431,
+   "end_s": 176.222,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "가",
+   "start_s": 176.222,
+   "end_s": 176.676,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "요\n\n",
+   "start_s": 176.676,
+   "end_s": 177.3,
+   "success": true,
+   "p_align": 1
+  }
+ ]
+}

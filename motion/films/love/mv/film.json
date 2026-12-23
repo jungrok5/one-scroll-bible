@@ -1,0 +1,15 @@
+{
+ "title": "그만하고 싶은가요 — MV (shadowstage, 사사 시대 극장 틀)",
+ "source": "ko",
+ "song": { "audio": "motion/films/love/sound/theme/audio/love-master.mp3", "duration": 209.96, "lyrics": "motion/films/love/sound/theme/mv-lyrics.json" },
+ "scenes": [
+  { "id": "s1", "label": "S1 verse1+pre1 (L01–L07)", "t0": 0, "dur": 40.9 },
+  { "id": "s2", "label": "S2 chorus1+interlude (L08–L13)", "t0": 40.9, "dur": 27.3 },
+  { "id": "s3", "label": "S3 verse2+pre2 (L14–L20)", "t0": 68.2, "dur": 41.3 },
+  { "id": "s4", "label": "S4 chorus2 (L08–L13)", "t0": 109.5, "dur": 27.3 },
+  { "id": "s5", "label": "S5 bridge (L21–L24)", "t0": 136.8, "dur": 27.6 },
+  { "id": "s6", "label": "S6 final chorus+outro (L08 L25 L10 L26–L28 L25)", "t0": 164.4, "dur": 45.56 }
+ ],
+ "fonts": { "base": [], "local": {} },
+ "fonts_note": "no words in the picture (lyrics and the end-card title are burned in by motion/films/song/build.mjs), so the parts load no fonts"
+}

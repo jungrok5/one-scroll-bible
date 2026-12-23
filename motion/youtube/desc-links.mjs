@@ -23,6 +23,8 @@ const U = JSON.parse(readFileSync(join(HERE, 'uploaded.json'), 'utf8'));
 const series = JSON.parse(readFileSync(join(HERE, 'intl-layout.json'), 'utf8')).series_order || [];
 const args = process.argv.slice(2), APPLY = args.includes('--apply'), only = args.includes('--id') ? args[args.indexOf('--id') + 1] : null;
 
+// the series films' landscape ids (the films in 「본편 모아 보기」) — offline, for tools that write descriptions themselves (song sheet.mjs)
+export const seriesIds = () => series.map(f => U[f]?.h?.id).filter(Boolean);
 export function targets() {
   const T = [['14분 해설판', U.film?.['ko-narr']?.id], ['14분 음악판', U.film?.ko?.id]];
   for (const f of series) { const F = U[f] || {}; T.push([`${f} 가로`, F.h?.id]); if (F.v?.long) T.push([`${f} 세로(긴 영상)`, F.v.id]);

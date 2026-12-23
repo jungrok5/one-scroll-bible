@@ -1,0 +1,117 @@
+{
+ "_about": "「love」 시안 7차 — 가사 v17 「그만하고 싶은가요」. 관리자 「응 만들어줘」(9I 커버+새 곡 약 20크레딧) 직후 「AI 티 나는 게 무엇인지 조사해서 AI 티 안 나게」 → 커버는 뺌(9I-1의 흠을 그대로 물려받고, 선율은 v5 가사에 맞춰진 것) · 같은 20크레딧으로 새 곡 2번. 9I 스타일에서 AI 티를 키우는 말(soft breathy · airy reverb · subtle electronic textures)을 빼고 dry close-mic · chest voice · natural breaths · 생악기로. 두 번째 호출은 weirdness 0.25 하나만 바꿈(한 번에 한 가지).",
+ "at": "2026-12-20 20:29 KST",
+ "service": "Suno Pro",
+ "model": "v6.1",
+ "vocal_gender": "male",
+ "approval": "관리자: 응 만들어줘 (#23 전) · AI 티 조사 지시",
+ "negative_style": "autotune, vocoder, robotic vocal, breathy whisper vocal, shimmer reverb, heavy reverb, glassy synth pad, key change, modulation, melisma, vibrato belting, 2000s ballad, string orchestra swell, hymn, church choir, gospel, organ, trot, female vocal, EDM drop, rap",
+ "section_tags": "[Intro – solo piano] · [Bridge – piano and voice only, soft] · [Final Chorus – fullest] · [Outro – solo piano, soft]",
+ "listen_question": "lead vocal only — pitch slide/wobble, smeared Korean syllables, thin/glassy sustains (timestamps) + missing lines · bridge softer · final chorus loudest (같은 질문을 빈손 1C-2 · 9I-1 · 9I-2에도 — 기준선)",
+ "baseline": {
+  "빈손 1C-2 (27438897)": {
+   "per_min": 2.4,
+   "spots": 8,
+   "sec": 203,
+   "final_chorus_loudest": true,
+   "note": "「slight」 위주"
+  },
+  "9I-1 (3866344e)": {
+   "per_min": 7.9,
+   "spots": 32,
+   "sec": 242
+  },
+  "9I-2 (d73cba74)": {
+   "per_min": 3.9,
+   "spots": 17,
+   "sec": 262
+  }
+ },
+ "calls": [
+  {
+   "idempotency_key": "love-lyr17-9Ih-20261220",
+   "kind": "new song",
+   "lyrics": "lyrics-v17.md (Suno 입력만 「니가」, 따옴표 뺌)",
+   "title": "그만하고 싶은가요",
+   "style": "modern korean indie pop ballad, natural warm male vocal in chest voice, close-mic dry vocal with only a short plate reverb, audible natural breaths between phrases, slight rasp, conversational phrasing, steady pitch with gentle natural vibrato only on long notes, felt upright piano intro, real acoustic instruments, light fingerpicked acoustic guitar, warm upright bass, soft brushed live drums enter at the second chorus, minimal arrangement, warm analog recording, final chorus fuller with live band and soft strings, 72 bpm",
+   "clips": [
+    {
+     "label": "17H-1",
+     "id": "3988fb3d-bfff-461e-bb6e-2bc2f6c826bd",
+     "url": "https://suno.com/song/3988fb3d-bfff-461e-bb6e-2bc2f6c826bd",
+     "sec": 210,
+     "heard": {
+      "spots": 9,
+      "per_min": 2.6,
+      "final_chorus_loudest": true,
+      "bridge_softer": true,
+      "missing_lines": false,
+      "final_chorus_loudest_measured": false,
+      "lufs": {
+       "chorus2": -14.4,
+       "bridge": -13.5,
+       "final_chorus": -14.9
+      }
+     }
+    },
+    {
+     "label": "17H-2",
+     "id": "70a17026-2ebd-43f6-be38-7b9ad6c6db64",
+     "url": "https://suno.com/song/70a17026-2ebd-43f6-be38-7b9ad6c6db64",
+     "sec": 231,
+     "heard": {
+      "spots": 7,
+      "per_min": 1.8,
+      "final_chorus_loudest": false,
+      "bridge_softer": true,
+      "missing_lines": false
+     }
+    }
+   ]
+  },
+  {
+   "idempotency_key": "love-lyr17-9Ih-lowweird-20261220",
+   "kind": "new song",
+   "controls": {
+    "weirdness": 0.25
+   },
+   "lyrics": "lyrics-v17.md (같음)",
+   "title": "그만하고 싶은가요",
+   "style": "modern korean indie pop ballad, natural warm male vocal in chest voice, close-mic dry vocal with only a short plate reverb, audible natural breaths between phrases, slight rasp, conversational phrasing, steady pitch with gentle natural vibrato only on long notes, felt upright piano intro, real acoustic instruments, light fingerpicked acoustic guitar, warm upright bass, soft brushed live drums enter at the second chorus, minimal arrangement, warm analog recording, final chorus fuller with live band and soft strings, 72 bpm",
+   "clips": [
+    {
+     "label": "17W-1",
+     "id": "661d22a8-6394-4637-8f41-ce4d8fb409d3",
+     "url": "https://suno.com/song/661d22a8-6394-4637-8f41-ce4d8fb409d3",
+     "sec": 230,
+     "heard": {
+      "spots": 20,
+      "per_min": 5.2,
+      "final_chorus_loudest": false,
+      "bridge_softer": true,
+      "missing_lines": false
+     }
+    },
+    {
+     "label": "17W-2",
+     "id": "89b4495f-8725-459b-a92d-f2f02828ecd9",
+     "url": "https://suno.com/song/89b4495f-8725-459b-a92d-f2f02828ecd9",
+     "sec": 242,
+     "heard": {
+      "spots": 7,
+      "per_min": 1.7,
+      "final_chorus_loudest": false,
+      "bridge_softer": true,
+      "missing_lines": false
+     },
+     "owners": "완전 AI 노래 같다"
+    }
+   ]
+  }
+ ],
+ "downloaded": "17H-1 (wav+mp3, 2026-12-20)",
+ "owners": {
+  "at": "2026-12-20 KST",
+  "said": "17H-1 · 17H-2 둘 중 고르는 중 · 17W-2는 완전 AI 노래 같다 · H 1·2 더 들어 보겠다"
+ }
+}

@@ -1,15 +1,379 @@
 {
- "_about": "썸네일 설정 — motion/films/song/thumbs.py가 읽는다. 채널 썸네일 결(Noto Sans KR Black, 흰 글 + 금색 큰 글, 왼쪽 어둡게), 글은 가사에서. h = 가로(1280×720, A/B/C = 스튜디오 '테스트 및 비교'), loop = 1시간판(빨간 띠), v = 세로 표지(쇼츠·릴스, 1080×1920 — 인스타 격자는 가운데 3:4만 보이므로 글은 y 240–1680 안). src = thumbs/src/ 그림(자막 없는 렌더에서 뽑음)",
+ "_about": "썸네일 설정 — motion/films/song/thumbs.py가 읽는다. 채널 썸네일 결(Noto Sans KR Black, 흰 글 + 금색 큰 글, 왼쪽 어둡게), 글은 가사에서. h = 가로(1280×720, A/B/C = 스튜디오 '테스트 및 비교'), loop = 1시간판(빨간 띠), v = 세로 표지(쇼츠·릴스, 1080×1920 — 인스타 격자는 가운데 3:4만 보이므로 글은 y 240–1680 안). src = thumbs/src/ 그림(자막 없는 렌더에서 뽑음) badge/badge_color = 띠(1시간 빨강, 기타 버전 나무색, 전곡 남색 — 관리자 2026-12-17). frame = 그림이 없으면 렌더에서 뽑을 [렌더, 본편 초](가로·세로 모두). note = 꼬리 글 앞 금색 ♫(노래 표시, 관리자 2026-12-17).",
  "tag": "하나님 나라 주제곡 · 오늘도 빈손인가요",
  "h": [
-  { "name": "A-boat", "src": "r01-44.jpg", "focus": 0.5, "bright": 1.05, "zoom": 1.0, "shade": 1.0, "top": "오늘도", "big": "빈손인가요", "tail": "하나님 나라 주제곡" },
-  { "name": "B-fire", "src": "r06-3.jpg", "focus": 0.5, "bright": 1.2, "zoom": 1.3, "shade": 0.95, "top": "세 번 부인한 그에게", "big": "사랑하느냐" },
-  { "name": "C-shore", "src": "r07-18.jpg", "focus": 0.46, "bright": 1.05, "zoom": 1.35, "shade": 1.0, "top": "빈손 그대로", "big": "나아가요" }
+  {
+   "name": "A-boat",
+   "src": "r01-44.jpg",
+   "focus": 0.5,
+   "bright": 1.05,
+   "zoom": 1,
+   "shade": 1,
+   "top": "오늘도",
+   "big": "빈손인가요",
+   "tail": "하나님 나라 주제곡",
+   "note": true
+  },
+  {
+   "name": "B-fire",
+   "src": "r06-3.jpg",
+   "focus": 0.5,
+   "bright": 1.2,
+   "zoom": 1.3,
+   "shade": 0.95,
+   "top": "세 번 부인한 그에게",
+   "big": "사랑하느냐"
+  },
+  {
+   "name": "C-shore",
+   "src": "r07-18.jpg",
+   "focus": 0.46,
+   "bright": 1.05,
+   "zoom": 1.35,
+   "shade": 1,
+   "top": "빈손 그대로",
+   "big": "나아가요"
+  },
+  {
+   "name": "G-dusk",
+   "src": "r01-7.jpg",
+   "frame": [
+    "r01",
+    71
+   ],
+   "focus": 0.5,
+   "bright": 1.08,
+   "zoom": 1,
+   "shade": 0.95,
+   "top": "오늘도",
+   "big": "빈손인가요",
+   "tail": "하나님 나라 주제곡 · 기타 버전",
+   "badge": "기타 버전",
+   "badge_color": [
+    176,
+    108,
+    44
+   ],
+   "for": "유튜브 기타 버전(가로) — 관리자 2026-12-17 1안으로, 배·사람 보이게 오른쪽으로",
+   "shift": 330,
+   "note": true
+  },
+  {
+   "name": "EN-A-boat",
+   "src": "r01-44.jpg",
+   "focus": 0.5,
+   "bright": 1.05,
+   "zoom": 1,
+   "shade": 1,
+   "top": "Are Your Hands",
+   "big": "Still Empty Today?",
+   "tail": "“The Kingdom of God” Theme Song",
+   "note": true,
+   "for": "국제 채널 영어 가로(원곡풍) — 한국어 A-boat와 같은 그림"
+  },
+  {
+   "name": "EN-G-dusk",
+   "src": "r01-7.jpg",
+   "frame": [
+    "r01",
+    71
+   ],
+   "focus": 0.5,
+   "bright": 1.08,
+   "zoom": 1,
+   "shade": 0.95,
+   "top": "Are Your Hands",
+   "big": "Still Empty Today?",
+   "tail": "“The Kingdom of God” Theme Song · Guitar Version",
+   "badge": "Guitar Version",
+   "badge_color": [
+    176,
+    108,
+    44
+   ],
+   "for": "국제 채널 영어 가로(기타판) — 한국어 G-dusk와 같은 그림",
+   "shift": 330,
+   "note": true
+  }
  ],
- "loop": { "name": "L-boat-1h", "from": "A-boat", "badge": "1시간 반복 듣기" },
+ "loop": {
+  "name": "L-boat-1h",
+  "from": "A-boat",
+  "badge": "1시간 반복 듣기",
+  "note": true
+ },
  "v": [
-  { "name": "V-boat", "src": "v-chorus1-2.jpg", "top": "오늘도", "big": "빈손인가요", "tail": "하나님 나라 주제곡", "frame": ["r01", 106.7] },
-  { "name": "V-fire", "src": "v-verse2.jpg", "top": "닭이 울기 전 세 번이나", "big": "모른다 했죠", "frame": ["r03", 631] },
-  { "name": "V-shore", "src": "v-final.jpg", "top": "빈손 그대로", "big": "나아가요", "frame": ["r07", 962] }
+  {
+   "name": "V-boat",
+   "src": "v-chorus1-2.jpg",
+   "top": "오늘도",
+   "big": "빈손인가요",
+   "tail": "하나님 나라 주제곡",
+   "frame": [
+    "r01",
+    106.7
+   ]
+  },
+  {
+   "name": "V-fire",
+   "src": "v-verse2.jpg",
+   "top": "닭이 울기 전 세 번이나",
+   "big": "모른다 했죠",
+   "frame": [
+    "r03",
+    631
+   ]
+  },
+  {
+   "name": "V-shore",
+   "src": "v-final.jpg",
+   "top": "빈손 그대로",
+   "big": "나아가요",
+   "frame": [
+    "r07",
+    962
+   ]
+  },
+  {
+   "name": "VF-full",
+   "src": "v-chorus1-2.jpg",
+   "top": "오늘도",
+   "big": "빈손인가요",
+   "tail": "하나님 나라 주제곡 · 전곡",
+   "badge": "전곡",
+   "badge_color": [
+    60,
+    90,
+    140
+   ],
+   "for": "인스타·스레드 일반판 전곡 세로 표지",
+   "note": true
+  },
+  {
+   "name": "VG-full",
+   "src": "v-r01-7.jpg",
+   "frame": [
+    "r01",
+    71
+   ],
+   "top": "오늘도",
+   "big": "빈손인가요",
+   "tail": "하나님 나라 주제곡 · 기타 버전",
+   "badge": "기타 버전",
+   "badge_color": [
+    176,
+    108,
+    44
+   ],
+   "for": "인스타·스레드 기타판 전곡 세로 표지",
+   "note": true
+  },
+  {
+   "name": "VF-yt-net",
+   "src": "v-r01-94.jpg",
+   "frame": [
+    "r01",
+    94
+   ],
+   "top": "오늘도",
+   "big": "빈손인가요",
+   "tail": "하나님 나라 주제곡 · 전곡",
+   "badge": "전곡",
+   "badge_color": [
+    60,
+    90,
+    140
+   ],
+   "note": true,
+   "for": "유튜브 세로 전곡 쇼츠 표지(관리자 2026-12-17 1안)"
+  },
+  {
+   "name": "VF-yt-fire",
+   "src": "v-r06-925.jpg",
+   "frame": [
+    "r06",
+    925
+   ],
+   "top": "오늘도",
+   "big": "빈손인가요",
+   "tail": "하나님 나라 주제곡 · 전곡",
+   "badge": "전곡",
+   "badge_color": [
+    60,
+    90,
+    140
+   ],
+   "note": true,
+   "draft": "유튜브 세로 전곡 쇼츠 표지 시안 — 후렴 조각(V-boat)과 같은 배 그림이라 바꿈(관리자 2026-12-17 「시안 보여줘」) — 안 고름"
+  },
+  {
+   "name": "VF-yt-walk",
+   "src": "v-r08-1000.jpg",
+   "frame": [
+    "r08",
+    1000
+   ],
+   "top": "오늘도",
+   "big": "빈손인가요",
+   "tail": "하나님 나라 주제곡 · 전곡",
+   "badge": "전곡",
+   "badge_color": [
+    60,
+    90,
+    140
+   ],
+   "note": true,
+   "draft": "유튜브 세로 전곡 쇼츠 표지 시안 — 후렴 조각(V-boat)과 같은 배 그림이라 바꿈(관리자 2026-12-17 「시안 보여줘」) — 안 고름"
+  },
+  {
+   "name": "EN-VF-net",
+   "src": "v-r01-94.jpg",
+   "frame": [
+    "r01",
+    94
+   ],
+   "top": "Are Your Hands",
+   "big": "Still Empty Today?",
+   "tail": "“The Kingdom of God” Theme Song",
+   "badge": "Full Song",
+   "badge_color": [
+    60,
+    90,
+    140
+   ],
+   "note": true,
+   "for": "국제 채널 영어 세로 전곡 쇼츠 표지 — 한국어 VF-yt-net과 같은 그림"
+  },
+  {
+   "name": "EN-VG-full",
+   "src": "v-r01-7.jpg",
+   "frame": [
+    "r01",
+    71
+   ],
+   "top": "Are Your Hands",
+   "big": "Still Empty Today?",
+   "tail": "“The Kingdom of God” Theme Song",
+   "badge": "Guitar Version",
+   "badge_color": [
+    176,
+    108,
+    44
+   ],
+   "for": "국제 채널 영어 기타판 세로 전곡 쇼츠 표지 — 한국어 VG-full과 같은 그림",
+   "note": true
+  }
+ ],
+ "sq": [
+  {
+   "name": "SQ-dusk",
+   "src": "r01-7.jpg",
+   "frame": [
+    "r01",
+    71
+   ],
+   "ori": "h",
+   "focus": 0.5,
+   "zoom": 1.1,
+   "bright": 1.05,
+   "place": "top",
+   "top": "오늘도",
+   "big": "빈손인가요",
+   "artist": "원스크롤바이블",
+   "for": "음원 표지 — 관리자 2026-12-17 「기타 버전의 배에 있는 장면」(G-dusk와 같은 노을 배)"
+  },
+  {
+   "name": "SQ-en-dusk",
+   "src": "r01-7.jpg",
+   "frame": [
+    "r01",
+    71
+   ],
+   "ori": "h",
+   "focus": 0.5,
+   "zoom": 1.1,
+   "bright": 1.05,
+   "place": "top",
+   "top": "Are Your Hands",
+   "big": "Still Empty Today?",
+   "artist": "원스크롤바이블",
+   "for": "영어 발매 표지 — 한국어 표지(SQ-dusk)와 같은 그림, 글만 영어 제목. 가수명은 등록 정보와 같게 원스크롤바이블"
+  },
+  {
+   "name": "SQ-boat",
+   "src": "r01-44.jpg",
+   "ori": "h",
+   "focus": 0.5,
+   "top": "오늘도",
+   "big": "빈손인가요",
+   "artist": "원스크롤바이블",
+   "for": "음원 표지 시안(안 고름) — 유튜브 원곡 썸네일(A-boat)과 같은 빈 배",
+   "place": "top"
+  },
+  {
+   "name": "SQ-net",
+   "src": "v-r01-94.jpg",
+   "ori": "v",
+   "focus": 0.45,
+   "top": "오늘도",
+   "big": "빈손인가요",
+   "artist": "원스크롤바이블",
+   "for": "음원 표지 시안(안 고름) — 세로 전곡 표지(VF-yt-net)의 그물"
+  },
+  {
+   "name": "SQ-shore",
+   "src": "r07-18.jpg",
+   "ori": "h",
+   "focus": 0.46,
+   "zoom": 1.1,
+   "top": "오늘도",
+   "big": "빈손인가요",
+   "artist": "원스크롤바이블",
+   "for": "음원 표지 시안(안 고름) — 바닷가 아침"
+  },
+  {
+   "name": "SQ-serif",
+   "src": "r01-7.jpg",
+   "frame": [
+    "r01",
+    71
+   ],
+   "serif": true,
+   "wide": 1300,
+   "cx": 1010,
+   "sky": 340,
+   "bright": 1.06,
+   "sub": "One Scroll Bible",
+   "line_w": 0.17,
+   "title": "오늘도 빈손인가요",
+   "title_w": 0.78,
+   "title_size": 0.1,
+   "title_y": 0.17,
+   "sub_size": 0.46,
+   "for": "관리자 2026-12-22 「이왕 할꺼 빈손도 이번에만든것처럼 세련되게」(앨범커버) — 고른 배 장면(SQ-dusk) 그대로, 글은 「그만하고 싶은가요」 표지와 같은 명조·선·별",
+   "drop": 0.08
+  },
+  {
+   "name": "SQ-en-serif",
+   "src": "r01-7.jpg",
+   "frame": [
+    "r01",
+    71
+   ],
+   "serif": true,
+   "wide": 1300,
+   "cx": 1010,
+   "sky": 340,
+   "bright": 1.06,
+   "sub": "One Scroll Bible",
+   "line_w": 0.17,
+   "title": "Are Your Hands\nStill Empty Today?",
+   "title_w": 0.82,
+   "title_size": 0.105,
+   "title_y": 0.12,
+   "drop": 0.2,
+   "sub_size": 0.42,
+   "for": "관리자 2026-12-22 「이왕 할꺼 빈손도 이번에만든것처럼 세련되게」(앨범커버) — 고른 배 장면(SQ-dusk) 그대로, 글은 「그만하고 싶은가요」 표지와 같은 명조·선·별 · 영어 제목"
+  }
  ]
 }

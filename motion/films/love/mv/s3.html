@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>그만하고 싶은가요 MV · S3 — 2절 + 프리코러스 2 (68.2–109.5)</title>
+</head>
+<body>
+<script src="lib.js"></script>
+<script src="kit-shadowstage.js"></script>
+<script src="frame.js"></script>
+<script src="cast.js"></script>
+<script src="s3-props.js"></script>
+<script>
+/* S3 — verse 2 + pre-chorus 2, song 68.2–109.5 s (L14–L20). No words in the picture. All beats in SONG seconds.
+   68.2–79.6  OUTSIDE. L14 「사십 일 밤낮을 걸어」 (19:8): the lamp comes up from S2's black; he walks away from the broom shrub
+              with one steady pace (a little brisker than in S1–S2: "in the strength of that food") while the panorama
+              scrolls under him (ground, hills and a far range on three parallax speeds, feet planted on the moving ground)
+              and the sky runs day↔night four times, faster than he walks: suns and moons arc over, clouds race.
+              L15 「캄캄한 굴속에 숨어」: the scroll slows to a stop as Mount Horeb rises out of the ground and slides in; he walks
+              on under its overhang into the black cave mouth and vanishes (ink into ink); the camera pushes into the dark.
+   79.6–109.5 INSIDE (the cut-away set, s3-props.js — S4 continues it). Up from the dark: he walks in, stops, turns to face
+              the mouth, sinks down; the camera eases back so he is small in the big chamber.
+              L16 「오직 나만 남았다고」 (19:10) small, alone, head on his knees.  L17 「그분께 하소연했죠」 he straightens, face
+              lifted, talks upward with two small open-hand gestures, then sinks back.
+              L18 「바람도 지진도 불도 지나고」 (19:11–12) outside the mouth, one on each word: wind (clouds race, paper scraps fly,
+              the shrubs bend) · earthquake (the set pieces inside the gate rattle, pebbles drop) · fire (red paper flames
+              sweep past, the cave lit warm, his shadow flickers on the wall).
+              L19 「세미한 소리 가운데」 complete stillness (stars hold), then one small soft light at the mouth.
+              L20 「니가 어찌하여 여기 있느냐」 (19:13) he lifts his head toward the light; the camera moves in a little. */
+const { clamp, lerp, ss, eo, eio, rng, mix, rgb, hex } = Pilot;
+const K = ShadowStage, C = K.C;
+const T0 = 68.2, DUR = 41.3;
+const FW = Frame.FW, FH = Frame.FH;
+
+// ================================================================ OUTSIDE (68.2–79.6)
+const G1 = 780, S1 = 1.0, V1 = 80, STRIDE1 = 84 * S1;     // ground line (lyric band = screen y ≥ 820), scale, pace px/s
+const J = { t0: 68.2, x0: 600, ta: 74.4, dr: 1.0 };       // the panorama scrolls at his pace until ta, then eases to a stop over dr
+const scroll = s => { if (s <= J.ta) return V1 * (s - J.t0); const u = clamp((s - J.ta) / J.dr); return V1 * (J.ta - J.t0) + V1 * J.dr * (u - u * u * u + u * u * u * u / 2); };
+let SCROLL_END;
+const hipX = s => J.x0 + V1 * (s - J.t0) - scroll(s);     // his pace on the ground never changes: hip speed + scroll speed = V1
+// day ↔ night: night keys N, day keys D (k 3 = night, ~0 = the kit's brightest, a peach day)
+const N = [68.2, 69.85, 71.35, 72.75, 74.2], D = [69.0, 70.6, 72.05, 73.4];
+const SKYK = [[68.2, 3], [69.0, .15], [69.85, 3], [70.6, .15], [71.35, 3], [72.05, .15], [72.75, 3], [73.4, .15], [74.2, 3]];
+const RISE = { at: 73.0, dur: 2.4, up: 720 };              // Horeb rises out of the ground while it slides in
+const PUSH = { at: 78.3, dur: 1.35, Z: 3.4, f: [926, 670], black: [78.85, 79.6] };
+const IN0 = 79.6;                                          // the cut to the inside (from black)
+let MAN1, OUT;
+
+function horeb() {   // in screen coords of its final place (after the scroll stops). The face is frontal: an arch in it, rock on both sides
+  const slope = [[560, G1 + 6], [590, 742], [624, 706], [660, 668], [700, 632], [736, 590], [770, 556], [806, 520], [838, 486], [866, 452], [896, 420], [930, 386],
+    [950, 350], [966, 318], [975, 270], [1000, 240], [1030, 196], [1052, 170], [1075, 128], [1098, 96], [1120, 70], [1140, 86], [1162, 108], [1190, 124], [1222, 160],
+    [1252, 186], [1280, 170], [1310, 150], [1336, 158], [1370, 190], [1410, 224], [1450, 256], [1530, 300], [1530, G1 + 6]];
+  const rock = K.addPoly(new Path2D(), K.jag(slope, 2.4, 41, 8));
+  const arch = [[836, G1 + 3], [832, 690], [838, 636], [856, 596], [884, 566], [920, 552], [956, 558], [986, 580], [1006, 616], [1016, 664], [1020, 720], [1022, G1 + 3]];
+  const hole = K.addPoly(new Path2D(), K.jag(arch, 1.6, 43, 7));
+  // darker rock facets on its face (cut paper laid on the flat)
+  const facets = new Path2D();
+  [[[1120, 74], [1150, 180], [1110, 300], [1080, 210]], [[1310, 154], [1350, 260], [1300, 380], [1290, 250]], [[1000, 244], [1040, 330], [1000, 430], [975, 330]],
+   [[1180, 300], [1250, 420], [1190, 560], [1150, 440]], [[1420, 236], [1470, 380], [1420, 520], [1400, 380]], [[720, 640], [770, 610], [760, 700], [700, 740]],
+   [[1100, 520], [1160, 600], [1120, 720], [1070, 640]]].forEach((q, i) => K.addPoly(facets, K.jag(q, 1.5, 50 + i, 7)));
+  return { rock, hole, facets, archR: 1016 };
+}
+
+function manOut(s) {
+  const x = hipX(s), ph = V1 * (s - J.t0) / STRIDE1;
+  const F = Object.assign(K.walk(x, G1, S1, 1, ph, STRIDE1, { lift: 8, lean: .11 }), MAN1.DRESS);
+  const sw = 6 * Math.sin(2 * Math.PI * ph) * S1, shN = K.shoulder(F, 1), shF = K.shoulder(F, 0);
+  F.hands = [[shF[0] + 3 * S1 + sw, shF[1] + 71 * S1], [shN[0] + 2 * S1 - sw, shN[1] + 71 * S1]];
+  F.tilt = .3; F.bob = Math.sin(4 * Math.PI * ph);
+  return F;
+}
+
+function drawOutside(ctx, s) {
+  const k = K.skyTrack(s, SKYK), pal = K.sky(ctx, k, { y1: G1 }), sc = scroll(s);
+  K.stars(ctx, clamp((k - 1.8) / 1.2), s, { y1: G1 - 240 });
+  // a sun arcs over each day, a moon over each night (both sink behind the far range)
+  const arc = (u, r, f) => { if (u <= 0 || u >= 1) return; f(lerp(110, 1330, u), G1 - 70 - 440 * Math.sin(Math.PI * u), r); };
+  const sa = clamp((1.7 - k) / .9), ma = clamp((k - 1.7) / .9) * .95;   // the sun only by day, the moon only by night
+  for (let i = 0; i < D.length; i++) arc((s - N[i]) / (N[i + 1] - N[i]), 34, (x, y, r) => K.sun(ctx, x, y, r, pal, sa));
+  for (let i = 0; i < D.length - 1; i++) arc((s - D[i]) / (D[i + 1] - D[i]), 30, (x, y, r) => K.moon(ctx, x, y, r, pal, ma));
+  if (s > D[3]) arc(.3 * eo((s - D[3]) / 1.9) + .004 * Math.max(0, s - 75.3), 30, (x, y, r) => K.moon(ctx, x, y, r, pal, ma));
+  // time-lapse clouds (fast while the days run, then a slow drift)
+  const cp = 5.2 * sc + 14 * (s - J.t0);
+  [[300, 190, 320, 5], [900, 280, 260, 9], [1500, 140, 380, 3]].forEach(([x0, y, w, sd]) => { const span = FW + 800, x = ((x0 - cp) % span + span) % span - 400; K.cloud(ctx, x, y, w, mix(pal.mid, pal.far, .4), sd); });
+  ctx.save(); ctx.translate(-.22 * sc, 0); K.layer(ctx, OUT.far, mix(pal.far, pal.mid, .28), { liftA: .1 }); ctx.restore();
+  ctx.save(); ctx.translate(-.55 * sc, 0); K.layer(ctx, OUT.hills, pal.mid2, { liftA: .16 }); ctx.fillStyle = rgb(pal.mid2); ctx.fill(OUT.trees); ctx.restore();
+  // Horeb: rises and slides in with the ground
+  const up = RISE.up * (1 - eo((s - RISE.at) / RISE.dur)), hx = SCROLL_END - sc, hcol = mix(pal.mid2, pal.far, .22);
+  if (up < RISE.up - 1) { ctx.save(); ctx.translate(hx, up); K.layer(ctx, OUT.horeb.rock, hcol, { liftA: .2, edge: 'rgba(170,165,215,.3)' });
+    ctx.fillStyle = rgb(mix(hcol, hex(C.ink), .3)); ctx.save(); ctx.clip(OUT.horeb.rock); ctx.fill(OUT.horeb.facets); ctx.restore();
+    ctx.save(); ctx.translate(3, -3); ctx.fillStyle = 'rgba(150,145,200,.22)'; ctx.fill(OUT.horeb.hole); ctx.restore();   // the arch's lit rim (moon)
+    ctx.fillStyle = C.ink; ctx.fill(OUT.horeb.hole); ctx.restore(); }
+  K.layer(ctx, OUT.ground, C.ground, { liftA: 0 });
+  ctx.save(); ctx.translate(-sc, 0); ctx.fillStyle = C.ground; ctx.fill(OUT.bits); Cast.drawBroom(ctx, OUT.shrub); ctx.restore();
+  // into the arch: ink into ink; once inside he is hidden past the arch's far side
+  const MF = manOut(s); ctx.save(); if (MF.hip[0] > 760) { ctx.beginPath(); ctx.rect(-10, -10, OUT.horeb.archR + hx + 10, FH + 20); ctx.clip(); } MAN1.draw(ctx, MF); ctx.restore();
+  return k;
+}
+
+// ================================================================ INSIDE (79.6–109.5)
+const M = () => Cave.MAN;
+const BT = { stop: 81.6, turn: [82.1, 82.5], crouch: [82.55, 83.55], slump: [83.55, 84.35],
+  g1: [90.2, 91.55], g2: [92.4, 93.3], speak: [89.6, 93.7] };
+// sitting: (lean, nod) keys — slumped (Cast.SLUMP); L17 straightens + face up; sinks back; L20 lifts his head to the light (two moves)
+const SL0 = Cast.SLUMP.lean, SD0 = Cast.SLUMP.nod;
+const SITK = [[84.35, SL0, SD0], [88.8, SL0, SD0], [89.5, .45, .5], [90.1, .4, -.22], [93.7, .4, -.22], [94.35, .45, .3], [95.0, SL0, SD0], [103.3, SL0, SD0], [104.45, .32, .52], [105.5, .3, -.12]];
+function sitAt(s) {
+  if (s <= SITK[0][0]) return [SITK[0][1], SITK[0][2]];
+  for (let i = 0; i < SITK.length - 1; i++) if (s <= SITK[i + 1][0]) { const a = SITK[i], b = SITK[i + 1], k = eio((s - a[0]) / (b[0] - a[0])); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
+  const z = SITK[SITK.length - 1]; return [z[1], z[2]];
+}
+function manIn(s) {
+  const MAN = M(), W = Cave.WALK, XM = Cave.XM, FEET = Cave.FEET, S = Cave.S;
+  const SL = () => MAN.seated(XM, FEET, SL0, SD0);
+  if (s < W.t1) return MAN.walk(s, W);
+  if (s < (BT.turn[0] + BT.turn[1]) / 2) return MAN.stop(W, (s - BT.stop) / .45);
+  let F = MAN.standLeft(W);
+  if (s < BT.crouch[0]) return F;
+  if (s < BT.slump[0]) {
+    const k = eio((s - BT.crouch[0]) / (BT.crouch[1] - BT.crouch[0])), C2 = MAN.crouch(XM, FEET);
+    F = K.mix(F, C2, k); F.sit = false; F.hands = [0, 1].map(i => C2.hands[i] && k > .55 ? [lerp(F.hands[i][0], C2.hands[i][0], ss(.55, 1, k)), lerp(F.hands[i][1], C2.hands[i][1], ss(.55, 1, k))] : F.hands[i]);
+    return F;
+  }
+  if (s < BT.slump[1]) { const C2 = MAN.crouch(XM, FEET); C2.sit = true; F = K.mix(C2, SL(), eio((s - BT.slump[0]) / (BT.slump[1] - BT.slump[0]))); F.hands = SL().hands; F.sit = true; return F; }
+  // seated: breathing; flinches at the earthquake and the fire
+  const [ln, nd] = sitAt(s), e = Cave.env(s), br = .015 * Math.sin(2 * Math.PI * s / 3.6);
+  const fl = Cave.bump(s, 97.33, .12, .25, .7) + .7 * Cave.bump(s, 98.15, .12, .3, .8);
+  F = MAN.seated(XM, FEET, ln + br - .1 * fl, nd - .35 * fl);
+  // L17: talking upward — a little head movement and two small open-hand gestures
+  const sp = ss(BT.speak[0], BT.speak[0] + .4, s) * (1 - ss(BT.speak[1] - .4, BT.speak[1], s));
+  F.tilt += sp * .05 * Math.sin(s * 6.3) * Math.sin(s * 2.1);
+  const shin = F.hands[1];
+  // the hand swings on the arc about the shoulder (the kit's armTo: blend the ANGLE and the reach, never the hand's x/y —
+  // owner #11: a straight line from the shin to the raised hand passed in front of the knees, so the arm looked cut off
+  // and the elbow flipped)
+  const sh = K.shoulder(F, 1), th0 = Math.atan2(F.f * (shin[0] - sh[0]), shin[1] - sh[1]), r0 = Math.hypot(shin[0] - sh[0], shin[1] - sh[1]) / S;
+  const gest = (a, b, th, r) => { const k = eio((s - a) / .55) * (1 - eio((s - b + .55) / .55)); return k > 0 ? [k, th, r] : null; };
+  for (const g of [gest(BT.g1[0], BT.g1[1], 1.75, 58), gest(BT.g2[0], BT.g2[1], 2.05, 64)]) if (g) F.hands[1] = K.armTo({ ...F, hands: F.hands.slice() }, 1, lerp(th0, g[1], g[0]), lerp(r0, g[2], g[0])).hands[1];
+  if (sp > 0) F.flex = true;   // the anatomical elbow (owner #13: at 1:32 the old rule flipped the elbow over his head)
+  F.sway = 5 * e.wind * Math.sin(s * 19);
+  return F;
+}
+function zoomIn(s) { return 1.32 - .32 * eio((s - IN0) / 8.4) + .13 * eio((s - 88.4) / 1.8) - .13 * eio((s - 94.4) / 1.1) + .42 * eio((s - 103.2) / 6.3); }
+
+function drawInside(ctx, s) {
+  const F = manIn(s), tu = clamp((s - BT.turn[0]) / (BT.turn[1] - BT.turn[0]));
+  ctx.save(); Cave.cam(ctx, zoomIn(s));
+  Cave.back(ctx, s, { man: s >= BT.slump[1] ? F : null });
+  const j = Cave.jit(s, 'floor'); ctx.save(); ctx.translate(j[0], j[1]);
+  M().draw(ctx, F, { rim: Cave.rim(s), flip: tu });
+  ctx.restore();
+  Cave.front(ctx, s);
+  ctx.restore();
+}
+
+function init() {
+  MAN1 = Cast.Man({ G: G1, s: S1 });
+  SCROLL_END = scroll(1e9);
+  const span = FW + SCROLL_END + 200, r = rng(19), bits = new Path2D();
+  // small stones and dry tufts on the ground line, on the scrolling ground (his feet stay planted on it)
+  for (let x = -40; x < span; x += 70 + r() * 110) {
+    if (r() < .5) K.addPoly(bits, K.jag(K.circlePts(x, G1 + 1, 6 + r() * 8, 12, 4 + r() * 4), .8, 300 + (x | 0), 4));
+    else { const n = 3 + Math.floor(r() * 3); for (let i = 0; i < n; i++) { const bx = x + i * 4, h = 9 + r() * 14; K.addPoly(bits, [[bx - 1.5, G1 + 2], [bx + (r() - .5) * 8, G1 - h], [bx + 2, G1 + 2]]); } }
+  }
+  OUT = {
+    far: K.hillPath({ y: G1 - 165, amp: 70, freq: .0028, seed: 31, x0: -40, x1: FW + 300, bottom: FH + 300 }),
+    hills: K.hillPath({ y: G1 - 24, amp: 14, freq: .006, seed: 33, x0: -40, x1: FW + 420, bottom: FH + 300 }),
+    trees: (() => { const p = new Path2D(); p.addPath(K.bareTree(1180, G1 - 22, 160, 9)); p.addPath(K.bareTree(1590, G1 - 22, 120, 4)); p.addPath(K.bareTree(260, G1 - 22, 110, 12)); return p; })(),
+    ground: K.flatGround({ y: G1, bottom: FH + 8, seed: 8 }),
+    bits, shrub: Cast.broom(450, G1, S1, 17), horeb: horeb(),
+  };
+  Cave.init();
+}
+
+function picture(ctx, t, s) {
+  let dark = 1 - ss(T0, T0 + .9, s);   // the lamp comes up from S2's black
+  ctx.save(); Cave.portrait(ctx);
+  if (s < IN0) {
+    const zk = eio((s - PUSH.at) / PUSH.dur), Z = 1 + (PUSH.Z - 1) * zk;
+    ctx.save(); if (zk > 0) { const [fx, fy] = PUSH.f; ctx.translate(fx, fy); ctx.scale(Z, Z); ctx.translate(-fx, -fy); }
+    drawOutside(ctx, s); ctx.restore();
+    dark = Math.max(dark, ss(PUSH.black[0], PUSH.black[1], s));
+  } else {
+    drawInside(ctx, s);
+    dark = Math.max(dark, 1 - ss(IN0, IN0 + 1.2, s));   // eyes getting used to the dark
+  }
+  ctx.restore();
+  K.post(ctx);
+  if (dark > 0) { ctx.fillStyle = `rgba(0,0,0,${dark})`; ctx.fillRect(0, 0, FW, FH); }
+}
+
+Frame.run({ T0, dur: DUR, init, picture,
+  lit: t => { const s = T0 + t;
+    if (s < IN0) { const k = K.skyTrack(s, SKYK); return (.3 + .45 * (1 - k / 3)) * ss(T0, T0 + .9, s) * (1 - ss(PUSH.black[0], PUSH.black[1], s)); }
+    const e = Cave.env(s); return (.25 + .5 * e.fire + .18 * e.light) * ss(IN0, IN0 + 1.2, s); } });
+</script>
+</body>
+</html>

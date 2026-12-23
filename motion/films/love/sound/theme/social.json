@@ -1,0 +1,38 @@
+{
+ "_about": "쇼츠 — 인스타 릴스·스레드 글. sheet.mjs가 만든다. 게시한 것(published)은 그대로 둔다. out/insta/reels-<work>/plan.json·threads.json으로 복사해 meta-reels.js / threads-reels.js (__osbLang = work)",
+ "instagram": [
+  {
+   "n": 1,
+   "scene": "vfull",
+   "at": null,
+   "video": "motion/out/love-song-vfull.mp4",
+   "cover": "motion/films/love/sound/theme/thumbs/V-A.jpg",
+   "caption": "그만하고 싶은가요 — 전곡\n🎬 성경 전체 이야기 14분 영상 — 유튜브 「한눈에 보는 성경 이야기」에서\n\n그만하고 싶은 날, 혼자라고 느끼는 날에도 당신은 혼자가 아닙니다. 광야 로뎀나무 아래 「여호와여 넉넉하오니」 하며 주저앉은 엘리야를 하나님은 천사를 보내 어루만져 깨우시고, 구운 떡과 물로 먹이시고, 세미한 소리로 다시 말씀하셨습니다.\n엘리야 이야기 · 열왕기상 19장으로 부른 노래 「그만하고 싶은가요」.\n\n오늘 읽어 볼 말씀: 열왕기상 19장\n노래는 AI로 만들었습니다.\n1시간 반복 듣기는 유튜브 「한눈에 보는 성경 이야기」에서 「그만하고 싶은가요」를 찾아 주세요. 성경 전체 이야기는 프로필 링크에서.\n\n#그만하고싶은가요 #엘리야 #로뎀나무 #찬양 #CCM #위로 #성경",
+   "published": {
+    "at": "2026-12-22 00:3x KST",
+    "url": "https://www.instagram.com/one.scroll.bible/reel/DhNx35rBd0c/",
+    "how": "instagram.com 웹(Browser 1), 자르기 원본, 표지 V-A, AI 레이블 켬, 페이스북 공유 끔"
+   },
+   "hub_posted": true,
+   "ai_label": "공유 때 켬 — 「AI 콘텐츠」 표시 확인"
+  }
+ ],
+ "threads": [
+  {
+   "n": 1,
+   "scene": "vfull",
+   "at": null,
+   "video": "motion/out/love-song-vfull.mp4",
+   "cover": "motion/films/love/sound/theme/thumbs/V-A.jpg",
+   "hub_line": "🎬 성경 전체 이야기, 14분 영상 👉 https://youtu.be/wrEYqvOU1O8",
+   "caption": "그만하고 싶은가요 — 전곡\n\n그만하고 싶은 날, 혼자라고 느끼는 날에도 당신은 혼자가 아닙니다. 광야 로뎀나무 아래 「여호와여 넉넉하오니」 하며 주저앉은 엘리야를 하나님은 천사를 보내 어루만져 깨우시고, 구운 떡과 물로 먹이시고, 세미한 소리로 다시 말씀하셨습니다.\n엘리야 이야기 · 열왕기상 19장으로 부른 노래 「그만하고 싶은가요」.\n\n오늘 읽어 볼 말씀: 열왕기상 19장\n노래는 AI로 만들었습니다.\n🎬 성경 전체 이야기, 14분 영상 👉 https://youtu.be/wrEYqvOU1O8\n▶ 가사와 함께(가로) 👉 https://youtu.be/r5D9K9Osi1c\n🔁 1시간 반복 듣기 👉 https://youtu.be/WyFYJOJu-cc\n\n#성경",
+   "published": {
+    "at": "2026-12-22 00:3x KST",
+    "url": "https://www.threads.com/@one.scroll.bible/post/DhNyBbuEjXi",
+    "how": "threads.com 웹(Browser 1)"
+   },
+   "hub_posted": true,
+   "ai_label": "게시 뒤 15분 안 수정 창 ⋯ → AI 레이블 추가 — 「AI 콘텐츠」 표시 확인"
+  }
+ ]
+}

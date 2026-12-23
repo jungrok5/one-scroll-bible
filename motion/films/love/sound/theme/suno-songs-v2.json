@@ -1,0 +1,124 @@
+{
+ "_about": "「love」 시안 2차 — 가사 v5(하나님이 부르는 노래) × 모던 워십. 1차(suno-songs-v1.json)에서 두 분이 2W-2 소리를 고름(가사는 바꿈).",
+ "at": "2026-12-18 23:20 KST",
+ "service": "Suno Pro",
+ "vocal_gender": "male",
+ "approval": "관리자: 네 권장안대로 반영하자 노래 제작하자 (제안: 2W-2 커버 + W 새 곡, 2번 호출 · 4곡 · 약 20크레딧)",
+ "lyrics": "lyrics-v5.md",
+ "suno_input_only": "「네가 나를」 → 「니가 나를」(내가/네가 같은 소리 — 작사가), 브리지 인용은 따옴표 없이",
+ "style_change": "1차 W 스타일에 tender · intimate close-mic를 더함(작사가 — 「~줄 알았니」가 엄포로 들리지 않게)",
+ "calls": [
+  {
+   "idempotency_key": "love-v5-cover-2W2-20261218",
+   "kind": "cover of 2W-2 (6e8b8cb1-efca-40b3-b719-37ab5168a553)",
+   "audio_influence": 0.7,
+   "model": "v6.1",
+   "style": "modern worship ballad, slow build, tender warm sincere male vocal, intimate close-mic, piano and ambient electric guitar swells, atmospheric pads, drums enter at the second chorus, anthemic final chorus with full band and strings, singable congregational melody, 68 bpm, hopeful",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop",
+   "why": "아내가 특히 좋아한 2W-2 도입·전반부 소리를 살림",
+   "clips": [
+    {
+     "label": "5V-1",
+     "id": "436a2043-61f4-44d2-83ca-8ab537e702c8",
+     "url": "https://suno.com/song/436a2043-61f4-44d2-83ca-8ab537e702c8",
+     "sec": 258.3,
+     "heard": {
+      "first_half": "섬세하게 되풀이되는 피아노 음형 · 성긴 반주 · 서정적으로 오르는 선율, 후렴 흥얼거리기 쉬움",
+      "bridge": "thinner(패드·가벼운 타악이 남고 오히려 쌓임)",
+      "final_chorus_loudest": false,
+      "key_up": false,
+      "vocal": "대체로 따뜻 · 높은 곳 살짝 긴장",
+      "unclear": [],
+      "hymn_like": false,
+      "lufs": {
+       "integrated": -15.1,
+       "final_chorus": -15.8,
+       "bridge": -16.5
+      }
+     }
+    },
+    {
+     "label": "5V-2",
+     "id": "684e9b7d-6e39-4e72-814c-8e43bc6f0f10",
+     "url": "https://suno.com/song/684e9b7d-6e39-4e72-814c-8e43bc6f0f10",
+     "sec": 262,
+     "heard": {
+      "first_half": "흐르는 분산화음 피아노, 기도하듯 잔잔 — 2W-2 도입(분산화음 피아노 + 길게 끄는 기타, 0:13 낮은 숨소리 목소리)과 같은 결, 넓게 열리는 첫 후렴",
+      "bridge": "thinner(피아노·목소리 앞으로)",
+      "final_chorus_loudest": true,
+      "key_up": false,
+      "vocal": "따뜻 · 부드럽고 숨 섞임, 절정에서 조금 긴장",
+      "unclear": [],
+      "hymn_like": false,
+      "lufs": {
+       "integrated": -14.9,
+       "final_chorus": -12.5,
+       "bridge": -18
+      }
+     }
+    }
+   ],
+   "lyrics": "lyrics-v5.md",
+   "title": "내가 널 잊을 줄 알았니 (2W-2 커버 · 모던 워십)"
+  },
+  {
+   "idempotency_key": "love-v5-W-new-20261218",
+   "kind": "new song, W style",
+   "model": "v6.1",
+   "style": "modern worship ballad, slow build, tender warm sincere male vocal, intimate close-mic, piano and ambient electric guitar swells, atmospheric pads, drums enter at the second chorus, anthemic final chorus with full band and strings, singable congregational melody, 68 bpm, hopeful",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop",
+   "why": "커버는 줄 수가 달라 밀릴 수 있음(작사가) — 새 선율과 나란히(CRAFT 8절)",
+   "clips": [
+    {
+     "label": "5W-1",
+     "id": "92d3da0e-ff8d-47eb-8a5f-61e0509c6f3f",
+     "url": "https://suno.com/song/92d3da0e-ff8d-47eb-8a5f-61e0509c6f3f",
+     "sec": 276.1,
+     "heard": {
+      "first_half": "부드러운 피아노·공기 같은 패드, 절은 내밀하게, 프리에서 들리고 후렴이 되풀이되는 쉬운 선율",
+      "bridge": "stripped(피아노와 목소리, 훨씬 작게)",
+      "final_chorus_loudest": true,
+      "key_up": false,
+      "vocal": "따뜻하고 다정, 거친 데 없음",
+      "unclear": [],
+      "hymn_like": false,
+      "lufs": {
+       "integrated": -14.3,
+       "final_chorus": -12.8,
+       "bridge": -15.2
+      }
+     }
+    },
+    {
+     "label": "5W-2",
+     "id": "b26b5f0c-19ce-495c-8207-ef73f2e84e07",
+     "url": "https://suno.com/song/b26b5f0c-19ce-495c-8207-ef73f2e84e07",
+     "sec": 267.3,
+     "heard": {
+      "first_half": "잔잔한 피아노 도입, 절·프리는 절제, 솟아오르는 첫 후렴",
+      "bridge": "thinner(피아노·목소리 쪽)",
+      "final_chorus_loudest": true,
+      "key_up": "들림은 있으나 조 바뀜 확인 안 됨",
+      "vocal": "따뜻하고 다정",
+      "unclear": [
+       "새겨 두었는걸(→ 「새겨 두었걸」처럼 들림)"
+      ],
+      "hymn_like": false,
+      "lufs": {
+       "integrated": -14
+      }
+     }
+    }
+   ],
+   "lyrics": "lyrics-v5.md",
+   "title": "내가 널 잊을 줄 알았니 (새 곡 · 모던 워십)"
+  }
+ ],
+ "heard_about": "Suno audio-listen(무료) 답 — 통합 LUFS는 잰 값, 구간 LUFS는 어림. 커버라고 원곡 id를 질문에 쓰면 「content moderation」으로 거절됨(두 번) → 원곡을 따로 물어 비교.",
+ "findings": [
+  "조 올림 0/4 — 1차는 v6.1 12곡 중 8곡. 지시는 같았다(Final Chorus – … key up).",
+  "커버 5V-1은 마지막 후렴이 가장 크지 않음 — 원곡 2W-2(1차에서 가장 크게 터짐)를 따랐는데도. 커버는 새 가사의 구간 머리보다 원곡 흐름을 따르는 듯.",
+  "새 곡 둘은 브리지 작게·마지막 후렴 가장 크게를 따름(1차 발견과 같음)."
+ ],
+ "downloaded": false
+}

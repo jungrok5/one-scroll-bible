@@ -1,0 +1,284 @@
+{
+ "_about": "「love」 시안 v1 — 가사 v2 두 안 × 스타일, Suno Pro. 가사 칸 구간 머리에 다이나믹·브리지 진행 지시(CRAFT 6-1·6-2): [Intro – soft piano] · [Bridge – piano and voice only, soft, chords IV–V–iii–vi] · [Final Chorus – full band, strings, key up, loudest part of the song] · [Outro – soft, piano] — 나머지 줄은 lyrics-v2.md 그대로",
+ "at": "2026-12-18",
+ "service": "Suno Pro Plan (상업 이용 — music-licence)",
+ "vocal_gender": "male",
+ "approval": "관리자: 응 만들어줘. 장르는 저거말고도 어울릴만한거 네가 골라줘봐",
+ "styles": {
+  "A": "검증 스타일 A 드라마 OST 발라드(CRAFT 6절 원문)",
+  "C": "검증 스타일 C 시네마틱 얼터너티브 팝(CRAFT 6절 원문)",
+  "L": "새로 시험 — 6/8 자장가 발라드: 「업혀 잠들던 밤」「안으시고 업고」, 아이를 흔들어 재우는 박(6/8)이 가사의 그림과 같다. 나일론 기타·첼로가 이 곡의 새 질감(CRAFT 6-1 사운드)",
+  "W": "새로 시험 — 모던 워십 발라드: 노래 페이지에 악보·MR을 두니 교회에서 함께 부를 수 있는 선율인지 시험. 찬송가풍(합창·오르간)은 negative로 막는다"
+ },
+ "not_tried": "90년대 한국 발라드(55+ 시청자 귀에 익음 — 그러나 「트렌디하게」 기준과 부딪쳐 이번엔 뺌) · 어쿠스틱 인디(B)·록 발라드(D·E)·합창 찬송풍은 「빈손」 때 떨어짐(#174)",
+ "calls": [
+  {
+   "idempotency_key": "love-lyr2-A-20261218",
+   "model": "v6.1",
+   "lyrics": "lyrics-v2.md 가사안 2",
+   "title": "아직 날 놓지 않으셨나요 (2안 · A)",
+   "style": "modern korean drama OST ballad, warm breathy male vocal, intimate close-mic, soft piano and airy synth pad, subtle electronic beat enters at the chorus, wide cinematic strings lift the final chorus, 72 bpm, polished contemporary production, emotional build",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal",
+   "why": "추천 안 × 검증 A",
+   "clips": [
+    {
+     "label": "2A-1",
+     "id": "b649a191-8087-4eca-a6c2-7eb525b8e973",
+     "url": "https://suno.com/song/b649a191-8087-4eca-a6c2-7eb525b8e973",
+     "sec": 214.9,
+     "heard": {
+      "bridge": "피아노·목소리",
+      "final_chorus_loudest": true,
+      "key_up": true,
+      "bridge_chords": "vi–iii–IV–V–I (라벨 안 보고 다시 물음)",
+      "note": "D장조 70bpm · 숨 섞인 목소리, 후렴에서 커짐"
+     }
+    },
+    {
+     "label": "2A-2",
+     "id": "7e62b6c0-172a-414a-bca7-4668cd0507b8",
+     "url": "https://suno.com/song/7e62b6c0-172a-414a-bca7-4668cd0507b8",
+     "sec": 212.4,
+     "heard": {
+      "bridge": "피아노·목소리",
+      "final_chorus_loudest": true,
+      "key_up": true,
+      "bridge_chords": "IV–V–iii–vi (라벨을 읽었을 수 있음)",
+      "note": "F#장조 72bpm · 따뜻하고 애틋함"
+     }
+    }
+   ]
+  },
+  {
+   "idempotency_key": "love-lyr2-C-20261218",
+   "model": "v6.1",
+   "lyrics": "lyrics-v2.md 가사안 2",
+   "title": "아직 날 놓지 않으셨나요 (2안 · C)",
+   "style": "cinematic alternative pop, deep warm male vocal, minimal piano, pulsing sub bass, atmospheric synth textures, light modern hi-hats in the chorus, anthemic final chorus with soaring strings, 70 bpm, dark and hopeful, film trailer feel",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop",
+   "why": "추천 안 × 검증 C",
+   "clips": [
+    {
+     "label": "2C-1",
+     "id": "27f2ee7d-7c77-4e95-8e7b-48550efbbcf4",
+     "url": "https://suno.com/song/27f2ee7d-7c77-4e95-8e7b-48550efbbcf4",
+     "sec": 202.5,
+     "heard": {
+      "bridge": "얇아짐(베이스 남음)",
+      "final_chorus_loudest": true,
+      "key_up": true,
+      "bridge_chords": "IV–V–iii–vi (라벨을 읽었을 수 있음)",
+      "note": "E장조 70bpm"
+     }
+    },
+    {
+     "label": "2C-2",
+     "id": "a295faea-ed20-4f9d-b4f4-8e689743b4da",
+     "url": "https://suno.com/song/a295faea-ed20-4f9d-b4f4-8e689743b4da",
+     "sec": 194,
+     "heard": {
+      "bridge": "피아노·목소리",
+      "final_chorus_loudest": true,
+      "key_up": false,
+      "bridge_chords": "IV–V–iii–vi (라벨을 읽었을 수 있음)",
+      "note": "A#장조 70bpm · 조 올림 없이 편성만 커짐"
+     }
+    }
+   ]
+  },
+  {
+   "idempotency_key": "love-lyr2-L-20261218",
+   "model": "v6.1",
+   "lyrics": "lyrics-v2.md 가사안 2",
+   "title": "아직 날 놓지 않으셨나요 (2안 · L)",
+   "style": "gentle 6/8 lullaby ballad, swaying waltz feel, tender warm male vocal, intimate close-mic, fingerpicked nylon guitar and soft felt piano, solo cello countermelody, light strings and soft drums lift the final chorus, 66 bpm, nostalgic homecoming warmth, hopeful",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop, trap hi-hats",
+   "why": "관리자 「어울릴 만한 장르 네가 골라」",
+   "clips": [
+    {
+     "label": "2L-1",
+     "id": "d2d356f9-2636-45a5-93d7-aefa6da8e282",
+     "url": "https://suno.com/song/d2d356f9-2636-45a5-93d7-aefa6da8e282",
+     "sec": 257.2,
+     "heard": {
+      "bridge": "얇아짐(베이스 남음)",
+      "final_chorus_loudest": true,
+      "key_up": true,
+      "bridge_chords": "I–IV–I–V–IV–I–ii–V (지시와 다름)",
+      "note": "A장조 · 박 추적기 3박(흔들리는 박) — 6/8 지시를 따른 쪽"
+     }
+    },
+    {
+     "label": "2L-2",
+     "id": "babe5bcf-4d35-4978-999b-3975edf32d4d",
+     "url": "https://suno.com/song/babe5bcf-4d35-4978-999b-3975edf32d4d",
+     "sec": 265.6,
+     "heard": {
+      "bridge": "피아노·목소리",
+      "final_chorus_loudest": true,
+      "key_up": true,
+      "bridge_chords": "IV–V–iii–vi",
+      "note": "D→E장조 66bpm · 4/4(6/8 지시 안 따름)"
+     }
+    }
+   ]
+  },
+  {
+   "idempotency_key": "love-lyr2-W-20261218",
+   "model": "v6.1",
+   "lyrics": "lyrics-v2.md 가사안 2",
+   "title": "아직 날 놓지 않으셨나요 (2안 · W)",
+   "style": "modern worship ballad, slow build, sincere warm male vocal, piano and ambient electric guitar swells, atmospheric pads, drums enter at the second chorus, anthemic final chorus with full band and strings, singable congregational melody, 68 bpm, hopeful and intimate",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop",
+   "why": "관리자 「어울릴 만한 장르 네가 골라」",
+   "clips": [
+    {
+     "label": "2W-1",
+     "id": "5861e55f-30e2-4049-a6b8-5685532bc8c9",
+     "url": "https://suno.com/song/5861e55f-30e2-4049-a6b8-5685532bc8c9",
+     "sec": 269.2,
+     "heard": {
+      "bridge": "피아노·목소리(베이스·드럼 일부)",
+      "final_chorus_loudest": true,
+      "key_up": true,
+      "bridge_chords": "IV–V–iii–vi",
+      "note": "D#장조 69bpm · 찬송가 아님(현대 워십) · 약간 거친 목소리"
+     }
+    },
+    {
+     "label": "2W-2",
+     "id": "6e8b8cb1-efca-40b3-b719-37ab5168a553",
+     "url": "https://suno.com/song/6e8b8cb1-efca-40b3-b719-37ab5168a553",
+     "sec": 279.2,
+     "heard": {
+      "bridge": "피아노·목소리",
+      "final_chorus_loudest": true,
+      "key_up": true,
+      "bridge_chords": "IV–V–vi–I",
+      "note": "E장조 68bpm · 현대 워십 · 마지막 후렴이 가장 크게 튐(약 −9)"
+     }
+    }
+   ]
+  },
+  {
+   "idempotency_key": "love-lyr2-A-v6-20261218",
+   "model": "v6",
+   "lyrics": "lyrics-v2.md 가사안 2",
+   "title": "아직 날 놓지 않으셨나요 (2안 · A · v6 비교)",
+   "style": "modern korean drama OST ballad, warm breathy male vocal, intimate close-mic, soft piano and airy synth pad, subtle electronic beat enters at the chorus, wide cinematic strings lift the final chorus, 72 bpm, polished contemporary production, emotional build",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal",
+   "why": "v6.1과 같은 가사·스타일로 v6 — 구간 지시를 따르는지 비교(CRAFT 6-2)",
+   "clips": [
+    {
+     "label": "2A6-1",
+     "id": "ff95d174-8c30-4d84-9695-e885a7d88fd0",
+     "url": "https://suno.com/song/ff95d174-8c30-4d84-9695-e885a7d88fd0",
+     "sec": 192.4,
+     "heard": {
+      "bridge": "작아짐(베이스·드럼 남음)",
+      "final_chorus_loudest": true,
+      "key_up": true,
+      "bridge_chords": "I–IV–ii–V (지시와 다름)",
+      "note": "v6 · G#장조 71bpm"
+     }
+    },
+    {
+     "label": "2A6-2",
+     "id": "db46dd96-8cc8-491c-9392-02bb0c883673",
+     "url": "https://suno.com/song/db46dd96-8cc8-491c-9392-02bb0c883673",
+     "sec": 207.6,
+     "heard": {
+      "bridge": "피아노·목소리",
+      "final_chorus_loudest": true,
+      "key_up": true,
+      "bridge_chords": "IV–bIII–bVI–bII–V (반음계, 지시와 다름)",
+      "note": "v6 · G#장조"
+     }
+    }
+   ]
+  },
+  {
+   "idempotency_key": "love-lyr1-A-20261218",
+   "model": "v6.1",
+   "lyrics": "lyrics-v2.md 가사안 1",
+   "title": "아직 날 놓지 않으셨나요 (1안 · A)",
+   "style": "modern korean drama OST ballad, warm breathy male vocal, intimate close-mic, soft piano and airy synth pad, subtle electronic beat enters at the chorus, wide cinematic strings lift the final chorus, 72 bpm, polished contemporary production, emotional build",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal",
+   "why": "1안 × 검증 A",
+   "clips": [
+    {
+     "label": "1A-1",
+     "id": "66dd6038-82e2-47ad-aa2c-292e13f32d29",
+     "url": "https://suno.com/song/66dd6038-82e2-47ad-aa2c-292e13f32d29",
+     "sec": 211.4,
+     "heard": {
+      "bridge": "피아노·목소리(초반 베이스)",
+      "final_chorus_loudest": true,
+      "key_up": false,
+      "bridge_chords": "I–IV–V–iii–vi–ii–IV–V (지시를 품은 긴 진행)",
+      "note": "D#장조 70bpm · 마지막 후렴이 후렴2보다 겨우 0.5 큼"
+     }
+    },
+    {
+     "label": "1A-2",
+     "id": "24061716-db02-4d54-852f-5a3ca73032c9",
+     "url": "https://suno.com/song/24061716-db02-4d54-852f-5a3ca73032c9",
+     "sec": 194.4,
+     "heard": {
+      "bridge": "얇아짐",
+      "final_chorus_loudest": true,
+      "key_up": true,
+      "bridge_chords": "vi–iii–IV–V",
+      "note": "D#장조 69bpm"
+     }
+    }
+   ]
+  },
+  {
+   "idempotency_key": "love-lyr1-C-20261218",
+   "model": "v6.1",
+   "lyrics": "lyrics-v2.md 가사안 1",
+   "title": "아직 날 놓지 않으셨나요 (1안 · C)",
+   "style": "cinematic alternative pop, deep warm male vocal, minimal piano, pulsing sub bass, atmospheric synth textures, light modern hi-hats in the chorus, anthemic final chorus with soaring strings, 70 bpm, dark and hopeful, film trailer feel",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop",
+   "why": "1안 × 검증 C",
+   "clips": [
+    {
+     "label": "1C-1",
+     "id": "8a6be2ce-050b-4aac-96e5-a011164803b0",
+     "url": "https://suno.com/song/8a6be2ce-050b-4aac-96e5-a011164803b0",
+     "sec": 222.8,
+     "heard": {
+      "bridge": "처음만 비고 곧 커짐 — 후렴2보다 조금 큼",
+      "final_chorus_loudest": true,
+      "key_up": false,
+      "bridge_chords": "IV–V–bIII–IV (지시와 다름)",
+      "note": "G#장조 70bpm · 정점이 약함(−11.9 vs 후렴2 −13.0)"
+     }
+    },
+    {
+     "label": "1C-2",
+     "id": "eb0ff62c-2764-4209-86aa-a4a7629031f7",
+     "url": "https://suno.com/song/eb0ff62c-2764-4209-86aa-a4a7629031f7",
+     "sec": 214.8,
+     "heard": {
+      "bridge": "얇아짐(드럼·베이스 남음)",
+      "final_chorus_loudest": true,
+      "key_up": false,
+      "bridge_chords": "vi–IV–I–V (지시와 다름)",
+      "note": "B장조 70bpm · 후렴에서 조금 무리한 벨팅"
+     }
+    }
+   ]
+  }
+ ],
+ "downloaded": false,
+ "heard_about": "heard = Suno 듣기(audio-listen, 2026-12-18)가 구간마다 들은 것. 크기(LUFS)는 Suno 추정치이지 실측이 아니다 — 실측은 고른 곡을 공식 다운로드한 뒤(theme-song.json sections). 브리지 진행은 「라벨 말고 피아노 음으로」 물어야 한다: 그냥 물으면 가사 칸의 [Bridge – … chords IV–V–iii–vi]를 그대로 읽어 돌려준다.",
+ "findings": [
+  "구간 다이나믹 — 14곡 모두 브리지가 후렴2보다 작고 마지막 후렴이 가장 크다(Suno 추정). 「빈손」(v6, [Bridge – soft] · [Final Chorus – full band, key up])은 마지막 후렴이 정점이 아니었다. 이번엔 v6 비교 2곡도 따랐다 → 차이는 모델만이 아니라 구체적인 구간 지시(「piano and voice only」 「loudest part of the song」) 덕일 수 있다.",
+  "조 올림 — v6.1 12곡 중 8곡, v6 2곡 모두.",
+  "브리지 진행 지시(IV–V–iii–vi) — 라벨 없이 피아노 음으로 다시 물은 곡들은 대부분 다른 진행(I–IV–ii–V · vi–IV–I–V 등). 진행 지시는 믿을 수 없다 — 원하면 고른 곡을 편집(Replace Section)이나 MIDI 시험으로.",
+  "6/8 자장가 지시 — 2곡 중 1곡만 흔들리는 3박(2L-1), 다른 하나는 4/4.",
+  "길이 — L·W(모던 워십)는 4분 17초–4분 39초로 길다(A·C 3분 14초–3분 43초)."
+ ]
+}

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>그만하고 싶은가요 MV · S5 — 브리지 (136.8–164.4)</title>
+</head>
+<body>
+<script src="lib.js"></script>
+<script src="kit-shadowstage.js"></script>
+<script src="frame.js"></script>
+<script src="cast.js"></script>
+<script>
+/* S5 — bridge, song 136.8–164.4 s (L21–L24). No words in the picture. All beats below are in SONG seconds.
+   136.8–143.3  L21 「십자가 그 어둠 속에」 — out of the near-black gate (S4 hands over dark) a dark night sky comes up and a
+                far hill rises from below the stage like a flat, three crosses on it, small against the sky. The crosses stand
+                EMPTY — no figure on them (owner #16: the cross alone, as the church shows it; the lyric says who). Dark cloud strips drift.
+   143.7–150.3  L22 「정말 혼자 남으신 분」 — the few small onlookers at the foot of the hill turn (the puppeteer's flip) one by
+                one and walk away out of the picture, left and right (Mk 14:50); the sky goes darker still (Mk 15:33).
+   150.6–156.8  L23 「날 혼자 두지 않으려」 — stillness: a slow push-in inside the gate toward the centre cross; the side
+                crosses slide to the edges where the dark is deepest. Only the clouds and the push move.
+   157.3–163.8  L24 「그 길을 끝까지 가셨죠」 — a warm light (amber/gold, never the ember red) grows from the horizon behind
+                the hill — a hidden source below the crest — so the centre cross stands black against it; the hill's edge
+                and the cross get a thin backlit rim.
+   163.8–164.4  the light widens and the top of the sky lifts toward violet: the hand-over to S6's dawn. */
+const { clamp, lerp, ss, eo, eio, rng, mix, rgb, hex, fbm } = Pilot;
+const K = ShadowStage, C = K.C, TAU = Math.PI * 2;
+const T0 = 136.8, DUR = 27.6;
+const FW = Frame.FW, FH = Frame.FH;
+const G = 790;                                        // the near ground line (landscape lyrics cover screen y ≈ 820–1040: all key action stays above 800)
+const HILL = { cx: 720, crest: 548, sig: 290 };       // Golgotha: a rounded hill whose top is a soft plateau
+const BT = {
+  up: [137.0, 141.4],                                  // the hill flat rises
+  turns: [143.9, 144.45, 145.0, 145.55, 146.1, 146.65],// onlookers turn away, inner ones first
+  dark: [144.2, 150.2],                                // Mk 15:33
+  push: [150.3, 157.3], drift: [157.3, 164.4],         // the push-in, then a slower creep
+  light: [157.5, 162.6], dawn: [162.4, 164.4],
+};
+const FIGURES = false;                                 // owner #16 (2026-12-21): the crosses alone, no body on them (crossPaths still builds one)
+const ON_SPEED = 130;                                  // px/s, they hurry away
+let HILLP, RIDGE, GROUND, CROSSES = [], ONLOOK = [], CLOUDS = [];
+
+const hillY = x => { const d = (x - HILL.cx) / HILL.sig; return HILL.crest + (G - HILL.crest) * (1 - Math.exp(-d * d * d * d)) + 16 * (fbm(x * .009, 3.1, 3) - .5) * Math.min(1, Math.abs(d) * 1.4 + .25) + 12 * Math.max(0, d) * Math.exp(-d * d); };
+
+// ---------------- a cross with its figure (faceless, merged into the wood) ----------------
+function crossPaths(x, base, h, seed, lean) {
+  const u = h / 215, top = base - h, pw = 7 * u, bw = 64 * u, bt = 6 * u, by = top + 43 * u;
+  const wood = new Path2D(), body = new Path2D();
+  K.addPoly(wood, K.jag([[x - pw, base + 8], [x - pw * .9, top], [x + pw * .9, top], [x + pw, base + 8]], .5 * u, seed, 7));
+  K.addPoly(wood, K.jag([[x - bw, by - bt], [x + bw, by - bt * 1.1], [x + bw, by + bt], [x - bw, by + bt * 1.1]], .5 * u, seed + 1, 7));
+  const P = (a, b) => [x + a * u, by + b * u];
+  const poly = (pts, s) => K.addPoly(body, K.jag(pts.map(q => P(q[0], q[1])), .45 * u, seed + s, 5));
+  // head bowed a little to one side (lean ±1), no face
+  body.ellipse(x + lean * 4 * u, by - 9 * u, 8.5 * u, 10 * u, lean * .35, 0, TAU); body.closePath();
+  poly([[-3.5, -2], [3.5, -2], [4, 6], [-4, 6]], 2);                                                  // neck
+  for (const sd of [-1, 1]) {                                                                         // arms along the beam, sagging from the hands
+    poly([[sd * 11, 7], [sd * 30, 1], [sd * (bw / u - 7), -3.5], [sd * (bw / u - 3), 1.5], [sd * 30, 7.5], [sd * 13, 15]], 3 + (sd > 0 ? 1 : 0));
+    body.ellipse(x + sd * (bw - 4 * u), by - 1 * u, 4.2 * u, 3.4 * u, 0, 0, TAU); body.closePath();
+  }
+  poly([[-14, 6], [14, 6], [12, 24], [9, 44], [9, 56], [-8, 56], [-9, 42], [-12, 22]], 5);             // torso, narrowing to the waist
+  poly([[-11, 52], [11, 52], [13, 64], [9, 72], [1, 70], [-6, 74], [-12, 66]], 6);                     // loincloth
+  poly([[-10, 70], [9, 70], [lean * 6 + 7, 101], [lean * 2 + 5, 133], [lean * 2 - 4, 133], [lean * 6 - 4, 102]], 7);   // legs together, knees to one side
+  return { wood, body, x, by, top, base, h, u };
+}
+
+// ---------------- onlookers: stand facing the hill, turn, walk away ----------------
+function onlooker(o, s) {
+  const tTurn = o.turn, tWalk = o.turn + .62, dist = Math.abs(o.xEnd - o.x), t1 = tWalk + dist / ON_SPEED;
+  const f2 = -o.f, flip = clamp((s - tTurn) / .42);
+  let F;
+  if (s < tTurn + .21) { F = K.stand(o.x, G, o.s, o.f, { spread: 10 }); K.lookAt(F, [HILL.cx, 470], .45); }
+  else if (s < tWalk) F = K.fromWalk(K.walk(o.x, G, o.s, f2, .05, o.stride, { lean: .1 }));
+  else { const w = K.walkAlong(s, tWalk, t1, o.x, o.xEnd, o.stride, 0); F = K.walk(w.x, G, o.s, f2, w.ph + .05, o.stride, { lean: .12, lift: 10 }); F.tilt = .12 * f2; }
+  return Object.assign(F, { head: o.head, dress: o.dress, flip: flip > 0 && flip < 1 ? flip : 0, gone: s > t1 });
+}
+function drawFig(ctx, F, col = C.ink) {
+  ctx.save();
+  const u = F.flip || 0;
+  if (u > 0 && u < 1) { const hx = F.hip[0]; ctx.translate(hx, 0); ctx.scale(Math.max(.07, Math.abs(Math.cos(Math.PI * u))), 1); ctx.translate(-hx, 0); }
+  K.person(ctx, F, { col }); ctx.restore();
+}
+
+function init() {
+  // the hill flat (with its plateau), filled well below the stage so it can rise from there
+  const pts = []; for (let x = -40; x <= FW + 40; x += 8) pts.push([x, hillY(x)]); pts.push([FW + 40, FH + 420], [-40, FH + 420]);
+  HILLP = K.addPoly(new Path2D(), K.jag(pts, 1.1, 21, 10));
+  RIDGE = K.hillPath({ y: G - 62, amp: 24, freq: .0032, seed: 31, bottom: FH + 10 });
+  GROUND = K.flatGround({ y: G, bottom: FH + 8, seed: 12 });
+  CROSSES = [crossPaths(HILL.cx, hillY(HILL.cx) + 4, 215, 51, 1), crossPaths(HILL.cx - 270, hillY(HILL.cx - 270) + 4, 168, 61, -1), crossPaths(HILL.cx + 270, hillY(HILL.cx + 270) + 4, 168, 71, 1)];
+  const spec = [   // x, facing (toward the hill), head, dress; inner ones turn first
+    [384, 1, 'short', 'coat'], [1060, -1, 'bob', 'skirt'], [318, 1, 'bun', 'skirt'], [1128, -1, 'cap', 'jacket'], [250, 1, 'hat', 'coat'], [1196, -1, 'short', 'coat']];
+  const S = .6;
+  ONLOOK = spec.map(([x, f, head, dress], i) => { const xEnd = f > 0 ? -70 : FW + 70, stride = K.stopStride(Math.abs(xEnd - x), 120 * S * .95);
+    return { x, f, head, dress, s: S * (i % 3 === 2 ? .94 : 1), xEnd, stride, turn: BT.turns[i] }; });
+  const r = rng(77);
+  [[60, 0], [150, 0], [105, BT.dark[0] + .5], [230, BT.dark[0] + 1.6]].forEach(([y, at], i) => CLOUDS.push({ x: r() * FW, y, w: 300 + r() * 200, v: 5 + r() * 6, seed: 3 + i, at }));
+  window.__dbg = { CROSSES: CROSSES.map(c => [c.x, c.top, c.base]) };
+}
+
+function picture(ctx, t, s) {
+  const dk = eio((s - BT.dark[0]) / (BT.dark[1] - BT.dark[0]));
+  const lk = eio((s - BT.light[0]) / (BT.light[1] - BT.light[0])), dawn = eio((s - BT.dawn[0]) / (BT.dawn[1] - BT.dawn[0]));
+  // the push-in (inside the gate only); its end keeps the side crosses' feet above the lyric band (screen y < 800)
+  const zk = .8 * eio((s - BT.push[0]) / (BT.push[1] - BT.push[0])) + .2 * clamp((s - BT.drift[0]) / (BT.drift[1] - BT.drift[0]));
+  const Z = 1 + .78 * zk, fx = HILL.cx, fy = 470;
+  if (zk > 0) { ctx.save(); ctx.translate(fx, lerp(fy, 405, zk)); ctx.scale(Z, Z); ctx.translate(-fx, -fy); }
+
+  // sky: deep night, then darker still (heaviest at the top and the sides; the horizon behind the hill keeps a little)
+  const pal = K.sky(ctx, K.skyTrack(s, [[BT.dawn[0], 3], [BT.dawn[1] + 2, 2.4]]), { y1: G, below: 120 });
+  const dg = ctx.createLinearGradient(0, -200, 0, G);
+  const a0 = .3 + .42 * dk - .22 * dawn, a1 = .1 + .3 * dk;
+  dg.addColorStop(0, `rgba(3,2,8,${clamp(a0 + .12)})`); dg.addColorStop(.6, `rgba(3,2,8,${clamp(a0)})`); dg.addColorStop(1, `rgba(3,2,8,${clamp(a1)})`);
+  ctx.fillStyle = dg; ctx.fillRect(-FW, -FH, 3 * FW, G + 120 + FH);
+  const vg = ctx.createRadialGradient(HILL.cx, 520, 160, HILL.cx, 520, 900);
+  vg.addColorStop(0, 'rgba(3,2,8,0)'); vg.addColorStop(1, `rgba(3,2,8,${.15 + .5 * dk})`);
+  ctx.fillStyle = vg; ctx.fillRect(-FW, -FH, 3 * FW, G + 120 + FH);
+
+  // L24: the light from the horizon behind the hill (its source sits below the crest, hidden by the hill)
+  if (lk > 0) {
+    const ly = HILL.crest + 70, R = 230 + 430 * lk + 260 * dawn;
+    ctx.save(); ctx.translate(HILL.cx, ly); ctx.scale(1.25, .82);
+    const lg = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+    lg.addColorStop(0, `rgba(255,240,200,${.98 * lk})`); lg.addColorStop(.16, `rgba(255,212,140,${.9 * lk})`);
+    lg.addColorStop(.42, `rgba(236,160,92,${.5 * lk})`); lg.addColorStop(.72, `rgba(150,92,96,${.22 * lk})`); lg.addColorStop(1, 'rgba(120,80,110,0)');
+    ctx.fillStyle = lg; ctx.fillRect(-R, -R, 2 * R, 2 * R); ctx.restore();
+  }
+  // dark paper clouds drifting (the light warms them)
+  for (const c of CLOUDS) { const a = c.at ? ss(c.at, c.at + 2.5, s) : 1; if (a <= 0) continue;
+    const x = ((c.x + c.v * (s - T0)) % (FW + 800)) - 600;
+    const col = mix(mix(pal.mid, [8, 6, 14], .45 + .3 * dk), [130, 86, 70], .35 * lk);
+    ctx.globalAlpha = a; K.cloud(ctx, x, c.y, c.w, col, c.seed); ctx.globalAlpha = 1; }
+
+  // far ridge, then the hill flat with its crosses (rising from below the stage)
+  K.layer(ctx, RIDGE, mix(mix(pal.far, pal.mid2, .6), [6, 4, 8], .45 + .4 * dk), { liftA: .1 });
+  const rise = 380 * (1 - eio((s - BT.up[0]) / (BT.up[1] - BT.up[0])));
+  ctx.save(); ctx.translate(0, rise);
+  const hillCol = mix(pal.mid2, hex(C.ink), .25 + .45 * dk);
+  K.layer(ctx, HILLP, hillCol, { liftA: .14, edge: lk > 0 ? `rgba(255,200,130,${.6 * lk})` : null });
+  for (let i = CROSSES.length - 1; i >= 0; i--) {
+    const c = CROSSES[i], side = i > 0, rim = side ? lk * .25 : lk;
+    // L22–L23: the two side crosses sink into the dark (the far-layer idiom: ink → haze), so the centre one stands alone
+    const haze = side ? .62 * dk * (1 - .6 * lk) : 0, ink = haze > 0 ? rgb(mix(hex(C.ink), mix(pal.low, [3, 2, 8], .55), haze)) : C.ink;
+    if (rim > 0) {   // a thin backlit rim: the wood and the figure lit from behind
+      ctx.save(); ctx.filter = `blur(${2.2 * c.u}px)`; ctx.fillStyle = `rgba(255,214,150,${.75 * rim})`;
+      ctx.translate(0, -1.5); ctx.fill(c.wood); if (FIGURES) ctx.fill(c.body); ctx.restore();
+    }
+    K.layer(ctx, c.wood, ink, { liftA: side ? .08 : .18, lift: [3, 4] });
+    if (FIGURES) { ctx.fillStyle = ink; ctx.fill(c.body); }
+  }
+  ctx.restore();
+  // the onlookers at the foot of the hill
+  for (const o of ONLOOK) { const F = onlooker(o, s); if (!F.gone) drawFig(ctx, F); }
+  K.layer(ctx, GROUND, C.ground, { liftA: 0 });
+  if (zk > 0) ctx.restore();
+  K.post(ctx);
+  // up out of S4's near-black gate
+  const dark = 1 - ss(0, 2.4, t);
+  if (dark > 0) { ctx.fillStyle = `rgba(0,0,0,${dark})`; ctx.fillRect(0, 0, FW, FH); }
+}
+
+Frame.run({ T0, dur: DUR, init, picture,
+  lit: t => { const s = T0 + t; return clamp(.08 + .2 * ss(0, 2.4, t) - .12 * eio((s - BT.dark[0]) / 6) + .5 * eio((s - BT.light[0]) / (BT.light[1] - BT.light[0])) + .1 * eio((s - BT.dawn[0]) / 2)); } });
+</script>
+</body>
+</html>

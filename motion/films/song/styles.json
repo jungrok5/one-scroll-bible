@@ -1,0 +1,18 @@
+{
+ "_about": "두 분이 고른 스타일 원문과 쓰면 안 되는 말 — song.mjs sketch-plan이 이걸로 Suno 호출을 짜고, sketch 관문이 견준다. 이유는 CRAFT 6절 · 6-3. 새로 고른 스타일은 여기에 더한다(고른 사람의 말과 함께).",
+ "default": ["H", "C"],
+ "styles": {
+  "H": { "name": "인디팝 발라드(생악기)", "picked": "「그만하고 싶은가요」 17H-1 — 아내 「가사 분위기랑 어울린다」, 관리자 「노래도 너무 마음에 들어」(2026-12-20 · 12-23)", "watch": "1–5 kHz가 「빈손」보다 9 dB 낮아 이어 들으면 목소리가 작게 들린다(#38 · #44) — 그래서 끝에 clear present vocal을 더했다(2026-12-23, 아직 시험 전)",
+   "style": "modern korean indie pop ballad, natural warm male vocal in chest voice, close-mic dry vocal with only a short plate reverb, audible natural breaths between phrases, slight rasp, conversational phrasing, steady pitch with gentle natural vibrato only on long notes, felt upright piano intro, real acoustic instruments, light fingerpicked acoustic guitar, warm upright bass, soft brushed live drums enter at the second chorus, minimal arrangement, warm analog recording, final chorus fuller with live band and soft strings, clear present vocal in front of the mix, 72 bpm",
+   "negative": "autotune, vocoder, robotic vocal, breathy whisper vocal, shimmer reverb, heavy reverb, glassy synth pad, key change, modulation, melisma, vibrato belting, 2000s ballad, string orchestra swell, hymn, church choir, gospel, organ, trot, female vocal, EDM drop, rap" },
+  "C": { "name": "시네마틱 얼터너티브 팝", "picked": "「오늘도 빈손인가요」 1C-2 — 두 분 1위(2026-12-06)", "watch": "",
+   "style": "cinematic alternative pop, deep warm male vocal, minimal piano, pulsing sub bass, atmospheric synth textures, light modern hi-hats in the chorus, anthemic final chorus with soaring strings, 70 bpm, dark and hopeful, film trailer feel",
+   "negative": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop, autotune, vocoder, robotic vocal, shimmer reverb" },
+  "A": { "name": "드라마 OST 발라드", "picked": "스타일 시안에서 고름(#174) — 전곡으로 뽑힌 적은 없음. 원문의 warm breathy는 AI 티를 키워 natural warm으로 바꿈(6-3)", "watch": "",
+   "style": "modern korean drama OST ballad, natural warm male vocal in chest voice, intimate close-mic, soft piano, subtle electronic beat enters at the chorus, wide cinematic strings lift the final chorus, 72 bpm, polished contemporary production, emotional build",
+   "negative": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, autotune, vocoder, robotic vocal, breathy whisper vocal, shimmer reverb, heavy reverb" }
+ },
+ "banned": { "_why": "style 칸에 쓰면 AI 티가 커지거나 엉뚱한 소리가 섞인다", "breathy": "AI 티(6-3)", "airy": "AI 티(6-3)", "shimmer": "AI 티(6-3)", "whisper": "AI 티(6-3)", "ethereal": "AI 티(6-3)", "live concert": "관객 환호가 들어감(guitar.md)", "live performance": "관객 환호가 들어감(guitar.md)" },
+ "tags": { "_why": "구간 머리를 구체적으로 적어야 다이나믹을 따른다(CRAFT 6-2)", "bridge": "[Bridge – piano and voice only, soft]", "final": "[Final Chorus – full band, strings, loudest part of the song]", "outro": "[Outro – solo piano, soft, last note rings out]" },
+ "qc_ref": "motion/films/kingdom/sound/theme/audio/binson-song.mp3"
+}

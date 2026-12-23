@@ -1,0 +1,137 @@
+{
+ "_about": "영어로 부르는 판(해외 채널) — 관리자 2026-12-17 「해외 채널은 B로 가자」. 원곡 master를 Suno v6 커버(같은 선율·편곡)로 영어 가사 C를 부르게 함. 고르기 = 두 분이 suno.com 링크로 듣고, 내려받기는 고른 곡만 관리자 OK 뒤.",
+ "lyrics": "versions/en/lyrics-en.md 가사안 C",
+ "source": "27438897-cbff-4fad-a88e-1bacdf94d13d",
+ "model": "v6.1",
+ "made": "2026-12-18 KST",
+ "style": "pop rock ballad, male solo vocal, breathy, soft delivery, belting final chorus, piano, backing vocals, emotional, uplifting, English lyrics, clear English diction",
+ "sketches": [
+  {
+   "n": 1,
+   "id": "baef7e90-ef51-422b-9122-bea78df51d46",
+   "audio_influence": 0.85,
+   "key": "kingdom-binson-en-cover-C-ai85-20261218",
+   "sec": 198.64,
+   "listen": {
+    "clarity": 8,
+    "hook": 9,
+    "vocal": 9,
+    "overall": 8,
+    "unclear": [
+     "0:21 dripping",
+     "0:30",
+     "1:14",
+     "1:30"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "id": "c0af0393-d66b-4108-9bfe-699fecef01bd",
+   "audio_influence": 0.85,
+   "key": "kingdom-binson-en-cover-C-ai85-20261218",
+   "sec": 207.2,
+   "listen": {
+    "clarity": 9,
+    "hook": 9,
+    "vocal": 9,
+    "overall": 9,
+    "unclear": []
+   }
+  },
+  {
+   "n": 3,
+   "id": "b3026e82-1693-4f8c-8147-f5856c22b4ce",
+   "audio_influence": 0.6,
+   "key": "kingdom-binson-en-cover-C-ai60-20261218",
+   "sec": 197.6,
+   "listen": {
+    "clarity": 8,
+    "hook": 9,
+    "vocal": 8,
+    "overall": 8,
+    "unclear": [
+     "0:21",
+     "0:31–0:34 knees 급함",
+     "1:12–1:15",
+     "2:14–2:18 by my name 묻힘"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "id": "e6db1032-b4fa-4473-955f-839834cdb058",
+   "audio_influence": 0.6,
+   "key": "kingdom-binson-en-cover-C-ai60-20261218",
+   "sec": 199.72,
+   "listen": {
+    "clarity": 8,
+    "hook": 9,
+    "vocal": 8,
+    "overall": 8,
+    "unclear": [
+     "1:12–1:16",
+     "1:46–1:48 there→then"
+    ]
+   }
+  }
+ ],
+ "listen_note": "Suno 듣기(무료) — 모두 70bpm·B장조, 빠진 줄 없음. 처음 질문은 「accent」 낱말 때문에 내용 검열로 거절됨 → 질문을 평이하게.",
+ "pick": {
+  "n": 2,
+  "id": "c0af0393-d66b-4108-9bfe-699fecef01bd",
+  "said": "관리자 2026-12-18 「그래 그렇게 하자 영어는 2번으로」",
+  "downloaded": "2026-12-18 Suno 정식 WAV(다운로드 크레딧 1) → audio/sung-en-2.wav(git 밖) · audio/sung-en-2.mp3",
+  "sec": 207.2,
+  "alignment": "2026-12-18 Suno 정렬 complete — 낱말 전부 success, 노래 13.66–173.17초(159.5초, 세로 전곡 179.5초 안). 영상 단계에서 versions/en/en-2-lyrics-alignment.json으로 받아 쓴다"
+ },
+ "guitar": {
+  "_about": "영어 기타판 — 관리자 2026-12-18 「그래 그렇게 하자」(영어만 원곡풍+기타 두 판, 2주 반응 보고 언어 늘리기). 한국어 기타판 G-1(67859b75, 66.4bpm)을 같은 가사 C로 커버",
+  "source": "67859b75-f4c2-43e1-863b-b9367daf3735",
+  "model": "v6.1",
+  "key": "kingdom-binson-en-guitar-cover-C-ai85-20261218",
+  "audio_influence": 0.85,
+  "style": "intimate acoustic guitar ballad, solo male vocal, one fingerpicked steel-string acoustic guitar only, gentle strumming in the chorus, warm close-mic, quiet and honest, English lyrics, clear English diction",
+  "negative_style": "drums, piano, strings, synth, bass, choir, backing vocals, female vocal, orchestral, cinematic",
+  "lyrics_note": "가사 C 그대로, [Final Chorus – full band, key up] → [Final Chorus](기타판이라)",
+  "sketches": [
+   {
+    "n": "EG-1",
+    "id": "ce87e475-4b56-48f5-b862-85329cd0227a",
+    "sec": 208,
+    "listen": {
+     "bpm": 66.4,
+     "key": "B major",
+     "heard": "남자 목소리 + 맑은 기타(듣기 에이전트는 「전기기타」라 함 — 울림 많은 깨끗한 소리)",
+     "clarity": 8,
+     "overall": 8,
+     "unclear": [
+      "1:08–1:10 숨소리·늘임",
+      "2:05–2:08",
+      "2:56–2:59"
+     ]
+    }
+   },
+   {
+    "n": "EG-2",
+    "id": "04bf81a7-95bc-4fb6-ab8f-af8ccf17ea88",
+    "sec": 207.52,
+    "listen": {
+     "bpm": 66.3,
+     "key": "B major",
+     "heard": "남자 목소리 + 통기타, 뒤에 옅은 신스 패드가 들어옴(빼라고 한 것)",
+     "clarity": 9,
+     "overall": 8,
+     "unclear": []
+    }
+   }
+  ],
+  "pick": {
+   "n": "EG-1",
+   "id": "ce87e475-4b56-48f5-b862-85329cd0227a",
+   "said": "관리자 2026-12-18 「기타는 EG-1로」",
+   "downloaded": "2026-12-18 정식 WAV(다운로드 크레딧 1) → audio/sung-en-guitar-EG-1.wav → tempo.mjs 66.4→70bpm → audio/sung-en-guitar-EG-1-70bpm.wav/.mp3(197.23초, ×1.0542)"
+  },
+  "listen_note": "처음 질문(「artifact·glitch」 낱말 포함)은 둘 다 「could not answer」 → 평이하게 다시 물음. 둘 다 한국어 기타판처럼 66.4bpm이라 고르면 tempo.mjs로 70bpm에 맞춘다(guitar.md)."
+ }
+}

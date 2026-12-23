@@ -1,0 +1,146 @@
+{
+ "_about": "「그만하고 싶은가요」(love 주제곡) — 고른 곡 17H-1의 구간·박자·조. 구간 = Suno lyrics-alignment(낱말 시각)로 자르고 audio-analysis 구간(A/B/C)으로 맞춤. lufs = 구간 통합 크기(ffmpeg ebur128, WAV).",
+ "title": "그만하고 싶은가요",
+ "clip": "3988fb3d-bfff-461e-bb6e-2bc2f6c826bd",
+ "url": "https://suno.com/song/3988fb3d-bfff-461e-bb6e-2bc2f6c826bd",
+ "model": "Suno v6.1 (Pro, 상업 이용 가능 플랜으로 생성)",
+ "duration_s": 209.96,
+ "bpm": 70,
+ "bar_s": 3.429,
+ "key": "Eb major",
+ "time_signature": "4/4",
+ "loudness": {
+  "integrated_lufs": -15.5,
+  "true_peak_dbfs": -3.2
+ },
+ "tags_heard": [
+  "breathy",
+  "soft delivery",
+  "falsetto",
+  "smooth",
+  "vibrato",
+  "drum kit",
+  "piano",
+  "guitar",
+  "pop",
+  "folk",
+  "R&B",
+  "sad melancholic",
+  "emotional",
+  "soulful"
+ ],
+ "sections": [
+  {
+   "name": "intro",
+   "start": 0,
+   "end": 1,
+   "lufs": -58.7,
+   "note": "사실상 없음 — 1.1초에 바로 노래(가사 칸의 [Intro – solo piano]를 따르지 않음)"
+  },
+  {
+   "name": "verse1",
+   "start": 1,
+   "end": 27.8,
+   "lufs": -20.6,
+   "first": "있는 힘 다 쏟고 나서"
+  },
+  {
+   "name": "pre1",
+   "start": 27.8,
+   "end": 41.6,
+   "lufs": -17.1,
+   "first": "누군가 날 어루만지며"
+  },
+  {
+   "name": "chorus1",
+   "start": 41.6,
+   "end": 63.3,
+   "lufs": -15.4,
+   "first": "그만하고 싶은가요"
+  },
+  {
+   "name": "interlude1",
+   "start": 63.3,
+   "end": 69,
+   "lufs": -20.4,
+   "note": "악기만 5.7 s"
+  },
+  {
+   "name": "verse2",
+   "start": 69,
+   "end": 96.4,
+   "lufs": -15.9,
+   "first": "사십 일 밤낮을 걸어"
+  },
+  {
+   "name": "pre2",
+   "start": 96.4,
+   "end": 110.2,
+   "lufs": -14.3,
+   "first": "바람도 지진도 불도 지나고"
+  },
+  {
+   "name": "chorus2",
+   "start": 110.2,
+   "end": 137.6,
+   "lufs": -14.4,
+   "first": "그만하고 싶은가요",
+   "note": "끝 「아셨죠」 뒤 131–137.6 악기"
+  },
+  {
+   "name": "bridge",
+   "start": 137.6,
+   "end": 164.8,
+   "lufs": -13.5,
+   "first": "십자가 그 어둠 속에"
+  },
+  {
+   "name": "final_chorus",
+   "start": 164.8,
+   "end": 187.2,
+   "lufs": -14.9,
+   "first": "그만하고 싶은가요"
+  },
+  {
+   "name": "outro",
+   "start": 187.2,
+   "end": 209.96,
+   "lufs": -19.7,
+   "note": "191.8–195.7 「나 혼자가 아니었네요」, 나머지 악기"
+  }
+ ],
+ "hum_line": {
+  "text": "그만하고 싶은가요",
+  "at": [
+   41.7,
+   110.3,
+   165.3
+  ],
+  "note": "후렴 첫 줄 — 세 번 모두 같은 선율"
+ },
+ "dynamics_note": "가장 큰 곳은 브리지(-13.5)이고 마지막 후렴(-14.9)은 후렴2(-14.4)보다도 작다 — Suno 듣기는 「마지막 후렴이 가장 큼」이라 답했지만 실측은 아니다(「빈손」과 같은 모양). 마스터에서 마지막 후렴을 +1–2 dB 올릴지 귀로 판단.",
+ "master": {
+  "file": "love-master.wav · audio/love-master.mp3",
+  "gain": {
+   "section": "final_chorus",
+   "db": 2,
+   "ramp_in_s": 1,
+   "ramp_out_s": 2.3
+  },
+  "integrated_lufs": -15.2,
+  "true_peak_dbfs": -3.1,
+  "sections_lufs": {
+   "intro": -58.7,
+   "verse1": -20.6,
+   "pre1": -17.1,
+   "chorus1": -15.4,
+   "interlude1": -20.4,
+   "verse2": -15.9,
+   "pre2": -14.3,
+   "chorus2": -14.4,
+   "bridge": -13.5,
+   "final_chorus": -12.9,
+   "outro": -19.7
+  }
+ }
+}

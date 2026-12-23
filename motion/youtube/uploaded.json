@@ -1081,6 +1081,10 @@
    "id": "Il9eo92zvBM",
    "at": "2026-11-16",
    "note": "관리자 \"홈 화면 추천 영상 칸 만들어줘\" — 홈 탭이 꺼져 있어 켜고, 재방문 구독자 대상 추천 동영상 섹션을 트레일러 아래 두 번째로 추가 = 「그리스도」 가로판. 새 시리즈 영상마다 바꾼다(intl-layout.mjs가 알려 줌)."
+  },
+  "playlists_songs": {
+   "en": "PLV6FjidKe2IU",
+   "_note": "Songs — Bible in One Scroll (2026-12-21 「Theme Songs — …」에서 이름 바꿈, 관리자 「응 그렇게 바꿔줘」 · public, 2026-12-18, 관리자 「응 새로 만들어서 넣어줘」) — 영어로 부르는 노래들. 영화 목록(playlists.en)과 따로"
   }
  },
  "silence400": {
@@ -1476,7 +1480,7 @@
     "at": "2026-12-10",
     "note": "주제곡 「빈손」 노래 영상 한 번짜리 (#216·#217, motion/films/kingdom/sound/theme/youtube.json single) — 2026-12-10 일부 공개(관리자 「일부공개로 해서 올려줘봐 썸네일은 오늘도 빈손인가요로」) · 2026-12-10 공개(관리자 「공개가주아!!」)",
     "key": "single",
-    "desc_at": "2026-12-10 09:29 KST",
+    "desc_at": "2026-12-21 18:23 KST",
     "localizations": [
      "en",
      "es",
@@ -1506,8 +1510,18 @@
      "mn",
      "my"
     ],
-    "pinned_comment": "2026-12-10 (comments.json single)",
-    "end_screen": "2026-12-10 동영상(loop60 WZBy-s5uTnk) + 재생목록(주제곡 모아 보기), 마지막 20초",
+    "pinned_comment": "2026-12-15 + 2026-12-17 다시 (comments.json single: 📺 본편 줄 + 판끼리 링크)",
+    "end_screen": {
+     "at": "2026-12-17 KST",
+     "items": [
+      "1시간 WZBy-s5uTnk",
+      "기타 ub_yBNyk0HE (모아 보기 재생목록 자리)",
+      "본편 o1cm71qC7Cg",
+      "구독"
+     ],
+     "how": "스튜디오 최종 화면(규칙 song-links: 허브 본편 먼저 · 남는 칸 판끼리 · 구독)",
+     "was": "2026-12-10 동영상(loop60 WZBy-s5uTnk) + 재생목록(주제곡 모아 보기), 마지막 20초"
+    },
     "captions": [
      "ko",
      "en",
@@ -1543,8 +1557,19 @@
      "at": "2026-12-10",
      "ids": [
       "TMJbAr0E1jE"
-     ]
-    }
+     ],
+     "again": "2026-12-18"
+    },
+    "hub": "o1cm71qC7Cg",
+    "cards": [
+     {
+      "at": "2:26",
+      "to": "o1cm71qC7Cg",
+      "msg": "이 노래가 나온 영상",
+      "teaser": "이 노래가 나온 영상 보기",
+      "why": "마지막 후렴(146.9 s)"
+     }
+    ]
    },
    {
     "id": "WZBy-s5uTnk",
@@ -1554,7 +1579,7 @@
     "at": "2026-12-10",
     "note": "「빈손」 1시간 반복 듣기 (18번, 60.9분, CRF 24로 다시 인코딩해 이음 1.39 GB; youtube.json loop60) — 2026-12-10 일부 공개(관리자 「일부공개로 해서 올려줘봐 썸네일은 오늘도 빈손인가요로」) · 2026-12-10 공개(관리자 「공개가주아!!」)",
     "key": "loop60",
-    "desc_at": "2026-12-10 09:29 KST",
+    "desc_at": "2026-12-21 18:23 KST",
     "localizations": [
      "en",
      "es",
@@ -1584,8 +1609,18 @@
      "mn",
      "my"
     ],
-    "pinned_comment": "2026-12-10 (comments.json loop60)",
-    "end_screen": "2026-12-10 동영상(single TMJbAr0E1jE), 마지막 20초",
+    "pinned_comment": "2026-12-15 + 2026-12-17 다시 (comments.json loop60: 📺 본편 줄 + 판끼리 링크)",
+    "end_screen": {
+     "at": "2026-12-17 KST",
+     "items": [
+      "원곡 TMJbAr0E1jE",
+      "기타 ub_yBNyk0HE",
+      "본편 o1cm71qC7Cg",
+      "구독"
+     ],
+     "how": "스튜디오 최종 화면(규칙 song-links: 허브 본편 먼저 · 남는 칸 판끼리 · 구독) — 원곡에서 가져오기 뒤 1시간 칸을 원곡으로",
+     "was": "2026-12-10 원곡 하나"
+    },
     "captions": [
      "ko",
      "en",
@@ -1622,8 +1657,25 @@
      "ids": [
       "WZBy-s5uTnk"
      ],
-     "note": "2026-12-10 첫 번째 뒤 한국어 자동 자막이 다시 생김(관리자 발견) → 같은 날 다시 지움"
-    }
+     "note": "2026-12-10 첫 번째 뒤 한국어 자동 자막이 다시 생김(관리자 발견) → 같은 날 다시 지움",
+     "again": "2026-12-18"
+    },
+    "hub": "o1cm71qC7Cg",
+    "cards": [
+     {
+      "at": "3:30",
+      "to": "o1cm71qC7Cg",
+      "msg": "이 노래가 나온 영상",
+      "teaser": "이 노래가 나온 영상 보기"
+     },
+     {
+      "at": "30:00",
+      "to": "ub_yBNyk0HE",
+      "msg": "기타 한 대와 목소리로",
+      "teaser": "기타 버전으로 듣기",
+      "why": "카드는 같은 영상을 두 번 못 가리킴(스튜디오)"
+     }
+    ]
    },
    {
     "id": "eYlMn77IrNA",
@@ -1633,7 +1685,7 @@
     "at": "2026-12-10",
     "note": "「빈손」 후렴 세로 Shorts 25.6초 (관리자 「2번 하자」) · 관련 동영상 = TMJbAr0E1jE · 재생목록 주제곡 모아 보기",
     "key": "short-chorus1",
-    "desc_at": "2026-12-10 09:29 KST",
+    "desc_at": "2026-12-17 09:19 KST",
     "localizations": [
      "en",
      "es",
@@ -1700,8 +1752,12 @@
      "at": "2026-12-10",
      "ids": [
       "eYlMn77IrNA"
-     ]
-    }
+     ],
+     "again": "2026-12-18"
+    },
+    "hub": "o1cm71qC7Cg",
+    "thumbnail": "films/kingdom/sound/theme/thumbs/V-boat.jpg",
+    "thumbnail_at": "2026-12-17 (yt-api thumbnail — 인스타 표지와 같게, 관리자 「응 그러자」; 조각은 유튜브에선 공개 유지)"
    },
    {
     "id": "lFSr_tgZ5eo",
@@ -1713,7 +1769,7 @@
     "note": "「오늘도 빈손인가요」 쇼츠 2 — 닭 울기 전 세 번 부인 (30.8초), 스튜디오 업로드(AI 변경 콘텐츠 예) · 관리자 「숏츠 한두 개 더 … 하루에 하나씩 예약」",
     "publish_at": "2026-12-11T19:00:00+09:00",
     "ai": true,
-    "desc_at": "2026-12-10 10:13 KST",
+    "desc_at": "2026-12-17 09:19 KST",
     "localizations": [
      "en",
      "es",
@@ -1779,8 +1835,12 @@
      "at": "2026-12-10",
      "ids": [
       "lFSr_tgZ5eo"
-     ]
-    }
+     ],
+     "again": "2026-12-18"
+    },
+    "hub": "o1cm71qC7Cg",
+    "thumbnail": "films/kingdom/sound/theme/thumbs/V-fire.jpg",
+    "thumbnail_at": "2026-12-17 (yt-api thumbnail — 인스타 표지와 같게, 관리자 「응 그러자」; 조각은 유튜브에선 공개 유지)"
    },
    {
     "id": "ZWai5ALQVUo",
@@ -1792,7 +1852,7 @@
     "note": "「오늘도 빈손인가요」 쇼츠 3 — 바닷가 아침 → 빈손 그대로 나아가요 (41.9초), 스튜디오 업로드(AI 변경 콘텐츠 예)",
     "publish_at": "2026-12-12T19:00:00+09:00",
     "ai": true,
-    "desc_at": "2026-12-10 10:13 KST",
+    "desc_at": "2026-12-17 09:19 KST",
     "localizations": [
      "en",
      "es",
@@ -1858,8 +1918,407 @@
      "at": "2026-12-10",
      "ids": [
       "ZWai5ALQVUo"
+     ],
+     "again": "2026-12-18"
+    },
+    "hub": "o1cm71qC7Cg",
+    "thumbnail": "films/kingdom/sound/theme/thumbs/V-shore.jpg",
+    "thumbnail_at": "2026-12-17 (yt-api thumbnail — 인스타 표지와 같게, 관리자 「응 그러자」; 조각은 유튜브에선 공개 유지)"
+   },
+   {
+    "key": "guitar",
+    "id": "ub_yBNyk0HE",
+    "status": "public",
+    "file": "binson-mv-guitar-1440.mp4",
+    "ai": true,
+    "category": "10",
+    "uploaded": "2026-12-17 KST (스튜디오, 1440p)",
+    "said": "관리자 2026-12-17: 응 올려줘",
+    "published": "2026-12-17 08:55 KST (관리자 OK: 응 봤어 공개해줘)",
+    "playlist": "PLDmQG6JQXMdo",
+    "pinned_comment": "2026-12-17 (comments.json guitar: 📺 본편 줄 + 판끼리 링크)",
+    "desc_at": "2026-12-21 18:23 KST",
+    "localizations": [
+     "en",
+     "es",
+     "pt-BR",
+     "de",
+     "fr",
+     "it",
+     "pl",
+     "ru",
+     "tr",
+     "zh-Hans",
+     "zh-Hant",
+     "ja",
+     "ar",
+     "fa",
+     "hi",
+     "bn",
+     "ta",
+     "id",
+     "vi",
+     "th",
+     "tl",
+     "sw",
+     "uz",
+     "ne",
+     "km",
+     "mn",
+     "my"
+    ],
+    "hub": "o1cm71qC7Cg",
+    "end_screen": {
+     "at": "2026-12-17 KST",
+     "items": [
+      "1시간 WZBy-s5uTnk",
+      "원곡 TMJbAr0E1jE",
+      "본편 o1cm71qC7Cg",
+      "구독"
+     ],
+     "how": "스튜디오 최종 화면(규칙 song-links: 허브 본편 먼저 · 남는 칸 판끼리 · 구독) — 원곡에서 가져오기 뒤 기타 칸을 원곡으로"
+    },
+    "cards": [
+     {
+      "at": "2:23",
+      "to": "o1cm71qC7Cg",
+      "msg": "이 노래가 나온 영상",
+      "teaser": "이 노래가 나온 영상 보기",
+      "why": "마지막 후렴(143.7 s)"
+     }
+    ],
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-18 00:17 KST",
+    "asr_off": {
+     "at": "2026-12-18",
+     "ids": [
+      "ub_yBNyk0HE"
      ]
     }
+   },
+   {
+    "key": "vfull",
+    "id": "wubcL_Cq5hU",
+    "status": "public",
+    "file": "binson-mv-vfull.mp4 (1080×1920, 179.5 s — 쇼츠)",
+    "ai": true,
+    "category": "10",
+    "uploaded": "2026-12-17 09:42 KST (스튜디오 studio-upload.js, 비공개)",
+    "said": "관리자 2026-12-17: 싹다 마음에 들어 그렇게 해 (세로 전곡도 유튜브 쇼츠로)",
+    "hub": "o1cm71qC7Cg",
+    "note": "공개는 관리자가 올라간 영상을 본 뒤(final-cut-confirm). 관련 동영상 = 본편 o1cm71qC7Cg",
+    "related": "hub",
+    "related_id": "o1cm71qC7Cg",
+    "related_at": "2026-12-17 (studio-related.js __osbRelated — 쇼츠로 잡힘)",
+    "desc_at": "2026-12-21 18:23 KST",
+    "published": "2026-12-17 09:48 KST (관리자 OK: 응 봤어 공개해줘)",
+    "pinned_comment": "2026-12-17 (comments.json vfull — 본편·가로 원곡·기타·1시간, 쇼츠 페이지에서 게시+고정, check pinned/text true)",
+    "playlist": "넣지 않음 — 모아 보기는 가로 판들(조각 쇼츠도 뺐음)",
+    "thumbnail": "films/kingdom/sound/theme/thumbs/VF-yt-net.jpg",
+    "thumbnail_at": "2026-12-17 그물 표지(관리자 「1번 그물로」) — 처음엔 VF-full(후렴 조각과 같은 배 그림)",
+    "localizations": [
+     "en",
+     "es",
+     "pt-BR",
+     "de",
+     "fr",
+     "it",
+     "pl",
+     "ru",
+     "tr",
+     "zh-Hans",
+     "zh-Hant",
+     "ja",
+     "ar",
+     "fa",
+     "hi",
+     "bn",
+     "ta",
+     "id",
+     "vi",
+     "th",
+     "tl",
+     "sw",
+     "uz",
+     "ne",
+     "km",
+     "mn",
+     "my"
+    ],
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-18 00:17 KST",
+    "asr_off": {
+     "at": "2026-12-18",
+     "ids": [
+      "wubcL_Cq5hU"
+     ]
+    }
+   },
+   {
+    "key": "sung-en",
+    "id": "ldiMelox_-Y",
+    "channel": "global",
+    "status": "public",
+    "file": "binson-mv-en-vfull-1440.mp4",
+    "ai": true,
+    "category": "10",
+    "lang": "en",
+    "uploaded": "2026-12-18 KST (국제 채널 스튜디오, 1440p, 비공개)",
+    "said": "관리자 2026-12-18: 바로 공개해 — 공개는 올린 그 영상을 보고 OK 뒤(final-cut-confirm)",
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-18 09:45 KST",
+    "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)",
+    "hub": "VsErViajopM",
+    "comment": "2026-12-18 KST 채널 댓글(고정 안 됨 — 국제 채널 「고급 기능」 휴대전화 인증이 있어야 고정 가능, 관리자 몫) — youtube.json comment (API)",
+    "related": "못 함 — 「일회성 인증 필요」(Shorts 관련 동영상도 고급 기능). 인증 뒤 studio-related.js __osbRelated('en','ldiMelox_-Y','What Did Jesus Talk About Most? The Kingdom of God')",
+    "playlist": "PLV6FjidKe2IU"
+   },
+   {
+    "key": "sung-en-h",
+    "id": "hN9ncZWn3Dk",
+    "channel": "global",
+    "status": "public",
+    "file": "binson-mv-en-1440.mp4",
+    "ai": true,
+    "category": "10",
+    "lang": "en",
+    "uploaded": "2026-12-18 KST (국제 채널 스튜디오, 1440p, 비공개)",
+    "said": "관리자 2026-12-18: 바로 공개해 — 공개는 올린 그 영상을 보고 OK 뒤(final-cut-confirm)",
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-18 09:45 KST",
+    "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)",
+    "hub": "VsErViajopM",
+    "comment": "2026-12-18 KST 채널 댓글(고정 안 됨 — 국제 채널 「고급 기능」 휴대전화 인증이 있어야 고정 가능, 관리자 몫) — youtube.json comment (스튜디오 아닌 watch 페이지 — 처음엔 활성 채널이 한국 채널이라 @one-scroll-bible로 달려 지우고 채널 전환 뒤 다시, 끝나고 한국 채널로 되돌림)",
+    "end_screen": {
+     "at": "2026-12-18 KST",
+     "items": [
+      "본편 VsErViajopM",
+      "기타 가로 0miqETzCyps",
+      "구독"
+     ],
+     "how": "스튜디오 최종 화면 3:06:18–3:26:18, 아래 줄(끝 화면 제목 가림 피함)"
+    },
+    "playlist": "PLV6FjidKe2IU"
+   },
+   {
+    "key": "sung-en-guitar",
+    "id": "EmdQvJfMezI",
+    "channel": "global",
+    "status": "public",
+    "file": "binson-mv-en-guitar-vfull-1440.mp4",
+    "ai": true,
+    "category": "10",
+    "lang": "en",
+    "uploaded": "2026-12-18 KST (국제 채널 스튜디오, 1440p, 비공개)",
+    "said": "관리자 2026-12-18: 바로 공개해 — 공개는 올린 그 영상을 보고 OK 뒤(final-cut-confirm)",
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-18 09:45 KST",
+    "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)",
+    "hub": "VsErViajopM",
+    "comment": "2026-12-18 KST 채널 댓글(고정 안 됨 — 국제 채널 「고급 기능」 휴대전화 인증이 있어야 고정 가능, 관리자 몫) — youtube.json comment (API)",
+    "related": "못 함 — 위와 같음(EmdQvJfMezI)",
+    "playlist": "PLV6FjidKe2IU"
+   },
+   {
+    "key": "sung-en-guitar-h",
+    "id": "0miqETzCyps",
+    "channel": "global",
+    "status": "public",
+    "file": "binson-mv-en-guitar-1440.mp4",
+    "ai": true,
+    "category": "10",
+    "lang": "en",
+    "uploaded": "2026-12-18 KST (국제 채널 스튜디오, 1440p, 비공개)",
+    "said": "관리자 2026-12-18: 바로 공개해 — 공개는 올린 그 영상을 보고 OK 뒤(final-cut-confirm)",
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-18 09:45 KST",
+    "published": "2026-12-18 10:56 KST (관리자 OK: 응 공개해 — 비공개 링크 확인 뒤, videos.update API)",
+    "hub": "VsErViajopM",
+    "comment": "2026-12-18 KST 채널 댓글(고정 안 됨 — 국제 채널 「고급 기능」 휴대전화 인증이 있어야 고정 가능, 관리자 몫) — youtube.json comment",
+    "end_screen": {
+     "at": "2026-12-18 KST",
+     "items": [
+      "본편 VsErViajopM",
+      "원곡 가로 hN9ncZWn3Dk",
+      "구독"
+     ],
+     "how": "스튜디오 최종 화면 2:57:07–3:17:07, 아래 줄. 「동영상에서 가져오기」는 새 영상이 검색에 안 잡혀 손으로"
+    },
+    "playlist": "PLV6FjidKe2IU"
    }
   ],
   "theme_playlist": {
@@ -1868,6 +2327,514 @@
    "status": "public",
    "at": "2026-12-10",
    "note": "관리자 「재생목록이름은 주제곡 모아 보기」 — 주제곡 노래 영상(한 번·1시간)을 모음. 2026-12-10 공개(yt-api.mjs playlist-privacy). 다음 영상 주제곡도 여기에"
+  },
+  "h": {
+   "id": "o1cm71qC7Cg",
+   "file": "kingdom-h-1440.mp4",
+   "title": "예수님이 가장 많이 하신 말은? — 하나님 나라",
+   "status": "public",
+   "uploaded": "2026-12-15",
+   "thumbnail": "films/kingdom/thumbs/A-feed.jpg",
+   "thumb_ab": {
+    "at": "2026-12-15",
+    "options": [
+     "films/kingdom/thumbs/A-feed.jpg",
+     "films/kingdom/thumbs/A-peter.jpg"
+    ],
+    "said": "관리자 2026-12-15 \"또 ab테스트로 만들어줘 기존꺼 지워져도 어쩔 수 없지\" (1번 바닷가 = 아내 #313)",
+    "how": "studio-publish.js __osbThumb — 새 테스트(그림만), 실행 중; 앞 테스트(베드로 1번으로 끝냄) 기록 지워짐"
+   },
+   "note": "관리자 2026-12-15 \"최종버전을 유튜브에 올려줘 일부공개로\"",
+   "publish_at": "2026-12-15T09:34:00.078Z",
+   "published_said": "관리자 2026-12-15 \"오늘 끝나는 대로 공개해야지\"",
+   "captions": [
+    "ko"
+   ],
+   "playlist": "PLaTgTvGcbOng 본편 모아 보기 (2026-12-15)",
+   "thumb_note": "2026-12-15 단일(베드로 통곡) — A/B 새 테스트로 넣고 1번으로 끝냄",
+   "pinned_comment": {
+    "at": "2026-12-15",
+    "text": "youtube.json h.pinned (말씀 3곳 · 주제곡 TMJbAr0E1jE · 14분 wrEYqvOU1O8 · 사이트)",
+    "how": "studio-comment.js 게시 + 고정"
+   },
+   "end_screen": {
+    "at": "2026-12-15",
+    "range": "20:26:27–20:46:27 (마지막 20초)",
+    "items": [
+     "14분 해설판 wrEYqvOU1O8 (왼쪽)",
+     "주제곡 한 번 TMJbAr0E1jE (오른쪽)",
+     "구독 (아래 가운데)"
+    ],
+    "how": "스튜디오 최종 화면 → 동영상 2개 틀 + 구독 요소"
+   },
+   "cards": [
+    {
+     "at": "11:24",
+     "to": "TMJbAr0E1jE",
+     "msg": "지금 흐르는 노래 「오늘도 빈손인가요」",
+     "teaser": "주제곡 듣기",
+     "why": "W2a 창 음악(683.8 s) — 베드로 통곡, 「빈손」 선율"
+    }
+   ],
+   "cards_at": "2026-12-17 KST"
   }
+ },
+ "love": {
+  "theme": [
+   {
+    "key": "single",
+    "id": "r5D9K9Osi1c",
+    "ori": "h",
+    "file": "love-song-1440.mp4",
+    "status": "public",
+    "at": "2026-12-21",
+    "ai": true,
+    "thumb_ab": [
+     "P-h",
+     "A-poster"
+    ],
+    "note": "「그만하고 싶은가요」 노래 영상 한 번짜리(1440p) — 2026-12-21 비공개 업로드(관리자 「영상 먼저 올리고 자막해도 되지?」), 썸네일 P-h(A/B는 처리 뒤 스튜디오)",
+    "desc_at": "2026-12-21 23:48 KST",
+    "localizations": [
+     "en",
+     "es",
+     "pt-BR",
+     "de",
+     "fr",
+     "it",
+     "pl",
+     "ru",
+     "tr",
+     "zh-Hans",
+     "zh-Hant",
+     "ja",
+     "ar",
+     "fa",
+     "hi",
+     "bn",
+     "ta",
+     "id",
+     "vi",
+     "th",
+     "tl",
+     "sw",
+     "uz",
+     "ne",
+     "km",
+     "mn",
+     "my"
+    ],
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-21 23:14 KST",
+    "auto_tracks": [
+     "ko"
+    ],
+    "asr_off": {
+     "at": "2026-12-21",
+     "ids": [
+      "r5D9K9Osi1c"
+     ],
+     "again": "2026-12-23"
+    },
+    "public_at": "2026-12-22 KST",
+    "public_said": "관리자 「지금해줘」",
+    "playlist": "PLDmQG6JQXMdo",
+    "thumb_ab_started": "2026-12-22 (스튜디오 A/B, 2주 뒤 결과)",
+    "hub": "wrEYqvOU1O8",
+    "pinned_comment": "2026-12-22 KST (comments.json single — 14분 · 판끼리 링크, check pinned/text true)",
+    "end_screen": {
+     "at": "2026-12-22 KST",
+     "items": [
+      "14분 wrEYqvOU1O8",
+      "1시간 WyFYJOJu-cc",
+      "구독"
+     ],
+     "how": "스튜디오 + 요소(특정 동영상 · 다른 채널 검색 칸에 주소) — 다른 판(기타) 없음"
+    },
+    "cards": [
+     {
+      "at": "2:44",
+      "to": "wrEYqvOU1O8",
+      "msg": "성경 전체 이야기, 14분 영상",
+      "teaser": "성경 전체 이야기 보기",
+      "why": "마지막 후렴(164.4 s)"
+     }
+    ]
+   },
+   {
+    "key": "vfull",
+    "id": "viV9-SGk5-4",
+    "ori": "v",
+    "file": "love-song-vfull-1440.mp4",
+    "status": "public",
+    "at": "2026-12-21",
+    "ai": true,
+    "note": "「그만하고 싶은가요」 세로 전곡(179.5 s, 1절 후렴+간주 뺀 A안) 유튜브 쇼츠 — 2026-12-21 비공개 업로드, 표지 V-A(관리자 「V-A로 하자」)",
+    "thumbnail_at": "2026-12-21 KST (V-A, yt-api thumbnail)",
+    "desc_at": "2026-12-21 23:48 KST",
+    "localizations": [
+     "en",
+     "es",
+     "pt-BR",
+     "de",
+     "fr",
+     "it",
+     "pl",
+     "ru",
+     "tr",
+     "zh-Hans",
+     "zh-Hant",
+     "ja",
+     "ar",
+     "fa",
+     "hi",
+     "bn",
+     "ta",
+     "id",
+     "vi",
+     "th",
+     "tl",
+     "sw",
+     "uz",
+     "ne",
+     "km",
+     "mn",
+     "my"
+    ],
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-22 17:14 KST",
+    "asr_off": {
+     "at": "2026-12-21",
+     "ids": [
+      "viV9-SGk5-4"
+     ],
+     "again": "2026-12-23"
+    },
+    "public_at": "2026-12-22 KST",
+    "public_said": "관리자 「지금해줘」",
+    "playlist": "넣지 않음 — 모아 보기는 가로 판들(「빈손」과 같이)",
+    "hub": "wrEYqvOU1O8",
+    "pinned_comment": "2026-12-22 KST (comments.json vfull — 14분 · 판끼리 링크, check pinned/text true)",
+    "related_id": "wrEYqvOU1O8",
+    "related": "hub",
+    "sound_said": "관리자 2026-12-22 「아니 소리랑 그냥 두고 자막만」 — 한국어판 소리 보정·재업로드 안 함",
+    "captions_fixed": "2026-12-22 KST: 자막 28개가 약 7초 앞서 있던 것(옛 captions.mjs가 vfull.cut을 모름)을 모두 바른 파일로 바꿈 — 27개 언어 15:00(스튜디오), 한국어 17:14(API, 「네가 어찌하여」)"
+   },
+   {
+    "key": "loop60",
+    "id": "WyFYJOJu-cc",
+    "ori": "h",
+    "file": "love-song-60min-v4.mp4",
+    "status": "public",
+    "at": "2026-12-21",
+    "ai": true,
+    "thumb_ab": [
+     "P-h-1h",
+     "L-poster-1h"
+    ],
+    "note": "「그만하고 싶은가요」 1시간 반복(18번) v4 — 이음매: 곡 끝·다음 곡 처음 2.5 s 겹쳐 잇기(관리자 #34–36, 「좋아 이대로가자」). 썸네일 P-h-1h",
+    "replaced": [
+     {
+      "id": "b9YaO7nBhXE",
+      "why": "v1 이음매 튐",
+      "deleted": "2026-12-21"
+     },
+     {
+      "id": "JKXerNLfsPU",
+      "why": "v2 끝 3 s 페이드가 마지막 음을 삼킴",
+      "deleted": "2026-12-21"
+     }
+    ],
+    "deleted_said": "관리자 「응 지워」",
+    "desc_at": "2026-12-21 23:48 KST",
+    "localizations": [
+     "en",
+     "es",
+     "pt-BR",
+     "de",
+     "fr",
+     "it",
+     "pl",
+     "ru",
+     "tr",
+     "zh-Hans",
+     "zh-Hant",
+     "ja",
+     "ar",
+     "fa",
+     "hi",
+     "bn",
+     "ta",
+     "id",
+     "vi",
+     "th",
+     "tl",
+     "sw",
+     "uz",
+     "ne",
+     "km",
+     "mn",
+     "my"
+    ],
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-21 23:54 KST",
+    "asr_off": {
+     "at": "2026-12-21",
+     "ids": [
+      "WyFYJOJu-cc"
+     ],
+     "again": "2026-12-23"
+    },
+    "public_at": "2026-12-22 KST",
+    "public_said": "관리자 「지금해줘」",
+    "playlist": "PLDmQG6JQXMdo",
+    "thumb_ab_started": "2026-12-22 (스튜디오 A/B, 2주 뒤 결과)",
+    "hub": "wrEYqvOU1O8",
+    "pinned_comment": "2026-12-22 KST (comments.json loop60 — 14분 · 판끼리 링크, check pinned/text true)",
+    "end_screen": {
+     "at": "2026-12-22 KST",
+     "items": [
+      "14분 wrEYqvOU1O8",
+      "원곡 r5D9K9Osi1c",
+      "구독"
+     ],
+     "how": "스튜디오 + 요소"
+    },
+    "cards": [
+     {
+      "at": "3:30",
+      "to": "wrEYqvOU1O8",
+      "msg": "성경 전체 이야기, 14분 영상",
+      "teaser": "성경 전체 이야기 보기"
+     },
+     {
+      "at": "30:00",
+      "to": "r5D9K9Osi1c",
+      "msg": "가사와 함께 한 번 듣기",
+      "teaser": "원곡 영상으로 듣기",
+      "why": "다른 판 없음 → 원곡"
+     }
+    ]
+   },
+   {
+    "key": "sung-en",
+    "id": "1naeDLPiZuY",
+    "ori": "v",
+    "file": "love-song-en-vfull-1440.mp4",
+    "channel": "global",
+    "status": "public",
+    "ai": true,
+    "category": "10",
+    "lang": "en",
+    "uploaded": "2026-12-22 KST (국제 채널 스튜디오, 1440p, 비공개)",
+    "said": "관리자 2026-12-22 「응 좋네 올려」 — 비공개 업로드 OK. 공개는 올린 그 영상을 보고 OK 뒤(final-cut-confirm)",
+    "hub": "MFH3Hj4V6KA",
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-22 11:43 KST",
+    "asr_off": {
+     "at": "2026-12-22",
+     "ids": [
+      "1naeDLPiZuY"
+     ],
+     "again": "2026-12-23"
+    },
+    "public_at": "2026-12-22 16:07 KST (스튜디오 — API 할당량 소진 중)",
+    "public_said": "관리자 「공개해」(비공개 링크를 드린 뒤)",
+    "related": "못 함 — 국제 채널 일회성 인증(휴대전화) 필요, 관리자 몫",
+    "playlist": "PLV6FjidKe2IU",
+    "comment": "2026-12-22 KST 채널 댓글 UgwSLLsn7GMirlKLDtB4AaABAg (고정 안 됨 — 국제 채널 휴대전화 인증 필요, 관리자 몫)"
+   },
+   {
+    "key": "sung-en-h",
+    "id": "2iVVVy5NqkA",
+    "ori": "h",
+    "file": "love-song-en-1440.mp4",
+    "thumbnail": "EN-A-poster (A/B 테스트는 국제 채널 스튜디오에 버튼이 안 보여 안 함)",
+    "channel": "global",
+    "status": "public",
+    "ai": true,
+    "category": "10",
+    "lang": "en",
+    "uploaded": "2026-12-22 KST (국제 채널 스튜디오, 1440p, 비공개)",
+    "said": "관리자 2026-12-22 「응 좋네 올려」 — 비공개 업로드 OK. 공개는 올린 그 영상을 보고 OK 뒤(final-cut-confirm)",
+    "hub": "MFH3Hj4V6KA",
+    "captions": [
+     "ar",
+     "bn",
+     "de",
+     "en",
+     "es",
+     "fa",
+     "fr",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "km",
+     "ko",
+     "mn",
+     "my",
+     "ne",
+     "pl",
+     "pt-BR",
+     "ru",
+     "sw",
+     "ta",
+     "th",
+     "tl",
+     "tr",
+     "uz",
+     "vi",
+     "zh-Hans",
+     "zh-Hant"
+    ],
+    "captions_checked": "2026-12-22 11:43 KST",
+    "asr_off": {
+     "at": "2026-12-22",
+     "ids": [
+      "2iVVVy5NqkA"
+     ],
+     "again": "2026-12-23"
+    },
+    "public_at": "2026-12-22 16:07 KST (스튜디오 — API 할당량 소진 중)",
+    "public_said": "관리자 「공개해」(비공개 링크를 드린 뒤)",
+    "end_screen": {
+     "at": "2026-12-22 KST",
+     "items": [
+      "14분 MFH3Hj4V6KA",
+      "노래 재생목록 PLV6FjidKe2IU",
+      "구독"
+     ],
+     "how": "3:36–끝, 아래 줄 — 마지막 가사(3:35)가 사라지고 끝 카드가 뜬 뒤에 시작(가사 줄을 덮지 않게)"
+    },
+    "cards": [
+     {
+      "at": "3:01",
+      "to": "MFH3Hj4V6KA",
+      "msg": "The whole Bible in 14 minutes",
+      "teaser": "See the whole Bible story",
+      "why": "마지막 후렴"
+     }
+    ],
+    "playlist": "PLV6FjidKe2IU",
+    "comment": "2026-12-22 KST 채널 댓글 UgzzpaiYIw7vjePVmhZ4AaABAg (고정 안 됨 — 국제 채널 휴대전화 인증 필요, 관리자 몫)"
+   }
+  ]
  }
 }

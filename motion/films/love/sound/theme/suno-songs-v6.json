@@ -1,0 +1,99 @@
+{
+ "_about": "「love」 시안 6차 — 커버 없이 새 곡. 아내 「5V-1이 제일 낫지만 학생 때 노래방 가서 부르던 노래 같다(올드)」 → 요즘 느낌 네 풍. 도입은 피아노만(아내), 72 bpm, 가사 v5 원래대로. 올드하게 들리는 세 가지(마지막 후렴 조 올림 · 꾸밈음/비브라토 내지르기 · 현악 크게 부풀리기)를 negative_style로 뺌.",
+ "at": "2026-12-19 00:55 KST",
+ "service": "Suno Pro",
+ "model": "v6.1",
+ "vocal_gender": "male",
+ "duration": 240,
+ "duration_strict": false,
+ "approval": "관리자: 커버하지 말고 만들어 봐 · 세련되거나 요즘 느낌 · 도입은 피아노 (#8)",
+ "negative_style": "key change, modulation, melisma, vibrato belting, 2000s ballad, string orchestra swell, hymn, church choir, gospel, organ, trot, female vocal, EDM drop, rap (R&B는 melisma 빼지 않음 · 시네마틱은 string swell 빼지 않음)",
+ "section_tags": "[Intro – solo piano] · [Bridge – stripped down, soft] · [Final Chorus – fullest] · [Outro – solo piano, soft] — 「key up」 뺌",
+ "calls": [
+  {
+   "idempotency_key": "love-v5-new-indiepop-20261219",
+   "kind": "new song (no cover)",
+   "lyrics": "lyrics-v5.md (Suno 입력만 「니가」)",
+   "title": "내가 널 잊을 줄 알았니",
+   "style": "modern indie pop ballad, soft breathy intimate male vocal, conversational phrasing, solo felt piano intro, minimal arrangement, warm sub bass, subtle electronic textures, soft modern drums enter at the second chorus, airy reverb, understated and tasteful, final chorus fuller with layered synths, clean contemporary production, 72 bpm",
+   "clips": [
+    {
+     "label": "9I-1",
+     "id": "3866344e-bb78-408e-8b02-6b24938e63f7",
+     "url": "https://suno.com/song/3866344e-bb78-408e-8b02-6b24938e63f7",
+     "sec": 242.4
+    },
+    {
+     "label": "9I-2",
+     "id": "d73cba74-f1c0-4689-80b8-408f3030a845",
+     "url": "https://suno.com/song/d73cba74-f1c0-4689-80b8-408f3030a845",
+     "sec": 262.4
+    }
+   ]
+  },
+  {
+   "idempotency_key": "love-v5-new-rnb-20261219",
+   "kind": "new song (no cover)",
+   "lyrics": "lyrics-v5.md (Suno 입력만 「니가」)",
+   "title": "내가 널 잊을 줄 알았니",
+   "style": "contemporary R&B soul ballad, smooth warm tender male vocal, relaxed phrasing, solo grand piano intro with rich jazzy extended chords, neo-soul harmonies, soft laid-back groove drums enter at the first chorus, warm bass, subtle electric piano, intimate and sophisticated, final chorus fuller, clean modern mix, 72 bpm",
+   "clips": [
+    {
+     "label": "9R-1",
+     "id": "995e0202-4b74-40b3-b907-0a871247555c",
+     "url": "https://suno.com/song/995e0202-4b74-40b3-b907-0a871247555c",
+     "sec": 252.4
+    },
+    {
+     "label": "9R-2",
+     "id": "6e663306-257a-4aa8-b11a-d74880b48a45",
+     "url": "https://suno.com/song/6e663306-257a-4aa8-b11a-d74880b48a45",
+     "sec": 255.7
+    }
+   ]
+  },
+  {
+   "idempotency_key": "love-v5-new-folkpop-20261219",
+   "kind": "new song (no cover)",
+   "lyrics": "lyrics-v5.md (Suno 입력만 「니가」)",
+   "title": "내가 널 잊을 줄 알았니",
+   "style": "modern acoustic folk pop, warm soft honest male vocal, solo piano intro, then gentle fingerpicked acoustic guitar, light percussion and soft claps from the second chorus, warm upright bass, organic and bright, indie singer-songwriter feel, final chorus fuller with layered guitars, clean modern production, 72 bpm, hopeful",
+   "clips": [
+    {
+     "label": "9F-1",
+     "id": "c8e7a51d-7deb-4142-8028-2a60274222cb",
+     "url": "https://suno.com/song/c8e7a51d-7deb-4142-8028-2a60274222cb",
+     "sec": 254.1
+    },
+    {
+     "label": "9F-2",
+     "id": "cd65621f-d119-460a-b626-86165f48e1d9",
+     "url": "https://suno.com/song/cd65621f-d119-460a-b626-86165f48e1d9",
+     "sec": 255.2
+    }
+   ]
+  },
+  {
+   "idempotency_key": "love-v5-new-cinepop-20261219",
+   "kind": "new song (no cover)",
+   "lyrics": "lyrics-v5.md (Suno 입력만 「니가」)",
+   "title": "내가 널 잊을 줄 알았니",
+   "style": "modern cinematic pop ballad, intimate airy male vocal with clear diction, solo piano intro, atmospheric synth pads, deep soft kick and modern percussion build from the second chorus, wide ambient textures, emotional but restrained, big final chorus built by layers not by belting, polished contemporary production, 72 bpm",
+   "clips": [
+    {
+     "label": "9C-1",
+     "id": "2d3da9d4-42fe-4155-a1f3-0db0766ae538",
+     "url": "https://suno.com/song/2d3da9d4-42fe-4155-a1f3-0db0766ae538",
+     "sec": 241.3
+    },
+    {
+     "label": "9C-2",
+     "id": "48da6800-7f18-43ae-a792-9cd287494ec5",
+     "url": "https://suno.com/song/48da6800-7f18-43ae-a792-9cd287494ec5",
+     "sec": 253.9
+    }
+   ]
+  }
+ ],
+ "downloaded": false
+}

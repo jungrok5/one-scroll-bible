@@ -1,0 +1,259 @@
+{
+ "audio_id": "ce87e475-4b56-48f5-b862-85329cd0227a",
+ "status": "complete",
+ "_note": "Suno audio-lyrics-alignment(2026-12-18, 낱말 전부 success, 원래 빠르기 66.4bpm 시각)을 줄 단위로 줄인 것 — version.mjs 배율 70/66.4로 옮긴다",
+ "words": [
+  {
+   "word": "I worked all night, I held on tight",
+   "start_s": 14.704,
+   "end_s": 17.712,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nbut all I had was a dripping net",
+   "start_s": 18.41,
+   "end_s": 21.338,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nAt dawn, about to head for home,",
+   "start_s": 21.929,
+   "end_s": 24.699,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nHe stepped into my empty boat",
+   "start_s": 25.488,
+   "end_s": 28.525,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n\"But at your word I will let down the nets\"",
+   "start_s": 29.623,
+   "end_s": 32.364,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nThe nets were breaking — I fell at His knees",
+   "start_s": 32.719,
+   "end_s": 36.058,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n\"I am a sinful man, O Lord\"",
+   "start_s": 36.786,
+   "end_s": 40.994,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nAre your hands still empty today?",
+   "start_s": 45.842,
+   "end_s": 48.757,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nIs it never enough, though you try?",
+   "start_s": 53.031,
+   "end_s": 55.875,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nIn that empty boat",
+   "start_s": 58.41,
+   "end_s": 60.807,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nthere He was, right by my side",
+   "start_s": 61.117,
+   "end_s": 62.974,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nLeaving everything behind,",
+   "start_s": 64.508,
+   "end_s": 66.956,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nI'll follow Him, I'll go",
+   "start_s": 68.127,
+   "end_s": 70.531,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nI said I'd go with Him to death,",
+   "start_s": 77.211,
+   "end_s": 80.066,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nbut before the rooster crowed, three times,",
+   "start_s": 80.639,
+   "end_s": 83.797,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nwarming my hands beside the fire,",
+   "start_s": 84.055,
+   "end_s": 86.998,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nI said, \"I do not know him\"",
+   "start_s": 87.406,
+   "end_s": 89.693,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nThen the Lord turned — the way He looked at me",
+   "start_s": 90.963,
+   "end_s": 94.222,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nI went out and wept bitterly",
+   "start_s": 94.566,
+   "end_s": 96.949,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nFor me — He had prayed for me all along",
+   "start_s": 97.714,
+   "end_s": 102.629,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nAre your hands still empty today?",
+   "start_s": 103.472,
+   "end_s": 106.176,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nIs it never enough, though you try?",
+   "start_s": 110.55,
+   "end_s": 113.468,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nIn that empty boat",
+   "start_s": 116,
+   "end_s": 118.322,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nthere He was, right by my side",
+   "start_s": 118.629,
+   "end_s": 120.466,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nLeaving everything behind,",
+   "start_s": 122.027,
+   "end_s": 124.475,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nI'll follow Him, I'll go",
+   "start_s": 125.586,
+   "end_s": 128.04,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nA charcoal fire on the shore,",
+   "start_s": 134.653,
+   "end_s": 137.942,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nbreakfast waiting there for me",
+   "start_s": 138.476,
+   "end_s": 141.486,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\n\"Simon, son of John, do you love me?\"",
+   "start_s": 141.571,
+   "end_s": 144.874,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nthree times He called me by my name",
+   "start_s": 145.241,
+   "end_s": 149.891,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nAre your hands still empty today?",
+   "start_s": 153.911,
+   "end_s": 156.578,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nWith empty hands, I come to You",
+   "start_s": 160.868,
+   "end_s": 163.836,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nsinner that I am,",
+   "start_s": 166.348,
+   "end_s": 168.829,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nthe King of the kingdom called me by name",
+   "start_s": 169.011,
+   "end_s": 171.442,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nLeaving everything behind,",
+   "start_s": 172.596,
+   "end_s": 175.033,
+   "success": true,
+   "p_align": 1
+  },
+  {
+   "word": "\nI'll follow Him, I'll go",
+   "start_s": 176.226,
+   "end_s": 179.526,
+   "success": true,
+   "p_align": 1
+  }
+ ]
+}

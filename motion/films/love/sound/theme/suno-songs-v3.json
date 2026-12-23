@@ -1,0 +1,114 @@
+{
+ "_about": "「love」 시안 3차 — 가사 v6(짧게: 프리 같게 · 브리지 2줄) × 모던 워십, 곡 길이 210초 목표. 아내 「가사가 너무 길다(느낌)」(#4) → 관리자 「1 2 3 하면 될 듯」.",
+ "at": "2026-12-18 23:40 KST",
+ "service": "Suno Pro",
+ "vocal_gender": "male",
+ "approval": "관리자: 1 2 3 하면 될듯 느낌이래. 네 분석이 맞을듯 (2번 호출 · 4곡 · 약 20크레딧)",
+ "lyrics": "lyrics-v6.md",
+ "suno_input_only": "「네가 나를」 → 「니가 나를」, 브리지 인용은 따옴표 없이",
+ "style_change": "2차에서 slow build 빼고 short intro · no long instrumental breaks · 72 bpm(68 → 72), duration 210",
+ "calls": [
+  {
+   "idempotency_key": "love-v6-cover-2W2-210s-20261218",
+   "lyrics": "lyrics-v6.md",
+   "title": "내가 널 잊을 줄 알았니 (2W-2 커버 · 짧게)",
+   "kind": "cover of 2W-2 (6e8b8cb1-efca-40b3-b719-37ab5168a553)",
+   "audio_influence": 0.7,
+   "duration": 210,
+   "model": "v6.1",
+   "style": "modern worship ballad, tender warm sincere male vocal, intimate close-mic, piano and ambient electric guitar swells, atmospheric pads, drums enter at the second chorus, anthemic final chorus with full band and strings, singable congregational melody, short intro, no long instrumental breaks, 72 bpm, hopeful",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop",
+   "clips": [
+    {
+     "label": "6V-1",
+     "id": "7fdd0396-a5f5-4b6a-b44b-00e1b8d65e8b",
+     "url": "https://suno.com/song/7fdd0396-a5f5-4b6a-b44b-00e1b8d65e8b",
+     "sec": 220,
+     "heard": {
+      "first_vocal": 13,
+      "chorus1": 56,
+      "chorus_hummable": true,
+      "bridge": "stripped",
+      "final_chorus_loudest": true,
+      "key_up": true,
+      "ending": "natural",
+      "vocal": "따뜻하고 다정",
+      "unclear": []
+     }
+    },
+    {
+     "label": "6V-2",
+     "id": "4618e188-67a9-41ec-a620-9b1a6c532ac0",
+     "url": "https://suno.com/song/4618e188-67a9-41ec-a620-9b1a6c532ac0",
+     "sec": 210,
+     "heard": {
+      "first_vocal": 13.4,
+      "chorus1": 55.9,
+      "chorus_hummable": true,
+      "bridge": "stripped",
+      "final_chorus_loudest": true,
+      "key_up": true,
+      "ending": "natural",
+      "vocal": "따뜻하고 다정",
+      "unclear": [],
+      "note": "정확히 210초 — 커버는 duration_strict를 못 줘 잘릴까 했으나 페이드로 끝남"
+     }
+    }
+   ]
+  },
+  {
+   "idempotency_key": "love-v6-W-new-210s-20261218",
+   "lyrics": "lyrics-v6.md",
+   "title": "내가 널 잊을 줄 알았니 (새 곡 · 짧게)",
+   "kind": "new song, W style",
+   "duration": 210,
+   "duration_strict": false,
+   "model": "v6.1",
+   "style": "modern worship ballad, tender warm sincere male vocal, intimate close-mic, piano and ambient electric guitar swells, atmospheric pads, drums enter at the second chorus, anthemic final chorus with full band and strings, singable congregational melody, short intro, no long instrumental breaks, 72 bpm, hopeful",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop",
+   "clips": [
+    {
+     "label": "6W-1",
+     "id": "7e7c458b-d5ec-4e4f-b96c-96836a3f2db1",
+     "url": "https://suno.com/song/7e7c458b-d5ec-4e4f-b96c-96836a3f2db1",
+     "sec": 226,
+     "heard": {
+      "first_vocal": 14.9,
+      "chorus1": 53.9,
+      "chorus_hummable": true,
+      "bridge": "stripped(얇아졌으나 크게 작아지진 않음)",
+      "final_chorus_loudest": true,
+      "key_up": true,
+      "ending": "natural",
+      "vocal": "따뜻하고 다정",
+      "unclear": []
+     }
+    },
+    {
+     "label": "6W-2",
+     "id": "eb4a8662-cc1e-4b9c-9582-bd9ef78a93a4",
+     "url": "https://suno.com/song/eb4a8662-cc1e-4b9c-9582-bd9ef78a93a4",
+     "sec": 227.1,
+     "heard": {
+      "first_vocal": 14.1,
+      "chorus1": 54.3,
+      "chorus_hummable": true,
+      "bridge": "stripped",
+      "final_chorus_loudest": true,
+      "key_up": true,
+      "ending": "natural",
+      "vocal": "따뜻하고 다정",
+      "unclear": []
+     }
+    }
+   ]
+  }
+ ],
+ "heard_about": "Suno audio-listen(무료) 답 — 조 올림은 귀로 들은 인상(조 측정은 곡 전체 하나).",
+ "findings": [
+  "4곡 모두 3:30–3:47(2차 4:18–4:36) — duration 210 + 72 bpm + short intro로 「빈손」(3:23)에 가까워짐.",
+  "4곡 모두 브리지 비움 · 마지막 후렴 가장 큼 · 조 올림 · 자연스러운 끝 — 2차는 조 올림 0/4, 커버 하나는 정점이 약했다. 같은 구간 머리, 다른 것은 길이·빠르기·짧아진 브리지.",
+  "첫 후렴은 여전히 54–56초(「빈손」 46초) — 절 4줄 + 프리 2줄을 이 빠르기로 부르면 그만큼 걸린다."
+ ],
+ "downloaded": false
+}

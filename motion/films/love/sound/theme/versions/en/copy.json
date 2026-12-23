@@ -1,0 +1,28 @@
+{
+ "_about": "영어로 부르는 판 — 국제 채널 제목·설명 문구(sung-sheet.mjs가 읽는다). 바탕: 한국어 영상의 검수된 영어 설명(i18n/en.json text)을 부른 가사 C에 맞게 고침. 인용 표기 (ESV). 도구 이름 줄 넣지 않음 — AI 표시는 스튜디오 「변경·합성 콘텐츠」",
+ "hub": "MFH3Hj4V6KA",
+ "hub_note": "본편 없는 노래 → 국제 채널 영어 14분 영화(lib.mjs hubOf와 같은 규칙: 한국어판도 14분)",
+ "hub_title": "From creation to the new heaven and new earth — the Bible story in 14 minutes",
+ "titles": {
+  "main": "Have You Had Enough Today? — Full Song | The Story of Elijah · 1 Kings 19",
+  "h": "Have You Had Enough Today? (Lyric Video) | The Story of Elijah · 1 Kings 19"
+ },
+ "links": [
+  ["hub", "📺 The whole Bible story in one 14-minute film"],
+  ["sung-en-h", "▶ Lyric video (full song)"],
+  ["sung-en", "📱 Vertical version"]
+ ],
+ "lead": "On the days you have had enough, the days you feel all alone, you are not alone. Under a broom tree in the wilderness, Elijah sat down and said, “It is enough.” God sent an angel to touch him and wake him, fed him with bread and water, and spoke to him again in the sound of a low whisper.\n“Have You Had Enough Today?” is a song from Bible in One Scroll, sung from the story of Elijah (1 Kings 19). Because Jesus was left alone in the darkness of the cross, we are never left alone.",
+ "read": [
+  "📖 Read the story behind the song in the Bible",
+  "1 Kings 19:1–8 (under the broom tree, “Arise and eat”) → 1 Kings 19:9–18 (the cave at Horeb, a low whisper, the seven thousand) → Matthew 27:45–46 (darkness over the cross)",
+  "Read it in the ESV: https://www.bible.com/bible/59/1KI.19.1-18"
+ ],
+ "site": "The whole Bible story at once: https://one-scroll-bible.com/en/?utm_source=youtube&utm_medium=video&utm_campaign=song_love_en",
+ "lyrics_head": "[Lyrics]",
+ "credit": "Scripture quotations in the lyrics: ESV.",
+ "hashtags": "#HaveYouHadEnoughToday #Elijah #ChristianSong #Worship #Bible",
+ "tags": ["Have You Had Enough Today", "Elijah", "broom tree", "1 Kings 19", "low whisper", "Christian song", "worship song", "song for the weary", "you are not alone", "Bible story", "lyrics", "Bible in One Scroll"],
+ "thumbs": { "vfull": "EN-V-A", "h": "EN-A-poster" },
+ "playlist": ["PLV6FjidKe2IU", "🎵 All songs"]
+}

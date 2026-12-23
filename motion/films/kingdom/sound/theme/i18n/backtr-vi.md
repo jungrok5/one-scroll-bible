@@ -49,3 +49,11 @@
 | lyrics_head | [Lời bài hát — bản dịch tiếng Việt] | [가사 — 베트남어 번역] |  |
 | short_from | Trích từ “Đôi Tay Trống Không”, nhạc chủ đề của “Nước Đức Chúa Trời”. | 「하나님의 나라」 주제곡 「텅 빈 두 손」에서 발췌. |  |
 | ai_note | Bài hát này được tạo bằng AI. | 이 노래는 AI로 만들었습니다. |  |
+
+## 2026-12-17 guitar / title_full
+
+| key | text | 한국어 역번역 |
+|---|---|---|
+| guitar | Bản guitar | 기타 버전 |
+| guitar_intro | “Hôm nay, tay bạn lại trống không ư?” được hát lại chỉ với một cây đàn guitar và một giọng hát. | 「오늘도 빈손인가요」를 기타 한 대와 목소리 하나만으로 다시 불렀습니다. |
+| title_full | Hôm nay, tay bạn lại trống không ư? – Bản đầy đủ \| Nhạc chủ đề “Nước Đức Chúa Trời” (OST) | 오늘도 빈손인가요 — 전체판 \| 「하나님 나라」 주제곡(OST) (89자) |

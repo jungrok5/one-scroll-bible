@@ -7,8 +7,20 @@ param([int]$Attempt = 0)
 $ErrorActionPreference = 'Continue'
 . "$PSScriptRoot\job-common.ps1"
 $promptFile = Join-Path $PSScriptRoot 'analysis.prompt.txt'
+# 2026-12-24 security review (관리자 "중간 낮음 두가지 고쳐"): this run reads comments and pages anyone can write, so it gets only what the
+# analysis needs. Before: every node script under motion/ + Write anywhere + git push origin * = a planted text could reach main and the live site.
+$tools = @('Bash(node motion/youtube/routine.mjs analysis*)', 'Bash(node motion/films/analytics/collect.mjs *)', 'Bash(node motion/films/topic.mjs *)',
+           'Bash(node motion/studio/decide.mjs add *)', 'Bash(node motion/studio/decide.mjs list*)', 'Bash(node motion/studio/decide.mjs page*)',
+           'Bash(node motion/youtube/yt-api.mjs report *)', 'Bash(node motion/youtube/yt-api.mjs stats*)', 'Bash(git add motion/*)', 'Bash(git commit -m *)', 'Bash(git commit -F *)',
+           'Edit(./motion/films/analytics/**)', 'Edit(./motion/films/ANALYTICS.md)', 'Edit(./motion/films/pipeline/insights.json)',
+           'Read(./motion/**)', 'Glob', 'Grep', 'mcp__claude-in-chrome__*', 'PushNotification')
 $code = Invoke-ClaudeJob -Name 'analysis' -Script $PSCommandPath -Attempt $Attempt `
   -Prompt "$promptFile 파일을 Read로 읽고 그 지시를 처음부터 끝까지 그대로 한다. 그 파일에 없는 게시·삭제·수정은 하지 않는다." `
-  -Tools @('Bash(node motion/*)', 'Bash(git add *)', 'Bash(git commit *)', 'Bash(git push origin *)', 'Bash(git status*)', 'Bash(git log*)', 'Bash(git diff*)',
-           'mcp__claude-in-chrome__*', 'Read', 'Write', 'Edit', 'Glob', 'Grep', 'PushNotification')
+  -Tools $tools -Deny @('Bash(git push*)', 'PowerShell', 'NotebookEdit', 'WebFetch', 'WebSearch', 'Agent')
+# the push is this script's, not Claude's: only the checked-out work branch, never main
+if ($code -eq 0) {
+  $branch = (& git rev-parse --abbrev-ref HEAD | Out-String).Trim(); $log = "motion\studio\logs\$(Get-Date -Format 'yyyy-MM-dd')-analysis.log"
+  if ($branch -and $branch -ne 'main' -and $branch -ne 'HEAD') { & git push -q origin "refs/heads/${branch}:refs/heads/${branch}"; "push $branch (exit $LASTEXITCODE)" | Out-File $log -Append -Encoding utf8 }
+  else { "no push - branch is '$branch'" | Out-File $log -Append -Encoding utf8 }
+}
 exit $code

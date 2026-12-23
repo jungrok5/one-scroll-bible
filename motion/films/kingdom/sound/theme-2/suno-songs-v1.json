@@ -1,0 +1,50 @@
+{
+ "_about": "kingdom:2 시안 — 가사 v4 2안 × 스타일 A·C, 2번 생성, 4곡 (관리자 2026-12-14 「ㄱㄱ」). Suno Pro(연간) v6, vocal_gender male, 약 20크레딧. 내려받지 않음 — 고르기는 링크로",
+ "model": "v6 (Pro)",
+ "vocal_gender": "male",
+ "at": "2026-12-14 00:14 KST",
+ "calls": [
+  {
+   "idempotency_key": "kingdom:2-lyr2-A-20261214",
+   "lyrics": "lyrics-v4.md 가사안 2",
+   "title": "왜 내 뜻대로 안 되나요 (가사안 2 · 드라마 OST)",
+   "style": "modern korean drama OST ballad, warm breathy male vocal, intimate close-mic, soft piano and airy synth pad, subtle electronic beat enters at the chorus, wide cinematic strings lift the final chorus, 72 bpm, polished contemporary production, emotional build",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal",
+   "clips": [
+    {
+     "label": "2A-1",
+     "id": "be5f184e-27a7-4dc6-9072-1f72e625de4e",
+     "url": "https://suno.com/song/be5f184e-27a7-4dc6-9072-1f72e625de4e",
+     "sec": 220
+    },
+    {
+     "label": "2A-2",
+     "id": "965c820d-83e2-4911-9575-0018a6a361ba",
+     "url": "https://suno.com/song/965c820d-83e2-4911-9575-0018a6a361ba",
+     "sec": 218.8
+    }
+   ]
+  },
+  {
+   "idempotency_key": "kingdom:2-lyr2-C-20261214",
+   "lyrics": "lyrics-v4.md 가사안 2",
+   "title": "왜 내 뜻대로 안 되나요 (가사안 2 · 시네마틱 팝)",
+   "style": "cinematic alternative pop, deep warm male vocal, minimal piano, pulsing sub bass, atmospheric synth textures, light modern hi-hats in the chorus, anthemic final chorus with soaring strings, 70 bpm, dark and hopeful, film trailer feel",
+   "negative_style": "hymn, church choir, gospel, organ, trot, backing choir, female vocal, EDM drop",
+   "clips": [
+    {
+     "label": "2C-1",
+     "id": "c347b3c5-2139-4422-bdf7-b2077adc2ffe",
+     "url": "https://suno.com/song/c347b3c5-2139-4422-bdf7-b2077adc2ffe",
+     "sec": 223.16
+    },
+    {
+     "label": "2C-2",
+     "id": "1a787f8a-2968-4f2f-b915-1bd7ef9723fd",
+     "url": "https://suno.com/song/1a787f8a-2968-4f2f-b915-1bd7ef9723fd",
+     "sec": 211.2
+    }
+   ]
+  }
+ ]
+}

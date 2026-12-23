@@ -47,3 +47,11 @@
 | lyrics_head | [Liedtext – deutsche Übersetzung] | [가사 – 독일어 번역] |  |
 | short_from | Aus „Leere Hände“, dem Titellied zu „Das Reich Gottes“. | 「하나님의 나라」 주제곡 「빈손」에서. |  |
 | ai_note | Das Lied wurde mit KI erstellt. | 노래는 AI로 만들었습니다. |  |
+
+## 2026-12-17 guitar / title_full
+
+| key | text | 한국어 역번역 |
+|---|---|---|
+| guitar | Gitarrenversion | 기타 버전 |
+| guitar_intro | Hier ist „Sind deine Hände heute wieder leer?“ noch einmal, nur mit einer Gitarre und einer Stimme gesungen. | 여기 「오늘도 빈손인가요」를 다시 한 번, 기타 한 대와 목소리 하나로만 불렀습니다. |
+| title_full | Sind deine Hände heute wieder leer? – Vollversion \| Titellied zu „Das Reich Gottes“ (OST) | 오늘도 빈손인가요 — 전체 버전 \| 「하나님 나라」 주제곡(OST) (89자) |

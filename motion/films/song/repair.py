@@ -85,6 +85,7 @@ def patch(x, sr, t0, t1):
 def comp(x, sr, t0, t1):
     """목소리 한 조각을 같은 가사를 부른 다른 후렴의 목소리로 바꿔 끼운다(녹음 엔지니어의 comp).
     --vocal <목소리 트랙 wav>(Suno stems) --lag <초>(여기 − 다른 후렴; 목소리 크기 곡선으로 찾은 값) [--xf 0.02] [--gain g]
+    --save-vocal <stems/vocals-fixed.wav> = 고친 목소리 트랙(고친 뒤 검사가 이걸 쓴다).
     경계는 쉼(목소리 없는 곳)에 둔다 — 줄 하나를 통째로 바꾸면 이음매가 들리지 않는다(love #33: 2:45.22–2:48.74 한 줄).
     섞인 소리 = 원래 섞인 소리 − 이 자리 목소리 + 다른 후렴 목소리(크기 맞춤), 양 끝 --xf 초 코사인."""
     v, vsr = sf.read(sys.argv[sys.argv.index('--vocal') + 1], always_2d=True)
@@ -110,6 +111,10 @@ def comp(x, sr, t0, t1):
                 print(f'경고: 경계 {edge:.2f} s에서 {name} 목소리가 {lvl:.0f} dB - 둘 다 쉬는 곳(-30 dB 아래)으로 옮길 것', file=sys.stderr)
     out = x.copy()
     out[a:b] = x[a:b] + w[:, None] * (g * there - here)
+    if '--save-vocal' in sys.argv:   # 고친 목소리 트랙도 — song.mjs qc가 고친 뒤를 이걸로 다시 잰다(stems/vocals-fixed.wav)
+        nv = v.copy()
+        nv[a:b] = here + w[:, None] * (g * there - here)
+        sf.write(sys.argv[sys.argv.index('--save-vocal') + 1], nv, sr, subtype='PCM_16')
     return out, f'목소리를 {lag:+.3f} s 앞 후렴에서 가져옴(크기 ×{g:.2f}, 겹침 {xfs * 1000:.0f} ms)'
 
 

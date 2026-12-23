@@ -14,7 +14,7 @@ const [ref, a1, a2, ...rest] = process.argv.slice(2);
 const opt = k => { const i = rest.indexOf('--' + k); return i >= 0 ? rest[i + 1] : null; };
 if (!ref || !a1) { console.error('쓰기: click-fade.mjs <film> <from> <to> [--out 0.06] [--add] [--said "…"] | --find <from> <to>'); process.exit(1); }
 const C = song(ref), film = ref.split(':')[0], base = C.S.work?.replace(/-song$/, '') || film;
-const dir = join(OUT, film, 'theme'), src = join(dir, `${base}-song.wav`), fixed = join(dir, `${base}-song-fixed.wav`);
+const dir = join(OUT, film, C.key), src = join(dir, `${base}-song.wav`), fixed = join(dir, `${base}-song-fixed.wav`);
 if (!existsSync(src)) { console.error(`원본 WAV 없음: ${src}`); process.exit(1); }
 
 // 2 ms 칸마다 2차 차분 최대값 / 주변 0.2 s 중앙값 — 8 이상이면 잡음 후보

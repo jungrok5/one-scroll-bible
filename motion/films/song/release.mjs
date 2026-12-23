@@ -27,11 +27,13 @@ const tracks = (R.tracks?.length ? R.tracks : [{}]).map((t, i) => {
   const V = t.version ? J(C.path(`versions/${t.version}/version.json`)) : null;
   // version.json이 아직 없으면(영상보다 발매 준비가 먼저일 때) t.audio(저장소 기준 경로) — 둘 다 유튜브에 올릴 그 음원이어야 한다
   if (t.version && !V && !t.audio) problems.push(`versions/${t.version}/version.json 없음(또는 tracks[].audio)`);
-  const src = t.version ? ((V?.audio && find(V.audio)) || (t.audio && find(t.audio))) : (t.audio && find(t.audio)) || find(join('motion', 'out', C.film, C.key, 'song.wav'));
+  const fin = t.version ? S.finish_versions?.[t.version] : S.finish;   // finish.mjs가 만든 파일이 있으면 그것 그대로(영상·유통이 같은 파일 — 2026-12-23)
+  const src = fin ? find(fin.wav) : t.version ? ((V?.audio && find(V.audio)) || (t.audio && find(t.audio))) : (t.audio && find(t.audio)) || find(join('motion', 'out', C.film, C.key, 'song.wav'));
   const vs = t.version && t.version !== AS ? '-' + (AS ? t.version.replace(AS + '-', '') : t.version) : '';
   const file = `${slug}${vs}-master.wav`, out = join(DIR, file);
   if (!src) problems.push(`${t.label || '원곡'} WAV 없음 — Suno 공식 다운로드로(관리자 OK 후)`);
   // release.master(곡 묶음의 기준: lufs · tp) + tracks[].album_eq · album_lufs(기타판처럼 조용한 편곡은 낮게) · album_tail(끝 잡음 지우고 서서히) → 앨범용 마스터(album_master.py, tasks/release.md 「소리」). 없으면 그대로 옮긴다
+  else if (fin) copyFileSync(src, out);
   else if (R0.master) console.log(execFileSync(process.env.OSB_PY || 'C:/Users/jungrok5/.venvs/osb-aicheck/Scripts/python.exe', ['-I', join(ROOT, 'motion/films/song/album_master.py'), src, out, '--lufs', String(t.album_lufs ?? R0.master.lufs), '--tp', String(R0.master.tp), ...(t.album_eq ? ['--eq', t.album_eq] : []), ...(t.album_tail ? ['--tail', String(t.album_tail)] : [])], { encoding: 'utf8' }).trim());
   else execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-af', 'aresample=44100:resampler=soxr:dither_method=triangular', '-c:a', 'pcm_s16le', out]);
   const sec = src ? +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out]).toString() : 0;

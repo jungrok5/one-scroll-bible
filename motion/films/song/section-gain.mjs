@@ -16,7 +16,7 @@ const C = song(ref), TS = J(C.path('theme-song.json'));
 const sec = TS?.sections?.find(s => s.name === name);
 if (!sec) { console.error(`theme-song.json에 구간 ${name} 없음`); process.exit(1); }
 const film = ref.split(':')[0], base = C.S.work?.replace(/-song$/, '') || film;
-const dir = join(OUT, film, 'theme'), fx = join(dir, `${base}-song-fixed.wav`), src = existsSync(fx) ? fx : join(dir, `${base}-song.wav`), out = join(dir, `${base}-master.wav`);
+const dir = join(OUT, film, C.key), fx = join(dir, `${base}-song-fixed.wav`), src = existsSync(fx) ? fx : join(dir, `${base}-song.wav`), out = join(dir, `${base}-master.wav`);
 if (!existsSync(src)) { console.error(`원본 WAV 없음: ${src} — Suno 공식 다운로드(관리자 OK)`); process.exit(1); }
 const db = +dbArg, ramp = +(opt('ramp') ?? 1), tail = +(opt('tail') ?? 2.3);
 const a = sec.start - ramp, b = sec.start, c = sec.end, d = sec.end + tail;

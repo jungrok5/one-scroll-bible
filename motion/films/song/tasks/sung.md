@@ -19,6 +19,7 @@
 4. 두 분이 suno.com 링크로 듣고 고름 → sketches.json pick {n, said}. 고른 곡만 공식 다운로드(관리자 OK — 고르는 질문에 번호로 답하면 그것이 다운로드 OK, 다운로드 크레딧 1) → audio/sung-<code>-<n>.wav(git 밖) + .mp3.
    **기타판(그 언어의 판이 기타로 정해졌거나 영어 시험)**: 한국어 기타판 G-1 clip(theme-song.json guitar.vocal.clips)을 같은 가사로 커버, style = guitar.vocal.style + 「<언어> lyrics, clear <언어> diction」, negative_style 같게, audio_influence 0.85.
    가사의 [Final Chorus – full band, key up] 같은 편곡 태그는 [Final Chorus]로. G-1이 66.4bpm이라 결과도 66bpm대 → 고르면 tempo.mjs로 70bpm(한국어 기타판과 같게, guitar.md). 기록 sketches.json guitar.
+   **받은 뒤 검사·마무리(2026-12-23)**: `finish.mjs {film} --ver=<code> --in=audio/sung-<code>-<n>.wav`(기타판은 --ver=<code>-guitar → -13.5 LUFS). 나온 `-final`을 version.mjs와 유통에. 정렬은 음절 그대로 받아 둔다(줄로 줄이면 후렴끼리 못 견준다).
 5. 영상(2026-12-18 영어판으로 처음 — 도구 고침):
    - Suno 정렬(audio-lyrics-alignment, 무료) → versions/<code>/<n>-lyrics-alignment.json. 줄 시각만 쓰므로 줄 단위로 줄여 적어도 된다(줄 첫 낱말 시작 · 끝 낱말 끝, _note에 밝힘).
    - `version.mjs <곡> <판> <음원> <정렬> <배율> "<부제>" --lang=<code> --title="<그 언어 제목>" --end-sub="<끝 글자 아랫줄>" --label="<쇼츠 꼬리표>" [--end=<초>]`

@@ -7,6 +7,16 @@ import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { OUT, J, MOTION, ROOT, isSundayKST, hubOf } from './lib.mjs';
 import { parseDrafts, hashOf } from './lyric-stats.mjs';
+import { hashFile, open as qcOpen } from './qc.mjs';
+// 3판(2026-12-23, 관리자 「다음은 주제만 주면 지금처럼 될 수 있게 … 테스트나 검수에서 걸러지면 제일 좋음」): 방향 고르기 · 가사 확정 뒤 시안 · 스타일 말 · 받은 곡 검사. 그 전 곡은 묻지 않는다
+const V3 = C => M(C).brief_v >= 3;
+const qcGate = (C, ver, S) => { const Q = J(C.path('qc.json'))?.[ver], f = [], n = ver === 'main' ? '' : ' --ver=' + ver;
+  if (!S?.wav) return [`내보낼 음원 없음 — node motion/films/song/finish.mjs {film}${n} (검사 · 크기 · 끝소리를 한 번에)`];
+  if (!Q?.final || Q.final.hash !== S.hash || (existsSync(join(ROOT, S.wav)) && hashFile(join(ROOT, S.wav)) !== S.hash)) return [`검사한 파일과 내보낼 파일이 다르다 — finish.mjs {film}${n} 다시`];
+  if (ver === 'main' && !Q.final.vocal) f.push('목소리 트랙 없이 검사함 — 「뚝」 소리와 이상한 음을 못 잡는다(Suno audio-stems-create mode two, 크레딧 10 — 악보·MR에도 쓴다)');
+  if (ver === 'main' && !Q.final.compared) f.push('가사 정렬 없이 검사함 — Suno audio-lyrics-alignment(무료)를 lyrics-alignment.json에');
+  for (const x of qcOpen(Q)) f.push(`검사에 걸림: ${Math.floor(x.t / 60)}:${(x.t % 60).toFixed(1).padStart(4, '0')} ${x.kind} 「${x.line}」 ${x.why}`);
+  return f; };
 
 const mt = f => existsSync(f) ? statSync(f).mtimeMs : 0;
 const dur = f => +spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], { encoding: 'utf8' }).stdout.trim();
@@ -30,6 +40,7 @@ export const GATES = {
     for (const h of BRIEF_HEADS) if (!t.includes(h)) f.push(`brief.md에 「${h}」 절 없음`);
     // 설계서 2판(2026-12-22, 관리자 「두번째 노래인데 … 다음엔 반영하자」): 인물 한 사람 · 내보내기 계획 — 그 전에 만든 곡(brief_v 없음)은 묻지 않는다
     if (m.brief_v >= 2) for (const h of ['## 인물', '## 내보내기']) if (!t.includes(h)) f.push(`brief.md에 「${h}」 절 없음 (CRAFT 12절)`);
+    if (m.brief_v >= 3 && !m.direction?.said) f.push('make.json direction 없음 — 인물·장면·훅 질문 2–3안을 보이고 고른 말 { said, at, person, scene, hook }');
     if (/\(채우기\)/.test(t)) f.push('brief.md에 아직 (채우기)가 남음');
     if (!m.reference?.song) f.push('make.json reference 없음 — 기준곡(기본: 머무르 「꿈꾸던 어른이 되었나요?」, CRAFT 2절)');
     return f; },
@@ -37,7 +48,7 @@ export const GATES = {
     if (!r0) return ['make.json drafts 없음 — 가사 2–3안을 lyrics-v1.md에 쓰고 {round:"v1", file:"lyrics-v1.md"} 기록'];
     if (!existsSync(C.path(r0.file))) return [`${r0.file} 없음`];
     const ds = parseDrafts(readFileSync(C.path(r0.file), 'utf8'), r0.file);
-    if (ds.length < 2) f.push(`${r0.file}: 가사안 ${ds.length}개 — 2–3안을 나란히(「## 가사안 N 「제목」」 + [Chorus] 꼬리표)`);
+    if (ds.length < 2 && !m.direction?.said) f.push(`${r0.file}: 가사안 ${ds.length}개 — 2–3안을 나란히(「## 가사안 N 「제목」」 + [Chorus] 꼬리표)`);
     return f; },
   vet: C => { const m = M(C), f = [], fs = m.for_sketch;
     if (!fs) return ['make.json for_sketch 없음 — 검토를 반영한 판(예: lyrics-v2.md)을 적는다'];
@@ -56,11 +67,15 @@ export const GATES = {
     const calls = files.flatMap(x => J(C.path(x))?.calls || []);
     if (!calls.length) f.push(`${files.join(' ')}: calls 없음`);
     for (const c of calls) { if (!c.idempotency_key) f.push(`호출 「${c.title || '?'}」 idempotency_key 없음`); if (!(c.clips || []).every(x => x.id)) f.push(`호출 「${c.title || '?'}」 clip id 없음`); }
+    if (V3(C)) { const Y = J(join(MOTION, 'films/song/styles.json')), one = new Set(calls.map(c => c.lyrics)).size < 2;
+      if (one && !m.lyrics_locked?.said) f.push('가사가 한 안인데 확정 말이 없음 — 글로 먼저 읽고 OK(크레딧 안 듦) → make.json lyrics_locked = { said, at, file }');
+      for (const c of calls) { for (const [w, why] of Object.entries(Y.banned)) if (w !== '_why' && new RegExp('\\b' + w + '\\b', 'i').test(c.style || '')) f.push(`「${c.title}」 style에 「${w}」 — ${why}`);
+        if (!/autotune|robotic/i.test(c.negative_style || '')) f.push(`「${c.title}」 negative_style에 AI 티 막는 말이 없음 — song.mjs sketch-plan {film}이 짠 그대로`); } }
     // 가사 확정 전 시안은 한 차례만(2026-12-22): 「love」는 버려진 가사 위에 시안 여섯 차례(약 20크레딧씩) — 고른 소리가 가사와 함께 버려졌다
     if (m.brief_v >= 2 && files.length > 1 && !m.lyrics_locked?.said) f.push(`시안 ${files.length}차 — 둘째 차례부터는 가사 확정 뒤(make.json lyrics_locked = { said, at, file }). 가사는 읽어서 고르고, 소리만 바꿔 보는 차례도 확정 뒤에`);
     if (new Set(calls.map(c => c.style)).size < 2) f.push('스타일이 하나뿐 — 검증된 A·C 두 스타일(CRAFT 6절)');
     // 관리자가 가사로 한 안을 골랐으면(make.json one_draft = { said, at }) 한 안 × 스타일 2개로 충분 — kingdom:2 2안(2026-12-13 「가사만 보면 2안이 맘에 들어」)
-    if (new Set(calls.map(c => c.lyrics)).size < 2 && !m.one_draft?.said) f.push('가사안이 하나뿐 — 2–3안(CRAFT 7절), 관리자가 한 안을 골랐으면 make.json one_draft = { said, at }');
+    if (new Set(calls.map(c => c.lyrics)).size < 2 && !m.one_draft?.said && !m.lyrics_locked?.said) f.push('가사안이 하나뿐 — 2–3안(CRAFT 7절), 관리자가 한 안을 골랐으면 make.json one_draft = { said, at }');
     return f; },
   pick: C => { const p = M(C).pick, f = [];
     if (!p?.first) return ['make.json pick 없음 — 두 분의 1·2위와 이유(song.mjs feedback으로 받은 말 그대로)'];
@@ -72,6 +87,7 @@ export const GATES = {
     if (!m.pick?.clip) return ['pick 먼저'];
     if (S.clip !== m.pick.clip) f.push(`song.json clip ${S.clip || '없음'} ≠ 고른 곡 ${m.pick.clip}`);
     if (!S.audio || !existsSync(join(MOTION, '..', S.audio))) f.push('song.json audio 파일 없음 — 공식 다운로드(WAV 권장)로 받아 곡 폴더 audio/에');
+    if (V3(C)) f.push(...qcGate(C, 'main', S.finish));
     if (!m.master?.download) f.push('make.json master.download 없음 — 공식 다운로드 기록(언제·형식·관리자 OK, CRAFT 7절)');
     if (!(J(C.path('theme-song.json'))?.sections || []).length) f.push('theme-song.json sections 없음 — Suno audio-analysis·lyrics-alignment로 구간');
     const d = pickedDraft(C), hook = d?.sections.find(s => s.kind === 'chorus')?.lines[0]?.replace(/[,.!?]+$/, '');
@@ -176,6 +192,7 @@ export const GATES = {
     for (const c of codes) { const md = readFileSync(join(vd, c, `lyrics-${c}.md`), 'utf8'), sk = J(join(vd, c, 'sketches.json'));
       if (!/## 세 검토/.test(md)) f.push(`${c}: 세 검토 기록 없음(관점·작사가·청중)`);
       if (!sk?.sketches?.length) f.push(`${c}: Suno 커버 시안 없음 — sketches.json`); else if (!sk.pick) f.push(`${c}: 두 분이 듣고 고르기(sketches.json pick)`);
+      else if (V3(C) && qcGate(C, c, C.S.finish_versions?.[c]).length) f.push(...qcGate(C, c, C.S.finish_versions?.[c]).map(x => `${c}: ${x}`));
       else if (!J(join(vd, c, 'version.json'))) f.push(`${c}: 고른 곡 다운로드(OK) → version.mjs(다른 언어는 줄 순서로 짝 — tasks/sung.md 5)`);
       if (!C.up.find(u => u.key === `sung-${c}`)) f.push(`${c}: 국제 채널 올리기 기록 없음(uploaded.json key sung-${c})`); }
     return f; },
@@ -185,6 +202,7 @@ export const GATES = {
     if (!g.pick) f.push('guitar.pick 없음 — 관리자가 듣고 고른 것 {vocal: 라벨, instrumental: 라벨, said}');
     // 노래 영상(관리자 2026-12-16 「영상으로 만들어서 빈손 기타 버전으로 등록하자」): 고른 판(빠르기 바꿨으면 tempo_stretch.pick) → versions/guitar → 가로·세로·1440 사본
     const V = J(C.path('versions/guitar/version.json'));
+    if (g.pick && V3(C)) f.push(...qcGate(C, 'guitar', C.S.finish_versions?.guitar));
     if (g.pick && !V) f.push('versions/guitar 없음 — song/version.mjs {film} guitar <음원> <정렬> <배율> "… · 기타 버전" (tasks/guitar.md)');
     if (V) { if (!existsSync(join(ROOT, V.audio))) f.push(`기타판 음원 ${V.audio} 없음 — 고른 곡 공식 다운로드(관리자 OK)`);
       for (const x of ['', '-vfull', '-1440', '-vfull-1440']) if (!existsSync(join(OUT, `${C.S.work}-guitar${x}.mp4`))) f.push(`${C.S.work}-guitar${x}.mp4 없음 — build.mjs {film}@guitar single·vfull, upload-copy.mjs`); }

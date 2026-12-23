@@ -15,4 +15,5 @@ node motion/films/song/song.mjs brief {film} lyrics-listener lyrics-v1.md    # �
    `{ "round": "v1", "file": "lyrics-v1.md", "applied_in": "lyrics-v2.md", "at": "…", "theology": { "blocker": 0, "major": {"1":0,"2":1,"3":2}, "open": 0, "strongest": "2" }, "lyricist": { "scores": {"1":7,"2":6,"3":8} }, "listener": { "pick": "1", "remembered": "…" } }`
    `open`은 반영 뒤 남은 BLOCKER·MAJOR 수 — 0이어야 넘어간다. 크게 고쳤으면 관점 검수를 고친 판에 한 번 더.
 4. `make.json` `for_sketch` = 고친 판 파일. 인용 대조: `node motion/films/song/lyric-stats.mjs {film} lyrics-v2.md --quotes --record`.
+   **그다음 가사를 관리자에게 글로 보인다**(크레딧 전에). 좋다고 하면 `make.json` `lyrics_locked` = { said, at, file } — 한 안이면 이게 있어야 시안으로 간다(관문). 「와닿지 않는다」면 줄을 고치지 말고 인물·장면부터 다시 본다(「love」 v14–v16).
 5. 점수는 고르기를 대신하지 않는다 — 「빈손」은 작사가 2위안이 두 분의 1위였다(CRAFT 4-3). 그래서 2–3안을 **모두** 생성으로 넘긴다.

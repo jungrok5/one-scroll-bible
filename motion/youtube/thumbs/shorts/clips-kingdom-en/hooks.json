@@ -107,7 +107,9 @@
     "a mustard seed",
     "who will enter it?"
    ],
-   "payoff": "(en) Q10(막 10:15) 어린 아이와 같이 · N21 「빈손으로 받는 나라」"
+   "payoff": "(en) Q10(막 10:15) 어린 아이와 같이 · N21 「빈손으로 받는 나라」",
+   "id": "g73rY3z4ELs",
+   "applied": "2026-12-23"
   },
   "S07": {
    "t": 467,
@@ -116,7 +118,9 @@
     "“at your house today”",
     "why did Jesus go to him?"
    ],
-   "payoff": "(en) Q19c(눅 19:10) 「인자가 온 것은 잃어버린 자를 찾아 구원하려 함이니라」"
+   "payoff": "(en) Q19c(눅 19:10) 「인자가 온 것은 잃어버린 자를 찾아 구원하려 함이니라」",
+   "id": "bQVdE7Uovbw",
+   "applied": "2026-12-23"
   },
   "S08": {
    "t": 548,
@@ -125,7 +129,9 @@
     "Jesus wept",
     "what did he see?"
    ],
-   "payoff": "(en) N134·Q108(눅 19:41–42) 성을 보시고 우심 — 평화에 관한 일을 알지 못한 성"
+   "payoff": "(en) N134·Q108(눅 19:41–42) 성을 보시고 우심 — 평화에 관한 일을 알지 못한 성",
+   "id": "u9Ktfp-Cb1g",
+   "applied": "2026-12-23"
   },
   "S09": {
    "t": 619,
@@ -134,7 +140,9 @@
     "he drew a sword",
     "what kingdom did he have in mind?"
    ],
-   "payoff": "(en) N144 「그는 아직도, 칼로 세우는 나라를 생각하고 있었습니다」"
+   "payoff": "(en) N144 「그는 아직도, 칼로 세우는 나라를 생각하고 있었습니다」",
+   "id": "jEmDQEHcRr0",
+   "applied": "2026-12-23"
   },
   "S10": {
    "t": 782,
@@ -143,7 +151,9 @@
     "“with me in paradise”",
     "how did he get in?"
    ],
-   "payoff": "(en) Q13–Q14(눅 23:42–43) · N25c 「빈손으로, 그 나라에 들어갔습니다」"
+   "payoff": "(en) Q13–Q14(눅 23:42–43) · N25c 「빈손으로, 그 나라에 들어갔습니다」",
+   "id": "V-YU5B_pDyM",
+   "applied": "2026-12-23"
   },
   "S11": {
    "t": 810,
@@ -152,7 +162,9 @@
     "the curtain was torn",
     "from top to bottom. Why?"
    ],
-   "payoff": "(en) N26 「우리 죄로 닫혀 있던 그 나라의 문을, 왕이 자기 목숨으로 여셨습니다」(마 27:51)"
+   "payoff": "(en) N26 「우리 죄로 닫혀 있던 그 나라의 문을, 왕이 자기 목숨으로 여셨습니다」(마 27:51)",
+   "id": "04WbW5v8JaI",
+   "applied": "2026-12-23"
   },
   "S12": {
    "t": 880,
@@ -161,7 +173,9 @@
     "“and Peter”",
     "why name the man who denied him?"
    ],
-   "payoff": "(en) Q130(막 16:7) 「제자들과 베드로에게」 · N159 그 사람의 이름이 따로 불림"
+   "payoff": "(en) Q130(막 16:7) 「제자들과 베드로에게」 · N159 그 사람의 이름이 따로 불림",
+   "id": "SsH4E22BuIQ",
+   "applied": "2026-12-23"
   },
   "S13": {
    "t": 920,
@@ -170,7 +184,9 @@
     "a full net",
     "who stood on the shore?"
    ],
-   "payoff": "(en) N164 「주님이시라」(요 21:7) — 처음 부르시던 그날처럼"
+   "payoff": "(en) N164 「주님이시라」(요 21:7) — 처음 부르시던 그날처럼",
+   "id": "AU1MvOir7Ow",
+   "applied": "2026-12-23"
   },
   "S14": {
    "t": 1078,
@@ -179,7 +195,9 @@
     "now before thousands",
     "what changed him?"
    ],
-   "payoff": "(en) N170 약속하신 대로 성령이 오신 날 · Q150(행 2:36) · N172 삼천 명(행 2:41)"
+   "payoff": "(en) N170 약속하신 대로 성령이 오신 날 · Q150(행 2:36) · N172 삼천 명(행 2:41)",
+   "id": "nbuAOs6JdwQ",
+   "applied": "2026-12-23"
   },
   "S15": {
    "t": 1218,
@@ -188,7 +206,9 @@
     "“Your kingdom come”",
     "what does it mean?"
    ],
-   "payoff": "(en) N30 「하나님, 온 세상과 제 삶을 왕으로 다스려 주십시오」 하는 기도"
+   "payoff": "(en) N30 「하나님, 온 세상과 제 삶을 왕으로 다스려 주십시오」 하는 기도",
+   "id": "o1j4zefdgJE",
+   "applied": "2026-12-23"
   }
  }
 }

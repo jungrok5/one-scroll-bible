@@ -266,6 +266,13 @@ if (cmd === 'whoami') {
   const r = await fetch(`https://www.googleapis.com/youtube/v3/captions/${t.id}?tfmt=srt`, { headers: { Authorization: 'Bearer ' + await token() } });
   if (!r.ok) { console.error('download failed', r.status, (await r.text()).slice(0, 200)); process.exit(1); }
   process.stdout.write(await r.text());
+} else if (cmd === 'category') {
+  // category <categoryId> <lang> <videoId…>: set the category and the title/description language, keeping title, description and tags
+  // (Studio's default had turned to music 10 on the international Shorts, 2026-12-23 → 27, en). 1 unit + 50 per id
+  const [cat, lang, ...ids] = rest; if (!/^\d+$/.test(cat || '') || !lang || !ids.length) { console.log('usage: category <categoryId> <lang> <videoId…>'); process.exit(1); }
+  for (const x of (await api(`videos?part=snippet&id=${ids.join(',')}`)).items || []) { const { title, description, tags, defaultAudioLanguage } = x.snippet;
+    const j = await api('videos?part=snippet', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: x.id, snippet: { title, description, tags, defaultAudioLanguage, categoryId: cat, defaultLanguage: lang } }) });
+    console.log(`${x.id}: category ${j.snippet.categoryId}, language ${j.snippet.defaultLanguage}, tags ${(j.snippet.tags || []).length}/${(tags || []).length}`); }
 } else if (cmd === 'asr-off') {
   // asr-off <videoId…> [--dry] [--same-lang]: remove YouTube's automatic caption tracks from a video that has captions of ours —
   // every automatic track, in any language (관리자 2026-11-16 "지워줘 — 자동자막 매번 이렇게 해야 해? 절차에 남겨줘": YouTube also makes

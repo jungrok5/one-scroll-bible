@@ -4,6 +4,7 @@
 //   node motion/youtube/routine.mjs analysis   — the periodic analysis (Mon/Thu): collect → report → reading (motion/films/analytics)
 // YT_* come from the user's environment variables (the cron prompt loads them first).
 import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 const run = (args, env = {}) => { const r = spawnSync(process.execPath, args, { encoding: 'utf8', env: { ...process.env, ...env }, maxBuffer: 1 << 26 }); return (r.stdout || '') + (r.stderr || ''); };
 const which = process.argv[2];
 for (const k of ['YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN', 'YT_REFRESH_TOKEN_GLOBAL']) if (!process.env[k]) { console.error(`${k} 없음 — [Environment]::GetEnvironmentVariable('${k}','User')로 불러온 뒤 다시`); process.exit(1); }
@@ -11,7 +12,19 @@ for (const k of ['YT_CLIENT_ID', 'YT_CLIENT_SECRET', 'YT_REFRESH_TOKEN', 'YT_REF
 if (which === 'daily') {
   // ko-next-comment prints this (in English) on the Lord's Day and every day after the series ended — then there is nothing to pin
   // (the old Korean-only test never matched, so step 2 said "not public yet, run again" on those days — fixed 2026-12-21)
-  const nx = run(['motion/youtube/ko-next-comment.mjs', 'today']), noShort = /no Korean Short goes public today|오늘 공개 없음/.test(nx), done = (nx.match(/already commented \((\S+)\)/) || [])[1];
+  // ko-next-comment only knows the first film's 21-part series, so "no Short" there never meant "nothing goes public today" — the
+  // later films' scene Shorts (e.g. kingdom.clips.S06) are in uploaded.json with their own publish_at and get no pinned comment by
+  // design (README "한 편 완결": related video → the film). Name what goes public on the Korean channel today, from the record (2026-12-23).
+  const nx = run(['motion/youtube/ko-next-comment.mjs', 'today']), noShort = /no Short of the 21-part series today|no Korean Short goes public today|오늘 공개 없음/.test(nx), done = (nx.match(/already commented \((\S+)\)/) || [])[1];
+  const todayKo = (() => { const kst = t => new Date(Date.parse(t) + 9 * 3600e3).toISOString().slice(0, 10), day = kst(new Date().toISOString()), out = [];
+    let U; try { U = JSON.parse(readFileSync(new URL('./uploaded.json', import.meta.url), 'utf8')); } catch { return out; }
+    const walk = (o, path, gl) => { if (!o || typeof o !== 'object') return; for (const [k, v] of Object.entries(o)) {
+      if (k === 'publish_at' && typeof v === 'string' && !gl && kst(v) === day) out.push(`${path.join('.')} 「${o.title || ''}」 ${o.id || ''} ${new Date(Date.parse(v) + 9 * 3600e3).toISOString().slice(11, 16)}`);
+      else if (typeof v === 'object') walk(v, [...path, k], gl || k === 'global'); } };
+    walk(U, [], false); return out; })();
+  const step2 = !noShort ? null : todayKo.length
+    ? `(고정할 댓글 없음, 건너뜀 — '다음 편' 고정 댓글은 21편 연재(11/16 끝)에만 단다. 오늘 한국어 채널 공개: ${todayKo.join(' · ')} — 영상 장면 쇼츠는 고정 댓글 없이 관련 동영상으로 본편에 이어진다. 보고에 이 이름을 적는다)`
+    : '(고정할 댓글 없음, 건너뜀 — 오늘 한국어 채널에 공개되는 영상이 기록(uploaded.json)에 없다: 주일이거나 편성이 비었다. 보고에 "오늘 공개 없음"이라고 적는다)';
   const pin = (nx.match(/pin it: (\S+)/) || [])[1] || (done ? '오늘 쇼츠 watch 링크(uploaded.json shorts.ko.ids)' : null), cid = (nx.match(/posted (\S+)/) || [])[1] || done;
   const ko = run(['motion/youtube/yt-api.mjs', 'comments']), gl = run(['motion/youtube/yt-api.mjs', 'comments'], { YT_AS: 'GLOBAL' });
   // viewers' comments are text anyone can write (prompt injection): fence them as data, and strip anything in them that could
@@ -21,7 +34,7 @@ if (which === 'daily') {
   console.log('=== 코드로 한 것 ===\n' + nx.trim() + '\n\n' + untrusted('한국어 유튜브 새 댓글', ko) + '\n\n' + untrusted('국제 유튜브 새 댓글', gl));
   console.log(`\n=== 브라우저에서 할 것 (이것만, 이 순서로) ===
 1. youtube.com/channel_switcher 에서 '한눈에 보는 성경 이야기 @one-scroll-bible'을 실제 클릭.
-2. ${noShort ? '(오늘 공개되는 한국어 쇼츠 없음 — 주일이거나 시리즈가 끝남. 고정할 댓글 없음, 건너뜀)' : pin ? `${pin} 열기 → 한국어 채널 댓글(${cid})의 ⋮ → 고정 → 확인 대화상자 '고정'(find ref로 클릭) → 고정 배지 확인.` : '고정 댓글이 아직 없다(공개 전) — 몇 분 뒤 이 명령을 다시.'}
+2. ${noShort ? step2 : pin ? `${pin} 열기 → 한국어 채널 댓글(${cid})의 ⋮ → 고정 → 확인 대화상자 '고정'(find ref로 클릭) → 고정 배지 확인.` : '고정 댓글이 아직 없다(공개 전) — 몇 분 뒤 이 명령을 다시.'}
 3. 위 새 댓글마다 motion/README.md "댓글 관리" 기준: 좋아요·하트는 직접 누른다(하트 = 채널 동의 — 무관한 교리·종말 시나리오에는 하트 없음). @jungrok5 댓글은 뺀다. 국제 채널 댓글은 channel_switcher에서 Bible in One Scroll로 바꿨다가 끝나면 한국어 채널로 되돌린다.
 4. instagram.com/one.scroll.bible 최근 릴스의 새 댓글, threads.com/activity/replies 의 새 답글 — 같은 기준.
 5. 답글은 달지 않고 초안도 만들지 않는다. 숨기기·삭제는 하지 않고, 반복 도배·링크/포교·욕설·스팸만 알린다.
@@ -35,7 +48,7 @@ if (which === 'daily') {
   console.log('\n--- 14분 언어별 상태 (film14.mjs status) ---\n' + run(['motion/youtube/film14.mjs', 'status']).trim());
   // an insight tagged with a stage that does not exist is printed nowhere (2026-12-21: "upload" sat on two rules for weeks) — list them
   const { STAGES: FS } = await import('../films/pipeline/stages.mjs'), { STAGES: SS } = await import('../films/song/stages.mjs');
-  const known = new Set([...FS.map(s => s.id), ...SS.map(s => 'song:' + s.id), 'song']), { readFileSync } = await import('node:fs');
+  const known = new Set([...FS.map(s => s.id), ...SS.map(s => 'song:' + s.id), 'song']);
   const bad = JSON.parse(readFileSync('motion/films/pipeline/insights.json', 'utf8')).insights.flatMap(x => (x.stages || []).filter(t => !known.has(t)).map(t => `${x.id} → "${t}"`));
   console.log('\n--- 인사이트 단계 이름 점검 ---\n' + (bad.length ? `없는 단계에 걸린 것(어디에도 안 뜸 — 고칠 것): ${bad.join(' · ')}` : '모두 실제 단계에 걸려 있다'));
   console.log('\n--- 결정함에 열린 것 (decide.mjs list) ---\n' + run(['motion/studio/decide.mjs', 'list']).trim());

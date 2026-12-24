@@ -20,7 +20,16 @@ $code = Invoke-ClaudeJob -Name 'analysis' -Script $PSCommandPath -Attempt $Attem
 # the push is this script's, not Claude's: only the checked-out work branch, never main
 if ($code -eq 0) {
   $branch = (& git rev-parse --abbrev-ref HEAD | Out-String).Trim(); $log = "motion\studio\logs\$(Get-Date -Format 'yyyy-MM-dd')-analysis.log"
-  if ($branch -and $branch -ne 'main' -and $branch -ne 'HEAD') { & git push -q origin "refs/heads/${branch}:refs/heads/${branch}"; "push $branch (exit $LASTEXITCODE)" | Out-File $log -Append -Encoding utf8 }
+  if ($branch -and $branch -ne 'main' -and $branch -ne 'HEAD') {
+    # 2026-12-24: the run's own commit was refused (git commit -q -m ... does not match the allowed "git commit -m *") and 65 files stayed
+    # staged. Whatever analysis file is still staged is committed here; only these paths, so another session's staged files are left alone.
+    $left = @(& git diff --cached --name-only -- motion/films/analytics motion/films/ANALYTICS.md motion/films/pipeline/insights.json motion/films/pipeline/topics.json motion/studio/decisions.json)
+    if ($left.Count) {
+      & git commit -q -m "정기 분석 $(Get-Date -Format 'yyyy-MM-dd') — 작업이 커밋하지 못한 결과를 analysis.ps1이 커밋" -m 'Co-Authored-By: Claude Code <noreply@anthropic.com>' -- $left
+      "commit by analysis.ps1: $($left.Count) staged files (exit $LASTEXITCODE)" | Out-File $log -Append -Encoding utf8
+    }
+    & git push -q origin "refs/heads/${branch}:refs/heads/${branch}"; "push $branch (exit $LASTEXITCODE)" | Out-File $log -Append -Encoding utf8
+  }
   else { "no push - branch is '$branch'" | Out-File $log -Append -Encoding utf8 }
 }
 exit $code

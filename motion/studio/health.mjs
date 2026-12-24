@@ -5,7 +5,7 @@
 // --full (jobs/health.ps1 adds it on Mondays): also the caption tracks of the 14-min films (film14 captions --dry — ≈1,100 units, captions.list = 50 each).
 // Writes motion/studio/health.json (last result, read by studio.mjs status) and logs/<date>-health.log (both gitignored).
 // Read-only: it runs the tools' dry/plan/audit modes and never changes a video. YT_* must be in the environment (jobs/health.ps1 loads them).
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -65,6 +65,18 @@ ${r.rows}줄`); if (r.problems.length) r.problems.forEach(w => problems.push({ c
     // the 1-hour loop got a new Korean ASR track hours after the first pass)
     for (const [k, v] of Object.entries(U)) if (Array.isArray(v?.theme)) for (const t of v.theme) look(t, `${k}.theme.${t.key}`);
     for (const [k, v] of Object.entries(U.global?.films || {})) look(v, 'global.films.' + k);
+    return { problems: p }; });
+
+  // 5b. what the 17:10 queue left undone: a failed job goes to "done" and is not retried, and a publish-plan spec
+  // (films/<film>/*-schedule.json) can stay half applied when the quota runs out (2026-12-24, 18 intl Shorts behind one job)
+  check('큐 실패·공개 예약 누락', () => {
+    const Q = J(join(HERE, 'queue.json')) || { jobs: [], done: [] }, U = J(join(M, 'youtube', 'uploaded.json')) || {}, p = [];
+    for (const j of Q.done || []) if (j.ran && j.exit !== 0 && Date.now() - Date.parse(j.ran) < 3 * 86400e3 && !Q.done.some(x => x.cmd === j.cmd && x.exit === 0 && x.ran > j.ran)) p.push(`큐 #${j.n} 실패(exit ${j.exit}) — ${j.why} · ${(j.tail || '').slice(-160)} → 원인 보고 queue add로 다시`);
+    for (const f of readdirSync(join(M, 'films'))) { const D = join(M, 'films', f); if (!statSync(D).isDirectory()) continue;
+      for (const n of readdirSync(D).filter(x => x.endsWith('-schedule.json'))) { const s = J(join(D, n)); if (!s?.ok || !s.at || !s.film) continue;
+        if (Q.jobs.some(j => j.cmd.includes('publish-plan') && j.cmd.includes(n))) continue;   // still waiting in the queue
+        const C = U.global?.films?.[s.film]?.clips || {}, miss = Object.entries(s.at).filter(([k, at]) => C[k]?.privacy !== 'public' && Date.parse(C[k]?.publish_at) !== Date.parse(at)).map(([k]) => k);
+        if (miss.length) p.push(`${f}/${n}: 예약 기록 없음 ${miss.join(' ')} — YT_AS=GLOBAL yt-api.mjs publish-plan motion/films/${f}/${n}`); } }
     return { problems: p }; });
 
   // 6. (weekly) caption tracks of the 14-min films

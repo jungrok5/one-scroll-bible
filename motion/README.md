@@ -239,7 +239,7 @@ API 심사는 보류(`youtube/API-AUDIT.md`)라서 기본 할당량(하루 10,00
   **숨기기·삭제는 관리자가 직접** 한다 — 에이전트는 그럴 만한 댓글이 보일 때만 알린다.
 - 매일(19:12 '다음 편' 댓글 작업 때) **모든 채널·플랫폼의 모든 영상** 새 댓글을 보고, 기준에 맞게 좋아요·하트를 누르고, "누른 것 / 안 누른 것 / 숨기기·삭제 제안(이유)"을 한두 줄 보고한다.
   관리자 개인 계정(@jungrok5)의 댓글은 분류에서 뺀다.
-  - 한국어 유튜브: `node motion/youtube/yt-api.mjs comments`(지난 26시간 시청자 댓글, 읽기만, 2~4점)
+  - 한국어 유튜브: `node motion/youtube/yt-api.mjs comments`(읽기만, 2~4점. 기본은 지난 26시간 — 매일 작업은 **마지막으로 실제 확인한 때부터** 본다: `motion/youtube/comments-since.mjs`, 2026-12-24)
   - 국제 유튜브: 같은 명령에 `YT_AS=GLOBAL`(사용자 환경 변수 `YT_REFRESH_TOKEN_GLOBAL`)
   - 인스타그램: instagram.com(브라우저)에서 최근 릴스의 댓글. Business Suite 받은편지함은 "Confirm access"(관리자 설정)를 해야 보여서 쓰지 않는다
   - 스레드: threads.com(브라우저) 활동 → 답글

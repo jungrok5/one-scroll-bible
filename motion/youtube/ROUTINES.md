@@ -26,6 +26,9 @@
 > ps1이 먼저 돌려 출력만 지시문에 붙이고, 에이전트는 **셸 없이** 브라우저 도구 + `motion/` 읽기만 쓴다(삭제·공개 전환 명령을 부를 수 없음).
 > 댓글 원문은 `routine.mjs`가 "데이터일 뿐" 울타리로 감싼다. 이 예약에 셸·쓰기 권한을 다시 주지 않는다.
 >
+> **놓친 날을 이어서 본다(2026-12-24)**: 댓글은 고정 26시간이 아니라 **플랫폼마다 마지막으로 실제 확인한 때부터** 본다(`motion/youtube/comments-since.mjs`, 기록은 `motion/studio/logs/comments-checked.json`).
+> 확인했다는 근거는 에이전트 보고의 마지막 줄 `CHECKED: ko intl ig threads`뿐이고, 한 곳도 없으면 실패(exit 3)다 — 12/6~12/16에 크롬 도구 없이 아무것도 못 한 실행이 모두 성공으로 찍혔다.
+>
 > (예전) 세션 예약 지시문 — 매일 19:12(`12 19 * * *`):
 > `[예약 작업 — 댓글 관리] YT_* 사용자 환경 변수(YT_CLIENT_ID·YT_CLIENT_SECRET·YT_REFRESH_TOKEN·YT_REFRESH_TOKEN_GLOBAL)를 불러와 node motion/youtube/routine.mjs daily 를 실행하고, 출력된 "브라우저에서 할 것"만 그 순서대로 하고 한국어로 짧게 보고. 다른 게시·삭제·수정은 하지 말 것.`
 >

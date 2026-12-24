@@ -175,6 +175,34 @@
    "answer": "관리자: ㄱㄱ (2026-12-21, D9·D11 추천대로)",
    "answered": "2026-12-21",
    "applied": "2026-12-21 스튜디오 A/B 테스팅(썸네일만) 시작 — 1 A-boat(지금) · 2 B-fire 「세 번 부인한 그에게 사랑하느냐」 · 3 C-shore 「빈손 그대로 나아가요」, 상태 '실행 중'. 결과는 정기 분석이 스튜디오에서 읽어 보고"
+  },
+  {
+   "id": "D12",
+   "at": "2026-12-24",
+   "desk": "analysis",
+   "kind": "owner-action",
+   "q": "「kingdom」 장면 쇼츠 S05 「섬기러 오신 왕」(xDgo2Jy4Iao)이 유튜브에서 거의 안 보임 — 공개 1일 8시간 10회(순 시청자 3). 제한·저작권 표시가 있는지",
+   "rec": "스튜디오 → 콘텐츠 → Shorts에서 「섬기러 오신 왕」의 '제한사항' 칸과 동영상 세부정보(저작권 주장·연령 제한·'Shorts 피드 부적합' 표시)를 봐 주세요. 표시가 없으면 그대로 두고 다음 분석에서 7일 숫자를 다시 봅니다(같은 클립 인스타 릴스는 640회라 내용 문제로 보이지 않음).",
+   "options": [],
+   "why": "같은 나이의 S03 「왕이 오신 곳에서」 483회 · 다음 날 공개한 S06 8시간 46회인데 S05만 10회; 인스타 같은 클립 640회 (analytics/2026-12-24/video-kingdom-clip-S05-overview.json, instagram.json, studio-content.json)",
+   "blocks": "",
+   "proceed": false,
+   "status": "open"
+  },
+  {
+   "id": "D13",
+   "at": "2026-12-24",
+   "desk": "analysis",
+   "kind": "decision",
+   "q": "「그만하고 싶은가요」 가사 영상(r5D9K9Osi1c) 썸네일 A/B(테스트 및 비교)를 걸지 — 노출에서 막힘",
+   "rec": "스튜디오 → 「그만하고 싶은가요 | 엘리야 이야기 · 가사」 → 테스트 및 비교로 1시간 반복 듣기와 다른 장면의 썸네일 2–3장을 겁니다(insights song-loop-entry 규칙). 썸네일 후보는 OK를 주시면 만들어 드리고, 거는 것은 관리자가.",
+   "options": [
+    "그대로 둔다 — 가사 영상은 노래 모아 보기 재생목록·반복 듣기 설명에서 오는 사람만 받는 판으로 본다"
+   ],
+   "why": "이틀: 가사 영상 노출 565 · CTR 3.5% · 57회 vs 같은 그림의 1시간 반복 듣기 노출 2,900 · 471회(채널 48시간 1위). 「빈손」 가사 영상도 노출 839 · CTR 2.5%로 같은 '노출' 막힘 (analytics/2026-12-24/report.md 단계별 진단, video-love-theme-single-reach_viewers.json, video-love-theme-loop60-reach_viewers.json)",
+   "blocks": "",
+   "proceed": false,
+   "status": "open"
   }
  ]
 }

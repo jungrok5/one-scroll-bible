@@ -137,6 +137,7 @@ language PR (now removed: build-pages no longer has its own LANGS array).
 - Commits: Korean message; footer `Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>`
   and `Claude-Session: …`. **Never put a model identifier (e.g. `claude-opus-4-8`) in commits, code,
   or any artifact** — chat only.
+- Record files changed by two sessions (`uploaded.json` etc.) conflict line by line when merged — merge them by key: `node tools/merge-json.mjs <base> <mine> <theirs> <out>`.
 - Open PRs only when asked.
 
 ## Validation (before commit) — run from repo root

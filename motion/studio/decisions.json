@@ -203,6 +203,19 @@
    "blocks": "",
    "proceed": false,
    "status": "open"
+  },
+  {
+   "id": "D14",
+   "at": "2026-12-24",
+   "desk": "channel",
+   "kind": "owner-action",
+   "q": "국제 채널 다시 확인(2026-12-26쯤) — 기타 버전 세로 영상(EmdQvJfMezI) 차단이 풀렸는지, 고급 기능이 켜졌는지",
+   "rec": "아무 세션에서나 「국제 채널 확인해줘」라고 하시면 도우미가 스튜디오에서 둘 다 봅니다. 이의 제기는 하지 않습니다. 고급 기능(본인 인증)은 관리자만 켤 수 있고, 켜지면 쇼츠 18편에 관련 동영상(국제판 본편 VsErViajopM)을 답니다(studio-related.js)",
+   "options": [],
+   "why": "",
+   "blocks": "국제판 쇼츠 18편의 관련 동영상 연결",
+   "proceed": false,
+   "status": "open"
   }
  ]
 }
